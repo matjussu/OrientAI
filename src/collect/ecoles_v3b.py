@@ -1,0 +1,331 @@
+"""V3b couche 1, commit C2 : diplômes visés et à grade des écoles privées dans la base (CONCEPTION-couche-1.md ;
+PLAN-construction-couche1.md, section 1).
+
+ÉCRIT ET TESTÉ HORS BRANCHEMENT (arbitrage de Jarvis du 18/11) : `base_etape_c.py` ne l'appelle pas encore. Il lit les
+seules tables relues et gelées de `data/reference/` (C1) et écrit, sur le modèle du lot Dauphine
+(`sites_universite.py`), dans les listes de la construction (`formations`, `lieux`, `valeurs`) :
+- l'**enrichissement** des fiches Parcoursup rattachées par la table relue (`rattache_nomme`, `rattache_probable`) ;
+- les **fiches neuves** `univ:e…`, une par porte d'entrée (D8), pour les entrées en cours d'études et les lignes
+  `aucune_fiche` ; jamais pour une ligne `hors_base`, `meme_action` ou `non_departage` ;
+- les **noms de recherche** (alias : intitulé Onisep, titre RNCP, sigle), lus par l'index des outils (B517) ;
+- les champs `ecole_*` du contrat de `controles_v3b.py`, déclarés dans `CHAMPS`, et leurs sources dans `SOURCES`.
+
+Leviers (règle 9) : `ORIENTIA_SABOTAGE_C=<nom>` casse la propriété DANS la construction ; le contrôle de
+`controles_v3b.LEVIERS` correspondant doit rougir (`tests/test_ecoles_v3b.py`).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+from collections import Counter, defaultdict
+
+from src.collect import controles_v3b as C
+from src.collect.communes import cle_nom
+
+S_ONISEP = "onisep_ideo_actions_es_20261020"
+S_RNCP = "rncp_export_2026_11_17"
+S_PLACES = "mesr_places_concours_2026"
+S_INSERSUP = "insersup_vises_2026_11_18"
+NEUVES = {"aucune_fiche", "entree_en_cours_d_etudes"}
+ENTREE = {"L1": "après le bac", "L2": "après un bac+1", "L3": "après une prépa ou un bac+2", "M1": "après un bac+3",
+          "M2": "après un bac+4"}
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
+        "décembre"]
+
+SOURCES = [
+    {"source_id": S_ONISEP, "libelle": "Onisep, Idéo-Actions de formation initiale, enseignement supérieur (version du "
+     "20/10/2026)", "url": "https://www.onisep.fr", "licence": "ODbL", "collecte": "2026-11-17", "sha256": None,
+     "lignes": None, "niveau": "etat", "licence_statut": "ouverte", "licence_etablie": 1,
+     "licence_motif": "ODbL, comme les autres jeux Idéo de la base"},
+    {"source_id": S_RNCP, "libelle": "France compétences, export du Répertoire national des certifications "
+     "professionnelles (RNCP) du 17/11/2026", "url": "https://www.data.gouv.fr", "licence": "Licence ouverte",
+     "collecte": "2026-11-17", "sha256": None, "lignes": None, "niveau": "etat", "licence_statut": "ouverte",
+     "licence_etablie": 1, "licence_motif": "même jeu que la source rncp_export_2026_10 de la base"},
+    {"source_id": S_PLACES, "libelle": "Ministère de l'Enseignement supérieur, nombre de places offertes au titre de la "
+     "session de concours 2026 par les établissements techniques privés et consulaires (PDF de février 2026)",
+     "url": "https://www.enseignementsup-recherche.gouv.fr", "licence": "etalab-2.0 (pied du site, supposé)",
+     "collecte": "2026-11-17", "sha256": None, "lignes": None, "niveau": "etat", "licence_statut": "non_etablie",
+     "licence_etablie": 0, "licence_motif": "aucune mention dans le PDF ; le site dit etalab-2.0 sauf mention contraire "
+     "(lu le 17/11) ; non vérifié pour ce fichier (CONCEPTION, section 8)"},
+    {"source_id": S_INSERSUP, "libelle": "Ministère de l'Enseignement supérieur, InserSup, diplômes visés et à grade des "
+     "écoles (export du 18/11/2026)", "url": "https://data.enseignementsup-recherche.gouv.fr", "licence": "Licence ouverte",
+     "collecte": "2026-11-18", "sha256": None, "lignes": None, "niveau": "etat", "licence_statut": "ouverte",
+     "licence_etablie": 1, "licence_motif": "même producteur et même licence que la source insersup de la base"},
+]
+
+
+def _champ(champ, unite, type_valeur, libelle, definition, ne_dit_pas, espaces="psup,univ"):
+    return {"champ": champ, "espaces": espaces, "types": "", "sessions": "-", "parent": "", "unite": unite,
+            "type_valeur": type_valeur, "portee": "formation", "nom_officiel": "", "chemin_corpus": "",
+            "libelle": libelle, "definition": definition, "ne_dit_pas": ne_dit_pas, "montre_au_modele": "1",
+            "libelle_page": ""}
+
+
+# Une seule définition par champ ; la phrase propre à la fiche vit dans la valeur (sonde du 18/11).
+CHAMPS = [
+    _champ("ecole_cle", "", "texte", "Clé V3b", "Action Onisep et lieu (clé de la table relue).", "Rien d'affichable."),
+    _champ("ecole_porte", "", "texte", "Porte d'entrée", "Année d'entrée dans le cursus (L1 à M2).", "Le niveau de sortie.",
+           espaces="univ"),
+    _champ("ecole_rncp", "", "texte", "Code RNCP", "Code de la fiche RNCP du diplôme.", "Une note de qualité."),
+    _champ("ecole_rncp_type", "", "texte", "Type RNCP", "Diplôme visé, avec ou sans grade, ou conférant un grade.",
+           "Un classement de l'école."),
+    _champ("ecole_rncp_fin", "", "texte", "Fin de l'enregistrement RNCP", "Date de fin de la fiche RNCP (visa ou grade).",
+           "Une date à annoncer : à donner seulement si l'élève la demande (D2)."),
+    _champ("ecole_valeur_diplome", "", "texte", "Ce que vaut le diplôme", "Ce que le contrôle de l'État donne ou non "
+           "(même valeur qu'une licence ou qu'un master, ou validation des études).", "Que l'école est « reconnue »."),
+    _champ("ecole_prix_total", "eur", "nombre", "Prix du cursus", "Total publié par l'Onisep pour le cursus.",
+           "Le logement, le matériel ; un prix en apprentissage."),
+    _champ("ecole_prix", "eur", "nombre", "Prix moyen par an", "Total de l'Onisep divisé par la durée, arrondi.",
+           "Le prix d'une année donnée."),
+    _champ("ecole_places_2026", "places", "texte", "Places 2026 par porte d'entrée", "Places de la session de concours "
+           "2026 par voie, d'après le document du ministère (programme et école, sans campus).",
+           "Les épreuves, les dates ; les places d'un vœu Parcoursup."),
+    _champ("ecole_delivre_par", "", "texte", "Délivré par", "École qui délivre le diplôme préparé dans ce lieu.",
+           "Que le lieu délivre le diplôme."),
+    _champ("ecole_devenir_12m", "", "texte", "Que deviennent les diplômés", "InserSup, 12 mois après : emploi salarié en "
+           "France, poursuite d'études, autre situation, en parts des diplômés.", "Un taux d'emploi brut ; l'emploi à "
+           "l'étranger ou à son compte."),
+]
+
+
+def sabotage() -> str | None:
+    return os.environ.get("ORIENTIA_SABOTAGE_C") or None
+
+
+def _date_longue(fin: str) -> str:
+    j, m, a = fin.split("/")
+    return f"{'1er' if j == '01' else int(j)} {MOIS[int(m) - 1]} {a}"
+
+
+def _euros(n: float) -> str:
+    return f"{int(n):,}".replace(",", " ")
+
+
+def phrase_valeur(a: dict, sab: str | None = None) -> str:
+    """D3, D4 et D2 (CONCEPTION, sections 6 et 9) : ce que vaut le diplôme, puis le mot officiel et la date, à ne
+    donner que si l'élève le demande."""
+    t, n, fin = a["rncp_type"], a["sortie_bac_plus"], _date_longue(a["rncp_fin"])
+    if "licence" in t.lower():
+        quoi = ("il est contrôlé par l'État et il a la même valeur qu'une licence. Avec lui, on peut candidater en "
+                "master, à l'université comme en école")
+    elif "master" in t.lower():
+        quoi = "il est contrôlé par l'État et il a la même valeur qu'un master"
+    elif n >= 5:
+        quoi = ("il est contrôlé par l'État, au niveau bac+5, mais il n'a pas la valeur d'un master. Pour reprendre des "
+                "études à l'université, il faut demander une validation de ses études : l'université examine le dossier, "
+                "parfois avec un entretien, et décide (Code de l'éducation, D. 613-38 à D. 613-45)")
+    else:
+        quoi = (f"il est contrôlé par l'État, au niveau bac+{n}, mais il n'a pas la valeur d'une licence. Pour entrer en "
+                "master à l'université, il faut demander une validation de ses études : l'université examine le dossier, "
+                "parfois avec un entretien, et décide (Code de l'éducation, D. 613-38 à D. 613-45)")
+    mot = {"Diplôme visé grade de licence": "diplôme visé, conférant le grade de licence, visa et grade accordés",
+           "Diplôme visé grade de master": "diplôme visé, conférant le grade de master, visa et grade accordés",
+           "Diplôme visé": "diplôme visé, sans grade,",
+           "Diplôme conférant le grade de Licence": "diplôme conférant le grade de licence,",
+           "Diplôme conférant le grade de Master": "diplôme conférant le grade de master,"}[t]
+    if sab == "mot_reconnue":
+        quoi = "c'est une école reconnue par l'État ; " + quoi
+    if sab == "echeance_affichee":
+        quoi += f", jusqu'au {fin}"
+    return (f"{quoi[0].upper()}{quoi[1:]} ({a['rncp']}). Mot officiel et date, {C.MARQUE_DEMANDE} : {mot} "
+            f"jusqu'au {fin}.")
+
+
+class EcolesV3b:
+    """Ajoute la couche 1 aux listes de la construction. `g` (graphe) facultatif : sans lui, les alias sont gardés dans
+    `self.alias` (base de travail, tests)."""
+
+    def __init__(self, formations: list[dict], lieux: list[dict], valeurs: list[dict], t: dict | None = None, g=None,
+                 communes: list[dict] | None = None):
+        """`communes` : lignes de la table `commune` de la construction (code_insee, nom, code_departement) ; la recherche
+        par ville et par département lit `lieu.code_insee` et `lieu.code_departement` (outils.py) : sans eux, une fiche
+        neuve ne sortirait d'aucune recherche par lieu."""
+        self.formations, self.lieux, self.valeurs, self.g = formations, lieux, valeurs, g
+        self.communes = {(cle_nom(c["nom"]), c["code_departement"]): c for c in (communes or [])}
+        self.t = t or C.tables()
+        self.par_id = {f["id"]: f for f in formations}
+        self.sabotage = sabotage()
+        self.comptes: Counter = Counter()
+        self.alias: list[tuple[str, str, str]] = []
+        self.ids_par_cle: dict[str, list[str]] = {}
+
+    # ── fiches et valeurs
+    def _valeur(self, id_, champ, num=None, texte=None, unite=None, source=S_ONISEP, ident=None, selon=None,
+                raison=None):
+        dispo = num is not None or texte is not None
+        self.valeurs.append({"id": id_, "champ": champ, "session": "-", "valeur_num": num, "valeur_texte": texte,
+                             "unite": unite, "statut": "disponible" if dispo else "non_disponible",
+                             "raison": None if dispo else raison, "source_id": source if dispo else None,
+                             "millesime": None, "identifiant_source": ident if dispo else None,
+                             "rattachement": selon, "portee": "formation"})
+
+    def _domaine(self, a: dict) -> tuple[str, str]:
+        if a["famille_onisep"] == "école de commerce":
+            return "eco_gestion", "V3B:école de commerce (Onisep)"
+        doms = Counter(f["domaine"] for f in self.formations if f.get("uai") == a["uai"] and f["espace"] == "psup")
+        if len(doms) == 1:
+            d = next(iter(doms))
+            return d, f"V3B:domaine des fiches Parcoursup du même UAI ({d})"
+        self.comptes["domaine_non_calcule"] += 1
+        return "non_precise", "V3B:domaine non calculé (aucune fiche du même UAI, ou plusieurs domaines)"
+
+    def _commune(self, a: dict) -> dict | None:
+        """Commune du lieu Onisep : nom et département tiré du code postal (97x, 98x sur trois chiffres ; Corse 2A ou
+        2B). Introuvable : None, compté, jamais deviné."""
+        cp = (a["geo"]["code_postal"] or "").strip()
+        deps = [cp[:3]] if cp[:2] in ("97", "98") else ["2A", "2B"] if cp[:2] == "20" else [cp[:2]]
+        for d in deps:
+            c = self.communes.get((cle_nom(a["commune"]), d))
+            if c:
+                return c
+        self.comptes["commune_non_resolue"] += 1
+        return None
+
+    def _neuve(self, cle: str, a: dict) -> str:
+        porte = a["porte"]
+        id_ = "univ:e" + hashlib.sha1(f"{a['AF']}|{a['uai']}|{a['rncp']}|{porte}".encode()).hexdigest()[:10]
+        dom, regle = self._domaine(a)
+        commerce = a["famille_onisep"] == "école de commerce"
+        tl = (f"École de commerce, admission {ENTREE[porte]}" if commerce else
+              "École spécialisée, diplôme à grade" if "grade" in a["rncp_type"].lower() else
+              "École spécialisée, diplôme visé")
+        statut = "Public" if a["statut_lieu"] == "public" else "Privé"
+        self.formations.append({
+            "id": id_, "espace": "univ", "identifiant_source": cle, "intitule": f"{a['intitule_onisep']}, entrée "
+            f"{ENTREE[porte]}", "etablissement": a["lieu"], "uai": a["uai"], "statut": statut,
+            "statut_detaille": a["statut_lieu"], "type": "autre", "type_libelle": tl, "filiere": None,
+            "specialite": None, "apprentissage": 0, "selectivite": None, "domaine": dom, "domaine_regle": regle,
+            "region_academique": None, "lien_officiel": a["page_onisep_formation"], "derniere_session": "-"})
+        self.par_id[id_] = self.formations[-1]
+        geo, com = a["geo"], self._commune(a)
+        self.lieux.append({"id": id_, "rang": 1, "libelle": a["lieu"], "commune": a["commune"],
+                           "code_insee": com and com["code_insee"], "arrondissement": None,
+                           "code_departement": com and com["code_departement"], "departement": geo["departement"],
+                           "region": geo["region"], "academie": geo["academie"], "lat": geo["lat"], "lon": geo["lon"],
+                           "precision_geo": "formation" if geo["lat"] is not None else "non_disponible",
+                           "source_id": S_ONISEP})
+        self._valeur(id_, "ecole_porte", texte=porte, ident=a["AF"], selon="selon l'Onisep")
+        self.comptes["fiches_neuves"] += 1
+        return id_
+
+    def _places(self, a: dict) -> list[dict]:
+        out = []
+        for n, ec in self.t["places_ecoles"].items():
+            lignes = self.t["places"][n]
+            if lignes[0]["statut"] != "lie" or lignes[0]["rncp"] != a["rncp"]:
+                continue
+            if self.sabotage != "places_autre_ecole" and not (
+                    re.search(ec["motif_lieu"], a["lieu"])
+                    and (not ec["motif_commune"] or re.match(ec["motif_commune"], a["commune"]))):
+                continue
+            out += [{"n": n, "page": int(x["page"]), "colonne": x["porte_colonne"], "libelle": x["porte_libelle"],
+                     "nombre": int(x["nombre"])} for x in lignes if x["nombre"]]
+        return out
+
+    def _devenir(self, cle: str, a: dict) -> dict | None:
+        r, v = self.t["rattachements"].get(cle), self.t["tiers"].get(cle)
+        if not r or not r["insersup_uai"] or (v and v["verdict"] == "autre_ecole"):
+            return None                       # pas de ligne relue ; ou une autre école délivre (D6)
+        e = self.t["insersup"][f"{r['insersup_uai']}|{r['insersup_diplome']}"]
+        if e["statut"] != "publie":
+            return None
+        if self.sabotage == "taux_brut_seul":
+            return {"taux_brut_sortants": e["taux_brut_sortants"], "uai": e["uai"], "diplome": e["diplome"]}
+        d = {k: e[k] for k in ("part_emploi_sal_fr", "part_poursuite", "part_autre", "diplomes", "promo")}
+        d.update({"uai": e["uai"], "diplome": e["diplome"]})
+        if "salaire_median_12" in e:
+            d["salaire_median_12"] = e["salaire_median_12"]
+        if e["uai"] != a["uai"]:
+            d["mention"] = C.MENTION_TOUS_CAMPUS        # B523, Matteo 15724, option A
+        return d
+
+    def _ecrire(self, id_: str, cle: str, a: dict) -> None:
+        sab = self.sabotage
+        rncp = "RNCP00000" if sab == "reco_sans_rncp" else a["rncp"]
+        self._valeur(id_, "ecole_cle", texte=cle, ident=a["AF"], selon="selon l'Onisep")
+        self._valeur(id_, "ecole_rncp", texte=rncp, source=S_RNCP, ident=a["rncp"], selon="selon le RNCP")
+        self._valeur(id_, "ecole_rncp_type", texte=a["rncp_type"], source=S_RNCP, ident=a["rncp"], selon="selon le RNCP")
+        self._valeur(id_, "ecole_rncp_fin", texte=a["rncp_fin"], source=S_RNCP, ident=a["rncp"], selon="selon le RNCP")
+        self._valeur(id_, "ecole_valeur_diplome", texte=phrase_valeur(a, sab), source=S_RNCP, ident=a["rncp"],
+                     selon="selon le RNCP")
+        p = a["prix"]
+        if p["statut"] == "total":
+            moyen = p["moyen_an"]
+            if sab == "prix_incoherent_garde" and p.get("par_an_partiel_ignore"):
+                m = re.search(r"(\d[\d ]*) euros par an", p["texte_source"])
+                moyen = int(m.group(1).replace(" ", "")) if m else moyen
+            an = "an" if p["duree"] == 1 else "ans"
+            self._valeur(id_, "ecole_prix_total", num=p["total"], unite="eur", ident=a["AF"], selon="selon l'Onisep")
+            self._valeur(id_, "ecole_prix", num=moyen, unite="eur", ident=a["AF"], selon="selon l'Onisep",
+                         texte=f"{_euros(p['total'])} euros pour les {p['duree']} {an} (selon l'Onisep, tarif "
+                               f"{p['annee_tarif']}), soit environ {_euros(moyen)} euros par an en moyenne (le total "
+                               f"divisé par {p['duree']})")
+        elif p["statut"] == "fourchette":
+            self._valeur(id_, "ecole_prix", unite="eur", ident=a["AF"], selon="selon l'Onisep",
+                         texte=f"entre {_euros(p['min'])} et {_euros(p['max'])} euros pour le cursus, selon le parcours "
+                               f"(selon l'Onisep, tarif {p['annee_tarif']})")
+        else:
+            self._valeur(id_, "ecole_prix", raison="Prix : non publié par l'Onisep pour ce lieu")
+        places = self._places(a)
+        if places:
+            self._valeur(id_, "ecole_places_2026", texte=json.dumps(places, ensure_ascii=False), unite="places",
+                         source=S_PLACES, ident=",".join(sorted({str(x["n"]) for x in places})),
+                         selon="selon le document du ministère des places 2026")
+        v = self.t["tiers"].get(cle)
+        if (v and v["verdict"] == "autre_ecole") or (sab == "tiers_par_siren" and v and v["siren"] == "non"):
+            qui = v["delivre_par"] or v["certificateurs"].split(" | ")[0]
+            self._valeur(id_, "ecole_delivre_par", texte=f"Le diplôme est délivré par {qui} ; la formation a lieu à "
+                         f"{a['lieu']}.", source=S_RNCP, ident=a["rncp"], selon="selon le RNCP")
+        d = self._devenir(cle, a)
+        if d:
+            self._valeur(id_, "ecole_devenir_12m", texte=json.dumps(d, ensure_ascii=False), source=S_INSERSUP,
+                         ident=f"{d['uai']}|{d['diplome']}", selon="selon InserSup")
+        for nom in {a["intitule_onisep"], a["rncp_intitule"], a["sigle_onisep"]} - {""}:
+            self.alias.append((id_, "alias_recherche_ecole", nom))
+            if self.g is not None:
+                self.g.ajouter_identifiant(id_, "alias_recherche_ecole", nom, S_ONISEP)
+
+    def construire(self) -> None:
+        if self.sabotage == "construction_a_blanc":
+            return
+        rat = self.t["rattachements"]
+        for cle, a in self.t["actions"].items():
+            r = rat.get(cle)
+            if r and r["statut"] in C.RATTACHE:
+                ids = r["fiches"].split()
+            elif self.sabotage == "rattache_par_lieu" and r and r["statut"] == "aucune_fiche":
+                # Rattachement par le lieu et le niveau seuls : la fiche Parcoursup du lieu, quelle qu'elle soit.
+                ids = [f["id"] for f in self.formations if f.get("uai") == a["uai"] and f["espace"] == "psup"][:1]
+            elif a["rattachement"] in NEUVES or (self.sabotage == "doublon_neuve" and a["rattachement"] == "hors_base"):
+                ids = [self._neuve(cle, a)]
+            else:
+                self.comptes[f"sans_fiche:{a['rattachement']}"] += 1
+                continue
+            for id_ in ids:
+                if id_ not in self.par_id:
+                    raise ValueError(f"{cle} : fiche {id_} rattachée mais absente de la construction")
+                self._ecrire(id_, cle, a)
+            self.ids_par_cle[cle] = ids
+            self.comptes["lignes_ecrites"] += 1
+
+    def bilan(self) -> dict:
+        return {"comptes": dict(self.comptes), "valeurs": len([v for v in self.valeurs if v["champ"].startswith("ecole_")]),
+                "alias": len(self.alias), "sabotage": self.sabotage}
+
+
+def appliquer_sqlite(con, ecoles: "EcolesV3b", nouvelles_formations: list[dict], nouveaux_lieux: list[dict]) -> None:
+    """Base de TRAVAIL seulement (copie de la base servie, jamais la base servie) : écrit sources, champs, fiches,
+    lieux et valeurs de la couche 1. La vraie construction (C2 branché) passera par `base_etape_c`."""
+    def inserer(table, lignes):
+        if lignes:
+            cols = list(lignes[0])
+            con.executemany(f"INSERT INTO {table} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
+                            [tuple(l[c] for c in cols) for l in lignes])
+    inserer("source", SOURCES)
+    inserer("champ", CHAMPS)
+    inserer("formation", nouvelles_formations)
+    inserer("lieu", nouveaux_lieux)
+    inserer("valeur", [v for v in ecoles.valeurs if v["champ"].startswith("ecole_")])
+    con.commit()
