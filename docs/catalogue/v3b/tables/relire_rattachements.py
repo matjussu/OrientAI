@@ -261,11 +261,10 @@ APRES_RELECTURE = {
     "AF.143823|0753111Z": d("rattache_nomme", ["psup:49582"], ONISEP_PAGE + "psbedu.paris/fr/programmes/"
                             "bachelor-tech-management ; la fiche nomme « Tech for Management » ; le document des places "
                             "écrit « PSB Programme en Tech for Management (Bac+3) » (ligne 180)"),
-    "AF.78412|0753111Z": d("rattache_probable", ["psup:26223", "psup:39862"], "fiches « Bachelor Management International » "
-                           "et « International Bachelor in Management » ; le document des places écrit « Programme en "
-                           "management général et international (Bac+3) » (ligne 179) ; l'autre diplôme du lieu a sa "
-                           "fiche par écrit (49582, page Onisep « bachelor-tech-management »). Lien par le nom partiel : "
-                           "le plus faible des rattachements gardés"),
+    "AF.78412|0753111Z": d("non_departage", [], "fiches 26223 « Bachelor Management International » et 39862 "
+                           "« International Bachelor in Management » ; le document des places écrit « Programme en "
+                           "management général et international (Bac+3) » (ligne 179) : nom partiel, aucune preuve écrite "
+                           "du lien ; un autre diplôme au lieu et au niveau (arbitrage de Jarvis, 18/11)"),
     "AF.78881|0754566F": d("rattache_nomme", ["psup:35964"], ONISEP_PAGE + "ifmparis.fr/.../bachelor-fashion-design ; la "
                            "fiche nomme « Bachelor of Arts in Fashion Design » ; 35963 va au chef de projet mode (page "
                            "« bsc-management-de-la-mode-et-des-industries-creatives »)"),

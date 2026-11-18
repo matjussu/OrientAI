@@ -20,13 +20,13 @@ de décision, si une fiche reçoit deux diplômes, ou si une décision vise une 
 | Statut | Lignes | Ce que c'est |
 |---|---|---|
 | `rattache_nomme` | 105 (97 avant la relecture indépendante, section 6) | la fiche nomme le programme (catalogue Parcoursup 2026 ou open data 2025), ou InserSup relie le nom du diplôme au nom commercial de la fiche |
-| `rattache_probable` | 66 (76 avant) | seul diplôme du lieu et du niveau ; la fiche ne nomme pas le programme, ou le nomme par un nom commercial que rien d'écrit ne relie au diplôme (« Global BBA », « Bachelor in Business ») |
+| `rattache_probable` | 65 (76 avant) | seul diplôme du lieu et du niveau ; la fiche ne nomme pas le programme, ou le nomme par un nom commercial que rien d'écrit ne relie au diplôme (« Global BBA », « Bachelor in Business ») |
 | `aucune_fiche` | 10 | aucune fiche en base ne porte ce diplôme : fiche neuve |
 | `hors_base` | 8 | le vœu existe au catalogue Parcoursup 2026 mais pas dans la base servie (Ferrandi Paris, Bordeaux, Rennes ; Institut Lyfe) : ni créé ni enrichi |
 | `meme_action` | 4 | même action Onisep listée à un second lieu (partenaire) : jamais une seconde fiche |
-| `non_departage` | 5 (3 avant) | BSB Lyon (deux diplômes, une fiche « Bachelor in Management ») ; ISIT Paris (aucune fiche ne nomme ce diplôme) ; EGC Villefontaine et IDRAC Grenoble (fiche d'un autre UAI, même site non écrit, section 6) |
+| `non_departage` | 6 (3 avant) | BSB Lyon (deux diplômes, une fiche « Bachelor in Management ») ; ISIT Paris (aucune fiche ne nomme ce diplôme) ; EGC Villefontaine et IDRAC Grenoble (fiche d'un autre UAI, même site non écrit) ; PSB « management général et international » (nom partiel), section 6 |
 
-234 fiches Parcoursup reçoivent un diplôme (236 avant la section 6), aucune n'en reçoit deux. InserSup : 59 lignes au même lieu, 60 à l'UAI d'un
+232 fiches Parcoursup reçoivent un diplôme (236 avant la section 6), aucune n'en reçoit deux. InserSup : 59 lignes au même lieu, 60 à l'UAI d'un
 certificateur RNCP (portée : l'école, tous ses lieux), 79 sans ligne.
 
 **Ce que la relecture a changé par rapport à la proposition, et pourquoi** :
@@ -131,11 +131,11 @@ toutes les sœurs dans les 198 lignes, pas seulement à l'échantillon. Deux fam
   `.../bachelor-business-bac3` pour Excelia commerce alors que la communication multimédia pointe vers
   `.../bachelor-communication-et-strategies-digitales`, `bachelor-tech-management` pour PSB, `bachelor-fashion-design`
   pour l'IFM, `/formations/design/` pour Rubika). 8 passent de « probable » à « nommé », preuve citée dans le motif ;
-  PSB « management général et international » reste « probable », lié par un nom partiel (signalé comme le plus
-  faible). La science des données d'emlyon (fiche 45550) est désormais prouvée de la même façon (`bsc-data-science`).
+  PSB « management général et international » (nom partiel, aucune preuve écrite) passe en **non départagé**
+  (arbitrage de Jarvis). La science des données d'emlyon (fiche 45550) est désormais prouvée de la même façon (`bsc-data-science`).
 
-**Compte des changements dans les 198 lignes** : 10 statuts (2 vers non départagé, 8 de probable vers nommé), 2 listes
-de fiches (les deux non départagées), 16 motifs, 0 ligne InserSup.
+**Compte des changements dans les 198 lignes** : 11 statuts (3 vers non départagé, 8 de probable vers nommé), 3 listes
+de fiches (les trois non départagées), 17 motifs, 0 ligne InserSup. Tables arrêtées à cet état (Jarvis, 18/11).
 
 **Places** : un lien « seul diplôme de l'école à ce niveau » demande maintenant une preuve écrite : le certificateur
 RNCP de l'école n'a qu'un diplôme visé ou à grade actif de ce niveau européen dans l'export (30 sur 36, dont toutes
