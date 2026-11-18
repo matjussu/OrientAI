@@ -171,8 +171,8 @@ def _temoin_m1_m3(o) -> bool:
     """psup:31184 (« non » nu, 17 357 fiches) ; psup:9555, le témoin B467 : « oui » tenu de la seule commune, l'INFN
     n'a aucun apprentissage ; mm:0900820SV72L : sa jumelle mm:0900820SRD2N est en alternance."""
     non, b467, mm = _alternance(o, "psup:31184"), _alternance(o, "psup:9555"), _alternance(o, "mm:0900820SV72L")
-    return (": non" not in non and "ni dans cet établissement ni dans sa commune" in non
-            and ": oui" not in b467 and "pas dans cet établissement" in b467
+    return (": non" not in non and "aucune entrée en apprentissage n'est rattachée à cette formation" in non
+            and ": oui" not in b467 and "d'autres établissements de la commune" in b467
             and "(autre établissement de la commune) : H3 Campus Paris" in b467
             and "[mm:0900820SRD2N]" in mm)
 
@@ -189,6 +189,29 @@ def test_m1_m3_levier_rend_oui_non_nus_et_rougit(o, sabote):
     sabote("alternance_critere_tu")
     assert not _temoin_m1_m3(o)
     assert "- Existe en alternance : non (" in _alternance(o, "psup:31184")
+
+
+# ── R2 (contre-relecture de la PR A, 18/11) : la phrase d'alternance ne dit que ce que la donnée tient ────────────────
+def _temoin_r2(o) -> bool:
+    """psup:10032 (Poissy) : alternance = 0, alors que psup_app:10010 et psup_app:33977 sont le même BTS en apprentissage
+    à Poissy (rattachement par commune perdu à la construction, PR B) ; « ni dans sa commune » était faux. psup:9555 :
+    « pas dans cet établissement » redisait une absence comme un non. psup:52020, valeur non disponible : l'ancienne
+    définition restait servie. « (liste dans le détail) » était écrit dans le détail même."""
+    poissy, infn, neuve = _alternance(o, "psup:10032"), _alternance(o, "psup:9555"), _alternance(o, "psup:52020")
+    return ("ni dans sa commune" not in poissy and "pas la preuve qu'elle n'existe pas en alternance" in poissy
+            and "pas dans cet établissement" not in infn and "ne prouve pas qu'il n'en propose pas" in infn
+            and "(liste plus bas)" in infn and "liste dans le détail" not in infn + poissy + neuve
+            and "non disponible" in neuve and "leur absence ne prouve pas" in neuve)
+
+
+def test_r2_alternance_une_definition_et_rien_d_affirme_au_dela_de_la_donnee(o, sabote):
+    assert _temoin_r2(o)
+
+
+def test_r2_levier_rend_les_phrases_de_la_pr_a_et_rougit(o, sabote):
+    sabote("alternance_phrase_pr_a")
+    assert not _temoin_r2(o)
+    assert "ni dans cet établissement ni dans sa commune" in _alternance(o, "psup:10032")
 
 
 # ── M6b, M6e, M6g : ce que la ligne de liste et l'en-tête de comparer disent ─────────────────────────────────────────
@@ -208,13 +231,35 @@ def test_m6_la_ligne_dit_ce_qui_distingue(o, sabote):
     assert "(LAS : licence avec option accès santé)" in t
 
 
-def test_m6_homonymes_sans_difference_en_base_le_disent(o, sabote):
-    from collections import Counter
-    c = Counter((o._designation(f["id"], f["intitule"]), f["etablissement"], f["commune"]) for f in o.index)
-    (des, etab, _), _n = next((k, n) for k, n in sorted(c.items(), key=lambda x: str(x)) if n > 1 and k[0])
-    ids = [f["id"] for f in o.index if o._designation(f["id"], f["intitule"]) == des and f["etablissement"] == etab][:2]
-    t = o.executer("comparer", {"ids": ids}).texte
-    assert t.count("homonyme d'une autre fiche de cette liste") == 2
+# ── R1 (contre-relecture de la PR A, 18/11) : homonymes ──────────────────────────────────────────────────────────────
+def _temoin_r1(o) -> bool:
+    """Faux homonymes de la PR A : deux DN MADE de Caen de spécialités différentes (G6 N1) et les options A et B du BTS
+    d'Andrézieux (G1 N-1), marqués parce que la clé était coupée au premier « : » de l'intitulé. Vrais homonymes de
+    Lannion (G1-08) : la marque dit que rien ne les distingue, au lieu de renvoyer à lire_fiche."""
+    caen = o.executer("comparer", {"ids": ["psup:24295", "psup:24296"]}).texte
+    andrezieux = o.executer("comparer", {"ids": ["psup:20200", "psup:5370", "psup_app:40989"]}).texte
+    lannion = o.executer("comparer", {"ids": ["psup:43557", "psup:43558"]}).texte
+    return ("homonyme" not in caen and "homonyme" not in andrezieux
+            and lannion.count("(homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les "
+                              "distingue") == 2 and "à distinguer par lire_fiche" not in lannion)
+
+
+def test_r1_seuls_les_vrais_homonymes_sont_marques(o, sabote):
+    assert _temoin_r1(o)
+
+
+def test_r1_marque_hors_de_la_liste_affichee_et_dans_trouver_formation(o, sabote):
+    """PSB à Paris (G5 N1) : psup:39302, même nom, même école, même ville, n'était pas dans les 20 premières ; et
+    trouver_formation ne marquait rien (ICAM Nantes, G5 ; Lyon 2, G2 N-02)."""
+    assert "(homonyme :" in o.executer("comparer", {"ids": ["psup:26129", "psup:24295"]}).texte.split("\n")[1]
+    t = o.executer("trouver_formation", {"texte": "Licence Droit Lyon 2"}).texte
+    assert "[psup:35345] Licence - Droit (homonyme : même nom, établissement et commune que 4 autres fiches" in t
+
+
+def test_r1_levier_rend_la_marque_d_avant_et_rougit(o, sabote):
+    sabote("homonyme_par_liste")
+    assert not _temoin_r1(o)
+    assert "(homonyme :" not in o.executer("trouver_formation", {"texte": "Licence Droit Lyon 2"}).texte
 
 
 def test_m6_levier_rend_la_ligne_nue_et_rougit(o, sabote):

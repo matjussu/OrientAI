@@ -177,7 +177,14 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "suites_sans_onisep", "mention_master_exacte", "comparer_cout_sans_objet", "alternance_critere_tu",
              "ligne_sans_type", "departement_none", "master_formation_minimale", "chaines_hors_cible",
              "las_compte_national", "sante_ligatures_perdues", "intitule_exact_apres", "duree_repartition",
-             "dauphine_avant", "jargon_moteur_avant")
+             "dauphine_avant", "jargon_moteur_avant",
+             # Contre-relecture de la PR A (18/11), retouches R1 à R10.
+             "homonyme_par_liste", "alternance_phrase_pr_a")
+# R2 (contre-relecture de la PR A, 18/11) : la définition unique de la ligne « Existe en alternance » d'une fiche
+# Parcoursup, que la valeur soit disponible ou non (`Outils._ligne_alternance`).
+DEFINITION_ALTERNANCE_PSUP = ("Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, "
+                              "rattachée à cette formation par son établissement ou par sa commune dans les données "
+                              "Parcoursup de l'apprentissage ; leur absence ne prouve pas qu'aucune alternance n'existe")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -890,6 +897,7 @@ class Outils:
         self.libelles = {r[0]: r[1] for r in b.con.execute("SELECT champ, libelle FROM champ")}
         self.index = self._indexer(b)
         self.par_id = {f["id"]: f for f in self.index}
+        self._homonymes = self._grouper_homonymes(b)
         self.filieres_admises = [x for x, _ in bc.lister_valeurs(b, "filiere")]
         # v2s (train P2, B221) : types du lot L4 filtrables. Vrai par défaut : ce code ne sert que la v2s, et une base L4
         # n'ouvre pas sans eux ; le serveur passe `avec_l4()`. `catalogue` garde l4=False par défaut (catalogues antérieurs
@@ -1167,7 +1175,7 @@ class Outils:
             dist = f" | {str(it['distance_km']).replace('.', ',')} km" if it.get("distance_km") is not None else ""
             chiffres = [f._ligne_champ(ch, ent, sources, avec_definition=False)[2:]
                         for ch, ent in f._par_champ(it["valeurs"]).items()]
-            lignes.append(f"- [{it['id']}] {self._designation(it['id'], it['intitule'])} | {it['etablissement']} | "
+            lignes.append(f"- [{it['id']}] {self._nom_liste(it['id'], it['intitule'])} | {it['etablissement']} | "
                           f"{it['commune']}{dist}" + (" : " + " ; ".join(chiffres) if chiffres else ""))
             valeurs += _valeurs_structurees(it["id"], it["valeurs"], self.libelles)
         lignes = _homonymes_marques(lignes)
@@ -1345,7 +1353,7 @@ class Outils:
             return None
         lignes = [f"LAS (licences avec accès santé) rangées en {', '.join(cles)} en domaine SECONDAIRE (la licence est "
                   f"de cette discipline, l'accès santé en plus), non comptées ci-dessus : {len(trouvees)}."]
-        lignes += [f"- [{x['id']}] {x['intitule']}{_option(self.par_id[x['id']])} | {x['etablissement']} | "
+        lignes += [f"- [{x['id']}] {self._nom_liste(x['id'], x['intitule'])} | {x['etablissement']} | "
                    f"{x.get('commune') or ''}" for x in trouvees[:10]]
         if len(trouvees) > 10:
             lignes.append(f"et {len(trouvees) - 10} autres : la même recherche avec types [\"las\"] sans domaines.")
@@ -2270,9 +2278,16 @@ class Outils:
         if sabotage() == "alternance_critere_tu" or len(entrees) != 1:
             return None
         v = entrees[0][1]
+        espace, fid = fiche["formation"]["espace"], fiche["formation"]["id"]
+        avant = sabotage() == "alternance_phrase_pr_a"
+        if espace == "psup" and v["statut"] != "disponible" and not avant:
+            # R2 : une seule définition de l'alternance, quel que soit l'état de la valeur (G5 N7, G6 N3, G7 N4 :
+            # l'ancienne, « la même formation existe aussi en apprentissage (liste dans le détail) », restait servie
+            # quand la valeur est non disponible).
+            ligne = self.formats._ligne_champ("alternance", entrees, sources, avec_definition=False)
+            return ligne + (f". Définition : {DEFINITION_ALTERNANCE_PSUP}" if definir else "")
         if v["statut"] != "disponible" or v.get("valeur") not in (0, 1):
             return None
-        espace, fid = fiche["formation"]["espace"], fiche["formation"]["id"]
         renvoi = f"{v.get('millesime') or ''}, {self.formats._renvoi(sources, v.get('source_id'))}".strip(", ")
         if espace == "mm":
             if v["valeur"]:
@@ -2285,7 +2300,8 @@ class Outils:
                     texte += (" ; le même master existe en alternance dans cet établissement : "
                               + ", ".join(f"[{j}]" for j in jumelles))
             definition = "Pour un master : MonMaster marque chaque entrée en alternance ou non"
-        elif espace == "psup":
+        elif espace == "psup" and avant:
+            # Levier `alternance_phrase_pr_a` (R2) : les phrases de la PR A, mot pour mot.
             liens = fiche["alternance_liens"]
             uai = [al for al in liens if al.get("rattachee_par") == "uai"]
             if v["valeur"] and uai:
@@ -2303,6 +2319,34 @@ class Outils:
                          "cet établissement ni dans sa commune ; une alternance plus tard dans le cursus n'est pas couverte")
             definition = ("Pour une formation Parcoursup : le même diplôme proposé en apprentissage, en 1re année, dans le "
                           "même établissement ou la même commune (jeu Parcoursup de l'apprentissage)")
+        elif espace == "psup":
+            # R2 (contre-relecture de la PR A, 18/11) : la phrase ne dit que ce que la donnée tient. Mesure du 18/11 sur
+            # la base servie 0cf2d76283bc : 811 fiches à alternance = 0 ont une fiche d'apprentissage de même type,
+            # filière et spécialité dans leur commune (psup:10032, Poissy ; G6 N2 en comptait 810). Cause, dans la
+            # donnée : le jeu de l'apprentissage écrit le département sur trois chiffres (« 078 ») et
+            # `ReferentielCommunes.resoudre("Poissy", "078")` ne trouve pas la commune, donc le rattachement par
+            # commune de `src/collect/alternance.py` échoue (correction de la base dans la PR B). D'ici là, « ni dans sa
+            # commune » est faux, et « pas dans cet établissement » redit une absence comme un non (G1 N-2, psup:9555).
+            # « Ce diplôme » ne va pas aux CPGE ni aux FCIL (G1 N-3, G7-03) : « cette formation ». La liste suit la
+            # ligne dans la vue détaillée, la seule qui la rend (G6 N4) : « plus bas ».
+            liens = fiche["alternance_liens"]
+            uai = [al for al in liens if al.get("rattachee_par") == "uai"]
+            if v["valeur"] and uai:
+                texte = "oui, le même diplôme existe en apprentissage dans cet établissement"
+                if len(uai) < len(liens):
+                    texte += ", et dans d'autres établissements de la commune"
+                texte += " (liste plus bas)"
+            elif v["valeur"] and liens:
+                texte = ("le même diplôme existe en apprentissage dans d'autres établissements de la commune (liste plus "
+                         "bas) ; aucune entrée n'est rattachée à cet établissement lui-même dans ces données, ce qui ne "
+                         "prouve pas qu'il n'en propose pas")
+            elif v["valeur"]:
+                return None
+            else:
+                texte = ("aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de "
+                         "l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa "
+                         "commune")
+            definition = DEFINITION_ALTERNANCE_PSUP
         else:
             return None
         libelle = (self.formats.champs.get("alternance") or {}).get("libelle") or "Existe en alternance"
@@ -2519,14 +2563,14 @@ class Outils:
             tete = (f"les {n} candidats les plus proches" + (", tous à égalité au meilleur score" if n == groupe > CANDIDATS
                                                               else "") + ", d'autres ne sont pas montrés")
         lignes = ([sante[2]] if sante else []) + [tete + " (à lire avec lire_fiche) :"]
-        lignes += [f"- [{c['id']}] {c['intitule']}{_option(self.par_id[c['id']])} | {c['etablissement']} | "
+        lignes += [f"- [{c['id']}] {self._nom_liste(c['id'], c['intitule'])} | {c['etablissement']} | "
                    f"{c['commune']}" + (f" ({str(c['distance_km']).replace('.', ',')} km)" if c["distance_km"] else "")
                    + f" (score {c['score']})" for c in out]
         ailleurs = self._ailleurs(garde, hors)
         if ailleurs:
             lignes.append("À l'étranger, le même établissement propose aussi cette formation (une commune française ne "
                           "désigne pas ces campus), non comptée ci-dessus :")
-            lignes += [f"- [{f['id']}] {f['intitule']}{_option(self.par_id[f['id']])} | {f['etablissement']} | "
+            lignes += [f"- [{f['id']}] {self._nom_liste(f['id'], f['intitule'])} | {f['etablissement']} | "
                        f"{f['commune']}" for f in ailleurs[:AILLEURS_MAX]]
             if len(ailleurs) > AILLEURS_MAX:
                 lignes.append(f"et {len(ailleurs) - AILLEURS_MAX} autres de ces établissements à l'étranger.")
@@ -2603,7 +2647,7 @@ class Outils:
         f = self.formats
         sources: list[str] = []
         lignes = ["Formations comparées :"] + _homonymes_marques([
-            f"- [{i}] {self._designation(i, fi['formation']['intitule'])} | {fi['formation']['etablissement']} | "
+            f"- [{i}] {self._nom_liste(i, fi['formation']['intitule'])} | {fi['formation']['etablissement']} | "
             f"{(fi['lieux'] or [{}])[0].get('commune')}" for i, fi in fiches.items()])
         valeurs = []
         for c in champs:
@@ -2666,6 +2710,55 @@ class Outils:
         if f["espace"] == "psup_app" and "apprentissage" not in norme:
             marques.append("en apprentissage")
         return texte + (f" ({' ; '.join(marques)})" if marques else "")
+
+    def _grouper_homonymes(self, b: bc.Base) -> dict[str, dict]:
+        """R1 (contre-relecture de la PR A, 18/11) : les vrais homonymes, calculés une fois sur toute la base. Deux fiches
+        sont homonymes quand tout ce qu'une ligne de liste en affiche est identique : intitulé avec ses marques
+        (`_designation`), établissement, commune. Avant, la clé était le texte de la ligne coupé au premier « : » :
+        « DN MADE - Espace - Spécialité : ... » et « BTS ... - Option A : ... » se coupaient dans l'intitulé (23 DN MADE
+        sur 23 marqués à tort, G6 N1 ; Andrézieux, G1 N-1), et seule la liste affichée était lue (PSB à Paris, hors des 20
+        premières, G5 N1). Mesure du 18/11 sur la base servie 0cf2d76283bc : 1 067 groupes, 2 564 fiches ; 1 036 groupes
+        que ni le statut ni la sélectivité ne séparent, 31 séparés par la sélectivité, 222 dont chaque fiche a son propre
+        lien officiel."""
+        extra = {r[0]: (r[1], r[2]) for r in b.con.execute("SELECT id, selectivite, lien_officiel FROM formation")}
+        groupes: dict[tuple, list[str]] = {}
+        for f in self.index:
+            groupes.setdefault((self._designation(f["id"], f["intitule"]), f["etablissement"], f["commune"]),
+                               []).append(f["id"])
+        out: dict[str, dict] = {}
+        for ids in groupes.values():
+            if len(ids) < 2:
+                continue
+            selectivites = {extra[i][0] for i in ids}
+            liens = [extra[i][1] for i in ids]
+            for i in ids:
+                out[i] = {"autres": len(ids) - 1,
+                          "selectivite": extra[i][0] if len(selectivites) > 1 else None,
+                          "liens_propres": None not in liens and len(set(liens)) == len(liens)}
+        return out
+
+    def _marque_homonyme(self, fid: str) -> str:
+        """R1 : la marque d'une fiche homonyme, qui dit ce qui la distingue quand la base le porte, et sinon le dit
+        (« à distinguer par lire_fiche » renvoyait à un en-tête identique : Lannion, Rubika, IUT de Nantes)."""
+        h = self._homonymes.get(fid)
+        if h is None:
+            return ""
+        n = h["autres"]
+        texte = f"homonyme : même nom, établissement et commune que {n} autre{'s' if n > 1 else ''} fiche" \
+                + ("s" if n > 1 else "")
+        if h["selectivite"]:
+            texte += f" ; seule la sélectivité les distingue, celle-ci : {h['selectivite']}"
+        else:
+            texte += " ; rien ici ne les distingue, chacune a ses chiffres" \
+                     + (" et sa fiche officielle (lien dans lire_fiche)" if h["liens_propres"] else "")
+        return f" ({texte})"
+
+    def _nom_liste(self, fid: str, intitule: str | None) -> str:
+        """L'intitulé d'une ligne de liste (`_designation`) suivi de la marque d'homonymie (R1). Toutes les listes de
+        fiches passent par elle : chercher_formations, comparer, trouver_formation, LAS secondaires. Levier :
+        `homonyme_par_liste` rend la marque d'avant (clé coupée au premier « : », liste affichée seule)."""
+        nom = self._designation(fid, intitule)
+        return nom if sabotage() == "homonyme_par_liste" else nom + self._marque_homonyme(fid)
 
     def _cout_absent(self, fi: dict, sources: list[str]) -> str:
         """M7 (relecture de la prod) : une ligne de coût d'une fiche qui n'a pas ce montant dit l'état du coût que
@@ -2859,9 +2952,9 @@ def _objets_decodes(args: dict, schema: type[BaseModel]) -> dict:
 
 
 def _homonymes_marques(lignes: list[str]) -> list[str]:
-    """M6g : deux lignes que rien ne sépare (même intitulé, mêmes marques, même établissement, même commune) le disent ;
-    la base ne porte pas ce qui les distingue (1 475 fiches mesurées le 17/11). Levier : `ligne_sans_type`."""
-    if sabotage() == "ligne_sans_type":
+    """Marque d'homonymie de la PR A, gardée pour le seul levier `homonyme_par_liste` (R1) : clé coupée au premier
+    « : » de la ligne, liste affichée seule. Le chemin servi est `Outils._nom_liste`."""
+    if sabotage() != "homonyme_par_liste":
         return lignes
     def cle(l: str) -> str:
         return re.sub(r"^- \[[^\]]+\] ", "", l).split(" : ", 1)[0]
@@ -2890,12 +2983,6 @@ def _contient(texte_norm: str, lecture: str) -> bool:
 def voie_sante(texte: str | None) -> str | None:
     from src.v2 import sante as st
     return st.voie_demandee(texte)
-
-
-def _option(f: dict) -> str:
-    """T2 : l'option ou la spécialité d'un candidat, quand l'intitulé ne la dit pas (13 PASS de Lille identiques)."""
-    spec = (f.get("specialite") or "").strip()
-    return f" ({spec})" if spec and normaliser(spec) not in f["intitule_norm"] else ""
 
 
 def _fr(v) -> str:
