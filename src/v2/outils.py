@@ -141,7 +141,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # Correctifs de l'éclaireur (RAPPORT.md du 10/10, D-1 à D-3).
              "sante_valeurs_partielles", "sante_kine_sans_exception", "sante_kine_sans_condition",
              "sante_regles_connaissance_absentes", "sante_kine_jointe_partout",
-             "sante_places_voie_seule", "sante_las_somme_seule", "non_selective_sans_definition", "sante_point6_pass_seul", "sante_phrases_avant",
+             "sante_places_voie_seule", "sante_las_somme_seule", "cs_par_lien_seul", "non_selective_sans_definition", "sante_point6_pass_seul", "sante_phrases_avant",
              "sante_arrondi_flottant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
@@ -640,6 +640,18 @@ SCHEMAS_CS: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormati
 # leur libellé détaillé ; leur catégorie Parcoursup est « CUPGE - Sciences, technologie, santé » comme les 14 autres.
 # Mesure du 09/10 : `types: ["cupge"]` en rendait 14 sur 23. La règle vit ici, sous l'empreinte du cerveau.
 CUPGE_PAR_INTITULE = {"cupge": "f.intitule LIKE 'CUPGE - %'"}
+# M6c de la relecture de la prod (décision de Matteo 15720, 18/11) : le type « cs » rendait les fiches reliées à un
+# diplôme CS (B26), et 442 fiches « Certificat de Spécialisation » sur 1 061 n'y étaient pas (base 0cf2d76283bc ; Albi :
+# 0 rendue sur 4). L'intitulé que Parcoursup donne à ces fiches dit leur type ; il les fait entrer dans « cs » sans ligne
+# de diplôme inventée. Mesure du 18/11 sur la même base : les 1 061 fiches portent l'une de ces deux formes, et aucune
+# des 619 fiches déjà reliées n'en porte une autre. La règle vit ici, sous l'empreinte du cerveau (comme B31). Levier
+# `cs_par_lien_seul` : le type d'avant.
+CS_PAR_INTITULE = {"cs": "(f.intitule LIKE 'Certificat de Spécialisation - %' "
+                         "OR f.intitule LIKE 'Certificat de Spécialisation Agricole - %')"}
+
+
+def _cs_par_intitule() -> dict[str, str]:
+    return {} if sabotage() == "cs_par_lien_seul" else CS_PAR_INTITULE
 # Recette v2t, R1 du 30/10 (D-R1-2, Q2 ; go de Jarvis du 30/10) : « types=licence » = les formations qui confèrent le
 # grade de licence. Les fiches typées « autre » qui le disent dans leur intitulé ou leur libellé de type entrent sous le
 # filtre ; le critère se lit dans la donnée, jamais dans une liste d'ids. Mesure du 30/10 sur la base du gel : +27 (8 psup
@@ -1038,8 +1050,9 @@ class Outils:
             self.table_metiers = mt.table_noms(b.con)
             self.lexique_metiers = mt.lexique(b.con, self.table_metiers)
             self.lexique_diplomes = mt.lexique_diplomes(b.con)          # v0.5 (G3) : diplômes nommés avec un métier
+            cond_cs = " OR ".join([bc.TYPES_CALCULES["cs"], *_cs_par_intitule().values()])      # M6c
             self.cs_filiere = {r[0]: r[1] for r in b.con.execute(
-                f"SELECT f.id, f.filiere FROM formation f WHERE {bc.TYPES_CALCULES['cs']} ORDER BY f.id")}
+                f"SELECT f.id, f.filiere FROM formation f WHERE {cond_cs} ORDER BY f.id")}
             self.filieres_cs = {fil: frozenset(normaliser(fil).split()) - MOTS_VIDES_FILIERE
                                 for fil in sorted(set(self.cs_filiere.values()))}
         finally:
@@ -1402,6 +1415,8 @@ class Outils:
         en_plus = {t: c for t, c in _grade_par_libelle().items() if p.types and t in p.types}    # D-R1-2
         if p.types and "cupge" in p.types and self.metiers_v06 and sabotage() != "prepa_cupge_type_stocke":
             en_plus.update(CUPGE_PAR_INTITULE)                              # B31
+        if p.types and "cs" in p.types:
+            en_plus.update(_cs_par_intitule())                              # M6c
         if en_plus:
             kw["types_en_plus"] = en_plus
         cs = None if p.filieres else self._cs_nomme(p.intitule_contient)   # une filière donnée n'est jamais remplacée
@@ -1631,6 +1646,7 @@ class Outils:
         """B26, M3 : fiches CS de cette filière qui passent les autres filtres de la recherche (types, filières, tri et
         domaines mis à part)."""
         autres = {k: v for k, v in kw.items() if k not in ("types", "filieres", "tri", "domaines")}
+        autres["types_en_plus"] = {**(autres.get("types_en_plus") or {}), **_cs_par_intitule()}     # M6c
         return bc.chercher_formations(self.base, types=["cs"], filieres=[filiere], limite=1, **autres)["nb_resultats"]
 
     def _avec_cs_voisins(self, r: Resultat, types, filieres, texte, compter) -> Resultat:

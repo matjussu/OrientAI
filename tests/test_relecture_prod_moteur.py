@@ -629,3 +629,28 @@ def test_r5_type_nomme_avant_la_ville(o, sabote):
 def test_r5_type_nomme_levier_rougit(o, sabote):
     sabote("type_du_texte_apres_commune")
     assert not _temoin_type_avant_ville(o)
+
+
+# ── M6c (Matteo 15720) : les certificats de spécialisation entrent dans « cs » par leur intitulé Parcoursup ──────────
+# Mesure du 18/11 sur la base du train 1 (0cf2d76283bc) : 1 061 fiches « Certificat de Spécialisation ... », 619 dans le
+# type par leur lien au diplôme, 442 dehors ; Albi : 4 fiches, 0 rendue (M6.md, sonde du relecteur).
+def test_m6c_cs_d_albi(o, sabote, levier=None):
+    sabote(levier)
+    r = o.executer("chercher_formations", {"types": ["cs"], "communes": ["81004"]})
+    assert "4 formation(s) trouvée(s)" in r.texte and len(r.ids) == 4
+
+
+def test_m6c_falsification(o, sabote):
+    with pytest.raises(AssertionError):
+        test_m6c_cs_d_albi(o, sabote, levier="cs_par_lien_seul")
+
+
+def test_m6c_les_442_entrent_aucun_non_cs():
+    from src.v2.outils import CS_PAR_INTITULE
+    from src.base_c.outils import TYPES_CALCULES
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        dans = {i for (i,) in con.execute(
+            f"SELECT f.id FROM formation f WHERE {TYPES_CALCULES['cs']} OR {CS_PAR_INTITULE['cs']}")}
+        cs = {i for (i,) in con.execute("SELECT id FROM formation WHERE intitule LIKE 'Certificat de Spécialisation%'")}
+        lies = {i for (i,) in con.execute(f"SELECT f.id FROM formation f WHERE {TYPES_CALCULES['cs']}")}
+    assert dans == cs and len(cs - lies) >= 442 and len(cs) >= 1061       # tous les CS, rien d'autre

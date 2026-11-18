@@ -91,8 +91,14 @@ def test_m1_les_cs_et_eux_seuls(v2i):
     # B16 : 82 CS (Cybersécurité 43, services numériques aux organisations 39). Base P2 (7bcdbbe0b031, 29/10, B246) : 568, les CS du lot L4 en plus
     # (24 filières ; `lister_valeurs` les somme à 568, la condition SQL du type calculé aussi).
     # Train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t, filière par filière) : 568 -> 619 CS, Cybersécurité 43 -> 50 (2 sorties, 9 neuves), SNO 39 -> 37 (7 sorties, 5 neuves) ; 24 filières, inchangées.
-    assert len(v2i.cs_filiere) == 619
-    assert all("- Diplôme : CS " in lire(v2i, id=i) for i in v2i.cs_filiere)
+    # M6c (Matteo 15720, 18/11, mesuré sur 0cf2d76283bc) : 619 -> 1 061, les CS entrent aussi par leur intitulé Parcoursup ;
+    # une fiche reliée à un diplôme CS le dit, une fiche entrée par l'intitulé seul n'a pas de ligne Diplôme inventée.
+    assert len(v2i.cs_filiere) == 1061
+    from src.base_c.outils import TYPES_CALCULES
+    lies = {i for (i,) in v2i.base.con.execute(f"SELECT f.id FROM formation f WHERE {TYPES_CALCULES['cs']}")}
+    assert lies < set(v2i.cs_filiere)
+    assert all("- Diplôme : CS " in lire(v2i, id=i) for i in lies)
+    assert all("- Diplôme :" not in lire(v2i, id=i) for i in set(v2i.cs_filiere) - lies)
     assert "- Diplôme :" not in lire(v2i, id="psup:10118", detail=True)
 
 
@@ -104,7 +110,7 @@ def test_m1_levier_et_v2h(v2i, v2h, levier):
 
 # ── M2 (B26) : type calculé « cs », v2i seulement ─────────────────────────────────────────
 def test_m2_type_cs_filtre_toutes_les_fiches(v2i):
-    assert _compte(chercher(v2i, types=["cs"], limite=1)) == len(v2i.cs_filiere) == 619   # train 1 (test_m1)
+    assert _compte(chercher(v2i, types=["cs"], limite=1)) == len(v2i.cs_filiere) == 1061  # M6c (test_m1)
     assert _compte(chercher(v2i, types=["cs"], filieres=["Cybersécurité"], limite=1)) == 50
     t = chercher(v2i, types=["cs"], intitule_contient="services numériques aux organisations", limite=50)
     assert _compte(t) == 37 and all(i in v2i.cs_filiere for i in _ids(t))
@@ -113,7 +119,7 @@ def test_m2_type_cs_filtre_toutes_les_fiches(v2i):
 
 
 def test_m2_lister_valeurs(v2i):
-    assert "cs (619)" in v2i.executer("lister_valeurs", {"champ": "type"}).texte   # train 1 (test_m1)
+    assert "cs (1061)" in v2i.executer("lister_valeurs", {"champ": "type"}).texte  # M6c (test_m1)
     t = v2i.executer("lister_valeurs", {"champ": "filiere", "types": ["cs"]}).texte
     # Base P2 (7bcdbbe0b031, 29/10, B246) : 24 filières de CS ; les deux de B16 gardent leurs comptes.
     assert "Cybersécurité (50)" in t and f"{SNO} (37)" in t and len(re.findall(r" \(\d+\)", t)) == 24

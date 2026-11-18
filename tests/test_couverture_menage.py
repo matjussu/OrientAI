@@ -193,7 +193,7 @@ def _valeurs_type(x) -> dict[str, int]:
 
 def test_c5_lister_valeurs_type_v2i(v2i):
     v = _valeurs_type(v2i)
-    assert set(v) == set(get_args(o.TypeFormationCs)) and v["cs"] == 619      # Base P2 (7bcdbbe0b031, 29/10, B246) : CS du lot L4 en plus ; Train 1 (catalogue 2026, base ed20697b9429, mesuré le 17/11 contre la base v2t, écart nommé par session_catalogue_2026.ids.json) : 568 -> 619 (54 sorties, 105 neuves)
+    assert set(v) == set(get_args(o.TypeFormationCs)) and v["cs"] == 1061     # M6c (Matteo 15720, 18/11, mesuré sur 0cf2d76283bc) : 619 -> 1 061, les CS entrent aussi par leur intitulé Parcoursup. Base P2 (7bcdbbe0b031, 29/10, B246) : CS du lot L4 en plus ; Train 1 (catalogue 2026, base ed20697b9429, mesuré le 17/11 contre la base v2t, écart nommé par session_catalogue_2026.ids.json) : 568 -> 619 (54 sorties, 105 neuves)
 
 
 def test_c5_lister_valeurs_type_v2h(v2h):

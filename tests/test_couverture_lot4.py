@@ -116,9 +116,10 @@ def test_table_relue_11824_et_decisions_11821():
 
 @SANS_BASE
 def test_table_extraite_a_jour():
-    # Train P2 : les lignes B225 viennent de docs/couverture/p2/b225_ecrire_table.py, pas de ce script.
+    # Train P2 : les lignes B225 viennent de docs/couverture/p2/b225_ecrire_table.py, pas de ce script ; M6c (18/11) : de
+    # docs/catalogue/revue/relecture-prod/mesures/M6c_ecrire_table.py.
     assert [{k: str(v) for k, v in x.items()} for x in c4.construire(BASE)] == [
-        x for x in _lire("correspondance_for_lot4.csv") if not x["note"].startswith("B225")]
+        x for x in _lire("correspondance_for_lot4.csv") if not x["note"].startswith(("B225", "M6c"))]
 
 
 def test_elements_fl_ne_coupent_pas_un_parcours_a_virgules():
