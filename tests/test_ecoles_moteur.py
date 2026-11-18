@@ -67,6 +67,11 @@ def test_bloc_licence_a_part_et_liste_intacte(outils, monkeypatch):
     types = {i: (v.get("ecole_rncp_type") or (None, None))[1] for i, v in outils.ecole_val.items()}
     portes = {i: x["porte"] for i, x in outils.ecoles.items()}
     assert S.bloc(avant, apres, types, portes) == []
+    assert "psup:26156" in apres.split(S.TETE_BLOC_LICENCE)[1]        # le bachelor de l'ESSEC, dans le bloc (cas D4)
+    # Témoin d'absence de la conception : une licence de maths à Clermont-Ferrand n'appelle aucun bloc.
+    maths = jouer(outils, "chercher_formations", {"types": ["licence"], "communes": ["Clermont-Ferrand"],
+                                                  "intitule_contient": "mathématiques"}).texte
+    assert S.TETE_BLOC_LICENCE not in maths
 
 
 @avec_base

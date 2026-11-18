@@ -7,7 +7,7 @@ Deux sources seulement, déjà dans le lot :
   banque, et la phrase de renvoi pour les épreuves et les dates ;
 - la table des places relue (`data/reference/v3b_places_2026.csv`).
 
-Où vivent les fiches : dans la BASE, un nœud `concours:<clé>` par banque (type `concours`), ses noms de recherche en
+Où vivent les fiches : dans la BASE, un nœud `concours:<clé>` par banque (type `etape`, nature `concours_commun`), ses noms de recherche en
 `identifiant` (`alias_recherche_concours`). Pas dans le corpus de `chercher_connaissance` : ce corpus n'admet que des
 extraits mot pour mot de pages officielles, ou des documents de Clairière sans chiffre public (`connaissance.py`, l. 58
 à 61), et le changer change `corpus_sha` et oblige à recalculer l'index sémantique (appel d'embedding payant). C3 les
@@ -121,10 +121,14 @@ def alias(f: dict) -> list[str]:
 
 def lignes_sqlite(fiches: list[dict]) -> tuple[list[dict], list[dict]]:
     """Nœuds et identifiants à écrire (base de travail, puis base_etape_c au branchement)."""
-    noeuds = [{"noeud_id": f["id"], "type_noeud": "concours", "libelle": f["nom"], "type_formation": None,
+    # Type `etape` (schéma de `src/base_c/__init__.py` : `type_noeud` fermé, pas de « concours ») : le type des concours
+    # de recrutement déjà en base (CAPES, CRPE, `{"nature": "concours"}`, mesure du 18/11 sur la base servie). Sans lien
+    # ni `type_formation`, les lecteurs d'étapes du moteur ne les prennent pas (`metiers.py` l. 224, `etape_lue`).
+    noeuds = [{"noeud_id": f["id"], "type_noeud": "etape", "libelle": f["nom"], "type_formation": None,
                "formation_id": None, "cree_par_regle": "V3B_CONCOURS",
-               "attributs_json": json.dumps({k: f[k] for k in ("nom", "ecoles", "places", "portes", "non_comptees",
-                                                               "phrase", "source")}, ensure_ascii=False, sort_keys=True)}
+               "attributs_json": json.dumps({"nature": "concours_commun",
+                                             **{k: f[k] for k in ("nom", "ecoles", "places", "portes", "non_comptees",
+                                                                  "phrase", "source")}}, ensure_ascii=False, sort_keys=True)}
               for f in fiches]
     ids = [{"noeud_id": f["id"], "systeme": "alias_recherche_concours", "valeur": a, "source_id": "mesr_places_concours_2026"}
            for f in fiches for a in alias(f)]

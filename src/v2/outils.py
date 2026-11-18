@@ -1488,7 +1488,9 @@ class Outils:
         from src.v2 import ecoles as ec
         commun = {"communes": kw["communes"], "pres_de": kw["pres_de"]}
         r = ec.bloc_ecoles(self, r, p, commun)
-        if p.types and "licence" in p.types:
+        # D4 aussi quand l'élève écrit « licence » sans filtre de types (C5 : « licence économie gestion Cergy »).
+        if (p.types and "licence" in p.types) or (not p.types and p.intitule_contient
+                                                  and re.search(r"(?i)\blicences?\b", p.intitule_contient)):
             r = ec.bloc_d4(self, r, p, commun, "licence")
         return r
 
