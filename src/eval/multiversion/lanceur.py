@@ -40,11 +40,14 @@ BANCS = {
     # Banc réel « supérieur, avant » (ordre 2026-11-16-1340, go Matteo 15549) : les 30 questions figées du banc à sec
     # (commit dc15f261), écrites par docs/couverture/carte_v0/banc_reel/ecrire_banc.py.
     "superieur_avant": REPO / "docs/couverture/carte_v0/banc_reel/banc_superieur_avant.json",
+    # V3b couche 1 (ordre 2026-11-16-1340, D9 option A, Matteo 15709) : 10 questions figées avant la construction
+    # (commit 2ade1071), jouées avant puis après ; lecture humaine, aucun juge.
+    "v3b_couche1": REPO / "docs/catalogue/v3b/banc/banc_couche1.json",
 }
 # sha256 fixés au protocole (section 3) : un banc modifié n'est pas le même instrument.
 BANCS_SHA = {"vertical": "f467374be3d7", "lot0": "5b268bf34d91", "gatef": "5c78dc6e9001", "g6": "8fd481c6aeca",
              "g5": "478edc71a643", "lot_v2": "a1efb73e2b55", "mesure_fin": "2a0b2f59daca",
-             "superieur_avant": "2367a55410da"}
+             "superieur_avant": "2367a55410da", "v3b_couche1": "7045f4463223"}
 RESULTATS = REPO / "results/multiversion"
 PLAFONDS_USD = {"openai": 9.5, "mistral": 8.0}  # protocole v0.3, plafond OpenAI date du 25/09 12h04
 
