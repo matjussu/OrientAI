@@ -96,6 +96,7 @@ SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", 
              "prepa_generique_partout",   # M10d (relecture de la prod) : src/v2/prepas.py
              "prepa_eco_phrase_avant",    # R7 (contre-relecture de la PR A, 18/11) : src/v2/prepas.py
              "metiers_r8_avant",          # R8 (contre-relecture de la PR A, 18/11) : src/v2/metiers.py
+             "metiers_entete_sans_type",  # contrôle ciblé de la PR A (18/11) : src/v2/metiers.py
              "diplomes_au_pluriel", "dcg_mention_ignoree", "perimetre_fige", "perimetre_sans_droit",
              "perimetre_sans_rattaches",
              # Vague métiers (ordre 2026-11-16-2350) : la table des noms d'avant (reliés seuls) ; outil sans les textes.

@@ -492,6 +492,11 @@ def _meta(con, metiers: list[tuple[str, str]], sens: bool, sources: dict[str, se
 # déjà le type (« diplôme d'État d'infirmier », « BTS diététique et nutrition »).
 NIVEAUX_SANTE = ("diplome_etat", "certificat_capacite", "dts", "bts")
 # Lot 4 : niveaux dont le libellé du noeud porte déjà le diplôme (« BTS ... », « BUT ... parcours ... »).
+# Contrôle ciblé de la PR A (18/11) : types dont le libellé de nœud est la mention seule (« Droit », « Actuariat »).
+# Mesure du 18/11 sur la base du train 1 (0cf2d76283bc), nœuds qui ont des métiers ou des étapes : licence 54 et master
+# 198 libellés sans leur type ; tous les autres types en portent un (« BTS ... », « DN MADE ... », « Doctorat en ... »)
+# ou n'en ont pas de lisible (titre_pro : « assistant de direction (Pigier) »).
+TYPE_DEVANT_LA_MENTION = {"licence": "Licence", "master": "Master"}
 NIVEAUX_DIPLOMES = (*NIVEAUX_SANTE, "but", "cs", "dcg", "licence_pro")  # B16 : le libellé d'un CS dit déjà son type (« CS cybersécurité ») ;
 # lot 1 éco-gestion : celui du DCG aussi (« diplôme de comptabilité et de gestion »)
 
@@ -1591,9 +1596,13 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
             continue
         # R8 (contre-relecture de la PR A, 18/11) : le code de type sortait tel quel, « Titre_pro assistant de direction
         # (Pigier) » pour une formation d'école spécialisée (G7 N2, psup_app:48690), « Dejeps DEJEPS spécialité ... ».
-        # Le libellé du nœud suffit. Levier `metiers_r8_avant`.
+        # Le libellé du nœud suffit, sauf pour les licences et les masters dont le nœud porte la mention nue (contrôle
+        # ciblé du 18/11 : « Licence Droit : » devenu « Droit : »). Leviers `metiers_r8_avant` et
+        # `metiers_entete_sans_type` (la régression du contrôle ciblé).
         lignes.append(f"{lib[:1].upper()}{lib[1:]}{_ce_qu_est(con, men)} :" if typ in NIVEAUX_DIPLOMES
                       else f"{typ.capitalize()} {lib} :" if _sabotage() == "metiers_r8_avant"
+                      else f"{TYPE_DEVANT_LA_MENTION[typ]} {lib} :"
+                      if typ in TYPE_DEVANT_LA_MENTION and _sabotage() != "metiers_entete_sans_type"
                       else f"{lib[:1].upper()}{lib[1:]} :")
         acces = _acces_cs(men)
         if acces:

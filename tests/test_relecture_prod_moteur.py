@@ -597,3 +597,35 @@ def test_r8_metiers_sans_code_ni_suites_de_memoire(o, sabote):
 def test_r8_levier_rougit(o, sabote):
     sabote("metiers_r8_avant")
     assert not _temoin_r8(o)
+
+
+# Contrôle ciblé du 18/11 (apres2-controle.md, point 1) : R8 avait retiré « Licence » et « Master » des en-têtes.
+def _temoin_entete_type(o) -> bool:
+    licence = o.executer("metiers", {"id": "psup:28436"}).texte
+    master = o.executer("metiers", {"mention": "master Actuariat"}).texte
+    return ("\nLicence Droit :" in licence and "\nDroit :" not in licence
+            and "\nMaster Actuariat :" in master and "\nActuariat :" not in master and _temoin_r8(o))
+
+
+def test_r8_entete_garde_licence_et_master(o, sabote):
+    assert _temoin_entete_type(o)
+
+
+def test_r8_entete_levier_rougit(o, sabote):
+    sabote("metiers_entete_sans_type")
+    assert not _temoin_entete_type(o)
+
+
+# Contrôle ciblé du 18/11 (effet de bord de R5) : la ville nommée passait devant le type nommé.
+def _temoin_type_avant_ville(o) -> bool:
+    t = o.executer("trouver_formation", {"texte": "Master INFORMATION, COMMUNICATION à Dijon"}).texte
+    return "[mm:1202858E7LBY]" in t and "[psup:13056]" not in t and "[psup:3243]" not in t
+
+
+def test_r5_type_nomme_avant_la_ville(o, sabote):
+    assert _temoin_type_avant_ville(o)
+
+
+def test_r5_type_nomme_levier_rougit(o, sabote):
+    sabote("type_du_texte_apres_commune")
+    assert not _temoin_type_avant_ville(o)

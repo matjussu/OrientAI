@@ -182,7 +182,8 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "dauphine_avant", "jargon_moteur_avant",
              # Contre-relecture de la PR A (18/11), retouches R1 à R10.
              "homonyme_par_liste", "alternance_phrase_pr_a", "las_a_mi_chemin", "comparer_a_mi_chemin",
-             "commune_du_texte_ignoree", "cout_borne_scolarite_seule", "pluriel_sur_un", "dauphine_r7_avant")
+             "commune_du_texte_ignoree", "cout_borne_scolarite_seule", "pluriel_sur_un", "dauphine_r7_avant",
+             "type_du_texte_apres_commune")
 # R2 (contre-relecture de la PR A, 18/11) : la définition unique de la ligne « Existe en alternance » d'une fiche
 # Parcoursup, que la valeur soit disponible ou non (`Outils._ligne_alternance`).
 DEFINITION_ALTERNANCE_PSUP = ("Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, "
@@ -2587,8 +2588,17 @@ class Outils:
         def hors_commune(f: dict) -> bool:
             c = normaliser(f.get("commune") or "").split()
             return not (c and set(c) <= mots_demandes)
+        # Contrôle ciblé du 18/11 (effet de bord de R5) : « Master INFORMATION, COMMUNICATION à Dijon » rendait, à score
+        # égal, une licence et un BUT de Dijon avant les masters des autres villes. Un type nommé par le texte (« master »,
+        # « bts ») départage avant la commune. Levier `type_du_texte_apres_commune`.
+        if not hasattr(self, "_types_index"):
+            self._types_index = {f["type"] for f in self.index if f.get("type")}
+        nommes = [m for m in mots_demandes if m in self._types_index]
+        types_du_texte = (set(bc._deplier_types(self.base, nommes))
+                          if nommes and sabotage() != "type_du_texte_apres_commune" else set())
         cands.sort(key=lambda x: (-x[0], apres and x[1]["id"] in par_enrichi,
                                   exact and not set(x[1]["intitule_norm"].split()) <= mots_demandes,
+                                  bool(types_du_texte) and x[1]["type"] not in types_du_texte,
                                   par_commune and hors_commune(x[1]), x[3], x[1]["id"]))
         groupe = sum(1 for c in cands if cands and c[0] == cands[0][0])
         n = groupe if CANDIDATS < groupe <= GROUPE_MAX and sabotage() != "ex_aequo_coupes" else CANDIDATS
