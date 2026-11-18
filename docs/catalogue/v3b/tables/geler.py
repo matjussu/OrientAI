@@ -99,6 +99,10 @@ def main() -> None:
     # ── InserSup : une entrée par couple retenu ──
     brut = json.loads(INSERSUP.read_bytes())
     voulus = {(r["insersup_uai"], r["insersup_diplome"]) for r in rat.values() if r["insersup_uai"]}
+    # Entrées en cours d'études (table relue des 144, demande de Jarvis du 18/11).
+    with open(REF / "v3b_insersup_n3.csv", encoding="utf-8") as f:
+        voulus |= {(r["insersup_uai"], r["insersup_diplome"]) for r in csv.DictReader(f, delimiter=";")
+                   if r["insersup_uai"]}
     ins = {}
     for (u, d) in sorted(voulus):
         lignes = [r for r in brut if r["etablissement"] == u and r["diplome"] == d]
@@ -131,7 +135,8 @@ def main() -> None:
             e["salaire_median_12"] = {"valeur": val, "promo": promo}
         ins[f"{u}|{d}"] = e
     (REF / "v3b_insersup.json").write_text(json.dumps(
-        {"entrees": {"insersup": sha(INSERSUP), "v3b_rattachements": sha(REF / "v3b_rattachements.csv")},
+        {"entrees": {"insersup": sha(INSERSUP), "v3b_rattachements": sha(REF / "v3b_rattachements.csv"),
+                     "v3b_insersup_n3": sha(REF / "v3b_insersup_n3.csv")},
          "dernier_millesime_non_salaries": DERNIERE_BASE_NON_SALARIES, "couples": ins},
         ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

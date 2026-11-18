@@ -44,11 +44,19 @@ SOURCES = [
      "collecte": "2026-11-17", "sha256": None, "lignes": None, "niveau": "etat", "licence_statut": "ouverte",
      "licence_etablie": 1, "licence_motif": "même jeu que la source rncp_export_2026_10 de la base"},
     {"source_id": S_PLACES, "libelle": "Ministère de l'Enseignement supérieur, nombre de places offertes au titre de la "
-     "session de concours 2026 par les établissements techniques privés et consulaires (PDF de février 2026)",
-     "url": "https://www.enseignementsup-recherche.gouv.fr", "licence": "etalab-2.0 (pied du site, supposé)",
-     "collecte": "2026-11-17", "sha256": None, "lignes": None, "niveau": "etat", "licence_statut": "non_etablie",
-     "licence_etablie": 0, "licence_motif": "aucune mention dans le PDF ; le site dit etalab-2.0 sauf mention contraire "
-     "(lu le 17/11) ; non vérifié pour ce fichier (CONCEPTION, section 8)"},
+     "session de concours 2026 par les établissements techniques privés et consulaires (PDF du 20/02/2026)",
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-02/nombre-de-places-aux-concours-"
+            "2026-offertes-par-les-tablissements-d-enseignement-sup-rieures-techniques-priv-es-et-consulaires-2026--"
+            "39467.pdf",
+     "licence": "etalab-2.0", "collecte": "2026-11-17",
+     "sha256": "0a542fe190aa177ccb9118130b18da96d9a0a99f787c051d4af484ff9b509dde", "lignes": None, "niveau": "etat",
+     "licence_statut": "ouverte", "licence_etablie": 1,
+     "licence_motif": "etalab-2.0 par défaut : pied de page du site (« Sauf mention contraire, tous les contenus de ce "
+                      "site sont sous licence etalab-2.0 ») et mentions légales publiées le 01/07/2026 (« Les données "
+                      "publiques détenues ou produites par le ministère [...] sont mis à disposition par défaut selon les "
+                      "termes de la licence ouverte » ; exceptions écrites : visuels crédités, marques et logos) ; le PDF "
+                      "(texte et métadonnées) ne porte aucune mention contraire ; fichier servi par le site identique à "
+                      "la copie lue (sha256 vérifié le 18/11/2026). Même raisonnement que annexe_compat_licence_master_2026"},
     {"source_id": S_INSERSUP, "libelle": "Ministère de l'Enseignement supérieur, InserSup, diplômes visés et à grade des "
      "écoles (export du 18/11/2026)", "url": "https://data.enseignementsup-recherche.gouv.fr", "licence": "Licence ouverte",
      "collecte": "2026-11-18", "sha256": None, "lignes": None, "niveau": "etat", "licence_statut": "ouverte",
@@ -225,10 +233,10 @@ class EcolesV3b:
         return out
 
     def _devenir(self, cle: str, a: dict) -> dict | None:
-        r, v = self.t["rattachements"].get(cle), self.t["tiers"].get(cle)
-        if not r or not r["insersup_uai"] or (v and v["verdict"] == "autre_ecole"):
+        c, v = C.couple_insersup(self.t, cle), self.t["tiers"].get(cle)
+        if c is None or (v and v["verdict"] == "autre_ecole"):
             return None                       # pas de ligne relue ; ou une autre école délivre (D6)
-        e = self.t["insersup"][f"{r['insersup_uai']}|{r['insersup_diplome']}"]
+        e = self.t["insersup"][f"{c[1]}|{c[2]}"]
         if e["statut"] != "publie":
             return None
         if self.sabotage == "taux_brut_seul":

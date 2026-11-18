@@ -73,7 +73,17 @@ def tables(ref: Path = REF) -> dict:
         places[int(r["n"])].append(r)
     return {"actions": actions, "rattachements": rat, "tiers": {r["cle"]: r for r in csv_("v3b_tiers.csv")},
             "places": places, "places_ecoles": {int(r["n"]): r for r in csv_("v3b_places_ecoles.csv")},
-            "insersup": json.loads((ref / "v3b_insersup.json").read_text(encoding="utf-8"))["couples"]}
+            "insersup": json.loads((ref / "v3b_insersup.json").read_text(encoding="utf-8"))["couples"],
+            "insersup_n3": {r["cle"]: r for r in csv_("v3b_insersup_n3.csv")}}
+
+
+def couple_insersup(t: dict, cle: str) -> tuple[str, str, str] | None:
+    """(UAI du lieu, UAI InserSup, code) relus pour une clé : table des 198 ou table des 144 entrées en cours
+    d'études ; None sans ligne relue."""
+    r = t["rattachements"].get(cle) or t["insersup_n3"].get(cle)
+    if not r or not r["insersup_uai"]:
+        return None
+    return r["uai"], r["insersup_uai"], r["insersup_diplome"]
 
 
 def fiches(con: sqlite3.Connection) -> dict[str, dict]:
@@ -254,7 +264,7 @@ def t_emploi(con, t, fs) -> list[str]:
             continue
         d = json.loads(txt)
         cle = _txt(f, "ecole_cle")
-        r, v = t["rattachements"].get(cle or ""), t["tiers"].get(cle or "")
+        c, v = couple_insersup(t, cle or ""), t["tiers"].get(cle or "")
         parts = [d.get("part_emploi_sal_fr"), d.get("part_poursuite"), d.get("part_autre")]
         if None in parts or abs(sum(parts) - 100) > 0.5:
             out.append(f"{id_} : les trois parts ne font pas 100 ({parts})")
@@ -262,9 +272,9 @@ def t_emploi(con, t, fs) -> list[str]:
             out.append(f"{id_} : taux brut exposé")
         if d.get("taux_non_salarie") is not None and max(d.get("promo") or ["9999"]) > DERNIERE_PROMO_NON_SALARIES:
             out.append(f"{id_} : taux non salarié pour une promotion sans base des non-salariés")
-        if r is None or (d.get("uai"), d.get("diplome")) != (r["insersup_uai"], r["insersup_diplome"]):
-            out.append(f"{id_} : couple InserSup hors de la table relue")
-        elif d.get("uai") != r["uai"] and d.get("mention") != MENTION_TOUS_CAMPUS:
+        if c is None or (d.get("uai"), d.get("diplome")) != (c[1], c[2]):
+            out.append(f"{id_} : couple InserSup hors des tables relues")
+        elif d.get("uai") != c[0] and d.get("mention") != MENTION_TOUS_CAMPUS:
             out.append(f"{id_} : chiffres d'un autre UAI que le lieu sans « {MENTION_TOUS_CAMPUS} » (B523)")
         if v is not None and v["verdict"] == "autre_ecole":
             out.append(f"{id_} : emploi d'une autre école affiché sur un lieu partenaire (D6)")
