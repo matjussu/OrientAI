@@ -28,7 +28,7 @@ from src.base_c import SANS_SESSION, montre_au_modele
 
 SABOTAGES = ("fiches_appel_modele", "fiche_chiffre_invente", "fiches_sans_validation", "fiches_fichier_hors_image",
              "fiches_c5_modifie_existant", "fiches_insertion_nationale", "selon_absent_panneau", "raison_univ_pour_sise",
-             "raison_univ_pour_ecole", "selon_ecole_absent")
+             "raison_univ_pour_ecole", "selon_ecole_absent", "consigne_au_panneau")
 MAX_IDS = 50
 FORMAT_ID = re.compile(r"^(psup|psup_app|mm|univ):[A-Za-z0-9]{1,24}$")
 # Lot Dauphine, F1 (CONCEPTION-F1.md, section 2) : une fiche née d'un site n'a aucune rubrique nationale. Ses chiffres
@@ -40,8 +40,8 @@ RAISON_SISE = ("non publié dans les jeux nationaux : formation recensée par le
                "MonMaster")
 # V3b couche 1, C4 : une fiche neuve d'école (nature « ecole ») n'est ni propre à une université ni recensée par SISE ;
 # elle vient de l'Onisep et du RNCP. Levier `raison_univ_pour_ecole` : la raison des sites d'université.
-RAISON_ECOLE = ("non publié dans les jeux nationaux : formation d'école décrite par l'Onisep et le RNCP, hors Parcoursup "
-                "et MonMaster")
+RAISON_ECOLE = ("non publié dans les données nationales : formation d'école décrite par l'Onisep et le RNCP, hors "
+                "Parcoursup et MonMaster")      # jamais « jeu » (règle de Jarvis du 18/11, T-JARGON)
 # Ordre d'affichage du bloc `selon_universite` (champs du site, src/collect/sites_universite.CHAMPS_SITE).
 ORDRE_SITE = ("site_capacite", "site_programme_ue", "site_prerequis", "site_candidature", "site_regime", "site_alternance",
               "site_langue", "site_ects", "site_stage", "site_metiers", "site_metiers_onisep")
@@ -323,7 +323,16 @@ def selon_ecole(con: sqlite3.Connection, id_: str, espace: str) -> dict | None:
                                     {"formation": {"id": id_, "espace": espace}, "valeurs": valeurs})
     sids = sorted({r[0] for r in con.execute("SELECT DISTINCT source_id FROM valeur WHERE id = ? AND champ LIKE "
                                              "'ecole\\_%' ESCAPE '\\' AND source_id IS NOT NULL", (id_,))})
-    return {"lignes": [l[2:] if l.startswith("- ") else l for l in lignes],
+    # D2 : la date du visa et le mot officiel sont réservés au modèle (« à ne donner que si l'élève le demande ») ; le
+    # panneau, que l'élève lit, ne reçoit pas cette partie ni la consigne. Levier `consigne_au_panneau`.
+    from src.collect.controles_v3b import MARQUE_DEMANDE
+
+    def pour_eleve(l: str) -> str:
+        l = l[2:] if l.startswith("- ") else l
+        if _sabotage() != "consigne_au_panneau" and MARQUE_DEMANDE in l:
+            l = l[:l.index("Mot officiel et date")].rstrip() if "Mot officiel et date" in l else l
+        return l
+    return {"lignes": [pour_eleve(l) for l in lignes],
             "sources": [forme.source(con, s) for s in sids]}
 
 

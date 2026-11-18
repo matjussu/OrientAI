@@ -87,3 +87,21 @@ def test_trame_formations_bloc_ecole(con, monkeypatch):
     neuve = _une(con, "SELECT id FROM formation WHERE id LIKE 'univ:e%' ORDER BY id")
     trame = forme.formations({"designees": [neuve, "psup:26156"]}, con)
     assert [b["plateforme"] for b in trame["blocs"]] == ["parcoursup", "ecole"]
+
+
+@avec_base
+def test_panneau_sans_consigne_du_modele_ni_jargon(con, monkeypatch):
+    """D2 : la date du visa et « à ne donner que si l'élève le demande » ne vont pas au panneau ; aucun mot de notre
+    collecte (T-JARGON : « jeu ») dans une raison ou une ligne du panneau. Levier `consigne_au_panneau`."""
+    from src.collect import jargon
+    from src.collect.controles_v3b import MARQUE_DEMANDE
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
+    ids = [r[0] for r in con.execute("SELECT id FROM valeur WHERE champ = 'ecole_valeur_diplome' ORDER BY id LIMIT 20")]
+    fs = F.lire(con, ids)["fiches"]
+    lignes = [l for f in fs for l in f["selon_ecole"]["lignes"]]
+    raisons = [a["raison"] for f in fs for a in f["absences"] if a["raison"]]
+    assert len(fs) == 20 and not [l for l in lignes if MARQUE_DEMANDE in l or "Mot officiel" in l]
+    assert [t for t in lignes + raisons if jargon.mots_internes(t)] == []
+    assert any(l.startswith("Ce que vaut le diplôme") for l in lignes)
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", "consigne_au_panneau")
+    assert any(MARQUE_DEMANDE in l for f in F.lire(con, ids)["fiches"] for l in f["selon_ecole"]["lignes"])
