@@ -118,6 +118,11 @@ def main() -> None:
                     g = top[0]
                     prop = {"portee": portee, "uai": g["uai"], "diplome": g["diplome"], "libelle": g["libelle"],
                             "regle": "pge" if g["pge"] else "sigle" if g["sigle"] else "titre",
+                            "preuve_ecole": [n for n, ok in (("même UAI", g["meme_uai"]),
+                                                             ("UAI d'un certificateur RNCP", g["uai_certificateur"]),
+                                                             ("nom de l'école dans la ligne", ecole & (mots(g["libelle"]) | mots(g["uo_lib"]))),
+                                                             ("UAI InserSup établi pour ce lieu (table des 198)",
+                                                              g["uai"] in uai_etabli[a["uai"]])) if ok],
                             "autres_codes": [x["diplome"] for x in garde if x is not g]}
                 break
         if tiers.get(a["cle"]) == "autre_ecole" and prop["portee"] != "aucune":

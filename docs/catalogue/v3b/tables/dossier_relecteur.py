@@ -45,7 +45,12 @@ def ecrire(chemin: Path, lignes: list[str]) -> None:
 
 
 def main() -> None:
-    if SORTIE.exists() and any(SORTIE.iterdir()):
+    import sys
+    # `--refaire R-03` : réécrit seulement ces fichiers R (même tirage, même numérotation), jamais REPONSES.md, les
+    # fichiers P et T ni les verdicts. Défaut du 18/11 : les fiches candidates étaient coupées à 12 et la fiche retenue
+    # de R-03 (psup:30793) était cachée ; plus aucune coupe.
+    refaire = set(sys.argv[sys.argv.index("--refaire") + 1].split(",")) if "--refaire" in sys.argv else None
+    if refaire is None and SORTIE.exists() and any(SORTIE.iterdir()):
         raise SystemExit(f"{SORTIE} existe déjà et n'est pas vide : rien n'est écrasé")
     SORTIE.mkdir(parents=True, exist_ok=True)
     VERDICTS.mkdir(parents=True, exist_ok=True)
@@ -133,7 +138,7 @@ def main() -> None:
         lignes += [f"- {prop[x]['intitule_onisep']} ({prop[x]['rncp']})" for x in autres] or ["- aucun"]
         lignes += ["", "## Fiches Parcoursup candidates (même UAI et même niveau, ou même commune et nom d'école "
                        "proche ; base servie, catalogue Parcoursup 2026, open data 2025)", ""]
-        for c in l["candidates"][:12]:
+        for c in l["candidates"]:
             cat, od = c.get("catalogue_2026") or {}, c.get("open_data_2025") or {}
             lignes += [f"### {c['id']} ({'dans la base' if c['id'] in en_base else 'absente de la base'})",
                        f"- intitulé (base) : {c['intitule_base']} ; établissement : {c['etablissement_base']} ; UAI "
@@ -141,20 +146,22 @@ def main() -> None:
                        f"- catalogue 2026 : établissement « {cat.get('etab_nom')} » ; formation « {cat.get('nm')} »",
                        f"- open data 2025 : « {od.get('lib_comp_voe_ins')} » ; détail « {od.get('detail_forma')} » ; "
                        f"capacité {od.get('capa_fin')}", f"- fiche officielle : {c['fiche_officielle']}", ""]
-        if len(l["candidates"]) > 12:
-            lignes.append(f"(+ {len(l['candidates']) - 12} autres fiches de la commune, sans rapport de nom ; non "
-                          "listées)")
+        lignes.append(f"({len(l['candidates'])} fiches candidates, toutes listées)")
         lignes += ["", "## Lignes InserSup candidates (export du 18/11/2026, couples établissement et diplôme)", ""]
         lignes += [f"- UAI {x['uai']} ({x['uo_lib']}), code {x['diplome']} : « {x['libelle']} » ; types "
                    f"{', '.join(x['types'])} ; promotions {', '.join(x['promos'])}" for x in l["insersup"]] or ["- aucune"]
         lignes += ["", "## Question", "", "Quelles fiches Parcoursup portent ce diplôme (aucune, une, plusieurs, ou non "
                    "départagé) ? Quelle ligne InserSup (aucune ou laquelle, et sa portée) ? Preuves écrites."]
-        ecrire(SORTIE / f"R-{i:02d}.md", lignes)
+        if refaire is None or f"R-{i:02d}" in refaire:
+            ecrire(SORTIE / f"R-{i:02d}.md", lignes)
         index.append(f"- `R-{i:02d}.md`")
         v = rat[k]
         verdicts.append(f"- R-{i:02d} = {k} ({l['classe']}) : {v['statut']} {v['fiches'] or '-'} ; InserSup "
                         f"{v['insersup_portee']} {v['insersup_uai']} {v['insersup_diplome']} ; motif : {v['motif']}")
 
+    if refaire is not None:
+        print(json.dumps({"refaits": sorted(refaire)}, ensure_ascii=False))
+        return
     # ── Places ──
     with open(DEPOT / "data/reference/v3b_places_2026.csv", encoding="utf-8") as f:
         pl = list(csv.DictReader(f, delimiter=";"))

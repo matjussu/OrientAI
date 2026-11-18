@@ -25,7 +25,12 @@ TEMOINS = ["AF.133790|0352305R", "AF.18542|0451779P"]
 
 
 def main() -> None:
-    if SORTIE.exists() and any(SORTIE.iterdir()):
+    import sys
+    # `--refaire I-06,I-21` : réécrit seulement ces fichiers (même tirage, même numérotation), jamais REPONSES.md ni
+    # le fichier des verdicts. Défaut du 18/11 : la liste des candidates était coupée à 10 lignes et la ligne retenue
+    # pouvait être cachée (I-06, I-21, I-23) ; plus aucune coupe.
+    refaire = set(sys.argv[sys.argv.index("--refaire") + 1].split(",")) if "--refaire" in sys.argv else None
+    if refaire is None and SORTIE.exists() and any(SORTIE.iterdir()):
         raise SystemExit(f"{SORTIE} existe déjà et n'est pas vide : rien n'est écrasé")
     SORTIE.mkdir(parents=True, exist_ok=True)
     VERDICTS.mkdir(parents=True, exist_ok=True)
@@ -71,16 +76,19 @@ def main() -> None:
              "", "## Lignes InserSup candidates (même UAI, ou titre ou sigle commun)", ""]
         cands = sorted(x["candidates"], key=lambda c: (not c["meme_uai"], c["uai"], c["diplome"]))
         l += [f"- UAI {c['uai']} ({c['uo_lib']}), code {c['diplome']} : « {c['libelle']} » ; types {', '.join(c['types'])} ; "
-              f"promotions {', '.join(c['promos'])}" for c in cands[:10]] or ["- aucune"]
-        if len(cands) > 10:
-            l.append(f"(+ {len(cands) - 10} lignes d'autres écoles au titre « programme grande école » ou voisin, non listées)")
+              f"promotions {', '.join(c['promos'])}" for c in cands] or ["- aucune"]
+        l.append(f"({len(cands)} lignes candidates, toutes listées)")
         l += ["", "## Question", "", "Quelle ligne InserSup porte ce diplôme dans cette école (laquelle, portée) ? Ou "
               "« aucune », ou « non départagé ». Preuves écrites."]
-        (SORTIE / f"I-{i:02d}.md").write_text("\n".join(l) + "\n", encoding="utf-8")
+        if refaire is None or f"I-{i:02d}" in refaire:
+            (SORTIE / f"I-{i:02d}.md").write_text("\n".join(l) + "\n", encoding="utf-8")
         index.append(f"- `I-{i:02d}.md`")
         r = table[k]
         verdicts.append(f"- I-{i:02d} = {k}{' (TÉMOIN)' if k in TEMOINS else ''} : {r['statut']} {r['insersup_uai']} "
                         f"{r['insersup_diplome']} ; motif : {r['motif']}")
+    if refaire is not None:
+        print(json.dumps({"refaits": sorted(refaire)}, ensure_ascii=False))
+        return
     (SORTIE / "INDEX.md").write_text("\n".join(index) + "\n", encoding="utf-8")
     (VERDICTS / "VERDICTS-claudette2.md").write_text("\n".join(verdicts) + "\n", encoding="utf-8")
     print(json.dumps({"fichiers": len(ech), "dossier": str(SORTIE), "verdicts": str(VERDICTS)}, ensure_ascii=False))

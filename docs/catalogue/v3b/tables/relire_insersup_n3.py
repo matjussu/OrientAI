@@ -41,6 +41,12 @@ DECISIONS = {
     "AF.52576|0640096G": ("non_etabli", None, "la seule ligne du lieu (M000043) s'appelle « ... ESC de Pau - PGE » et le "
                           "diplôme RNCP « Diplôme supérieur en management » ; la règle « seul » les lierait ; rien d'écrit "
                           "ne dit que ce diplôme est le PGE : décision à prendre (Jarvis)"),
+    # Comparaison avec le relecteur indépendant (Jarvis, 18/11), point 3 : l'intitulé Onisep nomme un diplôme conjoint
+    # (« (ESCP - CentraleSupélec) ») que la ligne InserSup de l'ESCP ne nomme pas. Sœur cherchée dans les deux tables :
+    # ESSEC sciences des données, dont la ligne écrit « DIPLOME CONJOINT - CENTRALESUPELEC ET ESSEC », reste liée.
+    "AF.115888|0755901G": ("non_etabli", None, "l'intitulé Onisep nomme un diplôme conjoint (« ESCP - CentraleSupélec ») ; "
+                           "la ligne M000214 (« ... DE L'ESCP ») ne nomme pas le partenaire : rien d'écrit ne dit qu'elle "
+                           "couvre ce parcours"),
     "AF.22670|0754566F": ("non_etabli", None, "la ligne M000152 s'appelle « manager mode et luxe », le titre RNCP « manager "
                           "international mode et luxe » ; l'IFM a deux diplômes bac+5 ; même lecture que la ligne de places "
                           "232 (non départagée)"),
@@ -61,8 +67,7 @@ def main() -> None:
             statut, couple = p["portee"], (p["uai"], p["diplome"])
             motif = {"titre": "le libellé InserSup contient le titre RNCP", "pge": "« PGE » dans le libellé InserSup, "
                      "programme grande école au RNCP", "sigle": "le sigle du diplôme dans le libellé InserSup"}[p["regle"]]
-            motif += " ; même école : " + ("même UAI" if statut == "lieu" else "UAI d'un certificateur, nom de l'école "
-                                            "dans la ligne, ou UAI InserSup établi pour ce lieu (table des 198)")
+            motif += " ; même école : " + ", ".join(p["preuve_ecole"])
             if p["autres_codes"]:
                 motif += f" ; promotion la plus récente parmi {', '.join([p['diplome']] + p['autres_codes'])}"
         elif p["portee"] == "non_etabli":
