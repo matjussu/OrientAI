@@ -144,7 +144,8 @@ def _temoin_m7(o) -> bool:
 def test_m7_comparer_rend_l_etat_du_cout(o, sabote):
     assert _temoin_m7(o)
     t = o.executer("comparer", {"ids": ["psup:23234", "psup:50683"]}).texte    # IFSI : fourchette, pas de coût du cycle
-    assert "de 1400 euros jusqu'à 4200 euros" in _ligne(t, "- Frais de scolarité du cycle")
+    # Base de contrôle de la PR B (18/11, 614aab176ff7) : M5, un coût sans période n'est plus dit « du cycle » ; la fourchette reste citée, sur sa ligne.
+    assert "de 1400 euros jusqu'à 4200 euros" in _ligne(t, "- Frais de scolarité selon l'Onisep, période non précisée")
 
 
 def test_m7_levier_rend_sans_objet_et_rougit(o, sabote):
@@ -204,7 +205,9 @@ def _temoin_r4(o) -> bool:
     return ("- Coût : [psup_app:24981] la fiche publie : gratuit pour l'apprenti oui" in efts
             and "[psup:31214] la fiche publie : frais de scolarité de 0 à 14900 euros selon l'Onisep" in iep
             and "[psup_app:36546] pas publié sous cette forme ; sa fiche publie : candidats (vœux) 522 candidats" in deust
-            and "[psup:25011] 20747 euros (2026, S6), texte de la source : « 20747 euros en 2026 (pris en charge" in es
+            # M5 (PR B) : le montant sous condition n'est plus un chiffre du champ coût, il est cité avec sa condition.
+            and "[psup:25011] la fiche publie : montant soumis à une condition, voir le texte de la source oui (S6) ; "
+                "texte de la source : « 20747 euros en 2026 (pris en charge" in es
             and not univ.rstrip().endswith("Sources :"))
 
 
@@ -253,7 +256,9 @@ def _temoin_r2(o) -> bool:
     à Poissy (rattachement par commune perdu à la construction, PR B) ; « ni dans sa commune » était faux. psup:9555 :
     « pas dans cet établissement » redisait une absence comme un non. psup:52020, valeur non disponible : l'ancienne
     définition restait servie. « (liste dans le détail) » était écrit dans le détail même."""
-    poissy, infn, neuve = _alternance(o, "psup:10032"), _alternance(o, "psup:9555"), _alternance(o, "psup:52020")
+    # Base de contrôle de la PR B : R2 a rendu à Poissy (psup:10032) son rattachement par commune ; le témoin d'une
+    # alternance à 0 sans aucun lien devient psup:10028 (mesuré le 18/11 sur 614aab176ff7).
+    poissy, infn, neuve = _alternance(o, "psup:10028"), _alternance(o, "psup:9555"), _alternance(o, "psup:52020")
     return ("ni dans sa commune" not in poissy and "pas la preuve qu'elle n'existe pas en alternance" in poissy
             and "pas dans cet établissement" not in infn and "ne prouve pas qu'il n'en propose pas" in infn
             and "(liste plus bas)" in infn and "liste dans le détail" not in infn + poissy + neuve
@@ -267,7 +272,13 @@ def test_r2_alternance_une_definition_et_rien_d_affirme_au_dela_de_la_donnee(o, 
 def test_r2_levier_rend_les_phrases_de_la_pr_a_et_rougit(o, sabote):
     sabote("alternance_phrase_pr_a")
     assert not _temoin_r2(o)
-    assert "ni dans cet établissement ni dans sa commune" in _alternance(o, "psup:10032")
+    assert "ni dans cet établissement ni dans sa commune" in _alternance(o, "psup:10028")
+
+
+def test_r2_base_poissy_retrouve_ses_apprentissages(o):
+    """R2 (PR B) : le département sur trois caractères du jeu apprentissage est résolu ; psup:10032 (Poissy) est rattaché
+    aux BTS en apprentissage de sa commune (3 762 liens par commune de plus sur la base de contrôle du 18/11)."""
+    assert "existe en apprentissage dans d'autres établissements de la commune" in _alternance(o, "psup:10032")
 
 
 # ── M6b, M6e, M6g : ce que la ligne de liste et l'en-tête de comparer disent ─────────────────────────────────────────
@@ -328,8 +339,12 @@ def test_m20_pas_de_none_dans_l_en_tete(o, sabote):
     """8 283 fiches (masters, site d'université) n'ont pas de département : « Paris (None) »."""
     t = o.executer("lire_fiche", {"id": "mm:0900820SV72L"}).texte
     assert "(None)" not in t and "| Paris" in t
+    # Base de contrôle de la PR B : M20 remplit le département de mm:0900820SV72L ; le levier se voit sur un des 31 lieux
+    # restés sans nom de département (code qu'aucun lieu ne nomme), mm:1301043C2B68.
+    t = o.executer("lire_fiche", {"id": "mm:1301043C2B68"}).texte
+    assert "(None)" not in t
     sabote("departement_none")
-    assert "Paris (None)" in o.executer("lire_fiche", {"id": "mm:0900820SV72L"}).texte
+    assert "(None)" in o.executer("lire_fiche", {"id": "mm:1301043C2B68"}).texte
 
 
 def test_m6d_le_type_titre_pro_ne_dit_plus_titres_professionnels():
@@ -653,4 +668,6 @@ def test_m6c_les_442_entrent_aucun_non_cs():
             f"SELECT f.id FROM formation f WHERE {TYPES_CALCULES['cs']} OR {CS_PAR_INTITULE['cs']}")}
         cs = {i for (i,) in con.execute("SELECT id FROM formation WHERE intitule LIKE 'Certificat de Spécialisation%'")}
         lies = {i for (i,) in con.execute(f"SELECT f.id FROM formation f WHERE {TYPES_CALCULES['cs']}")}
-    assert dans == cs and len(cs - lies) >= 442 and len(cs) >= 1061       # tous les CS, rien d'autre
+    # Tous les CS, rien d'autre : 1 061 sur les deux bases ; entrés par l'intitulé seul : 442 sur 0cf2d76283bc, 270 sur la
+    # base de contrôle de la PR B (172 reliés par M6c).
+    assert dans == cs and len(cs) == 1061 and len(cs - lies) in (442, 270)
