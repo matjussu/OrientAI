@@ -414,3 +414,15 @@ Toutes les décisions sont tranchées.
 ## 12. Backlog ouvert
 
 B509 à B525 dans `docs/couverture/BACKLOG.md`, section « V3b, couche 1 ».
+
+## Limites connues après C3 (18/11/2026)
+
+- **Bloc des écoles et filtre de types** : le bloc « Formations d'écoles hors Parcoursup » ne sort que sur une recherche
+  sans `types`. Aucun type filtrable ne désigne une école de commerce ou d'art (énumérations de `outils.py`, lues le
+  18/11), et en créer un ajouterait des caractères au catalogue (B473). Avec `types`, seuls les blocs D4 (licence,
+  master) joignent des écoles. B535.
+- **Mots d'élève absents des sources** : « stylisme », « styliste » et « écoresponsable » ne retrouvent pas leurs fiches
+  (test d'accès « après », `acces/apres/`). B530.
+- **Métiers d'une école** : `metiers` ne relie pas encore les fiches d'école (cas Q2 et Q10 du test d'accès) ; les métiers
+  liés de l'Onisep ne servent qu'à la recherche. **Suites** après une prépa ECG ou un BTS : lot « après prépa » de
+  Claudette 1 (arbitrage du 18/11).

@@ -37,7 +37,8 @@ import sqlite3
 import sys
 from pathlib import Path
 
-MOTIF_ID = re.compile(r"(?:psup|psup_app|mm):[0-9A-Z]+")
+# V3b (C5, 18/11) : fiches d'école `univ:e…` (et les autres `univ:`) et fiches de concours `concours:<clé>`.
+MOTIF_ID = re.compile(r"(?:psup|psup_app|mm):[0-9A-Z]+|univ:[0-9a-z]+|concours:[a-z_]+")
 VOIES_SCIENTIFIQUES = re.compile(r"étoilées|MP\*|X-ENS|Mines-Ponts|voies scientifiques")
 NOTE_NON_COUVERT = "que par des formations rattachées à un domaine couvert"
 

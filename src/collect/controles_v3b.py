@@ -356,7 +356,7 @@ def t_concours(con, t, fs, cles: set | None = None) -> list[str]:
     table = [x for lignes in t["places"].values() for x in lignes]
     attendu = {f["id"]: f for f in K.construire(table, sabotage="")}
     try:
-        lus = {i: json.loads(a) for i, a in con.execute("SELECT noeud_id, attributs_json FROM noeud WHERE type_noeud = 'concours'")}
+        lus = {i: json.loads(a) for i, a in con.execute("SELECT noeud_id, attributs_json FROM noeud WHERE noeud_id LIKE 'concours:%'")}
     except sqlite3.OperationalError:
         lus = {}
     out = []

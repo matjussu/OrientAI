@@ -41,7 +41,10 @@ def _sab() -> str | None:
 
 
 def _plat(s: str) -> str:
-    return re.sub(r"\s+", " ", unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()).strip()
+    """Minuscules, sans accents, apostrophes en espaces (C5 du 18/11 : « Banque d'épreuves EGC » contre « banque d
+    épreuves egc »)."""
+    s = re.sub(r"['’]", " ", s or "")
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()).strip()
 
 
 # ── Chargement ────────────────────────────────────────────────────────────────────────────────
@@ -61,7 +64,7 @@ def charger(o, con) -> None:
         o.ecole_val.setdefault(fid, {})[champ] = (num, txt)
     o.concours, o.concours_alias = {}, {}
     try:
-        for i, a in con.execute("SELECT noeud_id, attributs_json FROM noeud WHERE type_noeud = 'concours'"):
+        for i, a in con.execute("SELECT noeud_id, attributs_json FROM noeud WHERE noeud_id LIKE 'concours:%'"):
             o.concours[i] = json.loads(a)
         for i, v in con.execute("SELECT noeud_id, valeur FROM identifiant WHERE systeme = 'alias_recherche_concours'"):
             o.concours_alias.setdefault(i, []).append(_plat(v))
@@ -89,7 +92,7 @@ def _garde(o, fid: str, *, ts, statut, communes, departements, regions, pres_de,
     f = o.par_id.get(fid)
     if f is None:
         return False
-    if ts and not o._garde_intitule(fid, ts, enrichi=True):
+    if ts and not (o._garde_intitule(fid, ts, enrichi=True) or _mots_couvrent(f, ts)):
         return False
     if statut and info.get("statut") and _plat(info["statut"]) != _plat({"prive": "Privé", "public": "Public"}[statut]):
         return False
@@ -111,6 +114,14 @@ def _garde(o, fid: str, *, ts, statut, communes, departements, regions, pres_de,
             if not d or min(d) > pres_de["rayon_km"]:
                 return False
     return True
+
+
+def _mots_couvrent(f: dict, ts) -> bool:
+    """Repli de C5 (18/11) : « école de commerce à Bordeaux » ne rendait aucune fiche d'école ; le filtre d'intitulé ne
+    lit pas le libellé de type (« École de commerce, admission après une prépa »), qui est dans les mots indexés
+    (`mots_enrichis`). Chaque terme doit commencer un mot de la fiche, par l'une de ses formes."""
+    mots = f.get("mots_enrichis") or f.get("mots") or set()
+    return all(any(all(any(m.startswith(x) for m in mots) for x in alt) for alt in terme) for terme in ts)
 
 
 def _ligne(o, fid: str) -> str:
@@ -172,6 +183,14 @@ def bloc_d4(o, r, p, commun: dict, niveau: str):
     grades = GRADE_LICENCE if niveau == "licence" else GRADE_MASTER
     sans_grade = _sab() == "bloc_sans_grade"
     filt = _filtres(o, p, commun)
+    # Une école ne porte pas le nom d'une mention (« économie gestion ») : quand la recherche rend des formations
+    # nationales, le bloc garde les écoles du MÊME DOMAINE qu'elles (formation.domaine), au lieu des mots de l'intitulé.
+    # Mesure du 18/11 (test d'intégration) : par les mots, « licence éco-gestion à Cergy » ne rendait pas l'ESSEC.
+    ids_nat = [i for i in r.ids if not i.startswith(("univ:", "concours:"))]
+    domaines_nat = {d for (d,) in o.base.con.execute(
+        f"SELECT DISTINCT domaine FROM formation WHERE id IN ({','.join('?' * len(ids_nat))})", ids_nat)} if ids_nat else set()
+    dom_de = dict(o.base.con.execute("SELECT id, domaine FROM formation WHERE id IN (SELECT id FROM valeur WHERE champ = "
+                                     "'ecole_cle')"))
     gardes = []
     for fid, v in sorted(o.ecole_val.items()):
         t = (v.get("ecole_rncp_type") or (None, ""))[1]
@@ -189,7 +208,16 @@ def bloc_d4(o, r, p, commun: dict, niveau: str):
             lieux = o.base.con.execute("SELECT code_departement, region FROM lieu WHERE id = ? AND rang = 1",
                                        (fid,)).fetchone() if f else None
             info = {"departement": lieux[0] if lieux else None, "region": lieux[1] if lieux else None}
-        if _garde(o, fid, info=info, **filt):
+        # Le domaine de la fiche est celui de la formation, fiche Parcoursup enrichie comprise (C5 du 18/11 : le filtre
+        # `domaines` écartait l'ESSEC, dont l'info ne portait pas le domaine).
+        info = {**info, "domaine": dom_de.get(fid)}
+        # Gardée par l'intitulé (ses mots ou ses noms de recherche) OU, quand la recherche rend des formations
+        # nationales, par leur domaine : les deux, pas l'un à la place de l'autre (C5 : le MSc de HEC sortait par le
+        # titre et se perdait par le domaine).
+        par_titre = _garde(o, fid, info=info, **filt)
+        par_domaine = bool(domaines_nat) and dom_de.get(fid) in domaines_nat and _garde(o, fid, info=info,
+                                                                                         **{**filt, "ts": []})
+        if par_titre or par_domaine:
             gardes.append(fid)
     if not gardes:
         return r

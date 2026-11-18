@@ -3,7 +3,7 @@
  "categories": {
   "commerce_postbac": "f.type_libelle = 'École de commerce, recrutement post-bac'",
   "ecole_art_privee": "f.type = 'ecole_art' AND f.statut LIKE 'Privé%'",
-  "ecole_neuve": "f.espace = 'univ' AND f.identifiant_source LIKE 'onisep:%'",
+  "ecole_neuve": "f.espace = 'univ' AND f.id LIKE 'univ:e%'",
   "cpge_ecg": "f.type = 'cpge' AND f.intitule LIKE 'CPGE - ECG%'"
  },
  "temoins": {
@@ -251,5 +251,8 @@
    },
    "vise": null
   }
+ ],
+ "notes": [
+  "18/11 (C5) : catégorie `ecole_neuve` recalée sur l'identifiant construit (`univ:e` + sha1, ecoles_v3b._neuve) ; la condition d'avant la construction (`identifiant_source LIKE 'onisep:%'`) valait 0 sur la base de travail."
  ]
 }

@@ -385,7 +385,7 @@ class EcolesV3b:
         self.concours_noeuds, self.concours_ids = K.lignes_sqlite(K.construire(table, sabotage=self.sabotage or ""))
         if self.g is not None:
             for n in self.concours_noeuds:
-                self.g.ajouter_noeud(n["noeud_id"], "concours", n["libelle"], "V3B_CONCOURS",
+                self.g.ajouter_noeud(n["noeud_id"], "etape", n["libelle"], "V3B_CONCOURS",
                                      attributs=json.loads(n["attributs_json"]))
             for i in self.concours_ids:
                 self.g.ajouter_identifiant(i["noeud_id"], i["systeme"], i["valeur"], i["source_id"])
