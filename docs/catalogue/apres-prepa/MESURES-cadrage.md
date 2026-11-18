@@ -222,7 +222,7 @@ comprises » ; c'était la somme de trois sous-ensembles (334 + 273 + 12) qui ou
 - Que les règles d'agrégats et de libellés SCEI tiennent pour PC, PT, TSI, BCPST, TB, TPC : appliquées, pas relues.
 - Le nombre d'écoles de la BCE et d'Ecricome au-delà du document du ministère.
 - Le contenu de l'arrêté annuel des écoles accréditées (CTI) de 2026, et de la note SIES 2026 (PDF non lu).
-- La définition des « 608 » de l'ordre.
+- Quelle règle de rapprochement compte pour ce lot (carte v0 ou la mienne, section 4) : à décider.
 - Ce qu'un élève appellerait réellement : les 95 cas sont des appels d'outil construits à la main, pas des tours de
   modèle (aucun tour joué).
 
