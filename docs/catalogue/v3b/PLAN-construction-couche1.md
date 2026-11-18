@@ -107,3 +107,75 @@ moteur, lui, sert déjà le texte au modèle.
 B522 (vœux Parcoursup des écoles de cuisine jamais chargés : lot de base), B520 (visés sans code RNCP), les
 recouvrements avec le lot « après prépa » de Claudette 1 (chaîne ECG vers les programmes grande école : la couche 1
 fournit les fiches et les places par banque, Claudette 1 câble `suites`, arbitrage de Jarvis du 18/11).
+
+## 5. Vraie construction, empilée sur la PR B (18/11 au soir, session-resume de Jarvis)
+
+Une seule base : corrections de la PR B de Claudette 1 (#343, tête 46764645, non fusionnée) et couche 1 ensemble, relue,
+puis mise en prod en une fois sur go de Matteo. Branche `feat/v3b-couche1-c3` = 46764645 + les 40 commits de
+`feat/v3b-couche1-c2` rejoués (deux unions : `BACKLOG.md`, tuple `SABOTAGES` de `outils.py` ; `chercher_formations` sans
+conflit, diff de `outils.py` identique ligne à ligne avant et après rejeu) + le commit de branchement b97a8098.
+
+### 5.1 Branchement (b97a8098)
+
+Appel de `EcolesV3b` après `fiches_sise.construire()` et **avant** `remplir_departements` (M20). Champs, sources, sha256
+des 9 tables gelées (`controles_v3b.entrees`) et bilan au manifeste ; `controles_v3b.controler` dans les contrôles.
+Deux écarts relevés au rejeu, corrigés :
+- **M16 ne vit pas en fin de construction** : elle est appliquée à la création des lieux Parcoursup (`Constructeur`,
+  `lieu_a_verifier`). Mes fiches neuves ne l'auraient jamais vue ; le module la leur passe (même seuil de 30 km, même
+  levier `lieu_incoherent_ignore`, test à trois cas). Mes fiches enrichies sont des fiches Parcoursup : déjà couvertes.
+- **T-JARGON aurait refusé la base** : la définition de `ecole_cle` disait « clé de la table relue » (mot « table »).
+  Réécrite ; test sur les trois colonnes de texte des 12 champs `ecole_*`.
+
+### 5.2 Ce que la PR B change sur les 225 fiches enrichies
+
+Mesure du 18/11, lecture immuable : base servie (train 1, 0cf2d76283bc) contre base de contrôle de la PR B (45585a2ac032,
+code b6edb4a0) ; script `effets_pr_b.py` (scratchpad de la session). Les 225 fiches sont présentes des deux côtés.
+- **Raisons (M19, M2)** : 225 fiches sur 225 touchées, seulement dans `valeur.raison` et, pour M2, 187 fiches dont
+  `candidats_classes` et `candidats_ont_postule` passent de « page publique non relevée » à la donnée ouverte 2025 (valeur,
+  statut, source changés). « formation absente du jeu » devient « des données » (71 fiches en 2023, 55 en 2024, 32 en 2025).
+  Aucun champ `ecole_*` concerné (les miens n'existent pas dans ces bases).
+- **Sélectivité (M4)** : 32 fiches deviennent « formation sélective » (30 depuis vide, 2 depuis « non sélective »).
+- **Lieux (M16, M20)** : aucun changement ; aucune des 225 n'est dans la liste des 24 lieux à vérifier.
+- **Définitions de champ (M5, M9, M19)** : 11 champs portés par ces fiches changent de définition, dont `taux_acces` et
+  les trois `cout.*`. La retouche M19 de 46764645 (raison selon le type du champ) n'est pas dans cette base de contrôle :
+  son effet se verra à la construction.
+- **Deux coûts sur la même fiche** : 52 fiches enrichies portent déjà un coût Onisep (`cout.*`, `couts.py`, apparié par
+  intitulé) à côté du prix de la couche 1. Comparaison : 43 concordent, 6 n'ont qu'un texte ou la gratuité côté `cout`,
+  3 n'ont pas de prix côté couche 1, **0 divergent**. Pas de contradiction ; doublon d'affichage possible, à regarder à la
+  relecture de l'affichage.
+
+### 5.3 Empreintes
+
+- Catalogue d'outils servi (v2w) : **18 204 car., 2a776ce458de, inchangé** sur 46764645 et sur b97a8098 (la PR B ne
+  touche pas le catalogue) ; liste et base aussi (`tests/test_ecoles_moteur.py`).
+- `src_v2_sha` : 22014a4edbe7 (46764645) -> **49effc1838b1** (b97a8098), par `src/v2/ecoles.py` et les crochets
+  d'`outils.py`. C6 (empreintes attendues, version servie) reste après la construction et la relecture.
+
+### 5.4 Étapes (`docs/catalogue/v3b/construction/construire.sh <étape>`, une à la fois)
+
+Code figé par `git archive` du SHA poussé, sorties dans `~/projets/_orientai-ref/v3b-construction-2026-11-18/` (jamais
+dans le dépôt ni dans `data/processed`). Chaque étape lourde au premier plan, sous `flock -n`, garde mémoire 300 Mo et
+garde disque 10 Go (`garde_mem_300.sh` de Claudette 1, copié), pic par `/usr/bin/time`.
+
+| Étape | Ce qu'elle fait | Pic mémoire attendu | Durée attendue | Disque après |
+|---|---|---|---|---|
+| prep | code au SHA, bruts (liens), `data/processed` lié | - | < 10 s | ~60 Mo |
+| corpus | catalogue 2026, A, B-1, B-2 ; empreintes comparées à celles de la PR B (`f799e727`, `acdf00aa`, `a942e981`) | 2,2 Go (B-2) | ~3 min | b2.json ~0,24 Go |
+| reelle | étape C sans contrôles | 3,0 Go | ~5 min | + base ~0,44 Go |
+| blanc | étape C, levier `construction_a_blanc`, sans contrôles ; puis b2.json supprimé | 3,0 Go | ~5 min | + 0,44 Go puis - 0,24 |
+| controles | contrôles seuls, promotion, exports supprimés | 0,9 Go | ~2,5 min | ~0,9 Go au pic (exports) |
+| canonique | témoin canonique blanc contre réelle, et contrôle PR B contre réelle ; blanc supprimé | < 0,5 Go (supposé, lecture en flux) | ~2 à 4 min (supposé) | ~0,45 Go |
+
+- **Pics mesurés ailleurs, pas sur ce code** : A/B/B-2/C1/C2 relevés par Claudette 1 le 18/11 (`ctrl/apres/temps.txt` :
+  B 2,20 Go, B-2 2,25 Go, C1 3,02 Go en 299 s, C2 0,89 Go en 144 s). Le surcoût de la couche 1 (tables de quelques Mo,
+  154 fiches, 13 000 valeurs) est **supposé** négligeable, il sera relevé.
+- **Pic disque** : ~1,3 Go au plus (b2 + base réelle + base à blanc pendant l'étape `blanc`, puis exports de `controles`).
+  C: à 14 Go le 18/11 au soir : il reste au-dessus de 12,5 Go, loin du seuil de 10 Go de la garde.
+- **Durée totale** : ~18 min de calcul, en six commandes.
+- **Témoins attendus** : corpus identiques à ceux de la PR B (sinon arrêt, l'instrument diffère) ; 15 contrôles T-V3B
+  verts avec les contrôles existants ; témoin canonique « identiques hors couche 1 » contre la base à blanc ; contre la
+  base de contrôle de la PR B, seule la table `valeur` doit différer (retouche M19 de 46764645) : tout autre écart se lit
+  avant d'aller plus loin. T-DERIVE : la couche 1 n'écrit aucun `fait`, la référence de 8593b354 doit tenir sans le geste
+  `--ecrire-reference-derive` (s'il rougit, je m'arrête et je remonte).
+- **Après** : relecture de l'affichage sur cette base (`relecture_affichage/generer.py`, graine 20261124), test d'accès
+  après (C5) ; le banc reste sur go.
