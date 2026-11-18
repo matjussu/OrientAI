@@ -194,11 +194,9 @@ def main() -> None:
 # ── Messages Telegram pour Matteo (demande de Jarvis du 18/11) : 5 messages de 4 fiches, sans tableau, sans jargon,
 # sans tiret long. Places et devenir : phrases de la fiche type, par `src/eval/couverture/rendu_v3b.py` (celles que C3
 # servira). Le code RNCP et la référence au Code de l'éducation restent dans la fiche, pas dans le message.
-GLOSSAIRE = [(r"(?i)concours propre", "concours propre : concours organisé par l'école elle-même, et non par une banque "
-              "commune (le document range les voies en « Banque / Concours propre / Admission sur dossier »)"),
-             (r"\bAST\b", "AST : admission sur titres, c'est-à-dire directement en cours de cursus"),
-             (r"concours commun à plusieurs écoles", "BCE, Ecricome, Sésame, Passerelle, ACCÈS, concours EGC : concours "
-              "communs à plusieurs écoles (liste de l'annexe 1 du document du ministère)")]
+GLOSSAIRE = [(r"(?i)concours propre", "concours propre = organisé par l'école elle-même"),
+             (r"admission sur titres", "{titres}"),
+             (r"concours commun", "{communs} = concours communs à plusieurs écoles (annexe 1 du document)")]
 
 
 def _nom(f: dict) -> str:
@@ -214,34 +212,44 @@ def fiche_eleve(i: int, f: dict, v: dict) -> str:
     from src.eval.couverture import rendu_v3b as R
     t = lambda c: (v.get(c) or (None, None))[1]          # noqa: E731
     num = lambda c: (v.get(c) or (None, None))[0]        # noqa: E731
-    lignes = [f"{i}. {_nom(f)}, {f['etablissement']}, {f.get('commune') or '?'}.", R.ligne_entree(t("ecole_entree"))]
+    nom = _nom(f)
+    if nom.startswith(f["etablissement"] + " : "):
+        nom = nom[len(f["etablissement"]) + 3:]
+    nom = re.sub(r", entrée après .*$", "", nom)        # la ligne suivante dit l'entrée et la durée
+    lignes = [f"{i}. {f['etablissement']}, {f.get('commune') or '?'} : {nom}.", R.ligne_entree(t("ecole_entree"))]
     valeur = re.sub(r"\s*\(RNCP\d+\)", "", phrase_valeur(t("ecole_valeur_diplome") or ""))
     valeur = re.sub(r"\s*\(Code de l'éducation[^)]*\)", "", valeur)
     valeur = re.sub(r"^Il est ", "Le diplôme est ", valeur)                 # point g de Jarvis : phrase complète
+    # Phrase de la validation des études (D3, décidée par Matteo) raccourcie dans la revue seulement, dit en tête du
+    # message 1 ; la fiche la donne en entier (messages sous 4 000 caractères, Jarvis, 18/11).
+    valeur = re.sub(r" Pour (?:entrer en master|reprendre des études) à l'université, il faut demander une validation.*$",
+                    " (suite abrégée : validation des études).", valeur)
     dit = [valeur]
     if num("ecole_prix") is not None and num("ecole_prix_total") is not None:
-        dit.append(f"Prix : environ {euros(num('ecole_prix'))} euros par an, {euros(num('ecole_prix_total'))} euros "
-                   "pour toute la formation.")
+        dit.append(f"Prix : environ {euros(num('ecole_prix'))} euros par an ({euros(num('ecole_prix_total'))} euros en "
+                   "tout).")
     elif num("ecole_prix") is not None or (t("ecole_prix") and "entre" in t("ecole_prix")):
         dit.append("Prix : " + re.sub(r"\s*\(selon l'Onisep[^)]*\)", "", t("ecole_prix")) + ".")
     if t("ecole_delivre_par"):
         dit.append(t("ecole_delivre_par"))
     lignes.append(" ".join(x if x.endswith(".") else x + "." for x in dit if x))
     sait_pas = [] if dit[1:2] and dit[1].startswith("Prix") else ["le prix"]
-    pl = R.ligne_places(json.loads(t("ecole_places_2026")) if t("ecole_places_2026") else [])
+    pl = R.ligne_places(json.loads(t("ecole_places_2026")) if t("ecole_places_2026") else [], max_voies=4)
     if pl:
         lignes.append(pl)
     else:
         sait_pas.append("le nombre de places")
     dev = json.loads(t("ecole_devenir_12m")) if t("ecole_devenir_12m") else None
     if dev:
-        lignes.append(R.ligne_devenir(dev))
+        lignes.append(R.ligne_devenir(dev).replace(", la plus récente publiée)", ")"))   # revue : sous 4 000 caractères
     if not dev:
         sait_pas.append("ce que deviennent les diplômés")
     elif not dev.get("salaire_median_12"):
         sait_pas.append("le salaire")
-    sait_pas.append("les épreuves et les dates des concours")       # point b de Jarvis : jamais « rien »
-    lignes.append("Ce qu'elle ne sait pas : " + ", ".join(sait_pas) + ".")
+    if not pl:
+        sait_pas.append("les épreuves et les dates des concours")   # point b de Jarvis : jamais « rien »
+    if sait_pas:                    # avec des places, la ligne des places dit déjà « ni les épreuves ni les dates »
+        lignes.append("Ce qu'elle ne sait pas : " + ", ".join(sait_pas) + ".")
     return "\n".join(lignes)
 
 
@@ -249,11 +257,22 @@ def telegram(fiches: dict, valeurs: dict, ech: list[tuple[str, str]]) -> str:
     blocs = []
     for m in range(5):
         tete = (f"Revue des écoles privées, message {m + 1} sur 5. Voici ce que dit la fiche de 4 formations tirées au "
-                "hasard. Pour chacune : juste, faux, ou à reformuler ?")
+                "hasard. Pour chacune : juste, faux, ou à reformuler ?" if m == 0 else
+                f"Revue des écoles privées, message {m + 1} sur 5 (même consigne).")
+        if m == 0:
+            tete += (" Pour faire court, la phrase sur la validation des études des diplômes sans grade, que tu as "
+                     "décidée, est abrégée ici ; la fiche la dit en entier.")
         corps = [fiche_eleve(4 * m + k + 1, fiches[i], valeurs[i]) for k, (_, i) in enumerate(ech[4 * m:4 * m + 4])]
         texte = "\n\n".join(corps)
-        gl = [g for motif, g in GLOSSAIRE if re.search(motif, texte)]
-        blocs.append(tete + "\n\n" + texte + ("\n\nPour lire les voies d'entrée : " + " ; ".join(gl) + "." if gl else ""))
+        from src.eval.couverture.rendu_v3b import EXPLICATION_TITRES
+        noms = sorted({n.strip() for m in re.finditer(r"ou le concours commun ([^)]+)\)", texte)
+                       for n in m.group(1).split(",")})
+        gl = [g.replace("{titres}", EXPLICATION_TITRES.replace("admission sur titres : ", "admission sur titres = "))
+               .replace("{communs}", ", ".join(noms)) for motif, g in GLOSSAIRE if re.search(motif, texte)]
+        blocs.append(tete + "\n\n" + texte + ("\n\nLexique : " + " ; ".join(gl) + "." if gl else ""))
+    trop = [(k + 1, len(b)) for k, b in enumerate(blocs) if len(b) >= 4000]
+    if trop:
+        raise SystemExit(f"messages de 4 000 caractères ou plus (Jarvis, 18/11) : {trop}")
     texte = "\n\n=====\n\n".join(blocs)
     if re.search("[\u2013\u2014|]", texte) or "rien de l'essentiel" in texte:
         raise SystemExit("tiret long, barre ou « rien de l'essentiel » dans les messages")

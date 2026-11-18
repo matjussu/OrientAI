@@ -113,20 +113,20 @@ def epreuves(texte: str) -> list[str]:
     """Toute ligne de places chiffrées dit que Claire ne connaît ni les épreuves ni les dates (décision 4)."""
     from src.eval.couverture.rendu_v3b import EPREUVES
     return [f"places sans « {EPREUVES} » : {l[:80]}" for l in texte.splitlines()
-            if l.startswith("Places de la session 2026") and EPREUVES not in l]
+            if l.startswith("Places offertes en 2026") and EPREUVES not in l]
 
 
 def portee(texte: str, toute_ecole: bool) -> list[str]:
     """Des places données à plusieurs lieux de l'école disent qu'elles valent pour toute l'école."""
     return [f"places pour toute l'école sans le dire : {l[:80]}" for l in texte.splitlines()
-            if toute_ecole and l.startswith("Places de la session 2026") and "pour toute l'école" not in l]
+            if toute_ecole and l.startswith("Places offertes en 2026") and "pour toute l'école" not in l]
 
 
 def egalite(texte: str, avec_egalite: bool) -> list[str]:
     """Une égalité sans « dont » se dit non additionnée, jamais en portes à ajouter ni en total."""
     from src.eval.couverture.rendu_v3b import NON_ADDITIONNE
     return [f"égalité rendue en portes à additionner : {l[:80]}" for l in texte.splitlines()
-            if avec_egalite and l.startswith("Places de la session 2026") and NON_ADDITIONNE not in l
+            if avec_egalite and l.startswith("Places offertes en 2026") and NON_ADDITIONNE not in l
             and "pour les deux campus" not in l]
 
 

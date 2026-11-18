@@ -212,8 +212,10 @@ class EcolesV3b:
               "École spécialisée, diplôme visé")
         statut = "Public" if a["statut_lieu"] == "public" else "Privé"
         self.formations.append({
-            "id": id_, "espace": "univ", "identifiant_source": cle, "intitule": f"{a['intitule_onisep']}, entrée "
-            f"{ENTREE[porte]}", "etablissement": a["lieu"], "uai": a["uai"], "statut": statut,
+            # Nom de l'école d'abord (retour de Matteo 15742, décision de Jarvis du 18/11) : la ligne de recherche et la
+            # fiche commencent par l'école.
+            "id": id_, "espace": "univ", "identifiant_source": cle, "intitule": f"{a['lieu']} : {a['intitule_onisep']}, "
+            f"entrée {ENTREE[porte]}", "etablissement": a["lieu"], "uai": a["uai"], "statut": statut,
             "statut_detaille": a["statut_lieu"], "type": "autre", "type_libelle": tl, "filiere": None,
             "specialite": None, "apprentissage": 0, "selectivite": None, "domaine": dom, "domaine_regle": regle,
             "region_academique": None, "lien_officiel": a["page_onisep_formation"], "derniere_session": "-"})
@@ -270,7 +272,7 @@ class EcolesV3b:
                     continue
                 if x["nombre"]:
                     out.append({"n": n, "page": int(x["page"]), "colonne": x["porte_colonne"],
-                                "libelle": x["porte_libelle"], "nombre": int(x["nombre"])})
+                                "libelle": x["porte_libelle"], "nombre": int(x["nombre"]), "annexe": int(x["annexe"])})
                     # Revue des 20 fiches (Jarvis, 18/11) : une ligne qui va à plusieurs lieux de l'école sans nommer de
                     # campus donne les places du programme pour toute l'école ; la fiche le dit (levier
                     # `places_portee_tue`).
@@ -363,7 +365,11 @@ class EcolesV3b:
         if d:
             self._valeur(id_, "ecole_devenir_12m", texte=json.dumps(d, ensure_ascii=False), source=S_INSERSUP,
                          ident=f"{d['uai']}|{d['diplome']}", selon="selon InserSup")
-        for nom in {a["intitule_onisep"], a["rncp_intitule"], a["sigle_onisep"]} - {""}:
+        # Noms de recherche (B517 ; retour de Matteo 15742) : intitulé Onisep, titre RNCP, sigle du diplôme, sigle de
+        # l'établissement, sous-domaines et métiers liés de l'Onisep (gelés par `geler.py`, aucun mot tapé).
+        noms = {a["intitule_onisep"], a["rncp_intitule"], a["sigle_onisep"], a.get("sigle_etablissement", ""),
+                *a.get("domaines_onisep", []), *a.get("metiers_onisep", [])}
+        for nom in sorted(noms - {""}):
             self.alias.append((id_, "alias_recherche_ecole", nom))
             if self.g is not None:
                 self.g.ajouter_identifiant(id_, "alias_recherche_ecole", nom, S_ONISEP)
