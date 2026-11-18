@@ -33,7 +33,7 @@ case $ETAPE in
 prep)
   [ ! -e "$CODE" ] || { echo "$CODE existe déjà" >&2; exit 2; }
   mkdir -p "$CODE"
-  git -C "$WT" archive "$SHA" src data/reference data/procedures results/concordance | tar -x -C "$CODE"
+  git -C "$WT" archive "$SHA" src docs data/reference data/procedures results/concordance results/donnee_etape_c | tar -x -C "$CODE"
   cp -a "$WT/data/raw" "$CODE/data/raw"
   ln -s "$WT/data/processed" "$CODE/data/processed"
   echo "code $SHA" > "$OUT/code.txt" ;;
