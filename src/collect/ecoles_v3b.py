@@ -131,6 +131,7 @@ SABOTAGES = {
     "source_non_exposee": "V3b T-V3B-LICENCE : source du lot hors des licences exposées (la construction échoue)",
     "programme_debut_porte": "V3b T-V3B-ANNEE : début du programme pris à l'entrée de la fiche",
     "prix_couverture_ignoree": "V3b T-V3B-PRIX : total qui ne couvre pas le cursus divisé par la durée",
+    "alias_sans_lieu": "V3b T-V3B-ALIAS : le nom du lieu Onisep absent des noms de recherche",
 }
 
 
@@ -471,6 +472,11 @@ class EcolesV3b:
         # l'établissement, sous-domaines et métiers liés de l'Onisep (gelés par `geler.py`, aucun mot tapé).
         noms = {a["intitule_onisep"], a["rncp_intitule"], a["sigle_onisep"], a.get("sigle_etablissement", ""),
                 *a.get("domaines_onisep", []), *a.get("metiers_onisep", [])}
+        # D (relecture d'affichage du 18/11, S-37) : le nom du lieu Onisep. Une fiche Parcoursup enrichie garde son nom
+        # Parcoursup (« ISG Paris ») ; mesure du 18/11 sur la base 79210ffe1ff4, 11 noms d'établissement sur 105 introuvables
+        # par trouver_formation (« Institut Supérieur de Gestion », EGC, EM Strasbourg...). Levier `alias_sans_lieu`.
+        if sab != "alias_sans_lieu":
+            noms.add(a["lieu"])
         for nom in sorted(noms - {""}):
             self.alias.append((id_, "alias_recherche_ecole", nom))
             if self.g is not None:

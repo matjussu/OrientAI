@@ -67,6 +67,8 @@ LEVIERS = {
     "T-V3B-CONCOURS": "concours_compte_large",
     # Relecture d'affichage du 18/11 (E-03) : l'année d'une admission sur titres est celle du programme.
     "T-V3B-ANNEE": "programme_debut_porte",
+    # D (relecture d'affichage du 18/11) : le nom du lieu Onisep dans les noms de recherche.
+    "T-V3B-ALIAS": "alias_sans_lieu",
     "T-V3B-TIERS": "tiers_par_siren",
     "T-V3B-EMPLOI": "taux_brut_seul",
     "T-V3B-BLOC": "bloc_melange",          # et bloc_sans_grade, bloc_master_porte (sorties d'outils, sorties_v3b.py)
@@ -418,6 +420,22 @@ def t_annee(con, t, fs) -> list[str]:
     return out
 
 
+def t_alias(con, t, fs) -> list[str]:
+    """D (relecture d'affichage du 18/11) : chaque fiche de la couche 1 porte le nom de son lieu Onisep parmi ses noms de
+    recherche. Lu dans `identifiant` ; une base sans cette table (bases témoins) n'est pas jugée ici."""
+    try:
+        alias = {(i, v) for i, v in con.execute(
+            "SELECT noeud_id, valeur FROM identifiant WHERE systeme = 'alias_recherche_ecole'")}
+    except sqlite3.OperationalError:
+        return []
+    out = []
+    for id_, f in fs.items():
+        a = t["actions"].get(_txt(f, "ecole_cle") or "")
+        if a is not None and (id_, a["lieu"]) not in alias:
+            out.append(f"{id_} : nom du lieu « {a['lieu']} » absent des noms de recherche")
+    return out
+
+
 def t_concours(con, t, fs, cles: set | None = None) -> list[str]:
     """Chaque banque de l'annexe 1 a son nœud `concours:<clé>` (sur une vraie construction, `cles` None), et son contenu
     est celui que la règle de rattachement donne sur la table relue : écoles, places, portes non comptées."""
@@ -568,7 +586,7 @@ CONTROLES = {"T-V3B-RECO": t_reco, "T-V3B-ECHEANCE": t_echeance, "T-V3B-RATTACHE
              "T-V3B-TIERS": t_tiers, "T-V3B-EMPLOI": t_emploi, "T-V3B-CAMPUS": t_campus,
              "T-V3B-TOTAL": t_total, "T-V3B-INCOHERENT": t_incoherent,
              "T-V3B-PORTEE": t_portee, "T-V3B-ENTREE": t_entree, "T-V3B-CONCOURS": t_concours,
-             "T-V3B-ANNEE": t_annee}
+             "T-V3B-ANNEE": t_annee, "T-V3B-ALIAS": t_alias}
 
 
 def controler(con: sqlite3.Connection, t: dict | None = None, cles: set | None = None) -> dict[str, list]:

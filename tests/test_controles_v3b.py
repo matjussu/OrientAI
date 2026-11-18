@@ -91,8 +91,17 @@ def base(tmp_path: Path, nom: str = "juste", modifier=None) -> sqlite3.Connectio
     con.executemany("INSERT INTO valeur VALUES (?, ?, '-', ?, ?, 'disponible')", lignes)
     con.executemany("INSERT INTO formation VALUES (?, ?, ?)",
                     [(i, i.split(":")[0], "") for i in sorted({x[0] for x in lignes})])
+    # Noms de recherche (T-V3B-ALIAS) : le nom du lieu de chaque fiche, comme la construction.
+    con.execute("CREATE TABLE identifiant (noeud_id TEXT, systeme TEXT, valeur TEXT, source_id TEXT)")
+    con.executemany("INSERT INTO identifiant VALUES (?, 'alias_recherche_ecole', ?, 'onisep')",
+                    [(i, T["actions"][t]["lieu"]) for i, c, n, t in lignes if c == "ecole_cle"
+                     and not (modifier is TEMOINS_ALIAS and i == "psup:26156")])
     con.commit()
     return con
+
+
+def TEMOINS_ALIAS(lignes):           # noqa: N802 - repère du témoin : base() retire le nom du lieu de psup:26156
+    return lignes
 
 
 def remplacer(fid: str, champ: str, num=None, texte=None):
@@ -177,6 +186,7 @@ TEMOINS = {
     "programme_debut_porte": ("T-V3B-ANNEE", lambda lignes: [
         (i, c, n, json.dumps([{**x, "debut_programme": 0} for x in json.loads(t)]) if c == "ecole_places_2026"
          and i == "univ:eKED000001" else t) for i, c, n, t in lignes]),
+    "alias_sans_lieu": ("T-V3B-ALIAS", TEMOINS_ALIAS),
     "taux_brut_seul": ("T-V3B-EMPLOI", remplacer(
         "psup:26156", "ecole_devenir_12m",
         texte=json.dumps({"taux_brut_sortants": 23.36, "uai": "0951214D", "diplome": "M000231"}))),
@@ -285,4 +295,4 @@ def test_leviers_tous_temoins():
     """Chaque contrôle nommé a son levier, et chaque levier de base a son témoin fautif ici."""
     base_ = {v for k, v in C.LEVIERS.items() if k in C.CONTROLES}
     assert base_ == set(TEMOINS), base_ ^ set(TEMOINS)
-    assert len(C.LEVIERS) == 19          # 18 contrôles (dont CAMPUS, TOTAL, INCOHERENT, PORTEE, ENTREE, CONCOURS, ANNEE) et la licence
+    assert len(C.LEVIERS) == 20          # 19 contrôles (dont CAMPUS, TOTAL, INCOHERENT, PORTEE, ENTREE, CONCOURS, ANNEE, ALIAS) et la licence
