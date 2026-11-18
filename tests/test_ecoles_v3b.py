@@ -60,6 +60,12 @@ def test_chiffres_des_cas_de_la_conception(monkeypatch):
     d = json.loads(v[("psup:26156", "ecole_devenir_12m")][1])
     assert (round(d["part_emploi_sal_fr"]), round(d["part_poursuite"]), d["diplomes"]) == (8, 64, 596)
     assert d["mention"] == C.MENTION_TOUS_CAMPUS
+    # Cas 2, programme grande école de l'ESSEC (fiche neuve, entrée après prépa) : emploi par la table des 144.
+    pge = e.ids_par_cle["AF.29836|0951266K"][0]
+    d = json.loads(v[(pge, "ecole_devenir_12m")][1])
+    assert (d["diplomes"], round(d["part_emploi_sal_fr"]), round(d["part_poursuite"]), round(d["part_autre"])) == \
+        (867, 56, 6, 38)
+    assert d["salaire_median_12"] == {"valeur": 3450.0, "promo": "2022"} and d["mention"] == C.MENTION_TOUS_CAMPUS
     # Cas 4, EST Troyes : visé sans grade (D3), prix 8 300 (le « par an » partiel n'est pas pris).
     assert v[("psup:29429", "ecole_prix")][0] == 8300
     assert "validation de ses études" in v[("psup:29429", "ecole_valeur_diplome")][1]

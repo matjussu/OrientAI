@@ -316,10 +316,21 @@ bloc. Falsifiés : le test doit rougir si la jointure `ecole` est éteinte, et s
   invités à se reporter aux communications des banques d'épreuves ou des écoles... »), aucune adresse web n'est écrite
   (le PDF n'en donne pas).
 
-**Licence du PDF des places** : aucune mention dans le PDF ; le pied du site du ministère dit « Sauf mention contraire,
-tous les contenus de ce site sont sous licence etalab-2.0 » (lu le 17/11). Supposé réutilisable avec citation, non
-vérifié pour ce fichier : chaque ligne de places cite le document et sa date, et la question rejoint la liste de
-l'avocat si Matteo le souhaite.
+**Licence du PDF des places, établie le 18/11** (demande de Jarvis : page lue en entier, pas un résumé) :
+- mentions légales du site, « Mentions légales », publiées le 01/07/2026
+  (`https://www.enseignementsup-recherche.gouv.fr/fr/mentions-legales-46492`, lues dans le navigateur, le site refusant
+  les lecteurs automatiques), rubrique Propriété intellectuelle : « Les données publiques détenues ou produites par le
+  ministère non visés aux articles précédents sont mis à disposition par défaut selon les termes de la licence
+  ouverte. » Les seules exceptions écrites sont les visuels crédités et les marques et logos ;
+- pied de page de chaque page du site : « Sauf mention contraire, tous les contenus de ce site sont sous licence
+  etalab-2.0 » (lien vers le texte de la Licence Ouverte) ;
+- le PDF (texte des 52 pages et métadonnées) ne porte aucune mention de licence, de droits ou de reproduction : aucune
+  mention contraire ;
+- le fichier servi par le site (`/sites/default/files/2026-02/...--39467.pdf`) est la copie lue, sha256 identique
+  (0a542fe190aa), vérifié le 18/11.
+Déclarée `ouverte` (etalab-2.0) dans `src/collect/ecoles_v3b.py`, référence dans `licence_motif`, comme la source
+`annexe_compat_licence_master_2026` de la base. Le moteur n'expose que les sources `ouverte`, `ouverte_info_publique`
+et `accord_ecrit` (`LICENCES_EXPOSEES`) : déclarée `non_etablie`, la source aurait été filtrée sans bruit.
 
 ## 9. Décisions
 
