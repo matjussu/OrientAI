@@ -97,6 +97,8 @@ SABOTAGES = {
     "departement_vide": "M20 : le nom du département d'un lieu n'est pas rempli depuis son code",
     "ancienne_dite_nouvelle": "M13 : une neuve à chiffres 2023 ou 2024 dite « nouvelle au catalogue »",
     "alternance_catalogue_datee_2025": "M13 : un « oui » d'alternance tiré du catalogue daté de la session 2025",
+    "part_sur_zero": "M8 : une part sur un dénominateur nul gardée à 0 %",
+    "repli_open_data_ignore": "M2 : page publique non relevée, l'open data 2025 n'est pas reprise",
     "null_muet": "une valeur NULL sans raison insérée (doit être refusée par les contraintes)",
     "insertion": "un taux d'emploi InserSup à 6 mois modifié (+1) : psup:7596, ligne 1",
     "indicateur_inconnu": "un indicateur d'insertion sans colonne ajouté (doit être refusé à la construction)",
@@ -285,6 +287,61 @@ def source_alternance_du_catalogue(liens: list[str], neuves: set[str], annee: st
     return None
 
 
+# M8 de la relecture de la prod (17/11) : l'open data écrit 0 pour une part dont le dénominateur est nul (82 fiches à 0
+# admis en 2025, 176 à 0 néo-bachelier avec des parts de mention toutes à 0, 58 dont les trois parts de terminale font 0 ;
+# base 0cf2d76283bc, `docs/catalogue/revue/relecture-prod/mesures/M8_petits_effectifs.py`). Une part sur zéro n'est pas
+# 0 % : non disponible, avec la raison. Décision de Matteo (15675, avec M2) : dénominateur nul = non disponible ;
+# l'effectif à côté des petites parts est hors lot. Levier ORIENTIA_SABOTAGE_C=part_sur_zero.
+PARTS_PARMI_ADMIS = ("part_admis_debut_pp", "part_femmes", "part_neobacheliers")
+PARTS_PARMI_NEOBACHELIERS = ("part_bac_general_neobacheliers_bilan_final", "part_bac_techno_neobacheliers_bilan_final",
+                             "part_bac_pro_neobacheliers_bilan_final", "part_mention_tbf", "part_mention_tb",
+                             "part_mention_b", "part_mention_ab", "part_mention_sans_mention", "part_boursiers",
+                             "part_meme_academie")
+PARTS_TERMINALE = ("part_acces_general", "part_acces_techno", "part_acces_pro")
+RAISON_SANS_ADMIS = "aucun admis en {s} : cette part n'a pas de dénominateur"
+RAISON_SANS_NEOBACHELIER = "aucun admis néo-bachelier en {s} : cette part n'a pas de dénominateur"
+RAISON_SANS_TERMINALE = ("les trois parts de terminale publiées valent 0 en {s} (elles font 100 quand il y a des "
+                         "candidats) : aucun candidat de terminale en position de recevoir une proposition")
+
+
+def parts_sans_denominateur(lignes: list[dict]) -> int:
+    """Passe en non disponible, dans les lignes d'UNE fiche, chaque part d'une session dont le dénominateur est nul.
+    Rend le nombre de lignes changées."""
+    par_session: dict[str, dict[str, dict]] = {}
+    for li in lignes:
+        par_session.setdefault(li["session"], {})[li["champ"]] = li
+    n = 0
+    for s, champs in par_session.items():
+        def nul(champ: str) -> bool:
+            li = champs.get(champ)
+            return li is not None and li["statut"] == "disponible" and li["valeur_num"] == 0
+        sans_admis = nul("admis_bilan_final")
+        terminale = [champs[c] for c in PARTS_TERMINALE if c in champs and champs[c]["statut"] == "disponible"]
+        cibles = []
+        if sans_admis:
+            cibles += [(c, RAISON_SANS_ADMIS) for c in PARTS_PARMI_ADMIS + PARTS_PARMI_NEOBACHELIERS]
+        elif nul("part_neobacheliers"):
+            cibles += [(c, RAISON_SANS_NEOBACHELIER) for c in PARTS_PARMI_NEOBACHELIERS]
+        if len(terminale) == len(PARTS_TERMINALE) and all(li["valeur_num"] == 0 for li in terminale):
+            cibles += [(c, RAISON_SANS_TERMINALE) for c in PARTS_TERMINALE]
+        for champ, raison in cibles:
+            li = champs.get(champ)
+            if li is not None and li["statut"] == "disponible":
+                li.update(statut="non_disponible", valeur_num=None, raison=raison.format(s=s))
+                n += 1
+    return n
+
+
+# M2 de la relecture de la prod, option A de Matteo (15675) : sans page publique relevée, deux notions dont la
+# concordance avec l'open data 2025 est mesurée (contrat de concordance ; base 0cf2d76283bc, fiches à page relevée :
+# ont postulé = candidats en phase principale 2 739 / 2 800, classés 1 803 / 1 838) prennent le chiffre de l'open data,
+# présenté comme tel (source parcoursup_2025, « données ouvertes 2025 »). Jamais les admis au bilan final (588 / 2 788)
+# ni la répartition par bac (définitions différentes). Levier ORIENTIA_SABOTAGE_C=repli_open_data_ignore.
+REPLI_PAGE_PSUP = {"candidats_ont_postule": ("admission.volumes.voeux_phase_principale", "nb_voe_pp"),
+                   "candidats_classes": ("admission.volumes.classes_phase_principale", "nb_cla_pp")}
+MILLESIME_REPLI_PSUP = "session 2025, données ouvertes 2025"
+
+
 # Revue des 20 fiches du 17/11 (décision de Jarvis) : un chiffre de session 2025 d'une page publique, sur une formation
 # NOUVELLE au catalogue 2026, n'est pas « page non relevée » : il n'existe pas. Une formation « sans chiffres publiés »
 # (déjà au catalogue 2025) garde la raison du relevé. Levier ORIENTIA_SABOTAGE_C=page_neuve_non_relevee.
@@ -441,6 +498,15 @@ class Constructeur:
                 if v is None:
                     raison = raison_page(raison_absente, s, neuve, non_publiee, anterieures) or \
                         "la page publique n'affiche pas ce chiffre pour cette formation"
+                    repli = (_num(chemin(f, REPLI_PAGE_PSUP[nom][0])) if lu is None and f and s == "2025"
+                             and nom in REPLI_PAGE_PSUP and raison == raison_absente
+                             and self.sabotage != "repli_open_data_ignore" else None)
+                    if repli is not None:
+                        self.l.valeur.append(_v(id_, nom, s, num=repli, unite=c["unite"], source_id="parcoursup_2025",
+                                                millesime=MILLESIME_REPLI_PSUP,
+                                                identifiant=f"cod_aff_form={cod};champ={REPLI_PAGE_PSUP[nom][1]}"))
+                        self.l.compte(f"repli_open_data_page_non_relevee:{nom}")
+                        continue
                     self.l.valeur.append(_v(id_, nom, s, statut="non_disponible", raison=raison, **base))
                     continue
                 if v.get("annee") is not None and str(v["annee"]) != s:
@@ -472,11 +538,21 @@ class Constructeur:
         ident = f"ifc={m['ifc']}"
         if contenu is None:
             raison = self._raison_page_absente(f"mm/{cle}.json")
-            for nom, c in self.champs.items():
-                if par_espace(c["nom_officiel"]).get("mm", "").startswith(PREFIXE_PAGE):
-                    self.l.valeur.append(_v(id_, nom, "2026" if nom in ("capacite_accueil", "fiche_publique_annee_en_cours") else "2025",
-                                            statut="non_disponible", raison=raison, source_id="page_publique_monmaster",
-                                            identifiant=ident))
+            if self.sabotage == "repli_open_data_ignore":
+                for nom, c in self.champs.items():
+                    if par_espace(c["nom_officiel"]).get("mm", "").startswith(PREFIXE_PAGE):
+                        self.l.valeur.append(_v(id_, nom, "2026" if nom in ("capacite_accueil", "fiche_publique_annee_en_cours") else "2025",
+                                                statut="non_disponible", raison=raison, source_id="page_publique_monmaster",
+                                                identifiant=ident))
+                return
+            # M2, option A de Matteo (15675) : la règle du master absent (open data 2025, règle de la page), étendue au
+            # master dont la page n'a pas été relevée (7 687 masters de la base 0cf2d76283bc). Capacité dite campagne
+            # 2025, jamais 2026.
+            for nom in ("fiche_publique_annee_en_cours", "capacite_accueil"):
+                self.l.valeur.append(_v(id_, nom, "2026", statut="non_disponible", raison=raison,
+                                        source_id="page_publique_monmaster", identifiant=ident))
+            self.l.compte("repli_open_data_page_mm_non_relevee")
+            self._master_depuis_open_data(id_, m, ident, self.MOTIF_MM_OPEN_DATA)
             return
         self.l.valeur.append(_v(id_, "fiche_publique_annee_en_cours", "2026", texte="présente" if present else "absente",
                                 source_id="page_publique_monmaster", millesime=f"relevé du {releve_le[:10]}",
@@ -503,7 +579,12 @@ class Constructeur:
         self.l.valeur.append(_v(id_, "capacite_accueil", "2026", statut="non_disponible", unite="places",
                                 raison="master absent de MonMaster 2026 : capacité de la campagne 2025 (open data) en 2025",
                                 source_id="page_publique_monmaster", identifiant=ident))
-        # Sans fiche 2026 : l'open data 2025, avec la règle de la page (contrat §4), présentée comme telle.
+        self._master_depuis_open_data(id_, m, ident, self.PAGE_MM_DEPUIS_OPEN_DATA)
+
+    MOTIF_MM_OPEN_DATA = "données ouvertes 2025 (campagne 2025 de MonMaster), calculées avec la règle de la page"
+
+    def _master_depuis_open_data(self, id_: str, m: dict, ident: str, motif: str) -> None:
+        """Sans fiche 2026 lue : l'open data 2025, avec la règle de la page (contrat §4), présentée comme telle."""
         n = (m.get("n_can_pp") or 0) + (m.get("n_can_pc") or 0)
         rang = m.get("rang_dernier_appele_pc") if m.get("rang_dernier_appele_pc") is not None else m.get("rang_dernier_appele_pp")
         calc = {"capacite_accueil": m.get("col"), "candidatures_campagne_precedente": n or None, "rang_dernier_appele": rang,
@@ -515,14 +596,16 @@ class Constructeur:
                                                        if m.get("n_clas_total") and m.get("n_prop_total") is not None else None)
         for nom, v in calc.items():
             c = self.champs[nom]
-            base = dict(unite=c["unite"], source_id="monmaster_2025", millesime=f"session 2025 ; {self.PAGE_MM_DEPUIS_OPEN_DATA}",
+            base = dict(unite=c["unite"], source_id="monmaster_2025", millesime=f"session 2025 ; {motif}",
                         identifiant=ident)
             if v is None:
                 hors_alt = nom.startswith(("taux_candidatures", "taux_propositions")) and m.get("alternance") != "1"
                 acces_alt = nom == "taux_acces" and m.get("alternance") == "1"
                 raison = ("taux propre aux masters en alternance" if hors_alt else
                           "taux d'accès non affiché pour un master en alternance (règle de la page)" if acces_alt else
-                          "master absent de MonMaster 2026 et open data 2025 incomplète")
+                          "master absent de MonMaster 2026 et open data 2025 incomplète"
+                          if motif == self.PAGE_MM_DEPUIS_OPEN_DATA else
+                          "données ouvertes 2025 incomplètes pour ce master")
                 self.l.valeur.append(_v(id_, nom, "2025", statut="non_disponible", raison=raison, **base))
             else:
                 self.l.valeur.append(_v(id_, nom, "2025", num=_num(v), **base))
@@ -809,6 +892,7 @@ class Constructeur:
         non_publiee = id_ in self._non_publiees_catalogue
         hist = (f.get("admission") or {}).get("historique") or {}
         anterieures = self.sessions_anterieures(f) if neuve and not non_publiee else []
+        debut = len(self.l.valeur)
         for nom, c in self.champs.items():
             if c["parent"] or c["type_valeur"] in ("groupe", "booleen") or not champ_s_applique(c, espace, type_):
                 continue
@@ -848,6 +932,8 @@ class Constructeur:
                     v = v + 1
                 self.l.valeur.append(_v(id_, nom, s, num=v, unite=c["unite"], source_id=source_s,
                                         millesime=f"session {s}", identifiant=ident))
+        if espace == "psup" and self.sabotage != "part_sur_zero":
+            parts_sans_denominateur(self.l.valeur[debut:])
 
     def sessions_anterieures(self, f: dict) -> list[str]:
         """Sessions avant 2025 où la formation a au moins un chiffre publié (historique du corpus). M13."""

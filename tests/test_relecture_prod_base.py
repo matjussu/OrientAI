@@ -267,3 +267,87 @@ def test_m5_jamais_du_cycle_sans_la_source():
     assert "cycle" not in t["libelle"] and "période non précisée" in t["libelle"]
     c = champs["cout.montant_sous_condition"]
     assert c["parent"] == "cout" and c["type_valeur"] == "booleen" and c["montre_au_modele"] == "1"
+
+
+# ── M8 : part sur un dénominateur nul ────────────────────────────────────────────────────────────────────────────────
+def _ligne(champ, n, session="2025"):
+    return {"id": "psup:1", "champ": champ, "session": session, "valeur_num": n, "statut": "disponible", "raison": None}
+
+
+def test_m8_part_sur_zero_non_disponible():
+    from src.collect.base_etape_c import parts_sans_denominateur
+    sans_admis = [_ligne("admis_bilan_final", 0), _ligne("part_femmes", 0), _ligne("part_mention_tb", 0)]
+    sans_neo = [_ligne("admis_bilan_final", 4), _ligne("part_neobacheliers", 0), _ligne("part_femmes", 50),
+                _ligne("part_mention_tb", 0), _ligne("part_boursiers", 0)]
+    terminale = [_ligne("admis_bilan_final", 12), _ligne("part_acces_general", 0), _ligne("part_acces_techno", 0),
+                 _ligne("part_acces_pro", 0), _ligne("part_femmes", 0)]
+    assert parts_sans_denominateur(sans_admis) == 2
+    assert [li["statut"] for li in sans_admis] == ["disponible", "non_disponible", "non_disponible"]
+    assert sans_admis[1]["raison"] == "aucun admis en 2025 : cette part n'a pas de dénominateur"
+    assert parts_sans_denominateur(sans_neo) == 2
+    assert {li["champ"]: li["statut"] for li in sans_neo}["part_femmes"] == "disponible"   # parmi tous les admis : 50 %
+    assert "néo-bachelier" in sans_neo[3]["raison"]
+    assert parts_sans_denominateur(terminale) == 3
+    assert terminale[4]["statut"] == "disponible" and terminale[4]["valeur_num"] == 0     # 0 % de femmes sur 12 : vrai
+
+
+def _constructeur_nu(sabotage=None):
+    from src.collect import base_etape_c as bc
+    c = bc.Constructeur.__new__(bc.Constructeur)
+    c.l, c.sabotage = bc.Lignes(), sabotage
+    c.champs = bc.charger_champs()
+    c.pages_psup, c.pages_mm, c.presentes, c.manifeste_pages = {}, {}, {}, {}
+    c._neuves_catalogue, c._non_publiees_catalogue = set(), set()
+    from src.collect.pages_publiques import lire_mm, pourcentage_affiche
+    c.lire_mm, c.pourcentage = lire_mm, pourcentage_affiche
+    return c
+
+
+def test_m8_construction_passe_par_admission(sabotage=None):
+    """Le crochet est posé dans `admission` : une fiche Parcoursup à 0 admis n'a plus de part à 0 %."""
+    c = _constructeur_nu(sabotage)
+    f = {"cod_aff_form": "1", "admission": {"volumes": {"admis_total": 0, "voeux_phase_principale": 3},
+                                            "historique": {}},
+         "profil_admis": {"femmes_pct": 0, "mentions_pct": {"tb": 0}}}
+    c.admission(f, "psup:1", "psup", "bts")
+    v = {li["champ"]: li for li in c.l.valeur if li["session"] == "2025"}
+    assert v["admis_bilan_final"]["valeur_num"] == 0
+    assert v["part_femmes"]["statut"] == "non_disponible" and v["part_mention_tb"]["statut"] == "non_disponible"
+
+
+def test_m8_falsification():
+    with pytest.raises(AssertionError):
+        test_m8_construction_passe_par_admission(sabotage="part_sur_zero")
+
+
+# ── M2 option A : page non relevée -> données ouvertes 2025, deux notions seulement ──────────────────────────────────
+def test_m2_page_non_relevee_reprend_l_open_data(sabotage=None):
+    c = _constructeur_nu(sabotage)
+    f = {"cod_aff_form": "7", "admission": {"volumes": {"voeux_phase_principale": 120, "classes_phase_principale": 80,
+                                                        "admis_total": 20}}}
+    c.page_postbac("psup:7", "psup", "7", f)
+    v = {li["champ"]: li for li in c.l.valeur if li["session"] == "2025"}
+    assert (v["candidats_ont_postule"]["valeur_num"], v["candidats_classes"]["valeur_num"]) == (120, 80)
+    assert v["candidats_ont_postule"]["source_id"] == "parcoursup_2025"
+    assert "données ouvertes 2025" in v["candidats_ont_postule"]["millesime"]
+    # jamais les admis au bilan final ni la répartition par bac
+    assert v["candidats_ont_choisi_d_integrer"]["statut"] == "non_disponible"
+    assert v["repartition_admis_bac_general"]["statut"] == "non_disponible"
+
+
+def test_m2_master_non_releve_reprend_l_open_data(sabotage=None):
+    c = _constructeur_nu(sabotage)
+    m = {"eta_uai": "0751234A", "ifc": "1234567890AB", "n_can_pp": 300, "n_can_pc": 0, "rang_dernier_appele_pp": 60,
+         "col": 25, "alternance": "0"}
+    c.page_master("mm:1", m)
+    v = {(li["champ"], li["session"]): li for li in c.l.valeur}
+    assert v[("capacite_accueil", "2025")]["valeur_num"] == 25 and v[("capacite_accueil", "2026")]["statut"] == "non_disponible"
+    assert v[("candidatures_campagne_precedente", "2025")]["valeur_num"] == 300
+    assert v[("taux_acces", "2025")]["statut"] == "disponible" and v[("taux_acces", "2025")]["source_id"] == "monmaster_2025"
+    assert "données ouvertes 2025" in v[("taux_acces", "2025")]["millesime"]
+
+
+def test_m2_falsification():
+    for t in (test_m2_page_non_relevee_reprend_l_open_data, test_m2_master_non_releve_reprend_l_open_data):
+        with pytest.raises((AssertionError, KeyError)):
+            t(sabotage="repli_open_data_ignore")
