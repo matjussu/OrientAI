@@ -29,10 +29,13 @@ et ne prouvait donc pas T-APPRENTISSAGE.
 """
 from __future__ import annotations
 
+import csv
 import os
 import re
 import unicodedata
 from collections import defaultdict
+from functools import lru_cache
+from pathlib import Path
 
 from src.collect.valeur_sourcee import Referentiel
 
@@ -58,7 +61,7 @@ TYPES_INSERSUP = {
 # Liste blanche : une filière détaillée inconnue n'est jamais tenue pour un cycle d'ingénieur.
 NIVEAU_INGENIEUR = frozenset({"Formation d'ingénieur Bac + 5"})
 NIVEAU_LIBELLE = {"Formation Bac + 3": "d'un bachelor (bac + 3)", "Formation Bac + 4": "d'une formation en bac + 4"}
-SABOTAGES = ("niveau_ignore", "predecesseurs_coupes", "lignes_par_secteur_ignorees")
+SABOTAGES = ("niveau_ignore", "predecesseurs_coupes", "lignes_par_secteur_ignorees", "paramedical_ignore")
 
 # B17 (ordre 2026-10-08-1350, conception docs/couverture/b16_b17/CONCEPTION-b16-b17.md, section 2, go de Matteo 11869) :
 # le BTS CIEL remplace le BTS « systèmes numériques » (arrêté du 25/01/2023, art. 5 : 1re session du CIEL en 2025,
@@ -126,6 +129,23 @@ SANS_SOURCE = {
 
 RAISON_INSERSUP_SANS_LIGNE = "aucune ligne InserSup trouvée pour ce diplôme sous l'identifiant de cet établissement"
 RAISON_SANTE_HORS_PARAMEDICAL = "aucune source nationale ne publie l'insertion de cette formation"
+
+
+_TYPES = Path(__file__).resolve().parents[2] / "data/reference/types_etape_c.csv"
+
+
+@lru_cache(maxsize=1)
+def _motifs_paramedicaux() -> tuple:
+    with _TYPES.open(encoding="utf-8") as fh:
+        motifs = tuple(re.compile(r["type_formation"]) for r in csv.DictReader(fh, delimiter=";")
+                       if r["type"] == "diplome_sante" and r["type_formation"] != "*")
+    if not motifs:
+        raise ValueError("types_etape_c.csv : aucune règle diplome_sante, M15c ne sait plus reconnaître le paramédical")
+    return motifs
+
+
+def est_paramedical(type_formation: str | None) -> bool:
+    return any(m.search(type_formation or "") for m in _motifs_paramedicaux())
 
 
 def norme_libelle(texte: str | None) -> str:
@@ -453,9 +473,13 @@ class CalculInsertion:
         if fili in SANS_SOURCE:
             return self.ref.non_disponible(SANS_SOURCE[fili])
         if fili == "Autre formation" and fiche.get("domaine") == "sante":
-            # M15c de la relecture de la prod : ces fiches (6 « Formation Bac+6 » vétérinaires, 9 FCIL de secrétariat
-            # médical ou de parapharmacie, mesure du 18/11 sur 0cf2d76283bc) recevaient la raison des formations
-            # paramédicales, qu'elles ne sont pas.
+            # M15c de la relecture de la prod : 6 « Formation Bac+6 » vétérinaires et 9 FCIL de secrétariat médical ou de
+            # parapharmacie (mesure du 18/11 sur 0cf2d76283bc) recevaient la raison des formations paramédicales, qu'elles
+            # ne sont pas. Les diplômes paramédicaux de la même famille (185 : D.E, certificat de capacité, DTS) la gardent :
+            # ils se reconnaissent par la règle de type « diplome_sante » de types_etape_c.csv, lue, pas recopiée (une
+            # première version les avait emportés, vu sur le corpus de la base de contrôle du 18/11 : 200 au lieu de 15).
+            if est_paramedical(fiche.get("type_formation")) and _sabotage() != "paramedical_ignore":
+                return self.ref.non_disponible(SANS_SOURCE["IFSI"])
             return self.ref.non_disponible(RAISON_SANTE_HORS_PARAMEDICAL)
         if fili == "BTS":
             return self._inserjeunes(fiche)

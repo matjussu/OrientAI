@@ -579,3 +579,28 @@ def test_m13_source_du_catalogue_a_un_statut():
     sid, _ = source_alternance_du_catalogue(["psup_app:1"], {"psup_app:1"}, "2026")
     refs = graphe_debouches.References.charger()
     assert graphe_debouches.colonnes_source([{"source_id": sid}], refs)[0]["licence_statut"] == "ouverte"
+
+
+def test_m15c_paramedical_garde_sa_raison(monkeypatch=None):
+    """Base de contrôle du 18/11 : la première version de M15c donnait la raison « hors paramédical » à 200 fiches au lieu
+    de 15 (les D.E, certificats de capacité et DTS sont aussi des « Autre formation » de santé)."""
+    from src.collect.insertion import est_paramedical
+    for lib in ("D.E Ergothérapeute", "Certificat de capacité d'Orthophoniste", "DTS Imagerie médicale et radiologie thérapeutique"):
+        assert est_paramedical(lib), lib
+    for lib in ("Formation Bac+6", "FCIL", None):
+        assert not est_paramedical(lib), lib
+
+
+def test_m15c_construction_insertion(sabotage=None, monkeypatch=None):
+    from src.collect import insertion as ins
+    calc = ins.CalculInsertion.__new__(ins.CalculInsertion)
+    calc.ref = Referentiel()
+    raison = lambda tf: calc.calculer({"fili_code": "Autre formation", "domaine": "sante", "type_formation": tf})["raison"]
+    assert raison("D.E Ergothérapeute") == ins.SANS_SOURCE["IFSI"]
+    assert raison("Formation Bac+6") == ins.RAISON_SANTE_HORS_PARAMEDICAL
+
+
+def test_m15c_falsification(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_INSERTION", "paramedical_ignore")
+    with pytest.raises(AssertionError):
+        test_m15c_construction_insertion()
