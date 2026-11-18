@@ -92,6 +92,14 @@ _VOIES_LITT = re.compile(r"\b(hypo ?)?khagnes?\b|\bprepas? (litteraires?|lettres
 _LITT_EN_CONTEXTE = re.compile(r"\b[ab] l\b|\bchartes\b|lettres et sciences (sociales|humaines)")
 HORS_LOT_ECO = ("La suite de cette voie (2e année, concours des écoles de commerce, banques BCE et Ecricome, écoles) "
                 "n'est pas encore relue dans ma base : sont relues les voies MPSI et MP2I, et les CUPGE par leur fiche.")
+# R7 et R9 (contre-relecture de la PR A, 18/11) : la phrase éco était servie aux prépas ENS Rennes D1 et ENS Cachan D2,
+# qui ne préparent pas d'abord les concours des écoles de commerce (G8 N2, psup:4289), et disait « ma base ». ECG, ECT et
+# une voie éco non précisée gardent la parenthèse des écoles de commerce ; D1 et D2 n'en reçoivent aucune. Levier
+# `prepa_eco_phrase_avant` : la phrase d'avant pour toutes.
+HORS_LOT_ECO_ELEVE = ("Je n'ai pas encore le détail de la suite de cette voie (2e année, concours des écoles de commerce, "
+                      "banques BCE et Ecricome) ; je l'ai pour MPSI et MP2I, et pour les CUPGE par leur fiche.")
+HORS_LOT_D = ("Je n'ai pas encore le détail de la suite de cette voie (2e année et concours qui lui sont propres) ; je "
+              "l'ai pour MPSI et MP2I, et pour les CUPGE par leur fiche.")
 
 
 # B212 (train P1, ordre 2026-10-27-1915) : la chaîne générique d'une fiche (classes étoilées, banques de la filière
@@ -266,7 +274,7 @@ def chaine(voie: str, fid: str | None = None, fiche: dict | None = None,
     if voie == "CUPGE":
         return _chaine_cupge(fid, [f"Suite d'études : {quoi}.", PHRASE_CUPGE], enrs)
     if (voie in VOIES_ECO or voie_eco_fiche(fiche)) and sabotage() != "prepa_eco_ignoree":
-        return _chaine_eco(quoi, enrs)
+        return _chaine_eco(quoi, enrs, voie if voie in VOIES_ECO else voie_eco_fiche(fiche))
     if voie == "LITT" or (voie_non_scientifique(fiche) and sabotage() != "prepa_voie_non_scientifique_ignoree"):
         return _chaine_autre(quoi, fiche, enrs)
     lignes = [f"Suite d'études : {quoi}.", PHRASE_PREPA]
@@ -330,13 +338,16 @@ def chaine(voie: str, fid: str | None = None, fiche: dict | None = None,
     return "\n".join(lignes), meta, valeurs
 
 
-def _chaine_eco(quoi: str, enrs: dict) -> tuple[str, dict, list[dict]]:
+def _chaine_eco(quoi: str, enrs: dict, voie: str | None = None) -> tuple[str, dict, list[dict]]:
     """Lot 1 éco-gestion : une prépa éco reçoit la phrase des CPGE et le cursus du ministère (page générale des CPGE,
-    toutes voies), jamais les classes étoilées ni les banques scientifiques ; sa suite n'est pas dans la base."""
+    toutes voies), jamais les classes étoilées ni les banques scientifiques ; sa suite n'est pas dans la base. `voie` :
+    ECG, ECT, D1, D2, ECO ou None (R7)."""
     m = CHAINE["ministere"]
     t = _enr("esr|troisieme_annee", "troisieme_annee", "esr_cpge", m["troisieme_annee"])
     enrs[t["id"]] = t
-    lignes = [f"Suite d'études : {quoi}.", PHRASE_PREPA, f"1. {HORS_LOT_ECO}",
+    hors = (HORS_LOT_ECO if sabotage() == "prepa_eco_phrase_avant"
+            else HORS_LOT_D if voie in ("D1", "D2") else HORS_LOT_ECO_ELEVE)
+    lignes = [f"Suite d'études : {quoi}.", PHRASE_PREPA, f"1. {hors}",
               f"2. Cursus et après la prépa sans concours [[{t['id']}]] : « {m['troisieme_annee']} »"]
     return "\n".join(lignes), {"prepa": "ECO", "enregistrements": enrs, "nb": 0, "mentions_master": [], "scei": False,
                                "deuxiemes_annees": []}, []

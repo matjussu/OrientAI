@@ -528,3 +528,52 @@ def test_r5_leviers_rendent_les_recherches_d_avant_et_rougissent(o, sabote):
     assert not _temoin_r5(o)
     assert "de 4620 € [psup:12503]" in o.executer("chercher_formations", {"types": ["licence"],
                                                                          "communes": ["59350"]}).texte
+
+
+# ── R6 : odontologie en LAS, 2,2 % partout ────────────────────────────────────────────────────────────────────────────
+def test_r6_arrondi_au_demi_superieur(sabote):
+    from src.v2 import sante as st
+    assert st._pct(2.15) == "2,2 %" and st._pct(22.0) == "22 %" and st._pct(2.14) == "2,1 %"
+    sabote("sante_arrondi_flottant")
+    assert st._pct(2.15) == "2,1 %"
+
+
+def test_r6_suites_d_une_las_dit_2_2_pour_l_odontologie(o, sabote):
+    """G3-07 : 2,1 % dans suites, 2,2 % en fiche et en base (cellule SIES 2.15)."""
+    assert "odontologie 2,2 %" in o.executer("suites", {"id": "psup:27512"}).texte
+    sabote("sante_arrondi_flottant")
+    assert "odontologie 2,1 %" in o.executer("suites", {"id": "psup:27512"}).texte
+
+
+# ── R7 (contre-relecture de la PR A, 18/11) : Dauphine et prépa D1 ────────────────────────────────────────────────────
+def _temoin_r7(o) -> bool:
+    """Les fiches métier de l'Onisep étaient dites citées par la page (G8 N3) ; les UE de deux parcours, en double
+    (G8 N4, univ:d2c04e5dd45) ; la prépa ENS Rennes D1 recevait les concours des écoles de commerce (G8 N2, psup:4289)."""
+    mfe = o.executer("lire_fiche", {"id": "univ:d6fc6e04fa8", "detail": True}).texte
+    ue = o.executer("lire_fiche", {"id": "univ:d2c04e5dd45", "detail": True}).texte
+    d1 = o.executer("suites", {"id": "psup:4289"}).texte
+    return ("Fiches métier de l'Onisep rapprochées par relecture (la page ne les cite pas sous ce nom) : contrôleur/euse"
+            in mfe and "(20 distincts : la page en cite plusieurs dans plus d'un parcours)" in ue
+            and "écoles de commerce" not in d1 and "ma base" not in d1)
+
+
+def test_r7_dauphine_et_prepa_d1(o, sabote):
+    assert _temoin_r7(o)
+    assert "banques BCE et Ecricome" in o.executer("suites", {"id": "psup:35996"}).texte    # ECT : gardée
+
+
+def test_r7_leviers_rougissent(o, sabote):
+    sabote("dauphine_r7_avant")
+    assert not _temoin_r7(o)
+    sabote("prepa_eco_phrase_avant")
+    assert not _temoin_r7(o)
+
+
+# ── R9 : « 1 places », « 1 métiers » ──────────────────────────────────────────────────────────────────────────────────
+def test_r9_un_au_singulier(o, sabote):
+    """psup:44300 (Sciences Po-LUISS, Nancy) : « Places : 1 places » (G5 N6)."""
+    t = o.executer("chercher_formations", {"types": ["iep"], "communes": ["54395"]}).texte
+    import re
+    assert "[psup:44300]" in t and "Places : 1 place (" in t and not re.search(r"(?<!\d)1 places", t)
+    sabote("pluriel_sur_un")
+    assert "Places : 1 places (" in o.executer("chercher_formations", {"types": ["iep"], "communes": ["54395"]}).texte

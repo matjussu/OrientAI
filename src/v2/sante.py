@@ -32,7 +32,9 @@ LEVIERS = ("sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "san
            # M10e (relecture de la prod) : le point 6 de la PASS servi à la LAS.
            "sante_point6_pass_seul",
            # M17d, M17f, M17g (relecture de la prod) : les phrases d'avant (kiné, « non indiqué », note sans réforme).
-           "sante_phrases_avant")
+           "sante_phrases_avant",
+           # R6 (contre-relecture de la PR A, 18/11) : l'arrondi flottant de _pct.
+           "sante_arrondi_flottant")
 
 
 def sabotage() -> str | None:
@@ -154,7 +156,14 @@ def _val_citation(valeurs: list, citation: str, id_: str, prefixe: str, portee: 
 
 
 def _pct(x: float) -> str:
-    return f"{round(x, 1):g} %".replace(".", ",")
+    """R6 (contre-relecture de la PR A, 18/11 ; M17e) : au demi supérieur sur la valeur décimale. La cellule SIES
+    `Tableau 1!F8` (odontologie, LAS) vaut 2.15 ; `round(2.15, 1)` rend 2,1 (2.15 vaut 2.1499... en flottant) quand la
+    Note Flash, lire_fiche et la base disent 2,2. Mesure du 17/11 (M17_arrondi.py) : 1 écart sur 28 valeurs. Levier
+    `sante_arrondi_flottant`."""
+    if sabotage() == "sante_arrondi_flottant":
+        return f"{round(x, 1):g} %".replace(".", ",")
+    from decimal import ROUND_HALF_UP, Decimal
+    return f"{float(Decimal(str(x)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)):g} %".replace(".", ",")
 
 
 def _taux(cellule: dict) -> float:

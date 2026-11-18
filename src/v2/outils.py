@@ -66,6 +66,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from src.base_c import outils as bc
 from src.collect.communes import cle_nom
 from src.collect.insertion import norme_libelle
+from src.eval import format_d as fd
 from src.eval.format_d import INSERTION_RENDUE, Formats
 from src.v2.profil import MaListe, MettreAJourMemoire, MettreAJourProfil, MettreAJourProfilE5
 
@@ -141,6 +142,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "sante_valeurs_partielles", "sante_kine_sans_exception", "sante_kine_sans_condition",
              "sante_regles_connaissance_absentes", "sante_kine_jointe_partout",
              "sante_places_voie_seule", "non_selective_sans_definition", "sante_point6_pass_seul", "sante_phrases_avant",
+             "sante_arrondi_flottant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
              # B75 (ordre 2026-10-13-1117) : la table des sigles tirée de la base est ignorée.
@@ -180,7 +182,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "dauphine_avant", "jargon_moteur_avant",
              # Contre-relecture de la PR A (18/11), retouches R1 à R10.
              "homonyme_par_liste", "alternance_phrase_pr_a", "las_a_mi_chemin", "comparer_a_mi_chemin",
-             "commune_du_texte_ignoree", "cout_borne_scolarite_seule")
+             "commune_du_texte_ignoree", "cout_borne_scolarite_seule", "pluriel_sur_un", "dauphine_r7_avant")
 # R2 (contre-relecture de la PR A, 18/11) : la définition unique de la ligne « Existe en alternance » d'une fiche
 # Parcoursup, que la valeur soit disponible ou non (`Outils._ligne_alternance`).
 DEFINITION_ALTERNANCE_PSUP = ("Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, "
@@ -2119,7 +2121,10 @@ class Outils:
         out = [f"[{fid}] {intitule} : métiers que {etab} cite sur la page de la formation (selon l'université, page lue "
                f"le 22/10/2026 : {url}) : {texte}."]
         if "site_metiers_onisep" in par_champ:
-            out.append(f"Fiches métier de l'Onisep vers lesquelles cette page renvoie : {par_champ['site_metiers_onisep'][0]}.")
+            out.append(f"Fiches métier de l'Onisep vers lesquelles cette page renvoie : {par_champ['site_metiers_onisep'][0]}."
+                       if sabotage() == "dauphine_r7_avant" else      # R7 (G8 N3) : rapprochées, pas citées
+                       f"Fiches métier de l'Onisep rapprochées par relecture de ces métiers (la page ne les cite pas "
+                       f"sous ce nom) : {par_champ['site_metiers_onisep'][0]}.")
         out.append("Ce sont les métiers que l'université cite pour cette formation : ni une condition d'accès, ni le "
                    "devenir mesuré des diplômés.")
         return Resultat(texte="\n".join(out), meta={"nb": len(texte.split(" ; ")), "metiers_site": True, "selon": etab})
@@ -2260,7 +2265,8 @@ class Outils:
         if detail:
             marquer = sabotage() != "alternance_critere_tu"
             for al in fiche["alternance_liens"]:
-                cap = f", {_fr(al['capacite'])} places" if al.get("capacite") is not None else ""
+                cap = (f", {_fr(al['capacite'])} {fd.accorder(al['capacite'], 'places')}"
+                       if al.get("capacite") is not None else "")
                 # M3 (= B467) : chaque lien dit s'il vient du même établissement ou de la seule commune.
                 marque = ("" if not marquer else " (même établissement)" if al.get("rattachee_par") == "uai"
                           else " (autre établissement de la commune)" if al.get("rattachee_par") == "commune" else "")
@@ -2404,6 +2410,20 @@ class Outils:
             r = self.base.con.execute("SELECT valeur_texte FROM valeur WHERE id = ? AND champ = ? AND valeur_texte IS NOT "
                                       "NULL", (fid, champ)).fetchone()
             if r and r[0]:
+                if sabotage() == "dauphine_r7_avant":
+                    return [f"  Intitulés, tels que la page les cite : {r[0]}"]
+                # R7 (contre-relecture de la PR A, 18/11) : les fiches métier de l'Onisep sont rapprochées par
+                # relecture, la page ne les cite pas sous ce nom (G8 N3 : « contrôleur/euse de gestion » pour « Contrôle
+                # de gestion ») ; une page à deux parcours cite des unités deux fois, la liste les dit une fois (G8 N4 :
+                # « 36 UE », moitié en double, univ:d2c04e5dd45). Levier `dauphine_r7_avant`.
+                if champ == "site_metiers_onisep":
+                    return [f"  Fiches métier de l'Onisep rapprochées par relecture (la page ne les cite pas sous ce "
+                            f"nom) : {r[0]}"]
+                items = [x.strip() for x in r[0].split(" ; ") if x.strip()]
+                uniques = list(dict.fromkeys(items))
+                if len(uniques) < len(items):
+                    return [f"  Intitulés, tels que la page les cite ({len(uniques)} distincts : la page en cite "
+                            f"plusieurs dans plus d'un parcours) : {' ; '.join(uniques)}"]
                 return [f"  Intitulés, tels que la page les cite : {r[0]}"]
         return []
 

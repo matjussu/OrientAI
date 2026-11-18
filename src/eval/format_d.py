@@ -61,6 +61,23 @@ def _unite(u: str | None) -> str:
     return {"EUR": "euros", "%": "%", None: "", "": ""}.get(u, u or "")
 
 
+# R9 (contre-relecture de la PR A, 18/11) : « 1 places » (psup:44300, G5 N6), « 1 métiers » (Dauphine, G8 N3). Un
+# nombre égal à 1 prend l'unité au singulier. Levier `pluriel_sur_un` (ORIENTIA_SABOTAGE_V2).
+SINGULIER = {"places": "place", "métiers": "métier", "candidats": "candidat", "candidatures": "candidature",
+             "étudiants": "étudiant", "propositions": "proposition", "vœux": "vœu", "diplômés": "diplômé",
+             "euros": "euro", "formations": "formation", "fiches": "fiche", "masters": "master"}
+
+
+def accorder(nombre, unite: str) -> str:
+    if os.environ.get("ORIENTIA_SABOTAGE_V2") == "pluriel_sur_un":
+        return unite
+    try:
+        un = float(nombre) == 1
+    except (TypeError, ValueError):
+        return unite
+    return SINGULIER.get(unite, unite) if un else unite
+
+
 def _apprentissage_entete(form: dict) -> str | None:
     """M18a (relecture de la prod) : une fiche née d'un site d'université (espace `univ`) est marquée « apprentissage »
     dès que le site cite une alternance ; 26 sur 55 à Dauphine sont aussi en formation initiale (mesure du 17/11,
@@ -141,7 +158,7 @@ class Formats:
     def _valeur_lisible(v: dict) -> str:
         if v.get("unite") == "0/1":
             return "oui" if v["valeur"] else "non"
-        return f"{_fmt(v['valeur'])} {_unite(v.get('unite'))}".rstrip()
+        return f"{_fmt(v['valeur'])} {accorder(v['valeur'], _unite(v.get('unite')))}".rstrip()
 
     def _renvoi(self, sources: list[str], sid: str | None) -> str:
         if not sid:
