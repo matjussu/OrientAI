@@ -4,7 +4,8 @@
   "commerce_postbac": "f.type_libelle = 'École de commerce, recrutement post-bac'",
   "ecole_art_privee": "f.type = 'ecole_art' AND f.statut LIKE 'Privé%'",
   "ecole_neuve": "f.espace = 'univ' AND f.id LIKE 'univ:e%'",
-  "cpge_ecg": "f.type = 'cpge' AND f.intitule LIKE 'CPGE - ECG%'"
+  "cpge_ecg": "f.type = 'cpge' AND f.intitule LIKE 'CPGE - ECG%'",
+  "concours_sesame": "ids:concours:sesame"
  },
  "temoins": {
   "essec": "f.etablissement = 'ESSEC Business School' AND f.type_libelle = 'École de commerce, recrutement post-bac'",
@@ -88,7 +89,9 @@
    "arguments": {
     "texte": "concours Sésame"
    },
-   "vise": "commerce_postbac"
+   "vise": "concours_sesame",
+   "vise_avant": "commerce_postbac",
+   "recalage": "18/11, décision 14 de Matteo (option B) : « concours Sésame » rend la fiche concours:sesame, qui nomme les écoles et le total des places ; l'attendu d'avant (une fiche d'école) date d'avant cette décision. Recalage dit, pas un rouge effacé (Jarvis, 18/11)."
   },
   {
    "type": "programme grande école (Q6)",
@@ -253,6 +256,7 @@
   }
  ],
  "notes": [
-  "18/11 (C5) : catégorie `ecole_neuve` recalée sur l'identifiant construit (`univ:e` + sha1, ecoles_v3b._neuve) ; la condition d'avant la construction (`identifiant_source LIKE 'onisep:%'`) valait 0 sur la base de travail."
+  "18/11 (C5) : catégorie `ecole_neuve` recalée sur l'identifiant construit (`univ:e` + sha1, ecoles_v3b._neuve) ; la condition d'avant la construction (`identifiant_source LIKE 'onisep:%'`) valait 0 sur la base de travail.",
+  "18/11 : Q5 recalé sur la fiche concours:sesame (décision 14) ; catégorie `ids:` = liste d'identifiants hors table formation (harnais acces.preparer)."
  ]
 }

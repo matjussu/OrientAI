@@ -7,7 +7,7 @@
 | conception | bachelor d'école (Q3, Q4) | « école de commerce après le bac » | chercher_formations | VERT |
 | conception | bachelor d'école (Q4) | « bachelor » privé | chercher_formations | VERT |
 | conception | bachelor d'école (Q2) | « ça mène où » (fiche) | metiers | ROUGE (pas encore relié) |
-| conception | concours (Q5) | nom du concours | trouver_formation | ROUGE (0 du type visé) |
+| conception | concours (Q5) | nom du concours | trouver_formation | VERT (recalé : attendu concours:sesame, décision 14 ; verdict recalculé sur la sortie enregistrée) |
 | conception | programme grande école (Q6) | nom complet + école | trouver_formation | VERT |
 | conception | programme grande école (Q6) | sigle + école | trouver_formation | VERT |
 | conception | programme grande école (Q6) | « grande école » | chercher_formations | VERT |
