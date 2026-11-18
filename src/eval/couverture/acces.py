@@ -68,7 +68,9 @@ def cas_standard(t: dict) -> list[dict]:
 
 def preparer(spec: dict, con: sqlite3.Connection) -> tuple[dict, dict, list[dict], list[dict]]:
     """Catégories, témoins, cas à jouer, cas non joués (témoin absent de la base)."""
-    cat = {k: {r[0] for r in con.execute(f"SELECT f.id FROM formation f WHERE {w}")} for k, w in spec["categories"].items()}
+    # « ids:a,b » : une catégorie d'identifiants hors de la table formation (fiches de concours, V3b, 18/11).
+    cat = {k: (set(w[4:].split(",")) if w.startswith("ids:") else
+               {r[0] for r in con.execute(f"SELECT f.id FROM formation f WHERE {w}")}) for k, w in spec["categories"].items()}
     tem = {}
     for k, w in spec.get("temoins", {}).items():
         r = con.execute(f"SELECT f.id FROM formation f WHERE {w} ORDER BY f.id LIMIT 1").fetchone()

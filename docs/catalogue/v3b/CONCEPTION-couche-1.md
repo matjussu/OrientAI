@@ -426,3 +426,23 @@ B509 à B525 dans `docs/couverture/BACKLOG.md`, section « V3b, couche 1 ».
 - **Métiers d'une école** : `metiers` ne relie pas encore les fiches d'école (cas Q2 et Q10 du test d'accès) ; les métiers
   liés de l'Onisep ne servent qu'à la recherche. **Suites** après une prépa ECG ou un BTS : lot « après prépa » de
   Claudette 1 (arbitrage du 18/11).
+
+## Ce que la couche 1 fournit au lot « après prépa » de Claudette 1 (suites ECG et BTS ; arbitrage de Jarvis du 18/11)
+
+La couche 1 ne câble pas `suites`. Elle fournit, dans la base construite :
+- les **fiches d'école** : `univ:e` + 10 caractères de sha1(`AF|UAI|RNCP|porte`) (`ecoles_v3b._neuve`), une par porte
+  d'entrée. Porte `L3` = entrée après une prépa ou un bac+2 (cas ECG et BTS), `M1` après un bac+3, `M2` après un
+  bac+4. La porte est lue dans le champ `ecole_porte` et dans `noeud.attributs_json` (`annee`, nature `ecole`). La clé
+  `AF|UAI` est dans `ecole_cle` et `formation.identifiant_source` ;
+- les **places 2026 par banque**, dans `ecole_places_2026` (JSON, une entrée par porte : `n` ligne du document, `page`,
+  `colonne` : `prepa`, `principale`, `ast_1re_annee` à `ast_4e_annee`, `ast` ; `libelle` : nom de la banque ou de la
+  voie ; `nombre` ; `role` : total, partie, égalité ; `campus` ; `toute_ecole` ; `non_communique`). La colonne `prepa`
+  (annexe 2) porte les banques BCE et Ecricome Prépa : c'est le maillon « après une prépa ECG » ;
+- les **fiches des concours** `concours:<clé>` (`bce`, `ecricome_prepa`, `ecricome_tremplin`, `passerelle`, `sesame`,
+  `acces`, `egc`, `ecricome_bachelor`), avec la liste des lignes du document (`ecoles[].n`) et le total. C'est le moyen
+  de relier une banque aux écoles qui recrutent par elle ;
+- les **noms de recherche** (`alias_recherche_ecole`, `alias_recherche_concours`).
+
+Ce qu'elle ne fournit pas : aucun lien `poursuite_possible` de la prépa ou du BTS vers l'école. Ce lien est à écrire
+par le lot « après prépa », depuis ces clés. Les règles de la couche 1 (D4, D5, B523, total et parties) restent
+celles de `rendu_v3b.py`.
