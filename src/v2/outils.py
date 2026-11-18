@@ -2332,16 +2332,7 @@ class Outils:
                             for col, lib, u in INSERTION_RENDUE if lg.get(col) is not None and u in INSERTION_UNITE]
                 # Point 2, grain de l'établissement : les trois parts écrites sont déclarées au vérificateur des chiffres,
                 # comme les taux (qui restent déclarés : le secours recalcule les parts depuis eux).
-                tp = parts_insersup(lg)
-                if tp is not None:
-                    lib_ = f"({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']})"
-                    valeurs += [{"valeur": float(x), "unite": "pct", "portee": pred, "id": fiche["formation"]["id"],
-                                 "cle": f"insertion.part_{k}", "source_id": lg["source_id"],
-                                 "libelle": f"Insertion, diplômés suivis à 12 mois, {nom} {lib_}"}
-                                for (k, nom), x in zip(PARTS_NATIONALES, tp[1])]
-                    valeurs.append({"valeur": float(tp[0]), "unite": "effectif", "portee": pred, "id": fiche["formation"]["id"],
-                                    "cle": "insertion.diplomes_suivis", "source_id": lg["source_id"],
-                                    "libelle": f"Insertion, diplômés suivis à 12 mois {lib_}"})
+                valeurs += valeurs_parts_insersup(lg, fiche["formation"]["id"], pred)
         if detail:
             marquer = sabotage() != "alternance_critere_tu"
             for al in fiche["alternance_liens"]:
@@ -3306,6 +3297,20 @@ def parts_insersup(lg: dict) -> tuple[int, list[int]] | None:
     if total <= 0:
         return None
     return int(total), trois_parts(round(float(tx) * float(s_) / 100), float(p_), total)
+
+
+def valeurs_parts_insersup(lg: dict, fid: str, portee: str | None = None) -> list[dict]:
+    """Les trois parts et l'effectif suivi d'une ligne InserSup, déclarés au vérificateur des chiffres comme lire_fiche les
+    écrit ; vide sans parts. `lg` : la ligne (avec, si elle les a, dispositif, promotion, diplôme et source)."""
+    tp = parts_insersup(lg)
+    if tp is None:
+        return []
+    lib_ = f"({lg.get('dispositif', 'InserSup')}, promotion {lg.get('promotion')}, {lg.get('diplome')})"
+    return ([{"valeur": float(x), "unite": "pct", "portee": portee, "id": fid, "cle": f"insertion.part_{k}",
+              "source_id": lg.get("source_id"), "libelle": f"Insertion, diplômés suivis à 12 mois, {nom} {lib_}"}
+             for (k, nom), x in zip(PARTS_NATIONALES, tp[1])]
+            + [{"valeur": float(tp[0]), "unite": "effectif", "portee": portee, "id": fid, "cle": "insertion.diplomes_suivis",
+                "source_id": lg.get("source_id"), "libelle": f"Insertion, diplômés suivis à 12 mois {lib_}"}])
 
 
 def _chiffres_insertion(lg: dict, dire_sans_taux: bool = True, detail: bool = True) -> list[str]:
