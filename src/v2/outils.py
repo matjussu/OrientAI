@@ -179,7 +179,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "las_compte_national", "sante_ligatures_perdues", "intitule_exact_apres", "duree_repartition",
              "dauphine_avant", "jargon_moteur_avant",
              # Contre-relecture de la PR A (18/11), retouches R1 à R10.
-             "homonyme_par_liste", "alternance_phrase_pr_a")
+             "homonyme_par_liste", "alternance_phrase_pr_a", "las_a_mi_chemin", "comparer_a_mi_chemin")
 # R2 (contre-relecture de la PR A, 18/11) : la définition unique de la ligne « Existe en alternance » d'une fiche
 # Parcoursup, que la valeur soit disponible ou non (`Outils._ligne_alternance`).
 DEFINITION_ALTERNANCE_PSUP = ("Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, "
@@ -1423,6 +1423,7 @@ class Outils:
                                   lambda fil: self._compter_cs(fil, kw))
         if (sante and sante[2]) or note_filiere:
             r.texte = (note_filiere or sante[2]) + "\n" + r.texte
+        r.texte = self._notes_las_et_reforme(r.texte, [x["id"] for x in res["resultats"]], p.types)
         secondaires = self._prepas_secondaires(p, kw, res) or self._las_secondaires(p, kw, res)
         if secondaires:
             r.texte = r.texte.replace(self.perimetre_vide, secondaires + "\n" + self.perimetre_vide, 1) \
@@ -1586,8 +1587,8 @@ class Outils:
             bas, haut = min(lus, key=lambda x: (x[1], x[0])), max(lus, key=lambda x: (x[1], x[0]))
             n = len({x[0] for x in lus})
             portee = f"ensemble : sur les {len(ids)} formations de cette recherche, {n} renseignées"
-            morceaux.append(f"{lib} de {_fr(bas[1])} {symbole} [{bas[0]}] à {_fr(haut[1])} {symbole} [{haut[0]}] "
-                            f"({n} renseignées)")
+            morceaux.append(f"{lib} de {_fr(bas[1])} {symbole} [{bas[0]}]{self._marque_borne(bas[0])} à "
+                            f"{_fr(haut[1])} {symbole} [{haut[0]}]{self._marque_borne(haut[0])} ({n} renseignées)")
             cle = champ if session is None else f"{champ}@{session}"
             for borne, x in (("min", bas), ("max", haut)):
                 libelle = f"{lib[0].upper()}{lib[1:]}, {'minimum' if borne == 'min' else 'maximum'} sur les {len(ids)} formations de cette recherche"
@@ -1772,7 +1773,10 @@ class Outils:
             f = self.par_id.get(fid)
             if not st.est_pass_las(f):
                 return None
-            texte, meta, valeurs = st.chaine(fid, f, con=self.base.con, niveau=niveau, profil=profil)
+            # R3 (G3-02) : l'en-tête de la chaîne dit la LAS comme les listes (« [psup:27512] Licence - Portail Chimie
+            # (majeure Chimie) » sans « LAS »).
+            nom = None if sabotage() == "las_a_mi_chemin" else self._designation(fid, f["intitule"])
+            texte, meta, valeurs = st.chaine(fid, f, con=self.base.con, niveau=niveau, profil=profil, nom=nom)
         else:
             voie = st.voie_demandee(mention)
             if not voie:
@@ -1859,7 +1863,9 @@ class Outils:
             licences = [r[0] for r in con.execute(
                 "SELECT vers FROM lien_lu WHERE de = ? AND nature = 'releve_de' AND type_vers = 'diplome_national' "
                 "AND vers LIKE 'dn:licence:%' ORDER BY regle_id, vers", (fid,))]   # mention propre, puis seconde
-            quoi = f"[{fid}] {self.par_id[fid]['intitule']}"
+            # R3 : l'en-tête de suites dit la LAS comme les listes (G3-02 : « (majeure ...) » sans « LAS »).
+            quoi = f"[{fid}] " + (self.par_id[fid]["intitule"] if sabotage() == "las_a_mi_chemin"
+                                  else self._designation(fid, self.par_id[fid]["intitule"]))
             site = self._suites_site(fid)
         else:
             site = None
@@ -2175,8 +2181,9 @@ class Outils:
             if len({v["id"] for v in vs}) < 2:
                 continue
             bas, haut = min(vs, key=lambda v: (v["valeur"], v["id"])), max(vs, key=lambda v: (v["valeur"], v["id"]))
-            morceaux.append(f"{lib} de {_fr(bas['valeur'])} {symbole} [{bas['id']}] à {_fr(haut['valeur'])} {symbole} "
-                            f"[{haut['id']}] ({len({v['id'] for v in vs})} fiches)")
+            morceaux.append(f"{lib} de {_fr(bas['valeur'])} {symbole} [{bas['id']}]{self._marque_borne(bas['id'])} à "
+                            f"{_fr(haut['valeur'])} {symbole} [{haut['id']}]{self._marque_borne(haut['id'])} "
+                            f"({len({v['id'] for v in vs})} fiches)")
         if not morceaux:
             return ""
         return (f"\n\nSur les {nb_fiches} fiches lues dans cet appel : " + " ; ".join(morceaux)
@@ -2650,6 +2657,9 @@ class Outils:
             f"- [{i}] {self._nom_liste(i, fi['formation']['intitule'])} | {fi['formation']['etablissement']} | "
             f"{(fi['lieux'] or [{}])[0].get('commune')}" for i, fi in fiches.items()])
         valeurs = []
+        mi_chemin = sabotage() == "comparer_a_mi_chemin"
+        textes_cites: set[str] = set()      # R4 : le texte de la source d'un coût chiffré, une fois par fiche
+        ligne_cout = False
         for c in champs:
             cles = sorted({k for fi in fiches.values() for k in fi["valeurs"] if notion(k) == c},
                           key=lambda k: -int(k.partition("@")[2] or 0))
@@ -2662,16 +2672,33 @@ class Outils:
                         morceaux.append(f"[{i}] " + self._cout_absent(fi, sources))
                     elif v is None:
                         a_la_notion = any(notion(k) == c for k in fi["valeurs"])
+                        equivalent = None if mi_chemin or a_la_notion else self._equivalent_compare(c, fi, sources)
                         morceaux.append(f"[{i}] " + ("non publié pour cette session" if a_la_notion
-                                                     else "sans objet pour cette formation"))
+                                                     else equivalent or "sans objet pour cette formation"))
                     elif v["statut"] != "disponible":
                         morceaux.append(f"[{i}] non disponible ({v.get('raison')})")
                     else:
-                        morceaux.append(f"[{i}] {f._valeur_lisible(v)} ({v.get('millesime')}, "
-                                        f"{f._renvoi(sources, v.get('source_id'))})")
+                        texte = f"[{i}] {f._valeur_lisible(v)} ({v.get('millesime')}, " \
+                                f"{f._renvoi(sources, v.get('source_id'))})"
+                        source = fi["valeurs"].get("cout.texte_source")
+                        if c.startswith("cout.") and not mi_chemin and i not in textes_cites and source is not None \
+                                and source["statut"] == "disponible":
+                            # R4 (G4-03) : la condition d'un montant est dans le texte de la source ; elle n'était
+                            # citée que du côté sans chiffre (psup:25011, 20 747 euros, face à l'apprentissage gratuit).
+                            texte += f", texte de la source : « {source['valeur']} »"
+                            textes_cites.add(i)
+                        morceaux.append(texte)
                         valeurs += _valeurs_structurees(i, {cle: v}, self.libelles)
                 titre = (self.libelles.get(c) or c) + (f", session {session}" if session else "")
                 lignes.append(f"- {titre} : " + " ; ".join(morceaux))
+                ligne_cout = ligne_cout or c.startswith("cout.")
+        # R4 (G4 N1, G5 N4) : aucune fiche n'a de montant comparable (fourchette seule, gratuité de l'apprenti, coût
+        # non disponible), et comparer se taisait sur le coût alors que lire_fiche en dit quelque chose (efts
+        # psup_app:24981 contre psup:25090 ; IEP psup:31214, 0 à 14 900 euros, contre psup:34465).
+        if not mi_chemin and not ligne_cout and set(COMPARER_COUT) & set(champs) and any(
+                notion(k) == "cout" or notion(k).startswith("cout.") for fi in fiches.values() for k in fi["valeurs"]):
+            lignes.append("- Coût : " + " ; ".join(f"[{i}] " + self._cout_absent(fi, sources, resume=True)
+                                                    for i, fi in fiches.items()))
         # M7 (relecture de la prod) : une fiche qui ne porte aucun des chiffres comparés le dit, avec ce qu'elle porte.
         # Mesure du 17/11 : 1 399 fiches univ (SISE, Dauphine) recevaient une comparaison vide ou faite de « sans objet ».
         if sabotage() != "comparer_cout_sans_objet":
@@ -2680,8 +2707,24 @@ class Outils:
                     portees = sorted({self.libelles.get(notion(k)) or notion(k) for k in fi["valeurs"]})
                     lignes.append(f"- [{i}] ne porte aucun des chiffres comparés ici"
                                   + (f" ; sa fiche porte : {', '.join(portees)} (lire_fiche)" if portees else "") + ".")
-        lignes.append(f._legende(sources))
-        return Resultat(texte="\n".join(lignes), valeurs=valeurs, ids=ids, meta={"champs": champs})
+        if sources or mi_chemin:        # R4 (G8) : plus de « Sources : » suivi de rien
+            lignes.append(f._legende(sources))
+        texte = self._notes_las_et_reforme("\n".join(lignes), ids, None)
+        return Resultat(texte=texte, valeurs=valeurs, ids=ids, meta={"champs": champs})
+
+    # R4 : la notion qu'une fiche publie à la place de celle qu'on compare (G2-09 : « Candidats ayant postulé » « sans
+    # objet » pour psup_app:36546, dont la fiche porte « Candidats (vœux) : 522 »).
+    EQUIVALENTS_COMPARER = {"candidats_ont_postule": ("voeux_toutes_phases_bilan_final",)}
+
+    def _equivalent_compare(self, champ: str, fi: dict, sources: list[str]) -> str | None:
+        for autre in self.EQUIVALENTS_COMPARER.get(champ, ()):
+            cles = sorted((k for k in fi["valeurs"] if notion(k) == autre), key=lambda k: -int(k.partition("@")[2] or 0))
+            v = fi["valeurs"][cles[0]] if cles else None
+            if v is not None and v["statut"] == "disponible":
+                return (f"pas publié sous cette forme ; sa fiche publie : {(self.libelles.get(autre) or autre).lower()} "
+                        f"{self.formats._valeur_lisible(v)} ({v.get('millesime')}, "
+                        f"{self.formats._renvoi(sources, v.get('source_id'))})")
+        return None
 
     def _designation(self, fid: str, intitule: str | None) -> str:
         """M6b, M6e, M6g (relecture de la prod) : l'intitulé d'une ligne de liste ou de comparaison, suivi de ce qui
@@ -2710,6 +2753,36 @@ class Outils:
         if f["espace"] == "psup_app" and "apprentissage" not in norme:
             marques.append("en apprentissage")
         return texte + (f" ({' ; '.join(marques)})" if marques else "")
+
+    def _notes_las_et_reforme(self, texte: str, ids: list[str], types: list[str] | None) -> str:
+        """R3 (contre-relecture de la PR A, 18/11) : la marque LAS de la PR A n'allait pas jusqu'au bout. Le type
+        « licence » rend aussi les LAS (`DEPLIAGE_TYPES`, voulu, 23/09) sans le dire (G2-04 : « "types": ["las",
+        "licence"] » seul dans l'en-tête) ; une liste de PASS ou de LAS sortait sans la réforme annoncée pour 2027, que
+        trouver_formation, lire_fiche et suites disent (G3-09 : les 13 PASS de Paris, places et taux 2025). Ajoute ces
+        deux phrases, une fois chacune, après l'en-tête. Levier `las_a_mi_chemin`."""
+        if sabotage() == "las_a_mi_chemin":
+            return texte
+        from src.v2 import sante as st
+        types_lus = {self.par_id[i]["type"] for i in ids if i in self.par_id}
+        notes = []
+        if types and "licence" in types and "las" not in types:
+            notes.append("Le type « licence » comprend aussi les LAS (licences avec option accès santé) : elles sont "
+                         "marquées « LAS » dans la liste.")
+        if types_lus & {"pass", "las"} and "rentrée 2027" not in texte:
+            notes.append(st.note_reforme().strip())
+        if not notes:
+            return texte
+        tete, _, reste = texte.partition("\n")
+        return "\n".join([tete, *notes, reste]) if reste else "\n".join([tete, *notes])
+
+    def _marque_borne(self, fid: str) -> str:
+        """R3 : une fiche citée à une borne de fourchette dit qu'elle est une LAS quand son intitulé ne le dit pas
+        (« de 16 % [psup:31962] à 100 % », Amiens, G2-04). Levier `las_a_mi_chemin`."""
+        f = self.par_id.get(fid)
+        if f is None or sabotage() == "las_a_mi_chemin" or f["type"] != "las" \
+                or re.search(r"(las|l as|acces sante)", f.get("intitule_norm") or ""):
+            return ""
+        return " (LAS)"
 
     def _grouper_homonymes(self, b: bc.Base) -> dict[str, dict]:
         """R1 (contre-relecture de la PR A, 18/11) : les vrais homonymes, calculés une fois sur toute la base. Deux fiches
@@ -2760,7 +2833,7 @@ class Outils:
         nom = self._designation(fid, intitule)
         return nom if sabotage() == "homonyme_par_liste" else nom + self._marque_homonyme(fid)
 
-    def _cout_absent(self, fi: dict, sources: list[str]) -> str:
+    def _cout_absent(self, fi: dict, sources: list[str], resume: bool = False) -> str:
         """M7 (relecture de la prod) : une ligne de coût d'une fiche qui n'a pas ce montant dit l'état du coût que
         lire_fiche rend, jamais « sans objet » (lu « pas de frais » face à une école à 8 500 euros). Mesure du 17/11 sur
         la base servie (relecture-prod/M7.md) : 24 127 fiches, dont 11 554 au coût non disponible, 11 802 gratuites pour
@@ -2769,16 +2842,35 @@ class Outils:
         cout = vals.get("cout")
         if cout is not None and cout["statut"] != "disponible":
             return f"non disponible ({cout.get('raison')})"
+        # `resume` (R4) : la ligne « Coût » écrite quand aucune fiche n'a de montant comparable ; rien n'y est « sous
+        # cette forme ». La fiche publie ses montants et son texte de source.
+        prefixe = "" if resume else "pas publié sous cette forme ; "
+        autres = [(k, v) for k, v in vals.items() if notion(k).startswith("cout.") and v["statut"] == "disponible"
+                  and notion(k) != "cout.texte_source"]
         texte = vals.get("cout.texte_source")
+        if resume and autres:
+            bornes = {notion(k): v for k, v in autres if notion(k) in ("cout.fourchette_min_eur", "cout.fourchette_max_eur")}
+            morceaux = []
+            if len(bornes) == 2:
+                bas, haut = bornes["cout.fourchette_min_eur"], bornes["cout.fourchette_max_eur"]
+                morceaux.append(f"frais de scolarité de {_fr(bas['valeur'])} à {_fr(haut['valeur'])} euros selon "
+                                f"l'Onisep, période non précisée par ces chiffres "
+                                f"({self.formats._renvoi(sources, bas.get('source_id'))})")
+                autres = [(k, v) for k, v in autres if notion(k) not in bornes]
+            morceaux += [f"{(self.libelles.get(notion(k)) or k).lower()} {self.formats._valeur_lisible(v)} "
+                         f"({self.formats._renvoi(sources, v.get('source_id'))})" for k, v in sorted(autres)]
+            return "la fiche publie : " + " ; ".join(morceaux) + (
+                f" ; texte de la source : « {texte['valeur']} »" if texte is not None and texte["statut"] == "disponible"
+                else "")
         if texte is not None and texte["statut"] == "disponible":
-            return (f"pas publié sous cette forme ; texte de la source : « {texte['valeur']} » "
+            return (f"{prefixe}texte de la source : « {texte['valeur']} » "
                     f"({texte.get('millesime')}, {self.formats._renvoi(sources, texte.get('source_id'))})")
-        autres = [(k, v) for k, v in vals.items() if notion(k).startswith("cout.") and v["statut"] == "disponible"]
         if autres:
-            return "pas publié sous cette forme ; la fiche publie : " + " ; ".join(
+            return f"{prefixe}la fiche publie : " + " ; ".join(
                 f"{(self.libelles.get(notion(k)) or k).lower()} {self.formats._valeur_lisible(v)} "
                 f"({self.formats._renvoi(sources, v.get('source_id'))})" for k, v in sorted(autres))
-        return "coût absent de ma base pour cette formation"
+        # R9 : « ma base » est un mot du moteur, pas de l'élève.
+        return "coût non renseigné pour cette formation"
 
     def chercher_connaissance(self, p: ChercherConnaissance, etat=None, embed=None) -> Resultat:
         """Section 4 du CONTRAT-etape6. En mode mixte, l'embedding de la question vient de `embed` (client du fil) ;

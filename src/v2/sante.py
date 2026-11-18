@@ -290,14 +290,17 @@ def regles_acces(enrs: dict, voies: list[str], kine: bool) -> list[str]:
 
 
 def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None = None, con=None,
-           niveau: str | None = None, profil: bool = False) -> tuple[str, dict, list[dict]]:
+           niveau: str | None = None, profil: bool = False, nom: str | None = None) -> tuple[str, dict, list[dict]]:
     """(texte, meta, valeurs) : la chaîne d'une fiche PASS ou LAS (`fid`, `fiche`, `con`) ou d'une voie (« PASS »,
     « LAS », « PASS ou LAS »). `niveau` : niveau du profil (maillon 0). `profil` : l'annexe 6 du SIES (bac, mention,
-    origine sociale), seulement sur demande explicite de l'élève sur son profil (D6)."""
+    origine sociale), seulement sur demande explicite de l'élève sur son profil (D6). `nom` : la désignation de la fiche
+    telle que les listes la rendent (R3 du 18/11 : la marque LAS), à défaut l'intitulé et la spécialité."""
     enrs: dict[str, dict] = {}
     valeurs: list[dict] = []
     voies = [_voie_fiche(fiche)] if fiche else (["PASS", "LAS"] if voie == "PASS ou LAS" else [voie])
-    if fiche:
+    if fiche and nom:
+        quoi = f"[{fid}] {nom}"
+    elif fiche:
         quoi = f"[{fid}] {fiche['intitule']}" + (f" ({fiche['specialite']})" if fiche.get("specialite") else "")
     else:
         quoi = " et ".join(voies)

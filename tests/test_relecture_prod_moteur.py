@@ -155,10 +155,66 @@ def test_m7_levier_rend_sans_objet_et_rougit(o, sabote):
 def test_m7_fiche_sans_chiffre_comparable_le_dit(o, sabote):
     t = o.executer("comparer", {"ids": ["univ:df136697919", "psup:50683"]}).texte
     assert "[univ:df136697919] ne porte aucun des chiffres comparés ici ; sa fiche porte : Candidature" in t
-    assert "[univ:df136697919] coût absent de ma base" in t
+    assert "[univ:df136697919] coût non renseigné pour cette formation" in t
     assert "[psup:50683] ne porte aucun" not in t
     sabote("comparer_cout_sans_objet")
     assert "ne porte aucun des chiffres" not in o.executer("comparer", {"ids": ["univ:df136697919", "psup:50683"]}).texte
+
+
+# ── R3 (contre-relecture de la PR A, 18/11) : la LAS et la réforme 2027 partout ──────────────────────────────────────
+def _temoin_r3(o) -> bool:
+    """trouver_formation (R1, `_nom_liste`) et suites (G3-02) disent la LAS ; le type « licence » dit qu'il comprend les
+    LAS (G2-04, Amiens) ; une liste ou une comparaison de PASS dit la réforme 2027 (G3-09, les 13 PASS de Paris)."""
+    trouver = o.executer("trouver_formation", {"texte": "Licence Portail Chimie Le Mans"}).texte
+    suites = o.executer("suites", {"id": "psup:27512"}).texte
+    amiens = o.executer("chercher_formations", {"types": ["licence"], "communes": ["80021"]}).texte
+    paris = o.executer("chercher_formations", {"types": ["pass"], "communes": ["75056"]}).texte
+    comp = o.executer("comparer", {"ids": ["psup:28097", "psup:28451"]}).texte
+    return ("[psup:26996] Licence - Portail Physique, chimie - Parcours physique-chimie ou physique franco-allemand "
+            "(LAS : licence avec option accès santé)" in trouver
+            and "[psup:27512] Licence - Portail Chimie (LAS : licence avec option accès santé)." in suites
+            and "Le type « licence » comprend aussi les LAS" in amiens
+            and "rentrée 2027" in paris and "rentrée 2027" in comp)
+
+
+def test_r3_la_las_et_la_reforme_sont_dites_partout(o, sabote):
+    assert _temoin_r3(o)
+
+
+def test_r3_borne_de_fourchette_marque_la_las(o):
+    las = next(f["id"] for f in o.index if f["type"] == "las" and "las" not in f["intitule_norm"].split())
+    assert o._marque_borne(las) == " (LAS)" and o._marque_borne("psup:10202") == ""
+
+
+def test_r3_levier_rend_la_correction_a_mi_chemin_et_rougit(o, sabote):
+    sabote("las_a_mi_chemin")
+    assert not _temoin_r3(o)
+
+
+# ── R4 : comparer ne se tait plus sur le coût ni sur les candidats ───────────────────────────────────────────────────
+def _temoin_r4(o) -> bool:
+    """Aucune fiche à montant comparable : la gratuité de l'apprenti (efts psup_app:24981, G4 N1) et la fourchette d'un IEP
+    (psup:31214, G5 N4) disparaissaient. Candidats « sans objet » d'une fiche en apprentissage qui en porte 522
+    (psup_app:36546, G2-09). Montant sous condition cité sans sa condition (psup:25011, G4-03). « Sources : » vide (G8)."""
+    efts = o.executer("comparer", {"ids": ["psup_app:24981", "psup:25090"]}).texte
+    iep = o.executer("comparer", {"ids": ["psup:31214", "psup:34465"]}).texte
+    deust = o.executer("comparer", {"ids": ["psup_app:36546", "psup:31233"]}).texte
+    es = o.executer("comparer", {"ids": ["psup_app:33945", "psup:25011"]}).texte
+    univ = o.executer("comparer", {"ids": ["univ:df136697919", "univ:daf5e11ee76"]}).texte
+    return ("- Coût : [psup_app:24981] la fiche publie : gratuit pour l'apprenti oui" in efts
+            and "[psup:31214] la fiche publie : frais de scolarité de 0 à 14900 euros selon l'Onisep" in iep
+            and "[psup_app:36546] pas publié sous cette forme ; sa fiche publie : candidats (vœux) 522 candidats" in deust
+            and "[psup:25011] 20747 euros (2026, S6), texte de la source : « 20747 euros en 2026 (pris en charge" in es
+            and not univ.rstrip().endswith("Sources :"))
+
+
+def test_r4_comparer_dit_le_cout_et_les_candidats(o, sabote):
+    assert _temoin_r4(o)
+
+
+def test_r4_levier_rend_comparer_d_avant_et_rougit(o, sabote):
+    sabote("comparer_a_mi_chemin")
+    assert not _temoin_r4(o)
 
 
 # ── M1 et M3 : « Existe en alternance » ───────────────────────────────────────────────────────────────────────────────
