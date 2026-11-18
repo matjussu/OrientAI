@@ -60,6 +60,26 @@ def main() -> None:
     with open(DEPOT / "data/reference/v3b_rattachements.csv", encoding="utf-8") as f:
         rat = {r["cle"]: r for r in csv.DictReader(f, delimiter=";")}
     actions = {(r["Action de Formation (AF) identifiant Onisep"], r["ENS code UAI"].strip()): r for r in lire_csv("actions")}
+    # Autres sources écrites (Jarvis, 18/11 : chaque preuve qui fonde une décision est dans le dossier) : catalogue
+    # Parcoursup 2026 (UAI, coordonnées), lignes du document des places de l'école du lieu, autres lieux d'une action.
+    import math
+    with open(DEPOT / "data/raw/cartographie_parcoursup_2026.csv", encoding="utf-8-sig", newline="") as fh:
+        catalogue = {r["gta"]: r for r in csv.DictReader(fh, delimiter=";")}
+    with open(DEPOT / "data/reference/v3b_places_2026.csv", encoding="utf-8") as fh:
+        lignes_places = {}
+        for r in csv.DictReader(fh, delimiter=";"):
+            lignes_places.setdefault(r["n"], r)
+    sys.path.insert(0, str(ICI))
+    from proposer_places import ECOLES
+
+    def distance(la, lo, gps):
+        try:
+            b_la, b_lo = (float(x) for x in gps.split(","))
+        except (ValueError, AttributeError):
+            return None
+        p1, p2 = math.radians(la), math.radians(b_la)
+        h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(b_lo - lo) / 2) ** 2
+        return round(2 * 6371000 * math.asin(math.sqrt(h)))
     std = {r["Numero_Fiche"]: r for r in lire_csv("rncp_standard")}
     cert, part = defaultdict(list), defaultdict(list)
     for r in lire_csv("rncp_certificateurs"):
@@ -150,9 +170,41 @@ def main() -> None:
         lignes += ["", "## Lignes InserSup candidates (export du 18/11/2026, couples établissement et diplôme)", ""]
         lignes += [f"- UAI {x['uai']} ({x['uo_lib']}), code {x['diplome']} : « {x['libelle']} » ; types "
                    f"{', '.join(x['types'])} ; promotions {', '.join(x['promos'])}" for x in l["insersup"]] or ["- aucune"]
+        # ── Autres sources écrites ──
+        la, lo = float(a["ENS latitude"]), float(a["ENS longitude"])
+        lignes += ["", "## Autres sources écrites", "",
+                   f"- page web de l'action dans l'export Onisep (champ « AF page web ») : {a['AF page web'] or 'vide'}",
+                   f"- adresse et coordonnées du lieu (Onisep) : {a['ENS adresse']}, {a['ENS code postal']} {a['ENS commune']} ; "
+                   f"{la}, {lo}"]
+        for c in l["candidates"]:
+            cat = catalogue.get(c["id"].split(":", 1)[1], {})
+            dist = distance(la, lo, cat.get("etab_gps"))
+            lignes.append(f"- {c['id']} au catalogue Parcoursup 2026 : UAI {cat.get('etab_uai') or '?'} ; coordonnées "
+                          f"{cat.get('etab_gps') or '?'} ; distance au lieu Onisep : {dist if dist is not None else '?'} m")
+        absents = [g for g, r in catalogue.items() if r["etab_uai"] == l["uai"] and f"psup:{g}" not in en_base]
+        lignes += [f"- vœux du catalogue Parcoursup 2026 au même UAI, ABSENTS de la base : "
+                   + ("; ".join(f"{g} « {catalogue[g]['etab_nom'][:60]} » « {catalogue[g]['nm'][:80]} »" for g in absents)
+                      or "aucun")]
+        autres_lieux = [(x, r["Lieu d'enseignement (ENS) libellé"]) for (af, x), r in actions.items()
+                        if af == l["AF"] and x != l["uai"]]
+        lignes.append("- la même action Onisep est aussi listée à : " + ("; ".join(f"{n} (UAI {x})" for x, n in autres_lieux)
+                                                                       or "aucun autre lieu"))
+        ecoles_lieu = [e for e in ECOLES if re.search(e[1], lieu)
+                       and (e[2] is None or re.match(e[2], a["ENS commune"]))]
+        lp = [r for r in lignes_places.values() if any(re.match(e[0], r["ecole_programme"]) for e in ecoles_lieu)]
+        lignes.append("- lignes du document du ministère des places 2026 dont l'école est celle du lieu : "
+                      + ("; ".join(f"annexe {r['annexe']}, page {r['pages']} : « {r['ecole_programme'][:90]} »" for r in lp)
+                         or "aucune"))
         lignes += ["", "## Question", "", "Quelles fiches Parcoursup portent ce diplôme (aucune, une, plusieurs, ou non "
                    "départagé) ? Quelle ligne InserSup (aucune ou laquelle, et sa portée) ? Preuves écrites."]
         if refaire is None or f"R-{i:02d}" in refaire:
+            texte = "\n".join(lignes)
+            # Le générateur échoue si une réponse retenue n'est pas visible dans le fichier (leçon du 18/11, B527).
+            manque = [f for f in rat[k]["fiches"].split() if f"### {f} " not in texte]
+            if rat[k]["insersup_diplome"] and f"code {rat[k]['insersup_diplome']}" not in texte:
+                manque.append(rat[k]["insersup_diplome"])
+            if manque:
+                raise SystemExit(f"R-{i:02d} : réponse retenue invisible dans le fichier : {manque}")
             ecrire(SORTIE / f"R-{i:02d}.md", lignes)
         index.append(f"- `R-{i:02d}.md`")
         v = rat[k]

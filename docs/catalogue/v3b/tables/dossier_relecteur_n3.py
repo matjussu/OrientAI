@@ -80,6 +80,10 @@ def main() -> None:
         l.append(f"({len(cands)} lignes candidates, toutes listées)")
         l += ["", "## Question", "", "Quelle ligne InserSup porte ce diplôme dans cette école (laquelle, portée) ? Ou "
               "« aucune », ou « non départagé ». Preuves écrites."]
+        r0 = table[k]
+        if r0["insersup_diplome"] and f"code {r0['insersup_diplome']}" not in "\n".join(l):
+            # Le générateur échoue si la ligne retenue n'est pas visible (leçon du 18/11, B527).
+            raise SystemExit(f"I-{i:02d} : ligne retenue {r0['insersup_diplome']} invisible dans le fichier")
         if refaire is None or f"I-{i:02d}" in refaire:
             (SORTIE / f"I-{i:02d}.md").write_text("\n".join(l) + "\n", encoding="utf-8")
         index.append(f"- `I-{i:02d}.md`")
