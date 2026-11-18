@@ -238,4 +238,4 @@ def test_leviers_tous_temoins():
     """Chaque contrôle nommé a son levier, et chaque levier de base a son témoin fautif ici."""
     base_ = {v for k, v in C.LEVIERS.items() if k in C.CONTROLES}
     assert base_ == set(TEMOINS), base_ ^ set(TEMOINS)
-    assert len(C.LEVIERS) == 11
+    assert len(C.LEVIERS) == 12          # 11 contrôles et la garde de licence de la construction (T-V3B-LICENCE)

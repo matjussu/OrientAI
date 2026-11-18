@@ -90,3 +90,31 @@ def test_construction_a_blanc_rougit_la_presence(monkeypatch):
     e, con = construire(monkeypatch, "construction_a_blanc")
     out = C.controler(con, T)
     assert "T-V3B-PRESENCE" in out and e.bilan()["valeurs"] == 0
+
+
+def test_garde_de_licence_fait_echouer_la_construction(monkeypatch):
+    """Une source du lot hors LICENCES_EXPOSEES ne doit pas disparaître de l'affichage sans bruit : la construction
+    échoue (levier `source_non_exposee`, qui déclare la source des places « non établie »)."""
+    with pytest.raises(ValueError, match="T-V3B-LICENCE"):
+        construire(monkeypatch, "source_non_exposee")
+
+
+BASE_SERVIE = __import__("pathlib").Path.home() / "projets/_orientai-ref/train1-2026-11-17-d/base_etape_c.sqlite"
+
+
+@pytest.mark.skipif(not BASE_SERVIE.exists(), reason="base servie absente : la règle du même UAI lit ses vrais domaines")
+def test_domaines_des_fiches_neuves(monkeypatch):
+    """Arbitrage de Jarvis (18/11) : 19 fiches rangées par la NSF RNCP ; Polytechnique à HEC, IFM créateur et ESMOD
+    restent en non_precise. Les fiches Parcoursup portent leurs vrais domaines (base servie, immuable) : la règle du même
+    UAI passe avant la NSF, comme dans la construction."""
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_C", raising=False)
+    con = sqlite3.connect(f"file:{BASE_SERVIE}?immutable=1", uri=True)
+    formations = [{"id": i, "espace": e_, "uai": u, "domaine": d}
+                  for i, e_, u, d in con.execute("SELECT id, espace, uai, domaine FROM formation WHERE espace IN ('psup', 'psup_app')")]
+    e = E.EcolesV3b(formations, [], [], T)
+    e.construire()
+    par_cle = {f["identifiant_source"]: f for f in e.formations if f["id"].startswith("univ:e")}
+    assert par_cle["AF.107753|0694081L"]["domaine"] == "arts"                  # Brassart Lyon
+    for cle in ("AF.43242|0783054W", "AF.74074|0754566F", "AF.79545|0754107G"):
+        assert par_cle[cle]["domaine"] == "non_precise"
+    assert e.bilan()["comptes"]["domaine_par_nsf"] == 19

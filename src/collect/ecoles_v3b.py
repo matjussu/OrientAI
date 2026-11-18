@@ -176,8 +176,12 @@ class EcolesV3b:
         if len(doms) == 1:
             d = next(iter(doms))
             return d, f"V3B:domaine des fiches Parcoursup du même UAI ({d})"
+        dec = self.t["domaines_neuves"].get(f"{a['AF']}|{a['uai']}")
+        if dec and dec["domaine"] != "non_precise":
+            self.comptes["domaine_par_nsf"] += 1
+            return dec["domaine"], f"V3B:nsf:{dec['motif'][:80]} (table relue, arbitrage de Jarvis du 18/11)"
         self.comptes["domaine_non_calcule"] += 1
-        return "non_precise", "V3B:domaine non calculé (aucune fiche du même UAI, ou plusieurs domaines)"
+        return "non_precise", "V3B:domaine non calculé (" + (dec["motif"][:120] if dec else "aucune règle") + ")"
 
     def _commune(self, a: dict) -> dict | None:
         """Commune du lieu Onisep : nom et département tiré du code postal (97x, 98x sur trois chiffres ; Corse 2A ou
@@ -317,6 +321,20 @@ class EcolesV3b:
                 self._ecrire(id_, cle, a)
             self.ids_par_cle[cle] = ids
             self.comptes["lignes_ecrites"] += 1
+        self.garde_licences()
+
+    def garde_licences(self) -> None:
+        """Garde bruyante (Jarvis, 18/11) : le moteur n'expose que les sources de `LICENCES_EXPOSEES` ; une valeur du lot
+        sous une autre source disparaîtrait sans bruit de l'affichage. La construction échoue à la place."""
+        from src.collect.graphe_debouches import LICENCES_EXPOSEES
+        sources = {s["source_id"]: dict(s) for s in SOURCES}
+        if self.sabotage == "source_non_exposee":
+            sources[S_PLACES]["licence_statut"] = "non_etablie"
+        utilisees = {v["source_id"] for v in self.valeurs if v["champ"].startswith("ecole_") and v["source_id"]}
+        utilisees |= {l["source_id"] for l in self.lieux if l["id"].startswith("univ:e") and l["source_id"]}
+        fautes = sorted(s for s in utilisees if s not in sources or sources[s]["licence_statut"] not in LICENCES_EXPOSEES)
+        if fautes:
+            raise ValueError(f"T-V3B-LICENCE : sources du lot non exposées par le moteur (filtrées sans bruit) : {fautes}")
 
     def bilan(self) -> dict:
         return {"comptes": dict(self.comptes), "valeurs": len([v for v in self.valeurs if v["champ"].startswith("ecole_")]),

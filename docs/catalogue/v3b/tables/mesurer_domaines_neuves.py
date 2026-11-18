@@ -4,7 +4,9 @@ Jarvis du 18/11 : tableau avant toute application ; un cas ambigu reste en non_p
 Règle proposée, celle de la base pour les mentions neuves (`base_etape_c`, « MENTION:nsf:grp:<code> ») : le groupe NSF
 (trois premiers caractères du code NSF) de la fiche RNCP du diplôme (export du 17/11, `Nsf.csv`) donne la clé
 d'affichage par `nsf_bts.GroupesBTS.cle_affichage`. Ambigu : plusieurs groupes qui donnent des domaines différents,
-aucun code NSF, ou un groupe sans clé d'affichage. Lecture seule. Sortie : tableau Markdown sur la sortie standard.
+aucun code NSF, ou un groupe sans clé d'affichage. Lecture seule. Sortie : tableau Markdown sur la sortie standard ;
+avec `--ecrire`, la table décidée `data/reference/v3b_domaines_neuves.csv` (arbitrage de Jarvis du 18/11 : les
+propositions appliquées sauf EXCLUSIONS, qui restent en non_precise).
 """
 from __future__ import annotations
 
@@ -20,6 +22,13 @@ from src.collect import controles_v3b as C  # noqa: E402
 from src.collect.nsf_bts import GroupesBTS  # noqa: E402
 
 T = C.tables()
+# Arbitrage de Jarvis (18/11) : conformes à la règle, faux pour un élève ; restent en non_precise.
+EXCLUSIONS = {
+    "AF.43242|0783054W": "« maths » serait faux pour un élève (Master of Science and Technology de Polytechnique à HEC)",
+    "AF.74074|0754566F": "« ingenieur » serait faux pour une formation de mode (groupe NSF 242, B526)",
+    "AF.79545|0754107G": "« ingenieur » serait faux pour une formation de mode (groupe NSF 242, B526)",
+}
+DECIDE = []
 nsf = defaultdict(list)
 for r in lire_csv("rncp_nsf") if "rncp_nsf" in __import__("communs").FICHIERS else []:
     nsf[r["Numero_Fiche"]].append((r["Nsf_Code"], r["Nsf_Intitule"]))
@@ -59,5 +68,20 @@ for cle, a in sorted(T["actions"].items()):
     n += 1
     nsf_txt = " ; ".join(f"{c} {l.split(' : ', 1)[-1][:40]} -> {doms[c]}" for c, l in codes) or "-"
     actuel = next(iter(par_uai[a["uai"]])) if len(par_uai[a["uai"]]) == 1 else "non_precise"
+    if actuel == "non_precise":
+        dom, motif = (("non_precise", "exclu par arbitrage de Jarvis (18/11) : " + EXCLUSIONS[cle]) if cle in EXCLUSIONS
+                      else (prop, f"groupe NSF de la fiche RNCP ({nsf_txt[:120]})") if prop != "non_precise"
+                      else ("non_precise", statut))
+        DECIDE.append({"cle": cle, "domaine": dom, "motif": motif})
     print(f"| {n} | {cle} | {a['lieu'][:30]} | {a['rncp_intitule'][:45]} ({a['rncp']}) | {nsf_txt} | {actuel} | {prop} | "
           f"{statut} |")
+
+if "--ecrire" in sys.argv:
+    import csv
+    sortie = ICI.parents[3] / "data/reference/v3b_domaines_neuves.csv"
+    with open(sortie, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["cle", "domaine", "motif"], delimiter=";")
+        w.writeheader()
+        w.writerows(DECIDE)
+    from collections import Counter
+    print(len(DECIDE), dict(Counter(d["domaine"] for d in DECIDE)))

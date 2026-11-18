@@ -53,6 +53,9 @@ LEVIERS = {
     "T-V3B-EMPLOI": "taux_brut_seul",
     "T-V3B-BLOC": "bloc_melange",          # et bloc_sans_grade, bloc_master_porte (sorties d'outils, sorties_v3b.py)
     "T-V3B-CANONIQUE": "construction_a_blanc",
+    # Garde de construction (demande de Jarvis, 18/11) : une source du lot dont la licence n'est pas exposée par le
+    # moteur (LICENCES_EXPOSEES) serait filtrée sans bruit à l'affichage ; la construction échoue (ecoles_v3b).
+    "T-V3B-LICENCE": "source_non_exposee",
 }
 
 
@@ -74,7 +77,8 @@ def tables(ref: Path = REF) -> dict:
     return {"actions": actions, "rattachements": rat, "tiers": {r["cle"]: r for r in csv_("v3b_tiers.csv")},
             "places": places, "places_ecoles": {int(r["n"]): r for r in csv_("v3b_places_ecoles.csv")},
             "insersup": json.loads((ref / "v3b_insersup.json").read_text(encoding="utf-8"))["couples"],
-            "insersup_n3": {r["cle"]: r for r in csv_("v3b_insersup_n3.csv")}}
+            "insersup_n3": {r["cle"]: r for r in csv_("v3b_insersup_n3.csv")},
+            "domaines_neuves": {r["cle"]: r for r in csv_("v3b_domaines_neuves.csv")}}
 
 
 def couple_insersup(t: dict, cle: str) -> tuple[str, str, str] | None:
