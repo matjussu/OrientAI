@@ -9,6 +9,7 @@
 #   reelle     étape C sans contrôles -> base_etape_c.sqlite.a_controler (b2.json gardé)
 #   blanc      étape C, levier construction_a_blanc, sans contrôles (témoin canonique) ; puis b2.json supprimé
 #   controles  contrôles seuls de la base réelle, puis promotion ; exports supprimés
+#   (ordre du 19/11 après-midi : canonique, puis temoins ; voir l'étape canonique)
 #   temoins    contrôles globaux verts sur la base promue, puis un levier par contrôle sur une copie jetable
 #              (tests/test_v3b_controles_globaux.py, refus du 18/11) ; copie supprimée
 #   canonique  témoin canonique (blanc contre réelle, isole la couche 1), puis base de contrôle de la PR B contre la
@@ -115,6 +116,10 @@ temoins)
     timeout --foreground -s KILL 900 "$PY" -m pytest tests/test_v3b_controles_globaux.py -q -p no:cacheprovider \
     --basetemp="$OUT/bt" > "$OUT/temoins.log" 2>&1 || code=$?
   rm -rf "${OUT:?}/copie_temoins.sqlite" "${OUT:?}/bt"
+  if [ "${code:-0}" = 0 ] && [ -e "$OUT/canonique.ok" ]; then   # les deux étapes vertes : la base quitte le scratchpad
+    mkdir -p "$DURABLE"; mv "$OUT/base_etape_c.sqlite" "$OUT/base_etape_c.manifest.json" "$DURABLE"/
+    echo "base promue : $DURABLE/base_etape_c.sqlite" >> "$OUT/temoins.log"
+  fi
   exit "${code:-0}" ;;
 canonique)
   cd "$CODE"
@@ -135,10 +140,11 @@ sys.exit(1 if ecarts else 0)
     "$CODE/docs/catalogue/v3b/construction/ecarts.py" base "$CTRL/base_etape_c.sqlite" "$BLANC" >> "$OUT/canonique.log" 2>&1 \
     || code=$?
   rm -f "$BLANC"
-  if [ "${code:-0}" = 0 ]; then       # tout est vert : la base promue et son manifeste quittent le scratchpad
-    mkdir -p "$DURABLE"; mv "$OUT/base_etape_c.sqlite" "$OUT/base_etape_c.manifest.json" "$DURABLE"/
-    echo "base promue : $DURABLE/base_etape_c.sqlite" >> "$OUT/canonique.log"
-  fi
+  # Ordre canonique puis temoins (accord de Jarvis du 19/11, après-midi) : canonique, en lecture seule, libère la base à
+  # blanc (439 Mo) avant la copie jetable des témoins. Relevés du 19/11 : C: 11 506 Mo après controles, point bas prévu
+  # des témoins vers 11 060 dans l'ordre d'avant, sous le seuil de 11 000 ; trois suppressions hors du scratchpad
+  # refusées par le harnais. La base ne quitte le scratchpad qu'à la fin de temoins, si canonique est vert aussi.
+  [ "${code:-0}" = 0 ] && touch "$OUT/canonique.ok"
   exit "${code:-0}" ;;
 *) echo "étape inconnue : $ETAPE" >&2; exit 2 ;;
 esac
