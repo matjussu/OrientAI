@@ -207,3 +207,18 @@ def test_nom_complet_d_une_ecole_en_tete(outils, monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "egalite_phrase_ignoree")
     assert tete() not in [i for (i,) in outils.base.con.execute(
         "SELECT noeud_id FROM identifiant WHERE systeme = 'alias_nom_ecole' AND valeur = 'Institut Supérieur de Gestion'")]
+
+
+@avec_base
+def test_comparer_r2_gratuit_dans_le_bloc_des_ecoles(outils, monkeypatch):
+    """F-13 du dossier de contre-relecture 2 (19/11) : chaque fiche R2 de la comparaison dit « gratuit pour l'apprenti »
+    dans le bloc des écoles ; sous prix_double, le prix seul revient."""
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    ids = sorted(outils.ecole_gratuit)[:3]
+    assert len(ids) == 3
+    t = jouer(outils, "comparer", {"ids": ids}).texte
+    bloc = t[t.index("Écoles : prix et places"):].splitlines()
+    assert all(any(l.startswith(f"- [{i}] prix : gratuit pour l'apprenti") for l in bloc) for i in ids)
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_double")
+    t = jouer(outils, "comparer", {"ids": ids}).texte
+    assert not any("gratuit pour l'apprenti" in l for l in t[t.index("Écoles : prix et places"):].splitlines())

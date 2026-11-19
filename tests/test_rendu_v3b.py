@@ -139,3 +139,16 @@ def test_lignes_ecole_declare_le_devenir_et_son_levier(monkeypatch):
     assert sum(v["unite"] == "pct" for v in ec.lignes_ecole(o, fiche)[1]) == 3
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "devenir_non_declare")
     assert not any(v["cle"].startswith("insertion.") for v in ec.lignes_ecole(o, fiche)[1])
+
+
+def test_prix_court_r2_gratuit_d_abord(monkeypatch):
+    """R2 dans les listes et les comparaisons (19/11, F-13 du dossier de contre-relecture 2) : jamais un prix seul sur une
+    fiche d'apprentissage gratuite pour l'apprenti. Levier prix_double : la forme d'avant."""
+    from src.v2 import ecoles as ec
+    v = {"ecole_prix": (9200, "27 600 euros pour les 3 ans")}
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    assert ec.prix_court(v) == "prix par an : environ 9\u202f200 euros"
+    assert ec.prix_court(v, True).startswith("prix : gratuit pour l'apprenti (selon la fiche) ; hors apprentissage")
+    assert ec.prix_court({}, True) == "prix : gratuit pour l'apprenti (selon la fiche)"
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_double")
+    assert "gratuit" not in ec.prix_court(v, True)

@@ -62,6 +62,12 @@ def charger(o, con) -> None:
             "SELECT id, champ, valeur_num, valeur_texte FROM valeur WHERE champ IN ('ecole_cle', 'ecole_rncp_type', "
             "'ecole_prix', 'ecole_prix_total', 'ecole_porte', 'ecole_places_2026', 'ecole_entree')"):
         o.ecole_val.setdefault(fid, {})[champ] = (num, txt)
+    # R2 dans les listes et les comparaisons (19/11, F-13 du dossier de contre-relecture 2) : mêmes fiches que
+    # lignes_ecole (espace psup_app, gratuit pour l'apprenti ou en apprentissage, valeur 1 disponible).
+    o.ecole_gratuit = {r[0] for r in con.execute(
+        "SELECT DISTINCT v.id FROM valeur v WHERE v.id LIKE 'psup\\_app:%' ESCAPE '\\' AND v.champ IN "
+        "('cout.gratuit_pour_l_apprenti', 'cout.gratuit_en_apprentissage') AND v.statut = 'disponible' "
+        "AND v.valeur_num = 1")} & set(o.ecole_val)
     o.concours, o.concours_alias = {}, {}
     try:
         for i, a in con.execute("SELECT noeud_id, attributs_json FROM noeud WHERE noeud_id LIKE 'concours:%'"):
@@ -73,7 +79,19 @@ def charger(o, con) -> None:
 
 
 # ── Listes ────────────────────────────────────────────────────────────────────────────────────
-def prix_court(v: dict) -> str:
+def prix_court(v: dict, gratuit_apprenti: bool = False) -> str:
+    """Prix d'une ligne de liste ou de comparaison. R2 (Jarvis, 18/11) : sur une fiche d'apprentissage gratuite pour
+    l'apprenti, « gratuit pour l'apprenti » d'abord, le prix hors apprentissage ensuite, jamais un prix seul. Mesure du
+    19/11 (dossier de contre-relecture 2, F-13) : la comparaison des 6 fiches R2 donnait leur prix seul. Levier
+    `prix_double` : la forme d'avant."""
+    if gratuit_apprenti and _sab() != "prix_double":
+        p = _prix_court(v)
+        return "prix : gratuit pour l'apprenti (selon la fiche)" + (
+            "" if p.startswith("prix : à lire") else f" ; hors apprentissage, pour le même diplôme dans ce lieu, {p}")
+    return _prix_court(v)
+
+
+def _prix_court(v: dict) -> str:
     """Prix d'une ligne de liste, l'unité d'abord (relecture d'affichage du 18/11, E-09 : « entre 28 750 et 40 800 euros
     pour le cursus » à côté d'« environ 20 000 euros par an » inversait l'ordre des prix ; une fourchette n'a pas de
     moyenne, D7). Levier `prix_unite_apres` : la forme d'avant."""
@@ -138,7 +156,7 @@ def _mots_couvrent(f: dict, ts) -> bool:
 def _ligne(o, fid: str) -> str:
     f = o.par_id[fid]
     return (f"- [{fid}] {f['intitule']} | {f['etablissement']} | {f.get('commune') or ''} | "
-            f"{prix_court(o.ecole_val.get(fid, {}))}")
+            f"{prix_court(o.ecole_val.get(fid, {}), fid in getattr(o, 'ecole_gratuit', set()))}")
 
 
 def _filtres(o, p, commun: dict) -> dict:
@@ -394,7 +412,7 @@ def apres_outil(o, nom: str, params, r):
             for i in ecoles:
                 v = o.ecole_val[i]
                 pl = (v.get("ecole_places_2026") or (None, None))[1]
-                lignes.append(f"- [{i}] {prix_court(v)} ; " + (R.ligne_places(json.loads(pl), max_voies=4) if pl else
+                lignes.append(f"- [{i}] {prix_court(v, i in getattr(o, 'ecole_gratuit', set()))} ; " + (R.ligne_places(json.loads(pl), max_voies=4) if pl else
                                                                "places : non publiées par le document du ministère"))
             r.texte += "\n" + "\n".join(lignes)
     return r

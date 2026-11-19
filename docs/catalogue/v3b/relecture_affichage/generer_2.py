@@ -43,7 +43,7 @@ def forces() -> list[tuple[str, dict, str]]:
     out = []
     for i in R2:
         out += [("lire_fiche", {"id": i}, GRATUIT), ("lire_fiche", {"id": i, "detail": True}, GRATUIT)]
-    out += [("comparer", {"ids": R2[:3]}, "voir le prix de l'école"), ("comparer", {"ids": R2[3:]}, "voir le prix de l'école")]
+    out += [("comparer", {"ids": R2[:3]}, "prix : gratuit pour l'apprenti"), ("comparer", {"ids": R2[3:]}, "prix : gratuit pour l'apprenti")]
     out += [
         ("lire_fiche", {"id": "psup:26203"}, "en tout, toutes voies confondues"),          # emlyon, seul total écrit
         ("lire_fiche", {"id": "psup:35963"}, "ne couvre que"),                              # IFM, « par an » publié
