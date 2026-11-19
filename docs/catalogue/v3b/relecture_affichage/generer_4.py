@@ -14,11 +14,13 @@ from pathlib import Path
 
 DEPOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(DEPOT))
-SORTIE = Path.home() / "projets/_orientai-ref/v3b-relecture-affichage-4"
+import os  # noqa: E402
+SORTIE = Path(os.environ.get("V3B_SORTIE") or Path.home() / "projets/_orientai-ref/v3b-relecture-affichage-4")
+# V3B_FICHES : sous-ensemble (dossier 5, A4 du 19/11 : P-01 et P-03, prix d'un an).
 MARQUES = {
     "N-07": (["Ce programme a aussi d'autres entrées, plus tôt"], ["ces places ne sont pas pour cette entrée"]),
-    "P-01": (["aucune place pour cette entrée"], []),
-    "P-03": ([], ["ces places ne sont pas pour cette entrée"]),
+    "P-01": (["aucune place pour cette entrée", "pour 1 an"], ["en moyenne"]),
+    "P-03": (["pour 1 an"], ["ces places ne sont pas pour cette entrée", "en moyenne"]),
     "B-01": (["(une seule case du document pour ces trois voies)"], []),
     "T-07": (["Ligne de la page 38", "Ligne de la page 51"], []),
     "T-09": (["Ligne de la page 13", "Ligne de la page 18"], []),
@@ -34,7 +36,8 @@ def main() -> None:
     o = outils_servis(base)
     du_3 = {a["fichier"]: a for a in json.loads(tirage_3.read_text(encoding="utf-8"))["appels"]}
     SORTIE.mkdir(parents=True)
-    for f, (attendues, interdites) in MARQUES.items():
+    choix = (os.environ.get("V3B_FICHES") or ",".join(MARQUES)).split(",")
+    for f, (attendues, interdites) in ((f, MARQUES[f]) for f in choix):
         nom, args = du_3[f]["outil"], du_3[f]["arguments"]
         r = o.executer(nom, json.dumps(args, ensure_ascii=False), EtatConversation())
         manque, paru = [m for m in attendues if m not in r.texte], [m for m in interdites if m in r.texte]
@@ -42,7 +45,7 @@ def main() -> None:
             raise SystemExit(f"{f} ({nom} {args}) : erreur {r.erreur}, manquantes {manque}, interdites {paru}")
         (SORTIE / f"{f}.md").write_text(f"# {f}\n\nOutil : `{nom}`\n\nArguments : `{json.dumps(args, ensure_ascii=False)}`"
                                         f"\n\n## Sortie (en entier)\n\n```\n{r.texte}\n```\n", encoding="utf-8")
-    print(json.dumps({"sorties": len(MARQUES), "dossier": str(SORTIE)}, ensure_ascii=False))
+    print(json.dumps({"sorties": len(choix), "dossier": str(SORTIE)}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
