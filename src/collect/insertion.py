@@ -133,6 +133,7 @@ RAISON_INSERSUP_SANS_LIGNE = "aucune ligne InserSup trouvée pour ce diplôme so
 # ne dit pas. Elles disent désormais ce qui est su : aucune ligne, ou une ligne publiée sans taux. Contrôle T-CAUSE
 # (`src/collect/jargon.py`), levier `ORIENTIA_SABOTAGE_C=cause_affirmee`.
 RAISON_INSERJEUNES_SANS_LIGNE = "aucune ligne InserJeunes trouvée pour ce BTS dans ce lycée"
+RAISON_SANS_STATISTIQUE = "aucune statistique d'insertion publiée n'est rattachée à cette formation"
 RAISON_SANTE_HORS_PARAMEDICAL = "aucune source nationale ne publie l'insertion de cette formation"
 
 
@@ -490,6 +491,7 @@ class CalculInsertion:
             return self._inserjeunes(fiche)
         if fili in TYPES_INSERSUP:
             return self._insersup(fiche)
-        return self.ref.non_disponible(
-            "aucune source d'insertion par formation rattachée pour ce type de formation"
-        )
+        # Contre-relecture du 19/11 (13 sorties sur 76) : « aucune source d'insertion par formation rattachée pour ce
+        # type de formation » était faux tel qu'écrit, des fiches du même type en ont une (couche 1 V3b). On dit ce qui
+        # est vrai de CETTE formation (texte de Jarvis, 19/11). Mesure du 19/11 sur bf5d8e0da77a : 1 793 fiches.
+        return self.ref.non_disponible(RAISON_SANS_STATISTIQUE)

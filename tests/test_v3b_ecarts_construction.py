@@ -96,3 +96,12 @@ def test_fait_qui_change_de_valeur_reste_inexplique():
     assert c["P4"] == 0 and len(i) == 2
     c, i = X.classer_base(_bases_fait("un autre millésime"))
     assert c["P4"] == 0 and len(i) == 2
+
+
+def test_r4_raison_d_insertion_sans_type():
+    c, i = X.classer_corpus(iter(_corpus(X.R4_AVANT, MIL_AV)), iter(_corpus(X.R4_APRES, MIL_AV)))
+    assert i == [] and c["R4"] == 1
+    c, i = X.classer_corpus(iter(_corpus(X.R4_AVANT, MIL_AV)), iter(_corpus("une autre raison", MIL_AV)))
+    assert len(i) == 1
+    from src.collect.insertion import RAISON_SANS_STATISTIQUE
+    assert X.R4_APRES == RAISON_SANS_STATISTIQUE

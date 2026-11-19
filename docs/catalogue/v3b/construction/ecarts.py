@@ -17,7 +17,10 @@ Mécanismes (référence : `git show <commit>`) :
        devient « il donne cette année sans dire en toutes lettres quelle entrée en 2e année elle désigne » ;
   P6   point 6 (7e9647c7) : un libellé de source « jeu fr-... » devient « données fr-... » (jargon.libelle_source) ;
   M19r retouche de M19 (46764645) : la raison « chiffre publié sur la page officielle... » d'un champ qui n'est pas un
-       nombre devient « page officielle de la formation pas encore reprise ici », même suite.
+       nombre devient « page officielle de la formation pas encore reprise ici », même suite ;
+  R4   point 4 de la contre-relecture du 19/11 : « aucune source d'insertion par formation rattachée pour ce type de
+       formation » devient « aucune statistique d'insertion publiée n'est rattachée à cette formation »
+       (src/collect/insertion.py, RAISON_SANS_STATISTIQUE).
 """
 from __future__ import annotations
 
@@ -33,6 +36,14 @@ M19_AVANT = "chiffre publié sur la page officielle de la formation, pas encore 
 M19_APRES = "page officielle de la formation pas encore reprise ici"
 P4_AVANT = "le document ne dit pas quelle entrée en 2e année il vise"
 P4_APRES = "il donne cette année sans dire en toutes lettres quelle entrée en 2e année elle désigne"
+
+
+R4_AVANT = "aucune source d'insertion par formation rattachée pour ce type de formation"
+R4_APRES = "aucune statistique d'insertion publiée n'est rattachée à cette formation"
+
+
+def r4(avant, apres) -> bool:
+    return avant == R4_AVANT and apres == R4_APRES
 
 
 def p1_attendue(avant: str) -> str:
@@ -86,6 +97,8 @@ def classer_corpus(lignes_avant, lignes_apres) -> tuple[Counter, list[str]]:
         ka, kb = _cle_valeur(a), _cle_valeur(b)
         if ka and kb and ka[0] == kb[0] == "raison" and p1(ka[1], kb[1]):
             comptes["P1"] += 1
+        elif ka and kb and ka[0] == kb[0] == "raison" and r4(ka[1], kb[1]):
+            comptes["R4"] += 1
         elif ka and kb and ka[0] == kb[0] == "millesime" and p4(ka[1], kb[1]):
             comptes["P4"] += 1
         else:
@@ -106,7 +119,7 @@ CLES = {"valeur": ["id", "champ", "session"], "lieu": ["id", "rang"], "formation
 # à l'étape canonique (58 faits santé vus « seulement avant / seulement après ») : la répétition à sec du matin ne
 # pouvait pas le voir, P4 étant absent de la base candidate.
 APPARIEMENTS = {"fait": ("millesime", ("fait_id",), "P4", lambda a, b: p4(a, b))}
-REGLES = {("valeur", "raison"): (("P1", p1), ("M19r", m19r)), ("valeur", "millesime"): (("P4", p4),),
+REGLES = {("valeur", "raison"): (("P1", p1), ("M19r", m19r), ("R4", r4)), ("valeur", "millesime"): (("P4", p4),),
           ("source", "libelle"): (("P6", p6),)}
 
 
@@ -216,7 +229,7 @@ def main(argv: list[str]) -> int:
         con = sqlite3.connect(f"file:{argv[1]}?mode=ro", uri=True)
         con.execute(f"ATTACH 'file:{argv[2]}?mode=ro' AS b")
         comptes, inexpliques = classer_base(con)
-        return verdict(comptes, inexpliques, ["P1", "P4", "P6", "M19r"])
+        return verdict(comptes, inexpliques, ["P1", "P4", "P6", "M19r", "R4"])
     print(__doc__, file=sys.stderr)
     return 2
 

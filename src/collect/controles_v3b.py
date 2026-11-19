@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import re
 import sqlite3
 import unicodedata
@@ -262,8 +263,15 @@ def couverture(p: dict, duree: int | None) -> tuple[int, int] | None:
 
 
 def phrase_couverture(p: dict, duree: int, k: int, x: int) -> str:
-    return (f"{x:,} euros par an (selon l'Onisep, tarif {p['annee_tarif']}) ; le total publié, {p['total']:,} euros, "
-            f"ne couvre que {k} années sur les {duree} du cursus").replace(",", " ")
+    """Contre-relecture du 19/11 (S-06, F-16, F-17) : le .replace(",", " ") s'appliquait à la phrase entière et mangeait
+    sa ponctuation (« (selon l'Onisep  tarif 2026) ; le total publié  17 800 euros  ne couvre… »). Les milliers se
+    séparent sur les nombres seuls. Levier `ORIENTIA_SABOTAGE_C=virgules_mangees` : la phrase d'avant."""
+    if os.environ.get("ORIENTIA_SABOTAGE_C") == "virgules_mangees":
+        return (f"{x:,} euros par an (selon l'Onisep, tarif {p['annee_tarif']}) ; le total publié, {p['total']:,} "
+                f"euros, ne couvre que {k} années sur les {duree} du cursus").replace(",", " ")
+    n = lambda v: f"{int(v):,}".replace(",", " ")      # noqa: E731
+    return (f"{n(x)} euros par an (selon l'Onisep, tarif {p['annee_tarif']}) ; le total publié, {n(p['total'])} euros, "
+            f"ne couvre que {k} années sur les {duree} du cursus")
 
 
 def t_prix(con, t, fs) -> list[str]:

@@ -84,11 +84,11 @@ corpus)
   [ "$(awk 'NR==1{print $1}' "$OUT/sha.txt")" = "$(awk 'NR==1{print $1}' "$AV/sha.txt")" ] \
     || { echo "ARRÊT : a.json a changé, ce que rien dans la fusion n'explique" >&2; exit 1; }
   ECARTS="env PYTHONPATH=$CODE $PY $CODE/docs/catalogue/v3b/construction/ecarts.py"
-  $ECARTS corpus "$AV/b1.json" "$OUT/b1.json" --attendus P1 > "$OUT/ecarts_b1.log" 2>&1 || { cat "$OUT/ecarts_b1.log"; exit 1; }
+  $ECARTS corpus "$AV/b1.json" "$OUT/b1.json" --attendus P1,R4 > "$OUT/ecarts_b1.log" 2>&1 || { cat "$OUT/ecarts_b1.log"; exit 1; }
   rm -f "$AV/b1.json"
   lourd B2 1024 timeout --foreground -s KILL 300 "$PY" -m src.collect.corpus_etape_b2 --entree "$OUT/b1.json" --sortie "$OUT/b2.json" > "$OUT/b2.log" 2>&1
   sha256sum "$OUT/b2.json" >> "$OUT/sha.txt"; rm -f "$OUT/b1.json"
-  $ECARTS corpus "$AV/b2.json" "$OUT/b2.json" --attendus P1,P4 > "$OUT/ecarts_b2.log" 2>&1 || { cat "$OUT/ecarts_b2.log"; exit 1; }
+  $ECARTS corpus "$AV/b2.json" "$OUT/b2.json" --attendus P1,P4,R4 > "$OUT/ecarts_b2.log" 2>&1 || { cat "$OUT/ecarts_b2.log"; exit 1; }
   rm -f "$AV/b2.json"
   cat "$OUT/ecarts_b1.log" "$OUT/ecarts_b2.log" ;;
 reelle)

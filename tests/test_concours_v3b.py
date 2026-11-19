@@ -70,3 +70,21 @@ def test_un_nom_de_banque_qui_est_un_mot_courant_n_est_alias_qu_avec_concours(mo
     assert all(" acces " not in f" {K.plat(a)} " or K.plat(a).startswith("concours") for x in f.values() for a in K.alias(x))
     monkeypatch.setattr(K, "MOTS_COURANTS", set())
     assert "ACCÈS" in K.alias(f["acces"])
+
+
+def test_phrase_du_total_partiel_garde_sa_ponctuation(monkeypatch):
+    """Contre-relecture du 19/11 (S-06, F-16, F-17) : les virgules de la phrase disparaissaient avec les séparateurs de
+    milliers. Témoin rouge : levier virgules_mangees."""
+    p = {"annee_tarif": 2026, "total": 17800}
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_C", raising=False)
+    assert C.phrase_couverture(p, 3, 2, 8900) == ("8 900 euros par an (selon l'Onisep, tarif 2026) ; le total publié, "
+                                                   "17 800 euros, ne couvre que 2 années sur les 3 du cursus")
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_C", "virgules_mangees")
+    assert "(selon l'Onisep, tarif" not in C.phrase_couverture(p, 3, 2, 8900)
+
+
+def test_raison_d_insertion_vraie_de_la_formation():
+    from src.collect import jargon
+    from src.collect.insertion import RAISON_SANS_STATISTIQUE
+    assert "cette formation" in RAISON_SANS_STATISTIQUE and "type" not in RAISON_SANS_STATISTIQUE
+    assert jargon.causes(RAISON_SANS_STATISTIQUE) == [] and jargon.mots_internes(RAISON_SANS_STATISTIQUE) == []
