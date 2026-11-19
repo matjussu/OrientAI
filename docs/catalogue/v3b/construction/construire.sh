@@ -24,7 +24,9 @@ SHA=${V3B_SHA:?V3B_SHA : SHA du code à construire (tête poussée de feat/v3b-c
 # et son manifeste (à la fin de canonique, si tout est vert). Décision de Jarvis du 19/11, après deux suppressions
 # refusées hors de la zone de la session (dossiers du 18/11 et du 19/11 au matin, laissés tels quels).
 REF=${V3B_TRAVAIL:?V3B_TRAVAIL : dossier de travail dans le scratchpad de la session}
-DURABLE=$HOME/projets/_orientai-ref/v3b-construction-2026-11-19b
+# Durable de la construction : -19b porte la base du 19/11 au matin (bf5d8e0da77a) ; la reconstruction de l'après-midi
+# (points 4 et 5 de la contre-relecture) va dans -19c, sans rien écraser.
+DURABLE=${V3B_DURABLE:-$HOME/projets/_orientai-ref/v3b-construction-2026-11-19c}
 WT=$HOME/projets/OrientIA-wt-vitesse2
 PY=$WT/.venv/bin/python
 CODE=$REF/code
