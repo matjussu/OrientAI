@@ -59,3 +59,14 @@ def test_cas_du_test_d_acces_ecrits():
     cas = json.loads(open("docs/catalogue/v3b/acces/cas_concours.json", encoding="utf-8").read())["cas"]
     assert {c["vise"] for c in cas} == {f["id"] for f in K.construire()}
     assert len(cas) == 16
+
+
+def test_un_nom_de_banque_qui_est_un_mot_courant_n_est_alias_qu_avec_concours(monkeypatch):
+    """« ACCÈS » nu rendait `concours:acces` à « licence accès santé droit » (mesure du 19/11, test_a5 de test_pass_las
+    rouge sur 459f982c). Témoin rouge : MOTS_COURANTS vidé, l'alias nu revient."""
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_C", raising=False)
+    f = {x["cle"]: x for x in K.construire()}
+    assert K.alias(f["acces"]) == ["concours ACCÈS"]
+    assert all(" acces " not in f" {K.plat(a)} " or K.plat(a).startswith("concours") for x in f.values() for a in K.alias(x))
+    monkeypatch.setattr(K, "MOTS_COURANTS", set())
+    assert "ACCÈS" in K.alias(f["acces"])

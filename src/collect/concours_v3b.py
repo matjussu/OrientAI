@@ -108,10 +108,20 @@ def construire(table: list[dict] | None = None, sabotage: str | None = None) -> 
     return fiches
 
 
+# Noms de banque qui sont aussi des mots courants des intitulés : jamais un alias seuls, toujours précédés de
+# « concours ». Mesure du 19/11 (base candidate 79210ffe1ff4) : « ACCÈS » nu rendait `concours:acces` à
+# `trouver_formation("licence accès santé droit")`, et « accès » est un mot de 429 intitulés de la base (les LAS) ;
+# les autres noms nus (Tremplin, Sésame, BCE) ne sont le mot d'aucun intitulé. Témoin :
+# tests/test_pass_las.py::test_a5_las_droit_ne_rend_que_des_las, rouge sur 459f982c.
+MOTS_COURANTS = {"acces"}
+
+
 def alias(f: dict) -> list[str]:
     noms = {f["nom"], f["nom"].replace("Banque d'épreuves ", "concours ")}
     if not plat(f["nom"]).startswith("concours"):
         noms.add(f"concours {f['nom']}")
+    if plat(f["nom"]) in MOTS_COURANTS:
+        noms.discard(f["nom"])
     if f["cle"] == "ecricome_tremplin":
         noms |= {"Ecricome Tremplin", "Tremplin", "concours Tremplin"}
     if f["cle"] == "bce":
