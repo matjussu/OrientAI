@@ -27,7 +27,8 @@ procédure (section 7 si un geste de prod a déjà eu lieu).
 | Contre-relecture de l'affichage | dossiers 2 et 3 relus, retouches A1 à A4 lues par Jarvis | aucun bloquant |
 | Test d'accès après, base finale | **46 sur 54**, identique case pour case | `docs/catalogue/v3b/acces/apres_base_finale/` |
 | Banc « après » | joué, 0,506 USD facturés ; verdicts partagés par Jarvis | **`results/multiversion/2026-11-19_v3b_apres/entree_max.json`** (9 441) |
-| Front, PR `OrientAI_Platform` #191 (`feat/v3b-ecoles`, tête 14ff236) | fixtures de la base finale ; kit web joué le 19/11 : gate (lint KO sur une erreur antérieure de `main`), `verify/ecole.verif.mjs` vert avec levier, oracle vision ; régression visuelle non concluante (baselines du 17/10 antérieures à `main`) | corps de #191 |
+| Front, PR `OrientAI_Platform` #191 (`feat/v3b-ecoles`, tête 14ff236) | fixtures de la base finale ; kit web joué le 19/11 : gate (lint KO sur une erreur antérieure de `main`), `verify/ecole.verif.mjs` vert avec levier, oracle vision ; régression visuelle non concluante (baselines du 17/10 antérieures à `main`), compensée par le témoin 6.3 (captures en prod relues) et par la recette de Matteo sur son iPhone (demandée par Jarvis) | corps de #191 |
+| Ménage du disque par Matteo, au clavier, AVANT sa phrase : bases périmées de `-18`, `-19b`, `-19c`, copies pytest d'hier sous `/tmp` | à faire | relevé de C: après le ménage ; le seuil du §1 (11,5 Go) reste |
 
 Les bases intermédiaires du 19/11 (`-19b`, `-19c`) et la candidate du 18/11 (`-18`) ne partent pas.
 
@@ -39,7 +40,7 @@ Les bases intermédiaires du 19/11 (`-19b`, `-19c`) et la candidate du 18/11 (`-
 | Déploiement actif | `railway deployment list $P --json` : id COMPLET du déploiement SUCCESS servi, noté ici : c'est l'**ancre de retour** (section 7) |
 | Variables (noms seulement) | `ORIENTIA_BASE_C_PATH` (valeur notée : c'est la valeur de retour) ; ni `ORIENTIA_V2_VERSION`, ni `ORIENTIA_SABOTAGE_*` |
 | Volume | au moins 500 Mo libres ; dossier `base_c_<date>_v3b/` absent avant la section 4 |
-| PR du back | la PR de `feat/v3b-couche1-c3` MERGEABLE, CI « pytest deterministe » verte sur sa tête ; `origin/main` ancêtre ; tête de #343 ancêtre de la tête V3b (`git merge-base --is-ancestor`) ; dépôt PRIVATE |
+| PR du back | la PR #344 MERGEABLE ; si une exécution de la CI « pytest deterministe » existe sur sa tête, elle est verte ; sinon (Actions GitHub bloquées par la facturation du compte, non réglé au 19/11), la suite locale complète sur la tête, relevée au geste (commande, compte, date), tient lieu de témoin, comme le 18/11 pour #341 ; `origin/main` ancêtre ; tête de #343 ancêtre de la tête V3b (`git merge-base --is-ancestor`) ; dépôt PRIVATE |
 | Tête | sha COMPLET noté ; `src_v2_sha` de `git archive <tête V3b>` = celui de C6 |
 | PR du front | `feat/v3b-ecoles` MERGEABLE, vérification du kit web jointe |
 | Tour en cours | aucune ligne `POST /v2/answer/stream` des 3 dernières minutes sans ligne de tour après elle |
@@ -108,7 +109,8 @@ Hors des minutes :15 à :35. Relire juste avant « Tour en cours », « Têtes �
 1. `/health` : bloc `v2` égal à `docs/prod/empreintes_attendues.json` de `main` (v2w, `src_v2_sha` de C6, prompt
    b76f2e49189e, base fichier et canonique de C6, `corpus_sha` de C6), `ok` true ; cerveau Scaleway, secours Mistral ;
    `memoire` on ; `mistral_cle` actif. Un seul écart : §7.
-2. Canary : `gh workflow run canary-answer.yml` sur le sha de la fusion (sinon `python scripts/prod/canary_health.py`).
+2. Canary : `python scripts/prod/canary_health.py`, en local (voie attendue : Actions GitHub bloquées par la facturation au
+   19/11) ; `gh workflow run canary-answer.yml` seulement si les Actions sont rétablies.
 3. Panneau en prod : une fiche neuve d'école (bouton « Voir sur l'Onisep », section « L'école et son diplôme »), une
    fiche Parcoursup enrichie (section présente, Parcoursup gardé), une fiche d'apprentissage gratuite (« gratuit pour
    l'apprenti » d'abord), une fiche de Dauphine (inchangée). Captures relues avant d'écrire « fait ».
@@ -125,14 +127,14 @@ Hors des minutes :15 à :35. Base et code reviennent ENSEMBLE, ou le v2 tombe.
 2. **« Redeploy » de l'ancre notée au §1**, au tableau de bord Railway, par Matteo (même image, variables du moment ;
    voie jouée le 15/11). Ni `railway redeploy` en CLI, ni l'API. Témoins : SUCCESS ; `/health` = les empreintes du §1 ;
    canary vert avec celles-ci (il rougira tant que `main` n'est pas revenu : attendu).
-3. Ensuite, sans urgence : branches de revert des deux fusions (`git revert -m 1`), PR vers `main`, annoncées au peer
-   avant. Le dossier `base_c_<date>_v3b/` reste sur le volume. Le front reste : il sert l'ancien back sans changement
+3. Ensuite, sans urgence : branche de revert de la fusion du back (#344, `git revert -m 1`), PR vers `main`, annoncée
+   au peer avant. Le dossier `base_c_<date>_v3b/` reste sur le volume. Le front reste : il sert l'ancien back sans changement
    (test « avant le déploiement du back »).
 
 ## 8. La phrase exacte de Matteo
 
 UNE phrase, tapée dans le terminal de Claudette 2 (le classifieur refuse ces gestes sur le seul accord de Jarvis), qui
-tient lieu de merge-approval pour les trois PR :
+tient lieu de merge-approval pour les deux PR (#191 côté front, #344 côté back, qui porte #343) :
 
 « J'autorise Claudette 2 à mettre en prod le train V3b : fusionner la PR du front feat/v3b-ecoles à sa tête vérifiée,
 puis envoyer la base reconstruite sur le volume Railway, poser ORIENTIA_BASE_C_PATH, fusionner la PR V3b (qui porte
@@ -143,6 +145,10 @@ Retour arrière (section 7), s'il le faut : Matteo clique lui-même « Redeploy 
 
 ## 9. Ce qui n'est pas établi
 
+- Non couvert, entre 5.1 et la fin du `railway up` (5.4) : un redémarrage de l'ancienne instance lirait la nouvelle base
+  (`ORIENTIA_BASE_C_PATH`) avec l'ancien code, et `verifier_empreintes` refuserait de démarrer le v2. Fenêtre courte,
+  même risque que les procédures précédentes. Conduite : enchaîner 5.1 à 5.4 sans pause ; si `/health` tombe dans cette
+  fenêtre, FINIR le `railway up` (le nouveau code sert la nouvelle base) plutôt que revenir.
 - Que la fusion de la PR du back ne déploie pas : **supposé** d'après les 12/11, 15/11 et 17/11 ; relu au geste (§5.2).
   Avec une seule fusion (décision de Jarvis du 18/11), un déploiement parti seul servirait déjà le bon code sur la bonne
   base : il n'y a plus de fenêtre dangereuse, seulement un `railway up` devenu inutile.
