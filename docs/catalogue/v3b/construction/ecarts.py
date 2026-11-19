@@ -100,6 +100,12 @@ def classer_corpus(lignes_avant, lignes_apres) -> tuple[Counter, list[str]]:
 CLES = {"valeur": ["id", "champ", "session"], "lieu": ["id", "rang"], "formation": ["id"],
         "alternance_lien": ["id", "id_apprentissage"], "lien": ["de", "vers", "nature"], "noeud": ["noeud_id"],
         "champ": ["champ"], "source": ["source_id"]}
+# Tables sans clé stable dont une colonne entre dans l'identifiant : `fait.fait_id` porte le millésime
+# (graphe_debouches.py, « portee|indicateur|horizon|millesime »), donc P4 y change l'identifiant. Les lignes qui ne
+# diffèrent que par ces colonnes s'apparient une pour une, la colonne nommée devant suivre le mécanisme. Trouvé le 19/11
+# à l'étape canonique (58 faits santé vus « seulement avant / seulement après ») : la répétition à sec du matin ne
+# pouvait pas le voir, P4 étant absent de la base candidate.
+APPARIEMENTS = {"fait": ("millesime", ("fait_id",), "P4", lambda a, b: p4(a, b))}
 REGLES = {("valeur", "raison"): (("P1", p1), ("M19r", m19r)), ("valeur", "millesime"): (("P4", p4),),
           ("source", "libelle"): (("P6", p6),)}
 
@@ -143,11 +149,30 @@ def classer_base(con: sqlite3.Connection, sauf: tuple[str, ...] = ("meta",)) -> 
         cle = CLES.get(nom)
         if cle is None:                                   # pas de clé : comparaison des lignes entières
             liste = ", ".join(cols)
+            seuls = {}
             for sens, g, d in (("seulement avant", "main", "b"), ("seulement après", "b", "main")):
-                n = con.execute(f"SELECT count(*) FROM (SELECT {liste} FROM {g}.{nom} a WHERE {wa} "
-                                f"EXCEPT SELECT {liste} FROM {d}.{nom} x WHERE {wb})", args + args).fetchone()[0]
-                if n:
-                    inexpliques.append(f"{nom} : {n} lignes {sens}")
+                seuls[sens] = con.execute(f"SELECT {liste} FROM {g}.{nom} a WHERE {wa} "
+                                          f"EXCEPT SELECT {liste} FROM {d}.{nom} x WHERE {wb}", args + args).fetchall()
+            if nom in APPARIEMENTS and seuls["seulement avant"] and seuls["seulement après"]:
+                col, ignorees, meca, regle = APPARIEMENTS[nom]
+                i = cols.index(col)
+                hors = {i} | {cols.index(c) for c in ignorees}
+                reste = lambda r: tuple(v for k, v in enumerate(r) if k not in hors)      # noqa: E731
+                apres = {}
+                for r in seuls["seulement après"]:
+                    apres.setdefault(reste(r), []).append(r)
+                restants = []
+                for r in seuls["seulement avant"]:
+                    m = [x for x in apres.get(reste(r), []) if regle(r[i], x[i])]
+                    if len(m) == 1:
+                        comptes[meca] += 1
+                        apres[reste(r)].remove(m[0])
+                    else:
+                        restants.append(r)
+                seuls = {"seulement avant": restants, "seulement après": [x for v in apres.values() for x in v]}
+            for sens, lignes in seuls.items():
+                if lignes:
+                    inexpliques.append(f"{nom} : {len(lignes)} lignes {sens}")
             continue
         on = " AND ".join(f"a.{c} = x.{c}" for c in cle)
         for sens, g, d in (("seulement avant", "main", "b"), ("seulement après", "b", "main")):

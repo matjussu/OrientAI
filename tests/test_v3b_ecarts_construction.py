@@ -73,3 +73,26 @@ def test_base_ecart_inexplique_arrete():
     assert len(i) == 1 and X.verdict(c, i, ["P1", "P4", "P6", "M19r"]) == 1
     c, i = X.classer_base(_bases(SANS, "jeu fr-esr-parcoursup"))                       # P6 non appliqué
     assert i == [] and X.verdict(c, i, ["P1", "P4", "P6", "M19r"]) == 1
+
+
+def _bases_fait(millesime_apres: str, valeur_apres: int = 5):
+    con = sqlite3.connect(":memory:")
+    con.execute("ATTACH ':memory:' AS b")
+    for s in ("main", "b"):
+        con.execute(f"CREATE TABLE {s}.fait (fait_id TEXT, portee TEXT, valeur_num REAL, millesime TEXT)")
+    con.execute("INSERT INTO main.fait VALUES (?, 'etab:x', 5, ?)", ("etab:x|" + MIL_AV, MIL_AV))
+    con.execute("INSERT INTO b.fait VALUES (?, 'etab:x', ?, ?)", ("etab:x|" + millesime_apres, valeur_apres, millesime_apres))
+    return con
+
+
+def test_fait_renomme_par_p4_est_apparie():
+    """Canonique du 19/11 : 58 faits santé vus « seulement avant / seulement après », leur fait_id portant le millésime."""
+    c, i = X.classer_base(_bases_fait(MIL_AP))
+    assert i == [] and c["P4"] == 1
+
+
+def test_fait_qui_change_de_valeur_reste_inexplique():
+    c, i = X.classer_base(_bases_fait(MIL_AP, valeur_apres=6))
+    assert c["P4"] == 0 and len(i) == 2
+    c, i = X.classer_base(_bases_fait("un autre millésime"))
+    assert c["P4"] == 0 and len(i) == 2
