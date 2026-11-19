@@ -133,11 +133,13 @@ def _ligne(texte: str, debut: str) -> str:
 
 
 def _temoin_m7(o) -> bool:
-    """ESDES (psup:31184, coût non disponible) et un apprentissage gratuit (psup_app:23708) face à l'EMLV à 8 500 euros
-    (psup:50683) : « sans objet » se lisait « pas de frais »."""
-    t = o.executer("comparer", {"ids": ["psup:31184", "psup:50683", "psup_app:23708"]}).texte
+    """Un coût non disponible (psup:14770, éklore-ed Pau) et un apprentissage gratuit (psup_app:23708) face à SKEMA Lille à
+    11 000 euros par an (psup:31191) : « sans objet » se lisait « pas de frais ». Fiches hors de la couche 1 V3b (fusion
+    du 19/11) : ESDES (psup:31184) et EMLV (psup:50683), témoins d'origine, sont devenues des fiches d'école dont le prix
+    remplace le coût Onisep (R1, Jarvis 18/11), et le témoin rendait faux sans levier."""
+    t = o.executer("comparer", {"ids": ["psup:14770", "psup:31191", "psup_app:23708"]}).texte
     an = _ligne(t, "- Frais de scolarité par an")
-    return ("[psup:31184] non disponible (aucune formation Onisep" in an and "gratuite pour l'apprenti" in an
+    return ("[psup:14770] non disponible (aucune formation Onisep" in an and "gratuite pour l'apprenti" in an
             and "sans objet" not in an)
 
 
@@ -378,11 +380,15 @@ def _temoin_m10(o) -> bool:
     """a : psup:26163 (école d'art privée) recevait « le DNSEP confère le grade de master » ; f : un EJE (psup:23430)
     recevait la durée de l'éducateur spécialisé ; e : une LAS (psup:26861) recevait « ne se redouble pas en PASS » ;
     d : une BCPST (psup:10045) recevait les classes étoilées MP*, MPI*, PSI*."""
+    # a : la chaîne des écoles d'art (DN MADE, DNA, DNSEP) n'est pas attachée à psup:26163. Avant la fusion du 19/11, le
+    # témoin cherchait « grade de master » ; la fiche est devenue une école V3b dont le diplôme visé (RNCP39543) confère
+    # réellement ce grade, sourcé : le témoin vise désormais la chaîne elle-même (« DNSEP », absent sans levier, présent
+    # sous chaines_hors_cible, mesure du 19/11).
     art = o.executer("lire_fiche", {"id": "psup:26163"}).texte + o.executer("suites", {"id": "psup:26163"}).texte
     eje = o.executer("suites", {"id": "psup:23430"}).texte
     las = next(l for l in o.executer("suites", {"id": "psup:26861"}).texte.splitlines() if l.startswith("6."))
     bcpst = o.executer("suites", {"id": "psup:10045"}).texte
-    return ("grade de master" not in art and "Éducateur spécialisé : six semestres" not in eje
+    return ("DNSEP" not in art and "Éducateur spécialisé : six semestres" not in eje
             and "après une LAS validée" in las and "ne se redouble pas en PASS" not in las
             and "MP*" not in bcpst and "relue dans ma base" not in bcpst)
 
@@ -491,8 +497,9 @@ def test_m18_levier_rougit(o, sabote):
 
 # ── M19, part moteur ──────────────────────────────────────────────────────────────────────────────────────────────────
 def _temoin_m19(o) -> bool:
-    """psup:31184 : coût non disponible, rendu en détail, absent du compte « autres chiffres » ; psup:25819 : « (autre) »."""
-    t = o.executer("lire_fiche", {"id": "psup:31184"}).texte
+    """psup:14770 : coût non disponible, rendu en détail, absent du compte « autres chiffres » ; psup:25819 : « (autre) ».
+    Avant la fusion du 19/11 : psup:31184 (ESDES), devenue une fiche d'école V3b dont le coût Onisep sort du rendu (R1)."""
+    t = o.executer("lire_fiche", {"id": "psup:14770"}).texte
     autres = next(l for l in t.splitlines() if "autres chiffres sur cette fiche" in l)
     b326 = o.executer("suites", {"id": "psup:25819"}).texte
     return "Coût" in autres and "(autre)" not in b326
@@ -500,11 +507,11 @@ def _temoin_m19(o) -> bool:
 
 def test_m19_compte_et_type_brut(o, sabote):
     assert _temoin_m19(o)
-    detail = o.executer("lire_fiche", {"id": "psup:31184", "detail": True}).texte
+    detail = o.executer("lire_fiche", {"id": "psup:14770", "detail": True}).texte
     n_detail = sum(1 for l in detail.splitlines() if l.startswith("- ") and " : " in l and not l.startswith(
         ("- Existe en apprentissage", "- Insertion (", "- Poursuites", "- Diplôme :")))
     import re
-    t = o.executer("lire_fiche", {"id": "psup:31184"}).texte
+    t = o.executer("lire_fiche", {"id": "psup:14770"}).texte
     n_essentiel = sum(1 for l in t.splitlines() if l.startswith("- ") and "autres chiffres" not in l
                       and not l.startswith(("- Insertion (", "- Poursuites", "- Diplôme :")))
     n_autres = int(re.search(r"- (\d+) autres chiffres", t).group(1))
