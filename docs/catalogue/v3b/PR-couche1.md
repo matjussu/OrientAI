@@ -45,7 +45,8 @@ fermée comme portée par cette PR. À nommer d'abord, parce que la reconstructi
   154 fiches neuves `univ:e…`, 8 fiches de concours, 15 contrôles T-V3B avec leurs leviers.
 - **C3, moteur** (`src/v2/ecoles.py`, `src/v2/rendu_v3b.py`, crochets dans `outils.py`) : fiche type dans `lire_fiche`,
   blocs D4 des recherches, prix et places dans `comparer`, fiches de concours par leur nom.
-- **C4, panneau** (`src/api/fiches.py`) : `selon_ecole`, plateforme « ecole » ; front dans OrientAI_Platform (PR à part).
+- **C4, panneau** (`src/api/fiches.py`) : `selon_ecole`, plateforme « ecole » ; front : OrientAI_Platform #191
+  (`feat/v3b-ecoles`, brouillon), qui part AVANT ce back.
 - **C5** : harnais du test d'accès (`univ:`, `concours:`).
 
 ## La journée du 19/11 : fusion, relectures, quatre reconstructions

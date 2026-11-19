@@ -1,6 +1,6 @@
 # Mise en prod du train V3b (relecture de la prod, PR B, et écoles privées, couche 1) : procédure
 
-Écrite le 18/11/2026 au soir, **NON jouée**. Ordre 2026-11-16-1340 (couche 1) et 2026-11-17-2011 (PR B de Claudette 1),
+Écrite le 18/11/2026 au soir, mise à jour le 19/11 (empreintes finales), **NON jouée**. Ordre 2026-11-16-1340 (couche 1) et 2026-11-17-2011 (PR B de Claudette 1),
 demande de Jarvis du 18/11. Déclinée de `docs/prod/PROCEDURE-prod-v2t.md` (base neuve sur le volume, variable) et de
 `docs/catalogue/revue/PROCEDURE-prod-moteur-relecture.md` (`railway up`, ancre de retour, phrase unique).
 **Rien ne part sans la phrase unique de Matteo (section 8).** Chaque étape porte son témoin ; un témoin rouge arrête la
@@ -15,23 +15,21 @@ procédure (section 7 si un geste de prod a déjà eu lieu).
 
 `P="-p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api"`
 
-## 0. Préalables (aucun geste de prod)
+## 0. Préalables (aucun geste de prod) : état au 19/11, fin d'après-midi
 
-| Préalable | État le 18/11, 22h40 | Témoin |
+| Préalable | État le 19/11 | Témoin |
 |---|---|---|
-| Corrections de la relecture d'affichage, côté Claudette 2 | poussées, `feat/v3b-couche1-c3` | suites hors base vertes |
-| Corrections de Claudette 1 (sept constats) | en cours sur `feat/relecture-affichage-prod-base` | sa suite verte |
-| Fusion de sa branche dans `feat/v3b-couche1-c3` (`git merge`, jamais de rejeu ni de force push) | sur signal de Jarvis | conflits résolus, suites vertes |
-| Reconstruction UNIQUE (`docs/catalogue/v3b/construction/construire.sh`, six étapes et témoins) | après la fusion | contrôles et témoins verts, canonique contre la base à blanc du même code |
-| Fiche « Comment je fonctionne » au compte de la base FINALE (texte validé par Matteo, 15782 : « Je connais 35 000 formations, tirées de Parcoursup, de MonMaster, des sites d'universités, des données d'inscription du ministère de l'Enseignement supérieur et, pour des écoles privées hors Parcoursup, de l'Onisep et du RNCP, … ») ; index « page » recalculé (mistral-embed, plafond 0,05 USD, go de Jarvis 15782) | après la reconstruction ; **si le compte diffère de 35 000, arrêt et retour à Jarvis avant de toucher au texte** | `verifier_empreintes` vert sur la base finale (démarrage à blanc) |
-| C6 sur la tête finale : `src_v2_sha` (git archive), base fichier et canonique, `corpus_sha` dans `ATTENDU_V2W` et `docs/prod/empreintes_attendues.json` | après l'index | `tests/api` verts hors base locale |
-| Contre-relecture ciblée de l'affichage (nouveau tirage forçant R2, « en tout », un « par an » publié) | après la reconstruction | rendue par Jarvis |
-| Test d'accès après, rejoué sur la base finale | après la reconstruction | au moins 46 sur 54, case pour case relue |
-| Banc « après » (10 questions, `docs/catalogue/v3b/lanceurs/`), joué AVANT la prod (décision de Jarvis du 18/11 ; go de Matteo déjà donné, plafond restant 2,95 USD) | après le test d'accès | `entree_max.json` écrit (le lanceur des témoins de prod en a besoin, §6 ; aucun seuil fixé à la main) |
-| Front, PR `OrientAI_Platform` `feat/v3b-ecoles` (0b3827f) | poussée, vérification du kit web à faire | `/verify-web` vert, baselines inchangées |
+| Fusion de la branche de Claudette 1 (sept constats) dans `feat/v3b-couche1-c3` | faite, 27cdc32d (`git merge`, aucun rejeu) | suites hors base vertes |
+| Reconstruction (`construire.sh`) | quatre passages, le dernier retenu : code 7ff1057d, **base `6c6761484548` / `32ea3ed05ef4`** dans `~/projets/_orientai-ref/v3b-construction-2026-11-19d/` | contrôles, canonique (ctrl contre blanc : P1, P4, P6, M19r, R4, tout expliqué) et témoins verts ; dérive identique à l'octet |
+| Fiche « Comment je fonctionne » (texte de Matteo, 15782) | compte de la base finale **35 000** ; index « page » recalculé (0,00877 USD) | `verifier_empreintes` vert sur la base finale |
+| C6 | `src_v2_sha` **`d496e341b0b5`** (git archive de 7ff1057d ; aucun fichier de `src/v2` changé depuis), corpus **`1c66a8112920`**, prompt `b76f2e49189e`, dans `ATTENDU_V2W` et `docs/prod/empreintes_attendues.json` | `tests/api` verts (549) ; 977 tests sur la base finale |
+| Rendu des fiches d'école sous l'empreinte (B585) | fait, 04040c59 | un caractère changé dans `src/v2/rendu_v3b.py` change `src_v2_sha` |
+| Contre-relecture de l'affichage | dossiers 2 et 3 relus, retouches A1 à A4 lues par Jarvis | aucun bloquant |
+| Test d'accès après, base finale | **46 sur 54**, identique case pour case | `docs/catalogue/v3b/acces/apres_base_finale/` |
+| Banc « après » | joué, 0,506 USD facturés ; verdicts partagés par Jarvis | **`results/multiversion/2026-11-19_v3b_apres/entree_max.json`** (9 441) |
+| Front, PR `OrientAI_Platform` #191 (`feat/v3b-ecoles`, tête 14ff236) | fixtures de la base finale ; kit web joué le 19/11 : gate (lint KO sur une erreur antérieure de `main`), `verify/ecole.verif.mjs` vert avec levier, oracle vision ; régression visuelle non concluante (baselines du 17/10 antérieures à `main`) | corps de #191 |
 
-Base candidate : **à relever après la reconstruction** (le 18/11 : 27360f1a9cf6 / 79210ffe1ff4, AVANT les corrections de
-la relecture : elle ne part pas).
+Les bases intermédiaires du 19/11 (`-19b`, `-19c`) et la candidate du 18/11 (`-18`) ne partent pas.
 
 ## 1. État à relever au moment du geste (lecture seule)
 
@@ -65,8 +63,8 @@ paragraphe sur #343 relu par Claudette 1 (`docs/catalogue/v3b/PR-couche1.md`).
 
 ## 4. Base sur le volume (aucun déploiement)
 
-C'est LA base reconstruite (fichier et manifeste de `~/projets/_orientai-ref/v3b-construction-2026-11-18/out/`), jamais
-une autre.
+C'est LA base reconstruite (fichier et manifeste de `~/projets/_orientai-ref/v3b-construction-2026-11-19d/`, fichier
+`6c6761484548`, canonique `32ea3ed05ef4`), jamais une autre ; `<date>` vaut `20261119`.
 0. Copie de secours hors du worktree, avant l'upload : `~/projets/.orientia-bases-ref/v3b_<sha12>.sqlite` et son
    manifeste ; `sha256sum` relu sur la copie.
 1. `sha256sum` des deux fichiers (valeurs de C6).
@@ -115,8 +113,8 @@ Hors des minutes :15 à :35. Relire juste avant « Tour en cours », « Têtes �
    fiche Parcoursup enrichie (section présente, Parcoursup gardé), une fiche d'apprentissage gratuite (« gratuit pour
    l'apprenti » d'abord), une fiche de Dauphine (inchangée). Captures relues avant d'écrire « fait ».
 4. Trois vraies questions : `docs/catalogue/v3b/lanceurs/temoins_prod_v3b.py tours --entree-max <entree_max.json>`
-   (`railway run $P -- ...`). Le lanceur refuse de partir sans `VERSION` nommée (v2w, posée dans le lanceur à C6) et
-   sans `entree_max.json` du banc « après », joué avant la prod (§0).
+   (`railway run $P -- ...`), avec `--entree-max results/multiversion/2026-11-19_v3b_apres/entree_max.json` (9 441).
+   Le lanceur refuse de partir sans `VERSION` nommée (v2w, posée dans le lanceur à C6) et sans ce fichier.
 5. Lignes de journal (`railway logs $P --json -n 500`), puis `temoins_prod_v3b.py lignes` ; `/health` après les tours :
    0 écart.
 
@@ -149,7 +147,8 @@ Retour arrière (section 7), s'il le faut : Matteo clique lui-même « Redeploy 
   Avec une seule fusion (décision de Jarvis du 18/11), un déploiement parti seul servirait déjà le bon code sur la bonne
   base : il n'y a plus de fenêtre dangereuse, seulement un `railway up` devenu inutile.
 - Le pic de mémoire en prod avec la base V3b (441 Mo contre 440 pour la PR B) : supposé égal, pas mesuré.
-- La marge du 1er appel au cerveau : la couche 1 n'ajoute aucun caractère au catalogue d'outils (18 204, mesuré le
-  18/11) ; les corrections de Claudette 1 et les miennes ne le touchent pas (à remesurer à C6 sur la tête finale).
+- La marge du 1er appel au cerveau : MESURÉE au banc « après » (19/11) : +43 jetons sur chaque question (9 276 à
+  9 291), venus de la description de `suites` allongée par 4d5d45c9 (M11 de la PR B), pas de la couche 1 ; ENTREE_MAX
+  9 441.
 - Le front sur un vrai iPhone (Safari) : non vérifié (pas de WebKit sous WSL) ; recette téléphone de Matteo si Jarvis
   la demande.
