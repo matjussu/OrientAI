@@ -279,14 +279,16 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # B2 du code d'avant retombent sur le train 1), fichier 614aab176ff7, canonique 45585a2ac032 (avant 0cf2d76283bc /
 # 03cf2b976d58) ; prompt et corpus inchangés. Base et code ensemble (volume et ORIENTIA_BASE_C_PATH avec le déploiement).
 # V3b couche 1, écoles privées reconnues (ordre 2026-11-16-1340), avec la PR B (#343) et la relecture d'affichage de
-# Claudette 1 fusionnée le 19/11 (d75467e1). C6 du 19/11 sur la tête 0eaf3c8b, puis src_v2_sha refait sur a360b5fe
-# (R2 dans les listes et les comparaisons, 3ee2b952) : src_v2_sha 30a28daa615d (git archive ; avant e117d8327c72),
-# base reconstruite le 19/11 au code df21fd67 (docs/catalogue/v3b/construction/construire.sh, contrôles, témoins et
-# comparaisons verts), fichier bf5d8e0da77a, canonique b3502dd143a9 ; corpus 1c66a8112920 (fiche « Comment je
-# fonctionne » à 35 000 formations, Matteo 15782) ; prompt inchangé. Avant : 22014a4edbe7, 614aab176ff7 / 45585a2ac032,
-# 7f55d16cf496. Base et code ensemble (volume et ORIENTIA_BASE_C_PATH avec le déploiement), sur go de Matteo.
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "30a28daa615d", "prompt_fichier_sha": "b76f2e49189e",
-               "corpus_sha": "1c66a8112920", "base_sha256": "bf5d8e0da77af4372c689d4e10248cebb758fda41be231fbd5e9e3776b469660"}
+# Claudette 1 fusionnée le 19/11 (d75467e1). C6 du 19/11 après-midi sur la tête 3ac7a38f : src_v2_sha 44045b21a3be
+# (git archive ; contre-relecture du 19/11, points 1 à 5), base reconstruite au code d97ffe92 (raison d'insertion vraie
+# de la formation, ponctuation du total partiel ; construire.sh, contrôles, canonique, témoins verts), fichier
+# 4e7f5b8c6378, canonique d0430277a98e ; corpus 1c66a8112920 (fiche à 35 000 formations, Matteo 15782) ; prompt inchangé.
+# Avant : 30a28daa615d, bf5d8e0da77a / b3502dd143a9 (matin du 19/11) ; 22014a4edbe7, 614aab176ff7 / 45585a2ac032 (PR B).
+# Non couvert par src_v2_sha (mesure du 19/11) : le rendu des fiches d'école vit dans src/eval/couverture/rendu_v3b.py,
+# importé par src/v2/ecoles.py ; un changement de ce fichier seul ne change pas l'empreinte. Base et code ensemble
+# (volume et ORIENTIA_BASE_C_PATH avec le déploiement), sur go de Matteo.
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "44045b21a3be", "prompt_fichier_sha": "b76f2e49189e",
+               "corpus_sha": "1c66a8112920", "base_sha256": "4e7f5b8c6378fbb717ccb900ea76264380d365dcffea2004ca093ee1a5eebc79"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
