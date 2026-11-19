@@ -191,16 +191,31 @@ def ligne_entree(texte: str | None) -> str:
     return texte or "Durée et niveau d'entrée : non publiés par l'Onisep pour ce lieu."
 
 
+def parts_devenir(dev: dict) -> tuple[int, list[int]]:
+    """(diplômés suivis, trois parts entières qui font 100). Fusion du 19/11 avec la relecture d'affichage de Claudette 1
+    (point 2, `phrase_trois_parts` de src/v2/outils.py) : même méthode du plus grand reste que les fiches publiques ; mesure
+    du 19/11 sur la base candidate 79210ffe1ff4, l'arrondi de chaque part faisait 99 ou 101 sur 39 fiches d'école sur 186.
+    Les parts relues sont au dixième (geler.py) : leur reste à 100 est la part « autre ». Levier `devenir_arrondi_par_part`
+    : l'arrondi d'avant."""
+    from src.v2.outils import trois_parts
+    if _sab() == "devenir_arrondi_par_part":
+        return int(dev["diplomes"]), [round(dev["part_emploi_sal_fr"]), round(dev["part_poursuite"]),
+                                      round(dev["part_autre"])]
+    return int(dev["diplomes"]), trois_parts(float(dev["part_emploi_sal_fr"]), float(dev["part_poursuite"]), 100.0)
+
+
 def ligne_devenir(dev: dict | None) -> str | None:
     if not dev:
         return None          # aucune ligne relue, ou moins de 20 diplômés : rien n'est dit (conception, section 6)
-    e, p, a = round(dev["part_emploi_sal_fr"]), round(dev["part_poursuite"]), round(dev["part_autre"])
+    from src.v2.outils import phrase_trois_parts
+    suivis, parts = parts_devenir(dev)
     promo = ", ".join(dev.get("promo") or [])
-    t = (f"Que deviennent les diplômés, 12 mois après (InserSup, promotion {promo}, {dev['diplomes']} diplômés"
-         + (f" ; {dev['mention']}" if dev.get("mention") else "") + f") : {e} % ont un emploi salarié en France ; "
-         f"{p} % continuent leurs études en France ; {a} % sont dans une autre situation que la source ne détaille pas.")
-    if dev["part_autre"] >= 50 and _sab() != "emploi_sans_moitie":
-        t += " " + MOITIE
+    # Mêmes mots que les fiches publiques (phrase_trois_parts), la portée de l'école entre parenthèses.
+    t = phrase_trois_parts(suivis, parts, f" (InserSup, promotion {promo}"
+                           + (f" ; {dev['mention']}" if dev.get("mention") else "") + ")")
+    if _sab() == "emploi_sans_moitie":
+        t = t.replace(". " + MOITIE[:-1], "")
+    t += "."
     sal = dev.get("salaire_median_12")
     t += (f" Salaire net mensuel médian des salariés en France : {euros(sal['valeur'])} euros (promotion {sal['promo']}, "
           f"la plus récente publiée)." if sal else " Salaire : non publié pour ce diplôme.")

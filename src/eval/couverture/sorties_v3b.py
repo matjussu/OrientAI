@@ -46,7 +46,9 @@ def echeance(texte: str, fins: list[str]) -> list[str]:
 def emploi(texte: str, mention_attendue: bool = False) -> list[str]:
     """Une ligne « Que deviennent les diplômés » : trois parts ; aucun « X % en emploi » isolé ; mention B523."""
     out = []
-    lignes = [l for l in texte.splitlines() if "Que deviennent les diplômés" in l]
+    # « Que deviennent les diplômés » (avant la fusion du 19/11) ou « Que deviennent les 194 diplômés suivis » (mots de
+    # phrase_trois_parts) : une ligne qui ne serait plus reconnue ne serait plus contrôlée.
+    lignes = [l for l in texte.splitlines() if re.search(r"Que deviennent les (?:[\d\u202f\u00a0 ]+ )?diplômés", l)]
     for l in lignes:
         if not all(x in l for x in ("emploi salarié en France", "continuent leurs études", "autre situation")):
             out.append(f"emploi sans les trois parts : {l[:80]}")

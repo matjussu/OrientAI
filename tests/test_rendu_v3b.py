@@ -80,3 +80,62 @@ def test_places_parcoursup_distinctes(monkeypatch):
     assert "tous campus de l'école confondus" in R.ligne_places(EGC) and "toute l'école (" not in R.ligne_places(EGC)
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "places_parcoursup_confondues")
     assert S.parcoursup_distinct(R.ligne_places(EGC, parcoursup=True))
+
+
+# Fusion du 19/11 avec la relecture d'affichage de Claudette 1 : mêmes mots et même arrondi que les fiches publiques
+# (phrase_trois_parts), et tout chiffre écrit est déclaré au vérificateur. Cas mesuré sur la base candidate 79210ffe1ff4 :
+# 8,2 / 80,4 / 11,3 sur 194 suivis, dont l'arrondi part par part faisait 99.
+DEV_99 = {"part_emploi_sal_fr": 8.2, "part_poursuite": 80.4, "part_autre": 11.3, "diplomes": 194, "promo": ["2023"],
+          "salaire_median_12": {"valeur": 1850, "promo": "2022"}}
+
+
+def _parts(ligne: str) -> list[int]:
+    import re
+    return [int(x) for x in re.findall(r"(\d+) % (?:ont|continuent|sont)", ligne)]
+
+
+def test_devenir_trois_parts_qui_font_100_et_memes_mots(monkeypatch):
+    from src.v2.outils import phrase_trois_parts
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    t = R.ligne_devenir(DEV_99)
+    assert sum(_parts(t)) == 100
+    assert t.startswith(phrase_trois_parts(194, _parts(t), " (InserSup, promotion 2023)"))
+    assert S.emploi(t) == [] and S.moitie(t) == []
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "devenir_arrondi_par_part")
+    assert sum(_parts(R.ligne_devenir(DEV_99))) == 99
+
+
+def test_le_controle_emploi_lit_la_nouvelle_ligne(monkeypatch):
+    """Témoin que T-V3B-EMPLOI n'est pas aveugle aux mots de phrase_trois_parts : une part retirée est vue."""
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    t = R.ligne_devenir(DEV_99).replace(" continuent leurs études en France", " font autre chose")
+    assert S.emploi(t)
+
+
+def test_devenir_ecrit_est_declare(monkeypatch):
+    import re
+    from src.v2 import ecoles as ec
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    t = R.ligne_devenir(DEV_99)
+    decl = ec.valeurs_devenir(DEV_99, "univ:e1", "src")
+    assert {(v["unite"], v["valeur"]) for v in decl} == {("pct", float(x)) for x in _parts(t)} | {
+        ("effectif", 194.0), ("eur", 1850.0)}
+    assert all(v["cle"].startswith("insertion.") for v in decl)          # notion « diplômés » du vérificateur (fractions)
+    assert re.search(r"1[ \u202f]?850 euros", t)
+
+
+def test_lignes_ecole_declare_le_devenir_et_son_levier(monkeypatch):
+    import json
+    import sqlite3
+    from types import SimpleNamespace
+    from src.v2 import ecoles as ec
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE valeur (id TEXT, champ TEXT, valeur_num NUMERIC, valeur_texte TEXT, source_id TEXT)")
+    con.executemany("INSERT INTO valeur VALUES ('univ:e1', ?, NULL, ?, 'insersup')",
+                    [("ecole_cle", "x"), ("ecole_devenir_12m", json.dumps(DEV_99))])
+    o = SimpleNamespace(base=SimpleNamespace(con=con))
+    fiche = {"formation": {"id": "univ:e1", "espace": "univ"}, "valeurs": {}}
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    assert sum(v["unite"] == "pct" for v in ec.lignes_ecole(o, fiche)[1]) == 3
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "devenir_non_declare")
+    assert not any(v["cle"].startswith("insertion.") for v in ec.lignes_ecole(o, fiche)[1])

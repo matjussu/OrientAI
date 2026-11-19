@@ -173,7 +173,7 @@ def test_insertion_generique_absente_a_cote_du_devenir(outils, monkeypatch):
     """S-12 : psup:47629 (EGC Guadeloupe) porte le devenir InserSup de l'école ; pas de « non disponible » à côté."""
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     t = jouer(outils, "lire_fiche", {"id": "psup:47629"}).texte
-    assert "Que deviennent les diplômés" in t and "Insertion professionnelle : non disponible" not in t
+    assert "Que deviennent les " in t and "diplômés suivis (InserSup" in t and "Insertion professionnelle : non disponible" not in t
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "insertion_double")
     assert "Insertion professionnelle : non disponible" in jouer(outils, "lire_fiche", {"id": "psup:47629"}).texte
 

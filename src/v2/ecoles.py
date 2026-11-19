@@ -18,7 +18,7 @@ Règles (CONCEPTION-couche-1.md ; C3-fonctions-touchees.md) :
 - chaque ligne de bloc porte un prix ou « prix : à lire sur la fiche » ;
 - concours : un nom de banque dans `trouver_formation` ou `chercher_connaissance` rend sa fiche (`concours:<clé>`).
 Leviers (règle 9), `ORIENTIA_SABOTAGE_V2` : `jointure_ecole_eteinte`, `bloc_melange`, `bloc_sans_grade`,
-`bloc_master_porte`, `mot_reconnue`, `echeance_affichee`, `concours_ignores`.
+`bloc_master_porte`, `mot_reconnue`, `echeance_affichee`, `concours_ignores`, `devenir_non_declare`.
 """
 from __future__ import annotations
 
@@ -326,8 +326,33 @@ def lignes_ecole(o, fiche: dict) -> tuple[list[str], list[dict]]:
     if txt("ecole_delivre_par"):
         lignes.append("- " + txt("ecole_delivre_par"))
     if txt("ecole_devenir_12m"):
-        lignes.append("- " + R.ligne_devenir(json.loads(txt("ecole_devenir_12m"))))
+        dev = json.loads(txt("ecole_devenir_12m"))
+        lignes.append("- " + R.ligne_devenir(dev))
+        if _sab() != "devenir_non_declare":
+            structurees += valeurs_devenir(dev, fid, (v.get("ecole_devenir_12m") or (0, 0, None))[2])
     return lignes, structurees
+
+
+def valeurs_devenir(dev: dict, fid: str, source_id: str | None) -> list[dict]:
+    """Les chiffres écrits par `ligne_devenir`, déclarés au vérificateur comme `valeurs_parts_insersup` déclare ceux des
+    fiches publiques (fusion du 19/11 : écrit = déclaré) : trois parts, diplômés suivis, salaire s'il est écrit. Levier
+    `devenir_non_declare` : rien n'est déclaré."""
+    from src.eval.couverture import rendu_v3b as R
+    from src.v2.outils import PARTS_NATIONALES
+    suivis, parts = R.parts_devenir(dev)
+    lib_ = f"(InserSup, promotion {', '.join(dev.get('promo') or [])}, chiffres de l'école)"
+    out = [{"valeur": float(x), "unite": "pct", "id": fid, "cle": f"insertion.ecole_part_{k}", "source_id": source_id,
+            "libelle": f"Insertion, diplômés suivis à 12 mois, {nom} {lib_}"}
+           for (k, nom), x in zip(PARTS_NATIONALES, parts)]
+    out.append({"valeur": float(suivis), "unite": "effectif", "id": fid, "cle": "insertion.ecole_diplomes_suivis",
+                "source_id": source_id, "libelle": f"Insertion, diplômés suivis à 12 mois {lib_}"})
+    sal = dev.get("salaire_median_12")
+    if sal:
+        out.append({"valeur": float(sal["valeur"]), "unite": "eur", "id": fid,
+                    "cle": "insertion.ecole_salaire_median_net_12m_eur",
+                    "source_id": source_id, "libelle": f"Salaire net mensuel médian des salariés en France, 12 mois "
+                                                       f"après (InserSup, promotion {sal['promo']}, chiffres de l'école)"})
+    return out
 
 
 # ── Concours ──────────────────────────────────────────────────────────────────────────────────
