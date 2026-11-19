@@ -233,3 +233,12 @@ def test_deux_lignes_du_document_dites_par_leur_page(monkeypatch):
         and "Ligne de la page 51 : Concours propre : 64 places." in t and S.epreuves(t) == []
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "lignes_confondues")
     assert "Concours propre : 65 places ; Concours propre : 64 places" in R.ligne_places(pl)
+
+
+def test_prix_court_un_an(monkeypatch):
+    from src.v2 import ecoles as ec
+    v = {"ecole_prix": (12500, "12 500 euros pour 1 an (selon l'Onisep, tarif 2026)")}
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    assert ec.prix_court(v) == "prix pour 1 an : 12 500 euros"
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_un_an_moyenne")
+    assert "environ" in ec.prix_court(v)

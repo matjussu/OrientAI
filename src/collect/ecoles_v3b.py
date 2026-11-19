@@ -117,6 +117,7 @@ SABOTAGES = {
     "rattache_par_lieu": "V3b T-V3B-RATTACHE : fiche Parcoursup rattachée par le lieu seul",
     "doublon_neuve": "V3b T-V3B-DOUBLON : fiche neuve pour une ligne hors base",
     "prix_incoherent_garde": "V3b T-V3B-PRIX : prix incohérent gardé",
+    "prix_un_an_moyenne": "V3b A4 (19/11) : prix d'un cursus d'un an divisé par 1 et arrondi, comme avant",
     "prix_premiere_annee_moyenne": "V3b T-V3B-PRIX : prix de première année pris pour la moyenne annuelle",
     "places_autre_ecole": "V3b T-V3B-PLACES : places d'une autre école prêtées au lieu",
     "places_autre_campus": "V3b T-V3B-CAMPUS : places d'un campus nommé données à un autre campus",
@@ -428,6 +429,13 @@ class EcolesV3b:
             self._valeur(id_, "ecole_prix", num=x, unite="eur", ident=a["AF"], selon="selon l'Onisep",
                          texte=C.phrase_couverture(p, a["duree_ans"], k, x))
             self.comptes["prix_total_partiel"] += 1
+        elif p["statut"] == "total" and p["duree"] == 1 and sab != "prix_un_an_moyenne":
+            # A4 de la vérification bornée du 19/11 : sur un cursus d'un an, pas de moyenne ; le prix publié tel quel, sans
+            # arrondi ni division (« 12 500 euros pour les 1 an […] soit environ 13 000 euros par an en moyenne », 8 fiches
+            # de la base 4e7f5b8c6378, depuis C2, 60edef25). Levier `prix_un_an_moyenne` : la phrase d'avant.
+            self._valeur(id_, "ecole_prix", num=p["total"], unite="eur", ident=a["AF"], selon="selon l'Onisep",
+                         texte=f"{_euros(p['total'])} euros pour 1 an (selon l'Onisep, tarif {p['annee_tarif']})")
+            self.comptes["prix_un_an"] += 1
         elif p["statut"] == "total":
             moyen = p["moyen_an"]
             if sab == "prix_incoherent_garde" and p.get("par_an_partiel_ignore"):

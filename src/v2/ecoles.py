@@ -99,6 +99,8 @@ def _prix_court(v: dict) -> str:
     avant = _sab() == "prix_unite_apres"
     if num is not None and txt and "1re année" in txt:
         return f"prix : {_euros(num)} euros la 1re année" if avant else f"prix de la 1re année : {_euros(num)} euros"
+    if num is not None and txt and "pour 1 an" in txt and _sab() != "prix_un_an_moyenne":
+        return f"prix pour 1 an : {_euros(num)} euros"          # A4 (19/11) : publié tel quel, sans « environ »
     if num is not None:
         return f"prix : environ {_euros(num)} euros par an" if avant else f"prix par an : environ {_euros(num)} euros"
     if txt and txt.startswith("entre"):

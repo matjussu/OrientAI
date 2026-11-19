@@ -289,6 +289,10 @@ def t_prix(con, t, fs) -> list[str]:
             if num != x or tot is not None or \
                     f"ne couvre que {k} années sur les {a['duree_ans']}" not in (_txt(f, "ecole_prix") or ""):
                 out.append(f"{id_} : total pour {k} années sur {a['duree_ans']}, rendu {num} ({_txt(f, 'ecole_prix')!r})")
+        elif p["statut"] == "total" and p["duree"] == 1:
+            # A4 (19/11) : un an, le prix publié tel quel, ni total à part ni moyenne.
+            if num != p["total"] or tot is not None or "pour 1 an" not in (_txt(f, "ecole_prix") or ""):
+                out.append(f"{id_} : prix d'un an {p['total']} rendu {tot}/{num} ({_txt(f, 'ecole_prix')!r})")
         elif p["statut"] == "total":
             if tot != p["total"] or num != arrondi_d7(p["total"] / p["duree"]):
                 out.append(f"{id_} : prix {tot}/{num} au lieu de {p['total']}/{arrondi_d7(p['total'] / p['duree'])}")

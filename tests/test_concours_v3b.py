@@ -88,3 +88,14 @@ def test_raison_d_insertion_vraie_de_la_formation():
     from src.collect.insertion import RAISON_SANS_STATISTIQUE
     assert "cette formation" in RAISON_SANS_STATISTIQUE and "type" not in RAISON_SANS_STATISTIQUE
     assert jargon.causes(RAISON_SANS_STATISTIQUE) == [] and jargon.mots_internes(RAISON_SANS_STATISTIQUE) == []
+
+
+def test_t_prix_un_an_sans_moyenne():
+    """A4 (19/11) : sur un cursus d'un an, le prix publié tel quel. Témoin rouge : la forme d'avant (13 000 pour 12 500)."""
+    t = {"actions": {"k": {"prix": {"statut": "total", "total": 12500, "duree": 1, "annee_tarif": 2026}, "duree_ans": 1}}}
+    juste = {"ecole_cle": (None, "k"), "ecole_prix": (12500, "12 500 euros pour 1 an (selon l'Onisep, tarif 2026)")}
+    avant = {"ecole_cle": (None, "k"), "ecole_prix_total": (12500, None),
+             "ecole_prix": (13000, "12 500 euros pour les 1 an (selon l'Onisep, tarif 2026), soit environ 13 000 euros "
+                                   "par an en moyenne (le total divisé par 1)")}
+    assert C.t_prix(None, t, {"univ:e1": juste}) == []
+    assert C.t_prix(None, t, {"univ:e1": avant})
