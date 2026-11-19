@@ -102,7 +102,7 @@ def bloc(avant: str, apres: str, types: dict[str, str], portes: dict[str, str], 
 
 def moitie(texte: str) -> list[str]:
     """À 50 % ou plus d'« autre situation », la ligne du devenir dit que la source ne suit pas la moitié des diplômés."""
-    from src.eval.couverture.rendu_v3b import MOITIE
+    from src.v2.rendu_v3b import MOITIE
     out = []
     for l in texte.splitlines():
         m = re.search(r"(\d+) % sont dans une autre situation", l)
@@ -113,7 +113,7 @@ def moitie(texte: str) -> list[str]:
 
 def epreuves(texte: str) -> list[str]:
     """Toute ligne de places chiffrées dit que Claire ne connaît ni les épreuves ni les dates (décision 4)."""
-    from src.eval.couverture.rendu_v3b import EPREUVES
+    from src.v2.rendu_v3b import EPREUVES
     return [f"places sans « {EPREUVES} » : {l[:80]}" for l in texte.splitlines()
             if l.startswith("Places offertes en 2026") and EPREUVES not in l]
 
@@ -139,14 +139,14 @@ def titres_annee(texte: str) -> list[str]:
 
 def parcoursup_distinct(texte: str) -> list[str]:
     """E-01 (S-25) : sur une fiche Parcoursup, les places du programme se distinguent des places Parcoursup."""
-    from src.eval.couverture.rendu_v3b import PAS_PARCOURSUP
+    from src.v2.rendu_v3b import PAS_PARCOURSUP
     return [f"places du programme sans la distinction Parcoursup : {l[:80]}" for l in texte.splitlines()
             if l.startswith("Places offertes en 2026") and PAS_PARCOURSUP not in l]
 
 
 def egalite(texte: str, avec_egalite: bool) -> list[str]:
     """Une égalité sans « dont » se dit non additionnée, jamais en portes à ajouter ni en total."""
-    from src.eval.couverture.rendu_v3b import NON_ADDITIONNE
+    from src.v2.rendu_v3b import NON_ADDITIONNE
     return [f"égalité rendue en portes à additionner : {l[:80]}" for l in texte.splitlines()
             if avec_egalite and l.startswith("Places offertes en 2026") and NON_ADDITIONNE not in l
             and "pour les deux campus" not in l]
@@ -186,7 +186,7 @@ def niveaux_sous_porte(texte: str, porte: str | None) -> list[str]:
     """Contre-relecture du 19/11 (N-07, N-08, décision de Jarvis) : sur la ligne des places d'une fiche, aucun niveau
     d'entrée affiché n'est inférieur à la porte de la fiche (`ecole_porte`) ; « après une prépa » vaut une entrée à
     bac+2. Rend les fautes."""
-    from src.eval.couverture.rendu_v3b import PORTE_BAC
+    from src.v2.rendu_v3b import PORTE_BAC
     if porte not in PORTE_BAC:
         return []
     e, out = PORTE_BAC[porte], []

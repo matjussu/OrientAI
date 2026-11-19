@@ -3392,7 +3392,7 @@ def _raison_sans_taux(lg: dict) -> str | None:
 # Relecture d'affichage V3b, point 2 au grain de l'établissement (décision de Matteo 15782 du 18/11, option A, relayée par
 # Jarvis) : la ligne InserSup d'une formation commence par trois parts entières qui font 100 sur les diplômés suivis
 # (sortis + poursuivants), avec l'effectif ; les autres taux (6 et 18 mois) ne viennent qu'en vue détaillée, dits sur ceux
-# qui ont arrêté leurs études. Mots alignés sur les écoles de la couche 1 (`src/eval/couverture/rendu_v3b.py`, branche
+# qui ont arrêté leurs études. Mots alignés sur les écoles de la couche 1 (`src/v2/rendu_v3b.py`, branche
 # feat/v3b-couche1-c3). Mesure du 18/11 sur la base du train (mesures/insertion_trois_parts.json de
 # docs/catalogue/revue/relecture-v3b) : 8 163 fiches à taux à 12 mois, les deux effectifs présents sur toutes, nombre en
 # emploi recalculé à 0,03 de l'entier au plus ; la poursuite est majoritaire sur 2 197 (licence 1 345). Levier

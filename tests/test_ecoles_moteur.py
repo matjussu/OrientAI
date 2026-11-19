@@ -48,7 +48,7 @@ def jouer(o, nom, args):
 
 @avec_base
 def test_fiche_d_ecole_suit_la_fiche_type(outils, monkeypatch):
-    from src.eval.couverture import sorties_v3b as S
+    from src.v2 import sorties_v3b as S
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     t = jouer(outils, "lire_fiche", {"id": "psup:26156"}).texte
     assert "On y entre après le bac, pour 4 ans" in t and "même valeur qu'une licence" in t
@@ -57,7 +57,7 @@ def test_fiche_d_ecole_suit_la_fiche_type(outils, monkeypatch):
 
 @avec_base
 def test_bloc_licence_a_part_et_liste_intacte(outils, monkeypatch):
-    from src.eval.couverture import sorties_v3b as S
+    from src.v2 import sorties_v3b as S
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     args = {"types": ["licence"], "communes": ["Cergy"], "intitule_contient": "économie gestion"}
     apres = jouer(outils, "chercher_formations", args).texte
@@ -86,7 +86,7 @@ def test_concours_trouvable(outils, monkeypatch):
 @avec_base
 @pytest.mark.parametrize("levier,controle", [("mot_reconnue", "mots"), ("bloc_melange", "bloc")])
 def test_leviers_du_moteur(outils, monkeypatch, levier, controle):
-    from src.eval.couverture import sorties_v3b as S
+    from src.v2 import sorties_v3b as S
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", levier)
     if controle == "mots":
         assert S.mots(jouer(outils, "lire_fiche", {"id": "psup:26156"}).texte)
@@ -114,7 +114,7 @@ def _fiches_deux_prix(o) -> dict[str, tuple[str, bool]]:
 @pytest.mark.parametrize("detail", [False, True])
 def test_un_seul_prix_par_fiche_d_ecole(outils, monkeypatch, detail):
     """R1 et R2 (Jarvis, 18/11) sur toutes les fiches concernées de la base (52 le 18/11, dont 6 d'apprentissage)."""
-    from src.eval.couverture import sorties_v3b as S
+    from src.v2 import sorties_v3b as S
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     fiches = _fiches_deux_prix(outils)
     assert len(fiches) == 52 and sum(1 for e, g in fiches.values() if e == "psup_app" and g) == 6
@@ -125,7 +125,7 @@ def test_un_seul_prix_par_fiche_d_ecole(outils, monkeypatch, detail):
 
 @avec_base
 def test_levier_prix_double_fait_rougir(outils, monkeypatch):
-    from src.eval.couverture import sorties_v3b as S
+    from src.v2 import sorties_v3b as S
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_double")
     fiches = _fiches_deux_prix(outils)
     rouges = [i for i, (e, g) in fiches.items()
@@ -160,7 +160,7 @@ def test_borne_de_cout_lit_le_prix_de_l_ecole(outils, monkeypatch):
 
 @avec_base
 def test_prix_des_listes_dit_son_unite(outils, monkeypatch):
-    from src.eval.couverture import sorties_v3b as S
+    from src.v2 import sorties_v3b as S
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     t = jouer(outils, "chercher_formations", {"communes": ["Lyon"]}).texte
     assert "prix par an : " in t and S.prix_unite(t) == []
@@ -226,7 +226,7 @@ def test_comparer_r2_gratuit_dans_le_bloc_des_ecoles(outils, monkeypatch):
 
 def _fiches_porte_decalee(con) -> dict:
     import json as _json
-    from src.eval.couverture import rendu_v3b as R
+    from src.v2 import rendu_v3b as R
     pl = {i: _json.loads(t) for i, t in con.execute("SELECT id, valeur_texte FROM valeur WHERE champ = 'ecole_places_2026' "
                                                     "AND valeur_texte IS NOT NULL")}
     po = dict(con.execute("SELECT id, valeur_texte FROM valeur WHERE champ = 'ecole_porte'"))
@@ -240,7 +240,7 @@ def test_places_de_la_porte_sur_les_fiches_decalees(outils, monkeypatch):
     """Contre-relecture du 19/11 (N-07, N-08) : sur les fiches dont la porte n'est pas le début du programme (21 sur 346
     le 19/11), aucun niveau d'entrée affiché sous la porte ; sous places_toutes_portes, le contrôle rougit (15 sur le
     code de 7bddff24, mesuré hors arbre)."""
-    from src.eval.couverture import sorties_v3b as S
+    from src.v2 import sorties_v3b as S
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     fiches = _fiches_porte_decalee(outils.base.con)
     assert len(fiches) >= 15
@@ -273,7 +273,7 @@ def test_borne_de_cout_dit_les_privees_hors_compte(outils, monkeypatch):
 def test_places_parcoursup_distinctes_seulement_si_chiffrees(outils, monkeypatch):
     """Point 3 du 19/11 : la phrase « Ce ne sont pas les places Parcoursup » ne sort pas quand la fiche n'a pas de
     places Parcoursup chiffrées (6 sorties sur 26)."""
-    from src.eval.couverture.rendu_v3b import PAS_PARCOURSUP
+    from src.v2.rendu_v3b import PAS_PARCOURSUP
     from src.v2.ecoles import PLACES_PARCOURSUP
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     con = outils.base.con

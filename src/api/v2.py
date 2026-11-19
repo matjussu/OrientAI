@@ -284,7 +284,7 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # de la formation, ponctuation du total partiel ; construire.sh, contrôles, canonique, témoins verts), fichier
 # 4e7f5b8c6378, canonique d0430277a98e ; corpus 1c66a8112920 (fiche à 35 000 formations, Matteo 15782) ; prompt inchangé.
 # Avant : 30a28daa615d, bf5d8e0da77a / b3502dd143a9 (matin du 19/11) ; 22014a4edbe7, 614aab176ff7 / 45585a2ac032 (PR B).
-# Non couvert par src_v2_sha (mesure du 19/11) : le rendu des fiches d'école vit dans src/eval/couverture/rendu_v3b.py,
+# Non couvert par src_v2_sha (mesure du 19/11) : le rendu des fiches d'école vit dans src/v2/rendu_v3b.py,
 # importé par src/v2/ecoles.py ; un changement de ce fichier seul ne change pas l'empreinte. Base et code ensemble
 # (volume et ORIENTIA_BASE_C_PATH avec le déploiement), sur go de Matteo.
 ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "44045b21a3be", "prompt_fichier_sha": "b76f2e49189e",

@@ -39,7 +39,7 @@ TOUS_CAMPUS = "tous campus de l'école confondus"
 
 
 def forces() -> list[tuple[str, dict, str]]:
-    from src.eval.couverture.sorties_v3b import TETE_BLOC_LICENCE, TETE_BLOC_MASTER
+    from src.v2.sorties_v3b import TETE_BLOC_LICENCE, TETE_BLOC_MASTER
     out = []
     for i in R2:
         out += [("lire_fiche", {"id": i}, GRATUIT), ("lire_fiche", {"id": i, "detail": True}, GRATUIT)]

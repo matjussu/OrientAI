@@ -192,7 +192,7 @@ def main() -> None:
 
 
 # ── Messages Telegram pour Matteo (demande de Jarvis du 18/11) : 5 messages de 4 fiches, sans tableau, sans jargon,
-# sans tiret long. Places et devenir : phrases de la fiche type, par `src/eval/couverture/rendu_v3b.py` (celles que C3
+# sans tiret long. Places et devenir : phrases de la fiche type, par `src/v2/rendu_v3b.py` (celles que C3
 # servira). Le code RNCP et la référence au Code de l'éducation restent dans la fiche, pas dans le message.
 GLOSSAIRE = [(r"(?i)concours propre", "concours propre = organisé par l'école elle-même"),
              (r"admission sur titres", "{titres}"),
@@ -209,7 +209,7 @@ def _nom(f: dict) -> str:
 
 
 def fiche_eleve(i: int, f: dict, v: dict) -> str:
-    from src.eval.couverture import rendu_v3b as R
+    from src.v2 import rendu_v3b as R
     t = lambda c: (v.get(c) or (None, None))[1]          # noqa: E731
     num = lambda c: (v.get(c) or (None, None))[0]        # noqa: E731
     nom = _nom(f)
@@ -264,7 +264,7 @@ def telegram(fiches: dict, valeurs: dict, ech: list[tuple[str, str]]) -> str:
                      "décidée, est abrégée ici ; la fiche la dit en entier.")
         corps = [fiche_eleve(4 * m + k + 1, fiches[i], valeurs[i]) for k, (_, i) in enumerate(ech[4 * m:4 * m + 4])]
         texte = "\n\n".join(corps)
-        from src.eval.couverture.rendu_v3b import EXPLICATION_TITRES
+        from src.v2.rendu_v3b import EXPLICATION_TITRES
         noms = sorted({n.strip() for m in re.finditer(r"ou le concours commun ([^)]+)\)", texte)
                        for n in m.group(1).split(",")})
         gl = [g.replace("{titres}", EXPLICATION_TITRES.replace("admission sur titres : ", "admission sur titres = "))

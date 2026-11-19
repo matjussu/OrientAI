@@ -1,12 +1,12 @@
-"""V3b couche 1 : rendu de la fiche type (`src/eval/couverture/rendu_v3b.py`) et ses contrôles de sortie
+"""V3b couche 1 : rendu de la fiche type (`src/v2/rendu_v3b.py`) et ses contrôles de sortie
 (`sorties_v3b.moitie`, `epreuves`, `portee`, `egalite`). Chaque levier `ORIENTIA_SABOTAGE_V2` doit faire rougir son
 contrôle ; sans levier, tout est vert (revue des 20 fiches, Jarvis, 18/11)."""
 from __future__ import annotations
 
 import pytest
 
-from src.eval.couverture import rendu_v3b as R
-from src.eval.couverture import sorties_v3b as S
+from src.v2 import rendu_v3b as R
+from src.v2 import sorties_v3b as S
 
 DEV = {"part_emploi_sal_fr": 21.0, "part_poursuite": 23.5, "part_autre": 55.5, "diplomes": 34, "promo": ["2024"]}
 EGC = [{"n": 55, "page": 12, "colonne": "principale", "libelle": "Concours EGC", "nombre": 70, "role": "egalite",

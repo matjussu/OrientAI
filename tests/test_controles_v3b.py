@@ -1,4 +1,4 @@
-"""V3b couche 1 : les contrôles T-V3B (`src/collect/controles_v3b.py`, `src/eval/couverture/sorties_v3b.py`), écrits
+"""V3b couche 1 : les contrôles T-V3B (`src/collect/controles_v3b.py`, `src/v2/sorties_v3b.py`), écrits
 avant la construction (arbitrage de Jarvis du 18/11).
 
 Méthode (règle 9) : une base TÉMOIN juste, bâtie sur de vraies lignes gelées (`data/reference/v3b_*`), est verte ;
@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 from src.collect import controles_v3b as C
-from src.eval.couverture import sorties_v3b as S
+from src.v2 import sorties_v3b as S
 
 T = C.tables()
 ESSEC, EST, PGE, SMS = "AF.75626|0951266K", "AF.56649|0101117K", "AF.29836|0951266K", "AF.57525|0756500H"

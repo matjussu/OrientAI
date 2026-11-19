@@ -28,7 +28,9 @@ from pathlib import Path
 
 DEPOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(DEPOT))
-SORTIE = Path.home() / "projets/_orientai-ref/v3b-relecture-affichage-3"
+import os  # noqa: E402
+# V3B_SORTIE : régénérer ailleurs pour une comparaison à l'octet (B585, 19/11), sans toucher au dossier relu.
+SORTIE = Path(os.environ.get("V3B_SORTIE") or Path.home() / "projets/_orientai-ref/v3b-relecture-affichage-3")
 GRAINE_3 = 20261120
 
 PLUS_HAUT = ["S-05", "S-08", "S-12", "F-09", "S-19", "N-05"]
@@ -51,7 +53,7 @@ MARQUES = {   # (attendues, interdites) des sorties rejouées
 
 
 def tirer(con: sqlite3.Connection, rng: random.Random) -> tuple[list[tuple], dict]:
-    from src.eval.couverture import rendu_v3b as R
+    from src.v2 import rendu_v3b as R
     pl = {i: json.loads(t) for i, t in con.execute("SELECT id, valeur_texte FROM valeur WHERE champ = 'ecole_places_2026' "
                                                     "AND valeur_texte IS NOT NULL")}
     po = dict(con.execute("SELECT id, valeur_texte FROM valeur WHERE champ = 'ecole_porte'"))
@@ -87,7 +89,7 @@ def main() -> None:
     if SORTIE.exists() and any(SORTIE.iterdir()):
         raise SystemExit(f"{SORTIE} existe déjà et n'est pas vide : rien n'est écrasé")
     from src.eval.couverture.acces import outils_servis
-    from src.eval.couverture import sorties_v3b as S
+    from src.v2 import sorties_v3b as S
     from src.v2.pipeline import EtatConversation
     con = sqlite3.connect(f"file:{base}?immutable=1", uri=True)
     o = outils_servis(base)

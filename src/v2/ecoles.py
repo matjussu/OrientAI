@@ -5,7 +5,7 @@ Crochets dans `outils.py`, rien d'autre : chargement (`charger`, dans `Outils.__
 (`alias_recherche_ecole`, dans `_indexer`), blocs des recherches et concours (`apres_outil`, dans `executer`), lignes
 d'école de `lire_fiche` (`lignes_ecole`, dans `_lire_une`), fiches de concours (`lire_concours`, dans `lire_fiche`).
 AUCUN schéma ni description d'outil ne change : le catalogue reste à l'octet (`tests/test_ecoles_moteur.py`, empreintes
-relevées le 18/11 avant C3). Les phrases sont celles de `src/eval/couverture/rendu_v3b.py`, validées par Matteo (revue
+relevées le 18/11 avant C3). Les phrases sont celles de `src/v2/rendu_v3b.py`, validées par Matteo (revue
 3, 15751).
 
 Règles (CONCEPTION-couche-1.md ; C3-fonctions-touchees.md) :
@@ -300,7 +300,7 @@ def lignes_ecole(o, fiche: dict) -> tuple[list[str], list[dict]]:
     """Lignes de la fiche type (entrée et durée d'abord, valeur, prix, places, délivré par, devenir) et valeurs
     structurées (prix, places) pour le vérificateur. Lues dans la table `valeur` : `lire_fiche` de la base rend le nombre
     d'une valeur et perd sa phrase (« 72 253 euros pour les 4 ans… »)."""
-    from src.eval.couverture import rendu_v3b as R
+    from src.v2 import rendu_v3b as R
     from src.v2.outils import notion
     fid = fiche["formation"]["id"]
     v = {c: (n, t, src) for c, n, t, src in o.base.con.execute(
@@ -363,7 +363,7 @@ def valeurs_devenir(dev: dict, fid: str, source_id: str | None) -> list[dict]:
     """Les chiffres écrits par `ligne_devenir`, déclarés au vérificateur comme `valeurs_parts_insersup` déclare ceux des
     fiches publiques (fusion du 19/11 : écrit = déclaré) : trois parts, diplômés suivis, salaire s'il est écrit. Levier
     `devenir_non_declare` : rien n'est déclaré."""
-    from src.eval.couverture import rendu_v3b as R
+    from src.v2 import rendu_v3b as R
     from src.v2.outils import PARTS_NATIONALES
     suivis, parts = R.parts_devenir(dev)
     lib_ = f"(InserSup, promotion {', '.join(dev.get('promo') or [])}, chiffres de l'école)"
@@ -390,7 +390,7 @@ def concours_nommes(o, texte: str) -> list[str]:
 
 
 def lire_concours(o, cid: str):
-    from src.eval.couverture import rendu_v3b as R
+    from src.v2 import rendu_v3b as R
     from src.v2.outils import Resultat
     x = o.concours.get(cid)
     if x is None:
@@ -414,7 +414,7 @@ def apres_outil(o, nom: str, params, r):
     if nom == "comparer":
         ecoles = [i for i in getattr(params, "ids", []) if i in getattr(o, "ecole_val", {})]
         if ecoles:
-            from src.eval.couverture import rendu_v3b as R
+            from src.v2 import rendu_v3b as R
             lignes = ["Écoles : prix et places par porte d'entrée (selon l'Onisep et le document du ministère des places "
                       "2026) :"]
             for i in ecoles:

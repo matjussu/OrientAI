@@ -34,7 +34,7 @@ et d'autres modules ; plus `src/eval/format_d.py` (+3).
 |---|---|---|
 | `src/api/fiches.py` (`RAISON_UNIV` l. 35, plateforme de la nature `ecole`, champs neufs exposés) | C4 | non |
 | `src/eval/couverture/acces.py` (`MOTIF_ID` `univ:`, cases `doit_contenir` / `ne_doit_pas_contenir`) | C5 | non |
-| `src/eval/couverture/sorties_v3b.py` (déjà écrit : contrôles des sorties d'outils) | C3 | non |
+| `src/v2/sorties_v3b.py` (déjà écrit : contrôles des sorties d'outils) | C3 | non |
 | `src/api/v2.py` (`ATTENDU_<version>`), `docs/prod/empreintes_attendues.json`, version du lanceur | C6 | non (la PR B changera elle aussi `src_v2_sha` : l'empreinte de C6 se prend APRÈS sa fusion) |
 
 ## 3. Branchement C2 : `src/collect/base_etape_c.py`

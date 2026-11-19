@@ -7,7 +7,7 @@ import sqlite3
 
 from src.collect import concours_v3b as K
 from src.collect import controles_v3b as C
-from src.eval.couverture import rendu_v3b as R
+from src.v2 import rendu_v3b as R
 
 T = C.tables()
 
