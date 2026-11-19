@@ -282,8 +282,10 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # git archive de c114bf5f (src/v2 inchangé ensuite ; avant 22014a4edbe7) ; base construite le 18/11 au code 63515c2c
 # (PR B + couche 1, docs/catalogue/v3b/PLAN-construction-couche1.md, section 5.5), fichier 27360f1a9cf6, canonique
 # 79210ffe1ff4 (avant 614aab176ff7 / 45585a2ac032) ; prompt et corpus inchangés. Base et code ensemble (volume et
-# ORIENTIA_BASE_C_PATH avec le déploiement), après #343, sur go de Matteo.
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "02bfa60cdfcf", "prompt_fichier_sha": "b76f2e49189e",
+# ORIENTIA_BASE_C_PATH avec le déploiement), après #343, sur go de Matteo. Fusion le 19/11 de la relecture d'affichage
+# de Claudette 1 (feat/relecture-affichage-prod-base d75467e1, src_v2_sha 4695903c32d8 de son côté) : src_v2_sha
+# be0bfcd7d297 de l'arbre fusionné ; base pas encore reconstruite avec ces corrections (empreintes de la base : C6).
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "be0bfcd7d297", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "7f55d16cf496", "base_sha256": "27360f1a9cf653643fd122826ab552d552048d790f393c8d5504d7b9fbb079ae"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code

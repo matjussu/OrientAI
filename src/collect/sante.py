@@ -333,8 +333,12 @@ class CalculSante:
         valeur |= {"entree_2e_annee": entree, "entree_preuve": preuve}
         # D4 (lot PASS/LAS) : le millésime dit l'entrée en 2e année visée, relue dans le document, jamais déduite de
         # l'écriture de l'année seule.
+        # Relecture d'affichage V3b (18/11, point 4, S-22) : « le document ne dit pas quelle entrée en 2e année il vise »,
+        # juste après son titre « numerus apertus MMOPK 2027-2028 », se lisait comme une contradiction. La phrase dit
+        # maintenant ce que le document donne (son année) et ce qu'il ne dit pas en toutes lettres.
         millesime = (f"entrée en 2e année en {entree} (document : « {preuve} »)" if entree else
-                     f"« {preuve} » : le document ne dit pas quelle entrée en 2e année il vise")
+                     f"document : « {preuve} » ; il donne cette année sans dire en toutes lettres quelle entrée en 2e "
+                     "année elle désigne")
         champ = self.ref.disponible(valeur, c.source_id, millesime, "universite_de_la_fiche")
         return {**self._empreinte(champ, c.source_id), "portee": "universite"}
 

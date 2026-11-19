@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from src.v2.outils import _chiffres_insertion
+from src.v2.outils import _chiffres_insertion, valeurs_parts_insersup
 from src.v2.pipeline import _chiffres_du_secours
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -34,7 +34,9 @@ def test_le_secours_dit_la_population_du_taux_par_la_phrase_validee():
                 "AVANCEES) : " + " ; ".join(_chiffres_insertion(ins)))
     lignes = _chiffres_du_secours(valeurs)
     assert attendue in lignes
-    assert "sur lesquels porte le taux d'emploi" in attendue                # la phrase de 11372, par la même fonction
+    # Relecture d'affichage V3b, option A de Matteo (15782, 18/11) : la ligne commence par les trois parts des diplômés
+    # suivis (la phrase de 11372, « sur lesquels porte le taux d'emploi », est remplacée), par la même fonction.
+    assert attendue.split(" : ", 1)[1].startswith("Que deviennent les 533 diplômés suivis, 12 mois après : ")
     assert not [x for x in lignes if x.startswith("Insertion, ")]           # plus de taux ni d'effectif isolés
     assert sum("Insertion" in x for x in lignes) == 1
 
@@ -53,11 +55,16 @@ def test_sans_paire_le_secours_d_avant():
     assert not any("sur lesquels porte" in x for x in lignes)
 
 
-def test_levier_effectifs_juxtaposes_rougit_le_secours(monkeypatch):
-    """Levier existant (`ORIENTIA_SABOTAGE_V2=effectifs_juxtaposes`, `test_v2_fil.py`) : la phrase à paire disparaît
-    aussi du secours, puisqu'il passe par la même fonction."""
-    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "effectifs_juxtaposes")
-    assert not any("sur lesquels porte le taux d'emploi" in x for x in _chiffres_du_secours(_valeurs_reelles()))
+def test_levier_etablissement_taux_seul_rougit_le_secours(monkeypatch):
+    """Levier du point 2 (`ORIENTIA_SABOTAGE_V2=etablissement_taux_seul`) : les trois parts disparaissent aussi du secours,
+    puisqu'il passe par la même fonction ; il retombe sur la phrase à paire d'avant. (Avant le point 2, ce test posait le
+    levier `effectifs_juxtaposes` sur la phrase à paire, qui n'est plus écrite quand les parts le sont : il serait resté
+    vert sans rien vérifier.)"""
+    assert any("Que deviennent les" in x for x in _chiffres_du_secours(_valeurs_reelles()))
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "etablissement_taux_seul")
+    lignes = _chiffres_du_secours(_valeurs_reelles())
+    assert not any("Que deviennent les" in x for x in lignes)
+    assert any("sur lesquels porte le taux d'emploi" in x for x in lignes)
 
 
 def test_les_chiffres_de_la_ligne_restent_adosses_et_bien_nommes(monkeypatch):
@@ -66,11 +73,19 @@ def test_les_chiffres_de_la_ligne_restent_adosses_et_bien_nommes(monkeypatch):
     après, les trois taux et les 508 sortants ; les 25 poursuivants ne sont lus comme un effectif ni avant ni après)."""
     from src.v2 import pipeline as pl
     from src.v2 import verificateur as vf
-    valeurs = _valeurs_reelles()
+    # Point 2 (option A) : lire_fiche déclare désormais les trois parts et l'effectif suivi (valeurs_parts_insersup) ; la
+    # trace de septembre ne les a pas, on les ajoute comme lire_fiche les produit aujourd'hui.
+    brutes = _valeurs_reelles()
+    ins = {v["cle"].split(".", 1)[1]: v["valeur"] for v in brutes if v["cle"].startswith("insertion.")}
+    valeurs = brutes + valeurs_parts_insersup(ins, "psup:44399")
     (ligne,) = [x for x in _chiffres_du_secours(valeurs) if x.startswith("Insertion")]
     v = pl.verifier(ligne, valeurs)
     assert v["non_adosses"] == [] and vf.mal_nommes(ligne, v["adosses"], valeurs) == []
     monkeypatch.setattr(pl, "_insertion_a_paire", lambda par_notion: None)            # le secours d'avant
     avant = "\n".join(x for x in _chiffres_du_secours(valeurs) if x.startswith("Insertion"))
     cles = lambda r: {(a["valeur"], a["unite"]) for a in r["adosses"]}                  # noqa: E731
-    assert cles(pl.verifier(avant, valeurs)) <= cles(v) and (508.0, "effectif") in cles(v)
+    # Le taux à 12 mois n'est plus écrit (décision 15782 : jamais un taux seul en tête) ; tout le reste de ce qu'adossait
+    # la ligne d'avant l'est encore, et les trois parts et l'effectif suivi le sont en plus.
+    t12 = {(float(ins["taux_emploi_salarie_fr_12m"]), "pct")}
+    parts = {(x["valeur"], x["unite"]) for x in valeurs_parts_insersup(ins, "psup:44399")}
+    assert cles(pl.verifier(avant, valeurs)) - t12 <= cles(v) and (508.0, "effectif") in cles(v) and parts <= cles(v)

@@ -34,7 +34,9 @@ LEVIERS = ("sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "san
            # M17d, M17f, M17g (relecture de la prod) : les phrases d'avant (kiné, « non indiqué », note sans réforme).
            "sante_phrases_avant",
            # R6 (contre-relecture de la PR A, 18/11) : l'arrondi flottant de _pct.
-           "sante_arrondi_flottant")
+           "sante_arrondi_flottant",
+           # Relecture d'affichage V3b (18/11, point 4) : le lien Parcoursup présenté comme le document des places.
+           "lien_places_sans_reserve")
 
 
 def sabotage() -> str | None:
@@ -366,8 +368,22 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
         else:
             lignes.append(f"2. Filières où cette formation permet de candidater : {filieres_absentes(raison)}.")
         if lien:
-            lignes.append(f"   Places en 2e année publiées par l'université (lien de la fiche Parcoursup, non vérifié "
-                          f"par OrientAI) : {lien}")
+            # Relecture d'affichage V3b (18/11, point 4, S-22) : le lien de la fiche Parcoursup était présenté comme le
+            # document des places, alors que les places du point 4 viennent d'un autre document (Lille : lien vers le
+            # numerus apertus 2026-27, places lues dans celui de 2027-2028). Mesure du 18/11 sur la base du train : 196
+            # fiches sur 209 à lien et à places ont un lien qui n'est pas le document des places (souvent une page web).
+            # Le lien est donc dit pour ce qu'il est, et l'écart l'est aussi. Levier `lien_places_sans_reserve`.
+            urls = {u for (u,) in con.execute(
+                "SELECT DISTINCT s.url FROM fait_expose f JOIN source s ON s.source_id = f.source_id WHERE f.id = ? AND "
+                "f.indicateur LIKE 'capacites_mmopk_%'", (fid,))}
+            if sabotage() == "lien_places_sans_reserve":
+                lignes.append(f"   Places en 2e année publiées par l'université (lien de la fiche Parcoursup, non vérifié "
+                              f"par OrientAI) : {lien}")
+            else:
+                autre = (" ; ce n'est pas le document dont viennent les places données plus bas"
+                         if urls and lien not in urls else "")
+                lignes.append(f"   Lien donné par la fiche Parcoursup pour les places en 2e année (non vérifié par "
+                              f"OrientAI) : {lien}{autre}")
         st = DONNEES["strasbourg"]
         if (fiche.get("etablissement") or "").startswith(st["etablissement"]):
             i = _enr(enrs, "unistra|note", "particularite_universite", st["source"], st["note"])

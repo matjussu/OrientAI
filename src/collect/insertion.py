@@ -128,6 +128,11 @@ SANS_SOURCE = {
 }
 
 RAISON_INSERSUP_SANS_LIGNE = "aucune ligne InserSup trouvée pour ce diplôme sous l'identifiant de cet établissement"
+# Relecture d'affichage V3b (18/11, point 1, S-14 et S-34) : les raisons InserJeunes et la raison InserSup « sans taux »
+# affirmaient encore une cause (« effectif trop faible ou lycée hors dispositif », « effectif trop faible ») que la source
+# ne dit pas. Elles disent désormais ce qui est su : aucune ligne, ou une ligne publiée sans taux. Contrôle T-CAUSE
+# (`src/collect/jargon.py`), levier `ORIENTIA_SABOTAGE_C=cause_affirmee`.
+RAISON_INSERJEUNES_SANS_LIGNE = "aucune ligne InserJeunes trouvée pour ce BTS dans ce lycée"
 RAISON_SANTE_HORS_PARAMEDICAL = "aucune source nationale ne publie l'insertion de cette formation"
 
 
@@ -333,7 +338,8 @@ class CalculInsertion:
             effectif = publiee["effectif_sortants"]
             return self.ref.non_disponible(
                 "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement"
-                + (f" ({effectif} sortant{'s' if effectif > 1 else ''}, effectif trop faible)" if effectif is not None else ""),
+                + (f" ({effectif} diplômé{'s' if effectif > 1 else ''} sorti{'s' if effectif > 1 else ''} des études)"
+                   if effectif is not None else ""),
                 INSERSUP, f"promotion {ligne.get('promo')}", "paysage_etablissement",
             )
         valeur = {"dispositif": "InserSup", "promotion": ligne.get("promo"), "regime": "ensemble",
@@ -415,10 +421,10 @@ class CalculInsertion:
         if not any(_a_un_taux(x) for x in sortie):
             ou = "ce lycée" if regime == "voie scolaire" else "ce CFA, en apprentissage"
             return self.ref.non_disponible(
-                f"InserJeunes ne diffuse aucun taux pour ce BTS dans {ou} (effectif trop faible)" if not predecesseur
+                f"InserJeunes ne diffuse aucun taux pour ce BTS dans {ou}" if not predecesseur
                 else f"InserJeunes ne publie pas encore ce BTS (première session en {pred['premiere_session']}), et ne "
                      f"diffuse aucun taux pour le {pred['nom']}, son prédécesseur"
-                     f"{', de la même option' if pred['option'] else ''} dans {ou} (effectif trop faible)",
+                     f"{', de la même option' if pred['option'] else ''} dans {ou}",
                 *self._source(regime), INSERJEUNES_ANNEE, rattachement,
             )
         valeur = {"dispositif": "InserJeunes", "promotion": INSERJEUNES_ANNEE, "regime": regime, "lignes": sortie}
@@ -433,8 +439,7 @@ class CalculInsertion:
         lignes = self.inserjeunes.get(cle, [])
         if not lignes:
             return self.ref.non_disponible(
-                "InserJeunes ne publie pas ce BTS pour ce lycée (effectif trop faible ou lycée hors "
-                "dispositif)",
+                RAISON_INSERJEUNES_SANS_LIGNE,
                 INSERJEUNES, INSERJEUNES_ANNEE, "uai_specialite",
             )
         return self._publiees(lignes, "uai_specialite")

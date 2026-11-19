@@ -1,0 +1,106 @@
+{
+ "base_sha256_12": "27360f1a9cf6",
+ "inserjeunes_sha256_12": "54543bde79c2",
+ "national": {
+  "fiches_avec_taux": 9594,
+  "fiches_trois_valeurs": 9594,
+  "par_type": [
+   [
+    "master",
+    6632
+   ],
+   [
+    "licence",
+    2005
+   ],
+   [
+    "but",
+    957
+   ]
+  ],
+  "poursuite_majoritaire": 3432,
+  "ecart_max_au_nombre_entier": 0.114
+ },
+ "etablissement_insersup": {
+  "lignes": 12495,
+  "lignes_avec_taux_12m": 8163,
+  "fiches_avec_taux_12m": 8163,
+  "lignes_avec_les_deux_effectifs": 8163,
+  "poursuite_majoritaire_lignes": 2197,
+  "poursuite_majoritaire_fiches": 2197,
+  "par_type_fiches_avec_taux": [
+   [
+    "master",
+    5764
+   ],
+   [
+    "licence",
+    1369
+   ],
+   [
+    "autre",
+    553
+   ],
+   [
+    "but",
+    338
+   ],
+   [
+    "ecole_ingenieur",
+    139
+   ]
+  ],
+  "par_type_poursuite_majoritaire": [
+   [
+    "licence",
+    1345
+   ],
+   [
+    "master",
+    455
+   ],
+   [
+    "but",
+    299
+   ],
+   [
+    "autre",
+    96
+   ],
+   [
+    "ecole_ingenieur",
+    2
+   ]
+  ],
+  "ecart_au_nombre_entier": {
+   "max": 0.0278,
+   "sup_0_05": 0
+  }
+ },
+ "inserjeunes_brut": {
+  "lignes": 35679,
+  "lignes_trois_parts": 8065,
+  "somme_hors_99_101": 0,
+  "lignes_taux_emploi_6m": 14584
+ },
+ "exemples": {
+  "licence": {
+   "id": "psup:10002",
+   "fiche": "Licence - Langues, littératures et civilisations étrangères et régionales - Parcours Espagnol | Université de Versailles - Saint Quentin en Yvelines",
+   "aujourd_hui": "Emploi salarié en France à 12 mois 47,62 % ; 21 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 144 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux",
+   "trois_parts": "Que deviennent les 165 diplômés suivis, 12 mois après : 6 % en emploi salarié en France, 87 % poursuivent leurs études, 7 % dans une autre situation"
+  },
+  "master": {
+   "id": "mm:0900816N1CXR",
+   "fiche": "PHYSIQUE FONDAMENTALE ET APPLICATIONS - Ingenierie Physique des Energies | Université Paris Cité",
+   "aujourd_hui": "Emploi salarié en France à 12 mois 28,57 % ; 21 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 58 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux",
+   "trois_parts": "Que deviennent les 79 diplômés suivis, 12 mois après : 8 % en emploi salarié en France, 73 % poursuivent leurs études, 19 % dans une autre situation"
+  },
+  "but": {
+   "id": "psup:10138",
+   "fiche": "BUT - Gestion des entreprises et des administrations | I.U.T. Poitiers (site Niort)",
+   "aujourd_hui": "Emploi salarié en France à 12 mois 75 % ; 24 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 106 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux",
+   "trois_parts": "Que deviennent les 130 diplômés suivis, 12 mois après : 14 % en emploi salarié en France, 81 % poursuivent leurs études, 5 % dans une autre situation"
+  }
+ }
+}

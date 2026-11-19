@@ -36,7 +36,7 @@ FORMAT_ID = re.compile(r"^(psup|psup_app|mm|univ):[A-Za-z0-9]{1,24}$")
 RAISON_UNIV = "non publié : formation propre à l'université, hors Parcoursup et MonMaster"
 # Vague 2 (conception V2, section 7 ; oubli constaté le 17/11) : une fiche née de SISE n'est pas propre à l'université,
 # elle est recensée par le ministère. Levier `raison_univ_pour_sise` : l'ancienne raison pour toutes.
-RAISON_SISE = ("non publié dans les jeux nationaux : formation recensée par le ministère (SISE), hors Parcoursup et "
+RAISON_SISE = ("non publié dans les données nationales : formation recensée par le ministère (SISE), hors Parcoursup et "
                "MonMaster")
 # V3b couche 1, C4 : une fiche neuve d'école (nature « ecole ») n'est ni propre à une université ni recensée par SISE ;
 # elle vient de l'Onisep et du RNCP. Levier `raison_univ_pour_ecole` : la raison des sites d'université.

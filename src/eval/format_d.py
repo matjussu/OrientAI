@@ -174,8 +174,20 @@ class Formats:
         """Une ligne par champ : ses sessions, chacune avec son millésime et son renvoi de source."""
         c = self.champs.get(champ, {})
         morceaux = []
-        for _, v in entrees:
+        # Relecture d'affichage V3b (18/11, point 5 ; S-10, S-29, S-31) : « Capacité d'accueil : non disponible (...) ;
+        # 26 places (session 2025...) » se lisait comme deux affirmations opposées. La session non disponible n'avait pas
+        # de millésime (la page de la session 2026 non reprise). Désormais : dans une liste, une session non disponible
+        # n'est pas écrite à côté d'une session disponible du même champ ; ailleurs, elle porte toujours sa session.
+        # Levier ORIENTIA_SABOTAGE_V2=session_sans_millesime.
+        avant = os.environ.get("ORIENTIA_SABOTAGE_V2") == "session_sans_millesime"
+        une_dispo = any(v["statut"] == "disponible" for _, v in entrees)
+        for cle, v in entrees:
             quand = v.get("millesime") or ""
+            session = cle.partition("@")[2]
+            if not quand and not avant and session and session != "-":
+                quand = f"session {session}"
+            if v["statut"] != "disponible" and une_dispo and not avec_definition and not avant:
+                continue
             renvoi = self._renvoi(sources, v.get("source_id"))
             if v["statut"] != "disponible":
                 morceaux.append(f"non disponible ({quand}{', ' if quand else ''}{v.get('raison')})")

@@ -100,6 +100,8 @@ SABOTAGES = {
     "alternance_catalogue_datee_2025": "M13 : un « oui » d'alternance tiré du catalogue daté de la session 2025",
     "part_sur_zero": "M8 : une part sur un dénominateur nul gardée à 0 %",
     "jargon_affiche": "M19 : une raison d'absence remise à « page publique non relevée » avant les contrôles",
+    "cause_affirmee": "point 1 (relecture V3b) : une raison d'absence remise à « effectif trop faible ou lycée hors dispositif »",
+    "jeu_dans_source": "point 6 (relecture V3b) : les libellés de source gardent « jeu fr-esr-... »",
     "jumelles_gardees": "M15b : les lignes d'insertion vides jumelles d'une ligne pleine sont gardées",
     "raison_page_chiffre_partout": "M19 : la raison « chiffre publié... » aussi sur un champ texte",
     "lieu_incoherent_ignore": "M16 : un lieu dont le point est à plus de 30 km de sa commune n'est pas marqué",
@@ -1372,22 +1374,22 @@ class Constructeur:
                 continue
             if sid in self.verrou:
                 v = self.verrou[sid]
-                lignes.append({"source_id": sid, "libelle": v["producteur"], "url": v["url"], "licence": v["licence"],
+                lignes.append({"source_id": sid, "libelle": jargon.libelle_source(v["producteur"]), "url": v["url"], "licence": v["licence"],
                                "collecte": v["telecharge_le"], "sha256": v["sha256"], "lignes": v.get("lignes")})
             elif sid in SOURCES_PAGES:
                 libelle, url = SOURCES_PAGES[sid]
                 dates = sorted(e["releve_le"] for n, e in self.manifeste_pages.items()
                                if e.get("sha256") and n.startswith("psup/" if sid.endswith("parcoursup") else "mm/"))
-                lignes.append({"source_id": sid, "libelle": libelle, "url": url, "licence": "etalab-2.0 (mention du site)",
+                lignes.append({"source_id": sid, "libelle": jargon.libelle_source(libelle), "url": url, "licence": "etalab-2.0 (mention du site)",
                                "collecte": f"{dates[0]} / {dates[-1]}" if dates else None,
                                "sha256": self.releve_pages.get("empreinte_cache"), "lignes": len(dates)})
             elif sid in SOURCES_LUES:
                 s = SOURCES_LUES[sid]
-                lignes.append({"source_id": sid, "libelle": s.libelle, "url": s.url, "licence": s.licence,
+                lignes.append({"source_id": sid, "libelle": jargon.libelle_source(s.libelle), "url": s.url, "licence": s.licence,
                                "collecte": s.lue_le, "sha256": None, "lignes": None})
             else:
                 s = self.l.sources_citees.get(sid) or {}
-                lignes.append({"source_id": sid, "libelle": s.get("libelle") or sid, "url": s.get("url"),
+                lignes.append({"source_id": sid, "libelle": jargon.libelle_source(s.get("libelle") or sid), "url": s.get("url"),
                                "licence": s.get("licence"), "collecte": None, "sha256": None, "lignes": None})
         return lignes
 
@@ -1793,6 +1795,8 @@ def controles_globaux(con: sqlite3.Connection, refs, onisep_brut, sabotage: str 
         controles_v3b.saboter(con, sabotage)
     if sabotage == "jargon_affiche":
         jargon.saboter(con)
+    if sabotage == "cause_affirmee":
+        jargon.saboter_cause(con)
     fautes, alarmes = graphe_debouches.controler(con, refs)
     fautes.update(controles_domaine.controler_tous(con))   # un lot par ligne de controles_lots.csv (L0), dont l'éco
     fautes.update({k: v[:5] for k, v in sites_universite.controler(con).items()})   # lot Dauphine
