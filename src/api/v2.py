@@ -278,9 +278,9 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # (avant 1764dbaf231a) ; base de contrôle construite le 18/11 sur b6edb4a0 (catalogue, A, B1, B2, C ; instrument : A, B1,
 # B2 du code d'avant retombent sur le train 1), fichier 614aab176ff7, canonique 45585a2ac032 (avant 0cf2d76283bc /
 # 03cf2b976d58) ; prompt et corpus inchangés. Base et code ensemble (volume et ORIENTIA_BASE_C_PATH avec le déploiement).
-# Relecture d'affichage sur la base du train V3b (18/11, sept constats, même PR B) : src_v2_sha e0cbdb32689a relevé sur
-# git archive de 866ea077 (avant 22014a4edbe7) ; base, prompt et corpus inchangés dans ce commit.
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "e0cbdb32689a", "prompt_fichier_sha": "b76f2e49189e",
+# Relecture d'affichage sur la base du train V3b (18/11, sept constats, même PR B) : src_v2_sha 4695903c32d8 relevé sur
+# git archive de 02772c5d (avant 22014a4edbe7) ; base, prompt et corpus inchangés dans ce commit.
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "4695903c32d8", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "7f55d16cf496", "base_sha256": "614aab176ff7cde28398e9f0bad9e127da9a57a9caeea5f4982818a6175951cb"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
