@@ -180,3 +180,22 @@ def prix(texte: str, espace: str, gratuit_apprenti: bool) -> list[str]:
     if espace == "psup_app" and gratuit_apprenti and p and "gratuit pour l'apprenti" not in p[0]:
         fautes.append(f"apprentissage gratuit, prix seul : {p[0][:80]}")
     return fautes
+
+
+def niveaux_sous_porte(texte: str, porte: str | None) -> list[str]:
+    """Contre-relecture du 19/11 (N-07, N-08, décision de Jarvis) : sur la ligne des places d'une fiche, aucun niveau
+    d'entrée affiché n'est inférieur à la porte de la fiche (`ecole_porte`) ; « après une prépa » vaut une entrée à
+    bac+2. Rend les fautes."""
+    from src.eval.couverture.rendu_v3b import PORTE_BAC
+    if porte not in PORTE_BAC:
+        return []
+    e, out = PORTE_BAC[porte], []
+    for l in texte.splitlines():
+        if "Places offertes en 2026" not in l:
+            continue
+        l = l.split("Le même programme recrute aussi avant cette entrée")[0]     # la phrase qui les écarte
+        niveaux = [0 for _ in re.finditer(r"entrée après le bac\b", l)]
+        niveaux += [int(m.group(1)) for m in re.finditer(r"entrée après un bac\+(\d)", l)]
+        niveaux += [2 for _ in re.finditer(r"après une prépa, ", l)]
+        out += [f"niveau d'entrée bac+{n} sous la porte de la fiche (bac+{e}) : {l[:80]}" for n in niveaux if n < e]
+    return out

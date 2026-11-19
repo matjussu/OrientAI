@@ -152,3 +152,41 @@ def test_prix_court_r2_gratuit_d_abord(monkeypatch):
     assert ec.prix_court({}, True) == "prix : gratuit pour l'apprenti (selon la fiche)"
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_double")
     assert "gratuit" not in ec.prix_court(v, True)
+
+
+# Contre-relecture du 19/11. Programme grande école de l'EDHEC (ligne 4 du document, page 3, relue sur l'image) : il
+# commence à bac+2 (prépa) ; la fiche d'entrée à bac+3 (porte M1) ne garde que l'AST2 (225 et 250).
+EDHEC = [{"n": 4, "page": 3, "colonne": "prepa", "libelle": "BCE", "nombre": 490, "debut_programme": 2, "sortie_programme": 5},
+         {"n": 4, "page": 3, "colonne": "ast_1re_annee", "libelle": "Concours propres", "nombre": 60},
+         {"n": 4, "page": 3, "colonne": "ast_2e_annee", "libelle": "Concours France", "nombre": 225},
+         {"n": 4, "page": 3, "colonne": "ast_2e_annee", "libelle": "Concours International", "nombre": 250}]
+
+
+def test_places_de_la_porte_seulement(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    t = R.ligne_places(EDHEC, porte_fiche="M1")
+    assert "225" in t and "250" in t and "490" not in t and " 60 " not in t
+    assert "Le même programme recrute aussi avant cette entrée (après une prépa, en 1re année)" in t
+    assert S.niveaux_sous_porte(t, "M1") == [] and S.epreuves(t) == []
+    t0 = R.ligne_places(EDHEC, porte_fiche="L1")             # fiche post-bac, programme commencé à bac+2
+    assert "aucune place pour cette entrée (après le bac)" in t0 and not any(c.isdigit() for c in t0.split(":", 1)[1])
+    assert R.ligne_places(EDHEC, porte_fiche="L3") == R.ligne_places(EDHEC)       # porte = début : rien ne change
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "places_toutes_portes")
+    assert S.niveaux_sous_porte(R.ligne_places(EDHEC, porte_fiche="M1"), "M1")      # le contrôle voit l'ancien rendu
+
+
+def test_banque_dans_une_case_sur_titres(monkeypatch):
+    """F-15 (emlyon) et EM Normandie : une case « sur titres » qui nomme un concours commun se rend par son nom seul."""
+    pl = [{"n": 4, "page": 3, "colonne": "ast_1re_annee", "libelle": "Passerelle 1 (Bac+2)", "nombre": 80,
+           "debut_programme": 2, "sortie_programme": 5, "annexe": 2},
+          {"n": 4, "page": 3, "colonne": "ast_2e_annee", "libelle": "Passerelle 2 (Bac+3)", "nombre": 600, "annexe": 2}]
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    t = R.ligne_places(pl)
+    assert "Passerelle 2 (Bac+3) : 600 places en 2e année du programme (entrée après un bac+3)" in t
+    assert "admission sur titres" not in t and "concours propre" not in t
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "titres_banque_propre")
+    assert "admission sur titres" in R.ligne_places(pl)
+
+
+def test_places_parcoursup_sans_plus_haut():
+    assert "plus haut" not in R.PAS_PARCOURSUP and "ligne « Places » de la fiche" in R.PAS_PARCOURSUP

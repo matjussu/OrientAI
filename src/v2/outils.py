@@ -152,6 +152,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "jointure_ecole_eteinte", "bloc_melange", "bloc_sans_grade", "bloc_master_porte", "mot_reconnue",
              "echeance_affichee", "concours_ignores", "prix_double", "titres_cours_de_cursus",
              "places_parcoursup_confondues", "borne_cout_base", "prix_unite_apres", "insertion_double", "egalite_phrase_ignoree", "metiers_dans_filtre",
+             # Fusion et contre-relecture du 19/11 (V3b) : emploi, R2, banques, portes, bornes.
+             "devenir_arrondi_par_part", "devenir_non_declare", "titres_banque_propre", "places_toutes_portes",
+             "borne_privees_muettes",
              "sante_arrondi_flottant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
@@ -1704,7 +1707,7 @@ class Outils:
                     hors_ecoles = sum(1 for i in ecoles if i not in par_id)
                 lus = list(par_id.values())
                 lib_ens = "coût annuel (frais de scolarité, ou à défaut droits d'inscription ; fourchettes sans " \
-                          "période non comptées" + ("; pour une école, son prix moyen par an" if ecoles_prix else "") + ")"
+                          "période non comptées" + (" ; pour une école, son prix moyen par an" if ecoles_prix else "") + ")"
             if len({x[0] for x in lus}) < 2:
                 continue
             bas, haut = min(lus, key=lambda x: (x[1], x[0])), max(lus, key=lambda x: (x[1], x[0]))
@@ -1712,6 +1715,22 @@ class Outils:
             portee = f"ensemble : sur les {len(ids)} formations de cette recherche, {n} renseignées"
             hors = (f" ; {hors_ecoles} école{'s' if hors_ecoles > 1 else ''} sans prix annuel publié (fourchette du "
                     f"cursus ou non publié), hors du compte" if hors_ecoles else "")
+            if ecoles_prix and sabotage() != "borne_privees_muettes":
+                # Contre-relecture du 19/11 (F-25, S-01, S-09 ; E-15 et E-20 du 18/11) : licences de Lyon, « de 178 € à
+                # 178 € (64 renseignées) » sur 122, dont des licences privées (Institut catholique, Ircom) sans coût
+                # publié : la borne se lisait comme le coût de toute licence. Les fiches privées sans coût sont
+                # comptées et dites hors du compte. Levier `borne_privees_muettes`.
+                vus = {x[0] for x in lus}
+                privees = 0
+                for k in range(0, len(ids), 900):
+                    lot = [i for i in ids[k:k + 900] if i not in vus]
+                    if lot:
+                        privees += self.base.con.execute(
+                            f"SELECT count(*) FROM formation WHERE statut LIKE 'Priv%' AND id IN ({','.join('?' * len(lot))})",
+                            lot).fetchone()[0]
+                if privees:
+                    hors += (f" ; {privees} formation{'s' if privees > 1 else ''} privée{'s' if privees > 1 else ''} "
+                             f"sans coût publié, hors du compte : ces montants ne sont pas leur coût")
             morceaux.append(f"{lib_ens} de {_fr(bas[1])} {symbole} [{bas[0]}]{self._marque_borne(bas[0])} à "
                             f"{_fr(haut[1])} {symbole} [{haut[0]}]{self._marque_borne(haut[0])} ({n} renseignées{hors})")
             cle = champ if session is None else f"{champ}@{session}"
@@ -2926,8 +2945,11 @@ class Outils:
         # psup_app:24981 contre psup:25090 ; IEP psup:31214, 0 à 14 900 euros, contre psup:34465).
         if not mi_chemin and not ligne_cout and set(COMPARER_COUT) & set(champs) and any(
                 notion(k) == "cout" or notion(k).startswith("cout.") for fi in fiches.values() for k in fi["valeurs"]):
-            lignes.append("- Coût : " + " ; ".join(f"[{i}] " + self._cout_absent(fi, sources, resume=True)
-                                                    for i, fi in fiches.items()))
+            # Contre-relecture du 19/11 (F-13, F-14) : la ligne de coût générique contournait R1 ; une fiche d'école y
+            # renvoie aussi au prix de l'école donné plus bas (dont « gratuit pour l'apprenti » d'abord, R2).
+            lignes.append("- Coût : " + " ; ".join(
+                f"[{i}] voir le prix de l'école ci-dessous" if ec.prix_ecole(self, i)
+                else f"[{i}] " + self._cout_absent(fi, sources, resume=True) for i, fi in fiches.items()))
         # M7 (relecture de la prod) : une fiche qui ne porte aucun des chiffres comparés le dit, avec ce qu'elle porte.
         # Mesure du 17/11 : 1 399 fiches univ (SISE, Dauphine) recevaient une comparaison vide ou faite de « sans objet ».
         if sabotage() != "comparer_cout_sans_objet":

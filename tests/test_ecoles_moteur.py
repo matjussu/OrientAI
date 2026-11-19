@@ -222,3 +222,65 @@ def test_comparer_r2_gratuit_dans_le_bloc_des_ecoles(outils, monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_double")
     t = jouer(outils, "comparer", {"ids": ids}).texte
     assert not any("gratuit pour l'apprenti" in l for l in t[t.index("Écoles : prix et places"):].splitlines())
+
+
+def _fiches_porte_decalee(con) -> dict:
+    import json as _json
+    from src.eval.couverture import rendu_v3b as R
+    pl = {i: _json.loads(t) for i, t in con.execute("SELECT id, valeur_texte FROM valeur WHERE champ = 'ecole_places_2026' "
+                                                    "AND valeur_texte IS NOT NULL")}
+    po = dict(con.execute("SELECT id, valeur_texte FROM valeur WHERE champ = 'ecole_porte'"))
+    en = dict(con.execute("SELECT id, valeur_texte FROM valeur WHERE champ = 'ecole_entree'"))
+    out = {i: R.porte_de_la_fiche(po.get(i), en.get(i)) for i in pl}
+    return {i: p for i, p in out.items() if p and pl[i][0].get("debut_programme") not in (None, R.PORTE_BAC[p])}
+
+
+@avec_base
+def test_places_de_la_porte_sur_les_fiches_decalees(outils, monkeypatch):
+    """Contre-relecture du 19/11 (N-07, N-08) : sur les fiches dont la porte n'est pas le début du programme (21 sur 346
+    le 19/11), aucun niveau d'entrée affiché sous la porte ; sous places_toutes_portes, le contrôle rougit (15 sur le
+    code de 7bddff24, mesuré hors arbre)."""
+    from src.eval.couverture import sorties_v3b as S
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    fiches = _fiches_porte_decalee(outils.base.con)
+    assert len(fiches) >= 15
+    assert not [i for i, p in fiches.items() if S.niveaux_sous_porte(jouer(outils, "lire_fiche", {"id": i}).texte, p)]
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "places_toutes_portes")
+    assert [i for i, p in fiches.items() if S.niveaux_sous_porte(jouer(outils, "lire_fiche", {"id": i}).texte, p)]
+
+
+@avec_base
+def test_comparer_ligne_cout_renvoie_au_prix_de_l_ecole(outils, monkeypatch):
+    """F-13, F-14 : la ligne « - Coût » générique renvoyait au texte de la fiche, sans renvoi au prix de l'école (R1)."""
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    ids = sorted(outils.ecole_gratuit)[:2]
+    t = jouer(outils, "comparer", {"ids": ids}).texte
+    cout = [l for l in t.splitlines() if l.startswith("- Coût")]
+    assert cout and all(f"[{i}] voir le prix de l'école ci-dessous" in cout[0] for i in ids)
+
+
+@avec_base
+def test_borne_de_cout_dit_les_privees_hors_compte(outils, monkeypatch):
+    """F-25 : licences de Lyon, « de 178 € à 178 € » se lisait comme le coût de toute licence, privées comprises."""
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    t = jouer(outils, "chercher_formations", {"types": ["licence"], "communes": ["Lyon"]}).texte
+    assert "privées sans coût publié, hors du compte" in t
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "borne_privees_muettes")
+    assert "privées sans coût publié" not in jouer(outils, "chercher_formations", {"types": ["licence"], "communes": ["Lyon"]}).texte
+
+
+@avec_base
+def test_places_parcoursup_distinctes_seulement_si_chiffrees(outils, monkeypatch):
+    """Point 3 du 19/11 : la phrase « Ce ne sont pas les places Parcoursup » ne sort pas quand la fiche n'a pas de
+    places Parcoursup chiffrées (6 sorties sur 26)."""
+    from src.eval.couverture.rendu_v3b import PAS_PARCOURSUP
+    from src.v2.ecoles import PLACES_PARCOURSUP
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    con = outils.base.con
+    places = {r[0] for r in con.execute("SELECT id FROM valeur WHERE champ = 'ecole_places_2026' AND id LIKE 'psup%'")}
+    chiffre = {r[0] for r in con.execute(f"SELECT DISTINCT id FROM valeur WHERE statut = 'disponible' AND champ IN "
+                                         f"({','.join('?' * len(PLACES_PARCOURSUP))})", PLACES_PARCOURSUP)}
+    sans, avec = sorted(places - chiffre)[:3], sorted(places & chiffre)[:3]
+    assert sans and avec
+    assert all(PAS_PARCOURSUP not in jouer(outils, "lire_fiche", {"id": i}).texte for i in sans)
+    assert all(PAS_PARCOURSUP in jouer(outils, "lire_fiche", {"id": i}).texte for i in avec)

@@ -293,11 +293,15 @@ def est_champ_ecole(cle: str) -> bool:
     return cle.split("@", 1)[0].startswith(CHAMPS_ECOLE_PREFIXE)
 
 
+PLACES_PARCOURSUP = ("places", "places_annee_en_cours", "places_open_data", "capacite_campagne_2025")
+
+
 def lignes_ecole(o, fiche: dict) -> tuple[list[str], list[dict]]:
     """Lignes de la fiche type (entrée et durée d'abord, valeur, prix, places, délivré par, devenir) et valeurs
     structurées (prix, places) pour le vérificateur. Lues dans la table `valeur` : `lire_fiche` de la base rend le nombre
     d'une valeur et perd sa phrase (« 72 253 euros pour les 4 ans… »)."""
     from src.eval.couverture import rendu_v3b as R
+    from src.v2.outils import notion
     fid = fiche["formation"]["id"]
     v = {c: (n, t, src) for c, n, t, src in o.base.con.execute(
         "SELECT champ, valeur_num, valeur_texte, source_id FROM valeur WHERE id = ? AND champ LIKE 'ecole\\_%' ESCAPE '\\'",
@@ -336,7 +340,11 @@ def lignes_ecole(o, fiche: dict) -> tuple[list[str], list[dict]]:
                             "libelle": "Prix du cursus (selon l'Onisep)"})
     if txt("ecole_places_2026"):
         pl = json.loads(txt("ecole_places_2026"))
-        lignes.append("- " + R.ligne_places(pl, parcoursup=fiche["formation"]["espace"] in ("psup", "psup_app")))
+        # Point 3 de la contre-relecture du 19/11 : la distinction ne sort que si la fiche a des places Parcoursup
+        # chiffrées (« Places : non disponible » dans 6 sorties sur 26). Point 2 : les places de la porte de la fiche.
+        psup_chiffre = fiche["formation"]["espace"] in ("psup", "psup_app") and any(
+            notion(k) in PLACES_PARCOURSUP and x.get("statut") == "disponible" for k, x in fiche["valeurs"].items())
+        lignes.append("- " + R.ligne_places(pl, parcoursup=psup_chiffre, porte_fiche=R.porte_de_la_fiche(txt("ecole_porte"), txt("ecole_entree"))))
         structurees += [{"valeur": float(x["nombre"]), "unite": "places", "id": fid, "cle": "ecole_places_2026",
                          "source_id": (v.get("ecole_places_2026") or (0, 0, None))[2],
                          "libelle": f"Places 2026, {x.get('libelle') or x.get('colonne')}"}
@@ -412,7 +420,9 @@ def apres_outil(o, nom: str, params, r):
             for i in ecoles:
                 v = o.ecole_val[i]
                 pl = (v.get("ecole_places_2026") or (None, None))[1]
-                lignes.append(f"- [{i}] {prix_court(v, i in getattr(o, 'ecole_gratuit', set()))} ; " + (R.ligne_places(json.loads(pl), max_voies=4) if pl else
+                lignes.append(f"- [{i}] {prix_court(v, i in getattr(o, 'ecole_gratuit', set()))} ; " + (R.ligne_places(
+                    json.loads(pl), max_voies=4, porte_fiche=R.porte_de_la_fiche(
+                        (v.get("ecole_porte") or (None, None))[1], (v.get("ecole_entree") or (None, None))[1])) if pl else
                                                                "places : non publiées par le document du ministère"))
             r.texte += "\n" + "\n".join(lignes)
     return r

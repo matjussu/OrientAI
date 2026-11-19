@@ -535,7 +535,7 @@ def _temoin_r5(o) -> bool:
     montres = [l for l in t.splitlines() if l.startswith("- [")]
     lille = o.executer("chercher_formations", {"types": ["licence"], "communes": ["59350"]}).texte
     return (len(montres) == 10 and all(l.endswith("| Paris (score 1.0)") for l in montres)
-            and "de 178 € [psup:15007] à 6850 € [psup:39089] (114 renseignées)" in lille)
+            and "de 178 € [psup:15007] à 6850 € [psup:39089] (114 renseignées" in lille)   # suite : privées hors compte (19/11)
 
 
 def test_r5_recherches_commune_du_texte_et_cout_annuel(o, sabote):
