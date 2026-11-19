@@ -166,7 +166,8 @@ def test_places_de_la_porte_seulement(monkeypatch):
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     t = R.ligne_places(EDHEC, porte_fiche="M1")
     assert "225" in t and "250" in t and "490" not in t and " 60 " not in t
-    assert "Le même programme recrute aussi avant cette entrée (après une prépa, en 1re année)" in t
+    assert "Ce programme a aussi d'autres entrées, plus tôt (après une prépa ; après un bac+2) : leurs places ne sont pas " \
+           "comptées ici." in t                                   # A1 du 19/11 : pas de pronom ambigu, niveaux d'entrée
     assert S.niveaux_sous_porte(t, "M1") == [] and S.epreuves(t) == []
     t0 = R.ligne_places(EDHEC, porte_fiche="L1")             # fiche post-bac, programme commencé à bac+2
     assert "aucune place pour cette entrée (après le bac)" in t0 and not any(c.isdigit() for c in t0.split(":", 1)[1])
@@ -205,7 +206,30 @@ def test_fiche_a_deux_programmes_garde_celui_de_sa_porte(monkeypatch):
            "debut_programme": 0, "sortie_programme": 5}]
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     t = R.ligne_places(pl, porte_fiche="L1")
-    assert "SESAME : 900 places" in t and "600" not in t and "autre programme de l'école" in t
+    assert "SESAME : 900 places" in t and "600" not in t and "L'école a aussi un autre programme" in t
     assert "4e année du programme (entrée après un bac+3)" in t           # niveau calculé sur SA ligne (début 0)
     m1 = R.ligne_places(pl, porte_fiche="M1")
     assert "Passerelle 2 (Bac+3) : 600 places" in m1 and "900" not in m1 and S.niveaux_sous_porte(m1, "M1") == []
+
+
+def test_case_empilee_relue_sur_l_image():
+    """A2 (19/11, MBS page 6) : trois voies dans une case, un seul nombre."""
+    pl = [{"n": 22, "page": 6, "colonne": "ast_1re_annee", "annexe": 2, "nombre": 45, "debut_programme": 2,
+           "sortie_programme": 5, "libelle": "Ecricome Tremplin Bac+2 Profils scientifiques Concours MBS Bac+2"}]
+    t = R.ligne_places(pl)
+    assert "Ecricome Tremplin Bac+2, Profils scientifiques et Concours MBS Bac+2 (une seule case du document pour ces " \
+           "trois voies) : 45 places" in t
+
+
+def test_deux_lignes_du_document_dites_par_leur_page(monkeypatch):
+    """A3 (19/11, T-07 : SKEMA et Centrale Lille ITEEM, pages 38 et 51, relues sur l'image)."""
+    pl = [{"n": 192, "page": 38, "colonne": "principale", "libelle": "Concours propre", "nombre": 65, "annexe": 3,
+           "debut_programme": 0, "sortie_programme": 4},
+          {"n": 249, "page": 51, "colonne": "principale", "libelle": "Concours propre", "nombre": 64, "annexe": 5,
+           "debut_programme": 0, "sortie_programme": 4}]
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    t = R.ligne_places(pl)
+    assert "sur 2 lignes" in t and "Ligne de la page 38 : Concours propre : 65 places." in t \
+        and "Ligne de la page 51 : Concours propre : 64 places." in t and S.epreuves(t) == []
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "lignes_confondues")
+    assert "Concours propre : 65 places ; Concours propre : 64 places" in R.ligne_places(pl)

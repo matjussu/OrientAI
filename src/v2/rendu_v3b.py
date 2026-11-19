@@ -52,8 +52,19 @@ def euros(n) -> str:
     return f"{int(round(n)):,}".replace(",", " ")
 
 
+# A2 de la vérification bornée du 19/11, relu sur l'image du document (page 6, Montpellier Business School) : la case
+# « sur titres en 1re année » empile trois voies pour un seul nombre (45). Mesure du même jour : c'est la seule case de la
+# base à empiler des voies ; une découpe par motif coupait à tort « Bac+1 International ». Clé : le libellé lu.
+LIBELLES_RELUS = {
+    "Ecricome Tremplin Bac+2 Profils scientifiques Concours MBS Bac+2":
+        "Ecricome Tremplin Bac+2, Profils scientifiques et Concours MBS Bac+2 (une seule case du document pour ces "
+        "trois voies)",
+}
+
+
 def _lib(p: dict) -> str:
-    return re.sub(r"\s+", " ", p.get("libelle") or "").replace("Bac+ ", "Bac+").strip(" :")
+    lu = re.sub(r"\s+", " ", p.get("libelle") or "").replace("Bac+ ", "Bac+").strip(" :")
+    return LIBELLES_RELUS.get(lu, lu)
 
 
 # Admission sur titres (décision de Jarvis du 18/11, retour de Matteo 15742, point 3). CE QUE LE DOCUMENT ÉCRIT
@@ -173,10 +184,11 @@ def porte_de_la_fiche(porte: str | None, entree: str | None) -> str | None:
         return porte
     debut = (entree or "").split(" pour ")[0]
     return next((p for motif, p in _PORTE_ENTREE if motif in debut), None)
-AVANT_PORTE = ("Le même programme recrute aussi avant cette entrée ({quoi}) : ces places ne sont pas pour cette "
-               "entrée.")
-AUTRE_PROGRAMME = ("Le document donne aussi les places d'un autre programme de l'école ({quoi}), qui ne commence pas "
-                   "à cette entrée : elles ne sont pas reprises ici.")
+# A1 de la vérification bornée du 19/11 : « ces places ne sont pas pour cette entrée » se lisait comme les places qu'on
+# venait d'afficher ; les autres entrées se disent par leur niveau (décision de Jarvis).
+AVANT_PORTE = "Ce programme a aussi d'autres entrées, plus tôt ({quoi}) : leurs places ne sont pas comptées ici."
+AUTRE_PROGRAMME = ("L'école a aussi un autre programme, qui commence à un autre niveau ({quoi}) : ses places ne sont "
+                   "pas comptées ici.")
 AUCUNE_PORTE = ("Le document des places ne donne aucune place pour cette entrée ({niveau}) ; ses places sont celles "
                 "d'autres entrées du même programme.")
 
@@ -190,9 +202,12 @@ def _niveau_place(p: dict, debut: int) -> int | None:
     return None if col == "ast" else debut
 
 
-def _quoi(p: dict) -> str:
-    col = p.get("colonne")
-    return "après une prépa" if col == "prepa" else f"en {ANNEE[col]} année" if col in ANNEE else "voie principale"
+def _quoi(p: dict, debut: int = 0) -> str:
+    """Le niveau d'entrée d'une case, en mots (A1) : « après une prépa », « après le bac », « après un bac+2 »."""
+    if p.get("colonne") == "prepa":
+        return "après une prépa"
+    n = _niveau_place(p, p.get("debut_programme", debut))
+    return "niveau non précisé" if n is None else "après le bac" if n == 0 else f"après un bac+{n}"
 
 
 def places_de_la_porte(places: list[dict], porte: str | None) -> tuple[list[dict], str | None]:
@@ -216,8 +231,8 @@ def places_de_la_porte(places: list[dict], porte: str | None) -> tuple[list[dict
         # entier ; les lignes des autres programmes sont écartées et dites.
         gardees = [p for p in places if p.get("debut_programme") == e]
         autres = [p for p in places if p.get("debut_programme") != e and p.get("role") not in ("total", "egalite")]
-        quoi = sorted({_quoi(p) for p in autres}, key=lambda q: (q != "après une prépa", q))
-        return gardees, (AUTRE_PROGRAMME.format(quoi=", ".join(quoi)) if quoi else None)
+        quoi = sorted({_quoi(p, min(debuts)) for p in autres}, key=lambda q: (q != "après une prépa", q))
+        return gardees, (AUTRE_PROGRAMME.format(quoi=" ; ".join(quoi)) if quoi else None)
     a_sa_porte = [p for p in places if p.get("role") not in ("total", "egalite") and niv(p) == e]
     if not a_sa_porte:
         return [], AUCUNE_PORTE.format(niveau="après le bac" if e == 0 else f"après un bac+{e}")
@@ -225,9 +240,9 @@ def places_de_la_porte(places: list[dict], porte: str | None) -> tuple[list[dict
     for p in gardees:                                   # sans tête de total ou d'égalité, une partie se lit seule
         if p.get("role") in ("partie", "egalite_partie"):
             p.pop("role")
-    avant = sorted({_quoi(p) for p in places if p.get("role") not in ("total", "egalite") and p not in gardees},
+    avant = sorted({_quoi(p, min(debuts)) for p in places if p.get("role") not in ("total", "egalite") and p not in gardees},
                    key=lambda q: (q != "après une prépa", q))
-    return gardees, (AVANT_PORTE.format(quoi=", ".join(avant)) if avant else None)
+    return gardees, (AVANT_PORTE.format(quoi=" ; ".join(avant)) if avant else None)
 
 
 def ligne_places(places: list[dict], max_voies: int | None = None, entree: int | None = None,
@@ -243,6 +258,23 @@ def ligne_places(places: list[dict], max_voies: int | None = None, entree: int |
         return ("Places offertes en 2026 (ministère) : " + phrase_porte) if phrase_porte else None
     if any(p.get("incoherent") for p in places):
         return next(p["texte"] for p in places if p.get("incoherent"))
+    lignes_doc = sorted({(p.get("page") or 0, p["n"]) for p in places})
+    if len(lignes_doc) > 1 and _sab() != "lignes_confondues":
+        # A3 de la vérification bornée du 19/11 (T-07, T-09), relu sur l'image : le document donne le même programme sur
+        # deux lignes (SKEMA et Centrale Lille ITEEM, pages 38 et 51 : 65 et 64 ; EGC Nouvelle-Calédonie, pages 13 et 18 :
+        # « entrée décalée » 40 et 25) ; rendues ensemble, « Concours propre : 65 places ; Concours propre : 64 places »
+        # ne disait rien de ce qui les distingue. Chaque ligne est dite par sa page. Levier `lignes_confondues`.
+        corps = " ".join(f"Ligne de la page {pg} : " + " ; ".join(_morceaux([p for p in places if p["n"] == n], max_voies,
+                                                                             entree, duree)) + "."
+                         for pg, n in lignes_doc)
+        texte = (f"Places offertes en 2026 (ministère), le document donnant ce programme sur {len(lignes_doc)} lignes "
+                 f"sans dire en quoi elles diffèrent : " + corps)
+    else:
+        texte = "Places offertes en 2026 (ministère) : " + " ; ".join(_morceaux(places, max_voies, entree, duree)) + "."
+    return _fin_places(texte, places, phrase_porte, parcoursup)
+
+
+def _morceaux(places: list[dict], max_voies, entree, duree) -> list[str]:
     morceaux = []
     tot = [p for p in places if p.get("role") in ("total", "egalite")]
     for t in tot:
@@ -266,7 +298,10 @@ def ligne_places(places: list[dict], max_voies: int | None = None, entree: int |
     nc = [ANNEE.get(p["colonne"], "") for p in places if p.get("non_communique")]
     if nc:
         morceaux.append("l'école ne communique pas les places en " + " et ".join(f"{x} année" for x in nc if x))
-    texte = "Places offertes en 2026 (ministère) : " + " ; ".join(morceaux) + "."
+    return morceaux
+
+
+def _fin_places(texte: str, places: list[dict], phrase_porte: str | None, parcoursup: bool) -> str:
     if phrase_porte:
         texte += " " + phrase_porte
     if any(p.get("toute_ecole") for p in places) and _sab() != "places_portee_tue_rendu":

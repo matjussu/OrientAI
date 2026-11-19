@@ -154,7 +154,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "places_parcoursup_confondues", "borne_cout_base", "prix_unite_apres", "insertion_double", "egalite_phrase_ignoree", "metiers_dans_filtre",
              # Fusion et contre-relecture du 19/11 (V3b) : emploi, R2, banques, portes, bornes.
              "devenir_arrondi_par_part", "devenir_non_declare", "titres_banque_propre", "places_toutes_portes",
-             "borne_privees_muettes",
+             "borne_privees_muettes", "lignes_confondues",
              "sante_arrondi_flottant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",

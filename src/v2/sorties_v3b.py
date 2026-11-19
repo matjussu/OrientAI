@@ -193,8 +193,7 @@ def niveaux_sous_porte(texte: str, porte: str | None) -> list[str]:
     for l in texte.splitlines():
         if "Places offertes en 2026" not in l:
             continue
-        l = re.split(r"Le même programme recrute aussi avant cette entrée|Le document donne aussi les places d'un "
-                     r"autre programme", l)[0]                                   # les phrases qui les écartent
+        l = re.split(r"Ce programme a aussi d'autres entrées, plus tôt|L'école a aussi un autre programme", l)[0]
         niveaux = [0 for _ in re.finditer(r"entrée après le bac\b", l)]
         niveaux += [int(m.group(1)) for m in re.finditer(r"entrée après un bac\+(\d)", l)]
         niveaux += [2 for _ in re.finditer(r"après une prépa, ", l)]

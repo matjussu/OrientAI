@@ -77,7 +77,7 @@ def tirer(con: sqlite3.Connection, rng: random.Random) -> tuple[list[tuple], dic
     choix_t = rng.sample(autres, 10)
     appels = ([(f"B-{k:02d}", "lire_fiche", {"id": i}, (marque_b[i], [])) for k, i in enumerate(choix_b, 1)]
               + [(f"P-{k:02d}", "lire_fiche", {"id": i}, (["aucune place pour cette entrée"] if i in sans else
-                                                          ["autre programme de l'école"] if i in autre_prog else [], []))
+                                                          ["L'école a aussi un autre programme"] if i in autre_prog else [], []))
                  for k, i in enumerate(choix_p, 1)]
               + [(f"T-{k:02d}", "lire_fiche", {"id": i}, ([], [])) for k, i in enumerate(choix_t, 1)])
     return appels, {"banques": len(banque), "decalees": len(decal), "sans_case": len(sans),
