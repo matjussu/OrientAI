@@ -3,13 +3,16 @@
 # 18/11 (deux temps : construction sans contrôles, puis contrôles seuls). Plan : PLAN-construction-couche1.md, section 5.
 # Usage : construire.sh <etape>, une étape à la fois, dans l'ordre :
 #   prep       code figé (git archive du SHA ci-dessous), bruts copiés, data/processed lié (lecture : formations.json)
-#   corpus     catalogue 2026, étapes A, B-1, B-2 ; empreintes comparées à celles de la base de contrôle de la PR B
+#   corpus     catalogue 2026 ; corpus AVANT (code de la base de contrôle, b6edb4a0) qui doit redonner ses empreintes
+#              (témoin d'instrument), puis corpus du code : a.json identique, b1 et b2 comparés ligne à ligne à ceux
+#              d'avant, chaque écart rangé sous P1 ou P4 (ecarts.py), tout autre écart arrête (fusion du 19/11)
 #   reelle     étape C sans contrôles -> base_etape_c.sqlite.a_controler (b2.json gardé)
 #   blanc      étape C, levier construction_a_blanc, sans contrôles (témoin canonique) ; puis b2.json supprimé
 #   controles  contrôles seuls de la base réelle, puis promotion ; exports supprimés
 #   temoins    contrôles globaux verts sur la base promue, puis un levier par contrôle sur une copie jetable
 #              (tests/test_v3b_controles_globaux.py, refus du 18/11) ; copie supprimée
-#   canonique  témoin canonique (blanc contre réelle) et écart à la base de contrôle de la PR B ; blanc supprimé
+#   canonique  témoin canonique (blanc contre réelle, isole la couche 1), puis base de contrôle de la PR B contre la
+#              base à blanc : chaque écart rangé sous P1, P4, P6 ou M19r (ecarts.py), rien d'inexpliqué ; blanc supprimé
 # Chaque étape lourde : flock -n sur /tmp/clairiere-lourd.lock, garde.sh (celle de Claudette 1, seuil mémoire en
 # argument) : mémoire 300 Mo pour reelle et blanc seulement (accord Matteo 15767, précision de Jarvis du 18/11), 1 Go
 # ailleurs ; disque 10 752 Mo sur C:. C: relevé avant chaque étape ; /usr/bin/time pour le pic.
@@ -20,6 +23,8 @@ REF=$HOME/projets/_orientai-ref/v3b-construction-2026-11-18
 WT=$HOME/projets/OrientIA-wt-vitesse2
 PY=$WT/.venv/bin/python
 CODE=$REF/code
+SHA_AVANT=b6edb4a0bd19a7c3d37d5aff0413c5ea981b04df    # code de la base de contrôle (ctrl/apres/code.txt)
+CODE_AVANT=$REF/code_avant
 OUT=$REF/out
 CTRL=$HOME/projets/_orientai-ref/relecture-prod-base-2026-11-18/ctrl/apres     # lecture seule (Claudette 1)
 GARDE=$WT/docs/catalogue/v3b/construction/garde.sh
@@ -38,19 +43,43 @@ prep)
   git -C "$WT" archive "$SHA" src docs data/reference data/procedures results/concordance results/donnee_etape_c | tar -x -C "$CODE"
   cp -a "$WT/data/raw" "$CODE/data/raw"
   ln -s "$WT/data/processed" "$CODE/data/processed"
-  echo "code $SHA" > "$OUT/code.txt" ;;
+  [ ! -e "$CODE_AVANT" ] || { echo "$CODE_AVANT existe déjà" >&2; exit 2; }
+  mkdir -p "$CODE_AVANT"
+  git -C "$WT" archive "$SHA_AVANT" src data/reference data/procedures | tar -x -C "$CODE_AVANT"
+  ln -s "$CODE/data/raw" "$CODE_AVANT/data/raw"; ln -s "$WT/data/processed" "$CODE_AVANT/data/processed"
+  echo "code $SHA ; corpus avant $SHA_AVANT" > "$OUT/code.txt" ;;
 corpus)
   cd "$CODE"
   env -u ORIENTIA_CATALOGUE -u ORIENTIA_CATALOGUE_DIR timeout --foreground 300 "$PY" -m src.collect.session_catalogue \
     --annee 2026 --sortie "$OUT" > "$OUT/sc.log" 2>&1
+  # 1. Corpus AVANT, par le code de la base de contrôle : il doit redonner les trois empreintes de Claudette 1
+  #    (ctrl/apres/sha.txt), sinon l'instrument (bruts, catalogue, environnement) a bougé et rien de la suite ne vaut.
+  #    Les b1 et b2 d'hier n'existent plus (supprimés par l'étape corpus du 18/11) : on les refait, on ne les suppose pas.
+  AV=$OUT/avant; mkdir -p "$AV"; cd "$CODE_AVANT"
+  lourd Aavant 1024 timeout --foreground -s KILL 300 "$PY" -m src.collect.corpus_etape_a --sortie "$AV/a.json" > "$AV/a.log" 2>&1
+  lourd Bavant 1024 timeout --foreground -s KILL 300 "$PY" -m src.collect.corpus_etape_b --entree "$AV/a.json" --sortie "$AV/b1.json" > "$AV/b.log" 2>&1
+  sha256sum "$AV/a.json" "$AV/b1.json" > "$AV/sha.txt"; rm -f "$AV/a.json"
+  lourd B2avant 1024 timeout --foreground -s KILL 300 "$PY" -m src.collect.corpus_etape_b2 --entree "$AV/b1.json" --sortie "$AV/b2.json" > "$AV/b2.log" 2>&1
+  sha256sum "$AV/b2.json" >> "$AV/sha.txt"
+  diff <(awk '{print $1}' "$AV/sha.txt") <(awk '{print $1}' "$CTRL/sha.txt" | head -3) \
+    || { echo "ARRÊT : le corpus avant ne redonne pas les empreintes de la base de contrôle" >&2; exit 1; }
+  echo "corpus avant identique à celui de la base de contrôle"
+  # 2. Corpus du code. Supposé, non mesuré (Claudette 1, 19/11) : a.json inchangé (corpus_etape_a n'importe ni
+  #    insertion.py ni sante.py) ; b1 change par insertion.py (P1), b2 par insertion.py et collect/sante.py (P1, P4).
+  cd "$CODE"
   lourd A 1024 timeout --foreground -s KILL 300 "$PY" -m src.collect.corpus_etape_a --sortie "$OUT/a.json" > "$OUT/a.log" 2>&1
   lourd B 1024 timeout --foreground -s KILL 300 "$PY" -m src.collect.corpus_etape_b --entree "$OUT/a.json" --sortie "$OUT/b1.json" > "$OUT/b.log" 2>&1
   sha256sum "$OUT/a.json" "$OUT/b1.json" > "$OUT/sha.txt"; rm -f "$OUT/a.json"
+  [ "$(awk 'NR==1{print $1}' "$OUT/sha.txt")" = "$(awk 'NR==1{print $1}' "$AV/sha.txt")" ] \
+    || { echo "ARRÊT : a.json a changé, ce que rien dans la fusion n'explique" >&2; exit 1; }
+  ECARTS="env PYTHONPATH=$CODE $PY $CODE/docs/catalogue/v3b/construction/ecarts.py"
+  $ECARTS corpus "$AV/b1.json" "$OUT/b1.json" --attendus P1 > "$OUT/ecarts_b1.log" 2>&1 || { cat "$OUT/ecarts_b1.log"; exit 1; }
+  rm -f "$AV/b1.json"
   lourd B2 1024 timeout --foreground -s KILL 300 "$PY" -m src.collect.corpus_etape_b2 --entree "$OUT/b1.json" --sortie "$OUT/b2.json" > "$OUT/b2.log" 2>&1
   sha256sum "$OUT/b2.json" >> "$OUT/sha.txt"; rm -f "$OUT/b1.json"
-  # Témoin d'instrument : aucun fichier de collecte n'a changé entre b6edb4a0 (base de contrôle) et ce code hors
-  # base_etape_c.py ; les trois corpus doivent avoir les empreintes de Claudette 1.
-  diff <(awk '{print $1}' "$OUT/sha.txt") <(awk '{print $1}' "$CTRL/sha.txt" | head -3) && echo "corpus identiques à la base de contrôle" ;;
+  $ECARTS corpus "$AV/b2.json" "$OUT/b2.json" --attendus P1,P4 > "$OUT/ecarts_b2.log" 2>&1 || { cat "$OUT/ecarts_b2.log"; exit 1; }
+  rm -f "$AV/b2.json"
+  cat "$OUT/ecarts_b1.log" "$OUT/ecarts_b2.log" ;;
 reelle)
   cd "$CODE"
   lourd C1 300 timeout --foreground -s KILL 900 "$PY" -m src.collect.base_etape_c --corpus "$OUT/b2.json" --sortie "$OUT" \
@@ -82,9 +111,16 @@ import sqlite3, sys
 from src.collect import controles_v3b as C
 ro = lambda p: sqlite3.connect(f"file:{p}?mode=ro", uri=True)
 reelle = ro(sys.argv[2])
-print("blanc contre réelle :", C.canonique(ro(sys.argv[1]), reelle) or "identiques hors couche 1")
-print("contrôle PR B contre réelle :", C.canonique(ro(sys.argv[3]), reelle) or "identiques hors couche 1")
-' "$BLANC" "$OUT/base_etape_c.sqlite" "$CTRL/base_etape_c.sqlite" > "$OUT/canonique.log" 2>&1 || code=$?
+ecarts = C.canonique(ro(sys.argv[1]), reelle)
+print("blanc contre réelle :", ecarts or "identiques hors couche 1")
+sys.exit(1 if ecarts else 0)
+' "$BLANC" "$OUT/base_etape_c.sqlite" > "$OUT/canonique.log" 2>&1 || code=$?
+  # Fusion du 19/11 : la base de contrôle (code b6edb4a0) n'est plus « identique hors couche 1 » ; chaque écart doit
+  # être rangé sous P1, P4, P6 ou M19r (ecarts.py). Répétition à sec du 19/11 contre la base candidate du 18/11 : 0 écart
+  # inexpliqué, M19r 29 876 lignes (le total du commit 46764645), P1, P4 et P6 absents (pas encore dans ce code).
+  lourd ECARTS 1024 timeout --foreground -s KILL 900 env SQLITE_TMPDIR="$OUT" PYTHONPATH="$CODE" "$PY" \
+    "$CODE/docs/catalogue/v3b/construction/ecarts.py" base "$CTRL/base_etape_c.sqlite" "$BLANC" >> "$OUT/canonique.log" 2>&1 \
+    || code=$?
   rm -f "$BLANC"
   exit "${code:-0}" ;;
 *) echo "étape inconnue : $ETAPE" >&2; exit 2 ;;
