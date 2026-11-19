@@ -19,10 +19,11 @@ Plafond inchangé : 1,75 USD, arrêt du lanceur au-delà.
 
 ## 2. Version jouée : celle qui partira en prod
 
-- Version `v2w` du lanceur (C6), code de la branche `feat/v3b-couche1-c3` à la tête `8dc11b22` (la tête au moment du
-  tour est écrite par le lanceur dans `budget.json`) ; `src_v2_sha` `c2429537c99c` ; base construite le 19/11 après-midi :
-  `~/projets/_orientai-ref/v3b-construction-2026-11-19c/base_etape_c.sqlite` (fichier `4e7f5b8c6378`, canonique
-  `d0430277a98e`) ; corpus `1c66a8112920`, prompt `b76f2e49189e`.
+- Version `v2w` du lanceur (C6), code de la branche `feat/v3b-couche1-c3` à la tête `9fc7b43b` (la tête au moment du
+  tour est écrite par le lanceur dans `budget.json`) ; `src_v2_sha` `d496e341b0b5` ; base reconstruite le 19/11 (A4) :
+  `~/projets/_orientai-ref/v3b-construction-2026-11-19d/base_etape_c.sqlite` (fichier `6c6761484548`, canonique
+  `32ea3ed05ef4`) ; corpus `1c66a8112920`, prompt `b76f2e49189e`. Go de Jarvis du 19/11 (12h), dans l'enveloppe de
+  3,50 USD de la décision 10 de Matteo.
 - Pas de `--empreinte-prod` : la prod sert la v2w ; `demarrer()` exige l'empreinte `ATTENDU` de la version jouée.
 - Mêmes conditions que le banc « avant » (REGLE du 18/11, section 2) : `ORIENTIA_MEMOIRE=on`,
   `ORIENTIA_RELECTURE=comptage`, `ORIENTIA_VERIFICATEUR=observation`, `ORIENTIA_ECHEANCE_S=210`,
