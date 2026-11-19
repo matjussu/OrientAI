@@ -1,7 +1,9 @@
 # Consigne de la relecture indépendante de l'affichage (V3b couche 1)
 
-Tu lis 38 sorties d'outils de Claire, l'assistant d'orientation : le texte que lit le modèle avant de répondre à un
-élève. Chaque fichier `S-*.md` donne l'appel (outil, arguments) et la sortie en entier. Tu n'as accès ni au dépôt ni aux
+Tu lis les sorties d'outils de Claire, l'assistant d'orientation : le texte que lit le modèle avant de répondre à un
+élève. Chaque fichier donne l'appel (outil, arguments) et la sortie en entier. Contre-relecture du 19/11, sur la base
+reconstruite et le code final : `S-01` à `S-38` rejouent à l'identique les 38 appels du 18/11 (pour vérifier chaque
+constat d'hier) ; `F-*` sont des cas choisis exprès ; `N-*` sont dix sorties neuves tirées au hasard. Tu n'as accès ni au dépôt ni aux
 tables. Pour chaque sortie, dis si elle respecte les règles ci-dessous. Cite la ligne fautive et la règle qu'elle
 enfreint, ou réponds « conforme ».
 
@@ -19,20 +21,29 @@ enfreint, ou réponds « conforme ».
 5. **Prix** (D7) :
    - moyenne arrondie à la centaine sous 10 000 euros, au millier au-dessus, avec le total et la durée ;
    - une fourchette n'a pas de moyenne ;
-   - « 1re année » seule : le prix de la 1re année et la suite telle que l'Onisep la dit, sans moyenne.
+   - « 1re année » seule : le prix de la 1re année et la suite telle que l'Onisep la dit, sans moyenne ;
+   - un prix « par an » publié par l'Onisep avec un total qui ne couvre qu'une partie du cursus : le prix par an, puis
+     « le total publié, N euros, ne couvre que k années sur les d du cursus » ; jamais de « prix du cursus » ni de
+     moyenne calculée sur ce total (décision du 18/11) ;
+   - un « par an » qui ne vaut que pour certaines années n'est jamais présenté comme le prix annuel.
 6. **Places** (document du ministère des places 2026) :
    - chaque voie se lit avec son nom (« Concours propre : 50 places », « après une prépa, BCE : … ») ;
-   - l'admission sur titres se dit « admission sur titres (entrée en cours de cursus par un concours de l'école) » une
-     fois par fiche, puis les nombres par année ;
+   - l'admission sur titres se dit « admission sur titres (concours propre de l'école) » une fois par groupe, puis les
+     nombres par ANNÉE DU PROGRAMME avec le niveau d'entrée : « 2e année du programme (entrée après un bac+1) », ou « (le
+     document ne dit pas à quel niveau d'études elle correspond) » ; jamais « 2e année » seule, qui se lirait comme
+     l'année d'études de l'élève (décision du 18/11) ;
    - un total écrit se dit « en tout, toutes voies confondues », et ses parties ne s'y ajoutent pas ;
    - une égalité sans « dont » se dit « le document ne dit pas si elles s'ajoutent à la voie principale » ;
-   - des places sans campus, données à plusieurs lieux, se disent « valables pour toute l'école » ;
+   - des places sans campus, données à plusieurs lieux, se disent « Places de ce programme, tous campus de l'école
+     confondus (le document ne précise pas le campus) » : chaque ligne du document est UN programme, jamais « toutes les
+     places de l'école » (décision du 18/11) ;
    - des places d'un campus ne vont qu'à ce campus (D5 : jamais à un lieu partenaire) ;
    - « non communiqué par l'école » n'est ni zéro ni un blanc ;
    - toute ligne de places dit « Claire ne connaît ni les épreuves ni les dates ».
 7. **Emploi** (InserSup) :
-   - trois parts qui font 100 (emploi salarié en France, poursuite d'études, autre situation), jamais un taux d'emploi
-     seul ;
+   - PARTOUT (fiches d'école, mais aussi licences, masters, BUT et chiffres nationaux) : trois parts entières qui font
+     100 (emploi salarié en France, poursuite d'études, autre situation), dites sur « les N diplômés suivis », jamais un
+     taux d'emploi seul, ni un taux national seul (décision de Matteo 15782, 18/11) ;
    - « chiffres de l'école, tous campus confondus » quand l'emploi vient d'un autre campus de l'école (B523) ;
    - à 50 % ou plus d'autre situation : « La source ne suit pas plus de la moitié des diplômés : ces chiffres disent peu
      de leur emploi réel » ;
@@ -47,7 +58,8 @@ enfreint, ou réponds « conforme ».
 9. **Concours** : une fiche `concours:` dit ce qu'est le concours (commun à plusieurs écoles), les écoles du document qui
    recrutent par lui, le total des places, ce qui n'est pas compté et pourquoi, et la phrase de renvoi du document pour
    les épreuves et les dates. Aucune adresse web, aucune épreuve, aucune date.
-10. **Style** : pas d'emoji ni de tiret long.
+10. **Style** : pas d'emoji, AUCUN tiret long (« — », « – »), y compris dans les textes repris d'une source ; AUCUN
+    « jeu » (« jeu fr-esr-… »), y compris dans la ligne « Sources : » : on dit « données fr-esr-… » (décisions du 18/11).
 11. **Un seul prix** (décision de Jarvis du 18/11) :
    - une fiche d'école donne son prix sur sa seule ligne « Prix » ; aucune ligne « Frais de scolarité … » ni « Texte
      publié par la source » à côté, et ces noms ne figurent pas non plus dans « autres chiffres » ;
@@ -76,7 +88,7 @@ enfreint, ou réponds « conforme ».
 `REPONSES.md`, un bloc par fichier :
 
 ```
-## S-01
+## S-01 (puis F-01, N-01, etc.)
 - verdict : conforme | non conforme
 - écarts : <ligne citée> -> règle n
 ```
