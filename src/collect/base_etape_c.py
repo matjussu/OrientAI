@@ -460,6 +460,15 @@ def specialite_double(precision: str | None, ligne: dict | None) -> str | None:
     return f"mentions {ligne['mention_1']} et {ligne['mention_2']} (double licence)"
 
 
+def sources_montrees(lignes: list[dict]) -> list[dict]:
+    """Toute ligne de la table `source`, d'où qu'elle vienne, passe par `jargon.libelle_source` (point 6 de la relecture
+    V3b). Construction du 19/11 refusée par T-JARGON : `table_sources` le faisait, mais les lignes posées par les modules
+    du graphe (graphe_fil_maths, graphe_annees_ouvertes, graphe_poursuites_onisep, graphe_metiers) gardaient « jeu
+    fr-esr-... » (insersup_salaires_2022, sise_diplomes_2024_25). Levier `jeu_dans_source` : libelle_source rend le texte
+    d'avant, T-JARGON refuse."""
+    return [{**s, "libelle": jargon.libelle_source(s.get("libelle"))} for s in lignes]
+
+
 class Constructeur:
     def __init__(self, corpus: list[dict], sabotage: str | None = None, avec_verrou: bool = True,
                  inclusion: Inclusion | None = None):
@@ -1637,11 +1646,10 @@ def main(argv: list[str] | None = None) -> int:
     c = Constructeur(corpus, sabotage=sabotage, inclusion=Inclusion.charger(args.inclusion))
     lignes = c.construire()
     refs = graphe_debouches.References.charger()
-    sources = graphe_debouches.colonnes_source(c.table_sources() + [graphe_fil_maths.source_annexe(),
-                                                                     graphe_fil_maths.source_salaires_2022(c.verrou),
-                                                                     graphe_annees_ouvertes.source_ligne(c.verrou),
-                                                                     graphe_poursuites_onisep.source_ligne(c.verrou)]
-                                               + graphe_metiers.sources_table(), refs)
+    sources = graphe_debouches.colonnes_source(sources_montrees(c.table_sources() + [
+        graphe_fil_maths.source_annexe(), graphe_fil_maths.source_salaires_2022(c.verrou),
+        graphe_annees_ouvertes.source_ligne(c.verrou), graphe_poursuites_onisep.source_ligne(c.verrou)]
+        + graphe_metiers.sources_table()), refs)
     constructeur_graphe = graphe_debouches.ConstructeurGraphe(
         lignes.formation, lignes.valeur, lignes.insertion_ligne, corpus,
         lire_csv(chemin_verifie("insersup")), lire_csv(chemin_verifie("inserjeunes_bts")), refs,

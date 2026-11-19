@@ -296,3 +296,18 @@ def test_p7_sorties_sans_tiret_long(o, sabote):
     assert _cnam(o) and not any(c in "\n".join(_cnam(o)) for c in "\u2013\u2014")
     sabote("tiret_long_garde")
     assert "\u2013" in "\n".join(_cnam(o))
+
+
+def test_toute_ligne_de_source_passe_par_libelle_source(monkeypatch):
+    """Construction du 19/11 refusée par T-JARGON : les sources posées par les modules du graphe (insersup_salaires_2022,
+    sise_diplomes_2024_25) gardaient « jeu fr-... ». Elles passent maintenant au même endroit que les autres."""
+    from src.collect import base_etape_c as bec
+    from src.collect import graphe_annees_ouvertes, graphe_fil_maths
+    from src.collect.sources_officielles import charger_verrou
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_C", raising=False)
+    verrou = charger_verrou()
+    brutes = [graphe_fil_maths.source_salaires_2022(verrou), graphe_annees_ouvertes.source_ligne(verrou)]
+    assert all("jeu fr-" in s["libelle"] for s in brutes)                   # le cas existe : le test n'est pas vide
+    assert not any("jeu fr-" in s["libelle"] for s in bec.sources_montrees(brutes))
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_C", "jeu_dans_source")
+    assert all("jeu fr-" in s["libelle"] for s in bec.sources_montrees(brutes))
