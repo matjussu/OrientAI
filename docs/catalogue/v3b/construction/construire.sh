@@ -19,9 +19,12 @@
 set -eu
 ETAPE=${1:?étape}
 SHA=${V3B_SHA:?V3B_SHA : SHA du code à construire (tête poussée de feat/v3b-couche1-c3)}
-# Dossier du 19/11 (reconstruction après la fusion) : celui du 18/11 garde son code/ et sa base candidate (79210ffe1ff4),
-# laissés tels quels (suppression refusée par le harnais ; décision de Jarvis du 19/11 : dossier neuf, pas de contournement).
-REF=$HOME/projets/_orientai-ref/v3b-construction-2026-11-19
+# Travail dans le scratchpad de la session (V3B_TRAVAIL), que la session a le droit de nettoyer ; ne va dans DURABLE
+# que ce qui doit durer : journaux, empreintes, sorties des comparaisons (à la fin de chaque étape), puis la base promue
+# et son manifeste (à la fin de canonique, si tout est vert). Décision de Jarvis du 19/11, après deux suppressions
+# refusées hors de la zone de la session (dossiers du 18/11 et du 19/11 au matin, laissés tels quels).
+REF=${V3B_TRAVAIL:?V3B_TRAVAIL : dossier de travail dans le scratchpad de la session}
+DURABLE=$HOME/projets/_orientai-ref/v3b-construction-2026-11-19b
 WT=$HOME/projets/OrientIA-wt-vitesse2
 PY=$WT/.venv/bin/python
 CODE=$REF/code
@@ -32,6 +35,12 @@ CTRL=$HOME/projets/_orientai-ref/relecture-prod-base-2026-11-18/ctrl/apres     #
 GARDE=$WT/docs/catalogue/v3b/construction/garde.sh
 mkdir -p "$REF" "$OUT"
 echo "$(date +%H:%M:%S) étape $ETAPE : C: $(df -BM --output=avail /mnt/c | tail -1 | tr -dc 0-9) Mo disponibles" >> "$OUT/disque.txt"
+garder() {  # journaux et empreintes vers DURABLE, à la sortie de chaque étape (réussie ou non)
+  mkdir -p "$DURABLE/avant"
+  cp -p "$OUT"/*.log "$OUT"/*.txt "$DURABLE"/ 2>/dev/null || true
+  cp -p "$OUT"/avant/*.log "$OUT"/avant/*.txt "$DURABLE"/avant/ 2>/dev/null || true
+}
+trap garder EXIT
 lourd() {   # lourd <nom> <seuil_memoire_Mo> <commande...> : verrou, gardes, pic mémoire et durée dans $OUT/temps.txt
   local nom=$1 mem=$2; shift 2
   flock -n -o /tmp/clairiere-lourd.lock "$GARDE" 10752 "$mem" "$OUT/garde.log" -- \
@@ -124,6 +133,10 @@ sys.exit(1 if ecarts else 0)
     "$CODE/docs/catalogue/v3b/construction/ecarts.py" base "$CTRL/base_etape_c.sqlite" "$BLANC" >> "$OUT/canonique.log" 2>&1 \
     || code=$?
   rm -f "$BLANC"
+  if [ "${code:-0}" = 0 ]; then       # tout est vert : la base promue et son manifeste quittent le scratchpad
+    mkdir -p "$DURABLE"; mv "$OUT/base_etape_c.sqlite" "$OUT/base_etape_c.manifest.json" "$DURABLE"/
+    echo "base promue : $DURABLE/base_etape_c.sqlite" >> "$OUT/canonique.log"
+  fi
   exit "${code:-0}" ;;
 *) echo "étape inconnue : $ETAPE" >&2; exit 2 ;;
 esac
