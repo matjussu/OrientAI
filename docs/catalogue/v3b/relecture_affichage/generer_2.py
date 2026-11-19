@@ -52,7 +52,9 @@ def forces() -> list[tuple[str, dict, str]]:
         ("lire_fiche", {"id": "univ:e1fc56a11bc"}, TOUS_CAMPUS),                            # Rennes SB, 350 places
         ("lire_fiche", {"id": "psup:12051"}, "Concours EGC"),                               # EGC Centre Est (UAI 0011402U)
         ("lire_fiche", {"id": "univ:e98fa0bcc5b"}, "Kedge"),                                # S-21 d'hier
-        ("chercher_formations", {"communes": ["Paris"]}, "psup:35963"),                     # S-20 d'hier, borne 14 200
+        # S-20 d'hier, la borne de 14 200 (psup:35963, IFM) : marque = la ligne des bornes de l'ensemble elle-même ; l'IFM
+        # n'y est plus forcément (son prix est désormais le « par an » publié, C2 du 18/11).
+        ("chercher_formations", {"communes": ["Paris"]}, "(toutes, pas seulement celles listées)"),
         ("trouver_formation", {"texte": "Institut Supérieur de Gestion"}, "Institut Supérieur de Gestion"),
         ("chercher_formations", {"intitule_contient": "informatique"}, "informatique"),
         ("chercher_formations", {"types": ["licence"], "communes": ["Lyon"]}, TETE_BLOC_LICENCE),
