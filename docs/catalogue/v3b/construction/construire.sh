@@ -19,7 +19,9 @@
 set -eu
 ETAPE=${1:?étape}
 SHA=${V3B_SHA:?V3B_SHA : SHA du code à construire (tête poussée de feat/v3b-couche1-c3)}
-REF=$HOME/projets/_orientai-ref/v3b-construction-2026-11-18
+# Dossier du 19/11 (reconstruction après la fusion) : celui du 18/11 garde son code/ et sa base candidate (79210ffe1ff4),
+# laissés tels quels (suppression refusée par le harnais ; décision de Jarvis du 19/11 : dossier neuf, pas de contournement).
+REF=$HOME/projets/_orientai-ref/v3b-construction-2026-11-19
 WT=$HOME/projets/OrientIA-wt-vitesse2
 PY=$WT/.venv/bin/python
 CODE=$REF/code
