@@ -143,7 +143,7 @@ def test_p2_trois_parts_font_cent():
 def _temoin_p2(o) -> bool:
     t = o.executer("lire_fiche", {"id": "psup:28260", "detail": True}).texte
     return ("Chiffre national de la mention, pas celui de cette formation" in t
-            and "Que deviennent les 2 007 diplômés suivis de cette mention en France, 12 mois après : 17 % ont un emploi "
+            and "Que deviennent les 2007 diplômés suivis de cette mention en France, 12 mois après : 17 % ont un emploi "
                 "salarié en France ; 77 % continuent leurs études en France ; 6 % sont dans une autre situation" in t
             and "72,61" not in t)
 

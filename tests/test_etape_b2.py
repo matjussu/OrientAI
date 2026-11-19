@@ -183,7 +183,10 @@ def test_capacites_du_panel(corpus):
     # D4 (lot PASS/LAS) : l'entrée en 2e année visée n'est jamais déduite de l'année seule ; M17c, le document 2027-2028
     # ne dit que « numerus apertus MMOPK 2027-2028 ».
     assert cap["valeur"]["entree_2e_annee"] is None
-    assert cap["millesime"].startswith("« numerus apertus MMOPK 2027-2028") and "ne dit pas" in cap["millesime"]
+    # Phrase retouchée par le point 4 de la relecture d'affichage V3b (18/11, S-22) : elle dit l'année que donne le
+    # document et ce qu'il ne dit pas en toutes lettres, au lieu de « ne dit pas quelle entrée » juste après son titre.
+    assert cap["millesime"].startswith("document : « numerus apertus MMOPK 2027-2028")
+    assert cap["millesime"].endswith("il donne cette année sans dire en toutes lettres quelle entrée en 2e année elle désigne")
     assert cap["valeur"]["par_filiere"]["medecine"]["LAS1"] == 69          # M17a : parts de la somme LAS
 
 

@@ -87,6 +87,9 @@ ESSENTIEL = frozenset({
     "insertion",
     # Lot insertion (D4, D7) : le chiffre national de la mention sort avec l'insertion de la fiche, dit national.
     "insertion_nationale_emploi_salarie_fr", "insertion_nationale_sortants", "insertion_nationale_poursuivants",
+    # Relecture d'affichage V3b (18/11, point 2) : les trois parts nationales et l'effectif suivi, déclarés à la place du taux.
+    "insertion_nationale.part_emploi_salarie_fr", "insertion_nationale.part_poursuite", "insertion_nationale.part_autre",
+    "insertion_nationale.suivis",
     # Recette v2t, R1 du 30/10 (K-T4, Q6) : la capacité dite par l'université sort avec celle de MonMaster, côte à côte ;
     # rangée dans « autres chiffres », elle n'était jamais lue (RAPPORT_R1.md de results/multiversion/2026-10-30_recette_v2t).
     "site_capacite",
@@ -2299,13 +2302,14 @@ class Outils:
                                        {k: v for k, v in gardees.items() if nationales is None or notion(k) not in NATIONAUX},
                                        self.libelles)
         if nationales is not None and nationales["parts"]:
-            valeurs += [{"valeur": float(x), "unite": "pct", "id": fiche["formation"]["id"], "cle": f"insertion_nationale.{k}",
+            cles_parts = tuple(f"insertion_nationale.part_{k}" for k, _ in PARTS_NATIONALES)
+            valeurs += [{"valeur": float(x), "unite": "pct", "id": fiche["formation"]["id"], "cle": c,
                          "source_id": nationales["source_id"], "portee": "nationale",
                          "libelle": f"Diplômés de la mention en France, 12 mois après, {lib} (chiffre national)"}
-                        for (k, lib), x in zip(PARTS_NATIONALES, nationales["parts"])]
+                        for c, (_, lib), x in zip(cles_parts, PARTS_NATIONALES, nationales["parts"])]
             valeurs.append({"valeur": float(nationales["suivis"]), "unite": "effectif", "id": fiche["formation"]["id"],
-                            "cle": "insertion_nationale.suivis", "source_id": nationales["source_id"], "portee": "nationale",
-                            "libelle": "Diplômés de la mention suivis en France (chiffre national)"})
+                            "cle": "insertion_nationale.suivis", "source_id": nationales["source_id"],
+                            "portee": "nationale", "libelle": "Diplômés de la mention suivis en France (chiffre national)"})
         if detail or "insertion" in gardees:
             for lg in fiche["insertion"]:
                 master_du_fil = self.fil and fiche["formation"]["espace"] == "mm"
@@ -2324,12 +2328,18 @@ class Outils:
                 pred = "predecesseur" if relation else None
                 # Lot insertion : le nom de l'ancien BTS quand ce n'est pas le SN (message de réécriture juste).
                 ancien = _ancien_bts(relation, lg.get("diplome"))
+                # Point 2 (option A) : avec les trois parts, la ligne n'écrit ni le taux à 12 mois ni les poursuivants, et
+                # n'écrit les taux à 6 et 18 mois et les sortis qu'en vue détaillée : on ne déclare que ce qui est écrit.
+                ecrites = None if parts_insersup(lg) is None else (
+                    {"salaire_median_net_12m_eur"}
+                    | ({"taux_emploi_salarie_fr_6m", "taux_emploi_salarie_fr_18m", "effectif_sortants"} if detail else set()))
                 valeurs += [{"valeur": float(lg[col]), "unite": INSERTION_UNITE[u], "portee": pred,
                              **({"predecesseur_nom": ancien} if ancien else {}),
                              "id": fiche["formation"]["id"], "cle": f"insertion.{col}", "source_id": lg["source_id"],
                              "libelle": "" if sabotage() == "libelles_absents" else
                              f"Insertion, {lib} ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']})"}
-                            for col, lib, u in INSERTION_RENDUE if lg.get(col) is not None and u in INSERTION_UNITE]
+                            for col, lib, u in INSERTION_RENDUE if lg.get(col) is not None and u in INSERTION_UNITE
+                            and (ecrites is None or col in ecrites)]
                 # Point 2, grain de l'établissement : les trois parts écrites sont déclarées au vérificateur des chiffres,
                 # comme les taux (qui restent déclarés : le secours recalcule les parts depuis eux).
                 valeurs += valeurs_parts_insersup(lg, fiche["formation"]["id"], pred)
@@ -3282,7 +3292,7 @@ MOITIE = "La source ne suit pas plus de la moitié des diplômés : ces chiffres
 
 def phrase_trois_parts(suivis: int, parts: list[int], de_qui: str = "") -> str:
     e, p, a = parts
-    t = (f"Que deviennent les {format(suivis, ',').replace(',', ' ')} diplômés suivis{de_qui}, 12 mois après : {e} % ont "
+    t = (f"Que deviennent les {_fr(suivis)} diplômés suivis{de_qui}, 12 mois après : {e} % ont "
          f"un emploi salarié en France ; {p} % continuent leurs études en France ; {a} % sont dans une autre situation que "
          "la source ne détaille pas")
     return t + (f". {MOITIE[:-1]}" if a >= 50 else "")
@@ -3290,8 +3300,14 @@ def phrase_trois_parts(suivis: int, parts: list[int], de_qui: str = "") -> str:
 
 def parts_insersup(lg: dict) -> tuple[int, list[int]] | None:
     """(diplômés suivis, trois parts) d'une ligne InserSup qui porte son taux à 12 mois et ses deux effectifs ; sinon None."""
+    # `effectifs_juxtaposes` (levier du 04/10) coupe aussi les parts : sans elles, sa falsification mord encore.
+    if sabotage() in ("etablissement_taux_seul", "effectifs_juxtaposes"):
+        return None
+    deja = [lg.get(f"part_{k}") for k, _ in PARTS_NATIONALES]
+    if None not in deja and lg.get("diplomes_suivis") is not None:      # secours : les parts déclarées par lire_fiche
+        return int(lg["diplomes_suivis"]), [int(x) for x in deja]
     tx, s_, p_ = lg.get("taux_emploi_salarie_fr_12m"), lg.get("effectif_sortants"), lg.get("effectif_poursuivants")
-    if tx is None or s_ is None or p_ is None or sabotage() == "etablissement_taux_seul":
+    if tx is None or s_ is None or p_ is None:
         return None
     total = float(s_) + float(p_)
     if total <= 0:
