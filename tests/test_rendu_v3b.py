@@ -190,3 +190,22 @@ def test_banque_dans_une_case_sur_titres(monkeypatch):
 
 def test_places_parcoursup_sans_plus_haut():
     assert "plus haut" not in R.PAS_PARCOURSUP and "ligne « Places » de la fiche" in R.PAS_PARCOURSUP
+
+
+def test_fiche_a_deux_programmes_garde_celui_de_sa_porte(monkeypatch):
+    """EM Normandie (lignes 5 et 32 du document, relevé du 19/11) : une fiche post-bac garde la ligne du programme
+    post-bac (SESAME 900), écarte celle du programme commencé à bac+2 (Passerelle), et le dit."""
+    pl = [{"n": 5, "page": 3, "colonne": "ast_1re_annee", "libelle": "Passerelle 1 (Bac+2)", "nombre": 80, "annexe": 2,
+           "debut_programme": 2, "sortie_programme": 5},
+          {"n": 5, "page": 3, "colonne": "ast_2e_annee", "libelle": "Passerelle 2 (Bac+3)", "nombre": 600, "annexe": 2,
+           "debut_programme": 2, "sortie_programme": 5},
+          {"n": 32, "page": 8, "colonne": "principale", "libelle": "SESAME", "nombre": 900, "annexe": 3,
+           "debut_programme": 0, "sortie_programme": 5},
+          {"n": 32, "page": 8, "colonne": "ast_4e_annee", "libelle": "Internationaux", "nombre": 90, "annexe": 3,
+           "debut_programme": 0, "sortie_programme": 5}]
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    t = R.ligne_places(pl, porte_fiche="L1")
+    assert "SESAME : 900 places" in t and "600" not in t and "autre programme de l'école" in t
+    assert "4e année du programme (entrée après un bac+3)" in t           # niveau calculé sur SA ligne (début 0)
+    m1 = R.ligne_places(pl, porte_fiche="M1")
+    assert "Passerelle 2 (Bac+3) : 600 places" in m1 and "900" not in m1 and S.niveaux_sous_porte(m1, "M1") == []

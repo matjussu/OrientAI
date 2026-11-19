@@ -12,8 +12,10 @@ le reste a été relu. Chaque fichier donne l'appel (outil, arguments) et la sor
    « Concours propre de l'école » ne sert qu'à une case qui ne nomme rien, ou un concours de l'école.
 2. **Places de la porte de la fiche** (`N-07`, `N-08`, `P-*`, et toute fiche) : la fiche dit « On y entre après … ».
    Ses places ne montrent aucun niveau d'entrée inférieur à celui-là (« après une prépa » vaut un bac+2). Si le programme
-   recrute aussi avant cette entrée, une phrase le dit sans nombre (« ces places ne sont pas pour cette entrée ») ; si le
-   document n'a aucune case au niveau de la fiche, elle le dit (« aucune place pour cette entrée »).
+   recrute aussi avant cette entrée, une phrase le dit sans nombre (« ces places ne sont pas pour cette entrée ») ; si la
+   fiche porte aussi la ligne d'un autre programme de l'école qui ne commence pas à cette entrée, une phrase le dit et ses
+   nombres ne sont pas repris ; si le document n'a aucune case au niveau de la fiche, elle le dit (« aucune place pour
+   cette entrée »). Chaque niveau d'entrée est celui du programme de SA ligne.
 3. **Places Parcoursup** : « Ce ne sont pas les places Parcoursup de cette formation dans cette ville (ligne « Places »
    de la fiche) » ne sort que si la fiche a une ligne « Places » chiffrée ; jamais « plus haut ».
 4. **Insertion absente** : la raison dit ce qui est vrai de CETTE formation (« aucune statistique d'insertion publiée

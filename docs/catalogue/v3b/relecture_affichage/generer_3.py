@@ -8,7 +8,7 @@ Sorties, chacune écrite EN ENTIER ; le générateur échoue sur une sortie vide
 si une marque interdite paraît, ou si le contrôle de porte (sorties_v3b.niveaux_sous_porte) rougit :
 - point 1 : F-15 (emlyon) rejouée, et deux autres des 22 fiches dont une case « sur titres » nomme une banque (tirées) ;
 - point 2 : N-07 et N-08 rejouées, et quatre autres des 21 fiches dont la porte n'est pas le début du programme, dont
-  deux des 7 sans case à leur niveau (tirées) ;
+  la seule sans case à son niveau, une qui écarte la ligne d'un autre programme, deux autres (tirées) ;
 - point 3 : six des 26 sorties du -2 qui portaient « plus haut sur la fiche » (dont F-09 et S-19, à places Parcoursup
   « non disponible ») ;
 - point 4 : trois des 13 sorties du -2 qui portaient « aucune source d'insertion par formation rattachée » ;
@@ -61,18 +61,23 @@ def tirer(con: sqlite3.Connection, rng: random.Random) -> tuple[list[tuple], dic
         p.get("colonne") in R.ANNEE and R.est_banque(p) for p in v))
     decal = {i: p for i, p in porte.items() if p and pl[i][0].get("debut_programme") not in (None, R.PORTE_BAC[p])}
     deja = {"univ:ea785331ae9", "univ:ed51197bc4e"}                      # N-07, N-08 du -2
-    sans = sorted(i for i, p in decal.items() if i not in deja and not R.places_de_la_porte([dict(x) for x in pl[i]], p)[0])
-    avec = sorted(i for i in decal if i not in deja and i not in sans)
+    phr = {i: R.places_de_la_porte([dict(x) for x in pl[i]], p) for i, p in decal.items() if i not in deja}
+    sans = sorted(i for i, (g, _) in phr.items() if not g)
+    autre_prog = sorted(i for i, (g, f) in phr.items() if g and f and "autre programme" in f)
+    reste = sorted(i for i in phr if i not in sans and i not in autre_prog)
     choix_b = rng.sample(banque, 2)
-    choix_p = rng.sample(sans, 2) + rng.sample(avec, 2)
+    choix_p = sans[:2] + rng.sample(autre_prog, 1) + rng.sample(reste, 4 - len(sans[:2]) - 1)
+    marque_b = {i: [f"{R._lib(p)} : {p['nombre']} places" for p in pl[i]
+                    if p.get("colonne") in R.ANNEE and R.est_banque(p)][:1] for i in choix_b}
     autres = sorted(set(pl) - set(choix_b) - set(choix_p) - deja - {"psup:26203"})
     choix_t = rng.sample(autres, 10)
-    appels = ([(f"B-{k:02d}", "lire_fiche", {"id": i}, ([], ["admission sur titres (concours propre de l'école)"]))
-               for k, i in enumerate(choix_b, 1)]
-              + [(f"P-{k:02d}", "lire_fiche", {"id": i}, (["aucune place pour cette entrée"] if i in sans else [], []))
+    appels = ([(f"B-{k:02d}", "lire_fiche", {"id": i}, (marque_b[i], [])) for k, i in enumerate(choix_b, 1)]
+              + [(f"P-{k:02d}", "lire_fiche", {"id": i}, (["aucune place pour cette entrée"] if i in sans else
+                                                          ["autre programme de l'école"] if i in autre_prog else [], []))
                  for k, i in enumerate(choix_p, 1)]
               + [(f"T-{k:02d}", "lire_fiche", {"id": i}, ([], [])) for k, i in enumerate(choix_t, 1)])
-    return appels, {"banques": len(banque), "decalees": len(decal), "sans_case": len(sans), "porte": porte}
+    return appels, {"banques": len(banque), "decalees": len(decal), "sans_case": len(sans),
+                    "autre_programme": len(autre_prog), "porte": porte}
 
 
 def main() -> None:
