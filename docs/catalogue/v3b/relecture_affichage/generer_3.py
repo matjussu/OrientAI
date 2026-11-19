@@ -57,8 +57,10 @@ def tirer(con: sqlite3.Connection, rng: random.Random) -> tuple[list[tuple], dic
     po = dict(con.execute("SELECT id, valeur_texte FROM valeur WHERE champ = 'ecole_porte'"))
     en = dict(con.execute("SELECT id, valeur_texte FROM valeur WHERE champ = 'ecole_entree'"))
     porte = {i: R.porte_de_la_fiche(po.get(i), en.get(i)) for i in pl}
-    banque = sorted(i for i, v in pl.items() if i != "psup:26203" and any(
-        p.get("colonne") in R.ANNEE and R.est_banque(p) for p in v))
+    # Cases à banque GARDÉES pour la porte de la fiche (point 2 : une case d'avant la porte est écartée, à raison).
+    garde = {i: R.places_de_la_porte([dict(x) for x in v], porte[i])[0] for i, v in pl.items()}
+    banque = sorted(i for i in pl if i != "psup:26203" and any(
+        p.get("colonne") in R.ANNEE and R.est_banque(p) for p in garde[i]))
     decal = {i: p for i, p in porte.items() if p and pl[i][0].get("debut_programme") not in (None, R.PORTE_BAC[p])}
     deja = {"univ:ea785331ae9", "univ:ed51197bc4e"}                      # N-07, N-08 du -2
     phr = {i: R.places_de_la_porte([dict(x) for x in pl[i]], p) for i, p in decal.items() if i not in deja}
@@ -67,7 +69,7 @@ def tirer(con: sqlite3.Connection, rng: random.Random) -> tuple[list[tuple], dic
     reste = sorted(i for i in phr if i not in sans and i not in autre_prog)
     choix_b = rng.sample(banque, 2)
     choix_p = sans[:2] + rng.sample(autre_prog, 1) + rng.sample(reste, 4 - len(sans[:2]) - 1)
-    marque_b = {i: [f"{R._lib(p)} : {p['nombre']} places" for p in pl[i]
+    marque_b = {i: [f"{R._lib(p)} : {p['nombre']} places" for p in garde[i]
                     if p.get("colonne") in R.ANNEE and R.est_banque(p)][:1] for i in choix_b}
     autres = sorted(set(pl) - set(choix_b) - set(choix_p) - deja - {"psup:26203"})
     choix_t = rng.sample(autres, 10)
