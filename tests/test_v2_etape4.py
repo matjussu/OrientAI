@@ -81,7 +81,9 @@ def test_ex_aequo_caches_signales_et_options_montrees(outils):
     # Base P2 (7bcdbbe0b031, 29/10, B246) : 974 (relevé sur la sortie ; écart à L3 non décomposé, à vérifier).
     # Train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t) : 1 026 = 974 + 52, autant que les fiches liées à
     # Toulouse (lieu, établissement ou intitulé) : 963 -> 1 015 (49 sorties, 59 neuves, 42 fiches nées de SISE).
-    assert r.meta["ex_aequo_caches"] == 1026 and "non montrés" in r.texte
+    # Train V3b (base finale 6c6761484548, 20/11) : 1 030 = 1 026 + 4 fiches neuves d'école liées à Toulouse (TBS x2, ISG,
+    # Brassart Toulouse), lues dans la base.
+    assert r.meta["ex_aequo_caches"] == 1030 and "non montrés" in r.texte
 
 
 @base_requise

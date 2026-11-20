@@ -176,7 +176,14 @@ def test_vecteurs_requetes(outils):
                                                  "types": ["licence"]})
     assert lyon.ids and types[lyon.ids[0]] == "licence"                      # pas de LAS en tête
     dcg = appel(outils, "chercher_formations", {"intitule_contient": "DCG"})
-    assert dcg.ids and all(regle[i] == "E07" for i in dcg.ids)
+    ecoles = dcg.meta.get("ecoles") or []
+    principale = [i for i in dcg.ids if i not in ecoles]
+    assert principale and all(regle[i] == "E07" for i in principale)
+    # B591 (train V3b, 19/11, décision de Jarvis) : le bloc des écoles rend aujourd'hui la fiche de HEC « diplôme en
+    # comptabilité et gestion financière » par l'expansion du sigle DCG (comptabilité, gestion) : un faux voisin, à part de
+    # la liste des DCG, gardé au backlog. Assertion EXPLICITE sur le bloc tel qu'il est (base finale 6c6761484548) : le
+    # jour où B591 est corrigé, ce test rougit et le dit.
+    assert ecoles == ["univ:e083453af9a"]
     droit = appel(outils, "chercher_formations", {"intitule_contient": "droit", "types": ["licence"]})
     with lecture() as con:
         intitules = dict(con.execute("SELECT id, intitule FROM formation"))
