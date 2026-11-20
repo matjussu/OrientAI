@@ -24,6 +24,7 @@ B547 sont ceux de Claudette 1 (PR B).
 | # | Sujet |
 |---|---|
 | B590 | Mots du modèle que rien ne retire : « reconnu par l'État » repris de la question (Q02), tirets longs du modèle (Q04, Q07, Q08, Q09) |
+| B591 | Faux voisin du bloc des écoles par l'expansion d'un sigle de diplôme national : « DCG » rend HEC « diplôme en comptabilité et gestion financière » dans le bloc des écoles (suite du 20/11) |
 | B574 | Cases « Internationaux », « Formation continue »… rangées sous « concours propre de l'école » (566 cases, 181 fiches ; l'en-tête du document dit « Admissions sur titres (concours propre) ») : à trancher |
 | B575 | Emploi « tous campus confondus » à côté de places sans campus |
 | B576 | Insertion absente d'un bachelor expliquée par InserJeunes lycée |

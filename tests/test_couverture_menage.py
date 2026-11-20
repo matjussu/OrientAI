@@ -216,7 +216,9 @@ def test_c5_levier_types_figes(v2i, levier):
     # fiches sorties du catalogue 2026 + 340 neuves + 1 088 licences professionnelles nées de SISE (espace univ, type
     # stocké « autre », rendues sous le type calculé licence_pro hors levier) ; masters 8 185 -> 8 366 = + 181 M2 nés de
     # SISE (espace univ, inscrits_m2, DERIVE-reference-2026-11-17.md), aucun master perdu.
-    assert v["autre"] == 2779 and v["master"] == 8366
+    # Train V3b (base finale 6c6761484548, 19/11) : « autre » 2 779 -> 2 933 = + 154 fiches neuves d'école (univ:e…, type
+    # stocké « autre ») ; masters inchangés.
+    assert v["autre"] == 2933 and v["master"] == 8366
 
 
 # ── C6 (T2) : chaque fiche d'un diplôme relié est atteignable par un type filtrable ───────
