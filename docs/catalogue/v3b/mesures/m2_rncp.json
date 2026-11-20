@@ -1,0 +1,317 @@
+{
+ "entrees": {
+  "actions": "a0aa9c8070aa",
+  "formations": "355d7dd55f37",
+  "structures": "1e2349d6e7fc",
+  "rncp_standard": "bbd59cd5f6bd",
+  "rncp_certificateurs": "45338ba07069",
+  "rncp_partenaires": "b79647bc3cf4",
+  "rncp_rome": "ae69914932dd",
+  "rncp_voies": "6857d422b1b1"
+ },
+ "graine": 20261117,
+ "familles": {
+  "titre RNCP (école spécialisée)": {
+   "actions": 2821,
+   "actions_avec_code_RNCP_trouve": "2821 / 2821 (100 %)",
+   "fiches_RNCP_distinctes": 591,
+   "type_RNCP (Abrege_Intitule), par action": {
+    "(vide : titre sur demande)": 2818,
+    "Titre professionnel": 3
+   },
+   "type_d_enregistrement, par action": {
+    "Enregistrement sur demande": 2818,
+    "Enregistrement de droit": 3
+   },
+   "niveau_europeen, par action": {
+    "NIV7": 1330,
+    "NIV6": 1327,
+    "NIV5": 123,
+    "NIV4": 41
+   },
+   "coherence_niveau_Onisep_RNCP": {
+    "compatible": 2771,
+    "écart (Onisep bac+2, RNCP NIV4)": 23,
+    "écart (Onisep bac+1, RNCP NIV4)": 18,
+    "écart (Onisep bac+5, RNCP NIV6)": 7,
+    "écart (Onisep bac+3, RNCP NIV7)": 1,
+    "écart (Onisep bac+3, RNCP NIV5)": 1
+   },
+   "fiche_active": "2583 / 2821 (92 %)",
+   "echeance": {
+    "date de fin renseignée": "2821 / 2821 (100 %)",
+    "échue au 17/11/2026": "238 / 2821 (8 %)",
+    "échéance avant la rentrée 2027 (01/09/2027)": "565 / 2821 (20 %)",
+    "échéance entre les rentrées 2027 et 2028": "837 / 2821 (30 %)",
+    "échéance après le 01/09/2028": "1181 / 2821 (42 %)",
+    "par année d'échéance": {
+     "2025": 8,
+     "2026": 337,
+     "2027": 705,
+     "2028": 849,
+     "2029": 439,
+     "2030": 355,
+     "2031": 128
+    }
+   },
+   "certificateur_contre_ecole": {
+    "l'école est partenaire habilité, pas certificateur": 1624,
+    "l'école est certificateur": 888,
+    "l'école n'apparaît ni comme certificateur ni comme partenaire": 239,
+    "SIREN de l'école inconnu (UAI absent de 1c ou sans SIRET)": 70
+   },
+   "nombre_de_certificateurs_par_fiche": {
+    "1": 469,
+    "2": 82,
+    "3": 5,
+    "4": 8,
+    "5": 5,
+    "6": 8,
+    "7": 8,
+    "8": 6
+   },
+   "au_moins_un_code_ROME": "2817 / 2821 (100 %)",
+   "codes_ROME_par_fiche_mediane": 3,
+   "voie_d_acces_apprentissage_ouverte": "2762 / 2821 (98 %)"
+  },
+  "diplôme visé (école spécialisée)": {
+   "actions": 76,
+   "actions_avec_code_RNCP_trouve": "74 / 76 (97 %)",
+   "fiches_RNCP_distinctes": 38,
+   "type_RNCP (Abrege_Intitule), par action": {
+    "Diplôme visé": 59,
+    "Diplôme visé grade de master": 10,
+    "Diplôme visé grade de licence": 5
+   },
+   "type_d_enregistrement, par action": {
+    "Enregistrement de droit": 74
+   },
+   "niveau_europeen, par action": {
+    "NIV7": 37,
+    "NIV6": 37
+   },
+   "coherence_niveau_Onisep_RNCP": {
+    "compatible": 74
+   },
+   "fiche_active": "72 / 74 (97 %)",
+   "echeance": {
+    "date de fin renseignée": "74 / 74 (100 %)",
+    "échue au 17/11/2026": "2 / 74 (3 %)",
+    "échéance avant la rentrée 2027 (01/09/2027)": "28 / 74 (38 %)",
+    "échéance entre les rentrées 2027 et 2028": "10 / 74 (14 %)",
+    "échéance après le 01/09/2028": "34 / 74 (46 %)",
+    "par année d'échéance": {
+     "2026": 2,
+     "2027": 28,
+     "2028": 10,
+     "2029": 16,
+     "2030": 7,
+     "2031": 11
+    }
+   },
+   "certificateur_contre_ecole": {
+    "l'école est certificateur": 56,
+    "l'école n'apparaît ni comme certificateur ni comme partenaire": 10,
+    "l'école est partenaire habilité, pas certificateur": 4,
+    "SIREN de l'école inconnu (UAI absent de 1c ou sans SIRET)": 4
+   },
+   "nombre_de_certificateurs_par_fiche": {
+    "2": 30,
+    "3": 5,
+    "4": 3
+   },
+   "au_moins_un_code_ROME": "74 / 74 (100 %)",
+   "codes_ROME_par_fiche_mediane": 3,
+   "voie_d_acces_apprentissage_ouverte": "48 / 74 (65 %)"
+  },
+  "grade de licence (école spécialisée)": {
+   "actions": 75,
+   "actions_avec_code_RNCP_trouve": "11 / 75 (15 %)",
+   "fiches_RNCP_distinctes": 10,
+   "type_RNCP (Abrege_Intitule), par action": {
+    "Diplôme conférant le grade de Licence ": 11
+   },
+   "type_d_enregistrement, par action": {
+    "Enregistrement de droit": 11
+   },
+   "niveau_europeen, par action": {
+    "NIV6": 11
+   },
+   "coherence_niveau_Onisep_RNCP": {
+    "compatible": 11
+   },
+   "fiche_active": "11 / 11 (100 %)",
+   "echeance": {
+    "date de fin renseignée": "11 / 11 (100 %)",
+    "échue au 17/11/2026": "0 / 11 (0 %)",
+    "échéance avant la rentrée 2027 (01/09/2027)": "0 / 11 (0 %)",
+    "échéance entre les rentrées 2027 et 2028": "2 / 11 (18 %)",
+    "échéance après le 01/09/2028": "9 / 11 (82 %)",
+    "par année d'échéance": {
+     "2028": 2,
+     "2029": 9
+    }
+   },
+   "certificateur_contre_ecole": {
+    "l'école est certificateur": 11
+   },
+   "nombre_de_certificateurs_par_fiche": {
+    "2": 3,
+    "3": 7
+   },
+   "au_moins_un_code_ROME": "11 / 11 (100 %)",
+   "codes_ROME_par_fiche_mediane": 5,
+   "voie_d_acces_apprentissage_ouverte": "5 / 11 (45 %)"
+  },
+  "grade de master (école spécialisée)": {
+   "actions": 32,
+   "actions_avec_code_RNCP_trouve": "11 / 32 (34 %)",
+   "fiches_RNCP_distinctes": 9,
+   "type_RNCP (Abrege_Intitule), par action": {
+    "Diplôme conférant le grade de Master": 10,
+    "Diplôme visé": 1
+   },
+   "type_d_enregistrement, par action": {
+    "Enregistrement de droit": 11
+   },
+   "niveau_europeen, par action": {
+    "NIV7": 11
+   },
+   "coherence_niveau_Onisep_RNCP": {
+    "compatible": 11
+   },
+   "fiche_active": "11 / 11 (100 %)",
+   "echeance": {
+    "date de fin renseignée": "11 / 11 (100 %)",
+    "échue au 17/11/2026": "0 / 11 (0 %)",
+    "échéance avant la rentrée 2027 (01/09/2027)": "3 / 11 (27 %)",
+    "échéance entre les rentrées 2027 et 2028": "0 / 11 (0 %)",
+    "échéance après le 01/09/2028": "8 / 11 (73 %)",
+    "par année d'échéance": {
+     "2027": 3,
+     "2029": 2,
+     "2030": 2,
+     "2031": 4
+    }
+   },
+   "certificateur_contre_ecole": {
+    "l'école est certificateur": 9,
+    "l'école est partenaire habilité, pas certificateur": 1,
+    "SIREN de l'école inconnu (UAI absent de 1c ou sans SIRET)": 1
+   },
+   "nombre_de_certificateurs_par_fiche": {
+    "2": 7,
+    "3": 2
+   },
+   "au_moins_un_code_ROME": "11 / 11 (100 %)",
+   "codes_ROME_par_fiche_mediane": 4,
+   "voie_d_acces_apprentissage_ouverte": "7 / 11 (64 %)"
+  },
+  "école de commerce visé bac+4/5": {
+   "actions": 161,
+   "actions_avec_code_RNCP_trouve": "158 / 161 (98 %)",
+   "fiches_RNCP_distinctes": 94,
+   "type_RNCP (Abrege_Intitule), par action": {
+    "Diplôme visé grade de master": 113,
+    "Diplôme visé": 26,
+    "Diplôme visé grade de licence": 17,
+    "Diplôme conférant le grade de Master": 2
+   },
+   "type_d_enregistrement, par action": {
+    "Enregistrement de droit": 158
+   },
+   "niveau_europeen, par action": {
+    "NIV7": 138,
+    "NIV6": 20
+   },
+   "coherence_niveau_Onisep_RNCP": {
+    "compatible": 158
+   },
+   "fiche_active": "158 / 158 (100 %)",
+   "echeance": {
+    "date de fin renseignée": "158 / 158 (100 %)",
+    "échue au 17/11/2026": "0 / 158 (0 %)",
+    "échéance avant la rentrée 2027 (01/09/2027)": "39 / 158 (25 %)",
+    "échéance entre les rentrées 2027 et 2028": "28 / 158 (18 %)",
+    "échéance après le 01/09/2028": "91 / 158 (58 %)",
+    "par année d'échéance": {
+     "2027": 39,
+     "2028": 29,
+     "2029": 36,
+     "2030": 36,
+     "2031": 18
+    }
+   },
+   "certificateur_contre_ecole": {
+    "l'école est certificateur": 140,
+    "l'école n'apparaît ni comme certificateur ni comme partenaire": 15,
+    "l'école est partenaire habilité, pas certificateur": 2,
+    "SIREN de l'école inconnu (UAI absent de 1c ou sans SIRET)": 1
+   },
+   "nombre_de_certificateurs_par_fiche": {
+    "1": 1,
+    "2": 83,
+    "3": 8,
+    "4": 2
+   },
+   "au_moins_un_code_ROME": "158 / 158 (100 %)",
+   "codes_ROME_par_fiche_mediane": 5,
+   "voie_d_acces_apprentissage_ouverte": "134 / 158 (85 %)"
+  },
+  "école d'ingénieurs": {
+   "actions": 876,
+   "actions_avec_code_RNCP_trouve": "548 / 876 (63 %)",
+   "fiches_RNCP_distinctes": 438,
+   "type_RNCP (Abrege_Intitule), par action": {
+    "Titre ingénieur": 548
+   },
+   "type_d_enregistrement, par action": {
+    "Enregistrement de droit": 548
+   },
+   "niveau_europeen, par action": {
+    "NIV7": 548
+   },
+   "coherence_niveau_Onisep_RNCP": {
+    "compatible": 548
+   },
+   "fiche_active": "537 / 548 (98 %)",
+   "echeance": {
+    "date de fin renseignée": "548 / 548 (100 %)",
+    "échue au 17/11/2026": "11 / 548 (2 %)",
+    "échéance avant la rentrée 2027 (01/09/2027)": "120 / 548 (22 %)",
+    "échéance entre les rentrées 2027 et 2028": "129 / 548 (24 %)",
+    "échéance après le 01/09/2028": "288 / 548 (53 %)",
+    "par année d'échéance": {
+     "2026": 12,
+     "2027": 121,
+     "2028": 132,
+     "2029": 49,
+     "2030": 147,
+     "2031": 87
+    }
+   },
+   "certificateur_contre_ecole": {
+    "l'école est certificateur": 441,
+    "SIREN de l'école inconnu (UAI absent de 1c ou sans SIRET)": 65,
+    "l'école n'apparaît ni comme certificateur ni comme partenaire": 35,
+    "l'école est partenaire habilité, pas certificateur": 7
+   },
+   "nombre_de_certificateurs_par_fiche": {
+    "1": 14,
+    "2": 416,
+    "3": 8
+   },
+   "au_moins_un_code_ROME": "548 / 548 (100 %)",
+   "codes_ROME_par_fiche_mediane": 5,
+   "voie_d_acces_apprentissage_ouverte": "357 / 548 (65 %)"
+  }
+ },
+ "voies_d_acces_RNCP_toutes_familles (par action)": {
+  "Par expérience": 3611,
+  "Après un parcours de formation sous statut d’élève ou d’étudiant": 3581,
+  "En contrat de professionnalisation": 3342,
+  "En contrat d’apprentissage": 3313,
+  "Après un parcours de formation continue": 3255,
+  "Par candidature individuelle": 191
+ }
+}

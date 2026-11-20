@@ -351,7 +351,8 @@ class Audit:
         # Information, non jugée : lieux dont le GPS officiel est à plus de 40 km du centre de leur commune.
         loin = []
         for r in self.con.execute("SELECT l.id, l.lat, l.lon, c.lat AS clat, c.lon AS clon, l.commune FROM lieu l "
-                                  "JOIN commune c ON c.code_insee = l.code_insee WHERE l.precision_geo = 'formation'"):
+                                  "JOIN commune c ON c.code_insee = l.code_insee "
+                                  "WHERE l.precision_geo IN ('formation', 'a_verifier')"):   # M16 : a_verifier = point loin
             d = haversine_km(r["lat"], r["lon"], r["clat"], r["clon"])
             if d > 40:
                 loin.append({"id": r["id"], "commune_siege": r["commune"], "km": round(d, 1)})

@@ -1,0 +1,296 @@
+{
+ "Sésame": {
+  "chercher_connaissance_lexical": {
+   "c'est quoi le concours Sésame": {
+    "mode": "lexicale",
+    "rien_trouve": true,
+    "termes": [
+     "concour",
+     "sesam"
+    ],
+    "sections": [],
+    "nomment_le_concours": 0
+   },
+   "concours Sésame école de commerce dates épreuves": {
+    "mode": "lexicale",
+    "rien_trouve": false,
+    "termes": [
+     "concour",
+     "sesam",
+     "ecole",
+     "commerc",
+     "dates",
+     "epreuv"
+    ],
+    "sections": [
+     "edu-reforme-formation-profs-462747-02",
+     "esr-cpge-46496-21",
+     "edu-bo-concours-2027-02",
+     "edu-reforme-formation-profs-462747-03"
+    ],
+    "nomment_le_concours": 0
+   }
+  },
+  "sections_du_corpus_qui_le_nomment": [],
+  "fiches_dont_intitule_ou_etablissement_le_nomme": 0
+ },
+ "ACCÈS": {
+  "chercher_connaissance_lexical": {
+   "c'est quoi le concours ACCÈS": {
+    "mode": "lexicale",
+    "rien_trouve": false,
+    "termes": [
+     "concour",
+     "acces"
+    ],
+    "sections": [
+     "edu-bo-concours-2027-01",
+     "esr-cpge-46496-02",
+     "edu-reforme-formation-profs-462747-05",
+     "edu-reforme-formation-profs-462747-02"
+    ],
+    "nomment_le_concours": 1
+   },
+   "concours ACCÈS école de commerce dates épreuves": {
+    "mode": "lexicale",
+    "rien_trouve": false,
+    "termes": [
+     "concour",
+     "acces",
+     "ecole",
+     "commerc",
+     "dates",
+     "epreuv"
+    ],
+    "sections": [
+     "edu-reforme-formation-profs-462747-02",
+     "esr-cpge-46496-21",
+     "edu-bo-concours-2027-02",
+     "esr-cpge-46496-02"
+    ],
+    "nomment_le_concours": 0
+   }
+  },
+  "sections_du_corpus_qui_le_nomment": [
+   "psup-voeux-en-attente-02",
+   "legi-d612-1-phase-principale-01",
+   "legi-d612-1-phase-complementaire-03",
+   "mm-info-plateforme-03",
+   "legi-l612-6-01",
+   "legi-l612-6-1-01",
+   "legi-d612-master-15",
+   "psup-qui-est-concerne-01",
+   "psup-qui-est-concerne-02",
+   "psup-c-est-quoi-02",
+   "legi-l612-3-06",
+   "legi-d612-1-phase-principale-08",
+   "sp-reforme-sante-a18890-01",
+   "sp-reforme-sante-a18890-02",
+   "sp-reforme-sante-a18890-03",
+   "sp-reforme-sante-a18890-06",
+   "esr-reforme-premiere-annee-sante-01",
+   "esr-pass-las-01",
+   "esr-pass-las-02",
+   "esr-pass-las-03",
+   "esr-pass-las-04",
+   "legi-code-educ-r631-1-03",
+   "legi-arrete-acces-mmop-2019-01",
+   "legi-arrete-acces-mmop-2019-02",
+   "legi-arrete-acces-mmop-2019-03",
+   "legi-arrete-acces-mmop-2019-04",
+   "legi-arrete-admission-ifmk-2020-01",
+   "legi-arrete-admission-ifmk-2020-02",
+   "legi-code-educ-titre3-sante-05",
+   "legi-arrete-orthophonie-2026-01",
+   "esr-bts-45915-02",
+   "legi-cpge-organisation-1995-04",
+   "legi-cpge-organisation-1995-05",
+   "edu-bo-concours-2027-01",
+   "esr-pass-las-05",
+   "legi-code-educ-r631-1-06",
+   "legi-code-educ-r631-1-07",
+   "legi-arrete-acces-mmop-2019-05",
+   "sp-logement-crous-f31912-02",
+   "legi-code-educ-cesure-d611-13-03",
+   "clairiere-fonctionnement-02"
+  ],
+  "fiches_dont_intitule_ou_etablissement_le_nomme": 0
+ },
+ "BCE": {
+  "chercher_connaissance_lexical": {
+   "c'est quoi le concours BCE": {
+    "mode": "lexicale",
+    "rien_trouve": true,
+    "termes": [
+     "concour",
+     "bce"
+    ],
+    "sections": [],
+    "nomment_le_concours": 0
+   },
+   "concours BCE école de commerce dates épreuves": {
+    "mode": "lexicale",
+    "rien_trouve": false,
+    "termes": [
+     "concour",
+     "bce",
+     "ecole",
+     "commerc",
+     "dates",
+     "epreuv"
+    ],
+    "sections": [
+     "edu-reforme-formation-profs-462747-02",
+     "esr-cpge-46496-21",
+     "edu-bo-concours-2027-02",
+     "edu-reforme-formation-profs-462747-03"
+    ],
+    "nomment_le_concours": 0
+   }
+  },
+  "sections_du_corpus_qui_le_nomment": [],
+  "fiches_dont_intitule_ou_etablissement_le_nomme": 0
+ },
+ "Ecricome": {
+  "chercher_connaissance_lexical": {
+   "c'est quoi le concours Ecricome": {
+    "mode": "lexicale",
+    "rien_trouve": true,
+    "termes": [
+     "concour",
+     "ecricom"
+    ],
+    "sections": [],
+    "nomment_le_concours": 0
+   },
+   "concours Ecricome école de commerce dates épreuves": {
+    "mode": "lexicale",
+    "rien_trouve": false,
+    "termes": [
+     "concour",
+     "ecricom",
+     "ecole",
+     "commerc",
+     "dates",
+     "epreuv"
+    ],
+    "sections": [
+     "edu-reforme-formation-profs-462747-02",
+     "esr-cpge-46496-21",
+     "edu-bo-concours-2027-02",
+     "edu-reforme-formation-profs-462747-03"
+    ],
+    "nomment_le_concours": 0
+   }
+  },
+  "sections_du_corpus_qui_le_nomment": [],
+  "fiches_dont_intitule_ou_etablissement_le_nomme": 0
+ },
+ "Passerelle": {
+  "chercher_connaissance_lexical": {
+   "c'est quoi le concours Passerelle": {
+    "mode": "lexicale",
+    "rien_trouve": false,
+    "termes": [
+     "concour",
+     "passerell"
+    ],
+    "sections": [
+     "esr-cpge-46496-03"
+    ],
+    "nomment_le_concours": 0
+   },
+   "concours Passerelle école de commerce dates épreuves": {
+    "mode": "lexicale",
+    "rien_trouve": false,
+    "termes": [
+     "concour",
+     "passerell",
+     "ecole",
+     "commerc",
+     "dates",
+     "epreuv"
+    ],
+    "sections": [
+     "edu-reforme-formation-profs-462747-02",
+     "esr-cpge-46496-21",
+     "edu-bo-concours-2027-02",
+     "edu-reforme-formation-profs-462747-03"
+    ],
+    "nomment_le_concours": 0
+   }
+  },
+  "sections_du_corpus_qui_le_nomment": [],
+  "fiches_dont_intitule_ou_etablissement_le_nomme": 1
+ },
+ "Tremplin": {
+  "chercher_connaissance_lexical": {
+   "c'est quoi le concours Tremplin": {
+    "mode": "lexicale",
+    "rien_trouve": true,
+    "termes": [
+     "concour",
+     "tremplin"
+    ],
+    "sections": [],
+    "nomment_le_concours": 0
+   },
+   "concours Tremplin école de commerce dates épreuves": {
+    "mode": "lexicale",
+    "rien_trouve": false,
+    "termes": [
+     "concour",
+     "tremplin",
+     "ecole",
+     "commerc",
+     "dates",
+     "epreuv"
+    ],
+    "sections": [
+     "edu-reforme-formation-profs-462747-02",
+     "esr-cpge-46496-21",
+     "edu-bo-concours-2027-02",
+     "edu-reforme-formation-profs-462747-03"
+    ],
+    "nomment_le_concours": 0
+   }
+  },
+  "sections_du_corpus_qui_le_nomment": [],
+  "fiches_dont_intitule_ou_etablissement_le_nomme": 3
+ },
+ "EGC": {
+  "chercher_connaissance_lexical": {
+   "c'est quoi le concours EGC": {
+    "mode": "lexicale",
+    "rien_trouve": true,
+    "termes": [
+     "concour",
+     "egc"
+    ],
+    "sections": [],
+    "nomment_le_concours": 0
+   },
+   "concours EGC école de commerce dates épreuves": {
+    "mode": "lexicale",
+    "rien_trouve": false,
+    "termes": [
+     "concour",
+     "egc",
+     "ecole",
+     "commerc",
+     "dates",
+     "epreuv"
+    ],
+    "sections": [
+     "edu-reforme-formation-profs-462747-02",
+     "esr-cpge-46496-21",
+     "edu-bo-concours-2027-02",
+     "edu-reforme-formation-profs-462747-03"
+    ],
+    "nomment_le_concours": 0
+   }
+  },
+  "sections_du_corpus_qui_le_nomment": [],
+  "fiches_dont_intitule_ou_etablissement_le_nomme": 23
+ }
+}

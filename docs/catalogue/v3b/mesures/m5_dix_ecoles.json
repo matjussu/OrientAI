@@ -1,0 +1,2676 @@
+{
+ "Epitech": {
+  "pourquoi": "banc (Q17)",
+  "onisep_actions": 30,
+  "onisep_formations_distinctes": 2,
+  "statut": {
+   "privé": 30
+  },
+  "nature_du_certificat": {
+   "Formation inscrite au RNCP": 30
+  },
+  "uai": [
+   "0031141Z",
+   "0062084H",
+   "0133999B",
+   "0312831J",
+   "0333212M",
+   "0342277R",
+   "0352850H",
+   "0442622L",
+   "0542489M",
+   "0596851B",
+   "0673022W",
+   "0682090C",
+   "0694100G",
+   "0942129D",
+   "9741634H"
+  ],
+  "parcoursup_2026_formations_par_uai": {
+   "0031141Z": 1,
+   "0062084H": 1,
+   "0133999B": 1,
+   "0312831J": 1,
+   "0333212M": 1,
+   "0342277R": 1,
+   "0352850H": 1,
+   "0442622L": 1,
+   "0542489M": 1,
+   "0596851B": 1,
+   "0673022W": 1,
+   "0682090C": 1,
+   "0694100G": 1,
+   "0942129D": 1,
+   "9741634H": 1
+  },
+  "insersup_par_uai": {
+   "0031141Z": {
+    "total_count": 0,
+    "results": []
+   },
+   "0062084H": {
+    "total_count": 0,
+    "results": []
+   },
+   "0133999B": {
+    "total_count": 0,
+    "results": []
+   },
+   "0312831J": {
+    "total_count": 0,
+    "results": []
+   },
+   "0333212M": {
+    "total_count": 0,
+    "results": []
+   },
+   "0342277R": {
+    "total_count": 0,
+    "results": []
+   },
+   "0352850H": {
+    "total_count": 0,
+    "results": []
+   },
+   "0442622L": {
+    "total_count": 0,
+    "results": []
+   }
+  },
+  "insersup_par_nom": [],
+  "atlas_inscrits_rentree_2025_par_uai": {
+   "0031141Z": {
+    "inscrits": 47
+   },
+   "0062084H": {
+    "inscrits": 237
+   },
+   "0133999B": {
+    "inscrits": 266
+   },
+   "0312831J": {
+    "inscrits": 235
+   },
+   "0333212M": {
+    "inscrits": 247
+   },
+   "0342277R": {
+    "inscrits": 163
+   },
+   "0352850H": {
+    "inscrits": 138
+   },
+   "0442622L": {
+    "inscrits": 177
+   }
+  },
+  "bo_n10_2026_grade_ou_visa (ESRS2604539A)": [],
+  "bo_n28_2026_visa_et_grade (ESRS2617415A)": [],
+  "arrete_CTI_2025 (ESRS2529305A)": [],
+  "formations": {
+   "FOR.13040": {
+    "intitule": "expert en ingénierie logicielle",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "5 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP42505",
+    "lieux": 15,
+    "couts": [
+     "48250 euros en 2026 (8270 euros en 1re année, 8300 euros en 2e année, 10560 euros en 3e, 4"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "26/06/2031",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "EPITECH ECOLE INFORMATIQUE NOUV TECHNO"
+     ]
+    }
+   },
+   "FOR.12952": {
+    "intitule": "architecte des systèmes d'information",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP42634",
+    "lieux": 15,
+    "couts": [
+     "21900 euros en 2026 (10950 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "17/07/2031",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ETNA ECOLE TECH NUMERIQUES APPLIQUES"
+     ]
+    }
+   }
+  }
+ },
+ "ESSEC (bachelor)": {
+  "pourquoi": "banc (Q18)",
+  "onisep_actions": 12,
+  "onisep_formations_distinctes": 12,
+  "statut": {
+   "privé": 12
+  },
+  "nature_du_certificat": {
+   "Label de la Conférence des grandes écoles (CGE)": 5,
+   "Diplôme d'école revêtu d'un visa officiel": 5,
+   "Diplôme conférant le grade de licence": 1,
+   "Diplôme conférant le grade de master": 1
+  },
+  "uai": [
+   "0951266K"
+  ],
+  "parcoursup_2026_formations_par_uai": {
+   "0951266K": 2
+  },
+  "insersup_par_uai": {
+   "0951266K": {
+    "total_count": 0,
+    "results": []
+   }
+  },
+  "insersup_par_nom": [
+   {
+    "uo_lib": "École supérieure des sciences économiques et commerciales",
+    "etablissement": "0951214D",
+    "lignes": 1029,
+    "champ_salaire_12_mois_non_vide": 1001
+   }
+  ],
+  "atlas_inscrits_rentree_2025_par_uai": {
+   "0951266K": {
+    "total_count": 0,
+    "results": []
+   }
+  },
+  "bo_n10_2026_grade_ou_visa (ESRS2604539A)": [
+   "l.1832: (Essec) et CY                                                01/09/2026"
+  ],
+  "bo_n28_2026_visa_et_grade (ESRS2617415A)": [
+   "l.2101: ESSEC Business        d’études",
+   "l.2197: ESSEC Business       Diplôme           gestion",
+   "l.2205: Île-de-France   ESSEC Business                         Diplôme de",
+   "l.2220: ESSEC Business   Diplôme en",
+   "l.2228: ESSEC Business",
+   "l.2237: ESSEC Business                                             Cergy Pontoise,"
+  ],
+  "arrete_CTI_2025 (ESRS2529305A)": [],
+  "formations": {
+   "FOR.12117": {
+    "intitule": "MSc entrepreneurs (CentraleSupélec - ESSEC)",
+    "type": "Master of Science",
+    "nature": "Label de la Conférence des grandes écoles (CGE)",
+    "sortie": "bac + 5",
+    "duree": "1 an",
+    "entree_calculee": "bac+4",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "25240 euros en 2026"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.11691": {
+    "intitule": "bachelor en sciences du management - diplôme d'études supérieures de management international (ESSEC)",
+    "type": "diplôme d'école de commerce visé de niveau bac + 4 ou 5",
+    "nature": "Diplôme d'école revêtu d'un visa officiel",
+    "sortie": "bac + 4",
+    "duree": "4 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP40810",
+    "lieux": 1,
+    "couts": [
+     "72253 euros en 2026 (17400 euros par an, 2653 euros de frais de services)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Diplôme visé grade de licence",
+     "niveau": "NIV6",
+     "fin": "31/08/2030",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE",
+      "ASSOCIATION GROUPE ESSEC"
+     ]
+    }
+   },
+   "FOR.2225": {
+    "intitule": "mastère spé. droit des affaires internationales et management",
+    "type": "mastère spécialisé",
+    "nature": "Label de la Conférence des grandes écoles (CGE)",
+    "sortie": "bac + 6",
+    "duree": "1 an",
+    "entree_calculee": "bac+5",
+    "rncp": "RNCP37154",
+    "lieux": 1,
+    "couts": [
+     "25240 euros en 2026"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "14/12/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ASSOCIATION GROUPE ESSEC"
+     ]
+    }
+   },
+   "FOR.9347": {
+    "intitule": "diplôme d'études supérieures en IA, Data et management (CentraleSupelec - ESSEC)",
+    "type": "formation d'école spécialisée",
+    "nature": "Diplôme d'école revêtu d'un visa officiel",
+    "sortie": "bac + 4",
+    "duree": "4 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP38068",
+    "lieux": 1,
+    "couts": [
+     "83900 euros en 2026 (20300 euros par an, 2700 euros de frais de service)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Diplôme visé grade de licence",
+     "niveau": "NIV6",
+     "fin": "31/08/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE",
+      "ASSOCIATION GROUPE ESSEC",
+      "CENTRALESUPELEC"
+     ]
+    }
+   },
+   "FOR.1694": {
+    "intitule": "mastère spé. management urbain et immobilier",
+    "type": "mastère spécialisé",
+    "nature": "Label de la Conférence des grandes écoles (CGE)",
+    "sortie": "bac + 6",
+    "duree": "1 an",
+    "entree_calculee": "bac+5",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "26440 euros en 2026"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false
+   },
+   "FOR.11731": {
+    "intitule": "diplôme du programme grande école de l'ESSEC",
+    "type": "diplôme d'école de commerce visé de niveau bac + 4 ou 5",
+    "nature": "Diplôme d'école revêtu d'un visa officiel",
+    "sortie": "bac + 5",
+    "duree": "3 ans",
+    "entree_calculee": "bac+2",
+    "rncp": "RNCP41200",
+    "lieux": 1,
+    "couts": [
+     "66940 euros en 2026 (21500 euros par an et 2440 euros de frais de service, exonération par"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Diplôme visé grade de master",
+     "niveau": "NIV7",
+     "fin": "31/08/2030",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE",
+      "ASSOCIATION GROUPE ESSEC"
+     ]
+    }
+   },
+   "FOR.1137": {
+    "intitule": "mastère spé. gestion des achats internationaux et Supply Chain",
+    "type": "mastère spécialisé",
+    "nature": "Label de la Conférence des grandes écoles (CGE)",
+    "sortie": "bac + 6",
+    "duree": "1 an",
+    "entree_calculee": "bac+5",
+    "rncp": "RNCP37341",
+    "lieux": 1,
+    "couts": [
+     "26440 euros en 2026"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "17/02/2028",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ASSOCIATION GROUPE ESSEC"
+     ]
+    }
+   },
+   "FOR.11304": {
+    "intitule": "mastère spé. marketing management et digital",
+    "type": "mastère spécialisé",
+    "nature": "Label de la Conférence des grandes écoles (CGE)",
+    "sortie": "bac + 6",
+    "duree": "1 an",
+    "entree_calculee": "bac+5",
+    "rncp": "RNCP39953",
+    "lieux": 1,
+    "couts": [
+     "26440 euros en 2026"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "18/12/2029",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ASSOCIATION GROUPE ESSEC"
+     ]
+    }
+   },
+   "FOR.12278": {
+    "intitule": "diplôme finance",
+    "type": "diplôme d'école de commerce visé de niveau bac + 4 ou 5",
+    "nature": "Diplôme d'école revêtu d'un visa officiel",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP41185",
+    "lieux": 1,
+    "couts": [
+     "de 30140 euros jusqu'à 43830 euros en 2026 (13500 euros par an en admission principale et "
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Diplôme visé grade de master",
+     "niveau": "NIV7",
+     "fin": "31/08/2030",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE",
+      "ASSOCIATION GROUPE ESSEC"
+     ]
+    }
+   },
+   "FOR.7460": {
+    "intitule": "diplôme apprendre à conduire les transitions (ESSEC - CY Cergy)",
+    "type": "formation d'école spécialisée",
+    "nature": "Diplôme conférant le grade de licence",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "31485 euros en 2025 (9800 euros par an, 2085 euros de frais de service. En apprentissage, "
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.12841": {
+    "intitule": "diplôme sciences des données et techniques analytiques pour la gestion (ESSEC - CentraleSupélec)",
+    "type": "formation d'école spécialisée",
+    "nature": "Diplôme conférant le grade de master",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP42392",
+    "lieux": 1,
+    "couts": [
+     "de 29240 euros jusqu'à 42630 euros en 2026 (12900 euros par an en admission principale et "
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Diplôme conférant le grade de Master",
+     "niveau": "NIV7",
+     "fin": "31/08/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "CENTRALESUPELEC",
+      "ASSOCIATION GROUPE ESSEC",
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE"
+     ]
+    }
+   },
+   "FOR.12281": {
+    "intitule": "diplôme en gestion du luxe",
+    "type": "diplôme d'école de commerce visé de niveau bac + 4 ou 5",
+    "nature": "Diplôme d'école revêtu d'un visa officiel",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP41182",
+    "lieux": 1,
+    "couts": [
+     "45830 euros en 2026 (2430 euros de frais de service et 21700 euros par an)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Diplôme visé grade de master",
+     "niveau": "NIV7",
+     "fin": "31/08/2028",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE",
+      "ASSOCIATION GROUPE ESSEC"
+     ]
+    }
+   }
+  }
+ },
+ "42": {
+  "pourquoi": "école connue, sans diplôme d'État affiché",
+  "onisep_actions": 4,
+  "onisep_formations_distinctes": 2,
+  "statut": {
+   "privé": 4
+  },
+  "nature_du_certificat": {
+   "Formation inscrite au RNCP": 4
+  },
+  "uai": [
+   "0755733Z",
+   "0763574X"
+  ],
+  "parcoursup_2026_formations_par_uai": {
+   "0755733Z": 0,
+   "0763574X": 0
+  },
+  "insersup_par_uai": {
+   "0755733Z": {
+    "total_count": 0,
+    "results": []
+   },
+   "0763574X": {
+    "total_count": 0,
+    "results": []
+   }
+  },
+  "insersup_par_nom": [],
+  "atlas_inscrits_rentree_2025_par_uai": {
+   "0755733Z": {
+    "total_count": 0,
+    "results": []
+   },
+   "0763574X": {
+    "total_count": 0,
+    "results": []
+   }
+  },
+  "bo_n10_2026_grade_ou_visa (ESRS2604539A)": [],
+  "bo_n28_2026_visa_et_grade (ESRS2617415A)": [],
+  "arrete_CTI_2025 (ESRS2529305A)": [],
+  "formations": {
+   "FOR.11189": {
+    "intitule": "concepteur développeur de solutions informatiques",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP39783",
+    "lieux": 2,
+    "couts": [
+     "0 euros en 2026 (entièrement gratuite)",
+     "0 euros en 2026 (gratuit)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV6",
+     "fin": "31/10/2029",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "42"
+     ]
+    }
+   },
+   "FOR.11190": {
+    "intitule": "expert en architecture informatique",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP39774",
+    "lieux": 2,
+    "couts": [
+     "0 euros en 2026 (gratuit)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "31/10/2029",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "42"
+     ]
+    }
+   }
+  }
+ },
+ "ISART Digital": {
+  "pourquoi": "jeu vidéo",
+  "onisep_actions": 7,
+  "onisep_formations_distinctes": 7,
+  "statut": {
+   "privé": 7
+  },
+  "nature_du_certificat": {
+   "Formation inscrite au RNCP": 4,
+   "Certificat délivré par l'école": 2,
+   "Titre habilité par la Commission des titres d'ingénieur (CTI)": 1
+  },
+  "uai": [
+   "0755213J"
+  ],
+  "parcoursup_2026_formations_par_uai": {
+   "0755213J": 1
+  },
+  "insersup_par_uai": {
+   "0755213J": {
+    "total_count": 0,
+    "results": []
+   }
+  },
+  "insersup_par_nom": [],
+  "atlas_inscrits_rentree_2025_par_uai": {
+   "0755213J": {
+    "inscrits": 1042
+   }
+  },
+  "bo_n10_2026_grade_ou_visa (ESRS2604539A)": [],
+  "bo_n28_2026_visa_et_grade (ESRS2617415A)": [],
+  "arrete_CTI_2025 (ESRS2529305A)": [],
+  "formations": {
+   "FOR.12618": {
+    "intitule": "concepteur de jeux vidéo - Lead Game Designer",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "5 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP42152",
+    "lieux": 1,
+    "couts": [
+     "48300 euros en 2026 (9500 euros par an en 1re, 2e et 3e années, 9900 euros en 4e et 5e ann"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "30/04/2031",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ISART DIGITAL"
+     ]
+    }
+   },
+   "FOR.3838": {
+    "intitule": "bachelor music et sound design",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "28500 euros en 2026 (9500 euros par an)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false
+   },
+   "FOR.12215": {
+    "intitule": "cycle préparatoire intégré ISART Digital",
+    "type": "cycle préparatoire intégré",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 2",
+    "duree": "2 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "19000 euros en 2025 (9500 euros par an)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.8972": {
+    "intitule": "manager en stratégie créative / Producer",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "1 an",
+    "entree_calculee": "bac+4",
+    "rncp": "RNCP37646",
+    "lieux": 1,
+    "couts": [
+     "12000 euros en 2026 (gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "31/05/2028",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ISART DIGITAL"
+     ]
+    }
+   },
+   "FOR.11149": {
+    "intitule": "expert en création numérique 2D-3D",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "5 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP39863",
+    "lieux": 1,
+    "couts": [
+     "48300 euros en 2026 (9500 euros en 1re, 2e et 3e années, 9900 euros en 4e et 5e années, gr"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "28/11/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ISART DIGITAL"
+     ]
+    }
+   },
+   "FOR.9229": {
+    "intitule": "expert en programmation et mise en oeuvre des plateformes logicielles 3D",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "5 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP37781",
+    "lieux": 1,
+    "couts": [
+     "51300 euros en 2026 (9900 euros en 1re et 2e années, 10500 euros pour le cycle ingénieur d"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "19/07/2026",
+     "actif": "INACTIVE",
+     "certificateurs": [
+      "ISART DIGITAL"
+     ]
+    }
+   },
+   "FOR.12216": {
+    "intitule": "diplôme d'ingénieur d'ISART Digital",
+    "type": "diplôme d'ingénieur",
+    "nature": "Titre habilité par la Commission des titres d'ingénieur (CTI)",
+    "sortie": "bac + 5",
+    "duree": "3 ans",
+    "entree_calculee": "bac+2",
+    "rncp": "RNCP42023",
+    "lieux": 1,
+    "couts": [
+     "29300 euros en 2025 (9500 euros la 1re année, 9900 euros les 2e et 3e annés)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Titre ingénieur",
+     "niveau": "NIV7",
+     "fin": "31/08/2029",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE",
+      "ISART DIGITAL"
+     ]
+    }
+   }
+  }
+ },
+ "Strate École de design": {
+  "pourquoi": "design",
+  "onisep_actions": 4,
+  "onisep_formations_distinctes": 2,
+  "statut": {
+   "privé": 2,
+   "privé sous contrat": 2
+  },
+  "nature_du_certificat": {
+   "Diplôme d'école revêtu d'un visa officiel": 2,
+   "Formation inscrite au RNCP": 2
+  },
+  "uai": [
+   "0694426L",
+   "0922296W"
+  ],
+  "parcoursup_2026_formations_par_uai": {
+   "0694426L": 1,
+   "0922296W": 1
+  },
+  "insersup_par_uai": {
+   "0694426L": {
+    "n": 24,
+    "avec_salaire": 24
+   },
+   "0922296W": {
+    "n": 148,
+    "avec_salaire": 148
+   }
+  },
+  "insersup_par_nom": [
+   {
+    "uo_lib": "Strate École de design",
+    "etablissement": "0694426L",
+    "lignes": 24,
+    "champ_salaire_12_mois_non_vide": 24
+   },
+   {
+    "uo_lib": "Strate École de design",
+    "etablissement": "0922296W",
+    "lignes": 148,
+    "champ_salaire_12_mois_non_vide": 148
+   }
+  ],
+  "atlas_inscrits_rentree_2025_par_uai": {
+   "0694426L": {
+    "inscrits": 407
+   },
+   "0922296W": {
+    "inscrits": 684
+   }
+  },
+  "bo_n10_2026_grade_ou_visa (ESRS2604539A)": [],
+  "bo_n28_2026_visa_et_grade (ESRS2617415A)": [],
+  "arrete_CTI_2025 (ESRS2529305A)": [],
+  "formations": {
+   "FOR.9920": {
+    "intitule": "designer industriel",
+    "type": "formation d'école spécialisée",
+    "nature": "Diplôme d'école revêtu d'un visa officiel",
+    "sortie": "bac + 5",
+    "duree": "5 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP38670",
+    "lieux": 2,
+    "couts": [
+     "54760 euros en 2025 (10 400 euros en 1re année,10 990 euros en 2e et 3e années, 11 190 eur",
+     "54760 euros en 2026 (10400 euros la 1re année, 10990 euros en 2e et 3e années et 11990 eur"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Diplôme visé",
+     "niveau": "NIV7",
+     "fin": "31/08/2028",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE",
+      "STRATE COLLEGE"
+     ]
+    }
+   },
+   "FOR.2188": {
+    "intitule": "modeleur designer 3D",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP39384",
+    "lieux": 2,
+    "couts": [
+     "29880 euros en 2025 (9960 euros par année d'étude. 590 euros de frais de dossier pour la 1",
+     "29880 euros en 2026 (9960 euros par an)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV6",
+     "fin": "19/07/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "STRATE COLLEGE"
+     ]
+    }
+   }
+  }
+ },
+ "École de Condé": {
+  "pourquoi": "art (arts appliqués, photo, illustration)",
+  "onisep_actions": 106,
+  "onisep_formations_distinctes": 17,
+  "statut": {
+   "privé": 106
+  },
+  "nature_du_certificat": {
+   "Certificat délivré par l'école": 68,
+   "Formation inscrite au RNCP": 38
+  },
+  "uai": [
+   "0062012E",
+   "0133336F",
+   "0312690F",
+   "0332918T",
+   "0353135T",
+   "0542398N",
+   "0693451B",
+   "0754987N"
+  ],
+  "parcoursup_2026_formations_par_uai": {
+   "0062012E": 0,
+   "0133336F": 0,
+   "0312690F": 0,
+   "0332918T": 0,
+   "0353135T": 0,
+   "0542398N": 0,
+   "0693451B": 0,
+   "0754987N": 0
+  },
+  "insersup_par_uai": {
+   "0062012E": {
+    "total_count": 0,
+    "results": []
+   },
+   "0133336F": {
+    "total_count": 0,
+    "results": []
+   },
+   "0312690F": {
+    "total_count": 0,
+    "results": []
+   },
+   "0332918T": {
+    "total_count": 0,
+    "results": []
+   },
+   "0353135T": {
+    "total_count": 0,
+    "results": []
+   },
+   "0542398N": {
+    "total_count": 0,
+    "results": []
+   },
+   "0693451B": {
+    "total_count": 0,
+    "results": []
+   },
+   "0754987N": {
+    "total_count": 0,
+    "results": []
+   }
+  },
+  "insersup_par_nom": [],
+  "atlas_inscrits_rentree_2025_par_uai": {
+   "0062012E": {
+    "total_count": 0,
+    "results": []
+   },
+   "0133336F": {
+    "inscrits": 372
+   },
+   "0312690F": {
+    "total_count": 0,
+    "results": []
+   },
+   "0332918T": {
+    "inscrits": 284
+   },
+   "0353135T": {
+    "total_count": 0,
+    "results": []
+   },
+   "0542398N": {
+    "inscrits": 428
+   },
+   "0693451B": {
+    "inscrits": 573
+   },
+   "0754987N": {
+    "inscrits": 1015
+   }
+  },
+  "bo_n10_2026_grade_ou_visa (ESRS2604539A)": [],
+  "bo_n28_2026_visa_et_grade (ESRS2617415A)": [],
+  "arrete_CTI_2025 (ESRS2529305A)": [],
+  "formations": {
+   "FOR.7487": {
+    "intitule": "bachelor design de mode (Condé)",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 9,
+    "couts": [
+     "23500 euros en 2026 (7400 euros la 1re année, 8050 euros par an les 2e et 3e années)",
+     "27600 euros en 2026 (8600 euros la 1re année, 9500 euros par an les 2e et 3e années)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false
+   },
+   "FOR.10567": {
+    "intitule": "directeur artistique de projets en communication visuelle",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP39251",
+    "lieux": 9,
+    "couts": [
+     "20200 euros en 2026 (10100 euros par an, gratuit en apprentissage)",
+     "de 20200 euros jusqu'à 22000 euros en 2026 (de 10100 à 11000 euros par an selon la spécial"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "27/06/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "INSTITUT DE COMMUNICATION APPLIQUEE",
+      "ADE HOLDING",
+      "CONDE PARIS"
+     ]
+    }
+   },
+   "FOR.12929": {
+    "intitule": "chef de produits mode, luxe et textile",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 3",
+    "duree": "1 an",
+    "entree_calculee": "bac+2",
+    "rncp": "RNCP42628",
+    "lieux": 7,
+    "couts": [
+     "9600 euros en 2026 (gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV6",
+     "fin": "17/07/2029",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "MAYA CAMPUS GROUPE"
+     ]
+    }
+   },
+   "FOR.12613": {
+    "intitule": "architecte d'intérieur designer scénographe",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP42174",
+    "lieux": 9,
+    "couts": [
+     "20200 euros en 2026 (10100 euros par an, gratuit en apprentissage)",
+     "de 20200 euros jusqu'à 22000 euros en 2026 (de 10100 à 11000 euros par an selon la spécial"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "30/04/2029",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "CONDE PARIS",
+      "ADE HOLDING"
+     ]
+    }
+   },
+   "FOR.3683": {
+    "intitule": "illustration et bande dessinée (Condé)",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": null,
+    "lieux": 3,
+    "couts": [
+     "16700 euros en 2026 (8350 euros par an)",
+     "19200 euros en 2026 (9600 euros par an)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.11415": {
+    "intitule": "designer produits, services et innovation",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP40366",
+    "lieux": 7,
+    "couts": [
+     "19200 euros en 2026 (9600 euros par an, gratuit en apprentissage)",
+     "de 19200 euros jusqu'à 22000 euros en 2026 (de 9600 à 11000 euros par an selon la spéciali"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "28/03/2028",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "CONDE PARIS",
+      "ADE HOLDING"
+     ]
+    }
+   },
+   "FOR.7480": {
+    "intitule": "bachelor design graphique (Condé)",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 9,
+    "couts": [
+     "23500 euros en 2026 (7400 euros la 1re année, 8050 euros par an les 2e et 3e années)",
+     "27600 euros en 2026 (8600 euros la 1re année, 9500 euros par an les 2e et 3e années)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.7482": {
+    "intitule": "bachelor design produit (Condé)",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 9,
+    "couts": [
+     "23500 euros en 2026 (7400 euros la 1re année, 8050 euros par an les 2e et 3e années)",
+     "27600 euros en 2026 (8600 euros la 1re année, 9500 euros par an les 2e et 3e années)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.7481": {
+    "intitule": "bachelor architecture intérieure et design d'espace (Condé)",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 9,
+    "couts": [
+     "23500 euros en 2026 (7400 euros la 1re année, 8050 euros par an les 2e et 3e années)",
+     "27600 euros en 2026 (8600 euros la 1re année, 9500 euros par an les 2e et 3e années)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.11627": {
+    "intitule": "bachelor animation 2D/3D (Condé)",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 8,
+    "couts": [
+     "23500 euros en 2026 (7400 euros la 1re année, 8050 euros par an les 2e et 3e années)",
+     "27600 euros en 2026 (8600 euros la 1re année, 9500 euros par an les 2e et 3e années)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.330": {
+    "intitule": "année préparatoire à un certificat d'école d'art",
+    "type": "classe de mise à niveau post bac",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 1",
+    "duree": "1 an",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 9,
+    "couts": [
+     "7400 euros en 2026",
+     "8600 euros en 2026"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.7680": {
+    "intitule": "bachelor photographie et images animées (Condé)",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 3,
+    "couts": [
+     "24000 euros en 2026 (8000 euros par an)",
+     "27150 euros en 2026 (9050 euros par an)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.11450": {
+    "intitule": "expert en conception et production de film d'animation",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP40555",
+    "lieux": 4,
+    "couts": [
+     "16700 euros en 2026 (8350 euros par an)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "30/04/2028",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "INSTITUT DE COMMUNICATION APPLIQUEE",
+      "ADE HOLDING"
+     ]
+    }
+   },
+   "FOR.3699": {
+    "intitule": "bachelor préservation du patrimoine",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 2,
+    "couts": [
+     "24600 euros en 2026 (8200 euros par an)",
+     "27000 euros en 2026 (9000 euros par an)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.7484": {
+    "intitule": "bachelor illustration",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 7,
+    "couts": [
+     "23500 euros en 2026 (7400 euros la 1re année, 8050 euros par an les 2e et 3e années)",
+     "27600 euros en 2026 (8600 euros la 1re année, 9500 euros par an les 2e et 3e années)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.11678": {
+    "intitule": "manager des achats",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP40609",
+    "lieux": 1,
+    "couts": [
+     "25800 euros en 2026 (12900 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "30/04/2030",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "DE VINCI HIGHER EDUCATION (DVHE)",
+      "ADE HOLDING"
+     ]
+    }
+   },
+   "FOR.11601": {
+    "intitule": "restaurateur - conservateur du patrimoine",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP40649",
+    "lieux": 1,
+    "couts": [
+     "14900 euros en 2026 (8900 euros en 1re année et 6000 euros en 2e année)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "23/05/2030",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ADE HOLDING",
+      "CONDE PARIS"
+     ]
+    }
+   }
+  }
+ },
+ "Gobelins": {
+  "pourquoi": "image et animation (école de la CCI)",
+  "onisep_actions": 13,
+  "onisep_formations_distinctes": 12,
+  "statut": {
+   "privé": 13
+  },
+  "nature_du_certificat": {
+   "Certificat délivré par l'école": 4,
+   "Formation inscrite au RNCP": 5,
+   "Diplôme national ou diplôme d'État": 2,
+   "Label de la Conférence des grandes écoles (CGE)": 1,
+   "Diplôme d'école revêtu d'un visa officiel": 1
+  },
+  "uai": [
+   "0754969U",
+   "0755900F"
+  ],
+  "parcoursup_2026_formations_par_uai": {
+   "0754969U": 0,
+   "0755900F": 5
+  },
+  "insersup_par_uai": {
+   "0754969U": {
+    "total_count": 0,
+    "results": []
+   },
+   "0755900F": {
+    "total_count": 0,
+    "results": []
+   }
+  },
+  "insersup_par_nom": [
+   {
+    "uo_lib": "Gobelins - L'École de l'image",
+    "etablissement": "0754928Z",
+    "lignes": 580,
+    "champ_salaire_12_mois_non_vide": 576
+   }
+  ],
+  "atlas_inscrits_rentree_2025_par_uai": {
+   "0754969U": {
+    "total_count": 0,
+    "results": []
+   },
+   "0755900F": {
+    "total_count": 0,
+    "results": []
+   }
+  },
+  "bo_n10_2026_grade_ou_visa (ESRS2604539A)": [],
+  "bo_n28_2026_visa_et_grade (ESRS2617415A)": [],
+  "arrete_CTI_2025 (ESRS2529305A)": [],
+  "formations": {
+   "FOR.3161": {
+    "intitule": "bachelor Game Art (Gobelins)",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "31200 euros en 2025 (10400 euros par an pour les étudiants U.E., 15200 euros par an pour l"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.13051": {
+    "intitule": "graphiste Motion Designer (Gobelins)",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 3",
+    "duree": "1 an",
+    "entree_calculee": "bac+2",
+    "rncp": "RNCP42867",
+    "lieux": 2,
+    "couts": [
+     "10400 euros en 2025 (en 1re année pour les étudiants U.E., 15500 euros pour les étudiants ",
+     "10700 euros en 2026 (10700 euros pour les étudiants U.E., 15500 euros pour les étudiants h"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV6",
+     "fin": "30/09/2031",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "GOBELINS-CCI PARIS ILE DE FRANCE"
+     ]
+    }
+   },
+   "FOR.5973": {
+    "intitule": "DN MADE mention numérique",
+    "type": "diplôme national des métiers d'art et du design",
+    "nature": "Diplôme national ou diplôme d'État",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP36949",
+    "lieux": 1,
+    "couts": [
+     "10400 euros en 2026 (en 1re année pour les étudiants U.E., 15500 euros pour les étudiants "
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": true,
+    "rncp_fiche": {
+     "type": "Diplôme national des métiers d’art et du design",
+     "niveau": "NIV6",
+     "fin": "31/08/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE"
+     ]
+    }
+   },
+   "FOR.3091": {
+    "intitule": "année préparatoire cinéma d'animation",
+    "type": "classe de mise à niveau post bac",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 1",
+    "duree": "1 an",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "9500 euros en 2026 (15300 euros pour les ressortissants hors UE)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.10328": {
+    "intitule": "mastère spé. designer d'expériences immersives, interactives et ludiques pour le jeu vidéo, la culture et la communication",
+    "type": "mastère spécialisé",
+    "nature": "Label de la Conférence des grandes écoles (CGE)",
+    "sortie": "bac + 6",
+    "duree": "2 ans",
+    "entree_calculee": "bac+4",
+    "rncp": "RNCP39233",
+    "lieux": 1,
+    "couts": [
+     "13100 euros en 2026"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "27/06/2029",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "CONSERVATOIRE NATIONAL DES ARTS ET METIERS"
+     ]
+    }
+   },
+   "FOR.12985": {
+    "intitule": "concepteur et réalisateur de films d'animation",
+    "type": "formation d'école spécialisée",
+    "nature": "Diplôme d'école revêtu d'un visa officiel",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP42219",
+    "lieux": 1,
+    "couts": [
+     "de 22800 euros jusqu'à 31000 euros en 2026 (11400 euros par an pour les ressortissants de "
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Diplôme visé",
+     "niveau": "NIV7",
+     "fin": "31/08/2030",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "GOBELINS-CCI PARIS ILE DE FRANCE",
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE"
+     ]
+    }
+   },
+   "FOR.7905": {
+    "intitule": "expert en création numérique interactive",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP36465",
+    "lieux": 1,
+    "couts": [
+     "22600 euros en 2026 (11300 euros par an pour les étudiants U.E., 15500 euros par an pour l"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "01/06/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "GOBELINS-CCI PARIS ILE DE FRANCE"
+     ]
+    }
+   },
+   "FOR.2232": {
+    "intitule": "manager/designer de produits et services numériques",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP35864",
+    "lieux": 1,
+    "couts": [
+     "12400 euros en 2026 (gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "15/09/2026",
+     "actif": "INACTIVE",
+     "certificateurs": [
+      "GOBELINS-CCI PARIS ILE DE FRANCE"
+     ]
+    }
+   },
+   "FOR.6657": {
+    "intitule": "animateur et réalisateur de films d'animation",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "de 31500 euros jusqu'à 46500 euros en 2026 (10500 euros par an pour les ressortissants de "
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false
+   },
+   "FOR.11152": {
+    "intitule": "photographe vidéaste",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP40173",
+    "lieux": 1,
+    "couts": [
+     "30900 euros en 2026 (10300 euros par an pour les ressortissants de l'UE et 15500 euros par"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV6",
+     "fin": "31/01/2030",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "GOBELINS-CCI PARIS ILE DE FRANCE"
+     ]
+    }
+   },
+   "FOR.10134": {
+    "intitule": "Visual Storytelling",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "de 22800 euros jusqu'à 31000 euros en 2026 (11400 euros par an pour les ressortissants de "
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.5497": {
+    "intitule": "DN MADE mention graphisme",
+    "type": "diplôme national des métiers d'art et du design",
+    "nature": "Diplôme national ou diplôme d'État",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP36943",
+    "lieux": 1,
+    "couts": [
+     "10400 euros en 2026 (la 1re année pour les étudiants UE., 15500 euros pour les étudiants h"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": true,
+    "rncp_fiche": {
+     "type": "Diplôme national des métiers d’art et du design",
+     "niveau": "NIV6",
+     "fin": "31/08/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE"
+     ]
+    }
+   }
+  }
+ },
+ "EFREI": {
+  "pourquoi": "ingénieurs privée",
+  "onisep_actions": 33,
+  "onisep_formations_distinctes": 26,
+  "statut": {
+   "privé": 33
+  },
+  "nature_du_certificat": {
+   "Formation inscrite au RNCP": 17,
+   "Certificat délivré par l'école": 5,
+   "Diplôme national ou diplôme d'État": 5,
+   "Diplôme conférant le grade de licence": 3,
+   "Diplôme d'école revêtu d'un visa officiel": 1,
+   "Titre habilité par la Commission des titres d'ingénieur (CTI)": 2
+  },
+  "uai": [
+   "0333479C",
+   "0941934S"
+  ],
+  "parcoursup_2026_formations_par_uai": {
+   "0333479C": 4,
+   "0941934S": 18
+  },
+  "insersup_par_uai": {
+   "0333479C": {
+    "total_count": 0,
+    "results": []
+   },
+   "0941934S": {
+    "n": 292,
+    "avec_salaire": 292
+   }
+  },
+  "insersup_par_nom": [
+   {
+    "uo_lib": "EFREI Paris",
+    "etablissement": "0941934S",
+    "lignes": 292,
+    "champ_salaire_12_mois_non_vide": 292
+   },
+   {
+    "uo_lib": "EFREI Paris",
+    "etablissement": "0942341J",
+    "lignes": 20,
+    "champ_salaire_12_mois_non_vide": 20
+   }
+  ],
+  "atlas_inscrits_rentree_2025_par_uai": {
+   "0333479C": {
+    "total_count": 0,
+    "results": []
+   },
+   "0941934S": {
+    "total_count": 0,
+    "results": []
+   }
+  },
+  "bo_n10_2026_grade_ou_visa (ESRS2604539A)": [],
+  "bo_n28_2026_visa_et_grade (ESRS2617415A)": [],
+  "arrete_CTI_2025 (ESRS2529305A)": [
+   "l.3310: EFREI Paris                                    Privé                          Ingénieur diplômé d’EFREI Paris "
+  ],
+  "formations": {
+   "FOR.11191": {
+    "intitule": "expert réseaux infrastructures et sécurité",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP39781",
+    "lieux": 2,
+    "couts": [
+     "18500 euros en 2026 (9250 euros par an, gratuit en apprentissage)",
+     "21000 euros en 2025 (10500 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "31/10/2029",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ASSOCIATION POUR LA GESTION DE 3IL"
+     ]
+    }
+   },
+   "FOR.8868": {
+    "intitule": "cycle préparatoire intégré EFREI Paris - Prépa biologie et numérique",
+    "type": "cycle préparatoire intégré",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 2",
+    "duree": "2 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "17450 euros en 2026 (8200 euros en 1re année, 9250 euros en 2e année)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.12257": {
+    "intitule": "expert green IT",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP40836",
+    "lieux": 1,
+    "couts": [
+     "18500 euros en 2026 (9250 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "25/06/2028",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "EFREI PARIS"
+     ]
+    }
+   },
+   "FOR.12682": {
+    "intitule": "master mention marketing, vente",
+    "type": "master",
+    "nature": "Diplôme national ou diplôme d'État",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP42353",
+    "lieux": 1,
+    "couts": [
+     "18500 euros en 2026 (9250 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Master",
+     "niveau": "NIV7",
+     "fin": "02/04/2031",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "UNIVERSITE DE BREST",
+      "UNIVERSITE DE BRETAGNE SUD (UBS)",
+      "CONSERVATOIRE NATIONAL DES ARTS ET METIERS",
+      "UNIVERSITE DE MONTPELLIER",
+      "UNIVERSITE AMIENS PICARDIE JULES VERNE",
+      "UNIVERSITE DE RENNES",
+      "UNIVERSITE DE LA REUNION",
+      "UNIVERSITE TOULOUSE CAPITOLE",
+      "UNIVERSITE D'AIX MARSEILLE",
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE",
+      "UNIVERSITE DE REIMS CHAMPAGNE-ARDENNE (URCA)",
+      "UNIVERSITE PARIS 1 PANTHEON SORBONNE",
+      "LA ROCHELLE UNIVERSITE - UNIVERSITE DE LA ROCHELLE",
+      "UNIVERSITE CLERMONT AUVERGNE",
+      "UNIVERSITE JEAN MONNET (EPSCP)",
+      "UNIVERSITE COTE D'AZUR",
+      "UNIVERSITE DE CAEN NORMANDIE",
+      "UNIVERSITE DE ROUEN NORMANDIE",
+      "UNIVERSITE GUSTAVE EIFFEL",
+      "INSTITUT NATIONAL D'ENSEIGNEMENT SUPERIEUR POUR L'AGRICULTURE L'ALIMENTATION ET L'ENVIRONNEMENT",
+      "UNIVERSITE D'ANGERS",
+      "UNIVERSITE D'ORLEANS",
+      "UNIVERSITE DE HAUTE ALSACE",
+      "UNIVERSITE PARIS-PANTHEON-ASSAS",
+      "UNIVERSITE DE POITIERS",
+      "UNIVERSITE MARIE ET LOUIS PASTEUR (UMLP)",
+      "UNIVERSITE DU MANS",
+      "UNIVERSITE BOURGOGNE EUROPE",
+      "UNIVERSITE PARIS NANTERRE",
+      "UNIVERSITE DE BORDEAUX",
+      "UNIVERSITE LYON 3 JEAN MOULIN",
+      "NANTES UNIVERSITE",
+      "INSTITUT POLYTECHNIQUE DE GRENOBLE (IPG) - INP GRENOBLE",
+      "UNIVERSITE PARIS-SACLAY",
+      "UNIVERSITE DE TOULON",
+      "UNIVERSITE DE LORRAINE",
+      "UNIVERSITE DE LILLE",
+      "UNIVERSITE DE TOURS",
+      "UNIVERSITE D ARTOIS",
+      "UNIVERSITE PARIS EST CRETEIL VAL DE MARNE",
+      "UNIVERSITE GRENOBLE ALPES"
+     ]
+    }
+   },
+   "FOR.8866": {
+    "intitule": "cycle préparatoire intégré EFREI Paris - Prépa scientifique en anglais",
+    "type": "cycle préparatoire intégré",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 2",
+    "duree": "2 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "17450 euros en 2026 (8200 euros en 1re année, 9250 euros en 2e année)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.11268": {
+    "intitule": "bachelor en sciences et ingénierie - cybersécurité et réseaux",
+    "type": "bachelor en sciences et ingénierie",
+    "nature": "Diplôme conférant le grade de licence",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP40745",
+    "lieux": 1,
+    "couts": [
+     "26500 euros en 2025 (8500 euros en 1re année et 2e année, 9500 euros en 3e année, gratuit "
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Diplôme conférant le grade de Licence ",
+     "niveau": "NIV6",
+     "fin": "31/08/2030",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE",
+      "EFREI PARIS"
+     ]
+    }
+   },
+   "FOR.10623": {
+    "intitule": "administrateur systèmes, réseaux et cybersécurité",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP39611",
+    "lieux": 2,
+    "couts": [
+     "22600 euros en 2026 (7200 euros en 1re et 2e années, 8200 euros en 3e année, gratuit en ap"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV6",
+     "fin": "01/10/2029",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ASSOCIATION POUR LA GESTION DE 3IL"
+     ]
+    }
+   },
+   "FOR.11899": {
+    "intitule": "expert en ingénierie des données (EFREI)",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP40875",
+    "lieux": 2,
+    "couts": [
+     "18500 euros en 2026 (9250 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "25/06/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "EFREI PARIS"
+     ]
+    }
+   },
+   "FOR.12712": {
+    "intitule": "master mention gestion de production, logistique, achats",
+    "type": "master",
+    "nature": "Diplôme national ou diplôme d'État",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP42361",
+    "lieux": 1,
+    "couts": [
+     "18500 euros en 2026 (9250 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Master",
+     "niveau": "NIV7",
+     "fin": "02/04/2031",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "INSTITUT POLYTECHNIQUE DE GRENOBLE (IPG) - INP GRENOBLE",
+      "UNIVERSITE DE BREST",
+      "UNIVERSITE DU LITTORAL COTE D OPALE",
+      "UNIVERSITE DE LORRAINE",
+      "NANTES UNIVERSITE",
+      "UNIVERSITE DE RENNES",
+      "UNIVERSITE TOULOUSE CAPITOLE",
+      "UNIVERSITE DE CAEN NORMANDIE",
+      "UNIVERSITE PARIS-SACLAY",
+      "UNIVERSITE DE PARIS VIII.PARIS VINCENNES    ",
+      "UNIVERSITE PARIS-PANTHEON-ASSAS",
+      "UNIVERSITE PARIS EST CRETEIL VAL DE MARNE",
+      "UNIVERSITE MARIE ET LOUIS PASTEUR (UMLP)",
+      "UNIVERSITE GRENOBLE ALPES",
+      "UNIVERSITE D'AIX MARSEILLE",
+      "UNIVERSITE DE STRASBOURG",
+      "INSTITUT MINES TELECOM - DIRECTION GENERALE",
+      "UNIVERSITE AMIENS PICARDIE JULES VERNE",
+      "UNIVERSITE LYON 3 JEAN MOULIN",
+      "UNIVERSITE D ARTOIS",
+      "INSTITUT NATIONAL DES SCIENCES APPLIQUEES HAUTS-DE-FRANCE",
+      "UNIVERSITE PARIS NANTERRE",
+      "UNIVERSITE DE REIMS CHAMPAGNE-ARDENNE (URCA)",
+      "CONSERVATOIRE NATIONAL DES ARTS ET METIERS",
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE",
+      "UNIVERSITE CLERMONT AUVERGNE",
+      "UNIVERSITE POLYTECHNIQUE HAUTS-DE-FRANCE (UPHF)",
+      "UNIVERSITE DE PERPIGNAN VIA DOMITIA (UPVD)"
+     ]
+    }
+   },
+   "FOR.5987": {
+    "intitule": "BTS services informatiques aux organisations option A solutions d'infrastructure, systèmes et réseaux",
+    "type": "brevet de technicien supérieur",
+    "nature": "Diplôme national ou diplôme d'État",
+    "sortie": "bac + 2",
+    "duree": "2 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "10400 euros en 2026 (5200 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": true
+   },
+   "FOR.8245": {
+    "intitule": "management international et communication interculturelle",
+    "type": "formation d'école spécialisée",
+    "nature": "Diplôme d'école revêtu d'un visa officiel",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP36962",
+    "lieux": 1,
+    "couts": [
+     "18500 euros en 2026 (9250 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Diplôme visé",
+     "niveau": "NIV7",
+     "fin": "31/08/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ISIT INSTITUT DE MANAGEMENT ET DE COMMUNICATION INTERCULTURELS",
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE"
+     ]
+    }
+   },
+   "FOR.11425": {
+    "intitule": "responsable de projet webmarketing et communication digitale",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP39974",
+    "lieux": 1,
+    "couts": [
+     "22600 euros en 2026 (7200 euros en 1re et 2e années, 8200 euros en 3e année, gratuit en ap"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV6",
+     "fin": "18/12/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "VISIPLUS",
+      "ADE HOLDING"
+     ]
+    }
+   },
+   "FOR.10611": {
+    "intitule": "concepteur développeur web full stack",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 3",
+    "duree": "2 ans",
+    "entree_calculee": "bac+1",
+    "rncp": "RNCP39608",
+    "lieux": 2,
+    "couts": [
+     "14400 euros en 2026 (7200 euros par an, gratuit en apprentissage)",
+     "22600 euros en 2026 (7200 euros en 1re et 2e année, 8200 euros en 3e année, gratuit en app"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV6",
+     "fin": "01/10/2029",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ASSOCIATION POUR LA GESTION DE 3IL"
+     ]
+    }
+   },
+   "FOR.5337": {
+    "intitule": "BTS services informatiques aux organisations option B solutions logicielles et applications métiers",
+    "type": "brevet de technicien supérieur",
+    "nature": "Diplôme national ou diplôme d'État",
+    "sortie": "bac + 2",
+    "duree": "2 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "10400 euros en 2026 (5200 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": true
+   },
+   "FOR.10261": {
+    "intitule": "bachelor en sciences et ingénierie - multimédia et technologie de l'information ",
+    "type": "bachelor en sciences et ingénierie",
+    "nature": "Diplôme conférant le grade de licence",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP39548",
+    "lieux": 1,
+    "couts": [
+     "26500 euros en 2025 (8500 euros en 1re et 2e années, 9500 euros en 3e année, gratuit en ap"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Diplôme conférant le grade de Licence ",
+     "niveau": "NIV6",
+     "fin": "31/08/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "EFREI PARIS",
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE"
+     ]
+    }
+   },
+   "FOR.1836": {
+    "intitule": "chef de projets digitaux",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP35541",
+    "lieux": 1,
+    "couts": [
+     "22600 euros en 2026 (7200 euros en 1re et 2e années, 8200 euros en 3e année, gratuit en ap"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV6",
+     "fin": "19/04/2026",
+     "actif": "INACTIVE",
+     "certificateurs": [
+      "ECOLE EUROPEENNE DES METIERS DE L'INTERNET"
+     ]
+    }
+   },
+   "FOR.7769": {
+    "intitule": "expert en stratégie digitale",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP36287",
+    "lieux": 1,
+    "couts": [
+     "21000 euros en 2025 (10500 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "25/03/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ECAD CONSULTANTS"
+     ]
+    }
+   },
+   "FOR.8456": {
+    "intitule": "BTS communication",
+    "type": "brevet de technicien supérieur",
+    "nature": "Diplôme national ou diplôme d'État",
+    "sortie": "bac + 2",
+    "duree": "2 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "12500 euros en 2025 (6000 euros en 1re année, 6500 euros en 2e année, gratuit en apprentis"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": true
+   },
+   "FOR.8872": {
+    "intitule": "cycle préparatoire intégré EFREI Paris - Prépa plus",
+    "type": "cycle préparatoire intégré",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 2",
+    "duree": "2 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "17450 euros en 2026 (8200 euros en 1re année, 9250 euros en 2e année)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.10899": {
+    "intitule": "expert en architecture et développement logiciel",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP39765",
+    "lieux": 2,
+    "couts": [
+     "18500 euros en 2026 (9250 euros pas an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "31/10/2029",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ASSOCIATION POUR LA GESTION DE 3IL"
+     ]
+    }
+   },
+   "FOR.8863": {
+    "intitule": "cycle préparatoire intégré EFREI Paris - Prépa scientifique",
+    "type": "cycle préparatoire intégré",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 2",
+    "duree": "2 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "17450 euros en 2026 (8200 euros en 1re année, 9250 euros en 2e année)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.11496": {
+    "intitule": "manager expert en transformation numérique",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP40589",
+    "lieux": 2,
+    "couts": [
+     "18500 euros en 2026 (9250 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "30/04/2030",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "EFREI PARIS"
+     ]
+    }
+   },
+   "FOR.10260": {
+    "intitule": "bachelor en sciences et ingénierie - informatique (EFREI)",
+    "type": "bachelor en sciences et ingénierie",
+    "nature": "Diplôme conférant le grade de licence",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP39549",
+    "lieux": 1,
+    "couts": [
+     "26500 euros en 2025 (8500 euros en 1re année, 8 000 euros en 2e année, 9500 euros en 3e an"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Diplôme conférant le grade de Licence ",
+     "niveau": "NIV6",
+     "fin": "31/08/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "EFREI PARIS",
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE"
+     ]
+    }
+   },
+   "FOR.10991": {
+    "intitule": "manager de la communication numérique",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP39761",
+    "lieux": 1,
+    "couts": [
+     "18500 euros en 2026 (9250 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "31/10/2029",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "DE VINCI HIGHER EDUCATION (DVHE)",
+      "ADE HOLDING"
+     ]
+    }
+   },
+   "FOR.8884": {
+    "intitule": "cycle préparatoire intégré EFREI Paris - Prépa scientifique - campus de Bordeaux",
+    "type": "cycle préparatoire intégré",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 2",
+    "duree": "2 ans",
+    "entree_calculee": "après le bac",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "17450 euros en 2026 (8200 euros en 1re année, 9250 euros en 2e année)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   },
+   "FOR.11904": {
+    "intitule": "diplôme d'ingénieur d'EFREI Paris",
+    "type": "diplôme d'ingénieur",
+    "nature": "Titre habilité par la Commission des titres d'ingénieur (CTI)",
+    "sortie": "bac + 5",
+    "duree": "3 ans",
+    "entree_calculee": "bac+2",
+    "rncp": "RNCP41030",
+    "lieux": 2,
+    "couts": [
+     "28750 euros en 2026 (9250 euros en 1re et 2e années, 10250 euros en 3e année)"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "Titre ingénieur",
+     "niveau": "NIV7",
+     "fin": "01/09/2030",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "EFREI PARIS",
+      "MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE"
+     ]
+    }
+   }
+  }
+ },
+ "Vatel": {
+  "pourquoi": "hôtellerie",
+  "onisep_actions": 11,
+  "onisep_formations_distinctes": 3,
+  "statut": {
+   "privé": 11
+  },
+  "nature_du_certificat": {
+   "Formation inscrite au RNCP": 10,
+   "Certificat délivré par l'école": 1
+  },
+  "uai": [
+   "0301505Y",
+   "0332964T",
+   "0693222C",
+   "0923307V",
+   "9720963P"
+  ],
+  "parcoursup_2026_formations_par_uai": {
+   "0301505Y": 1,
+   "0332964T": 0,
+   "0693222C": 1,
+   "0923307V": 1,
+   "9720963P": 1
+  },
+  "insersup_par_uai": {
+   "0301505Y": {
+    "total_count": 0,
+    "results": []
+   },
+   "0332964T": {
+    "total_count": 0,
+    "results": []
+   },
+   "0693222C": {
+    "total_count": 0,
+    "results": []
+   },
+   "0923307V": {
+    "total_count": 0,
+    "results": []
+   },
+   "9720963P": {
+    "total_count": 0,
+    "results": []
+   }
+  },
+  "insersup_par_nom": [],
+  "atlas_inscrits_rentree_2025_par_uai": {
+   "0301505Y": {
+    "inscrits": 605
+   },
+   "0332964T": {
+    "inscrits": 617
+   },
+   "0693222C": {
+    "inscrits": 876
+   },
+   "0923307V": {
+    "inscrits": 504
+   },
+   "9720963P": {
+    "total_count": 0,
+    "results": []
+   }
+  },
+  "bo_n10_2026_grade_ou_visa (ESRS2604539A)": [],
+  "bo_n28_2026_visa_et_grade (ESRS2617415A)": [],
+  "arrete_CTI_2025 (ESRS2529305A)": [],
+  "formations": {
+   "FOR.11023": {
+    "intitule": "responsable en management opérationnel en hôtellerie internationale",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP39885",
+    "lieux": 5,
+    "couts": [
+     "28800 euros en 2026 (9600 euros par an, gratuit en apprentissage)",
+     "29700 euros en 2026 (9900 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV6",
+     "fin": "28/11/2029",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "INSTITUT VATEL"
+     ]
+    }
+   },
+   "FOR.9850": {
+    "intitule": "directeur d'hôtellerie internationale",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "2 ans",
+    "entree_calculee": "bac+3",
+    "rncp": "RNCP38581",
+    "lieux": 5,
+    "couts": [
+     "19800 euros en 2026 (9900 euros par an, gratuit en apprentissage)",
+     "21000 euros en 2026 (10500 euros par an, gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": true,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "09/02/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "STI",
+      "INSTITUT VATEL"
+     ]
+    }
+   },
+   "FOR.3645": {
+    "intitule": "année préparatoire au titre de directeur d'hôtellerie internationale",
+    "type": "formation d'école spécialisée",
+    "nature": "Certificat délivré par l'école",
+    "sortie": "bac + 3",
+    "duree": "1 an",
+    "entree_calculee": "bac+2",
+    "rncp": null,
+    "lieux": 1,
+    "couts": [
+     "11760 euros en 2024"
+    ],
+    "alternance_mentionnee": false,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false
+   }
+  }
+ },
+ "ISEG": {
+  "pourquoi": "commerce et communication post-bac, UAI absent de Parcoursup 2026",
+  "onisep_actions": 9,
+  "onisep_formations_distinctes": 3,
+  "statut": {
+   "privé": 9
+  },
+  "nature_du_certificat": {
+   "Formation inscrite au RNCP": 9
+  },
+  "uai": [
+   "0332749J",
+   "0442121S",
+   "0693449Z",
+   "0752972Y"
+  ],
+  "parcoursup_2026_formations_par_uai": {
+   "0332749J": 0,
+   "0442121S": 0,
+   "0693449Z": 0,
+   "0752972Y": 0
+  },
+  "insersup_par_uai": {
+   "0332749J": {
+    "total_count": 0,
+    "results": []
+   },
+   "0442121S": {
+    "total_count": 0,
+    "results": []
+   },
+   "0693449Z": {
+    "total_count": 0,
+    "results": []
+   },
+   "0752972Y": {
+    "total_count": 0,
+    "results": []
+   }
+  },
+  "insersup_par_nom": [],
+  "atlas_inscrits_rentree_2025_par_uai": {
+   "0332749J": {
+    "inscrits": 204
+   },
+   "0442121S": {
+    "inscrits": 287
+   },
+   "0693449Z": {
+    "inscrits": 283
+   },
+   "0752972Y": {
+    "inscrits": 279
+   }
+  },
+  "bo_n10_2026_grade_ou_visa (ESRS2604539A)": [],
+  "bo_n28_2026_visa_et_grade (ESRS2617415A)": [],
+  "arrete_CTI_2025 (ESRS2529305A)": [],
+  "formations": {
+   "FOR.12424": {
+    "intitule": "manager de la communication (ISEG)",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "5 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP41730",
+    "lieux": 4,
+    "couts": [
+     "20300 euros en 2025 (10150 euros par an, gratuit en apprentissage)",
+     "22500 euros en 2026 (7450 euros en 1re et 2e années, 7650 euros en 3e année, 4e et 5e anné"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "27/11/2027",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ASS GROUPE ISEG INSTIT SUP EUROP GESTI"
+     ]
+    }
+   },
+   "FOR.9104": {
+    "intitule": "manager de la stratégie marketing digitale (ISEG)",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 5",
+    "duree": "5 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP37782",
+    "lieux": 4,
+    "couts": [
+     "20300 euros en 2025 (10150 euros par an, gratuit en apprentissage)",
+     "22500 euros en 2026 (7450 euros par an en 1re et 2e années, 7650 euros en 3e année, 4e et "
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV7",
+     "fin": "19/07/2028",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "ASS GROUPE ISEG INSTIT SUP EUROP GESTI"
+     ]
+    }
+   },
+   "FOR.12630": {
+    "intitule": "chargé de marketing digital",
+    "type": "formation d'école spécialisée",
+    "nature": "Formation inscrite au RNCP",
+    "sortie": "bac + 3",
+    "duree": "3 ans",
+    "entree_calculee": "après le bac",
+    "rncp": "RNCP41337",
+    "lieux": 1,
+    "couts": [
+     "13500 euros en 2026 (6 750 euros en 1re et 2eme années, 3e année gratuit en apprentissage)"
+    ],
+    "alternance_mentionnee": true,
+    "fiche_onisep": false,
+    "acces_decrit_1d": false,
+    "rncp_fiche": {
+     "type": "(vide : titre sur demande)",
+     "niveau": "NIV6",
+     "fin": "24/09/2028",
+     "actif": "ACTIVE",
+     "certificateurs": [
+      "WEB ASSOCIATION BERGERAC",
+      "VOYELLE"
+     ]
+    }
+   }
+  }
+ }
+}

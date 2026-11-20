@@ -62,7 +62,8 @@ def _lire(nom: str) -> list[dict]:
 # ── Références ─────────────────────────────────────────────────────────────────────────────
 def test_c1_c2_relues_11874_et_l1_l3_relus_11869():
     # Train P2 (B225) : les CS du lot L4 proposés le 28/10 ont leur propre compte (test_couverture_lot4).
-    cs = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] == "cs" and not x["note"].startswith("B225")]
+    # M6c (Matteo 15720, 18/11) : les CS reliés par la relecture de la prod ont leur propre compte (test_relecture_prod_*).
+    cs = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] == "cs" and not x["note"].startswith(("B225", "M6c"))]
     assert [(x["noeud"], x["FOR"], x["mode"], x["statut"], x["message"]) for x in cs] == [
         (CS_CYBER, "FOR.8513", "diplome", "valide", "11874"), (CS_SNO, "FOR.6826", "diplome", "valide", "11874")]
     d = sorted((x["mention_noeud"], x["metier"], x["statut"], x["message"]) for x in _lire("liens_metiers_decides.csv")

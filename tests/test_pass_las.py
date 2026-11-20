@@ -166,7 +166,7 @@ def test_k_outil_2_sans_bloc_dit_non_indique(v2i):
                              "ORDER BY v.id").fetchone()
     sources = [i for i in sans if i in v2i.par_id] or ([temoin[0]] if temoin else [])
     # M17f (relecture de la prod) : la page n'a pas été lue, la sortie le dit au lieu de « non indiqué ».
-    assert sources and "page Parcoursup de cette formation non relevée" in _t(v2i, "suites", id=sources[0])
+    assert sources and "page Parcoursup de cette formation pas encore reprise ici" in _t(v2i, "suites", id=sources[0])
 
 
 @base_du_lot
@@ -279,7 +279,11 @@ def test_k_outil_8_metier_vers_voie(v2i, metier, diplome):
 @base_du_lot
 def test_places_de_la_fiche_avec_l_entree_en_2e_annee(v2i):
     t = _t(v2i, "suites", id=PASS_LILLE_MATHS)
-    assert PLACES_LILLE_MEDECINE in t and "entrée en 2e année en septembre 2026" in t      # forme de S6 (12/10)
+    # Lille sur le numerus apertus 2027-2028, dont le texte ne dit pas en toutes lettres l'entrée visée (M17c, règle D4) ;
+    # phrase retouchée par le point 4 de la relecture d'affichage V3b (18/11) : elle est dans la base, donc verte à partir
+    # de la base reconstruite avec ce commit (rouge sur la base de contrôle 614aab176ff7, qui porte la phrase d'avant).
+    assert PLACES_LILLE_MEDECINE in t and "« numerus apertus MMOPK 2027-2028" in t and \
+        "sans dire en toutes lettres quelle entrée en 2e année elle désigne" in t
 
 
 # ── Accès A1 à A6 (test d'accès, mesures/acces_pass_las.py) ─────────────────────────────────
@@ -431,7 +435,9 @@ def test_d1_levier_valeurs_partielles_rougit(v2i, levier):
 
 
 PASS_LILLE_MEDICAMENT = "psup:27163"
-PLACES_LILLE_MEDECINE = "médecine 276 pour les PASS, 244 pour les LAS, 34 par passerelles (sur 560 en tout)"
+# Base de contrôle de la PR B (18/11, 614aab176ff7) : parts LAS 1 / LAS 2 ou 3 (M17a) et écart des parts au total dit (M17b : 554 sur 560, 6 candidats hors UE).
+PLACES_LILLE_MEDECINE = ("médecine 276 pour les PASS, 244 pour les LAS (dont 69 en LAS 1 et 175 en LAS 2 ou 3), 34 par "
+                         "passerelles (sur 560 en tout ; ces parts ne font pas le total")
 
 
 @base_du_lot
@@ -447,7 +453,8 @@ def test_s6_places_disent_l_autre_voie_et_les_passerelles(v2i):
     assert vf.verifier("À Lille, 244 places de médecine sont réservées aux LAS et 34 aux passerelles.",
                        r.valeurs)["non_adosses"] == []
     las = v2i.executer("suites", {"id": LAS_BORDEAUX_DROIT}).texte          # une LAS commence par sa voie
-    assert "médecine 195 pour les LAS, 195 pour les PASS, 30 par passerelles (sur 425 en tout)" in las
+    assert ("médecine 195 pour les LAS (dont 15 en LAS 1 et 180 en LAS 2 ou 3), 195 pour les PASS, 30 par passerelles "
+            "(sur 425 en tout ; ces parts ne font pas le total") in las                  # M17a, M17b (5 autres)
 
 
 @base_du_lot

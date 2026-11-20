@@ -244,7 +244,12 @@ def test_aucun_secondaire_ne_repete_un_principal():
     # Lot Dauphine, v2t (conception B et B330, accords de Jarvis du 30/10) : les fiches nées d'un site d'université sont
     # rangées dans la branche dom:site, dont l'affichage reste « propose » ; elles n'ont pas de bloc, par décision. Base
     # 0942519dcc0e (30/10) : 130 fiches, lues dans la base.
-    a_relire |= {r[0] for r in con.execute("SELECT id FROM formation WHERE espace = 'univ'")}
+    a_relire |= {r[0] for r in con.execute("SELECT id FROM formation WHERE espace = 'univ' AND id NOT LIKE 'univ:e%'")}
+    # Train V3b (19/11) : les fiches neuves d'école sont rangées par les règles V3B-NSF validées (Matteo 15782) et ont leur
+    # bloc ; seules les 10 au domaine non calculé (domaine_regle V3B-AUCUN, base finale 6c6761484548) n'en ont pas.
+    ecoles_sans = {r[0] for r in con.execute("SELECT id FROM formation WHERE id LIKE 'univ:e%' AND domaine_regle = 'V3B-AUCUN'")}
+    assert len(ecoles_sans) == 10
+    a_relire |= ecoles_sans
     # Train 1 (catalogue 2026, lu dans la base, mesuré le 17/11) : les fiches des listes sorties du catalogue ne sont plus
     # en base (59) ; les neuves dont le rangement n'est pas validé n'ont pas de bloc, comme les lignes « propose » et
     # « sans_domaine » des listes (292 : titres pro 124, CS 89, BPJEPS 34, FCIL 24, IEP 10 en groupe NSF 128 non

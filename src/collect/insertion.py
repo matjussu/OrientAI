@@ -29,10 +29,13 @@ et ne prouvait donc pas T-APPRENTISSAGE.
 """
 from __future__ import annotations
 
+import csv
 import os
 import re
 import unicodedata
 from collections import defaultdict
+from functools import lru_cache
+from pathlib import Path
 
 from src.collect.valeur_sourcee import Referentiel
 
@@ -58,7 +61,7 @@ TYPES_INSERSUP = {
 # Liste blanche : une filière détaillée inconnue n'est jamais tenue pour un cycle d'ingénieur.
 NIVEAU_INGENIEUR = frozenset({"Formation d'ingénieur Bac + 5"})
 NIVEAU_LIBELLE = {"Formation Bac + 3": "d'un bachelor (bac + 3)", "Formation Bac + 4": "d'une formation en bac + 4"}
-SABOTAGES = ("niveau_ignore", "predecesseurs_coupes", "lignes_par_secteur_ignorees")
+SABOTAGES = ("niveau_ignore", "predecesseurs_coupes", "lignes_par_secteur_ignorees", "paramedical_ignore")
 
 # B17 (ordre 2026-10-08-1350, conception docs/couverture/b16_b17/CONCEPTION-b16-b17.md, section 2, go de Matteo 11869) :
 # le BTS CIEL remplace le BTS « systèmes numériques » (arrêté du 25/01/2023, art. 5 : 1re session du CIEL en 2025,
@@ -123,6 +126,33 @@ SANS_SOURCE = {
         "paramédicales"
     ),
 }
+
+RAISON_INSERSUP_SANS_LIGNE = "aucune ligne InserSup trouvée pour ce diplôme sous l'identifiant de cet établissement"
+# Relecture d'affichage V3b (18/11, point 1, S-14 et S-34) : les raisons InserJeunes et la raison InserSup « sans taux »
+# affirmaient encore une cause (« effectif trop faible ou lycée hors dispositif », « effectif trop faible ») que la source
+# ne dit pas. Elles disent désormais ce qui est su : aucune ligne, ou une ligne publiée sans taux. Contrôle T-CAUSE
+# (`src/collect/jargon.py`), levier `ORIENTIA_SABOTAGE_C=cause_affirmee`.
+RAISON_INSERJEUNES_SANS_LIGNE = "aucune ligne InserJeunes trouvée pour ce BTS dans ce lycée"
+RAISON_SANS_STATISTIQUE = "aucune statistique d'insertion publiée n'est rattachée à cette formation"
+RAISON_SANTE_HORS_PARAMEDICAL = "aucune source nationale ne publie l'insertion de cette formation"
+
+
+_TYPES = Path(__file__).resolve().parents[2] / "data/reference/types_etape_c.csv"
+
+
+@lru_cache(maxsize=1)
+def _motifs_paramedicaux() -> tuple:
+    with _TYPES.open(encoding="utf-8") as fh:
+        motifs = tuple(re.compile(r["type_formation"]) for r in csv.DictReader(fh, delimiter=";")
+                       if r["type"] == "diplome_sante" and r["type_formation"] != "*")
+    if not motifs:
+        raise ValueError("types_etape_c.csv : aucune règle diplome_sante, M15c ne sait plus reconnaître le paramédical")
+    return motifs
+
+
+def est_paramedical(type_formation: str | None) -> bool:
+    return any(m.search(type_formation or "") for m in _motifs_paramedicaux())
+
 
 def norme_libelle(texte: str | None) -> str:
     """Majuscules sans accents ni ponctuation ; le parcours d'un BUT est retiré (InserSup publie
@@ -264,7 +294,7 @@ class CalculInsertion:
         pid = self.paysage.get(str(fiche.get("cod_aff_form")))
         if not pid:
             return self.ref.non_disponible(
-                "établissement de la formation non identifié dans la cartographie Parcoursup",
+                "établissement de la formation non identifié dans les données Parcoursup",
                 INSERSUP, rattachement="paysage_etablissement",
             )
         rattachement = "paysage_etablissement"
@@ -288,9 +318,12 @@ class CalculInsertion:
                 None,
             )
             if ligne is None:
+                # M15a de la relecture de la prod : la raison affirmait une cause (effectif trop faible, diplôme absent)
+                # sur 350 fiches, dont des composantes (IUT) dont InserSup publie la ligne au nom de l'université (2 cas
+                # établis le 18/11 : psup:4096, psup:3985). Sans la relation Paysage composante -> établissement (B542),
+                # la raison dit ce qui est su : aucune ligne sous cet identifiant.
                 return self.ref.non_disponible(
-                    "InserSup ne publie pas ce diplôme pour cet établissement (effectif trop faible "
-                    "ou diplôme absent du dispositif)",
+                    RAISON_INSERSUP_SANS_LIGNE,
                     INSERSUP, rattachement="paysage_etablissement",
                 )
         n = self.par_secteur[(ligne.get("diplome"), ligne.get("etablissement"), ligne.get("libelle_diplome"),
@@ -306,7 +339,8 @@ class CalculInsertion:
             effectif = publiee["effectif_sortants"]
             return self.ref.non_disponible(
                 "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement"
-                + (f" ({effectif} sortant{'s' if effectif > 1 else ''}, effectif trop faible)" if effectif is not None else ""),
+                + (f" ({effectif} diplômé{'s' if effectif > 1 else ''} sorti{'s' if effectif > 1 else ''} des études)"
+                   if effectif is not None else ""),
                 INSERSUP, f"promotion {ligne.get('promo')}", "paysage_etablissement",
             )
         valeur = {"dispositif": "InserSup", "promotion": ligne.get("promo"), "regime": "ensemble",
@@ -388,10 +422,10 @@ class CalculInsertion:
         if not any(_a_un_taux(x) for x in sortie):
             ou = "ce lycée" if regime == "voie scolaire" else "ce CFA, en apprentissage"
             return self.ref.non_disponible(
-                f"InserJeunes ne diffuse aucun taux pour ce BTS dans {ou} (effectif trop faible)" if not predecesseur
+                f"InserJeunes ne diffuse aucun taux pour ce BTS dans {ou}" if not predecesseur
                 else f"InserJeunes ne publie pas encore ce BTS (première session en {pred['premiere_session']}), et ne "
                      f"diffuse aucun taux pour le {pred['nom']}, son prédécesseur"
-                     f"{', de la même option' if pred['option'] else ''} dans {ou} (effectif trop faible)",
+                     f"{', de la même option' if pred['option'] else ''} dans {ou}",
                 *self._source(regime), INSERJEUNES_ANNEE, rattachement,
             )
         valeur = {"dispositif": "InserJeunes", "promotion": INSERJEUNES_ANNEE, "regime": regime, "lignes": sortie}
@@ -406,8 +440,7 @@ class CalculInsertion:
         lignes = self.inserjeunes.get(cle, [])
         if not lignes:
             return self.ref.non_disponible(
-                "InserJeunes ne publie pas ce BTS pour ce lycée (effectif trop faible ou lycée hors "
-                "dispositif)",
+                RAISON_INSERJEUNES_SANS_LIGNE,
                 INSERJEUNES, INSERJEUNES_ANNEE, "uai_specialite",
             )
         return self._publiees(lignes, "uai_specialite")
@@ -429,7 +462,7 @@ class CalculInsertion:
         if not lignes:
             return self.ref.non_disponible(
                 "InserJeunes publie ce CFA en apprentissage, mais pas ce BTS" if uai in self.cfa_uai
-                else "InserJeunes n'a aucune ligne d'apprentissage sous l'identifiant (UAI) de cet établissement",
+                else "InserJeunes ne publie aucun chiffre d'apprentissage pour cet établissement",
                 INSERJEUNES_CFA, INSERJEUNES_ANNEE, RATTACHEMENT_CFA,
             )
         return self._publiees(lignes, RATTACHEMENT_CFA, regime="apprentissage")
@@ -440,17 +473,25 @@ class CalculInsertion:
             if fili == "BTS":
                 return self._cfa(fiche)
             return self.ref.non_disponible(
-                "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés "
+                "l'insertion des formations en apprentissage n'est pas dans les données ouvertes utilisées "
                 "(InserJeunes lycée ne couvre que la voie scolaire)"
             )
         if fili in SANS_SOURCE:
             return self.ref.non_disponible(SANS_SOURCE[fili])
         if fili == "Autre formation" and fiche.get("domaine") == "sante":
-            return self.ref.non_disponible(SANS_SOURCE["IFSI"])
+            # M15c de la relecture de la prod : 6 « Formation Bac+6 » vétérinaires et 9 FCIL de secrétariat médical ou de
+            # parapharmacie (mesure du 18/11 sur 0cf2d76283bc) recevaient la raison des formations paramédicales, qu'elles
+            # ne sont pas. Les diplômes paramédicaux de la même famille (185 : D.E, certificat de capacité, DTS) la gardent :
+            # ils se reconnaissent par la règle de type « diplome_sante » de types_etape_c.csv, lue, pas recopiée (une
+            # première version les avait emportés, vu sur le corpus de la base de contrôle du 18/11 : 200 au lieu de 15).
+            if est_paramedical(fiche.get("type_formation")) and _sabotage() != "paramedical_ignore":
+                return self.ref.non_disponible(SANS_SOURCE["IFSI"])
+            return self.ref.non_disponible(RAISON_SANTE_HORS_PARAMEDICAL)
         if fili == "BTS":
             return self._inserjeunes(fiche)
         if fili in TYPES_INSERSUP:
             return self._insersup(fiche)
-        return self.ref.non_disponible(
-            "aucune source d'insertion par formation rattachée pour ce type de formation"
-        )
+        # Contre-relecture du 19/11 (13 sorties sur 76) : « aucune source d'insertion par formation rattachée pour ce
+        # type de formation » était faux tel qu'écrit, des fiches du même type en ont une (couche 1 V3b). On dit ce qui
+        # est vrai de CETTE formation (texte de Jarvis, 19/11). Mesure du 19/11 sur bf5d8e0da77a : 1 793 fiches.
+        return self.ref.non_disponible(RAISON_SANS_STATISTIQUE)

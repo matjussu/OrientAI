@@ -64,7 +64,7 @@ EXPOSES = ("exact_code", "valide")
 # et T-FIL-RAISON-MASTER refuse une base où elle reste. Causes mesurées le 12/10 sur les 27 masters qui la portaient
 # (docs/couverture/insertion/mesures/masters_sans_ligne_68ab218c61f8.json) : 23 mention absente pour l'établissement,
 # 4 établissement absent ; témoin, les 453 masters qui ont une ligne trouvent tous leur clé.
-RAISON_MASTER_B1 = "insertion des masters non collectée (l'étape B-1 couvre le post-bac)"
+RAISON_MASTER_B1 = "insertion des masters non renseignée"
 RAISONS_MASTER = {
     "sans_paysage": "MonMaster ne donne pas l'identifiant Paysage de cet établissement : aucun rapprochement possible "
                     "avec InserSup",

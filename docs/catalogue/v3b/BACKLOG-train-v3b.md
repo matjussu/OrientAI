@@ -1,0 +1,77 @@
+# Backlog du train V3b (écoles privées, couche 1, avec la PR B), par gravité
+
+État au 19/11/2026, tête `feat/v3b-couche1-c3`. Le détail de chaque entrée (mesure, sortie, citation) est dans
+`docs/couverture/BACKLOG.md` sous le même numéro. « Élevée » : peut faire lire à l'élève un chiffre ou un fait faux, ou
+aveugler un témoin de prod. « Moyenne » : lisibilité, confiance, donnée incomplète. « Basse » : forme. Les numéros B540 à
+B547 sont ceux de Claudette 1 (PR B).
+
+## Élevée
+
+| # | Sujet | D'où |
+|---|---|---|
+| B589 | La couche 1 n'est pas mobilisée par une question générale : `chercher_connaissance` ne renvoie pas vers les fiches d'école et de concours (Q01, Q07, Q08, Q09 du banc « après » ; Q07 : « je n'ai pas de fiche vérifiée sur Passerelle, Tremplin » alors qu'elles existent) | banc « après » |
+| B570 | Même diplôme, deux écoles, deux prix (11 000 et 12 000) | contre-relecture, S-07 |
+| B571 | Fiche titrée HEC, diplôme délivré par Polytechnique | contre-relecture, S-32 |
+| B572 | Bachelor d'école privée sans prix, ni durée, ni valeur (« Formation Bac + 3 ») | contre-relecture, N-04 |
+| B573 | Fiche de concours : liste coupée, « (1072 places, total écrit de la ligne…) » sans dire que c'est emlyon ; « 5 994 places au total » (somme de la fiche, pas un total publié) | contre-relecture F-27, banc Q05 |
+| B588 | Modules hors de `src/v2` qui décident de ce que l'élève lit, hors de l'empreinte (`format_d`, `base_c.outils`, `URGENT_RESPONSE`, `graphe_metiers`, `graphe_debouches`, `grille_d`, `battery.numbers`) ; en prod depuis toujours | mesure du 19/11, avec Claudette 1 après le train |
+| B510 | « par an » restreint à certaines années rendu comme coût annuel : 4 fiches hors couche 1 (SKEMA x3, ESIEA) | mesure du 19/11 |
+| B542 | Insertion d'un BUT ou d'une licence de composante (IUT) non rattachée à son université | PR B |
+| B543 | Lignes d'insertion jumelles aux chiffres différents (InserJeunes, deux codes) | PR B |
+
+## Moyenne
+
+| # | Sujet |
+|---|---|
+| B590 | Mots du modèle que rien ne retire : « reconnu par l'État » repris de la question (Q02), tirets longs du modèle (Q04, Q07, Q08, Q09) |
+| B591 | Faux voisin du bloc des écoles par l'expansion d'un sigle de diplôme national : « DCG » rend HEC « diplôme en comptabilité et gestion financière » dans le bloc des écoles (suite du 20/11) |
+| B574 | Cases « Internationaux », « Formation continue »… rangées sous « concours propre de l'école » (566 cases, 181 fiches ; l'en-tête du document dit « Admissions sur titres (concours propre) ») : à trancher |
+| B575 | Emploi « tous campus confondus » à côté de places sans campus |
+| B576 | Insertion absente d'un bachelor expliquée par InserJeunes lycée |
+| B577 | Pourcentages sur une poignée de candidats ; 6 classés pour au moins 7 admis |
+| B578 | « Autre situation » entre 40 et 50 % sans avertissement : seuil à trancher par Matteo |
+| B579 | Jargon et identifiants restants (sha256, fiches en base, XML du, relevé du, dans ma base, « (relecture de la prod, M5) ») |
+| B580 | Fiche FCIL vide |
+| B581 | Homonymes sans mention ; licence portée par une marque sans prix |
+| B530 | Mots d'élève absents de toute source (stylisme, styliste, écoresponsable) : table relue à proposer |
+| B535 | Bloc des écoles limité aux recherches sans filtre de type |
+| B537 | `metiers` ne relie pas les fiches d'école |
+| B516, B520, B534 | Diplômes indiscernables, visés sans RNCP lisible, lignes non départagées des tables |
+| B518 | Suite d'une prépa ECG vers les écoles de commerce : avec le lot « après prépa » |
+| B545, B546, B544, B541 | Places « autres publics », 68 liens métier à relire, CS agricoles, CS typés titre pro (PR B) |
+| B547 | InserJeunes en trois parts : train du catalogue 2027 |
+| B532, B522 | Vœux du catalogue 2026 absents de la base (464), dont les écoles de cuisine |
+
+## Basse
+
+| # | Sujet |
+|---|---|
+| B582 | Ordre et mots des chiffres d'insertion (national avant la formation, « mention » pour un BUT…) |
+| B583 | Prix des listes sans total ni durée |
+| B584 | Coquilles et casse (« Businessà », « 1200 », « Concours Propre », « de Université ») |
+| B526 | Groupe NSF 242 affiché en « ingenieur » |
+| B529 | Un test rouge sur une base locale ancienne |
+
+## Interne (rien de vu par l'élève)
+
+| # | Sujet |
+|---|---|
+| B586 | Séparateur de milliers appliqué à une phrase entière dans les corpus du v1 (`build_dares_corpus.py:235`, libellé libre) |
+| B587 | 112 fiches portent en base la raison générique d'insertion à côté du devenir de leur école (masquée au rendu) |
+| B540 | Description des types recopiée trois fois dans le catalogue (coût) |
+
+## En attente d'une décision ou d'une source
+
+| # | Sujet |
+|---|---|
+| B531 | Épreuves et dates des concours communs : après l'avis de l'avocat |
+| B533 | Couche 2, titres RNCP des écoles : à cadrer avec Matteo |
+| B500 à B508 | Faits de source du cadrage (grade, visas, RNCP échus, certificateur, INF, admission, CTI, coûts, places) |
+
+## Traité pendant le train
+
+- B585 : rendu des fiches d'école déplacé dans `src/v2`, sous l'empreinte (04040c59, témoin d'un caractère).
+- B509, B511, B512, B513, B517, B521, B536 : traités par la couche 1 (C2 à C5) et la PR du front ; à revérifier dans
+  `docs/couverture/BACKLOG.md` avant de les clore.
+- B515, B523 : tranchés par Matteo (15698, 15724).
+- B527, B528 : faits (dossiers de relecture sans coupe, extracteur des places corrigé).

@@ -1,0 +1,3942 @@
+{
+ "fiches": [
+  {
+   "cle": "AF.56649|0101117K",
+   "fiche": "psup:29429",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 83,
+   "distance_adresse_m": 80,
+   "onisep_vs_adresse_m": 3,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "217 avenue Pierre Brossolette, 10000 Troyes",
+   "catalogue_commune": "Troyes",
+   "catalogue_nom": "Y SCHOOLS - EST - Ecole Supérieure de Tourisme de Troyes (10)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.84300|0922973G",
+   "fiche": "psup:26109",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 14,
+   "distance_adresse_m": 28,
+   "onisep_vs_adresse_m": 24,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.82
+   },
+   "onisep": "30-32 rue Henri Barbusse, 92110 Clichy",
+   "catalogue_commune": "Clichy",
+   "catalogue_nom": "EM Normandie - Programme Grande Ecole - Campus de Paris-Clichy  (92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (l'admission post bac du programme grande école de l'EM Normandie est proposée uniquement sur les campus de Caen et Paris)"
+  },
+  {
+   "cle": "AF.124768|0755839P",
+   "fiche": "psup:43244",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 13,
+   "distance_adresse_m": 15,
+   "onisep_vs_adresse_m": 14,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "40 avenue des Terroirs de France, Campus de Paris, 75012 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "KEDGE Business School - International BBA - Campus de Paris ( Paris 12e Arrondissement) (75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.52748|0333326L",
+   "fiche": "psup:26295",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 112,
+   "distance_adresse_m": 24,
+   "onisep_vs_adresse_m": 95,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.8
+   },
+   "onisep": "680 cours de la Libération, Domaine de Raba, 33405 Talence",
+   "catalogue_commune": "Talence",
+   "catalogue_nom": "KEDGE Business School - EBP International - Campus de Bordeaux-Talence  (33)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.79713|0333363B",
+   "fiche": "psup:26008",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 94,
+   "distance_adresse_m": 69,
+   "onisep_vs_adresse_m": 27,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.7
+   },
+   "onisep": "5 place d'Armes, CS 11030, 33081 Bordeaux",
+   "catalogue_commune": "Bordeaux",
+   "catalogue_nom": "ESSCA School of Management - Bordeaux (33)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.126558|0755237K",
+   "fiche": "psup_app:53517",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 86,
+   "distance_adresse_m": 29,
+   "onisep_vs_adresse_m": 87,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.72
+   },
+   "onisep": "28-32 rue Amiral Mouchez, 75014 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "PPA Business School - Réseau des grandes école spécialisées (Paris 14e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.6680|0694594U",
+   "fiche": "psup:47830",
+   "classe": "meme_commune",
+   "distance_onisep_m": 3058,
+   "distance_adresse_m": 1840,
+   "onisep_vs_adresse_m": 3580,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "11 chemin du Petit Bois, 69130 Ecully",
+   "catalogue_commune": "Écully",
+   "catalogue_nom": "Ecole supérieure de commerce privée EKLYA School of Business Lyon - Ecully - CFA IFIR   (69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.101226|0100744E",
+   "fiche": "psup:26204",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 61,
+   "distance_adresse_m": 59,
+   "onisep_vs_adresse_m": 2,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.75
+   },
+   "onisep": "13 boulevard Henri Barbusse, BP 40074, 10901 Troyes",
+   "catalogue_commune": "Troyes",
+   "catalogue_nom": "Ecole Supérieure de Design de Troyes (10)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.20551|0060656F",
+   "fiche": "psup:26131",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 24,
+   "distance_adresse_m": 64,
+   "onisep_vs_adresse_m": 86,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.71
+   },
+   "onisep": "60 rue Dostoïevski, CS 30085, 06902 Valbonne",
+   "catalogue_commune": "Valbonne",
+   "catalogue_nom": "SKEMA Business School - Global BBA - Campus de Sophia Antipolis (Valbonne - 06)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.73685|0820822Y",
+   "fiche": "psup:23583",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 55,
+   "distance_adresse_m": 74,
+   "onisep_vs_adresse_m": 20,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.75
+   },
+   "onisep": "61 avenue Gambetta, BP 527, 82065 Montauban",
+   "catalogue_commune": "Montauban",
+   "catalogue_nom": "EGC de Montauban (82)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94159|0011402U",
+   "fiche": "psup:12051",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 100,
+   "distance_adresse_m": 60,
+   "onisep_vs_adresse_m": 70,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "80 rue Henri de Boissieu, BP 48, 01000 Bourg-en-Bresse",
+   "catalogue_commune": "Bourg-en-Bresse",
+   "catalogue_nom": "EGC de l'Ain Bourg-en-Bresse (01)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.60603|0490076S",
+   "fiche": "psup:26145",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 89,
+   "distance_adresse_m": null,
+   "onisep_vs_adresse_m": null,
+   "geocodage": null,
+   "onisep": "1 rue Joseph Lakanal, BP 40348, 49003 Angers",
+   "catalogue_commune": "Angers",
+   "catalogue_nom": "ESSCA School of Management (Angers - 49)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.101714|0922663V",
+   "fiche": "psup:31742",
+   "classe": "moins_1km",
+   "distance_onisep_m": 451,
+   "distance_adresse_m": 779,
+   "onisep_vs_adresse_m": 328,
+   "geocodage": {
+    "type": "street",
+    "score": 0.6
+   },
+   "onisep": "1 parvis de la Défense, Socle de la Grande Arche, 92800 Puteaux",
+   "catalogue_commune": "Nanterre",
+   "catalogue_nom": "IESEG School of Management - Paris La Défense (Nanterre - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.60084|0340137P",
+   "fiche": "psup:26096",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 59,
+   "distance_adresse_m": 5002,
+   "onisep_vs_adresse_m": 5046,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.54
+   },
+   "onisep": "2300 avenue des Moulins, 34185 Montpellier",
+   "catalogue_commune": "Montpellier",
+   "catalogue_nom": "MBS (Montpellier - 34)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.79555|0912255G",
+   "fiche": "psup:23476",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 28,
+   "distance_adresse_m": 73,
+   "onisep_vs_adresse_m": 58,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.78
+   },
+   "onisep": "9 rue Charles Fourier, 91011 Evry-Courcouronnes",
+   "catalogue_commune": "Évry-Courcouronnes",
+   "catalogue_nom": "Institut Mines-Télécom Business School (Evry-Courcouronnes - 91)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.1619|0800080C",
+   "fiche": "psup:16784",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 121,
+   "distance_adresse_m": 8,
+   "onisep_vs_adresse_m": 129,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.74
+   },
+   "onisep": "18 place Saint-Michel, CS 53802, 80038 Amiens",
+   "catalogue_commune": "Amiens",
+   "catalogue_nom": "ESC Amiens - Bachelor Gestion et Marketing (80)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.145223|0190805X",
+   "fiche": "psup:12052",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 66,
+   "distance_adresse_m": 16,
+   "onisep_vs_adresse_m": 58,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.81
+   },
+   "onisep": "25 avenue Édouard Herriot, CS 60247, 19109 Brive-la-Gaillarde",
+   "catalogue_commune": "Brive-la-Gaillarde",
+   "catalogue_nom": "EGC de Brive (Brive-la-Gaillarde - 19)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.142573|0693178E",
+   "fiche": "psup:26202",
+   "classe": "pres_adresse",
+   "distance_onisep_m": 1226,
+   "distance_adresse_m": 21,
+   "onisep_vs_adresse_m": 1210,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "1 rue Félix Rollet, 69003 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "ECOLE EMILE COHL (Lyon 3e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.143219|0134564R",
+   "fiche": "psup:47615",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 16,
+   "distance_adresse_m": 11,
+   "onisep_vs_adresse_m": 12,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.86
+   },
+   "onisep": "45 boulevard Marcelin Berthelot, 13200 Arles",
+   "catalogue_commune": "Arles",
+   "catalogue_nom": "EGC Arles (13)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.142602|9710901C",
+   "fiche": "psup:47629",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 103,
+   "distance_adresse_m": 4427,
+   "onisep_vs_adresse_m": 4331,
+   "geocodage": {
+    "type": "street",
+    "score": 0.44
+   },
+   "onisep": "Caribbean Business Center, ZCI Pointe Jarry, 97122 Baie-Mahault",
+   "catalogue_commune": "Baie-Mahault",
+   "catalogue_nom": "EGC Guadeloupe (Baie-Mahault - 971)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.127971|0694426L",
+   "fiche": "psup:40123",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 23,
+   "distance_adresse_m": 30,
+   "onisep_vs_adresse_m": 7,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "23 rue Paul Montrochet, 69002 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "Strate Ecole de design - Lyon (Lyon 2e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94399|0750252S",
+   "fiche": "psup:32210",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 12,
+   "distance_adresse_m": 13,
+   "onisep_vs_adresse_m": 1,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "22 boulevard du Fort de Vaux, 75848 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISC Paris (Paris 17e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94399|0750252S",
+   "fiche": "psup:51916",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 12,
+   "distance_adresse_m": 13,
+   "onisep_vs_adresse_m": 1,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "22 boulevard du Fort de Vaux, 75848 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISC Paris (Paris 17e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94399|0750252S",
+   "fiche": "psup:51917",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 12,
+   "distance_adresse_m": 13,
+   "onisep_vs_adresse_m": 1,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "22 boulevard du Fort de Vaux, 75848 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISC Paris (Paris 17e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.102218|0756417T",
+   "fiche": "psup:44218",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 20,
+   "distance_adresse_m": 21,
+   "onisep_vs_adresse_m": 1,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "9 rue d'Athènes, 75009 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "RENNES SCHOOL OF BUSINESS - Campus de Paris (Paris  9e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.92499|0261251U",
+   "fiche": "psup:12065",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 160,
+   "distance_adresse_m": 164,
+   "onisep_vs_adresse_m": 8,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.75
+   },
+   "onisep": "52-74 rue Barthélémy de Laffemas, BP 1023, 26010 Valence",
+   "catalogue_commune": "Valence",
+   "catalogue_nom": "EGC de Valence (26)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.147128|0411111K",
+   "fiche": "psup:53620",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 15,
+   "distance_adresse_m": 15,
+   "onisep_vs_adresse_m": 28,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "6 rue Anne de Bretagne, CCI campus centre, 41000 Blois",
+   "catalogue_commune": "Blois",
+   "catalogue_nom": "EGC Blois (41)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.119220|0932857A",
+   "fiche": "psup:39669",
+   "classe": "moins_1km",
+   "distance_onisep_m": 510,
+   "distance_adresse_m": 511,
+   "onisep_vs_adresse_m": 2,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "122 boulevard Victor Hugo, 93400 Saint-Ouen-sur-Seine",
+   "catalogue_commune": "Clichy",
+   "catalogue_nom": "Audencia - Campus Paris (Saint-Ouen-sur-Seine - 93)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.101679|0922369A",
+   "fiche": "psup:50681",
+   "classe": "autre_commune",
+   "distance_onisep_m": 1062,
+   "distance_adresse_m": 1072,
+   "onisep_vs_adresse_m": 11,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.77
+   },
+   "onisep": "12 avenue Léonard de Vinci, 92916 Courbevoie",
+   "catalogue_commune": "Nanterre",
+   "catalogue_nom": "EMLV - École de Management Léonard De Vinci (Nanterre - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.101679|0922369A",
+   "fiche": "psup:50684",
+   "classe": "autre_commune",
+   "distance_onisep_m": 1062,
+   "distance_adresse_m": 1072,
+   "onisep_vs_adresse_m": 11,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.77
+   },
+   "onisep": "12 avenue Léonard de Vinci, 92916 Courbevoie",
+   "catalogue_commune": "Nanterre",
+   "catalogue_nom": "EMLV - École de Management Léonard De Vinci (Nanterre - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.102190|0371790V",
+   "fiche": "psup:31891",
+   "classe": "meme_commune",
+   "distance_onisep_m": 1635,
+   "distance_adresse_m": 1663,
+   "onisep_vs_adresse_m": 33,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "47 avenue Édouard Michelin, 37200 Tours",
+   "catalogue_commune": "Tours",
+   "catalogue_nom": "Excelia Hotel and Tourism School - campus de Tours (37)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.23860|0753620C",
+   "fiche": "psup:26048",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 2,
+   "onisep_vs_adresse_m": 10,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "8 rue de Lota, 75116 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISG Paris (Paris 16e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.23860|0753620C",
+   "fiche": "psup:35527",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 2,
+   "onisep_vs_adresse_m": 10,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "8 rue de Lota, 75116 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISG Paris (Paris 16e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.23860|0753620C",
+   "fiche": "psup:44417",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 2,
+   "onisep_vs_adresse_m": 10,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "8 rue de Lota, 75116 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISG Paris (Paris 16e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.23860|0753620C",
+   "fiche": "psup:48394",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 2,
+   "onisep_vs_adresse_m": 10,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "8 rue de Lota, 75116 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISG Paris (Paris 16e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.4601|0312839T",
+   "fiche": "psup:445",
+   "classe": "pres_adresse",
+   "distance_onisep_m": 5990,
+   "distance_adresse_m": 124,
+   "onisep_vs_adresse_m": 6109,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "11 rue de la Tuilerie, 31130 Balma",
+   "catalogue_commune": "Balma",
+   "catalogue_nom": "IDRAC Business School - Campus de TOULOUSE (Balma - 31)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.3595|0922846U",
+   "fiche": "psup:31161",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 167,
+   "distance_adresse_m": 129,
+   "onisep_vs_adresse_m": 171,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "76 route de la demi-lune, La Nef des collines de l'Arches - Immeuble Etoile, 92800 Puteaux",
+   "catalogue_commune": "Puteaux",
+   "catalogue_nom": "ICN Business School (Puteaux - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.134128|0590346F",
+   "fiche": "psup:45549",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 137,
+   "distance_adresse_m": 140,
+   "onisep_vs_adresse_m": 32,
+   "geocodage": {
+    "type": "street",
+    "score": 0.97
+   },
+   "onisep": "Avenue Willy Brandt, 59777 Lille",
+   "catalogue_commune": "Lille",
+   "catalogue_nom": "SKEMA Business School - Campus de Lille / Centrale Lille Institut/ITEEM (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.66128|0922663V",
+   "fiche": "psup:26011",
+   "classe": "moins_1km",
+   "distance_onisep_m": 451,
+   "distance_adresse_m": 779,
+   "onisep_vs_adresse_m": 328,
+   "geocodage": {
+    "type": "street",
+    "score": 0.6
+   },
+   "onisep": "1 parvis de la Défense, Socle de la Grande Arche, 92800 Puteaux",
+   "catalogue_commune": "Nanterre",
+   "catalogue_nom": "IESEG School of Management - Paris La Défense (Nanterre - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.50377|0721513D",
+   "fiche": "psup:30796",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 284,
+   "distance_adresse_m": 242,
+   "onisep_vs_adresse_m": 292,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.83
+   },
+   "onisep": "185 bis rue Henri Champion, 72100 Le Mans",
+   "catalogue_commune": "Le Mans",
+   "catalogue_nom": "EGC Le Mans (72)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.143823|0753111Z",
+   "fiche": "psup:49582",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 61,
+   "onisep_vs_adresse_m": 54,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "16 rue Claude Bernard, 75005 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "PSB Paris School of Business (Paris  5e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.133021|0942524H",
+   "fiche": "psup:47995",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 18,
+   "distance_adresse_m": 36,
+   "onisep_vs_adresse_m": 54,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "57 avenue du président Wilson, 94230 Cachan",
+   "catalogue_commune": "Cachan",
+   "catalogue_nom": "Excelia Hotel and Tourism School - campus de Paris-Cachan (94)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.75626|0951266K",
+   "fiche": "psup:26156",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 61,
+   "distance_adresse_m": 15,
+   "onisep_vs_adresse_m": 69,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.74
+   },
+   "onisep": "3 avenue Bernard Hirsch, CS 50105, 95021 Cergy",
+   "catalogue_commune": "Cergy",
+   "catalogue_nom": "ESSEC Business School  - Global BBA - track francophone - Campus de Paris-Cergy (95)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.75626|0951266K",
+   "fiche": "psup:26157",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 61,
+   "distance_adresse_m": 15,
+   "onisep_vs_adresse_m": 69,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.74
+   },
+   "onisep": "3 avenue Bernard Hirsch, CS 50105, 95021 Cergy",
+   "catalogue_commune": "Cergy",
+   "catalogue_nom": "ESSEC Business School - Global BBA - track anglophone - Campus de Paris-Cergy  (95)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.146395|0753636V",
+   "fiche": "psup:53057",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 17,
+   "distance_adresse_m": 12,
+   "onisep_vs_adresse_m": 6,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "9 avenue Pierre de Coubertin, 75013 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "European Business School Paris (Paris 13e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.48689|0760168V",
+   "fiche": "psup:256",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 35,
+   "distance_adresse_m": 17,
+   "onisep_vs_adresse_m": 46,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "20 quai Frissard, 76600 Le Havre",
+   "catalogue_commune": "Le Havre",
+   "catalogue_nom": "EM Normandie - Bachelor en Management - Campus Le Havre (76)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.87690|0922973G",
+   "fiche": "psup:47489",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 14,
+   "distance_adresse_m": 28,
+   "onisep_vs_adresse_m": 24,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.82
+   },
+   "onisep": "30-32 rue Henri Barbusse, 92110 Clichy",
+   "catalogue_commune": "Clichy",
+   "catalogue_nom": "EM Normandie - Bachelor en Management - Campus de Paris-Clichy (92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (en 1re et 2e années)"
+  },
+  {
+   "cle": "AF.123660|0352252H",
+   "fiche": "psup:44603",
+   "classe": "moins_1km",
+   "distance_onisep_m": 428,
+   "distance_adresse_m": 416,
+   "onisep_vs_adresse_m": 22,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "1 rue Xavier Grall, 35700 Rennes",
+   "catalogue_commune": "Rennes",
+   "catalogue_nom": "ESRA - Rennes (35)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.42105|0752790A",
+   "fiche": "psup:45843",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 300,
+   "distance_adresse_m": 15,
+   "onisep_vs_adresse_m": 295,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "15 rue de Cambrai, 75019 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "Ecole supérieure libre des sciences commerciales appliquées (Paris 19e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.146330|0031149H",
+   "fiche": "psup:51381",
+   "classe": "meme_commune",
+   "distance_onisep_m": 1403,
+   "distance_adresse_m": 1353,
+   "onisep_vs_adresse_m": 58,
+   "geocodage": {
+    "type": "street",
+    "score": 0.8
+   },
+   "onisep": "31 quai Louis Blanc, 03100 Montluçon",
+   "catalogue_commune": "Montluçon",
+   "catalogue_nom": "EGC Montluçon (03)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.40459|0061690E",
+   "fiche": "psup:26439",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 23,
+   "distance_adresse_m": 14,
+   "onisep_vs_adresse_m": 10,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "9 quai des deux Emmanuel, 06300 Nice",
+   "catalogue_commune": "Nice",
+   "catalogue_nom": "ESRA - Nice (06)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.58412|0593202K",
+   "fiche": "psup:26010",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 18,
+   "distance_adresse_m": 13,
+   "onisep_vs_adresse_m": 21,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.77
+   },
+   "onisep": "3 rue de la Digue, 59000 Lille",
+   "catalogue_commune": "Lille",
+   "catalogue_nom": "IESEG School of Management - Lille (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.115831|0750252S",
+   "fiche": "psup:48278",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 12,
+   "distance_adresse_m": 13,
+   "onisep_vs_adresse_m": 1,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "22 boulevard du Fort de Vaux, 75848 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISC Paris (Paris 17e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.64121|0693180G",
+   "fiche": "psup:31691",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 28,
+   "distance_adresse_m": 14,
+   "onisep_vs_adresse_m": 31,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.73
+   },
+   "onisep": "47 rue Sergent Berthet, 69009 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "IDRAC Business School - Campus de Lyon (Lyon 9e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.64119|0061770S",
+   "fiche": "psup:39081",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 36,
+   "distance_adresse_m": 53,
+   "onisep_vs_adresse_m": 31,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.81
+   },
+   "onisep": "393 promenade des Anglais, BP 3116, 06202 Nice",
+   "catalogue_commune": "Nice",
+   "catalogue_nom": "EDHEC Nice (06)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.64119|0061770S",
+   "fiche": "psup:39082",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 36,
+   "distance_adresse_m": 53,
+   "onisep_vs_adresse_m": 31,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.81
+   },
+   "onisep": "393 promenade des Anglais, BP 3116, 06202 Nice",
+   "catalogue_commune": "Nice",
+   "catalogue_nom": "EDHEC Nice (06)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.64119|0061770S",
+   "fiche": "psup:43192",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 36,
+   "distance_adresse_m": 53,
+   "onisep_vs_adresse_m": 31,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.81
+   },
+   "onisep": "393 promenade des Anglais, BP 3116, 06202 Nice",
+   "catalogue_commune": "Nice",
+   "catalogue_nom": "EDHEC Nice (06)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.133444|0951266K",
+   "fiche": "psup:40511",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 93,
+   "distance_adresse_m": 42,
+   "onisep_vs_adresse_m": 69,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.74
+   },
+   "onisep": "3 avenue Bernard Hirsch, CS 50105, 95021 Cergy",
+   "catalogue_commune": "Cergy",
+   "catalogue_nom": "ESSEC Business school / CentraleSupélec (Cergy - 95)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.17456|0693178E",
+   "fiche": "psup:39613",
+   "classe": "pres_adresse",
+   "distance_onisep_m": 1226,
+   "distance_adresse_m": 21,
+   "onisep_vs_adresse_m": 1210,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "1 rue Félix Rollet, 69003 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "ECOLE EMILE COHL (Lyon 3e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.67868|0210099U",
+   "fiche": "psup:259",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 12,
+   "distance_adresse_m": 35,
+   "onisep_vs_adresse_m": 41,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "29 rue Sambin, BP 50608, 21006 Dijon",
+   "catalogue_commune": "Dijon",
+   "catalogue_nom": "BSB - Campus de Dijon (21)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.109421|0690197P",
+   "fiche": "psup:26203",
+   "classe": "pres_adresse",
+   "distance_onisep_m": 9131,
+   "distance_adresse_m": 24,
+   "onisep_vs_adresse_m": 9108,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "144 avenue Jean Jaurès, 69007 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "emlyon business school - Global BBA - Campus de Lyon (Lyon 7e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.109421|0690197P",
+   "fiche": "psup:31992",
+   "classe": "pres_adresse",
+   "distance_onisep_m": 9131,
+   "distance_adresse_m": 24,
+   "onisep_vs_adresse_m": 9108,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "144 avenue Jean Jaurès, 69007 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "emlyon business school - Global BBA - Parcours Talents - (Distanciel) (Lyon 7e  Arrondissement - 69)",
+   "entierement_a_distance": true,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.109421|0690197P",
+   "fiche": "psup:31997",
+   "classe": "autre_commune",
+   "distance_onisep_m": 57049,
+   "distance_adresse_m": 48687,
+   "onisep_vs_adresse_m": 9108,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "144 avenue Jean Jaurès, 69007 Lyon",
+   "catalogue_commune": "Saint-Étienne",
+   "catalogue_nom": "emlyon business school - Global BBA - Campus de Lyon (Lyon 7e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.109421|0690197P",
+   "fiche": "psup:39326",
+   "classe": "autre_commune",
+   "distance_onisep_m": 393272,
+   "distance_adresse_m": 392043,
+   "onisep_vs_adresse_m": 9108,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "144 avenue Jean Jaurès, 69007 Lyon",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "emlyon business school - Global BBA - Parcours Talents - (Distanciel) (Lyon 7e  Arrondissement - 69)",
+   "entierement_a_distance": true,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.109421|0690197P",
+   "fiche": "psup:39327",
+   "classe": "autre_commune",
+   "distance_onisep_m": 57049,
+   "distance_adresse_m": 48687,
+   "onisep_vs_adresse_m": 9108,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "144 avenue Jean Jaurès, 69007 Lyon",
+   "catalogue_commune": "Saint-Étienne",
+   "catalogue_nom": "emlyon business school - Global BBA - Parcours Talents - (Distanciel) (Lyon 7e  Arrondissement - 69)",
+   "entierement_a_distance": true,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.101680|0760167U",
+   "fiche": "psup:35461",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 7,
+   "distance_adresse_m": 149,
+   "onisep_vs_adresse_m": 146,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "1 rue du Maréchal Juin, BP 215, 76825 Mont-Saint-Aignan",
+   "catalogue_commune": "Mont-Saint-Aignan",
+   "catalogue_nom": "NEOMA Business School - Campus de Rouen (Mont-Saint-Aignan - 76)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.101680|0760167U",
+   "fiche": "psup:35795",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 7,
+   "distance_adresse_m": 149,
+   "onisep_vs_adresse_m": 146,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "1 rue du Maréchal Juin, BP 215, 76825 Mont-Saint-Aignan",
+   "catalogue_commune": "Mont-Saint-Aignan",
+   "catalogue_nom": "NEOMA Business School - Campus de Rouen (Mont-Saint-Aignan - 76)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.93157|0595953A",
+   "fiche": "psup:39636",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 244,
+   "distance_adresse_m": 149,
+   "onisep_vs_adresse_m": 102,
+   "geocodage": {
+    "type": "street",
+    "score": 0.82
+   },
+   "onisep": "2 rue Peclet, Serre numérique, 59300 Valenciennes",
+   "catalogue_commune": "Anzin",
+   "catalogue_nom": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.93157|0595953A",
+   "fiche": "psup:39646",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 243,
+   "distance_adresse_m": 148,
+   "onisep_vs_adresse_m": 102,
+   "geocodage": {
+    "type": "street",
+    "score": 0.82
+   },
+   "onisep": "2 rue Peclet, Serre numérique, 59300 Valenciennes",
+   "catalogue_commune": "Anzin",
+   "catalogue_nom": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.30500|0851689Z",
+   "fiche": "psup:35510",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 94,
+   "distance_adresse_m": 95,
+   "onisep_vs_adresse_m": 1,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.81
+   },
+   "onisep": "16 rue Olivier de Clisson, 85002 La Roche-sur-Yon",
+   "catalogue_commune": "La Roche-sur-Yon",
+   "catalogue_nom": "Audencia - Campus Vendée (La Roche-sur-Yon - 85)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.92521|0760167U",
+   "fiche": "psup:26126",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 7,
+   "distance_adresse_m": 149,
+   "onisep_vs_adresse_m": 146,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "1 rue du Maréchal Juin, BP 215, 76825 Mont-Saint-Aignan",
+   "catalogue_commune": "Mont-Saint-Aignan",
+   "catalogue_nom": "NEOMA Business School - Global BBA - Voie générale - Campus de Rouen (Mont-Saint-Aignan - 76)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.52779|0542455A",
+   "fiche": "psup:28182",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 97,
+   "distance_adresse_m": 104,
+   "onisep_vs_adresse_m": 14,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.74
+   },
+   "onisep": "86 rue du Sergent Blandan, CS 70148, 54003 Nancy",
+   "catalogue_commune": "Nancy",
+   "catalogue_nom": "ICN BUSINESS SCHOOL (Nancy - 54)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.58470|0061715G",
+   "fiche": "psup:26113",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 11,
+   "distance_adresse_m": 32,
+   "onisep_vs_adresse_m": 43,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "4 boulevard Carabacel, 06000 Nice",
+   "catalogue_commune": "Nice",
+   "catalogue_nom": "IPAG Business School  - Programme Grande Ecole - American Track - Campus de Nice  (06)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.58470|0061715G",
+   "fiche": "psup:26115",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 11,
+   "distance_adresse_m": 32,
+   "onisep_vs_adresse_m": 43,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "4 boulevard Carabacel, 06000 Nice",
+   "catalogue_commune": "Nice",
+   "catalogue_nom": "IPAG Business School - Programme Grande Ecole - Main track - Campus de Nice (06)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.58470|0061715G",
+   "fiche": "psup:26117",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 11,
+   "distance_adresse_m": 32,
+   "onisep_vs_adresse_m": 43,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "4 boulevard Carabacel, 06000 Nice",
+   "catalogue_commune": "Nice",
+   "catalogue_nom": "IPAG Business School - Programme Grande Ecole - Management et Ingénierie (en partenariat avec le Politecnico di Torino)- Campus de Nice (06)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.142938|0932857A",
+   "fiche": "psup:50576",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 2,
+   "distance_adresse_m": 3,
+   "onisep_vs_adresse_m": 2,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "122 boulevard Victor Hugo, 93400 Saint-Ouen-sur-Seine",
+   "catalogue_commune": "Saint-Ouen-sur-Seine",
+   "catalogue_nom": "AUDENCIA - SAINT-OUEN (Saint-Ouen-sur-Seine - 93)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.59367|0061690E",
+   "fiche": "psup:26445",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 23,
+   "distance_adresse_m": 14,
+   "onisep_vs_adresse_m": 10,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "9 quai des deux Emmanuel, 06300 Nice",
+   "catalogue_commune": "Nice",
+   "catalogue_nom": "ESRA - Nice (06)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.55815|0501840D",
+   "fiche": "psup:24260",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 5,
+   "distance_adresse_m": 18,
+   "onisep_vs_adresse_m": 21,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.78
+   },
+   "onisep": "86 rue de l'Exode, BP 396, 50006 Saint-Lô",
+   "catalogue_commune": "Saint-Lô",
+   "catalogue_nom": "EGC Normandie (Saint-Lô - 50)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94351|0371790V",
+   "fiche": "psup:31887",
+   "classe": "meme_commune",
+   "distance_onisep_m": 1635,
+   "distance_adresse_m": 1663,
+   "onisep_vs_adresse_m": 33,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "47 avenue Édouard Michelin, 37200 Tours",
+   "catalogue_commune": "Tours",
+   "catalogue_nom": "Excelia Business School – campus de Tours (37)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.44556|0753111Z",
+   "fiche": "psup:26129",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 61,
+   "onisep_vs_adresse_m": 54,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "16 rue Claude Bernard, 75005 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "PSB - Paris School of Business - Programme Grande Ecole - French Track - Campus de Paris (Paris  5e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.44556|0753111Z",
+   "fiche": "psup:39302",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 61,
+   "onisep_vs_adresse_m": 54,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "16 rue Claude Bernard, 75005 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "PSB - Paris School of Business - Programme Grande Ecole - English Track - Campus de Paris (Paris  5e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.141963|0922818N",
+   "fiche": "psup:47440",
+   "classe": "autre_commune",
+   "distance_onisep_m": 2877,
+   "distance_adresse_m": 2838,
+   "onisep_vs_adresse_m": 383,
+   "geocodage": {
+    "type": "street",
+    "score": 0.6
+   },
+   "onisep": "1 parvis de la Défense, 92800 Puteaux",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "Ascencia Business School - Paris-la-Défense (Puteaux - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.141963|0922818N",
+   "fiche": "psup_app:48139",
+   "classe": "autre_commune",
+   "distance_onisep_m": 2877,
+   "distance_adresse_m": 2838,
+   "onisep_vs_adresse_m": 383,
+   "geocodage": {
+    "type": "street",
+    "score": 0.6
+   },
+   "onisep": "1 parvis de la Défense, 92800 Puteaux",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "Ascencia Business School - Paris-la-Défense (Puteaux - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.121661|0831756H",
+   "fiche": "psup:26165",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 44,
+   "distance_adresse_m": 18,
+   "onisep_vs_adresse_m": 61,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "1 parvis des Écoles, Les Arts décoratifs Maison de la créativité, 83000 Toulon",
+   "catalogue_commune": "Toulon",
+   "catalogue_nom": "Ecole Camondo Méditerranée - Toulon (83)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.124652|0755964A",
+   "fiche": "psup:39940",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 5,
+   "distance_adresse_m": 3,
+   "onisep_vs_adresse_m": 3,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "3 rue Armand Moisant, 75015 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "EGC SUP de V - Paris (Paris 15e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.87732|0171427J",
+   "fiche": "psup:31885",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 29,
+   "distance_adresse_m": 445,
+   "onisep_vs_adresse_m": 467,
+   "geocodage": {
+    "type": "street",
+    "score": 0.68
+   },
+   "onisep": "102 rue de Coureilles, 17024 La Rochelle",
+   "catalogue_commune": "La Rochelle",
+   "catalogue_nom": "Excelia Business School – campus de La Rochelle (17)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.6348|0923088G",
+   "fiche": "psup:48969",
+   "classe": "pres_adresse",
+   "distance_onisep_m": 678,
+   "distance_adresse_m": 7,
+   "onisep_vs_adresse_m": 682,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.62
+   },
+   "onisep": "70 impasse des Damiers, 92400 Courbevoie",
+   "catalogue_commune": "Courbevoie",
+   "catalogue_nom": "Ecole Supérieure de Gestion et Finance (Courbevoie - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.143088|0134164F",
+   "fiche": "psup:26149",
+   "classe": "moins_1km",
+   "distance_onisep_m": 1188,
+   "distance_adresse_m": 496,
+   "onisep_vs_adresse_m": 1604,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "23 avenue Marcel Pagnol, 13090 Aix-en-Provence",
+   "catalogue_commune": "Aix-en-Provence",
+   "catalogue_nom": "ESSCA School of Management - Aix-Marseille (Aix-en-Provence - 13)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.138646|0383471S",
+   "fiche": "psup:49048",
+   "classe": "moins_1km",
+   "distance_onisep_m": 745,
+   "distance_adresse_m": 753,
+   "onisep_vs_adresse_m": 9,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "32 chemin du Vieux Chêne, 38240 Meylan",
+   "catalogue_commune": "Meylan",
+   "catalogue_nom": "éklore-ed – CFA Grenoble – CCI Pau Béarn (Meylan - 38)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.115890|0922973G",
+   "fiche": "psup:47214",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 14,
+   "distance_adresse_m": 28,
+   "onisep_vs_adresse_m": 24,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.82
+   },
+   "onisep": "30-32 rue Henri Barbusse, 92110 Clichy",
+   "catalogue_commune": "Clichy",
+   "catalogue_nom": "EM Normandie - IBBA - Campus de Paris-Clichy (92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.76209|0753324F",
+   "fiche": "psup:26443",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 21,
+   "distance_adresse_m": 5,
+   "onisep_vs_adresse_m": 17,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "135 avenue Félix Faure, 75015 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ESRA - Paris (Paris 15e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.133371|0900362E",
+   "fiche": "psup:48261",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 3,
+   "onisep_vs_adresse_m": 9,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.72
+   },
+   "onisep": "3 rue du Docteur Fréry, 90000 Belfort",
+   "catalogue_commune": "Belfort",
+   "catalogue_nom": "ESTA - École Supérieure des Technologies et des Affaires (Belfort - 90)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.119679|0690197P",
+   "fiche": "psup:45550",
+   "classe": "pres_adresse",
+   "distance_onisep_m": 9217,
+   "distance_adresse_m": 124,
+   "onisep_vs_adresse_m": 9108,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "144 avenue Jean Jaurès, 69007 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "Ecole Centrale Lyon / EMLyon business school (Ecully - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.50274|0694051D",
+   "fiche": "psup:39297",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 4,
+   "distance_adresse_m": 10,
+   "onisep_vs_adresse_m": 14,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "25 rue de l'Université, 69007 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "ESCE - Programme Grande Ecole - Management International - Campus de Lyon (Lyon 7e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.50274|0694051D",
+   "fiche": "psup:39298",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 4,
+   "distance_adresse_m": 10,
+   "onisep_vs_adresse_m": 14,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "25 rue de l'Université, 69007 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "ESCE - Programme Grande Ecole - Sciences Politiques Internationales - Campus de Lyon (Lyon 7e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94394|0752304X",
+   "fiche": "psup:31817",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 12,
+   "distance_adresse_m": 11,
+   "onisep_vs_adresse_m": 1,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "128 quai de Jemmapes, 75010 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISTEC - Ecole Supérieure de Commerce et de Marketing (Paris 10e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94394|0752304X",
+   "fiche": "psup:51618",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 12,
+   "distance_adresse_m": 11,
+   "onisep_vs_adresse_m": 1,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "128 quai de Jemmapes, 75010 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISTEC - Ecole Supérieure de Commerce et de Marketing (Paris 10e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.32386|0510088U",
+   "fiche": "psup:26128",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 14,
+   "distance_adresse_m": 51,
+   "onisep_vs_adresse_m": 57,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "59 rue Pierre Taittinger, BP 302, 51061 Reims",
+   "catalogue_commune": "Reims",
+   "catalogue_nom": "NEOMA Business School - TEMA - Innovation et Digital Management - Campus de Reims (51)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.104456|0673172J",
+   "fiche": "psup:38480",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 82,
+   "distance_adresse_m": 6424,
+   "onisep_vs_adresse_m": 6497,
+   "geocodage": {
+    "type": "street",
+    "score": 0.67
+   },
+   "onisep": "23 rue de la Haye, Immeuble Le Twins, CS 80045, 67013 Strasbourg",
+   "catalogue_commune": "Schiltigheim",
+   "catalogue_nom": "ESSCA School of Management - Strasbourg (Schiltigheim - 67)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.66901|0101059X",
+   "fiche": "psup:28974",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 92,
+   "distance_adresse_m": 8,
+   "onisep_vs_adresse_m": 97,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.81
+   },
+   "onisep": "217 avenue Pierre Brossolette, CS 20710, 10002 Troyes",
+   "catalogue_commune": "Troyes",
+   "catalogue_nom": "South Champagne Business School (Y Schools) - Campus de Troyes (10)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.53505|0753620C",
+   "fiche": "psup:26047",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 2,
+   "onisep_vs_adresse_m": 10,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "8 rue de Lota, 75116 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISG Paris (Paris 16e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.53505|0753620C",
+   "fiche": "psup:35525",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 2,
+   "onisep_vs_adresse_m": 10,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "8 rue de Lota, 75116 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISG Paris (Paris 16e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.53505|0753620C",
+   "fiche": "psup:35526",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 2,
+   "onisep_vs_adresse_m": 10,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "8 rue de Lota, 75116 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISG Paris (Paris 16e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.52854|0134164F",
+   "fiche": "psup:26007",
+   "classe": "moins_1km",
+   "distance_onisep_m": 1188,
+   "distance_adresse_m": 496,
+   "onisep_vs_adresse_m": 1604,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "23 avenue Marcel Pagnol, 13090 Aix-en-Provence",
+   "catalogue_commune": "Aix-en-Provence",
+   "catalogue_nom": "ESSCA School of Management - Aix-Marseille (Aix-en-Provence - 13)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.70182|0891309P",
+   "fiche": "psup:12062",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 53,
+   "distance_adresse_m": 65,
+   "onisep_vs_adresse_m": 16,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "90 rue Victor Guichard, L'Amphi, 89100 Sens",
+   "catalogue_commune": "Sens",
+   "catalogue_nom": "EGC Sens (89)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.2151|0371790V",
+   "fiche": "psup:33724",
+   "classe": "meme_commune",
+   "distance_onisep_m": 1635,
+   "distance_adresse_m": 1663,
+   "onisep_vs_adresse_m": 33,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "47 avenue Édouard Michelin, 37200 Tours",
+   "catalogue_commune": "Tours",
+   "catalogue_nom": "Excelia Business School – campus de Tours  (37)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.116946|0756371T",
+   "fiche": "psup:39147",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 31,
+   "distance_adresse_m": 36,
+   "onisep_vs_adresse_m": 6,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "15 rue Saint-Lambert, 75015 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "Toulouse Business School - Campus de Paris (Paris 15e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (en 1ère et 2e années)"
+  },
+  {
+   "cle": "AF.78881|0754566F",
+   "fiche": "psup:35964",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 19,
+   "distance_adresse_m": 53,
+   "onisep_vs_adresse_m": 64,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "34 quai d'Austerlitz, 75013 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "Institut Francais de la Mode (IFM) (Paris 13e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.116304|0942524H",
+   "fiche": "psup:50523",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 18,
+   "distance_adresse_m": 36,
+   "onisep_vs_adresse_m": 54,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "57 avenue du président Wilson, 94230 Cachan",
+   "catalogue_commune": "Cachan",
+   "catalogue_nom": "Excelia Business School - BBA International - Campus de Paris-Cachan (94)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.42400|0593202K",
+   "fiche": "psup:31741",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 18,
+   "distance_adresse_m": 13,
+   "onisep_vs_adresse_m": 21,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.77
+   },
+   "onisep": "3 rue de la Digue, 59000 Lille",
+   "catalogue_commune": "Lille",
+   "catalogue_nom": "IESEG School of Management - Lille (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.42400|0593202K",
+   "fiche": "psup:50586",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 18,
+   "distance_adresse_m": 13,
+   "onisep_vs_adresse_m": 21,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.77
+   },
+   "onisep": "3 rue de la Digue, 59000 Lille",
+   "catalogue_commune": "Lille",
+   "catalogue_nom": "IESEG School of Management - Lille (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.141978|0783596K",
+   "fiche": "psup:47442",
+   "classe": "meme_commune",
+   "distance_onisep_m": 2588,
+   "distance_adresse_m": 2571,
+   "onisep_vs_adresse_m": 31,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.82
+   },
+   "onisep": "23 place Wicklow, 78180 Montigny-le-Bretonneux",
+   "catalogue_commune": "Montigny-le-Bretonneux",
+   "catalogue_nom": "ASCENCIA Business School- Saint-Quentin-en-Yvelines (Montigny-le-Bretonneux - 78)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.141978|0783596K",
+   "fiche": "psup_app:48140",
+   "classe": "meme_commune",
+   "distance_onisep_m": 2588,
+   "distance_adresse_m": 2571,
+   "onisep_vs_adresse_m": 31,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.82
+   },
+   "onisep": "23 place Wicklow, 78180 Montigny-le-Bretonneux",
+   "catalogue_commune": "Montigny-le-Bretonneux",
+   "catalogue_nom": "ASCENCIA Business School- Saint-Quentin-en-Yvelines (Montigny-le-Bretonneux - 78)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.75539|0922593U",
+   "fiche": "psup:26005",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 40,
+   "distance_adresse_m": 26,
+   "onisep_vs_adresse_m": 15,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.79
+   },
+   "onisep": "55 quai Alphonse le Gallo, 92513 Boulogne-Billancourt",
+   "catalogue_commune": "Boulogne-Billancourt",
+   "catalogue_nom": "ESSCA School of Management - Paris (Boulogne-Billancourt - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.52746|0922007G",
+   "fiche": "psup:26106",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 10,
+   "distance_adresse_m": 20,
+   "onisep_vs_adresse_m": 30,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.74
+   },
+   "onisep": "74-80 rue Roque de Fillol, 92807 Puteaux",
+   "catalogue_commune": "Puteaux",
+   "catalogue_nom": "EDC Paris Business School - Programme Grande Ecole - French track - Campus de Paris-Puteaux (92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.52746|0922007G",
+   "fiche": "psup:31981",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 10,
+   "distance_adresse_m": 20,
+   "onisep_vs_adresse_m": 30,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.74
+   },
+   "onisep": "74-80 rue Roque de Fillol, 92807 Puteaux",
+   "catalogue_commune": "Puteaux",
+   "catalogue_nom": "EDC Paris Business School - Programme Grande Ecole - International track - Campus de Paris-Puteaux (92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.52746|0922007G",
+   "fiche": "psup:31982",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 10,
+   "distance_adresse_m": 20,
+   "onisep_vs_adresse_m": 30,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.74
+   },
+   "onisep": "74-80 rue Roque de Fillol, 92807 Puteaux",
+   "catalogue_commune": "Puteaux",
+   "catalogue_nom": "EDC Paris Business School - Programme Grande Ecole - Luxury Management Track- Campus de Paris-Puteaux (92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.133017|0942524H",
+   "fiche": "psup:47996",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 18,
+   "distance_adresse_m": 36,
+   "onisep_vs_adresse_m": 54,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "57 avenue du président Wilson, 94230 Cachan",
+   "catalogue_commune": "Cachan",
+   "catalogue_nom": "Excelia Business School – campus de Paris-Cachan (94)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.63986|0595953A",
+   "fiche": "psup:44887",
+   "classe": "moins_1km",
+   "distance_onisep_m": 430,
+   "distance_adresse_m": 508,
+   "onisep_vs_adresse_m": 102,
+   "geocodage": {
+    "type": "street",
+    "score": 0.82
+   },
+   "onisep": "2 rue Peclet, Serre numérique, 59300 Valenciennes",
+   "catalogue_commune": "Anzin",
+   "catalogue_nom": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.63986|0595953A",
+   "fiche": "psup:44894",
+   "classe": "moins_1km",
+   "distance_onisep_m": 430,
+   "distance_adresse_m": 508,
+   "onisep_vs_adresse_m": 102,
+   "geocodage": {
+    "type": "street",
+    "score": 0.82
+   },
+   "onisep": "2 rue Peclet, Serre numérique, 59300 Valenciennes",
+   "catalogue_commune": "Anzin",
+   "catalogue_nom": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.63986|0595953A",
+   "fiche": "psup:44896",
+   "classe": "moins_1km",
+   "distance_onisep_m": 430,
+   "distance_adresse_m": 508,
+   "onisep_vs_adresse_m": 102,
+   "geocodage": {
+    "type": "street",
+    "score": 0.82
+   },
+   "onisep": "2 rue Peclet, Serre numérique, 59300 Valenciennes",
+   "catalogue_commune": "Anzin",
+   "catalogue_nom": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.122444|0382778N",
+   "fiche": "psup:31946",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 7,
+   "distance_adresse_m": 17,
+   "onisep_vs_adresse_m": 18,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "12 rue Pierre Sémard, 38000 Grenoble",
+   "catalogue_commune": "Grenoble",
+   "catalogue_nom": "GEM - Alpine Business School - Campus de Grenoble (38)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (en 1re et 2e années à Grenoble ou Lyon)"
+  },
+  {
+   "cle": "AF.122444|0382778N",
+   "fiche": "psup:47821",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 7,
+   "distance_adresse_m": 17,
+   "onisep_vs_adresse_m": 18,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "12 rue Pierre Sémard, 38000 Grenoble",
+   "catalogue_commune": "Grenoble",
+   "catalogue_nom": "GEM - Alpine Business School - Campus de Grenoble (38)",
+   "entierement_a_distance": true,
+   "onisep_modalites": "temps plein, cours en présentiel (en 1re et 2e années à Grenoble ou Lyon)"
+  },
+  {
+   "cle": "AF.94760|0597001P",
+   "fiche": "psup:30793",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 15,
+   "distance_adresse_m": 3,
+   "onisep_vs_adresse_m": 12,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.81
+   },
+   "onisep": "58 rue de l'hôpital militaire, 59000 Lille",
+   "catalogue_commune": "Lille",
+   "catalogue_nom": "EGC Business School Lille - Formation des écoles de commerce et de management Bac + 3 (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.52745|0923009W",
+   "fiche": "psup:39300",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 40,
+   "distance_adresse_m": 27,
+   "onisep_vs_adresse_m": 50,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.83
+   },
+   "onisep": "90-102 esplanade du Général de Gaulle, Coeur Défense II, 92400 Courbevoie",
+   "catalogue_commune": "Courbevoie",
+   "catalogue_nom": "ESCE - Programme Grande Ecole - Management International - Campus de Paris-la Défense (Courbevoie - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.52745|0923009W",
+   "fiche": "psup:39301",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 40,
+   "distance_adresse_m": 27,
+   "onisep_vs_adresse_m": 50,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.83
+   },
+   "onisep": "90-102 esplanade du Général de Gaulle, Coeur Défense II, 92400 Courbevoie",
+   "catalogue_commune": "Courbevoie",
+   "catalogue_nom": "ESCE - Programme Grande Ecole - Sciences Politiques Internationales - Campus de Paris-la Défense (Courbevoie - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.52745|0923009W",
+   "fiche": "psup:51319",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 40,
+   "distance_adresse_m": 27,
+   "onisep_vs_adresse_m": 50,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.83
+   },
+   "onisep": "90-102 esplanade du Général de Gaulle, Coeur Défense II, 92400 Courbevoie",
+   "catalogue_commune": "Courbevoie",
+   "catalogue_nom": "ESCE - Programme Grande Ecole - Management International, IA et DATA - Campus de Paris-la Défense (Courbevoie - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.53528|0754032A",
+   "fiche": "psup:26163",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 12,
+   "distance_adresse_m": 16,
+   "onisep_vs_adresse_m": 4,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "266 boulevard Raspail, 75014 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "Ecole Camondo (Paris 14e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.61082|0693180G",
+   "fiche": "psup:440",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 28,
+   "distance_adresse_m": 14,
+   "onisep_vs_adresse_m": 31,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.73
+   },
+   "onisep": "47 rue Sergent Berthet, 69009 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "Bachelor IDRAC Business School - Campus de Lyon (Lyon 9e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.41104|0673015N",
+   "fiche": "psup:47376",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 49,
+   "distance_adresse_m": 37,
+   "onisep_vs_adresse_m": 14,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.78
+   },
+   "onisep": "61 avenue de la Forêt Noire, 67085 Strasbourg",
+   "catalogue_commune": "Strasbourg",
+   "catalogue_nom": "EM Strasbourg - Programme Grande Ecole - Campus de Strasbourg  (67)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94382|0431058S",
+   "fiche": "psup:51383",
+   "classe": "moins_1km",
+   "distance_onisep_m": 635,
+   "distance_adresse_m": 642,
+   "onisep_vs_adresse_m": 7,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.83
+   },
+   "onisep": "15 bis boulevard Président Bertrand, La fabrique, 43000 Le Puy-en-Velay",
+   "catalogue_commune": "Le Puy-en-Velay",
+   "catalogue_nom": "EGC Le Puy (Le Puy-en-Velay - 43)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.142491|0922846U",
+   "fiche": "psup:52270",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 167,
+   "distance_adresse_m": 129,
+   "onisep_vs_adresse_m": 171,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "76 route de la demi-lune, La Nef des collines de l'Arches - Immeuble Etoile, 92800 Puteaux",
+   "catalogue_commune": "Puteaux",
+   "catalogue_nom": "ICN Business School (Puteaux - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.19729|0352305R",
+   "fiche": "psup:26305",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 187,
+   "distance_adresse_m": 18,
+   "onisep_vs_adresse_m": 176,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.75
+   },
+   "onisep": "2 rue Robert d'Arbrissel, CS 76522, 35065 Rennes",
+   "catalogue_commune": "Rennes",
+   "catalogue_nom": "RENNES SCHOOL OF BUSINESS - Campus de Rennes (35)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.24855|0312012U",
+   "fiche": "psup:26098",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 42,
+   "distance_adresse_m": 78,
+   "onisep_vs_adresse_m": 55,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.81
+   },
+   "onisep": "2 avenue de Mercure, Écoparc 1, 31130 Quint-Fonsegrives",
+   "catalogue_commune": "Quint-Fonsegrives",
+   "catalogue_nom": "TBS Education - Toulouse Business School (Quint-Fonsegrives - 31)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.50159|0673015N",
+   "fiche": "psup:26268",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 49,
+   "distance_adresse_m": 37,
+   "onisep_vs_adresse_m": 14,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.78
+   },
+   "onisep": "61 avenue de la Forêt Noire, 67085 Strasbourg",
+   "catalogue_commune": "Strasbourg",
+   "catalogue_nom": "Ecole management Strasbourg (67)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.32497|0061643D",
+   "fiche": "psup:443",
+   "classe": "pres_adresse",
+   "distance_onisep_m": 2448,
+   "distance_adresse_m": 262,
+   "onisep_vs_adresse_m": 2640,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "10 avenue Thiers, 06000 Nice",
+   "catalogue_commune": "Nice",
+   "catalogue_nom": "Bachelor IDRAC Business School - Campus de Nice (06)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.23754|0753547Y",
+   "fiche": "psup:26206",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 158,
+   "distance_adresse_m": 35,
+   "onisep_vs_adresse_m": 137,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "8 avenue de la Porte de Champerret, 75017 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ESCP Business School (Paris 17e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (en première et deuxième année)"
+  },
+  {
+   "cle": "AF.101666|0922007G",
+   "fiche": "psup:33549",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 10,
+   "distance_adresse_m": 20,
+   "onisep_vs_adresse_m": 30,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.74
+   },
+   "onisep": "74-80 rue Roque de Fillol, 92807 Puteaux",
+   "catalogue_commune": "Puteaux",
+   "catalogue_nom": "EDC Paris Business School (Puteaux - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (temps plein pour la 1ère et 2ème années, et en 3ème année selon les spécialisations)"
+  },
+  {
+   "cle": "AF.101666|0922007G",
+   "fiche": "psup:39130",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 10,
+   "distance_adresse_m": 20,
+   "onisep_vs_adresse_m": 30,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.74
+   },
+   "onisep": "74-80 rue Roque de Fillol, 92807 Puteaux",
+   "catalogue_commune": "Puteaux",
+   "catalogue_nom": "EDC Paris Business School (Puteaux - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (temps plein pour la 1ère et 2ème années, et en 3ème année selon les spécialisations)"
+  },
+  {
+   "cle": "AF.104781|0590346F",
+   "fiche": "psup:31991",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 137,
+   "distance_adresse_m": 140,
+   "onisep_vs_adresse_m": 32,
+   "geocodage": {
+    "type": "street",
+    "score": 0.97
+   },
+   "onisep": "Avenue Willy Brandt, 59777 Lille",
+   "catalogue_commune": "Lille",
+   "catalogue_nom": "SKEMA Business School - Global BBA - Campus de Lille (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94343|0333201A",
+   "fiche": "psup:31688",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 28,
+   "distance_adresse_m": 3,
+   "onisep_vs_adresse_m": 30,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "114 rue Lucien Faure, 33300 Bordeaux",
+   "catalogue_commune": "Bordeaux",
+   "catalogue_nom": "Bachelor IDRAC Business School - Campus de Bordeaux (33)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.15178|0341267T",
+   "fiche": "psup:442",
+   "classe": "moins_1km",
+   "distance_onisep_m": 649,
+   "distance_adresse_m": 512,
+   "onisep_vs_adresse_m": 177,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.81
+   },
+   "onisep": "499 rue de la Croix Verte, Parc Euromédecine, 34090 Montpellier",
+   "catalogue_commune": "Grabels",
+   "catalogue_nom": "IDRAC Business School - Campus de MONTPELLIER (34)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.29662|0691503J",
+   "fiche": "psup:31184",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 70,
+   "distance_adresse_m": 53,
+   "onisep_vs_adresse_m": 55,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.71
+   },
+   "onisep": "10 place des Archives, Campus Saint-Paul, 69288 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "ESDES BUSINESS SCHOOL (Lyon 2e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.29662|0691503J",
+   "fiche": "psup:52353",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 70,
+   "distance_adresse_m": 53,
+   "onisep_vs_adresse_m": 55,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.71
+   },
+   "onisep": "10 place des Archives, Campus Saint-Paul, 69288 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "ESDES BUSINESS SCHOOL (Lyon 2e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.29662|0691503J",
+   "fiche": "psup:52354",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 70,
+   "distance_adresse_m": 53,
+   "onisep_vs_adresse_m": 55,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.71
+   },
+   "onisep": "10 place des Archives, Campus Saint-Paul, 69288 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "ESDES BUSINESS SCHOOL (Lyon 2e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.29662|0691503J",
+   "fiche": "psup:52355",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 70,
+   "distance_adresse_m": 53,
+   "onisep_vs_adresse_m": 55,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.71
+   },
+   "onisep": "10 place des Archives, Campus Saint-Paul, 69288 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "ESDES BUSINESS SCHOOL (Lyon 2e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.29487|0753147N",
+   "fiche": "psup:23905",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 11,
+   "distance_adresse_m": 10,
+   "onisep_vs_adresse_m": 1,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "12 rue Alexandre Parodi, 75010 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ICD International Business School - Campus de Paris (Paris 10e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.29487|0753147N",
+   "fiche": "psup:23906",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 11,
+   "distance_adresse_m": 10,
+   "onisep_vs_adresse_m": 1,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "12 rue Alexandre Parodi, 75010 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ICD International Business School - Campus de Paris (Paris 10e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.29487|0753147N",
+   "fiche": "psup:50672",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 11,
+   "distance_adresse_m": 10,
+   "onisep_vs_adresse_m": 1,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "12 rue Alexandre Parodi, 75010 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ICD International Business School - Campus de Paris (Paris 10e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.73695|0130239P",
+   "fiche": "psup:26296",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 146,
+   "distance_adresse_m": 456,
+   "onisep_vs_adresse_m": 396,
+   "geocodage": {
+    "type": "locality",
+    "score": 0.73
+   },
+   "onisep": "Rue Antoine Bourdelle, Domaine de Luminy, BP 921, 13288 Marseille",
+   "catalogue_commune": "Marseille",
+   "catalogue_nom": "KEDGE Business School - International BBA - Campus de Marseille (Marseille  9e  Arrondissement - 13)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.27138|0650948C",
+   "fiche": "psup:12064",
+   "classe": "moins_1km",
+   "distance_onisep_m": 984,
+   "distance_adresse_m": 962,
+   "onisep_vs_adresse_m": 84,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "78 avenue d'Azereix, Site Purple Campus, 65000 Tarbes",
+   "catalogue_commune": "Tarbes",
+   "catalogue_nom": "EGC Tarbes-Pyrénées (65)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.27254|0382778N",
+   "fiche": "psup:44895",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 7,
+   "distance_adresse_m": 17,
+   "onisep_vs_adresse_m": 18,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "12 rue Pierre Sémard, 38000 Grenoble",
+   "catalogue_commune": "Grenoble",
+   "catalogue_nom": "GEM - International BBA - Campus de Grenoble (38)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.69793|0133925W",
+   "fiche": "psup:43489",
+   "classe": "moins_1km",
+   "distance_onisep_m": 886,
+   "distance_adresse_m": 867,
+   "onisep_vs_adresse_m": 19,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.71
+   },
+   "onisep": "2 rue Yvan Audouard, CS 60004, 13637 Arles",
+   "catalogue_commune": "Arles",
+   "catalogue_nom": "Ecole MOPA (Arles - 13)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.55643|0753324F",
+   "fiche": "psup:26441",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 21,
+   "distance_adresse_m": 5,
+   "onisep_vs_adresse_m": 17,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "135 avenue Félix Faure, 75015 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ESRA - Paris (Paris 15e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.104654|0673172J",
+   "fiche": "psup:38427",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 82,
+   "distance_adresse_m": 6424,
+   "onisep_vs_adresse_m": 6497,
+   "geocodage": {
+    "type": "street",
+    "score": 0.67
+   },
+   "onisep": "23 rue de la Haye, Immeuble Le Twins, CS 80045, 67013 Strasbourg",
+   "catalogue_commune": "Schiltigheim",
+   "catalogue_nom": "ESSCA School of Management - Strasbourg (Schiltigheim - 67)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.35526|9730279R",
+   "fiche": "psup:12047",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 220,
+   "distance_adresse_m": 16,
+   "onisep_vs_adresse_m": 217,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "2 rue de l'industrie, PAE Degrad des Cannes, 97354 Rémire-Montjoly",
+   "catalogue_commune": "Remire-Montjoly",
+   "catalogue_nom": "EGC Guyane (Remire-Montjoly - 973)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.23998|0752792C",
+   "fiche": "psup:26114",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 180,
+   "distance_adresse_m": 149,
+   "onisep_vs_adresse_m": 31,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.81
+   },
+   "onisep": "10-12 rue du Théâtre, 75015 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "IPAG Business School - Programme Grande Ecole - American Track - Campus de Paris (Paris 15e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.23998|0752792C",
+   "fiche": "psup:26116",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 180,
+   "distance_adresse_m": 149,
+   "onisep_vs_adresse_m": 31,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.81
+   },
+   "onisep": "10-12 rue du Théâtre, 75015 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "IPAG Business School - Programme Grande Ecole - Main track - Campus de Paris (Paris 15e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.81374|0490076S",
+   "fiche": "psup:26004",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 89,
+   "distance_adresse_m": null,
+   "onisep_vs_adresse_m": null,
+   "geocodage": null,
+   "onisep": "1 rue Joseph Lakanal, BP 40348, 49003 Angers",
+   "catalogue_commune": "Angers",
+   "catalogue_nom": "ESSCA School of Management (Angers - 49)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.90638|9741101D",
+   "fiche": "psup:12056",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 240,
+   "distance_adresse_m": 53,
+   "onisep_vs_adresse_m": 249,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.81
+   },
+   "onisep": "12 rue Gabriel de Kerveguen, 97495 Saint-Denis",
+   "catalogue_commune": "Saint-Denis",
+   "catalogue_nom": "EGC de la Réunion (Saint-Denis - 974)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.142118|0912283M",
+   "fiche": "psup:47441",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 20,
+   "distance_adresse_m": 15,
+   "onisep_vs_adresse_m": 11,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "98 allée des Champs-Élysées, Ascencia Business school - Evry, 91080 Evry-Courcouronnes",
+   "catalogue_commune": "Évry-Courcouronnes",
+   "catalogue_nom": "ASCENCIA Business School - Evry (Evry-Courcouronnes - 91)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.142118|0912283M",
+   "fiche": "psup_app:48138",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 20,
+   "distance_adresse_m": 15,
+   "onisep_vs_adresse_m": 11,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "98 allée des Champs-Élysées, Ascencia Business school - Evry, 91080 Evry-Courcouronnes",
+   "catalogue_commune": "Évry-Courcouronnes",
+   "catalogue_nom": "ASCENCIA Business School - Evry (Evry-Courcouronnes - 91)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.41283|0752304X",
+   "fiche": "psup:24113",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 12,
+   "distance_adresse_m": 11,
+   "onisep_vs_adresse_m": 1,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "128 quai de Jemmapes, 75010 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ISTEC - Ecole Supérieure de Commerce et de Marketing (Paris 10e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.72504|0442126X",
+   "fiche": "psup:444",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 273,
+   "distance_adresse_m": 2,
+   "onisep_vs_adresse_m": 273,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "16 boulevard Général De Gaulle, 44200 Nantes",
+   "catalogue_commune": "Nantes",
+   "catalogue_nom": "IDRAC Business School - Campus de NANTES (44)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.125697|0601223D",
+   "fiche": "psup:43298",
+   "classe": "meme_commune",
+   "distance_onisep_m": 2234,
+   "distance_adresse_m": 2196,
+   "onisep_vs_adresse_m": 41,
+   "geocodage": {
+    "type": "street",
+    "score": 0.79
+   },
+   "onisep": "Rue du docteur Schweitzer, CS 60319, 60203 Compiègne",
+   "catalogue_commune": "Compiègne",
+   "catalogue_nom": "EDHEC International BBA / UTC (Compiègne - 60)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (double diplôme BBA / Bachelor délivré conjointement par l'UTC et l'EDHEC Lille. Les 2 premières années de formation se déroulent à l'UTC et les 2 années suivantes sur le site de l'EDHEC Lille. Au cours du cursus, il est prévu 2 stages de 6 mois et un semestre à l'international)"
+  },
+  {
+   "cle": "AF.78857|0171427J",
+   "fiche": "psup:39435",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 29,
+   "distance_adresse_m": 445,
+   "onisep_vs_adresse_m": 467,
+   "geocodage": {
+    "type": "street",
+    "score": 0.68
+   },
+   "onisep": "102 rue de Coureilles, 17024 La Rochelle",
+   "catalogue_commune": "La Rochelle",
+   "catalogue_nom": "Excelia Business School – campus de La Rochelle (17)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.43872|0741787R",
+   "fiche": "psup:52351",
+   "classe": "pres_adresse",
+   "distance_onisep_m": 318,
+   "distance_adresse_m": 30,
+   "onisep_vs_adresse_m": 290,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "25 rue de la cité, 74000 Annecy",
+   "catalogue_commune": "Annecy",
+   "catalogue_nom": "ESDES BUSINESS SCHOOL / UCLy Alpes-Europe (Annecy - 74)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (en 1re et 2e années)"
+  },
+  {
+   "cle": "AF.43872|0741787R",
+   "fiche": "psup:52352",
+   "classe": "pres_adresse",
+   "distance_onisep_m": 318,
+   "distance_adresse_m": 30,
+   "onisep_vs_adresse_m": 290,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "25 rue de la cité, 74000 Annecy",
+   "catalogue_commune": "Annecy",
+   "catalogue_nom": "ESDES BUSINESS SCHOOL / UCLy Alpes-Europe (Annecy - 74)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (en 1re et 2e années)"
+  },
+  {
+   "cle": "AF.61860|0595953A",
+   "fiche": "psup:47377",
+   "classe": "moins_1km",
+   "distance_onisep_m": 430,
+   "distance_adresse_m": 508,
+   "onisep_vs_adresse_m": 102,
+   "geocodage": {
+    "type": "street",
+    "score": 0.82
+   },
+   "onisep": "2 rue Peclet, Serre numérique, 59300 Valenciennes",
+   "catalogue_commune": "Anzin",
+   "catalogue_nom": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (4e et 5e années possibles en apprentissage)"
+  },
+  {
+   "cle": "AF.61860|0595953A",
+   "fiche": "psup:47378",
+   "classe": "moins_1km",
+   "distance_onisep_m": 430,
+   "distance_adresse_m": 508,
+   "onisep_vs_adresse_m": 102,
+   "geocodage": {
+    "type": "street",
+    "score": 0.82
+   },
+   "onisep": "2 rue Peclet, Serre numérique, 59300 Valenciennes",
+   "catalogue_commune": "Anzin",
+   "catalogue_nom": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (4e et 5e années possibles en apprentissage)"
+  },
+  {
+   "cle": "AF.61860|0595953A",
+   "fiche": "psup:47379",
+   "classe": "moins_1km",
+   "distance_onisep_m": 430,
+   "distance_adresse_m": 508,
+   "onisep_vs_adresse_m": 102,
+   "geocodage": {
+    "type": "street",
+    "score": 0.82
+   },
+   "onisep": "2 rue Peclet, Serre numérique, 59300 Valenciennes",
+   "catalogue_commune": "Anzin",
+   "catalogue_nom": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES (59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (4e et 5e années possibles en apprentissage)"
+  },
+  {
+   "cle": "AF.18841|0100744E",
+   "fiche": "psup:26205",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 61,
+   "distance_adresse_m": 59,
+   "onisep_vs_adresse_m": 2,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.75
+   },
+   "onisep": "13 boulevard Henri Barbusse, BP 40074, 10901 Troyes",
+   "catalogue_commune": "Troyes",
+   "catalogue_nom": "Ecole Supérieure de Design de Troyes (10)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (de la 1re à la 4e années, la 5e année est en apprentissage)"
+  },
+  {
+   "cle": "AF.47009|0783672T",
+   "fiche": "psup:12067",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 25,
+   "distance_adresse_m": 8,
+   "onisep_vs_adresse_m": 19,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "51 boulevard de la Paix, ZA Bel Air, 78100 Saint-Germain-en-Laye",
+   "catalogue_commune": "Saint-Germain-en-Laye",
+   "catalogue_nom": "EGC Sup de V - Saint-Germain-en-Laye (78)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.64122|0753636V",
+   "fiche": "psup:26105",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 17,
+   "distance_adresse_m": 12,
+   "onisep_vs_adresse_m": 6,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "9 avenue Pierre de Coubertin, 75013 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "EBS Paris - Programme Grande Ecole - French Track - Campus de Paris (Paris 13e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.64122|0753636V",
+   "fiche": "psup:31989",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 17,
+   "distance_adresse_m": 12,
+   "onisep_vs_adresse_m": 6,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "9 avenue Pierre de Coubertin, 75013 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "EBS Paris - Programme Grande Ecole - European track - Campus de Paris puis Barcelone (Paris 13e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.60668|0630109B",
+   "fiche": "psup:23473",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 10,
+   "distance_adresse_m": 37,
+   "onisep_vs_adresse_m": 42,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "4 boulevard Trudaine, 63000 Clermont-Ferrand",
+   "catalogue_commune": "Clermont-Ferrand",
+   "catalogue_nom": "CLERMONT SCHOOL OF BUSINESS (Ex ESC Clermont) (Clermont-Ferrand - 63)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.10092|0442085C",
+   "fiche": "psup:26291",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 20,
+   "distance_adresse_m": 13,
+   "onisep_vs_adresse_m": 23,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "61 boulevard de la prairie au duc, 44200 Nantes",
+   "catalogue_commune": "Nantes",
+   "catalogue_nom": "L'École de design Nantes Atlantique - Site de Nantes (44)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.10549|0142124H",
+   "fiche": "psup:26107",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 15,
+   "distance_adresse_m": 93,
+   "onisep_vs_adresse_m": 81,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.72
+   },
+   "onisep": "9 rue Claude Bloch, 14052 Caen",
+   "catalogue_commune": "Caen",
+   "catalogue_nom": "EM Normandie - Programme Grande Ecole - Campus de Caen (14)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel (l'admission post-bac du programme grande école de l'EM Normandie est proposée uniquement sur les campus de Caen et Paris)"
+  },
+  {
+   "cle": "AF.70584|0061690E",
+   "fiche": "psup:26442",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 23,
+   "distance_adresse_m": 14,
+   "onisep_vs_adresse_m": 10,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "9 quai des deux Emmanuel, 06300 Nice",
+   "catalogue_commune": "Nice",
+   "catalogue_nom": "ESRA - Nice (06)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.73289|0922369A",
+   "fiche": "psup:26110",
+   "classe": "autre_commune",
+   "distance_onisep_m": 1062,
+   "distance_adresse_m": 1072,
+   "onisep_vs_adresse_m": 11,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.77
+   },
+   "onisep": "12 avenue Léonard de Vinci, 92916 Courbevoie",
+   "catalogue_commune": "Nanterre",
+   "catalogue_nom": "EMLV - Ecole de Management Léonard De Vinci - Programme Grande Ecole - Campus de Paris-Courbevoie (Nanterre - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.73289|0922369A",
+   "fiche": "psup:35224",
+   "classe": "autre_commune",
+   "distance_onisep_m": 1062,
+   "distance_adresse_m": 1072,
+   "onisep_vs_adresse_m": 11,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.77
+   },
+   "onisep": "12 avenue Léonard de Vinci, 92916 Courbevoie",
+   "catalogue_commune": "Nanterre",
+   "catalogue_nom": "EMLV – Ecole de Management Léonard de Vinci – Programme Grande Ecole – International Track – Campus de Paris-Courbevoie  (Nanterre - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.55206|0451493D",
+   "fiche": "psup:32466",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 3,
+   "distance_adresse_m": 31,
+   "onisep_vs_adresse_m": 31,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "17 boulevard de Châteaudun, 45000 Orléans",
+   "catalogue_commune": "Orléans",
+   "catalogue_nom": "Excelia Business School – campus d’Orléans (45)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.33999|0510088U",
+   "fiche": "psup:26125",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 14,
+   "distance_adresse_m": 51,
+   "onisep_vs_adresse_m": 57,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "59 rue Pierre Taittinger, BP 302, 51061 Reims",
+   "catalogue_commune": "Reims",
+   "catalogue_nom": "NEOMA Business School - Global BBA - Voie générale - Campus de Reims (51)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.33999|0510088U",
+   "fiche": "psup:47219",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 14,
+   "distance_adresse_m": 51,
+   "onisep_vs_adresse_m": 57,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "59 rue Pierre Taittinger, BP 302, 51061 Reims",
+   "catalogue_commune": "Reims",
+   "catalogue_nom": "NEOMA Business School - Global BBA - Parcours CESEM Global Double Degree - Campus de Reims (51)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.142328|0312269Y",
+   "fiche": "psup:49653",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 13,
+   "distance_adresse_m": 23,
+   "onisep_vs_adresse_m": 13,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "186 route de Grenade, Campus IGS, 31700 Blagnac",
+   "catalogue_commune": "Blagnac",
+   "catalogue_nom": "ICD International Business School - Campus de Toulouse (Blagnac - 31)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.142328|0312269Y",
+   "fiche": "psup:50673",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 13,
+   "distance_adresse_m": 23,
+   "onisep_vs_adresse_m": 13,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "186 route de Grenade, Campus IGS, 31700 Blagnac",
+   "catalogue_commune": "Blagnac",
+   "catalogue_nom": "ICD International Business School - Campus de Toulouse (Blagnac - 31)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.28041|0171427J",
+   "fiche": "psup:31886",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 29,
+   "distance_adresse_m": 445,
+   "onisep_vs_adresse_m": 467,
+   "geocodage": {
+    "type": "street",
+    "score": 0.68
+   },
+   "onisep": "102 rue de Coureilles, 17024 La Rochelle",
+   "catalogue_commune": "La Rochelle",
+   "catalogue_nom": "Excelia Hotel and Tourism School - campus de La Rochelle (17)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.115805|0923011Y",
+   "fiche": "psup:39681",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 4,
+   "onisep_vs_adresse_m": 7,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "82 esplanade du Général de Gaulle, Campus Coeur Défense, 92400 Courbevoie",
+   "catalogue_commune": "Courbevoie",
+   "catalogue_nom": "INSEEC International BBA - Campus de Paris (Courbevoie - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.115805|0923011Y",
+   "fiche": "psup:44223",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 4,
+   "onisep_vs_adresse_m": 7,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "82 esplanade du Général de Gaulle, Campus Coeur Défense, 92400 Courbevoie",
+   "catalogue_commune": "Courbevoie",
+   "catalogue_nom": "INSEEC International BBA - Campus de Paris (Courbevoie - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94160|0711648F",
+   "fiche": "psup:12043",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 68,
+   "distance_adresse_m": 57,
+   "onisep_vs_adresse_m": 42,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "1 avenue de Verdun, BP 60190, 71100 Chalon-sur-Saône",
+   "catalogue_commune": "Chalon-sur-Saône",
+   "catalogue_nom": "EGC de Chalon-sur-Saône (71)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.68289|0422302Z",
+   "fiche": "psup:47831",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 278,
+   "distance_adresse_m": 260,
+   "onisep_vs_adresse_m": 47,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.75
+   },
+   "onisep": "57 cours Fauriel, CS 30227, 42013 Saint-Etienne",
+   "catalogue_commune": "Saint-Étienne",
+   "catalogue_nom": "Ecole supérieure de commerce privée EKLYA School of Business Saint-Etienne (42)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.36561|0783676X",
+   "fiche": "psup:27121",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 66,
+   "distance_adresse_m": 36,
+   "onisep_vs_adresse_m": 50,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "4 rue Blaise Pascal, 78990 Elancourt",
+   "catalogue_commune": "Élancourt",
+   "catalogue_nom": "3IS Institut International de l'Image et du Son (Elancourt - 78)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.36561|0783676X",
+   "fiche": "psup:27122",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 47,
+   "distance_adresse_m": 27,
+   "onisep_vs_adresse_m": 50,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "4 rue Blaise Pascal, 78990 Elancourt",
+   "catalogue_commune": "Élancourt",
+   "catalogue_nom": "3IS Institut International de l'Image et du Son (Elancourt - 78)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.36561|0783676X",
+   "fiche": "psup:27825",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 47,
+   "distance_adresse_m": 27,
+   "onisep_vs_adresse_m": 50,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "4 rue Blaise Pascal, 78990 Elancourt",
+   "catalogue_commune": "Élancourt",
+   "catalogue_nom": "3IS Institut International de l'Image et du Son (Elancourt - 78)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94374|0694280C",
+   "fiche": "psup:26147",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 27,
+   "distance_adresse_m": 135,
+   "onisep_vs_adresse_m": 119,
+   "geocodage": {
+    "type": "locality",
+    "score": 0.8
+   },
+   "onisep": "4 Pont Pasteur, CS 90257, 69007 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "ESSCA School of Management - Lyon (Lyon 7e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.58486|0900362E",
+   "fiche": "psup:24261",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 9,
+   "distance_adresse_m": 3,
+   "onisep_vs_adresse_m": 9,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.72
+   },
+   "onisep": "3 rue du Docteur Fréry, 90000 Belfort",
+   "catalogue_commune": "Belfort",
+   "catalogue_nom": "ESTA - École Supérieure des Technologies et des Affaires (Belfort - 90)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.17673|0290127F",
+   "fiche": "psup:18079",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 55,
+   "distance_adresse_m": 6382,
+   "onisep_vs_adresse_m": 6409,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.38
+   },
+   "onisep": "2 avenue de Provence, CS 23812, 29238 Brest",
+   "catalogue_commune": "Brest",
+   "catalogue_nom": "Brest Business School (29)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.17673|0290127F",
+   "fiche": "psup_app:52974",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 55,
+   "distance_adresse_m": 6382,
+   "onisep_vs_adresse_m": 6409,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.38
+   },
+   "onisep": "2 avenue de Provence, CS 23812, 29238 Brest",
+   "catalogue_commune": "Brest",
+   "catalogue_nom": "Brest Business School (29)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94398|0451779P",
+   "fiche": "psup:32213",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 55,
+   "distance_adresse_m": 60,
+   "onisep_vs_adresse_m": 6,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "24 rue Jeanne d'Arc, 45000 Orléans",
+   "catalogue_commune": "Orléans",
+   "catalogue_nom": "ISC Paris  (Orléans - 45)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94398|0451779P",
+   "fiche": "psup:51918",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 55,
+   "distance_adresse_m": 60,
+   "onisep_vs_adresse_m": 6,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "24 rue Jeanne d'Arc, 45000 Orléans",
+   "catalogue_commune": "Orléans",
+   "catalogue_nom": "ISC Paris  (Orléans - 45)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94398|0451779P",
+   "fiche": "psup:52801",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 55,
+   "distance_adresse_m": 60,
+   "onisep_vs_adresse_m": 6,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "24 rue Jeanne d'Arc, 45000 Orléans",
+   "catalogue_commune": "Orléans",
+   "catalogue_nom": "ISC Paris (Orléans - 45)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.24156|0693177D",
+   "fiche": "psup:24483",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 28,
+   "distance_adresse_m": 2,
+   "onisep_vs_adresse_m": 29,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.75
+   },
+   "onisep": "47 rue Sergent Michel Berthet, CP 608, 69258 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "3A, l’Ecole de management responsable et solidaire (Lyon 9e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.93706|0440112H",
+   "fiche": "psup:35506",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 57,
+   "distance_adresse_m": 57,
+   "onisep_vs_adresse_m": 0,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "4 rue Bisson, City Campus, CS 38602, 44105 Nantes",
+   "catalogue_commune": "Nantes",
+   "catalogue_nom": "Audencia - Campus Nantes (44)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.143750|0062309C",
+   "fiche": "psup:51307",
+   "classe": "pres_adresse",
+   "distance_onisep_m": 1853,
+   "distance_adresse_m": 6,
+   "onisep_vs_adresse_m": 1850,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "13 rue Saint-François de Paule, 06300 Nice",
+   "catalogue_commune": "Nice",
+   "catalogue_nom": "ISG Nice (06)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.35586|0922296W",
+   "fiche": "psup:26224",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 86,
+   "distance_adresse_m": 35,
+   "onisep_vs_adresse_m": 67,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "27 avenue de la division Leclerc, 92310 Sèvres",
+   "catalogue_commune": "Sèvres",
+   "catalogue_nom": "Strate - Ecole de design (Sèvres - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.40380|0922593U",
+   "fiche": "psup:26148",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 40,
+   "distance_adresse_m": 26,
+   "onisep_vs_adresse_m": 15,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.79
+   },
+   "onisep": "55 quai Alphonse le Gallo, 92513 Boulogne-Billancourt",
+   "catalogue_commune": "Boulogne-Billancourt",
+   "catalogue_nom": "ESSCA School of Management - Paris (Boulogne-Billancourt - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.10181|9720719Z",
+   "fiche": "psup:12055",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 23,
+   "distance_adresse_m": 484,
+   "onisep_vs_adresse_m": 496,
+   "geocodage": {
+    "type": "street",
+    "score": 0.65
+   },
+   "onisep": "Rue Aubin Edmond - Case Navire, Pôle consulaire de formation, 97233 Schoelcher",
+   "catalogue_commune": "Schœlcher",
+   "catalogue_nom": "EGC Martinique (Schoelcher - 972)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.55295|0922918X",
+   "fiche": "psup:441",
+   "classe": "autre_commune",
+   "distance_onisep_m": 3485,
+   "distance_adresse_m": 3467,
+   "onisep_vs_adresse_m": 34,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "1 rue Sainte-Marie, 92400 Courbevoie",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "Bachelor IDRAC Business School - Campus de Paris (Courbevoie - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.124067|0352252H",
+   "fiche": "psup:44606",
+   "classe": "moins_1km",
+   "distance_onisep_m": 428,
+   "distance_adresse_m": 416,
+   "onisep_vs_adresse_m": 22,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "1 rue Xavier Grall, 35700 Rennes",
+   "catalogue_commune": "Rennes",
+   "catalogue_nom": "ESRA - Rennes (35)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.141970|0772909U",
+   "fiche": "psup:47439",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 37,
+   "distance_adresse_m": 22,
+   "onisep_vs_adresse_m": 58,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "20 rue du suffrage universel, 77185 Lognes",
+   "catalogue_commune": "Lognes",
+   "catalogue_nom": "ASCENCIA Business School Marne-la-Vallée (Lognes - 77)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.141970|0772909U",
+   "fiche": "psup_app:48141",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 37,
+   "distance_adresse_m": 22,
+   "onisep_vs_adresse_m": 58,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "20 rue du suffrage universel, 77185 Lognes",
+   "catalogue_commune": "Lognes",
+   "catalogue_nom": "ASCENCIA Business School Marne-la-Vallée (Lognes - 77)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.52747|0171427J",
+   "fiche": "psup:50522",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 29,
+   "distance_adresse_m": 445,
+   "onisep_vs_adresse_m": 467,
+   "geocodage": {
+    "type": "street",
+    "score": 0.68
+   },
+   "onisep": "102 rue de Coureilles, 17024 La Rochelle",
+   "catalogue_commune": "La Rochelle",
+   "catalogue_nom": "Excelia Business School - BBA International - Campus de la Rochelle (17)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.49504|0590350K",
+   "fiche": "psup:39079",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 40,
+   "distance_adresse_m": 306,
+   "onisep_vs_adresse_m": 272,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "24 avenue Gustave Delory, CS 50411, 59057 Roubaix",
+   "catalogue_commune": "Croix",
+   "catalogue_nom": "EDHEC Lille (Roubaix - 59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.49504|0590350K",
+   "fiche": "psup:39080",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 40,
+   "distance_adresse_m": 306,
+   "onisep_vs_adresse_m": 272,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "24 avenue Gustave Delory, CS 50411, 59057 Roubaix",
+   "catalogue_commune": "Croix",
+   "catalogue_nom": "EDHEC Lille (Roubaix - 59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.49504|0590350K",
+   "fiche": "psup:50992",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 40,
+   "distance_adresse_m": 306,
+   "onisep_vs_adresse_m": 272,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "24 avenue Gustave Delory, CS 50411, 59057 Roubaix",
+   "catalogue_commune": "Croix",
+   "catalogue_nom": "EDHEC Lille (Roubaix - 59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.49504|0590350K",
+   "fiche": "psup:50993",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 40,
+   "distance_adresse_m": 306,
+   "onisep_vs_adresse_m": 272,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "24 avenue Gustave Delory, CS 50411, 59057 Roubaix",
+   "catalogue_commune": "Croix",
+   "catalogue_nom": "EDHEC Lille (Roubaix - 59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.49504|0590350K",
+   "fiche": "psup:39083",
+   "classe": "autre_commune",
+   "distance_onisep_m": 215922,
+   "distance_adresse_m": 216186,
+   "onisep_vs_adresse_m": 272,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "24 avenue Gustave Delory, CS 50411, 59057 Roubaix",
+   "catalogue_commune": "Issy-les-Moulineaux",
+   "catalogue_nom": "Faculté de Droit campus Issy-les-Moulineaux – Institut catholique de Lille (92) / EDHEC (Roubaix - 59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.49504|0590350K",
+   "fiche": "psup:39107",
+   "classe": "autre_commune",
+   "distance_onisep_m": 215949,
+   "distance_adresse_m": 216213,
+   "onisep_vs_adresse_m": 272,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.76
+   },
+   "onisep": "24 avenue Gustave Delory, CS 50411, 59057 Roubaix",
+   "catalogue_commune": "Issy-les-Moulineaux",
+   "catalogue_nom": "Faculté de Droit campus Issy-les-Moulineaux – Institut catholique de Lille (92) / EDHEC (Roubaix - 59)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.21387|0121367W",
+   "fiche": "psup:12066",
+   "classe": "pres_adresse",
+   "distance_onisep_m": 1656,
+   "distance_adresse_m": 37,
+   "onisep_vs_adresse_m": 1692,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.96
+   },
+   "onisep": "5 rue de Bruxelles, Campus XIIe avenue, 12000 Rodez",
+   "catalogue_commune": "Rodez",
+   "catalogue_nom": "EGC de Rodez (12)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.67559|0352252H",
+   "fiche": "psup:44605",
+   "classe": "moins_1km",
+   "distance_onisep_m": 428,
+   "distance_adresse_m": 416,
+   "onisep_vs_adresse_m": 22,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "1 rue Xavier Grall, 35700 Rennes",
+   "catalogue_commune": "Rennes",
+   "catalogue_nom": "ESRA - Rennes (35)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.78503|0470974D",
+   "fiche": "psup:12048",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 50,
+   "distance_adresse_m": 2482,
+   "onisep_vs_adresse_m": 2435,
+   "geocodage": {
+    "type": "street",
+    "score": 0.3
+   },
+   "onisep": "Campus n° 1 Agropole Estillac, CS 20053, 47901 Agen",
+   "catalogue_commune": "Estillac",
+   "catalogue_nom": "SUD MANAGEMENT (Agen - 47)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.53139|0753324F",
+   "fiche": "psup:26436",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 21,
+   "distance_adresse_m": 5,
+   "onisep_vs_adresse_m": 17,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "135 avenue Félix Faure, 75015 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "ESRA - Paris (Paris 15e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.101605|0630109B",
+   "fiche": "psup:33551",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 10,
+   "distance_adresse_m": 37,
+   "onisep_vs_adresse_m": 42,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "4 boulevard Trudaine, 63000 Clermont-Ferrand",
+   "catalogue_commune": "Clermont-Ferrand",
+   "catalogue_nom": "CLERMONT SCHOOL OF BUSINESS (Ex ESC Clermont) (Clermont-Ferrand - 63)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.58417|0691503J",
+   "fiche": "psup:26009",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 70,
+   "distance_adresse_m": 53,
+   "onisep_vs_adresse_m": 55,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.71
+   },
+   "onisep": "10 place des Archives, Campus Saint-Paul, 69288 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "ESDES BUSINESS SCHOOL (Lyon 2e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.58417|0691503J",
+   "fiche": "psup:39201",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 70,
+   "distance_adresse_m": 53,
+   "onisep_vs_adresse_m": 55,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.71
+   },
+   "onisep": "10 place des Archives, Campus Saint-Paul, 69288 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "ESDES BUSINESS SCHOOL (Lyon 2e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.58417|0691503J",
+   "fiche": "psup:52144",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 70,
+   "distance_adresse_m": 53,
+   "onisep_vs_adresse_m": 55,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.71
+   },
+   "onisep": "10 place des Archives, Campus Saint-Paul, 69288 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "ESDES BUSINESS SCHOOL (Lyon 2e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.67521|0694280C",
+   "fiche": "psup:26006",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 27,
+   "distance_adresse_m": 135,
+   "onisep_vs_adresse_m": 119,
+   "geocodage": {
+    "type": "locality",
+    "score": 0.8
+   },
+   "onisep": "4 Pont Pasteur, CS 90257, 69007 Lyon",
+   "catalogue_commune": "Lyon",
+   "catalogue_nom": "ESSCA School of Management - Lyon (Lyon 7e  Arrondissement - 69)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.125252|0922369A",
+   "fiche": "psup:50682",
+   "classe": "autre_commune",
+   "distance_onisep_m": 1062,
+   "distance_adresse_m": 1072,
+   "onisep_vs_adresse_m": 11,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.77
+   },
+   "onisep": "12 avenue Léonard de Vinci, 92916 Courbevoie",
+   "catalogue_commune": "Nanterre",
+   "catalogue_nom": "EMLV - École de Management Léonard De Vinci (Nanterre - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.125252|0922369A",
+   "fiche": "psup:50683",
+   "classe": "autre_commune",
+   "distance_onisep_m": 1062,
+   "distance_adresse_m": 1072,
+   "onisep_vs_adresse_m": 11,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.77
+   },
+   "onisep": "12 avenue Léonard de Vinci, 92916 Courbevoie",
+   "catalogue_commune": "Nanterre",
+   "catalogue_nom": "EMLV - École de Management Léonard De Vinci (Nanterre - 92)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.20692|0301829A",
+   "fiche": "psup:18261",
+   "classe": "moins_1km",
+   "distance_onisep_m": 397,
+   "distance_adresse_m": 475,
+   "onisep_vs_adresse_m": 102,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.97
+   },
+   "onisep": "153 chemin de la Tour de l'Evêque, Site maison des entreprises, 30000 Nîmes",
+   "catalogue_commune": "Nîmes",
+   "catalogue_nom": "EGC de Nîmes (30)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.98692|0754566F",
+   "fiche": "psup:35963",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 19,
+   "distance_adresse_m": 53,
+   "onisep_vs_adresse_m": 64,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.98
+   },
+   "onisep": "34 quai d'Austerlitz, 75013 Paris",
+   "catalogue_commune": "Paris",
+   "catalogue_nom": "Institut Francais de la Mode (IFM) (Paris 13e  Arrondissement - 75)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  },
+  {
+   "cle": "AF.94373|0333363B",
+   "fiche": "psup:26146",
+   "classe": "pres_onisep",
+   "distance_onisep_m": 94,
+   "distance_adresse_m": 69,
+   "onisep_vs_adresse_m": 27,
+   "geocodage": {
+    "type": "housenumber",
+    "score": 0.7
+   },
+   "onisep": "5 place d'Armes, CS 11030, 33081 Bordeaux",
+   "catalogue_commune": "Bordeaux",
+   "catalogue_nom": "ESSCA School of Management - Bordeaux (33)",
+   "entierement_a_distance": false,
+   "onisep_modalites": "temps plein, cours en présentiel"
+  }
+ ]
+}

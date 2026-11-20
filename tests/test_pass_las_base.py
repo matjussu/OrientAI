@@ -113,6 +113,10 @@ def test_c1_plus_de_faculte_partenaire(con):
 @base_du_lot
 def test_d4_capacites_disent_l_entree_en_2e_annee(con):
     mill = {m for (m,) in con.execute("SELECT DISTINCT millesime FROM fait WHERE indicateur LIKE 'capacites_mmopk%'")}
-    assert mill and all(m.startswith("entrée en 2e année en septembre") or "ne dit pas" in m for m in mill), mill
+    # Relecture d'affichage V3b, point 4 (Claudette 1, 7e9647c7) : « le document ne dit pas quelle entrée en 2e année il
+    # vise » devient « il donne cette année sans dire en toutes lettres quelle entrée en 2e année elle désigne ».
+    sans = "sans dire en toutes lettres quelle entrée en 2e année elle désigne"
+    assert mill and all(m.startswith("entrée en 2e année en septembre") or sans in m for m in mill), mill
     assert any("septembre 2024" in m for m in mill)          # Aix-Marseille, périmé, dit tel quel
-    assert any("ne dit pas" in m and "2025/2026" in m for m in mill)   # Toulouse : le document ne le dit pas
+    assert any(sans in m and "2025/2026" in m for m in mill)   # Toulouse : le document ne le dit pas en toutes lettres
+    assert not any("ne dit pas quelle entrée" in m for m in mill)      # la forme d'avant le point 4 a disparu

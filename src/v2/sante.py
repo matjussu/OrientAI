@@ -34,7 +34,9 @@ LEVIERS = ("sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "san
            # M17d, M17f, M17g (relecture de la prod) : les phrases d'avant (kiné, « non indiqué », note sans réforme).
            "sante_phrases_avant",
            # R6 (contre-relecture de la PR A, 18/11) : l'arrondi flottant de _pct.
-           "sante_arrondi_flottant")
+           "sante_arrondi_flottant",
+           # Relecture d'affichage V3b (18/11, point 4) : le lien Parcoursup présenté comme le document des places.
+           "lien_places_sans_reserve")
 
 
 def sabotage() -> str | None:
@@ -195,9 +197,11 @@ def pour_qui(niveau: str | None, enrs: dict | None) -> str:
 def filieres_absentes(raison: str | None) -> str:
     """M17f (relecture de la prod) : « non indiqué sur la fiche Parcoursup » affirmait une absence sur 25 fiches dont la
     page n'a pas été lue (raison « page publique non relevée », mesure du 17/11, relecture-prod/M17.md) ; la raison le dit
-    maintenant. Levier `sante_phrases_avant`."""
-    if raison and "non relev" in raison and sabotage() != "sante_phrases_avant":
-        return "page Parcoursup de cette formation non relevée : à lire sur sa fiche officielle"
+    maintenant. Levier `sante_phrases_avant`. M19 (PR B) : la base dit « pas encore repris ici » au lieu de « page
+    publique non relevée » ; les deux sont reconnues, pour que le moteur reste juste sur la base d'avant comme sur la
+    neuve (un retour arrière ne change qu'une des deux)."""
+    if raison and ("non relev" in raison or "pas encore repris" in raison) and sabotage() != "sante_phrases_avant":
+        return "page Parcoursup de cette formation pas encore reprise ici : à lire sur sa fiche officielle"
     return f"non indiqué sur la fiche Parcoursup ({raison or 'champ absent'})"
 
 
@@ -232,32 +236,51 @@ def _places(con, fid: str, voie: str, enrs: dict, valeurs: list) -> list[str]:
     Rebanc du 12/10 (p3 S6) : avec « 276 pour les PASS (sur 560 en tout) » seul, le reste se devinait, et la réponse a dit
     les 276 « partagées » avec les LAS. La part de l'autre voie et les passerelles sont donc dites quand le document les
     donne (Lille : 276 PASS, 244 LAS, 34 passerelles, sur 560). Levier `sante_places_voie_seule` : la voie seule, comme
-    avant."""
+    avant. M17a (relecture de la prod) : la ligne LAS de 39 filières est une somme de LAS 1 et LAS 2 ou 3 ; quand la base
+    porte les deux parts, elles sont dites avec la somme (Lille, médecine : 244 dont 69 en LAS 1). Levier
+    `sante_las_somme_seule` : la somme seule, comme avant."""
     lignes = {}
     for ind, v, mill, src in con.execute(
             "SELECT indicateur, valeur_num, millesime, source_id FROM fait_expose WHERE id = ? AND indicateur LIKE "
             "'capacites_mmopk_%' ORDER BY indicateur", (fid,)):
-        m = re.fullmatch(r"capacites_mmopk_([a-z]+)_(pass|las|total|passerelles)", ind)
+        m = re.fullmatch(r"capacites_mmopk_([a-z]+)_(pass|las|las1|las23|total|passerelles)", ind)
         if m and v is not None:
             lignes.setdefault((mill, src), {}).setdefault(m.group(1), {})[m.group(2)] = int(v)
     out = []
     cle = voie.lower()
     autre = "las" if cle == "pass" else "pass"
     parts = [cle] if sabotage() == "sante_places_voie_seule" else [cle, autre, "passerelles"]
-    libelle = {"pass": "pour les PASS", "las": "pour les LAS", "passerelles": "par passerelles", "total": "en tout"}
+    libelle = {"pass": "pour les PASS", "las": "pour les LAS", "passerelles": "par passerelles", "total": "en tout",
+               "las1": "en LAS 1", "las23": "en LAS 2 ou 3"}
+    parts_las = [] if sabotage() == "sante_las_somme_seule" else ["las1", "las23"]
     for (mill, src), par in lignes.items():
         par = {f: d for f, d in par.items() if cle in d}
         if not par:
             continue
         i = _enr_base(enrs, con, src, f"Places en 2e année, {mill}")
         for f, d in par.items():
-            for k in parts + ["total"]:
+            for k in parts + ["total"] + (parts_las if "las" in parts else []):
                 if k in d:
                     _val(valeurs, float(d[k]), "places", i, f"places.{src}.{f}.{k}",
                          f"places en 2e année de {NOMS_FILIERES.get(f, f)}, {libelle[k]}, {mill}",
                          source_id=src, portee=None)
-        detail = " ; ".join(f"{NOMS_FILIERES.get(f, f)} " + ", ".join(f"{d[k]} {libelle[k]}" for k in parts if k in d)
-                            + (f" (sur {d['total']} en tout)" if "total" in d else "")
+        def dit(d: dict, k: str) -> str:
+            if k == "las" and all(x in d for x in parts_las) and parts_las:
+                return f"{d[k]} {libelle[k]} (dont {d['las1']} {libelle['las1']} et {d['las23']} {libelle['las23']})"
+            return f"{d[k]} {libelle[k]}"
+        def sur(d: dict) -> str:
+            if "total" not in d:
+                return ""
+            # M17b (G3-13, relecture de la prod ; arbitrage de Jarvis du 18/11 : « réglé ou dit ») : les parts publiées
+            # ne font pas toujours le total (Lille 2027-2028 : 554 sur 560 en médecine, 215 sur 235 en pharmacie ; le
+            # reste va aux candidats de l'UE et hors UE et à l'Institut catholique). L'élève ne doit pas pouvoir les
+            # additionner en croyant obtenir le total. Le chiffre du reste n'est pas en base (B545) : on le dit sans
+            # l'inventer. Levier `sante_parts_sans_ecart`.
+            montrees = [d[k] for k in ("pass", "las", "passerelles") if k in d]
+            ecart = len(parts) > 1 and sum(montrees) != d["total"] and sabotage() != "sante_parts_sans_ecart"
+            return (f" (sur {d['total']} en tout ; ces parts ne font pas le total : le document compte aussi des places "
+                    "pour d'autres publics)") if ecart else f" (sur {d['total']} en tout)"
+        detail = " ; ".join(f"{NOMS_FILIERES.get(f, f)} " + ", ".join(dit(d, k) for k in parts if k in d) + sur(d)
                             for f, d in par.items())
         out.append(f"[[{i}]] {detail} ; {mill}")
     return out
@@ -345,8 +368,22 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
         else:
             lignes.append(f"2. Filières où cette formation permet de candidater : {filieres_absentes(raison)}.")
         if lien:
-            lignes.append(f"   Places en 2e année publiées par l'université (lien de la fiche Parcoursup, non vérifié "
-                          f"par OrientAI) : {lien}")
+            # Relecture d'affichage V3b (18/11, point 4, S-22) : le lien de la fiche Parcoursup était présenté comme le
+            # document des places, alors que les places du point 4 viennent d'un autre document (Lille : lien vers le
+            # numerus apertus 2026-27, places lues dans celui de 2027-2028). Mesure du 18/11 sur la base du train : 196
+            # fiches sur 209 à lien et à places ont un lien qui n'est pas le document des places (souvent une page web).
+            # Le lien est donc dit pour ce qu'il est, et l'écart l'est aussi. Levier `lien_places_sans_reserve`.
+            urls = {u for (u,) in con.execute(
+                "SELECT DISTINCT s.url FROM fait_expose f JOIN source s ON s.source_id = f.source_id WHERE f.id = ? AND "
+                "f.indicateur LIKE 'capacites_mmopk_%'", (fid,))}
+            if sabotage() == "lien_places_sans_reserve":
+                lignes.append(f"   Places en 2e année publiées par l'université (lien de la fiche Parcoursup, non vérifié "
+                              f"par OrientAI) : {lien}")
+            else:
+                autre = (" ; ce n'est pas le document dont viennent les places données plus bas"
+                         if urls and lien not in urls else "")
+                lignes.append(f"   Lien donné par la fiche Parcoursup pour les places en 2e année (non vérifié par "
+                              f"OrientAI) : {lien}{autre}")
         st = DONNEES["strasbourg"]
         if (fiche.get("etablissement") or "").startswith(st["etablissement"]):
             i = _enr(enrs, "unistra|note", "particularite_universite", st["source"], st["note"])

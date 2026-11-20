@@ -1,0 +1,430 @@
+"""V3b couche 1, commit C3 (moteur) : les écoles privées (diplômes visés et à grade) et les concours communs dans les
+sorties d'outils. ÉCRIT SUR LA BRANCHE, NON BRANCHÉ EN PROD (Jarvis, 18/11 : C3 s'écrit avant la PR B, tests hors ligne).
+
+Crochets dans `outils.py`, rien d'autre : chargement (`charger`, dans `Outils.__init__`), index des noms de recherche
+(`alias_recherche_ecole`, dans `_indexer`), blocs des recherches et concours (`apres_outil`, dans `executer`), lignes
+d'école de `lire_fiche` (`lignes_ecole`, dans `_lire_une`), fiches de concours (`lire_concours`, dans `lire_fiche`).
+AUCUN schéma ni description d'outil ne change : le catalogue reste à l'octet (`tests/test_ecoles_moteur.py`, empreintes
+relevées le 18/11 avant C3). Les phrases sont celles de `src/v2/rendu_v3b.py`, validées par Matteo (revue
+3, 15751).
+
+Règles (CONCEPTION-couche-1.md ; C3-fonctions-touchees.md) :
+- les fiches neuves `univ:e…` (nature `ecole`) ne sont plus des fiches « lues sur le site d'une université » : elles ont
+  leur propre bloc, « Formations d'écoles hors Parcoursup (selon l'Onisep et le RNCP) », sous les filtres de la recherche,
+  statut `prive` compris ; un filtre sur un chiffre national (taux d'accès, places…) les écarte et le dit ;
+- D4 : sous une recherche de licences, un bloc à part « Formations d'écoles de même valeur qu'une licence » (grades de
+  licence seuls) ; sous une recherche de masters, « … qu'un master » (grades de master, portes M1 et M2 seules) ; la
+  liste nationale n'est jamais changée ;
+- chaque ligne de bloc porte un prix ou « prix : à lire sur la fiche » ;
+- concours : un nom de banque dans `trouver_formation` ou `chercher_connaissance` rend sa fiche (`concours:<clé>`).
+Leviers (règle 9), `ORIENTIA_SABOTAGE_V2` : `jointure_ecole_eteinte`, `bloc_melange`, `bloc_sans_grade`,
+`bloc_master_porte`, `mot_reconnue`, `echeance_affichee`, `concours_ignores`, `devenir_non_declare`.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import unicodedata
+
+GRADE_LICENCE = {"Diplôme visé grade de licence", "Diplôme conférant le grade de Licence"}
+GRADE_MASTER = {"Diplôme visé grade de master", "Diplôme conférant le grade de Master"}
+TETE_ECOLES = "Formations d'écoles hors Parcoursup qui passent les mêmes filtres"
+TETE_BLOC_LICENCE = "Formations d'écoles de même valeur qu'une licence"
+TETE_BLOC_MASTER = "Formations d'écoles de même valeur qu'un master"
+CHAMPS_ECOLE_PREFIXE = "ecole_"
+MARQUE_DEMANDE = "à ne donner que si l'élève le demande"
+
+
+def _sab() -> str | None:
+    return os.environ.get("ORIENTIA_SABOTAGE_V2")
+
+
+def _plat(s: str) -> str:
+    """Minuscules, sans accents, apostrophes en espaces (C5 du 18/11 : « Banque d'épreuves EGC » contre « banque d
+    épreuves egc »)."""
+    s = re.sub(r"['’]", " ", s or "")
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()).strip()
+
+
+# ── Chargement ────────────────────────────────────────────────────────────────────────────────
+def charger(o, con) -> None:
+    """Sépare les fiches d'école de `o.site` ; lit les valeurs utiles aux listes ; lit les nœuds de concours."""
+    o.ecoles = {}
+    for fid in [f for f, s in o.site.items() if s.get("nature") == "ecole"]:
+        s = o.site.pop(fid)
+        o.ecoles[fid] = {"porte": s["annee"], "departement": s["departement"], "region": s["region"]}
+    for fid, statut, domaine in con.execute("SELECT id, statut, domaine FROM formation WHERE id LIKE 'univ:e%'"):
+        if fid in o.ecoles:
+            o.ecoles[fid].update(statut=statut, domaine=domaine)
+    o.ecole_val = {}
+    for fid, champ, num, txt in con.execute(
+            "SELECT id, champ, valeur_num, valeur_texte FROM valeur WHERE champ IN ('ecole_cle', 'ecole_rncp_type', "
+            "'ecole_prix', 'ecole_prix_total', 'ecole_porte', 'ecole_places_2026', 'ecole_entree')"):
+        o.ecole_val.setdefault(fid, {})[champ] = (num, txt)
+    # R2 dans les listes et les comparaisons (19/11, F-13 du dossier de contre-relecture 2) : mêmes fiches que
+    # lignes_ecole (espace psup_app, gratuit pour l'apprenti ou en apprentissage, valeur 1 disponible).
+    o.ecole_gratuit = {r[0] for r in con.execute(
+        "SELECT DISTINCT v.id FROM valeur v WHERE v.id LIKE 'psup\\_app:%' ESCAPE '\\' AND v.champ IN "
+        "('cout.gratuit_pour_l_apprenti', 'cout.gratuit_en_apprentissage') AND v.statut = 'disponible' "
+        "AND v.valeur_num = 1")} & set(o.ecole_val)
+    o.concours, o.concours_alias = {}, {}
+    try:
+        for i, a in con.execute("SELECT noeud_id, attributs_json FROM noeud WHERE noeud_id LIKE 'concours:%'"):
+            o.concours[i] = json.loads(a)
+        for i, v in con.execute("SELECT noeud_id, valeur FROM identifiant WHERE systeme = 'alias_recherche_concours'"):
+            o.concours_alias.setdefault(i, []).append(_plat(v))
+    except Exception:  # noqa: BLE001 - une base sans la couche 1 n'a ni nœud ni identifiant de concours
+        o.concours, o.concours_alias = {}, {}
+
+
+# ── Listes ────────────────────────────────────────────────────────────────────────────────────
+def prix_court(v: dict, gratuit_apprenti: bool = False) -> str:
+    """Prix d'une ligne de liste ou de comparaison. R2 (Jarvis, 18/11) : sur une fiche d'apprentissage gratuite pour
+    l'apprenti, « gratuit pour l'apprenti » d'abord, le prix hors apprentissage ensuite, jamais un prix seul. Mesure du
+    19/11 (dossier de contre-relecture 2, F-13) : la comparaison des 6 fiches R2 donnait leur prix seul. Levier
+    `prix_double` : la forme d'avant."""
+    if gratuit_apprenti and _sab() != "prix_double":
+        p = _prix_court(v)
+        return "prix : gratuit pour l'apprenti (selon la fiche)" + (
+            "" if p.startswith("prix : à lire") else f" ; hors apprentissage, pour le même diplôme dans ce lieu, {p}")
+    return _prix_court(v)
+
+
+def _prix_court(v: dict) -> str:
+    """Prix d'une ligne de liste, l'unité d'abord (relecture d'affichage du 18/11, E-09 : « entre 28 750 et 40 800 euros
+    pour le cursus » à côté d'« environ 20 000 euros par an » inversait l'ordre des prix ; une fourchette n'a pas de
+    moyenne, D7). Levier `prix_unite_apres` : la forme d'avant."""
+    num, txt = v.get("ecole_prix", (None, None))
+    avant = _sab() == "prix_unite_apres"
+    if num is not None and txt and "1re année" in txt:
+        return f"prix : {_euros(num)} euros la 1re année" if avant else f"prix de la 1re année : {_euros(num)} euros"
+    if num is not None and txt and "pour 1 an" in txt and _sab() != "prix_un_an_moyenne":
+        return f"prix pour 1 an : {_euros(num)} euros"          # A4 (19/11) : publié tel quel, sans « environ »
+    if num is not None:
+        return f"prix : environ {_euros(num)} euros par an" if avant else f"prix par an : environ {_euros(num)} euros"
+    if txt and txt.startswith("entre"):
+        fourchette = re.sub(r"\s*\(selon l'Onisep[^)]*\)", "", txt)
+        if avant:
+            return "prix : " + fourchette
+        m = re.search(r"entre ([\d ]+) et ([\d ]+) euros", fourchette)
+        d = re.search(r"pour (\d+) ans?\b", (v.get("ecole_entree") or (None, None))[1] or "")
+        duree = f" ({d.group(1)} an{'s' if d.group(1) != '1' else ''})" if d else ""
+        return (f"prix du cursus{duree} : entre {m.group(1).strip()} et {m.group(2).strip()} euros, selon le parcours"
+                if m else "prix du cursus : " + fourchette)
+    return "prix : à lire sur la fiche"
+
+
+def _euros(n) -> str:
+    return f"{int(round(n)):,}".replace(",", " ")
+
+
+def _garde(o, fid: str, *, ts, statut, communes, departements, regions, pres_de, domaines, info: dict) -> bool:
+    f = o.par_id.get(fid)
+    if f is None:
+        return False
+    if ts and not (o._garde_intitule(fid, ts, enrichi=True) or _mots_couvrent(f, ts)):
+        return False
+    if statut and info.get("statut") and _plat(info["statut"]) != _plat({"prive": "Privé", "public": "Public"}[statut]):
+        return False
+    if domaines:
+        from src.v2.outils import _REGLES_PERIMETRE
+        if (_REGLES_PERIMETRE["inclusion"].get(info.get("domaine")) or info.get("domaine")) not in domaines:
+            return False
+    if communes and not set(communes) & f["codes_insee"]:
+        return False
+    if departements and info.get("departement") not in departements:
+        return False
+    if regions and info.get("region") not in regions:
+        return False
+    if pres_de:
+        from src.base_c import outils as bc
+        centre = o._centre_commune(pres_de["code_insee"])
+        if centre:
+            d = [bc.haversine_km(lat, lon, centre["lat"], centre["lon"]) for lat, lon in f["coords"]]
+            if not d or min(d) > pres_de["rayon_km"]:
+                return False
+    return True
+
+
+def _mots_couvrent(f: dict, ts) -> bool:
+    """Repli de C5 (18/11) : « école de commerce à Bordeaux » ne rendait aucune fiche d'école ; le filtre d'intitulé ne
+    lit pas le libellé de type (« École de commerce, admission après une prépa »), qui est dans les mots indexés
+    (`mots_enrichis`). Chaque terme doit commencer un mot de la fiche, par l'une de ses formes."""
+    mots = f.get("mots_enrichis") or f.get("mots") or set()
+    return all(any(all(any(m.startswith(x) for m in mots) for x in alt) for alt in terme) for terme in ts)
+
+
+def _ligne(o, fid: str) -> str:
+    f = o.par_id[fid]
+    return (f"- [{fid}] {f['intitule']} | {f['etablissement']} | {f.get('commune') or ''} | "
+            f"{prix_court(o.ecole_val.get(fid, {}), fid in getattr(o, 'ecole_gratuit', set()))}")
+
+
+def _filtres(o, p, commun: dict) -> dict:
+    from src.v2.outils import termes
+    texte = getattr(p, "intitule_contient", None) or getattr(p, "mention_contient", None)
+    return {"ts": termes(texte) if texte else [], "statut": getattr(p, "statut", None),
+            "communes": commun.get("communes"), "departements": getattr(p, "departements", None),
+            "regions": getattr(p, "regions", None), "pres_de": commun.get("pres_de"),
+            "domaines": getattr(p, "domaines", None)}
+
+
+def _chiffre_national(p) -> bool:
+    return any(getattr(p, k, None) is not None for k in ("taux_acces_min", "taux_acces_max", "places_min",
+                                                          "part_bac_techno_min", "part_bac_pro_min", "tri",
+                                                          "capacite_min"))
+
+
+def bloc_ecoles(o, r, p, commun: dict):
+    """Les fiches neuves d'école qui passent les filtres d'une recherche de formations, dans leur bloc."""
+    if _sab() == "jointure_ecole_eteinte" or not getattr(o, "ecoles", None):
+        return r
+    if p.types:
+        # Aucun type filtrable ne désigne une école de commerce ou d'art (énumérations de `outils.py`, lues le 18/11) :
+        # un filtre de types vise les types nationaux ; les grades passent par les blocs D4.
+        return r
+    filt = _filtres(o, p, commun)
+    gardes = sorted(fid for fid, info in o.ecoles.items() if _garde(o, fid, info=info, **filt))
+    if not gardes:
+        return r
+    if _chiffre_national(p):
+        r.texte += (f"\n{len(gardes)} formation(s) d'école hors Parcoursup passent les autres filtres, mais ne publient "
+                    "pas le chiffre demandé (taux d'accès, places Parcoursup, parts de bacs) : elles ne sont pas listées.")
+        return r
+    limite = getattr(p, "limite", 20)
+    lignes = [f"{TETE_ECOLES} : {len(gardes)} (selon l'Onisep et le RNCP ; ni Parcoursup ni MonMaster ne les portent ; à "
+              "lire avec lire_fiche)."] + [_ligne(o, fid) for fid in gardes[:limite]]
+    if len(gardes) > limite:
+        lignes.append(f"... et {len(gardes) - limite} autre(s).")
+    if "\n0 formation(s) trouvée(s)" in "\n" + r.texte:
+        r.texte = ("\n" + r.texte).replace("\n0 formation(s) trouvée(s)", "\n0 formation(s) trouvée(s) sur Parcoursup et "
+                                            "MonMaster ; d'autres sources en donnent ci-dessous", 1)[1:]
+        r.texte = r.texte.replace(o.perimetre_vide, "").replace("\n\n", "\n").rstrip("\n")
+    r.texte += "\n" + "\n".join(lignes)
+    r.ids = list(r.ids) + gardes[:limite]
+    r.meta["ecoles"] = gardes
+    return r
+
+
+def bloc_d4(o, r, p, commun: dict, niveau: str):
+    """D4 (Matteo 15706) : bloc à part, grades seuls ; au master, portes M1 et M2 seules ; la liste nationale intacte."""
+    if _sab() == "jointure_ecole_eteinte" or not getattr(o, "ecole_val", None):
+        return r
+    grades = GRADE_LICENCE if niveau == "licence" else GRADE_MASTER
+    sans_grade = _sab() == "bloc_sans_grade"
+    filt = _filtres(o, p, commun)
+    # Une école ne porte pas le nom d'une mention (« économie gestion ») : quand la recherche rend des formations
+    # nationales, le bloc garde les écoles du MÊME DOMAINE qu'elles (formation.domaine), au lieu des mots de l'intitulé.
+    # Mesure du 18/11 (test d'intégration) : par les mots, « licence éco-gestion à Cergy » ne rendait pas l'ESSEC.
+    ids_nat = [i for i in r.ids if not i.startswith(("univ:", "concours:"))]
+    domaines_nat = {d for (d,) in o.base.con.execute(
+        f"SELECT DISTINCT domaine FROM formation WHERE id IN ({','.join('?' * len(ids_nat))})", ids_nat)} if ids_nat else set()
+    dom_de = dict(o.base.con.execute("SELECT id, domaine FROM formation WHERE id IN (SELECT id FROM valeur WHERE champ = "
+                                     "'ecole_cle')"))
+    gardes = []
+    for fid, v in sorted(o.ecole_val.items()):
+        t = (v.get("ecole_rncp_type") or (None, ""))[1]
+        if not (t in grades or (sans_grade and t == "Diplôme visé")):
+            continue
+        info = o.ecoles.get(fid, {})
+        if niveau == "master":
+            portes = ("L3", "M1", "M2") if _sab() == "bloc_master_porte" else ("M1", "M2")
+            if info.get("porte") not in portes:
+                continue
+        elif fid.startswith("univ:e") and info.get("porte") not in ("L1", "L3"):
+            continue
+        if not info:
+            f = o.par_id.get(fid)
+            lieux = o.base.con.execute("SELECT code_departement, region FROM lieu WHERE id = ? AND rang = 1",
+                                       (fid,)).fetchone() if f else None
+            info = {"departement": lieux[0] if lieux else None, "region": lieux[1] if lieux else None}
+        # Le domaine de la fiche est celui de la formation, fiche Parcoursup enrichie comprise (C5 du 18/11 : le filtre
+        # `domaines` écartait l'ESSEC, dont l'info ne portait pas le domaine).
+        info = {**info, "domaine": dom_de.get(fid)}
+        # Gardée par l'intitulé (ses mots ou ses noms de recherche) OU, quand la recherche rend des formations
+        # nationales, par leur domaine : les deux, pas l'un à la place de l'autre (C5 : le MSc de HEC sortait par le
+        # titre et se perdait par le domaine).
+        par_titre = _garde(o, fid, info=info, **filt)
+        par_domaine = bool(domaines_nat) and dom_de.get(fid) in domaines_nat and _garde(o, fid, info=info,
+                                                                                         **{**filt, "ts": []})
+        if par_titre or par_domaine:
+            gardes.append(fid)
+    if not gardes:
+        return r
+    limite = getattr(p, "limite", 20)
+    lignes = [_ligne(o, fid) for fid in gardes[:limite]]
+    if _sab() == "bloc_melange":
+        r.texte += "\n" + "\n".join(lignes)
+        return r
+    if niveau == "licence":
+        tete = (f"{TETE_BLOC_LICENCE} (diplômes d'écoles visés à grade de licence, selon le RNCP ; ce ne sont pas des "
+                f"licences) : {len(gardes)}")
+    else:
+        tete = f"{TETE_BLOC_MASTER} accessibles après un bac+3 ou un bac+4 (selon le RNCP ; ce ne sont pas des masters) : {len(gardes)}"
+    r.texte += "\n" + tete + "\n" + "\n".join(lignes)
+    if len(gardes) > limite:
+        r.texte += f"\n... et {len(gardes) - limite} autre(s)."
+    r.meta["bloc_" + niveau] = gardes
+    return r
+
+
+# ── Fiche ─────────────────────────────────────────────────────────────────────────────────────
+def devenir_ecole(o, fid: str) -> bool:
+    """S-12 de la relecture d'affichage (18/11) : la fiche porte « Que deviennent les diplômés » (InserSup de l'école),
+    donc une absence générique d'insertion (« non disponible : aucune source… ») la contredirait. Levier
+    `insertion_double` : les deux sortent."""
+    return _sab() != "insertion_double" and o.base.con.execute(
+        "SELECT 1 FROM valeur WHERE id = ? AND champ = 'ecole_devenir_12m' AND statut = 'disponible'", (fid,)).fetchone() \
+        is not None
+
+
+def prix_ecole(o, fid: str) -> bool:
+    """R1 du prix (Jarvis, 18/11) : la fiche porte un prix de la couche 1 (nombre ou fourchette), donc c'est lui seul qui
+    sort ; le coût Onisep de la base (`cout.*`) est retiré du rendu. Levier `prix_double` : les deux sortent."""
+    num, txt = (getattr(o, "ecole_val", {}).get(fid) or {}).get("ecole_prix", (None, None))
+    return _sab() != "prix_double" and (num is not None or bool(txt))
+
+
+def _gratuit(fiche: dict, champs: tuple[str, ...]) -> bool:
+    return any(k.split("@", 1)[0] in champs and v.get("statut") == "disponible" and v.get("valeur") in (1, 1.0, "1", True)
+               for k, v in fiche["valeurs"].items())
+
+
+def est_champ_ecole(cle: str) -> bool:
+    return cle.split("@", 1)[0].startswith(CHAMPS_ECOLE_PREFIXE)
+
+
+PLACES_PARCOURSUP = ("places", "places_annee_en_cours", "places_open_data", "capacite_campagne_2025")
+
+
+def lignes_ecole(o, fiche: dict) -> tuple[list[str], list[dict]]:
+    """Lignes de la fiche type (entrée et durée d'abord, valeur, prix, places, délivré par, devenir) et valeurs
+    structurées (prix, places) pour le vérificateur. Lues dans la table `valeur` : `lire_fiche` de la base rend le nombre
+    d'une valeur et perd sa phrase (« 72 253 euros pour les 4 ans… »)."""
+    from src.v2 import rendu_v3b as R
+    from src.v2.outils import notion
+    fid = fiche["formation"]["id"]
+    v = {c: (n, t, src) for c, n, t, src in o.base.con.execute(
+        "SELECT champ, valeur_num, valeur_texte, source_id FROM valeur WHERE id = ? AND champ LIKE 'ecole\\_%' ESCAPE '\\'",
+        (fid,))}
+    if "ecole_cle" not in v:
+        return [], []
+    txt = lambda c: (v.get(c) or (None, None, None))[1]      # noqa: E731
+    num = lambda c: (v.get(c) or (None, None, None))[0]      # noqa: E731
+    lignes = ["- " + R.ligne_entree(txt("ecole_entree"))]
+    valeur = txt("ecole_valeur_diplome") or ""
+    if _sab() == "echeance_affichee":
+        valeur = f"(jusqu'au {txt('ecole_rncp_fin')}) " + valeur
+    if valeur:
+        lignes.append("- Ce que vaut le diplôme : " + valeur[0].lower() + valeur[1:])
+    if _sab() == "mot_reconnue":
+        lignes.append("- C'est une école reconnue par l'État.")
+    prix = txt("ecole_prix")
+    if (fiche["formation"]["espace"] == "psup_app" and _sab() != "prix_double"
+            and _gratuit(fiche, ("cout.gratuit_pour_l_apprenti", "cout.gratuit_en_apprentissage"))):
+        # R2 (Jarvis, 18/11) : sur une fiche d'apprentissage gratuite pour l'apprenti, le prix de l'école n'est jamais
+        # donné seul. Mesure du 18/11 : 6 fiches, chacune rattachée à une action Onisep (même diplôme, même lieu) dont le
+        # texte de prix dit lui-même « gratuit en apprentissage ».
+        lignes.append("- Prix : gratuit pour l'apprenti (selon la fiche)" + (
+            f" ; hors apprentissage, pour le même diplôme dans ce lieu : {prix}" if prix else "") + ".")
+    else:
+        app = (" ; gratuit en apprentissage (selon l'école)" if prix and _sab() != "prix_double"
+               and _gratuit(fiche, ("cout.gratuit_en_apprentissage",)) else "")
+        lignes.append("- Prix : " + (prix or "non publié par l'Onisep pour ce lieu") + app + ".")
+    structurees = []
+    if num("ecole_prix") is not None:
+        structurees.append({"valeur": float(num("ecole_prix")), "unite": "eur", "id": fid, "cle": "ecole_prix",
+                            "source_id": (v.get("ecole_prix") or (0, 0, None))[2], "libelle": "Prix (selon l'Onisep)"})
+    if num("ecole_prix_total") is not None:
+        structurees.append({"valeur": float(num("ecole_prix_total")), "unite": "eur", "id": fid,
+                            "cle": "ecole_prix_total", "source_id": (v.get("ecole_prix_total") or (0, 0, None))[2],
+                            "libelle": "Prix du cursus (selon l'Onisep)"})
+    if txt("ecole_places_2026"):
+        pl = json.loads(txt("ecole_places_2026"))
+        # Point 3 de la contre-relecture du 19/11 : la distinction ne sort que si la fiche a des places Parcoursup
+        # chiffrées (« Places : non disponible » dans 6 sorties sur 26). Point 2 : les places de la porte de la fiche.
+        psup_chiffre = fiche["formation"]["espace"] in ("psup", "psup_app") and any(
+            notion(k) in PLACES_PARCOURSUP and x.get("statut") == "disponible" for k, x in fiche["valeurs"].items())
+        lignes.append("- " + R.ligne_places(pl, parcoursup=psup_chiffre, porte_fiche=R.porte_de_la_fiche(txt("ecole_porte"), txt("ecole_entree"))))
+        structurees += [{"valeur": float(x["nombre"]), "unite": "places", "id": fid, "cle": "ecole_places_2026",
+                         "source_id": (v.get("ecole_places_2026") or (0, 0, None))[2],
+                         "libelle": f"Places 2026, {x.get('libelle') or x.get('colonne')}"}
+                        for x in pl if x.get("nombre") is not None]
+    if txt("ecole_delivre_par"):
+        lignes.append("- " + txt("ecole_delivre_par"))
+    if txt("ecole_devenir_12m"):
+        dev = json.loads(txt("ecole_devenir_12m"))
+        lignes.append("- " + R.ligne_devenir(dev))
+        if _sab() != "devenir_non_declare":
+            structurees += valeurs_devenir(dev, fid, (v.get("ecole_devenir_12m") or (0, 0, None))[2])
+    return lignes, structurees
+
+
+def valeurs_devenir(dev: dict, fid: str, source_id: str | None) -> list[dict]:
+    """Les chiffres écrits par `ligne_devenir`, déclarés au vérificateur comme `valeurs_parts_insersup` déclare ceux des
+    fiches publiques (fusion du 19/11 : écrit = déclaré) : trois parts, diplômés suivis, salaire s'il est écrit. Levier
+    `devenir_non_declare` : rien n'est déclaré."""
+    from src.v2 import rendu_v3b as R
+    from src.v2.outils import PARTS_NATIONALES
+    suivis, parts = R.parts_devenir(dev)
+    lib_ = f"(InserSup, promotion {', '.join(dev.get('promo') or [])}, chiffres de l'école)"
+    out = [{"valeur": float(x), "unite": "pct", "id": fid, "cle": f"insertion.ecole_part_{k}", "source_id": source_id,
+            "libelle": f"Insertion, diplômés suivis à 12 mois, {nom} {lib_}"}
+           for (k, nom), x in zip(PARTS_NATIONALES, parts)]
+    out.append({"valeur": float(suivis), "unite": "effectif", "id": fid, "cle": "insertion.ecole_diplomes_suivis",
+                "source_id": source_id, "libelle": f"Insertion, diplômés suivis à 12 mois {lib_}"})
+    sal = dev.get("salaire_median_12")
+    if sal:
+        out.append({"valeur": float(sal["valeur"]), "unite": "eur", "id": fid,
+                    "cle": "insertion.ecole_salaire_median_net_12m_eur",
+                    "source_id": source_id, "libelle": f"Salaire net mensuel médian des salariés en France, 12 mois "
+                                                       f"après (InserSup, promotion {sal['promo']}, chiffres de l'école)"})
+    return out
+
+
+# ── Concours ──────────────────────────────────────────────────────────────────────────────────
+def concours_nommes(o, texte: str) -> list[str]:
+    if _sab() == "concours_ignores" or not getattr(o, "concours_alias", None):
+        return []
+    t = f" {_plat(texte)} "
+    return sorted(i for i, noms in o.concours_alias.items() if any(f" {n} " in t for n in noms))
+
+
+def lire_concours(o, cid: str):
+    from src.v2 import rendu_v3b as R
+    from src.v2.outils import Resultat
+    x = o.concours.get(cid)
+    if x is None:
+        from src.base_c import outils as bc
+        raise bc.FiltreInvalide(f"concours {cid!r} inconnu")
+    return Resultat(texte=f"[fiche {cid}]\n" + R.fiche_concours(x), ids=[cid], meta={"concours": cid})
+
+
+def apres_outil(o, nom: str, params, r):
+    """Concours nommés par `trouver_formation` ou `chercher_connaissance` ; prix et places des écoles dans `comparer`."""
+    if nom in ("trouver_formation", "chercher_connaissance"):
+        texte = getattr(params, "texte", None) or getattr(params, "question", None) or ""
+        ids = concours_nommes(o, texte)
+        if ids:
+            if nom == "trouver_formation":
+                r.texte = ("Concours communs qui correspondent (à lire avec lire_fiche) :\n" + "\n".join(
+                    f"- [{i}] {o.concours[i]['nom']} : concours commun à plusieurs écoles" for i in ids) + "\n" + r.texte)
+            else:
+                r.texte += "\n\n" + "\n\n".join(lire_concours(o, i).texte for i in ids)
+            r.ids = list(r.ids) + ids
+    if nom == "comparer":
+        ecoles = [i for i in getattr(params, "ids", []) if i in getattr(o, "ecole_val", {})]
+        if ecoles:
+            from src.v2 import rendu_v3b as R
+            lignes = ["Écoles : prix et places par porte d'entrée (selon l'Onisep et le document du ministère des places "
+                      "2026) :"]
+            for i in ecoles:
+                v = o.ecole_val[i]
+                pl = (v.get("ecole_places_2026") or (None, None))[1]
+                lignes.append(f"- [{i}] {prix_court(v, i in getattr(o, 'ecole_gratuit', set()))} ; " + (R.ligne_places(
+                    json.loads(pl), max_voies=4, porte_fiche=R.porte_de_la_fiche(
+                        (v.get("ecole_porte") or (None, None))[1], (v.get("ecole_entree") or (None, None))[1])) if pl else
+                                                               "places : non publiées par le document du ministère"))
+            r.texte += "\n" + "\n".join(lignes)
+    return r

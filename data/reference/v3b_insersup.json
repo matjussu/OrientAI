@@ -1,0 +1,2060 @@
+{
+ "entrees": {
+  "insersup": "a235658ca5b0",
+  "v3b_rattachements": "8eaf03b68664",
+  "v3b_insersup_n3": "64de9d23bf51"
+ },
+ "dernier_millesime_non_salaries": "2022",
+ "couples": {
+  "0011402U|M000184": {
+   "uai": "0011402U",
+   "diplome": "M000184",
+   "libelle": "DIPLOME SUPERIEUR EN MARKETING, COMMERCE ET GESTION DE L'EGC CENTRE EST",
+   "uo_lib": "École de commerce et de gestion Centrest",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0061690E|8000241": {
+   "uai": "0061690E",
+   "diplome": "8000241",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES DE REALISATION AUDIOVISUELLE (DESRA) DE L'ESRA NICE",
+   "uo_lib": "École supérieure de réalisation audiovisuelle de Nice",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 83,
+   "part_emploi_sal_fr": 43.4,
+   "part_poursuite": 9.6,
+   "part_autre": 47.0,
+   "taux_brut_sortants": 48.0,
+   "taux_non_salarie": null
+  },
+  "0061690E|8000242": {
+   "uai": "0061690E",
+   "diplome": "8000242",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES EN FILM D'ANIMATION (DESFA) DE L'ESRA NICE",
+   "uo_lib": "École supérieure de réalisation audiovisuelle de Nice",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 34,
+   "part_emploi_sal_fr": 20.6,
+   "part_poursuite": 23.5,
+   "part_autre": 55.9,
+   "taux_brut_sortants": 26.92,
+   "taux_non_salarie": null
+  },
+  "0061690E|8000284": {
+   "uai": "0061690E",
+   "diplome": "8000284",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES DES TECHNIQUES DU SON (DESTS) DE L'ESRA PARIS",
+   "uo_lib": "École supérieure de réalisation audiovisuelle de Nice",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 26,
+   "part_emploi_sal_fr": 46.2,
+   "part_poursuite": 11.5,
+   "part_autre": 42.3,
+   "taux_brut_sortants": 52.17,
+   "taux_non_salarie": null
+  },
+  "0101059X|8000316": {
+   "uai": "0101059X",
+   "diplome": "8000316",
+   "libelle": "DIPLOME DE DESIGNER CONCEPTEUR DE PROJET DE L'ECOLE DE DESIGN DE TROYES",
+   "uo_lib": "Y SCHOOLS",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 47,
+   "part_emploi_sal_fr": 61.7,
+   "part_poursuite": 4.3,
+   "part_autre": 34.0,
+   "taux_brut_sortants": 64.44,
+   "taux_non_salarie": null
+  },
+  "0101059X|8000459": {
+   "uai": "0101059X",
+   "diplome": "8000459",
+   "libelle": "DIPLOME DE DESIGNER GRAPHIQUE DE L'ECOLE DE DESIGN DE TROYES",
+   "uo_lib": "Y SCHOOLS",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0101059X|M000049": {
+   "uai": "0101059X",
+   "diplome": "M000049",
+   "libelle": "DIPLOME DE SCBS TROYES - PGE",
+   "uo_lib": "Y SCHOOLS",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 193,
+   "part_emploi_sal_fr": 31.1,
+   "part_poursuite": 50.8,
+   "part_autre": 18.1,
+   "taux_brut_sortants": 63.16,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2180.0,
+    "promo": "2022"
+   }
+  },
+  "0101059X|M000173": {
+   "uai": "0101059X",
+   "diplome": "M000173",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME DE GESTION ET MANAGEMENT DES ENTREPRISES DE SCBS TROYES",
+   "uo_lib": "Y SCHOOLS",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 98,
+   "part_emploi_sal_fr": 19.4,
+   "part_poursuite": 63.3,
+   "part_autre": 17.3,
+   "taux_brut_sortants": 52.78,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 1820.0,
+    "promo": "2022"
+   }
+  },
+  "0101059X|M000213": {
+   "uai": "0101059X",
+   "diplome": "M000213",
+   "libelle": "DIPLOME EN MANAGEMENT DU TOURISME DE L'ECOLE SUPERIEURE DE TOURISME (GROUPE Y SCHOOL)",
+   "uo_lib": "Y SCHOOLS",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 37,
+   "part_emploi_sal_fr": 45.9,
+   "part_poursuite": 35.1,
+   "part_autre": 18.9,
+   "taux_brut_sortants": 70.83,
+   "taux_non_salarie": null
+  },
+  "0121367W|M000021": {
+   "uai": "0121367W",
+   "diplome": "M000021",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES EN COMMERCE ET GESTION DE L'EGC OCCITANIE (EX DIPLOME EGC MIDI-PYRENEES)",
+   "uo_lib": "École de gestion et de commerce d'Occitanie",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 122,
+   "part_emploi_sal_fr": 9.8,
+   "part_poursuite": 77.0,
+   "part_autre": 13.1,
+   "taux_brut_sortants": 42.86,
+   "taux_non_salarie": null
+  },
+  "0171427J|M000211": {
+   "uai": "0171427J",
+   "diplome": "M000211",
+   "libelle": "BACHELOR EN MANAGEMENT DU TOURISME ET DE L'HOTELLERIE DE EXCELIA GROUP",
+   "uo_lib": "Excelia Group",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 96,
+   "part_emploi_sal_fr": 25.0,
+   "part_poursuite": 52.1,
+   "part_autre": 22.9,
+   "taux_brut_sortants": 52.17,
+   "taux_non_salarie": null
+  },
+  "0171427J|M000238": {
+   "uai": "0171427J",
+   "diplome": "M000238",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME D'ETUDES SUPERIEURES EN COMMERCE ET MANAGEMENT OPERATIONNEL D'EXCELIA",
+   "uo_lib": "Excelia Group",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 453,
+   "part_emploi_sal_fr": 9.3,
+   "part_poursuite": 80.4,
+   "part_autre": 10.4,
+   "taux_brut_sortants": 47.19,
+   "taux_non_salarie": null
+  },
+  "0171427J|M000239": {
+   "uai": "0171427J",
+   "diplome": "M000239",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME EN MANAGEMENT GLOBAL ET COOPERATIONS INTERCULTURELLES (BBA) D'EXCELIA",
+   "uo_lib": "Excelia Group",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 147,
+   "part_emploi_sal_fr": 7.5,
+   "part_poursuite": 55.8,
+   "part_autre": 36.7,
+   "taux_brut_sortants": 16.92,
+   "taux_non_salarie": null
+  },
+  "0190805X|M000188": {
+   "uai": "0190805X",
+   "diplome": "M000188",
+   "libelle": "DIPLOME SUPERIEUR EN MARKETING, COMMERCE ET GESTION DE L'EGC BRIVE - INISUP",
+   "uo_lib": "INISUP",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0210099U|M000038": {
+   "uai": "0210099U",
+   "diplome": "M000038",
+   "libelle": "DIPLOME DE L'ECOLE SUPERIEURE DE COMMERCE DE DIJON - PGE",
+   "uo_lib": "Burgundy School of Business",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 553,
+   "part_emploi_sal_fr": 48.1,
+   "part_poursuite": 14.1,
+   "part_autre": 37.8,
+   "taux_brut_sortants": 56.0,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2400.0,
+    "promo": "2022"
+   }
+  },
+  "0210099U|M000108": {
+   "uai": "0210099U",
+   "diplome": "M000108",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES DE GESTION ET COMMERCE INTERNATIONAL DE L'ESC DIJON",
+   "uo_lib": "Burgundy School of Business",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 424,
+   "part_emploi_sal_fr": 9.0,
+   "part_poursuite": 77.6,
+   "part_autre": 13.4,
+   "taux_brut_sortants": 40.0,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 1800.0,
+    "promo": "2022"
+   }
+  },
+  "0261251U|M000024": {
+   "uai": "0261251U",
+   "diplome": "M000024",
+   "libelle": "DIPLOME SUPERIEUR EN MARKETING, COMMERCE ET GESTION DE L'EGC VALENCE",
+   "uo_lib": "École de Gestion et de Commerce de Valence",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0290127F|M000146": {
+   "uai": "0290127F",
+   "diplome": "M000146",
+   "libelle": "DIPLOME DE L'ECOLE SUPERIEURE DE COMMERCE DE BREST - PGE",
+   "uo_lib": "Brest Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 199,
+   "part_emploi_sal_fr": 19.6,
+   "part_poursuite": 67.3,
+   "part_autre": 13.1,
+   "taux_brut_sortants": 60.0,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2370.0,
+    "promo": "2022"
+   }
+  },
+  "0310156B|M000048": {
+   "uai": "0310156B",
+   "diplome": "M000048",
+   "libelle": "TOULOUSE BUSINESS SCHOOL - PGE",
+   "uo_lib": "TBS Education",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 1066,
+   "part_emploi_sal_fr": 50.7,
+   "part_poursuite": 15.5,
+   "part_autre": 33.9,
+   "taux_brut_sortants": 59.93,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2680.0,
+    "promo": "2022"
+   }
+  },
+  "0310156B|M000242": {
+   "uai": "0310156B",
+   "diplome": "M000242",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME D'ETUDES SUPERIEURES EN MANAGEMENT DE TBS",
+   "uo_lib": "TBS Education",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 513,
+   "part_emploi_sal_fr": 9.0,
+   "part_poursuite": 70.4,
+   "part_autre": 20.7,
+   "taux_brut_sortants": 30.26,
+   "taux_non_salarie": null
+  },
+  "0332524P|M000065": {
+   "uai": "0332524P",
+   "diplome": "M000065",
+   "libelle": "DIPLOME DE L'INSEEC BUSINESS SCHOOL - PGE",
+   "uo_lib": "Institut des études économiques et commerciales de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 238,
+   "part_emploi_sal_fr": 47.1,
+   "part_poursuite": 15.1,
+   "part_autre": 37.8,
+   "taux_brut_sortants": 55.45,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2190.0,
+    "promo": "2022"
+   }
+  },
+  "0332818J|M000004": {
+   "uai": "0332818J",
+   "diplome": "M000004",
+   "libelle": "DIPLOME DE MANAGER INTERNATIONAL DE L'ECOLE DE COMMERCE EUROPEENE (ECE)",
+   "uo_lib": "École de commerce européenne Bordeaux",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 135,
+   "part_emploi_sal_fr": 14.1,
+   "part_poursuite": 70.4,
+   "part_autre": 15.6,
+   "taux_brut_sortants": 47.5,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 1830.0,
+    "promo": "2022"
+   }
+  },
+  "0333326L|M000032": {
+   "uai": "0333326L",
+   "diplome": "M000032",
+   "libelle": "DIPLOME DE L'ECOLE MULTINATIONALE DES AFFAIRES (EBP INTERNATIONAL) - KEDGE BUSINESS SCHOOL",
+   "uo_lib": "KEDGE Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 153,
+   "part_emploi_sal_fr": 51.6,
+   "part_poursuite": 2.6,
+   "part_autre": 45.8,
+   "taux_brut_sortants": 53.02,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2790.0,
+    "promo": "2022"
+   }
+  },
+  "0333326L|M000081": {
+   "uai": "0333326L",
+   "diplome": "M000081",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME DE GESTION ET COMMERCE INTERNATIONAL (IBBA) DE KEDGE BS",
+   "uo_lib": "KEDGE Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 217,
+   "part_emploi_sal_fr": 11.5,
+   "part_poursuite": 58.1,
+   "part_autre": 30.4,
+   "taux_brut_sortants": 27.47,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 1970.0,
+    "promo": "2022"
+   }
+  },
+  "0333326L|M000089": {
+   "uai": "0333326L",
+   "diplome": "M000089",
+   "libelle": "PROGRAMME INGENIEUR D'AFFAIRES DE KEDGE BS",
+   "uo_lib": "KEDGE Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 92,
+   "part_emploi_sal_fr": 59.8,
+   "part_poursuite": 13.0,
+   "part_autre": 27.2,
+   "taux_brut_sortants": 68.75,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2750.0,
+    "promo": "2022"
+   }
+  },
+  "0333326L|M000133": {
+   "uai": "0333326L",
+   "diplome": "M000133",
+   "libelle": "PROGRAMME GRANDE ECOLE - PGE KEDGE BUSINESS SCHOOL",
+   "uo_lib": "KEDGE Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 1441,
+   "part_emploi_sal_fr": 55.9,
+   "part_poursuite": 7.5,
+   "part_autre": 36.6,
+   "taux_brut_sortants": 60.47,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2670.0,
+    "promo": "2022"
+   }
+  },
+  "0340137P|M000041": {
+   "uai": "0340137P",
+   "diplome": "M000041",
+   "libelle": "MONTPELLIER BUSINESS SCHOOL - PGE",
+   "uo_lib": "MBS",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 627,
+   "part_emploi_sal_fr": 50.9,
+   "part_poursuite": 8.8,
+   "part_autre": 40.4,
+   "taux_brut_sortants": 55.77,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2510.0,
+    "promo": "2022"
+   }
+  },
+  "0340137P|M000174": {
+   "uai": "0340137P",
+   "diplome": "M000174",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME EN MANAGEMENT INTERNATIONAL DES AFFAIRES (DMIA) DE MONTPELLIER BUSINESS SCHOOL",
+   "uo_lib": "MBS",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 366,
+   "part_emploi_sal_fr": 8.5,
+   "part_poursuite": 68.0,
+   "part_autre": 23.5,
+   "taux_brut_sortants": 26.5,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2010.0,
+    "promo": "2022"
+   }
+  },
+  "0340137P|M000261": {
+   "uai": "0340137P",
+   "diplome": "M000261",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES SPECIALISEES EN MANAGEMENT DES ORGANISATIONS (DESSMO) DE MONTPELLIER BS",
+   "uo_lib": "MBS",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 81,
+   "part_emploi_sal_fr": 14.8,
+   "part_poursuite": 27.2,
+   "part_autre": 58.0,
+   "taux_brut_sortants": 20.34,
+   "taux_non_salarie": null
+  },
+  "0352252H|8000284": {
+   "uai": "0352252H",
+   "diplome": "8000284",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES DES TECHNIQUES DU SON (DESTS) DE L'ESRA PARIS",
+   "uo_lib": "École supérieure de réalisation audiovisuelle - Rennes",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 25,
+   "part_emploi_sal_fr": 28.0,
+   "part_poursuite": 12.0,
+   "part_autre": 60.0,
+   "taux_brut_sortants": 31.82,
+   "taux_non_salarie": null
+  },
+  "0352252H|8000288": {
+   "uai": "0352252H",
+   "diplome": "8000288",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES DE REALISATION AUDIOVISUELLE (DESRA) DE L'ESRA PARIS",
+   "uo_lib": "École supérieure de réalisation audiovisuelle - Rennes",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 45,
+   "part_emploi_sal_fr": 51.1,
+   "part_poursuite": 13.3,
+   "part_autre": 35.6,
+   "taux_brut_sortants": 58.97,
+   "taux_non_salarie": null
+  },
+  "0352252H|8000289": {
+   "uai": "0352252H",
+   "diplome": "8000289",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES EN FILM D'ANIMATION (DESFA) DE L'ESRA PARIS",
+   "uo_lib": "École supérieure de réalisation audiovisuelle - Rennes",
+   "promo": [
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0352305R|M000045": {
+   "uai": "0352305R",
+   "diplome": "M000045",
+   "libelle": "DIPLOME DE L'ECOLE SUPERIEURE DE COMMERCE DE RENNES - PGE",
+   "uo_lib": "Rennes School of Business",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 875,
+   "part_emploi_sal_fr": 55.8,
+   "part_poursuite": 9.8,
+   "part_autre": 34.4,
+   "taux_brut_sortants": 61.85,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2540.0,
+    "promo": "2022"
+   }
+  },
+  "0352305R|M000221": {
+   "uai": "0352305R",
+   "diplome": "M000221",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME DE GESTION ET DE MANAGEMENT DES ENTREPRISES DE L'ESC RENNES",
+   "uo_lib": "Rennes School of Business",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 352,
+   "part_emploi_sal_fr": 6.0,
+   "part_poursuite": 68.5,
+   "part_autre": 25.6,
+   "taux_brut_sortants": 18.92,
+   "taux_non_salarie": null
+  },
+  "0352305R|M000222": {
+   "uai": "0352305R",
+   "diplome": "M000222",
+   "libelle": "DIPLOME SUPERIEUR EN FINANCE INTERNATIONALE DE L'ESC RENNES",
+   "uo_lib": "Rennes School of Business",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 43,
+   "part_emploi_sal_fr": 58.1,
+   "part_poursuite": 14.0,
+   "part_autre": 27.9,
+   "taux_brut_sortants": 67.57,
+   "taux_non_salarie": null
+  },
+  "0352305R|M000223": {
+   "uai": "0352305R",
+   "diplome": "M000223",
+   "libelle": "DIPLOME SUPERIEUR EN LOGISTIQUE ET GESTION DE LA CHAINE D'APPROVISIONNEMENT DE L'ESC RENNES",
+   "uo_lib": "Rennes School of Business",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 27,
+   "part_emploi_sal_fr": 63.0,
+   "part_poursuite": 11.1,
+   "part_autre": 25.9,
+   "taux_brut_sortants": 70.83,
+   "taux_non_salarie": null
+  },
+  "0352305R|M000224": {
+   "uai": "0352305R",
+   "diplome": "M000224",
+   "libelle": "DIPLOME SUPERIEUR EN MANAGEMENT DU MARKETING DIGITAL DE L'ESC RENNES",
+   "uo_lib": "Rennes School of Business",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 35,
+   "part_emploi_sal_fr": 54.3,
+   "part_poursuite": 2.9,
+   "part_autre": 42.9,
+   "taux_brut_sortants": 55.88,
+   "taux_non_salarie": null
+  },
+  "0382778N|M000182": {
+   "uai": "0382778N",
+   "diplome": "M000182",
+   "libelle": "DIPLOME SUPERIEUR EN DEVELOPPEMENT DIGITAL ET COMMERCIAL DE GRENOBLE ECOLE DE MANAGEMENT (GEM)",
+   "uo_lib": "GEM Alpine Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0440112H|M000010": {
+   "uai": "0440112H",
+   "diplome": "M000010",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - PROGRAMME DE GESTION ET MANAGEMENT DES ENTREPRISES D'AUDENCIA BUSINESS SCHOOL",
+   "uo_lib": "Audencia Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 363,
+   "part_emploi_sal_fr": 6.3,
+   "part_poursuite": 84.3,
+   "part_autre": 9.4,
+   "taux_brut_sortants": 40.35,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2060.0,
+    "promo": "2022"
+   }
+  },
+  "0440112H|M000011": {
+   "uai": "0440112H",
+   "diplome": "M000011",
+   "libelle": "DIPLOME D'AUDENCIA - ECOLE DE MANAGEMENT DE NANTES - PGE",
+   "uo_lib": "Audencia Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 1090,
+   "part_emploi_sal_fr": 61.4,
+   "part_poursuite": 5.4,
+   "part_autre": 33.2,
+   "taux_brut_sortants": 64.89,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2900.0,
+    "promo": "2022"
+   }
+  },
+  "0470974D|M000157": {
+   "uai": "0470974D",
+   "diplome": "M000157",
+   "libelle": "DIPLOME EGC AGEN - RESPONSABLE EN MARKETING, COMMERCIALISATION ET GESTION",
+   "uo_lib": "École de gestion et de commerce de Sud Management",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0490076S|M000205": {
+   "uai": "0490076S",
+   "diplome": "M000205",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME DE MANAGEMENT INTERNATIONAL DE L'ESSCA",
+   "uo_lib": "École supérieure des sciences commerciales d'Angers",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 313,
+   "part_emploi_sal_fr": 7.3,
+   "part_poursuite": 73.5,
+   "part_autre": 19.2,
+   "taux_brut_sortants": 27.71,
+   "taux_non_salarie": null
+  },
+  "0501840D|M000014": {
+   "uai": "0501840D",
+   "diplome": "M000014",
+   "libelle": "DIPLOME SUPERIEUR EN MARKETING, COMMERCE ET GESTION DE L'ECOLE DE GESTION ET DE COMMERCE DE NORMANDIE",
+   "uo_lib": "École de gestion et de commerce de Normandie",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 70,
+   "part_emploi_sal_fr": 31.4,
+   "part_poursuite": 60.0,
+   "part_autre": 8.6,
+   "taux_brut_sortants": 78.57,
+   "taux_non_salarie": null
+  },
+  "0542455A|M000062": {
+   "uai": "0542455A",
+   "diplome": "M000062",
+   "libelle": "DIPLOME DE L'INSTITUT COMMERCIAL DE NANCY- PGE",
+   "uo_lib": "ICN Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 584,
+   "part_emploi_sal_fr": 47.4,
+   "part_poursuite": 8.9,
+   "part_autre": 43.7,
+   "taux_brut_sortants": 52.07,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2480.0,
+    "promo": "2022"
+   }
+  },
+  "0542455A|M000099": {
+   "uai": "0542455A",
+   "diplome": "M000099",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT (ANCIENNEMENT PROGRAMME SUP EST) DE L'ICN",
+   "uo_lib": "ICN Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 359,
+   "part_emploi_sal_fr": 3.9,
+   "part_poursuite": 72.4,
+   "part_autre": 23.7,
+   "taux_brut_sortants": 14.14,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 1750.0,
+    "promo": "2022"
+   }
+  },
+  "0542455A|M000251": {
+   "uai": "0542455A",
+   "diplome": "M000251",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES SPECIALISEES EN MANAGEMENT PAR L'INNOVATION DE l'ICN",
+   "uo_lib": "ICN Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 30,
+   "part_emploi_sal_fr": 56.7,
+   "part_poursuite": 10.0,
+   "part_autre": 33.3,
+   "taux_brut_sortants": 62.96,
+   "taux_non_salarie": null
+  },
+  "0590346F|M000148": {
+   "uai": "0590346F",
+   "diplome": "M000148",
+   "libelle": "DIPLOME DE SKEMA - PGE",
+   "uo_lib": "Skema Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 1309,
+   "part_emploi_sal_fr": 60.0,
+   "part_poursuite": 6.0,
+   "part_autre": 34.1,
+   "taux_brut_sortants": 63.77,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2760.0,
+    "promo": "2022"
+   }
+  },
+  "0590350K|M000030": {
+   "uai": "0590350K",
+   "diplome": "M000030",
+   "libelle": "DIPLOME DE L'ECOLE DES HAUTES ETUDES COMMERCIALES - PGE",
+   "uo_lib": "École des hautes études commerciales du nord",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 1053,
+   "part_emploi_sal_fr": 49.1,
+   "part_poursuite": 15.4,
+   "part_autre": 35.5,
+   "taux_brut_sortants": 58.02,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 3030.0,
+    "promo": "2022"
+   }
+  },
+  "0590350K|M000087": {
+   "uai": "0590350K",
+   "diplome": "M000087",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME SUPERIEUR DE MANAGEMENT INTERNATIONAL DE L'ENTREPRISE DE L'EDHEC",
+   "uo_lib": "École des hautes études commerciales du nord",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 831,
+   "part_emploi_sal_fr": 8.7,
+   "part_poursuite": 69.0,
+   "part_autre": 22.4,
+   "taux_brut_sortants": 27.91,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2310.0,
+    "promo": "2022"
+   }
+  },
+  "0590350K|M000195": {
+   "uai": "0590350K",
+   "diplome": "M000195",
+   "libelle": "DIPLOME SUPERIEUR EN FINANCE DES MARCHES ET DES ENTREPRISES DE L'EDHEC",
+   "uo_lib": "École des hautes études commerciales du nord",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 184,
+   "part_emploi_sal_fr": 40.2,
+   "part_poursuite": 4.9,
+   "part_autre": 54.9,
+   "taux_brut_sortants": 42.29,
+   "taux_non_salarie": null
+  },
+  "0590350K|M000196": {
+   "uai": "0590350K",
+   "diplome": "M000196",
+   "libelle": "DIPLOME SUPERIEUR EN STRATEGIE ET GESTION DES ENTREPRISES DE L'EDHEC",
+   "uo_lib": "École des hautes études commerciales du nord",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 319,
+   "part_emploi_sal_fr": 39.8,
+   "part_poursuite": 3.1,
+   "part_autre": 57.1,
+   "taux_brut_sortants": 41.1,
+   "taux_non_salarie": null
+  },
+  "0593202K|M000179": {
+   "uai": "0593202K",
+   "diplome": "M000179",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME D'ETUDES SUPERIEURES EN AFFAIRES INTERNATIONALES (DESAI) DE L'IESEG",
+   "uo_lib": "Institut d'économie scientifique et de gestion",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0593202K|M000180": {
+   "uai": "0593202K",
+   "diplome": "M000180",
+   "libelle": "DIPLOME D'ETUDES SPECIALISEES EN MANAGEMENT INTERNATIONAL (DESMI) DE L'IESEG",
+   "uo_lib": "Institut d'économie scientifique et de gestion",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 329,
+   "part_emploi_sal_fr": 22.8,
+   "part_poursuite": 48.0,
+   "part_autre": 29.2,
+   "taux_brut_sortants": 43.86,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2820.0,
+    "promo": "2022"
+   }
+  },
+  "0593207R|8000191": {
+   "uai": "0593207R",
+   "diplome": "8000191",
+   "libelle": "DIPLOME DE L'ECOLE SUPERIEURE DE JOURNALISME DE LILLE",
+   "uo_lib": "École supérieure de journalisme de Lille",
+   "promo": [
+    "2023"
+   ],
+   "statut": "publie",
+   "diplomes": 56,
+   "part_emploi_sal_fr": 76.8,
+   "part_poursuite": 3.6,
+   "part_autre": 19.6,
+   "taux_brut_sortants": 79.63,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2750.0,
+    "promo": "2022"
+   }
+  },
+  "0630109B|M000037": {
+   "uai": "0630109B",
+   "diplome": "M000037",
+   "libelle": "DIPLOME DE L'ECOLE SUPERIEURE DE COMMERCE DE CLERMONT-FERRAND - PGE",
+   "uo_lib": "Clermont school of business",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 432,
+   "part_emploi_sal_fr": 50.5,
+   "part_poursuite": 20.1,
+   "part_autre": 29.4,
+   "taux_brut_sortants": 63.19,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2450.0,
+    "promo": "2022"
+   }
+  },
+  "0630109B|M000137": {
+   "uai": "0630109B",
+   "diplome": "M000137",
+   "libelle": "BACHELOR EN MANAGEMENT INTERNATIONAL - DIPLOME EN MANAGEMENT INTERNATIONAL DE L'ESC CLERMONT",
+   "uo_lib": "Clermont school of business",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 284,
+   "part_emploi_sal_fr": 12.0,
+   "part_poursuite": 70.1,
+   "part_autre": 18.0,
+   "taux_brut_sortants": 40.0,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 1950.0,
+    "promo": "2022"
+   }
+  },
+  "0690195M|M000244": {
+   "uai": "0690195M",
+   "diplome": "M000244",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME D'ETUDES SUPERIEURES EN COMMERCE ET MANAGEMENT OPERATIONNEL DE L'ESDES LYON",
+   "uo_lib": "Institut catholique de Lyon",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 290,
+   "part_emploi_sal_fr": 8.6,
+   "part_poursuite": 77.2,
+   "part_autre": 14.1,
+   "taux_brut_sortants": 37.88,
+   "taux_non_salarie": null
+  },
+  "0690197P|M000027": {
+   "uai": "0690197P",
+   "diplome": "M000027",
+   "libelle": "DIPLOME DE L'ECOLE DE MANAGEMENT DE LYON (PGE)",
+   "uo_lib": "EM Lyon Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 1376,
+   "part_emploi_sal_fr": 46.1,
+   "part_poursuite": 35.0,
+   "part_autre": 18.8,
+   "taux_brut_sortants": 71.03,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 3060.0,
+    "promo": "2022"
+   }
+  },
+  "0690197P|M000095": {
+   "uai": "0690197P",
+   "diplome": "M000095",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME D'ETUDES SUPERIEURES EN MANAGEMENT INTERNATIONAL DE L'EM LYON BUSINESS SCHOOL",
+   "uo_lib": "EM Lyon Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 491,
+   "part_emploi_sal_fr": 6.5,
+   "part_poursuite": 65.4,
+   "part_autre": 28.1,
+   "taux_brut_sortants": 18.82,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2360.0,
+    "promo": "2022"
+   }
+  },
+  "0693177D|M000111": {
+   "uai": "0693177D",
+   "diplome": "M000111",
+   "libelle": "BACHELOR COORDINATEUR DE PROJETS DE DEVELOPPEMENT INTERNATIONAL ET SOCIETAL DE L'ESCD3A (EX-DIPLOME RESPONSABLE OPERATIONNEL A L'INTERNATIONAL)",
+   "uo_lib": "École supérieure de commerce et de développement 3A",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 88,
+   "part_emploi_sal_fr": 19.3,
+   "part_poursuite": 50.0,
+   "part_autre": 30.7,
+   "taux_brut_sortants": 38.64,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 1640.0,
+    "promo": "2020"
+   }
+  },
+  "0693178E|8000280": {
+   "uai": "0693178E",
+   "diplome": "8000280",
+   "libelle": "DIPLOME DE DESSINATEUR PRATICIEN DE L'ECOLE EMILE COHL",
+   "uo_lib": "École Émile Cohl",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 154,
+   "part_emploi_sal_fr": 14.9,
+   "part_poursuite": 63.0,
+   "part_autre": 22.1,
+   "taux_brut_sortants": 40.35,
+   "taux_non_salarie": null
+  },
+  "0693180G|M000107": {
+   "uai": "0693180G",
+   "diplome": "M000107",
+   "libelle": "BACHELOR MARKETING & BUSINESS - DIPLOME DE RESPONSABLE DU MARKETING ET DU DEVELOPPEMENT COMMERCIAL DE IDRAC BS",
+   "uo_lib": "IDRAC Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 800,
+   "part_emploi_sal_fr": 9.1,
+   "part_poursuite": 76.8,
+   "part_autre": 14.1,
+   "taux_brut_sortants": 39.25,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 1950.0,
+    "promo": "2022"
+   }
+  },
+  "0693180G|M000134": {
+   "uai": "0693180G",
+   "diplome": "M000134",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES EN MARKETING, GESTION COMMERCIALE ET MANAGEMENT INTERNATIONAL DE L'IDRAC - PGE",
+   "uo_lib": "IDRAC Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 91,
+   "part_emploi_sal_fr": 56.0,
+   "part_poursuite": 4.4,
+   "part_autre": 39.6,
+   "taux_brut_sortants": 58.62,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2430.0,
+    "promo": "2022"
+   }
+  },
+  "0693453D|M000204": {
+   "uai": "0693453D",
+   "diplome": "M000204",
+   "libelle": "DIPLOME EN MANAGEMENT INTERNATIONAL DES ARTS CULINAIRES DE L'INSTITUT LYFE",
+   "uo_lib": "Institut Lyfe",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 138,
+   "part_emploi_sal_fr": 47.1,
+   "part_poursuite": 12.3,
+   "part_autre": 40.6,
+   "taux_brut_sortants": 53.72,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2000.0,
+    "promo": "2022"
+   }
+  },
+  "0694282E|M000065": {
+   "uai": "0694282E",
+   "diplome": "M000065",
+   "libelle": "DIPLOME DE L'INSEEC BUSINESS SCHOOL - PGE",
+   "uo_lib": "Institut des études économiques et commerciales de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 243,
+   "part_emploi_sal_fr": 49.8,
+   "part_poursuite": 11.1,
+   "part_autre": 39.1,
+   "taux_brut_sortants": 56.02,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2320.0,
+    "promo": "2022"
+   }
+  },
+  "0694373D|M000038": {
+   "uai": "0694373D",
+   "diplome": "M000038",
+   "libelle": "DIPLOME DE L'ECOLE SUPERIEURE DE COMMERCE DE DIJON - PGE",
+   "uo_lib": "Burgundy School of Business",
+   "promo": [
+    "2020"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0694373D|M000108": {
+   "uai": "0694373D",
+   "diplome": "M000108",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES DE GESTION ET COMMERCE INTERNATIONAL DE L'ESC DIJON",
+   "uo_lib": "Burgundy School of Business",
+   "promo": [
+    "2020"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0721513D|M000185": {
+   "uai": "0721513D",
+   "diplome": "M000185",
+   "libelle": "DIPLOME SUPERIEUR EN MARKETING, COMMERCE ET GESTION DE L'EGC DU MANS",
+   "uo_lib": "École de commerce et de gestion du Mans",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0750252S|M000077": {
+   "uai": "0750252S",
+   "diplome": "M000077",
+   "libelle": "DIPLOME DE L'INSTITUT SUPERIEUR DU COMMERCE DE PARIS - PGE",
+   "uo_lib": "Institut supérieur du commerce de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 359,
+   "part_emploi_sal_fr": 49.6,
+   "part_poursuite": 15.0,
+   "part_autre": 35.4,
+   "taux_brut_sortants": 58.36,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2550.0,
+    "promo": "2022"
+   }
+  },
+  "0750252S|M000229": {
+   "uai": "0750252S",
+   "diplome": "M000229",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME D'ETUDES SUPERIEURES EN MANAGEMENT DE L'ISC PARIS",
+   "uo_lib": "Institut supérieur du commerce de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 287,
+   "part_emploi_sal_fr": 8.4,
+   "part_poursuite": 74.9,
+   "part_autre": 16.7,
+   "taux_brut_sortants": 33.33,
+   "taux_non_salarie": null
+  },
+  "0752304X|M000194": {
+   "uai": "0752304X",
+   "diplome": "M000194",
+   "libelle": "DIPLOME DE DEVELOPPEUR COMMERCIAL ET MARKETING DE L'ISTEC PARIS",
+   "uo_lib": "Institut supérieur des sciences, techniques et économie commerciale de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 148,
+   "part_emploi_sal_fr": 10.8,
+   "part_poursuite": 74.3,
+   "part_autre": 14.9,
+   "taux_brut_sortants": 42.11,
+   "taux_non_salarie": null
+  },
+  "0753111Z|M000052": {
+   "uai": "0753111Z",
+   "diplome": "M000052",
+   "libelle": "PROGRAMME GRANDE ECOLE - PSB (PARIS SCHOOL OF BUSINESS)",
+   "uo_lib": "Paris School of Business",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 1177,
+   "part_emploi_sal_fr": 56.1,
+   "part_poursuite": 11.4,
+   "part_autre": 32.5,
+   "taux_brut_sortants": 63.28,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2690.0,
+    "promo": "2022"
+   }
+  },
+  "0753111Z|M000230": {
+   "uai": "0753111Z",
+   "diplome": "M000230",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME EN MANAGEMENT GENERAL ET INTERNATIONAL DE PSB (PARIS SCHOOL OF BUSINESS)",
+   "uo_lib": "Paris School of Business",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 306,
+   "part_emploi_sal_fr": 10.8,
+   "part_poursuite": 66.7,
+   "part_autre": 22.5,
+   "taux_brut_sortants": 32.35,
+   "taux_non_salarie": null
+  },
+  "0753147N|M000114": {
+   "uai": "0753147N",
+   "diplome": "M000114",
+   "libelle": "DIPLOME DE L'INSTITUT INTERNATIONAL DE COMMERCE ET DEVELOPPEMENT - PGE",
+   "uo_lib": "Institut international de commerce et de distribution de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 541,
+   "part_emploi_sal_fr": 66.4,
+   "part_poursuite": 11.1,
+   "part_autre": 22.6,
+   "taux_brut_sortants": 74.64,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2670.0,
+    "promo": "2022"
+   }
+  },
+  "0753147N|M000246": {
+   "uai": "0753147N",
+   "diplome": "M000246",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME RESPONSABLE DU DEVELOPPEMENT COMMERCIAL ET MARKETING DE L'ICD",
+   "uo_lib": "Institut international de commerce et de distribution de Paris",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 129,
+   "part_emploi_sal_fr": 11.6,
+   "part_poursuite": 73.6,
+   "part_autre": 14.7,
+   "taux_brut_sortants": 44.12,
+   "taux_non_salarie": null
+  },
+  "0753184D|M000159": {
+   "uai": "0753184D",
+   "diplome": "M000159",
+   "libelle": "DIPLOME EN ARTS CULINAIRES ET ENTREPRENEURIAT DE FERRANDI",
+   "uo_lib": "FERRANDI Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 74,
+   "part_emploi_sal_fr": 59.5,
+   "part_poursuite": 16.2,
+   "part_autre": 24.3,
+   "taux_brut_sortants": 70.97,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2070.0,
+    "promo": "2022"
+   }
+  },
+  "0753324F|8000240": {
+   "uai": "0753324F",
+   "diplome": "8000240",
+   "libelle": "DIPLOME DES HAUTES ETUDES CINEMATOGRAPHIQUES (DHEC) DE L'ESRA PARIS",
+   "uo_lib": "École supérieure de réalisation audiovisuelle de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 31,
+   "part_emploi_sal_fr": 35.5,
+   "part_poursuite": 0.0,
+   "part_autre": 64.5,
+   "taux_brut_sortants": 35.48,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 1770.0,
+    "promo": "2022"
+   }
+  },
+  "0753324F|8000284": {
+   "uai": "0753324F",
+   "diplome": "8000284",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES DES TECHNIQUES DU SON (DESTS) DE L'ESRA PARIS",
+   "uo_lib": "École supérieure de réalisation audiovisuelle de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 127,
+   "part_emploi_sal_fr": 45.7,
+   "part_poursuite": 7.9,
+   "part_autre": 46.5,
+   "taux_brut_sortants": 49.57,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2030.0,
+    "promo": "2022"
+   }
+  },
+  "0753324F|8000288": {
+   "uai": "0753324F",
+   "diplome": "8000288",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES DE REALISATION AUDIOVISUELLE (DESRA) DE L'ESRA PARIS",
+   "uo_lib": "École supérieure de réalisation audiovisuelle de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 206,
+   "part_emploi_sal_fr": 21.8,
+   "part_poursuite": 16.0,
+   "part_autre": 62.1,
+   "taux_brut_sortants": 26.01,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 1820.0,
+    "promo": "2022"
+   }
+  },
+  "0753324F|8000289": {
+   "uai": "0753324F",
+   "diplome": "8000289",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES EN FILM D'ANIMATION (DESFA) DE L'ESRA PARIS",
+   "uo_lib": "École supérieure de réalisation audiovisuelle de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 28,
+   "part_emploi_sal_fr": 39.3,
+   "part_poursuite": 14.3,
+   "part_autre": 46.4,
+   "taux_brut_sortants": 45.83,
+   "taux_non_salarie": null
+  },
+  "0753547Y|M000054": {
+   "uai": "0753547Y",
+   "diplome": "M000054",
+   "libelle": "PROGRAMME GRANDE ECOLE DE L'ESCP EUROPE",
+   "uo_lib": "ESCP Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 1166,
+   "part_emploi_sal_fr": 46.6,
+   "part_poursuite": 10.3,
+   "part_autre": 43.1,
+   "taux_brut_sortants": 51.91,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 3360.0,
+    "promo": "2022"
+   }
+  },
+  "0753547Y|M000158": {
+   "uai": "0753547Y",
+   "diplome": "M000158",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME D'ETUDES SUPERIEURES EN COMMERCE ET ENTREPRENEURIAT DE L'ESCP EUROPE",
+   "uo_lib": "ESCP Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 481,
+   "part_emploi_sal_fr": 8.9,
+   "part_poursuite": 38.3,
+   "part_autre": 52.8,
+   "taux_brut_sortants": 14.48,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 1850.0,
+    "promo": "2022"
+   }
+  },
+  "0753620C|M000161": {
+   "uai": "0753620C",
+   "diplome": "M000161",
+   "libelle": "DIPLOME EN MANAGEMENT INTERNATIONAL DE L'ISG",
+   "uo_lib": "Institut Supérieur de Gestion de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 72,
+   "part_emploi_sal_fr": 6.9,
+   "part_poursuite": 58.3,
+   "part_autre": 34.7,
+   "taux_brut_sortants": 16.67,
+   "taux_non_salarie": null
+  },
+  "0754032A|8000383": {
+   "uai": "0754032A",
+   "diplome": "8000383",
+   "libelle": "DIPLOME D'ARCHITECTE D'INTERIEUR-DESIGNER DE L'ECOLE CAMONDO",
+   "uo_lib": "École Camondo",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 63,
+   "part_emploi_sal_fr": 27.0,
+   "part_poursuite": 4.8,
+   "part_autre": 68.3,
+   "taux_brut_sortants": 28.33,
+   "taux_non_salarie": null
+  },
+  "0754107G|8000384": {
+   "uai": "0754107G",
+   "diplome": "8000384",
+   "libelle": "DIPLOME DE DIRECTEUR-DIRECTRICE DE LA CREATION DE ESMOD",
+   "uo_lib": "École supérieure de la mode et du design",
+   "promo": [
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0754500J|M000065": {
+   "uai": "0754500J",
+   "diplome": "M000065",
+   "libelle": "DIPLOME DE L'INSEEC BUSINESS SCHOOL - PGE",
+   "uo_lib": "Institut des études économiques et commerciales de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 477,
+   "part_emploi_sal_fr": 49.7,
+   "part_poursuite": 9.9,
+   "part_autre": 40.5,
+   "taux_brut_sortants": 55.12,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2620.0,
+    "promo": "2022"
+   }
+  },
+  "0754566F|8000186": {
+   "uai": "0754566F",
+   "diplome": "8000186",
+   "libelle": "DIPLOME DE CREATEUR-CONCEPTEUR DE MODE DE L'IFM",
+   "uo_lib": "Institut français de la mode",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 45,
+   "part_emploi_sal_fr": 48.9,
+   "part_poursuite": 2.2,
+   "part_autre": 48.9,
+   "taux_brut_sortants": 50.0,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2800.0,
+    "promo": "2021"
+   }
+  },
+  "0754928Z|8000361": {
+   "uai": "0754928Z",
+   "diplome": "8000361",
+   "libelle": "DIPLOME DE CONCEPTEUR ET REALISATEUR DE FILMS D'ANIMATION DES GOBELINS",
+   "uo_lib": "Gobelins - L'École de l'image",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 47,
+   "part_emploi_sal_fr": 14.9,
+   "part_poursuite": 2.1,
+   "part_autre": 83.0,
+   "taux_brut_sortants": 15.22,
+   "taux_non_salarie": null
+  },
+  "0755237K|M000254": {
+   "uai": "0755237K",
+   "diplome": "M000254",
+   "libelle": "DIPLOME SUPERIEUR EN MANAGEMENT ET GESTION DE PPA",
+   "uo_lib": "PPA Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 259,
+   "part_emploi_sal_fr": 24.3,
+   "part_poursuite": 64.1,
+   "part_autre": 11.6,
+   "taux_brut_sortants": 67.74,
+   "taux_non_salarie": null
+  },
+  "0760167U|M000126": {
+   "uai": "0760167U",
+   "diplome": "M000126",
+   "libelle": "DIPLOME DE NEOMA - PGE",
+   "uo_lib": "Neoma Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 1519,
+   "part_emploi_sal_fr": 58.5,
+   "part_poursuite": 7.4,
+   "part_autre": 34.0,
+   "taux_brut_sortants": 63.23,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2750.0,
+    "promo": "2022"
+   }
+  },
+  "0760167U|M000153": {
+   "uai": "0760167U",
+   "diplome": "M000153",
+   "libelle": "PROGRAMME TEMA DE NEOMA BUSINESS SCHOOL",
+   "uo_lib": "Neoma Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 57,
+   "part_emploi_sal_fr": 59.6,
+   "part_poursuite": 10.5,
+   "part_autre": 29.8,
+   "taux_brut_sortants": 66.67,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2640.0,
+    "promo": "2022"
+   }
+  },
+  "0760167U|M000191": {
+   "uai": "0760167U",
+   "diplome": "M000191",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES SPECIALISEES EN MANAGEMENT INTERNATIONAL DE NEOMA BUSINESS SCHOOL",
+   "uo_lib": "Neoma Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 266,
+   "part_emploi_sal_fr": 27.1,
+   "part_poursuite": 3.4,
+   "part_autre": 69.5,
+   "taux_brut_sortants": 28.02,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2640.0,
+    "promo": "2022"
+   }
+  },
+  "0760167U|M000215": {
+   "uai": "0760167U",
+   "diplome": "M000215",
+   "libelle": "BACHELOR EN MANAGEMENT DES SERVICES DE NEOMA BS",
+   "uo_lib": "Neoma Business School",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 45,
+   "part_emploi_sal_fr": 35.6,
+   "part_poursuite": 51.1,
+   "part_autre": 13.3,
+   "taux_brut_sortants": 72.73,
+   "taux_non_salarie": null
+  },
+  "0760167U|M000237": {
+   "uai": "0760167U",
+   "diplome": "M000237",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME D'ETUDES SUPERIEURES EN DEVELOPPEMENT INTERNATIONAL ET ENTREPRENEURIAT DE NEOMA BS",
+   "uo_lib": "Neoma Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 378,
+   "part_emploi_sal_fr": 5.6,
+   "part_poursuite": 81.0,
+   "part_autre": 13.5,
+   "taux_brut_sortants": 29.17,
+   "taux_non_salarie": null
+  },
+  "0760168V|M000050": {
+   "uai": "0760168V",
+   "diplome": "M000050",
+   "libelle": "DIPLOME DE L'ECOLE DE MANAGEMENT DE NORMANDIE - PGE",
+   "uo_lib": "EM Normandie Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 1172,
+   "part_emploi_sal_fr": 51.8,
+   "part_poursuite": 11.0,
+   "part_autre": 37.2,
+   "taux_brut_sortants": 58.2,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2610.0,
+    "promo": "2022"
+   }
+  },
+  "0760168V|M000233": {
+   "uai": "0760168V",
+   "diplome": "M000233",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME D'ENSEIGNEMENT SUPERIEUR EN MANAGEMENT (BM) DE EM NORMANDIE",
+   "uo_lib": "EM Normandie Business School",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 295,
+   "part_emploi_sal_fr": 6.1,
+   "part_poursuite": 79.0,
+   "part_autre": 14.9,
+   "taux_brut_sortants": 29.03,
+   "taux_non_salarie": null
+  },
+  "0760168V|M000235": {
+   "uai": "0760168V",
+   "diplome": "M000235",
+   "libelle": "DIPLOME D'ETUDES SPECIALISEES EN MANAGEMENT INTERNATIONAL DE L'EM NORMANDIE",
+   "uo_lib": "EM Normandie Business School",
+   "promo": [
+    "2023"
+   ],
+   "statut": "publie",
+   "diplomes": 25,
+   "part_emploi_sal_fr": 40.0,
+   "part_poursuite": 12.0,
+   "part_autre": 48.0,
+   "taux_brut_sortants": 45.45,
+   "taux_non_salarie": null
+  },
+  "0781981E|M000178": {
+   "uai": "0781981E",
+   "diplome": "M000178",
+   "libelle": "DIPLOME SUPERIEUR EN MARKETING, VENTE ET GESTION DE SUP DE V",
+   "uo_lib": "SUP de V",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0781997X|8000243": {
+   "uai": "0781997X",
+   "diplome": "8000243",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES EN TECHNIQUES DE L'IMAGE ET DU SON (DESTIS) DE 3IS",
+   "uo_lib": "Institut International de l’Image et du Son",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 205,
+   "part_emploi_sal_fr": 29.3,
+   "part_poursuite": 20.0,
+   "part_autre": 50.7,
+   "taux_brut_sortants": 36.59,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 1810.0,
+    "promo": "2022"
+   }
+  },
+  "0783054W|M000029": {
+   "uai": "0783054W",
+   "diplome": "M000029",
+   "libelle": "DIPLOME DE L'ECOLE DES HAUTES ETUDES COMMERCIALES JOUY EN JOSAS - PGE",
+   "uo_lib": "École des hautes études commerciales de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 891,
+   "part_emploi_sal_fr": 46.2,
+   "part_poursuite": 15.3,
+   "part_autre": 38.5,
+   "taux_brut_sortants": 54.57,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 3780.0,
+    "promo": "2022"
+   }
+  },
+  "0783054W|M000198": {
+   "uai": "0783054W",
+   "diplome": "M000198",
+   "libelle": "DIPLOME EN FINANCE INTERNATIONALE DE HEC PARIS",
+   "uo_lib": "École des hautes études commerciales de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0783054W|M000199": {
+   "uai": "0783054W",
+   "diplome": "M000199",
+   "libelle": "DIPLOME EN DEVELOPPEMENT DURABLE ET INNOVATION SOCIALE DE HEC PARIS",
+   "uo_lib": "École des hautes études commerciales de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0783054W|M000200": {
+   "uai": "0783054W",
+   "diplome": "M000200",
+   "libelle": "DIPLOME EN MANAGEMENT STRATEGIQUE DE HEC PARIS",
+   "uo_lib": "École des hautes études commerciales de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0783054W|M000201": {
+   "uai": "0783054W",
+   "diplome": "M000201",
+   "libelle": "DIPLOME EN ECONOMIE ET FINANCE (EX-DIPLOME EN ECONOMIE FINANCIERE ET MANAGERIALE) DE HEC PARIS",
+   "uo_lib": "École des hautes études commerciales de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0783054W|M000202": {
+   "uai": "0783054W",
+   "diplome": "M000202",
+   "libelle": "DIPLOME EN MARKETING DE HEC PARIS",
+   "uo_lib": "École des hautes études commerciales de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0783054W|M000210": {
+   "uai": "0783054W",
+   "diplome": "M000210",
+   "libelle": "DIPLOME EN COMPTABILITE ET GESTION FINANCIERE DE HEC PARIS",
+   "uo_lib": "École des hautes études commerciales de Paris",
+   "promo": [
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0800080C|M000156": {
+   "uai": "0800080C",
+   "diplome": "M000156",
+   "libelle": "DIPLOME EN GESTION ET MARKETING DE L'ESC AMIENS",
+   "uo_lib": "Ecole supérieure de commerce d'Amiens Picardie",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 194,
+   "part_emploi_sal_fr": 8.2,
+   "part_poursuite": 80.4,
+   "part_autre": 11.3,
+   "taux_brut_sortants": 42.11,
+   "taux_non_salarie": null
+  },
+  "0900362E|M000135": {
+   "uai": "0900362E",
+   "diplome": "M000135",
+   "libelle": "DIPLOME D'INGENIEUR D'AFFAIRES INDUSTRIELLES DE L'ESTA BELFORT",
+   "uo_lib": "École supérieure des technologies et des affaires de Belfort",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 108,
+   "part_emploi_sal_fr": 52.8,
+   "part_poursuite": 7.4,
+   "part_autre": 39.8,
+   "taux_brut_sortants": 57.0,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2390.0,
+    "promo": "2022"
+   }
+  },
+  "0912255G|8000410": {
+   "uai": "0912255G",
+   "diplome": "8000410",
+   "libelle": "DIPLOME D'ETUDES SUPERIEURES DE GESTION DE TELECOM ECOLE DE MANAGEMENT",
+   "uo_lib": "Institut Mines-Télécom",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 310,
+   "part_emploi_sal_fr": 51.6,
+   "part_poursuite": 11.3,
+   "part_autre": 37.1,
+   "taux_brut_sortants": 58.18,
+   "taux_non_salarie": null
+  },
+  "0912255G|8000411": {
+   "uai": "0912255G",
+   "diplome": "8000411",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME EN MANAGEMENT ET NOUVELLES TECHNOLOGIES DE TELECOM ECOLE DE MANAGEMENT",
+   "uo_lib": "Institut Mines-Télécom",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0922007G|M000209": {
+   "uai": "0922007G",
+   "diplome": "M000209",
+   "libelle": "BACHELOR EN MANAGEMENT DE L'EDC PARIS",
+   "uo_lib": "EDC Paris Business School",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 211,
+   "part_emploi_sal_fr": 5.7,
+   "part_poursuite": 83.4,
+   "part_autre": 10.9,
+   "taux_brut_sortants": 34.29,
+   "taux_non_salarie": null
+  },
+  "0922369A|M000091": {
+   "uai": "0922369A",
+   "diplome": "M000091",
+   "libelle": "DIPLOME DE L'ECOLE DE MANAGEMENT LEONARD DE VINCI-LA DEFENSE - PGE",
+   "uo_lib": "Pôle universitaire Léonard-de-Vinci",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 848,
+   "part_emploi_sal_fr": 49.5,
+   "part_poursuite": 19.5,
+   "part_autre": 31.0,
+   "taux_brut_sortants": 61.49,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 2680.0,
+    "promo": "2022"
+   }
+  },
+  "0922369A|M000256": {
+   "uai": "0922369A",
+   "diplome": "M000256",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIGITAL ET BUSINESS INTERNATIONAL DE L'EMLV",
+   "uo_lib": "Pôle universitaire Léonard-de-Vinci",
+   "promo": [
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "0951214D|8000311": {
+   "uai": "0951214D",
+   "diplome": "8000311",
+   "libelle": "SCIENCES DES DONNEES ET TECHNIQUES ANALYTIQUES POUR LA GESTION, DIPLOME CONJOINT - CENTRALESUPELEC ET ESSEC",
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 64,
+   "part_emploi_sal_fr": 39.1,
+   "part_poursuite": 1.6,
+   "part_autre": 59.4,
+   "taux_brut_sortants": 39.68,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 3210.0,
+    "promo": "2022"
+   }
+  },
+  "0951214D|M000060": {
+   "uai": "0951214D",
+   "diplome": "M000060",
+   "libelle": "DIPLOME DE L'ECOLE SUPERIEURE DES SCIENCES ECONOMIQUES ET COMMERCIALES - PGE",
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 867,
+   "part_emploi_sal_fr": 55.8,
+   "part_poursuite": 5.7,
+   "part_autre": 38.5,
+   "taux_brut_sortants": 59.17,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 3450.0,
+    "promo": "2022"
+   }
+  },
+  "0951214D|M000154": {
+   "uai": "0951214D",
+   "diplome": "M000154",
+   "libelle": "DIPLOME EN FINANCE DE L'ESSEC",
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 63,
+   "part_emploi_sal_fr": 28.6,
+   "part_poursuite": 4.8,
+   "part_autre": 66.7,
+   "taux_brut_sortants": 30.0,
+   "taux_non_salarie": null,
+   "salaire_median_12": {
+    "valeur": 3640.0,
+    "promo": "2022"
+   }
+  },
+  "0951214D|M000231": {
+   "uai": "0951214D",
+   "diplome": "M000231",
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME D'ETUDES SUPERIEURES DE MANAGEMENT INTERNATIONAL (GLOBAL BBA) DE L'ESSEC",
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "promo": [
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 596,
+   "part_emploi_sal_fr": 8.4,
+   "part_poursuite": 64.1,
+   "part_autre": 27.5,
+   "taux_brut_sortants": 23.36,
+   "taux_non_salarie": null
+  },
+  "9720719Z|M000019": {
+   "uai": "9720719Z",
+   "diplome": "M000019",
+   "libelle": "DIPLOME SUPERIEUR EN MARKETING, COMMERCE ET GESTION DE L'ECOLE DE GESTION ET DE COMMERCE DE LA MARTINIQUE",
+   "uo_lib": "École de gestion et de commerce de la Martinique",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 80,
+   "part_emploi_sal_fr": 8.8,
+   "part_poursuite": 72.5,
+   "part_autre": 18.8,
+   "taux_brut_sortants": 31.82,
+   "taux_non_salarie": null
+  },
+  "9730279R|M000187": {
+   "uai": "9730279R",
+   "diplome": "M000187",
+   "libelle": "DIPLOME SUPERIEUR EN MARKETING, COMMERCE ET GESTION DE L'EGC GUYANE",
+   "uo_lib": "Ecole de commerce et de gestion de Guyane",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "non_publie",
+   "raison": "taux non publié (effectif sous 20, même cumulé)"
+  },
+  "9830642F|M000026": {
+   "uai": "9830642F",
+   "diplome": "M000026",
+   "libelle": "DIPLOME DE RESPONSABLE EN MARKETING, COMMERCIALISATION ET GESTION DE L'ECOLE DE GESTION ET DE COMMERCE DU PACIFIQUE SUD",
+   "uo_lib": "EGC du Pacifique Sud",
+   "promo": [
+    "2023",
+    "2024"
+   ],
+   "statut": "publie",
+   "diplomes": 49,
+   "part_emploi_sal_fr": 6.1,
+   "part_poursuite": 59.2,
+   "part_autre": 34.7,
+   "taux_brut_sortants": 15.0,
+   "taux_non_salarie": null
+  }
+ }
+}

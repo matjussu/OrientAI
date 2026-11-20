@@ -1,0 +1,150 @@
+{
+ "lot": "v3b_concours",
+ "note": "Décision 14 de Matteo (option B). Cas ÉCRITS avant C3 : ROUGES tant que C3 ne rend pas les nœuds concours:* (trouver_formation, repli de chercher_connaissance) ; le harnais C5 doit reconnaître le motif concours:. Verdict : VERT si l'id visé est dans la sortie.",
+ "cas": [
+  {
+   "type": "concours",
+   "formulation": "c'est quoi la BCE ?",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "c'est quoi la BCE"
+   },
+   "vise": "concours:bce"
+  },
+  {
+   "type": "concours",
+   "formulation": "quelles écoles recrutent par la BCE ?",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "concours BCE"
+   },
+   "vise": "concours:bce"
+  },
+  {
+   "type": "concours",
+   "formulation": "c'est quoi Ecricome Prépa ?",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "c'est quoi Ecricome Prépa"
+   },
+   "vise": "concours:ecricome_prepa"
+  },
+  {
+   "type": "concours",
+   "formulation": "quelles écoles recrutent par Ecricome Prépa ?",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "concours Ecricome Prépa"
+   },
+   "vise": "concours:ecricome_prepa"
+  },
+  {
+   "type": "concours",
+   "formulation": "c'est quoi le concours ACCÈS ?",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "c'est quoi le concours ACCÈS"
+   },
+   "vise": "concours:acces"
+  },
+  {
+   "type": "concours",
+   "formulation": "quelles écoles recrutent par le concours ACCÈS ?",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "concours ACCÈS"
+   },
+   "vise": "concours:acces"
+  },
+  {
+   "type": "concours",
+   "formulation": "c'est quoi le concours EGC ?",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "c'est quoi le concours EGC"
+   },
+   "vise": "concours:egc"
+  },
+  {
+   "type": "concours",
+   "formulation": "quelles écoles recrutent par le concours EGC ?",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "concours Banque d épreuves EGC"
+   },
+   "vise": "concours:egc"
+  },
+  {
+   "type": "concours",
+   "formulation": "c'est quoi le concours Passerelle ?",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "c'est quoi le concours Passerelle"
+   },
+   "vise": "concours:passerelle"
+  },
+  {
+   "type": "concours",
+   "formulation": "quelles écoles recrutent par le concours Passerelle ?",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "concours Concours Passerelle"
+   },
+   "vise": "concours:passerelle"
+  },
+  {
+   "type": "concours",
+   "formulation": "c'est quoi Ecricome Bachelor ?",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "c'est quoi Ecricome Bachelor"
+   },
+   "vise": "concours:ecricome_bachelor"
+  },
+  {
+   "type": "concours",
+   "formulation": "quelles écoles recrutent par Ecricome Bachelor ?",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "concours Ecricome Bachelor"
+   },
+   "vise": "concours:ecricome_bachelor"
+  },
+  {
+   "type": "concours",
+   "formulation": "c'est quoi Tremplin ?",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "c'est quoi Tremplin"
+   },
+   "vise": "concours:ecricome_tremplin"
+  },
+  {
+   "type": "concours",
+   "formulation": "quelles écoles recrutent par Tremplin ?",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "concours Ecricome Tremplin Bac+2 et Tremplin Bac+3"
+   },
+   "vise": "concours:ecricome_tremplin"
+  },
+  {
+   "type": "concours",
+   "formulation": "c'est quoi le concours Sésame ?",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "c'est quoi le concours Sésame"
+   },
+   "vise": "concours:sesame"
+  },
+  {
+   "type": "concours",
+   "formulation": "quelles écoles recrutent par le concours Sésame ?",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "concours Sésame"
+   },
+   "vise": "concours:sesame"
+  }
+ ]
+}

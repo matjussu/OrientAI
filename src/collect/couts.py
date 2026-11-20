@@ -118,6 +118,14 @@ _FOURCHETTE = re.compile(rf"^de {_N} euros jusqu'à {_N} euros en (\d{{4}})(?:\s
 _ANNUEL = re.compile(rf"^{_N}\s*(?:euros)?\s*par (?:ans?|année)\b")
 _APPRENTISSAGE = re.compile(r"gratuite? en apprentissage", re.I)
 _BOURSIERS = re.compile(r"gratuite? pour les boursiers", re.I)
+# M5 de la relecture de la prod (17/11) : une précision qui soumet le montant à une prise en charge ou à un public
+# (région, reconversion, formation continue, liste principale) ne dit pas le coût pour l'élève admis en voie initiale.
+# Motif de la mesure (`docs/catalogue/revue/relecture-prod/mesures/M5_couts.py`, PEC) : 77 fiches de la base
+# 0cf2d76283bc où un tel montant était affiché nu (ergothérapie de Mulhouse, 8 500 euros de reconversion). Le montant
+# n'entre plus dans un champ chiffré ; le texte de la source reste, et `montant_sous_condition` le signale. Le motif
+# peut manquer des formulations (non relu un par un). Levier ORIENTIA_SABOTAGE_COUTS=condition_montree.
+_CONDITION = re.compile(r"pris en charge|prise en charge|financement|financé|éligib|eligib|reconversion|promotion "
+                        r"professionnelle|liste principale|formation continue|conseil régional|région", re.I)
 
 
 def _entier(txt: str) -> int:
@@ -132,6 +140,7 @@ class CoutOnisep:
     annee: str
     gratuit_apprentissage: bool
     gratuit_boursiers: bool
+    sous_condition: bool = False
 
 
 def lire_cout_onisep(texte: str | None) -> CoutOnisep | None:
@@ -155,6 +164,7 @@ def lire_cout_onisep(texte: str | None) -> CoutOnisep | None:
         annee=annee,
         gratuit_apprentissage=bool(_APPRENTISSAGE.search(precision)),
         gratuit_boursiers=bool(_BOURSIERS.search(precision)),
+        sous_condition=bool(_CONDITION.search(precision)),
     )
 
 
@@ -170,6 +180,7 @@ def _valeur_vide() -> dict:
         "gratuit_en_apprentissage": None,
         "gratuit_boursiers": None,
         "texte_source": None,
+        "montant_sous_condition": None,
     }
 
 
@@ -277,10 +288,12 @@ class CalculCout:
                 "l'Onisep ne publie pas de coût lisible pour cette formation",
                 "onisep_ideo_actions_es", rattachement=rattachement,
             )
+        cache = lu.sous_condition and os.environ.get("ORIENTIA_SABOTAGE_COUTS") != "condition_montree"
         valeur = _valeur_vide() | {
-            "scolarite_total_eur": lu.total_eur,
-            "scolarite_annuel_eur": lu.annuel_eur,
-            "fourchette_eur": list(lu.fourchette_eur) if lu.fourchette_eur else None,
+            "scolarite_total_eur": None if cache else lu.total_eur,
+            "scolarite_annuel_eur": None if cache else lu.annuel_eur,
+            "fourchette_eur": list(lu.fourchette_eur) if lu.fourchette_eur and not cache else None,
+            "montant_sous_condition": True if cache else None,
             "annee_tarif": lu.annee,
             "gratuit_en_apprentissage": True if lu.gratuit_apprentissage else None,
             "gratuit_boursiers": True if lu.gratuit_boursiers else None,
@@ -302,7 +315,7 @@ class CalculCout:
         lignes = self.par_uai.get((fiche.get("cod_uai") or "").strip(), [])
         if not lignes:
             return self.ref.non_disponible(
-                "aucune formation de ce lieu d'enseignement dans le jeu Onisep",
+                "aucune formation de ce lieu d'enseignement dans les données de l'Onisep",
                 "onisep_ideo_actions_es", rattachement="onisep_uai",
             )
         famille = FAMILLES_ONISEP.get(fiche.get("fili_code"))

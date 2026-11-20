@@ -179,7 +179,8 @@ def test_g7_aucun_nombre_lu_dans_un_marqueur_sur_toute_la_base():
     # sur elles aussi (marqueur [[univ:...]]).
     # Train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t) : 34 895 = 33 677 - 2 696 fiches sorties + 2 645
     # neuves + 1 088 licences professionnelles et 181 M2 nés de SISE (espace univ).
-    assert len(ids) == 34895 and lus == 0
+    # Train V3b (base finale 6c6761484548, 19/11) : 35 049 = 34 895 + 154 fiches neuves d'école (univ:e…, désignables).
+    assert len(ids) == 35049 and lus == 0
     # Témoin positif dans le même test : sans lui, le zéro ne prouverait rien.
     temoin = "La formation [[psup:2495]] a 52 places. Selon la page [[s1]], il faut 3 ans."
     assert [(c.value, c.unit) for c in vf.chiffres(temoin)] == [(52.0, "places")]

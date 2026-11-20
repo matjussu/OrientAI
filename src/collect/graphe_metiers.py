@@ -130,6 +130,18 @@ def sabotage() -> str | None:
     return s if s.startswith(("metier_", "etape_")) else None
 
 
+# M12a de la relecture de la prod (17/11) : la correspondance du lot 4 relie par la FILIÈRE Parcoursup, et la filière
+# d'un double diplôme est celle du diplôme simple : 15 doubles diplômes de Sciences Po reliés au bachelor de 3 ans
+# (durée, métiers), 2 doubles EFTS et 2 doubles BUT (mesure du 18/11 sur la base 0cf2d76283bc, 19 liens sur 18 079).
+# Un double diplôme n'est pas le diplôme simple : il n'est pas relié par sa filière. Même motif que
+# couts.EST_DOUBLE. Levier ORIENTIA_SABOTAGE_SOCLE=metier_double_relie_au_simple.
+EST_DOUBLE = re.compile(r"\bdouble[- ](licence|dipl[ôo]me)\b", re.I)
+
+
+def double_hors_correspondance(intitule: str | None) -> bool:
+    return bool(EST_DOUBLE.search(intitule or "")) and sabotage() != "metier_double_relie_au_simple"
+
+
 def texte_page(p: Path) -> str:
     """Texte d'une page archivée : HTML sans scripts ni balises, entités décodées, espaces réduits ; un .txt (texte
     copié du DOM) aux espaces réduits. Les extraits se relisent dans ce texte-là (T-ETAPE-EXTRAIT)."""
@@ -576,6 +588,9 @@ class Metiers:
             if not lignes or f.get("type") not in TYPES_LOT4[lignes[0]["niveau"]]:
                 continue
             if lignes[0]["niveau"] == "cs" and not (f.get("intitule") or "").startswith(INTITULE_CS):
+                continue
+            if double_hors_correspondance(f.get("intitule")):
+                self.comptes["lot4_doubles_non_relies_au_simple"] += 1
                 continue
             mode = lignes[0]["mode"]
             if mode == "parcours_fl":

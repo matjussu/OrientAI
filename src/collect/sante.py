@@ -14,6 +14,7 @@ verrouillé (`data/raw/sante/`, empreinte au verrou `data/reference/sources_offi
 """
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass, field
 
@@ -250,7 +251,7 @@ def _date_fr(iso: str) -> str:
 
 
 # ── calcul du champ `sante` d'une fiche ─────────────────────────────────────────────────────
-RAISON_HORS_PANEL = "hors du panel de 10 universités dont les pages ont été collectées à la main"
+RAISON_HORS_PANEL = "université hors des 10 dont les places publiées sont reprises ici"
 RAISON_PASSAGE_NON_PUBLIE = "l'université ne publie pas de taux de passage sur les pages consultées"
 
 
@@ -314,9 +315,12 @@ class CalculSante:
         if c is None:
             return {**self._non_disponible_recherche(r, "l'université ne publie pas ses capacités MMOPK sur les pages consultées"),
                     "portee": "universite"}
+        from src.collect.sante_universites import ventiler_las
         valeur = {
             "universite": universite, "rentree": c.rentree, "total": c.total,
-            "par_filiere": {f: c.par_filiere.get(f) for f in FILIERES_MMOPK},
+            # M17a : LAS 1 et LAS 2 ou 3 séparées quand la ligne LAS est une somme publiée (`ventiler_las`).
+            "par_filiere": {f: ventiler_las(c.par_filiere.get(f), os.environ.get("ORIENTIA_SABOTAGE_SANTE"))
+                            for f in FILIERES_MMOPK},
             "voies_publiees": list(c.voies_publiees), "texte_source": " ".join(c.extraits), "note": c.note,
             # Filières publiées dans un autre document (kinésithérapie à Bordeaux et à Lyon 1).
             "sources_complementaires": [
@@ -329,8 +333,12 @@ class CalculSante:
         valeur |= {"entree_2e_annee": entree, "entree_preuve": preuve}
         # D4 (lot PASS/LAS) : le millésime dit l'entrée en 2e année visée, relue dans le document, jamais déduite de
         # l'écriture de l'année seule.
+        # Relecture d'affichage V3b (18/11, point 4, S-22) : « le document ne dit pas quelle entrée en 2e année il vise »,
+        # juste après son titre « numerus apertus MMOPK 2027-2028 », se lisait comme une contradiction. La phrase dit
+        # maintenant ce que le document donne (son année) et ce qu'il ne dit pas en toutes lettres.
         millesime = (f"entrée en 2e année en {entree} (document : « {preuve} »)" if entree else
-                     f"« {preuve} » : le document ne dit pas quelle entrée en 2e année il vise")
+                     f"document : « {preuve} » ; il donne cette année sans dire en toutes lettres quelle entrée en 2e "
+                     "année elle désigne")
         champ = self.ref.disponible(valeur, c.source_id, millesime, "universite_de_la_fiche")
         return {**self._empreinte(champ, c.source_id), "portee": "universite"}
 

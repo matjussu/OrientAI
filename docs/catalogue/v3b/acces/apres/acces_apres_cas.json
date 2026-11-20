@@ -1,0 +1,350 @@
+[
+ {
+  "vise": "univ:e2db8799d00",
+  "formulation": "ESMOD",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "ESMOD"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "1 candidat(s) (à lire avec lire_fiche) :\n- [univ:e2db8799d00] ESMOD international : directeur de création mode et industries créatives, entrée après un bac+3 | ESMOD international | Paris (score 1.0)"
+ },
+ {
+  "vise": "univ:e2db8799d00",
+  "formulation": "je veux faire directeur de création dans la mode",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "directeur de création mode"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [univ:e2db8799d00] ESMOD international : directeur de création mode et industries créatives, entrée après un bac+3 | ESMOD international | Paris (score 1.0)\n- [psup:21593] DN MADE - Matériaux - Spécialité : Recherche et création textile/surface, mode, cadre de vie, image | Lycée La Martinière-Diderot | Lyon (score 0.67)\n- [psup:24096] DN MADE - Mode - Spécialité : Modes plurielles : Création vêtements, accessoires, images | Lycée Denis Diderot | Marseille (score 0.67)\n- [psup:24391] DN MADE - Mode - Spécialité recherche et création: collection ,matière et communication de mode | Lycée Choiseul | Tours (score 0.67)\n- [psup:24729] DN MADE - Mode - Spécialité : Création - Développement de collection de mode | Lycée Sévigné | Tourcoing (score 0.67)\n- [psup:30912] DN MADE - Mode - Création mode, Textile et Image | Lycée Ambroise Vollard | Saint-Pierre (score 0.67)\n- [psup:24113] Formation des écoles de commerce et de management Bac + 5 - Programme Grandes Ecoles - Grade Master | ISTEC - Ecole Supérieure de Commerce et de Marketing | Paris (score 0.67)\n- [mm:1601780R2VSX] MODE - Mode | Université Lumière - Lyon 2 | Lyon (score 0.33)\n- [mm:1106071Z5U2T] CREATION ARTISTIQUE - Danse Thérapie | Université Paris Cité | Paris (score 0.33)\n- [mm:1106071Z7GQ1] CREATION ARTISTIQUE - Arts plastiques thérapie | Université Paris Cité | Paris (score 0.33)\n273 candidats ont le même score que le 10e, dont 270 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+ },
+ {
+  "vise": "univ:e2db8799d00",
+  "formulation": "une école de stylisme à Paris après une licence",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "stylisme",
+   "commune": "Paris"
+  },
+  "erreur": null,
+  "verdict": "ROUGE",
+  "texte": "1 candidat(s) (à lire avec lire_fiche) :\n- [psup:21963] DN MADE - Mode - Spécialité : Stylisme, image et médiatisation | Esaa Duperré | Paris (score 1.0)"
+ },
+ {
+  "vise": "univ:e2db8799d00",
+  "formulation": "formation de styliste à Paris",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "styliste",
+   "commune": "Paris"
+  },
+  "erreur": null,
+  "verdict": "ROUGE",
+  "texte": "aucune formation ne correspond à 'styliste' ; établissements proches : ['Lycée Alexis Monteil', 'Lycée Albert Einstein', 'Lycée Astier', 'Lycée Joliot-Curie', 'Lycée Joliot Curie']. 0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique et le numérique, les maths, la physique-chimie, les sciences de l'ingénieur, les sciences de la vie, la santé, le sport, l'économie et la gestion, le droit, les lettres, les langues et la communication, les sciences humaines, les arts, le design et l'image, le tourisme, l'hôtellerie et la restauration, le transport et la logistique, la coiffure et l'esthétique, la sécurité, ainsi que l'enseignement et l'éducation, et l'apprentissage seulement en partie. Les écoles d'architecture et certaines formations post-bac d'établissement (mises à niveau, diplômes d'université) n'y sont pas encore. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas »."
+ },
+ {
+  "vise": "univ:e2db8799d00",
+  "formulation": "un master dans la mode",
+  "outil": "chercher_masters",
+  "arguments": {
+   "mention_contient": "mode"
+  },
+  "erreur": null,
+  "verdict": "ROUGE",
+  "texte": "Filtres appliqués : {\"session\": \"2025\", \"mention_contient\": \"mode\"}\n122 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [mm:0900820SRD2N] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:0900820SV72L] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:0900827ZU58L] MONNAIE, BANQUE, FINANCE, ASSURANCE - Ingénierie FInancière et Modélisation | Université Sorbonne Paris Nord | Villetaneuse : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:0901184NNWE5] SCIENCES ET GENIE DES MATERIAUX - Physique et Mécanique des Matériaux (S1), Modélisation et simulation en mécanique (S2) | Université Sorbonne Paris Nord | Villetaneuse : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1005321JANDZ] HISTOIRE DU DROIT ET DES INSTITUTIONS - Histoire de la pensée juridique moderne (homon"
+ },
+ {
+  "vise": "univ:e3bd9db5c24",
+  "formulation": "Besign",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "Besign"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "1 candidat(s) (à lire avec lire_fiche) :\n- [univ:e3bd9db5c24] Besign - The Sustainable Design School : designer, entrée après le bac | Besign - The Sustainable Design School | Cagnes-sur-Mer (score 1.0)"
+ },
+ {
+  "vise": "univ:e3bd9db5c24",
+  "formulation": "The Sustainable Design School",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "Sustainable Design School"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [univ:e3bd9db5c24] Besign - The Sustainable Design School : designer, entrée après le bac | Besign - The Sustainable Design School | Cagnes-sur-Mer (score 1.0)\n- [psup:27159] Formation des écoles supérieure d'art Bac + 3 - Bachelor Créativité et Design | KEDGE BUSINESS SCHOOL - Site de Marseille | Marseille (score 0.67)\n- [psup:52794] Formation des écoles de commerce et de management Bac + 3 - Bachelor en IA et Management spécialisation IA et Design Digital | SKEMA Business School- Campus Grand Paris (Suresnes - 92) | Suresnes (score 0.67)\n- [mm:1604295UCLZA] DESIGN | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.33)\n- [mm:1800326ECRTA] DESIGN | Université de Lorraine | Nancy (score 0.33)\n- [mm:0900820S3JVP] BIO-INFORMATIQUE - In Silico Drug Design - Molécules Bioactives  (simple diplôme) | Université Paris Cité | Paris (score 0.33)\n- [mm:0900820S5RJ8] BIO-INFORMATIQUE - In Silico Drug Design - Molécules Bioactives (double diplôme Franco-Italien) | Université Paris Cité | Paris (score 0.33)\n- [mm:0900820SRD2N] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris (score 0.33)\n- [mm:0900820SV72L] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris (score 0.33)\n- [mm:1201809P2WZ7] HUMANITES ET INDUSTRIES CREATIVES - Design centré expérience (UxD) | Université de technologie de Compiègne | Compiègne (score 0.33)\n827 candidats ont le même score que le 10e, dont 820 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+ },
+ {
+  "vise": "univ:e3bd9db5c24",
+  "formulation": "école de design à Cagnes-sur-Mer",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "design",
+   "commune": "Cagnes-sur-Mer"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "3 candidat(s) (à lire avec lire_fiche) :\n- [univ:e3bd9db5c24] Besign - The Sustainable Design School : designer, entrée après le bac | Besign - The Sustainable Design School | Cagnes-sur-Mer (score 1.0)\n- [psup:24348] DN MADE - Objet - Spécialité : Design produit, usage, conception, innovation, production | Lycée Léonard De Vinci | Antibes (9,7 km) (score 1.0)\n- [psup:24345] DN MADE - Numérique - Spécialité : Design d'interfaces, motion design et dispositifs interactifs | Lycée René Goscinny | Drap (18,2 km) (score 1.0)"
+ },
+ {
+  "vise": "univ:e3bd9db5c24",
+  "formulation": "devenir designer après le bac, à Nice ou autour",
+  "outil": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "designer",
+   "departements": [
+    "06"
+   ]
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Filtres appliqués : {\"session\": \"2025\", \"departements\": [\"06\"], \"intitule_contient\": \"designer\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n0 formation(s) trouvée(s) sur Parcoursup et MonMaster ; d'autres sources en donnent ci-dessous\nFormations d'écoles hors Parcoursup qui passent les mêmes filtres : 1 (selon l'Onisep et le RNCP ; ni Parcoursup ni MonMaster ne les portent ; à lire avec lire_fiche).\n- [univ:e3bd9db5c24] Besign - The Sustainable Design School : designer, entrée après le bac | Besign - The Sustainable Design School | Cagnes-sur-Mer | prix : environ 9 600 euros par an"
+ },
+ {
+  "vise": "univ:e3bd9db5c24",
+  "formulation": "une formation de design écoresponsable",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "design durable"
+  },
+  "erreur": null,
+  "verdict": "ROUGE",
+  "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:24103] DN MADE - Objet - Spécialité : Design pour une industrie durable | Lycée Jean Perrin | Marseille (score 1.0)\n- [psup:32705] DN MADE - Matériaux - SPÉCIALITÉ : TEXTILE -  PARCOURS : design de résilience, prospective et développement durable | Lycée Louis-Armand | Mulhouse (score 1.0)\n- [psup:40083] DN MADE - Objet - Design de·produits / conception durable et soutenable | Lycée la Tourrache | La Garde (score 1.0)\n- [psup_app:32706] DN MADE - Matériaux - en apprentissage - SPÉCIALITÉ : TEXTILE - PARCOURS : design de résilience, prospective et développement durable | Lycée Louis-Armand | Mulhouse (score 1.0)\n- [mm:1604295UCLZA] DESIGN | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.5)\n- [mm:1800326ECRTA] DESIGN | Université de Lorraine | Nancy (score 0.5)\n- [mm:0900820S3JVP] BIO-INFORMATIQUE - In Silico Drug Design - Molécules Bioactives  (simple diplôme) | Université Paris Cité | Paris (score 0.5)\n- [mm:0900820S5RJ8] BIO-INFORMATIQUE - In Silico Drug Design - Molécules Bioactives (double diplôme Franco-Italien) | Université Paris Cité | Paris (score 0.5)\n- [mm:0900820SRD2N] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris (score 0.5)\n- [mm:0900820SV72L] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris (score 0.5)\n364 candidats ont le même score que le 10e, dont 358 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+ },
+ {
+  "vise": "univ:ebb1200083c",
+  "formulation": "le MSc de HEC et Polytechnique",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "MSc HEC Polytechnique"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [univ:ebb1200083c] École des Hautes Études Commerciales de Paris : Master of Science and Technology, entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 0.67)\n- [mm:1501354GKSRL] MATHEMATIQUES ET APPLICATIONS - M1 - Mathématiques Appliquées | Institut polytechnique de Paris | Palaiseau (score 0.33)\n- [mm:1501525TCWZ8] INGENIERIE NUCLEAIRE - M1 - Nuclear Engineering | Institut polytechnique de Paris | Palaiseau (score 0.33)\n- [mm:1501600ZIMRY] GESTION DE PATRIMOINE - CONSEIL EN GESTION ET TRANSMISSION DE PATRIMOINE | Université Polytechnique Hauts-de-France | Valenciennes (score 0.33)\n- [mm:1501829YWEQT] DESIGN - M1 Recherche en Design | Institut polytechnique de Paris | Palaiseau (score 0.33)\n- [mm:1502087DMUTJ] SOCIOLOGIE - M1  - Sociologie Quantitative et Démographie | Institut polytechnique de Paris | Palaiseau (score 0.33)\n- [mm:1502394M2N18] DROIT DE L'IMMOBILIER - DROIT ET FINANCEMENT DE L'IMMOBILIER (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Polytechnique Hauts-de-France | Valenciennes (score 0.33)\n- [mm:1502394MWAU7] DROIT DE L'IMMOBILIER - DROIT ET FINANCEMENT DE L'IMMOBILIER (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Polytechnique Hauts-de-France | Valenciennes (score 0.33)\n- [mm:1502423U6VJE] NUTRITION ET SCIENCES DES ALIMENTS - MAITRISE DE LA QUALITE ET DES RISQUES POUR LES BONNES PRATIQUES DE FABRICATION EN INDUSTRIE AGRO-ALIMENTAIRE (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Polytechnique Hauts-de-France | Cambrai (score 0.33)\n- [mm:1502423UURKC] NUTRITION ET SCIENCES DES ALIMENTS - MAITRISE DE LA QUALITE ET DES RISQUES POUR LES BONNES PRATIQUES DE FABRICATION E"
+ },
+ {
+  "vise": "univ:ebb1200083c",
+  "formulation": "X-HEC",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "X-HEC"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "11 candidat(s), dont les 11 à égalité au meilleur score (à lire avec lire_fiche) :\n- [mm:1604308HKEH7] DROIT DES AFFAIRES - Droit des affaires parcours HEC | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.5)\n- [psup:17415] Licence - Humanités - Parcours Lettres classiques et/ou Lettres, cultures et patrimoine | Institut Saint-Pie X | Paris (score 0.5)\n- [psup:9553] Licence - Histoire | Institut Saint-Pie X | Paris (score 0.5)\n- [univ:e6a19ca1f41] École des Hautes Études Commerciales de Paris : diplôme en finance internationale (HEC Paris), entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 0.5)\n- [univ:ea14baf1a08] École des Hautes Études Commerciales de Paris : diplôme du programme grande école d'HEC Paris, entrée après une prépa ou un bac+2 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 0.5)\n- [univ:e083453af9a] École des Hautes Études Commerciales de Paris : diplôme en comptabilité et gestion financière, entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 0.5)\n- [univ:e1f94df7210] École des Hautes Études Commerciales de Paris : diplôme en marketing, entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 0.5)\n- [univ:e93b7210bed] École des Hautes Études Commerciales de Paris : diplôme en management stratégique, entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 0.5)\n- [univ:ea1055f248c] École des Hautes Études Commerciales de Paris : diplôme en développement durable et innovation sociale, entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 0.5)\n- [univ:ebb1200083c] École des Hautes Études Commerciales de Paris : Master of Science and Technology, entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 0.5)\n- [univ:efa99df1fa0] École des Hautes Études Commerciales de Paris : diplôme en économie et"
+ },
+ {
+  "vise": "univ:ebb1200083c",
+  "formulation": "Master of Science and Technology",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "Master of Science and Technology"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [univ:ebb1200083c] École des Hautes Études Commerciales de Paris : Master of Science and Technology, entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 1.0)\n- [mm:0900916WQ3HF] SCIENCES DU LANGAGE - Logos - Philosophy, Linguistics, Logic and Computer Science | Université Paris Cité | Paris (score 0.75)\n- [mm:1501637PV6GQ] INFORMATIQUE - M1 Quantum and Distributed Computer Science (PR1063) | Université Paris-Saclay | Gif-sur-Yvette (score 0.75)\n- [mm:1602453XIGN6] MATHEMATIQUES APPLIQUEES, STATISTIQUE - Ingénierie des risques économiques et financiers - Finance, Actuariat, Economic Risks and Data Science | Université de Bordeaux | Pessac (score 0.75)\n- [mm:1900318WEB3V] GENIE MECANIQUE - AM2S (Advanced Manufacturing and Materials Science) | Arts et Métiers Sciences et Technologies | Aix-en-Provence (score 0.75)\n- [mm:2000280ENTQ7] INFORMATIQUE - INFORMATION TECHNOLOGY FOR SMART AND SUSTAINABLE MOBILITY (IT4SSM) | Institut national des sciences appliquées Hauts-de-France | Valenciennes (score 0.75)\n- [mm:2100219P2Y3X] SCIENCE DE LA DURABILITE - Tropical Biodiversity and Ecosystems (TROPIMUNDO) | Université de la Nouvelle-Calédonie | NOUMÉA (score 0.75)\n- [mm:2200011N3KHN] SCIENCE DE LA DURABILITE - GREEN - Master of Applied Social Sciences in Energy and environmental Transitions (ASSET) (homonyme : même nom, établissement et commune que 3 autres fiches ; rien ici ne les distingue, chacune a ses chiffres) | Université de Pau et des Pays de l'Adour | Pau (score 0.75)\n- [mm:2200011N7SGI] SCIENCE DE LA DURABILITE - GREEN - Master of Applied Social Sciences in Energy and environmental Transitions (ASSET) (homonyme : même nom, établissement et commune que 3 autres fiches ; rien ici ne les distingue, chacune a ses chiffres) | Université de Pau et des Pays de l'Adour | Pau (score 0.75)\n- [mm:2200011NEAIV] SCIENCE DE LA DURABILITE - GREEN - Mas"
+ },
+ {
+  "vise": "univ:ebb1200083c",
+  "formulation": "un master science et technologie à HEC",
+  "outil": "chercher_masters",
+  "arguments": {
+   "mention_contient": "science et technologie"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Filtres appliqués : {\"session\": \"2025\", \"mention_contient\": \"science et technologie\"}\n1 formation(s) trouvée(s)\n- [mm:1900276AVT8D] INFORMATIQUE - Science et technologie du logiciel (STL) | Sorbonne Université | Paris : Nombre de candidatures lors de la campagne précédente : 977 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 32 places (campagne en cours, relevé du 2026-09-25, S1) ; non disponible (la fiche publique affiche la capacité de la campagne en cours (2026)) ; Taux d'accès : 18 % (campagne précédente, relevé du 2026-09-25, S1)\nSources : S1 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI\nFormations recensées par le ministère (SISE, inscrits 2024-25) qui passent les mêmes filtres : 2 (ni Parcoursup ni MonMaster ne les portent ; capacité et conditions d'entrée non publiées dans les jeux nationaux ; à lire avec lire_fiche).\n- [univ:s32424690fa6] Master Sciences de l'univers et technologies spatiales, 2e année (M2) | Université Paris sciences et lettres | Paris\n- [univ:sa1db13b4a3c] Master Sciences et technologie de l'agriculture, de l'alimentation et de l'environnement, 2e année (M2) | Université Paris-Saclay | Montpellier\nFormations d'écoles de même valeur qu'un master accessibles après un bac+3 ou un bac+4 (selon le RNCP ; ce ne sont pas des masters) : 1\n- [univ:ebb1200083c] École des Hautes Études Commerciales de Paris : Master of Science and Technology, entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas | prix : entre 26 000 et 38 400 euros pour le cursus, selon le parcours"
+ },
+ {
+  "vise": "univ:ebb1200083c",
+  "formulation": "master à HEC à Jouy-en-Josas",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "HEC master",
+   "commune": "Jouy-en-Josas"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [mm:1604308HKEH7] DROIT DES AFFAIRES - Droit des affaires parcours HEC | Université Paris 1 - Panthéon Sorbonne | Paris (score 1.0)\n- [univ:ebb1200083c] École des Hautes Études Commerciales de Paris : Master of Science and Technology, entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 1.0)\n- [mm:1501525TCWZ8] INGENIERIE NUCLEAIRE - M1 - Nuclear Engineering | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:1501525TJZE3] INGENIERIE NUCLEAIRE - Nuclear Energy (M1) | Université Paris sciences et lettres | Saclay (3,2 km) (score 0.5)\n- [mm:1501525TS1WA] INGENIERIE NUCLEAIRE - M1 Nuclear Engineering (PR1162) | Université Paris-Saclay | Orsay (3,2 km) (score 0.5)\n- [mm:2000156V47Q3] INFORMATIQUE - M1 - Parallel and Distributed Systems | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:2000156V7WJI] INFORMATIQUE - M1 - Cyber Physical Systems | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:2000156VDUGW] INFORMATIQUE - M1 - Foundations of Computer Science | Institut polytechnique de Paris | Saclay (3,2 km) (score 0.5)\n- [mm:2000156VMT6J] INFORMATIQUE - M1 - Data and Artificial Intelligence | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:2000156VQK6W] INFORMATIQUE - M1 - Interaction, Graphic and Design | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n1483 candidats ont le même score que le 10e, dont 1475 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+ },
+ {
+  "vise": "concours:bce",
+  "formulation": "c'est quoi la BCE ?",
+  "outil": "chercher_connaissance",
+  "arguments": {
+   "question": "c'est quoi la BCE"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Aucune section du corpus de procédures ne répond à « c'est quoi la BCE » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.\n\n[fiche concours:bce]\nBCE : concours commun à plusieurs écoles (document du ministère des places 2026, annexe 1 « Banques et concours communs »).\nÉcoles et programmes du document qui recrutent par lui : 18, pour 4 880 places offertes à la session 2026 : SKEMA Business School (programme grande école) : 565 ; GEM - Grenoble Ecole de Management (programme grande école) : 545 ; Audencia Business School Nantes (programme grande école) : 525 ; emlyon Business School (programme grande école) : 525 ; EDHEC Business School (programme grande école) : 490 ; ESSEC (programme grande école) : 445 ; ESCP Business School (programme grande école) : 430 ; HEC Paris (programme grande école) : 415 ; et 10 autres.\nClaire ne connaît ni les épreuves ni les dates. Le document dit : « Les candidats sont invités à se reporter aux communications des banques d'épreuves ou des écoles pour les modalités d'inscription et pour les dates de concours. »"
+ },
+ {
+  "vise": "concours:bce",
+  "formulation": "quelles écoles recrutent par la BCE ?",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "concours BCE"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Concours communs qui correspondent (à lire avec lire_fiche) :\n- [concours:bce] BCE : concours commun à plusieurs écoles\nles 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [mm:0900967B56UE] DROIT PUBLIC - Concours A+ | Université Paris-Panthéon-Assas | Paris (score 0.5)\n- [mm:1604347AB8GJ] PATRIMOINE ET MUSEES - Préparation aux concours du patrimoine | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.5)\n- [mm:1800440DBC73] HISTOIRE DE L'ART - Recherche et concours en histoire de l'art | Université de Tours | Tours (score 0.5)\n- [mm:1800838MZVB7] LETTRES - Recherche et concours | Aix-Marseille Université | Aix-en-Provence (score 0.5)\n- [psup:12483] CUPGE - Préparation aux concours des écoles de commerce, Parcours Economie- Finance | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille (score 0.5)\n- [psup:12484] CUPGE - Préparation aux concours des écoles de commerce, Parcours Gestion | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille (score 0.5)\n- [psup:23965] Licence - Portail Préparation concours IEP Sciences politiques (mention Histoire) | Institut national universitaire Champollion | Albi (score 0.5)\n- [psup:23966] Licence - Portail Préparation concours IEP Sciences politiques (mention Sociologie) | Institut national universitaire Champollion | Albi (score 0.5)\n- [psup:23967] Licence - Portail Préparation concours IEP Sciences politiques (mention Géographie et aménagement) | Institut national universitaire Champollion | Albi (score 0.5)\n- [psup:25048] FCIL - préparation aux concours de la sécurité publique et civile | Lycée professionnel Estaque (L') | Marseille (score 0.5)\n34 candidats ont le même score que le 10e, dont 24 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+ },
+ {
+  "vise": "concours:ecricome_prepa",
+  "formulation": "c'est quoi Ecricome Prépa ?",
+  "outil": "chercher_connaissance",
+  "arguments": {
+   "question": "c'est quoi Ecricome Prépa"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Aucune section du corpus de procédures ne répond à « c'est quoi Ecricome Prépa » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.\n\n[fiche concours:ecricome_prepa]\nEcricome Prépa : concours commun à plusieurs écoles (document du ministère des places 2026, annexe 1 « Banques et concours communs »).\nÉcoles et programmes du document qui recrutent par lui : 5, pour 1 970 places offertes à la session 2026 : NEOMA Business School (programme grande école - Reims & Rouen) : 705 ; KEDGE Business School (programme grande école) : 560 ; Rennes School of Business (ESC Rennes) (programme grande école) : 300 ; Montpellier Business School (MBS School of Businessà Montpellier et Paris (programme grande école) : 285 ; EM Strasbourg (programme grande école) : 120.\nLe document cite aussi, sans les compter ici : « ECRICOME Littéraires » (15 places, libellé qui ne se réduit pas au nom de la banque) ; « ECRICOME Littéraires » (50 places, libellé qui ne se réduit pas au nom de la banque) ; « ECRICOME Littéraires » (10 places, libellé qui ne se réduit pas au nom de la banque) ; « ECRICOM Littéraires » (100 places, libellé qui ne se réduit pas au nom de la banque) ; « ECRICOM Littéraires » (20 places, libellé qui ne se réduit pas au nom de la banque) ; « Concours Ecricome » (320 places, libellé qui ne se réduit pas au nom de la banque).\nClaire ne connaît ni les épreuves ni les dates. Le document dit : « Les candidats sont invités à se reporter aux communications des banques d'épreuves ou "
+ },
+ {
+  "vise": "concours:ecricome_prepa",
+  "formulation": "quelles écoles recrutent par Ecricome Prépa ?",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "concours Ecricome Prépa"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Concours communs qui correspondent (à lire avec lire_fiche) :\n- [concours:ecricome_prepa] Ecricome Prépa : concours commun à plusieurs écoles\nles 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:12483] CUPGE - Préparation aux concours des écoles de commerce, Parcours Economie- Finance | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille (score 0.67)\n- [psup:12484] CUPGE - Préparation aux concours des écoles de commerce, Parcours Gestion | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille (score 0.67)\n- [psup:2675] CUPGE - Sciences de la Vie et de la Terre : préparation aux concours B Agro et Véto (Sites Saint Charles) | Aix-Marseille Université - Site de Marseille Saint Charles | Marseille (score 0.67)\n- [psup:48673] CUPGE - Sciences de la Vie/Sciences de l'environnement (SVSE) option Prépa concours Agro Véto (PCAV) | Université de Montpellier | Montpellier (score 0.67)\n- [psup:8340] CUPGE - Cursus préparatoire aux concours des grandes écoles d'ingénieurs | Université Claude Bernard Lyon 1 | Villeurbanne (score 0.67)\n- [mm:0900967B56UE] DROIT PUBLIC - Concours A+ | Université Paris-Panthéon-Assas | Paris (score 0.33)\n- [mm:1604347AB8GJ] PATRIMOINE ET MUSEES - Préparation aux concours du patrimoine | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.33)\n- [mm:1800440DBC73] HISTOIRE DE L'ART - Recherche et concours en histoire de l'art | Université de Tours | Tours (score 0.33)\n- [mm:1800838MZVB7] LETTRES - Recherche et concours | Aix-Marseille Université | Aix-en-Provence (score 0.33)\n- [psup:10021] CPGE - MPSI (voie MPSI (mathématiques, physique et sciences de l'ingénieur)) | Lycée Jeanne D'Albret | Saint-Germain-en-Laye (score 0.33)\n1034 candidats ont le même score que le 10e, dont 1029 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+ },
+ {
+  "vise": "concours:acces",
+  "formulation": "c'est quoi le concours ACCÈS ?",
+  "outil": "chercher_connaissance",
+  "arguments": {
+   "question": "c'est quoi le concours ACCÈS"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "4 section(s) trouvée(s) pour « c'est quoi le concours ACCÈS ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[edu-bo-concours-2027-01]] Ministère de l'Éducation nationale, « Personnels enseignants, personnels d’éducation, psychologues de l’éducation nationale, personnels d’encadrement, personnels de la jeunesse et des sports et personnels administratifs, sociaux, de santé et des bibliothèques – Session 2027 | Ministère de l'Education nationale », relevé le 2026-09-27, année 2026-2027, en vigueur\nConcours de personnels enseignants et d’éducation\nLa session des concours 2027 est la deuxième session des nouveaux concours externes (bac + 3). En parallèle de l’organisation de ces nouveaux concours externes (bac+3), des concours externes bac + 5 du concours de recrutement de professeurs des écoles (CRPE), du certificat d'aptitude au professorat de l'enseignement du second degré (Capes), du certificat d'aptitude au professorat d'éducation physique et sportive (Capeps), du certificat d'aptitude au professorat de l'enseignement technique (Capet), du concours d'accès au corps des professeurs de lycée professionnel (CAPLP), pour les disciplines recrutant actuellement au niveau master et du CPE, sont organisés à titre transitoire.\n\n[[esr-cpge-46496-02]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nLes classes préparatoires ATS\nLes classes ATS ingénierie industrielle et génie civil offrent une possibilité d’intégration en écoles d’ingénieurs par concours (concours ATS et LP-BUT/BTS) ou sur dossier. Pour les étudiants d’ATS biologie, l’admission en école d’ingénieurs agronomes et en école nationale vétérinaire se fait par la voie C du concours agro-véto. En revanche, la classe ATS métiers de la chimie rend accessibles sans concours les écoles de la Fédération Gay-Lussac ou d’autres écoles d’ingénieurs dans les domaines de "
+ },
+ {
+  "vise": "concours:acces",
+  "formulation": "quelles écoles recrutent par le concours ACCÈS ?",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "concours ACCÈS"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Concours communs qui correspondent (à lire avec lire_fiche) :\n- [concours:acces] ACCÈS : concours commun à plusieurs écoles\nles 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [mm:0900967B56UE] DROIT PUBLIC - Concours A+ | Université Paris-Panthéon-Assas | Paris (score 0.5)\n- [mm:1604347AB8GJ] PATRIMOINE ET MUSEES - Préparation aux concours du patrimoine | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.5)\n- [mm:1702639VXDP6] URBANISME ET AMENAGEMENT - Habitat, Accès au Logement, Ingénierie Sociale. | Université Le Havre Normandie | Le Havre (score 0.5)\n- [mm:1800440DBC73] HISTOIRE DE L'ART - Recherche et concours en histoire de l'art | Université de Tours | Tours (score 0.5)\n- [mm:1800838MZVB7] LETTRES - Recherche et concours | Aix-Marseille Université | Aix-en-Provence (score 0.5)\n- [psup:12483] CUPGE - Préparation aux concours des écoles de commerce, Parcours Economie- Finance | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille (score 0.5)\n- [psup:12484] CUPGE - Préparation aux concours des écoles de commerce, Parcours Gestion | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille (score 0.5)\n- [psup:23965] Licence - Portail Préparation concours IEP Sciences politiques (mention Histoire) | Institut national universitaire Champollion | Albi (score 0.5)\n- [psup:23966] Licence - Portail Préparation concours IEP Sciences politiques (mention Sociologie) | Institut national universitaire Champollion | Albi (score 0.5)\n- [psup:23967] Licence - Portail Préparation concours IEP Sciences politiques (mention Géographie et aménagement) | Institut national universitaire Champollion | Albi (score 0.5)\n855 candidats ont le même score que le 10e, dont 845 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+ },
+ {
+  "vise": "concours:egc",
+  "formulation": "c'est quoi le concours EGC ?",
+  "outil": "chercher_connaissance",
+  "arguments": {
+   "question": "c'est quoi le concours EGC"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Aucune section du corpus de procédures ne répond à « c'est quoi le concours EGC » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.\n\n[fiche concours:egc]\nBanque d'épreuves EGC : concours commun à plusieurs écoles (document du ministère des places 2026, annexe 1 « Banques et concours communs »).\nÉcoles et programmes du document qui recrutent par lui : 16, pour 1 038 places offertes à la session 2026 : EGC Occitanie : 200 ; EGC Lille : 85 ; EGC Martinique : 85 ; EGC Centre Est : 70 ; EGC Normandie : 70 ; EGC La Réunion : 68 ; EGC Guyane : 60 ; EGC Guadeloupe : 55 ; et 8 autres.\nClaire ne connaît ni les épreuves ni les dates. Le document dit : « Les candidats sont invités à se reporter aux communications des banques d'épreuves ou des écoles pour les modalités d'inscription et pour les dates de concours. »"
+ },
+ {
+  "vise": "concours:egc",
+  "formulation": "quelles écoles recrutent par le concours EGC ?",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "concours Banque d épreuves EGC"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Concours communs qui correspondent (à lire avec lire_fiche) :\n- [concours:egc] Banque d'épreuves EGC : concours commun à plusieurs écoles\nles 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [mm:0900827Z3E4L] MONNAIE, BANQUE, FINANCE, ASSURANCE - Droit et économie de la banque, de la finance et des fintechs (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Malakoff (score 0.25)\n- [mm:0900827ZHUT3] MONNAIE, BANQUE, FINANCE, ASSURANCE - Ingéniérie de l'assurance | Université Paris Cité | Malakoff (score 0.25)\n- [mm:0900827ZLY1Q] MONNAIE, BANQUE, FINANCE, ASSURANCE - Droit et économie de la banque, de la finance et des fintechs (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Malakoff (score 0.25)\n- [mm:0900827ZQI68] MONNAIE, BANQUE, FINANCE, ASSURANCE - Ingénierie de l'Assurance | Université Sorbonne Paris Nord | Villetaneuse (score 0.25)\n- [mm:0900827ZU58L] MONNAIE, BANQUE, FINANCE, ASSURANCE - Ingénierie FInancière et Modélisation | Université Sorbonne Paris Nord | Villetaneuse (score 0.25)\n- [mm:0900827ZUETN] MONNAIE, BANQUE, FINANCE, ASSURANCE - Risques Bancaires et Supervision (Apprentissage) | Université Sorbonne Paris Nord | Argenteuil (score 0.25)\n- [mm:0900827ZUXJP] MONNAIE, BANQUE, FINANCE, ASSURANCE - DEveloppement Durable et Finance Internationale Soutenable (DEFIS) | Université Sorbonne Paris Nord | Villetaneuse (score 0.25)\n- [mm:0900827ZVGKR] MONNAIE, BANQUE, FINANCE, ASSURANCE - Conseiller Professionnel expertise Patrimoniale (Apprentissage) | Université Sorbonne Paris Nord | Argenteuil (score 0.25)\n- [mm:0900827ZWHIZ] MONNAIE, BANQUE, FINANCE, ASSURANCE - Conformités et Gestion des Risques  (Apprentissage) | Université Sorbonne Paris Nord | Argenteuil (score 0.25)\n- [mm:0900967B56UE] DROIT PUBLIC - Concours A+ | Université Par"
+ },
+ {
+  "vise": "concours:passerelle",
+  "formulation": "c'est quoi le concours Passerelle ?",
+  "outil": "chercher_connaissance",
+  "arguments": {
+   "question": "c'est quoi le concours Passerelle"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "1 section(s) trouvée(s) pour « c'est quoi le concours Passerelle ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[esr-cpge-46496-03]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nDes passerelles entre les CPGE et les universités : l’attestation descriptive du parcours de formation (ADPF)\nEn vue de faciliter leur poursuite d’études en cas d’échec aux concours, une attestation descriptive de leur parcours de formation est délivrée aux étudiants des classes préparatoires. Établie sur la base d'une grille nationale de référence et délivrée par le chef d'établissement, cette attestation mentionne le nombre de crédits européens attribués, dans la limite de 60 pour la première année d’études et de 120 pour le parcours de formation complet. C’est à l'établissement d'enseignement supérieur, français ou étranger, dans lequel s’effectue la poursuite d’études, qu’il revient de valider, en totalité ou en partie, les crédits mentionnés.\n\n[fiche concours:passerelle]\nConcours Passerelle : concours commun à plusieurs écoles (document du ministère des places 2026, annexe 1 « Banques et concours communs »).\nÉcoles et programmes du document qui recrutent par lui : 4, pour 2 120 places offertes à la session 2026 : BSB (ESC Dijon- Bourgogne) (programme grande école) : 1050 ; EM Normandie Programme grande école (Bac+5) : 680 ; Institut Mines-Télécom Business School Diplôme d’études supérieures de gestion (PGE) : 350 ; Télécom école de management (IMT BS - Institut Mines-Télécom Business School) Bachelor en sciences du management – Diplôme en management et nouvelles technologies (Bac+3) : 40.\nLe document cite aussi, sans les compter ici : « Passerelle Bachelor » (230 places, le document ne dit pas que c'est le Concours Passerelle).\nClaire ne connaît ni les épreuves ni les dates. Le document dit : « Les candidats sont invités à se r"
+ },
+ {
+  "vise": "concours:passerelle",
+  "formulation": "quelles écoles recrutent par le concours Passerelle ?",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "concours Concours Passerelle"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Concours communs qui correspondent (à lire avec lire_fiche) :\n- [concours:passerelle] Concours Passerelle : concours commun à plusieurs écoles\nles 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [mm:0900967B56UE] DROIT PUBLIC - Concours A+ | Université Paris-Panthéon-Assas | Paris (score 0.67)\n- [mm:1604347AB8GJ] PATRIMOINE ET MUSEES - Préparation aux concours du patrimoine | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.67)\n- [mm:1800440DBC73] HISTOIRE DE L'ART - Recherche et concours en histoire de l'art | Université de Tours | Tours (score 0.67)\n- [mm:1800838MZVB7] LETTRES - Recherche et concours | Aix-Marseille Université | Aix-en-Provence (score 0.67)\n- [psup:12483] CUPGE - Préparation aux concours des écoles de commerce, Parcours Economie- Finance | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille (score 0.67)\n- [psup:12484] CUPGE - Préparation aux concours des écoles de commerce, Parcours Gestion | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille (score 0.67)\n- [psup:23965] Licence - Portail Préparation concours IEP Sciences politiques (mention Histoire) | Institut national universitaire Champollion | Albi (score 0.67)\n- [psup:23966] Licence - Portail Préparation concours IEP Sciences politiques (mention Sociologie) | Institut national universitaire Champollion | Albi (score 0.67)\n- [psup:23967] Licence - Portail Préparation concours IEP Sciences politiques (mention Géographie et aménagement) | Institut national universitaire Champollion | Albi (score 0.67)\n- [psup:25048] FCIL - préparation aux concours de la sécurité publique et civile | Lycée professionnel Estaque (L') | Marseille (score 0.67)\n34 candidats ont le même score que le 10e, dont 24 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+ },
+ {
+  "vise": "concours:ecricome_bachelor",
+  "formulation": "c'est quoi Ecricome Bachelor ?",
+  "outil": "chercher_connaissance",
+  "arguments": {
+   "question": "c'est quoi Ecricome Bachelor"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Aucune section du corpus de procédures ne répond à « c'est quoi Ecricome Bachelor » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.\n\n[fiche concours:ecricome_bachelor]\nEcricome Bachelor : concours commun à plusieurs écoles (document du ministère des places 2026, annexe 1 « Banques et concours communs »).\nÉcoles et programmes du document qui recrutent par lui : 3, pour 1 280 places offertes à la session 2026 : Kedge Business School Programme supérieur de gestion et de commerce (Bac+3) : 760 ; Rennes School of Business Diplôme de gestion et de management des entreprises (Bac+3) : 360 ; EM Strasbourg Bachelor Affaires Internationales : 160.\nClaire ne connaît ni les épreuves ni les dates. Le document dit : « Les candidats sont invités à se reporter aux communications des banques d'épreuves ou des écoles pour les modalités d'inscription et pour les dates de concours. »"
+ },
+ {
+  "vise": "concours:ecricome_bachelor",
+  "formulation": "quelles écoles recrutent par Ecricome Bachelor ?",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "concours Ecricome Bachelor"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Concours communs qui correspondent (à lire avec lire_fiche) :\n- [concours:ecricome_bachelor] Ecricome Bachelor : concours commun à plusieurs écoles\nles 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [mm:0900967B56UE] DROIT PUBLIC - Concours A+ | Université Paris-Panthéon-Assas | Paris (score 0.33)\n- [mm:1604347AB8GJ] PATRIMOINE ET MUSEES - Préparation aux concours du patrimoine | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.33)\n- [mm:1800440DBC73] HISTOIRE DE L'ART - Recherche et concours en histoire de l'art | Université de Tours | Tours (score 0.33)\n- [mm:1800838MZVB7] LETTRES - Recherche et concours | Aix-Marseille Université | Aix-en-Provence (score 0.33)\n- [psup:10011] BUT - Génie industriel et maintenance | I.U.T. de Mantes en Yvelines | Mantes-la-Jolie (score 0.33)\n- [psup:10012] BUT - Génie mécanique et productique | I.U.T. de Mantes en Yvelines | Mantes-la-Jolie (score 0.33)\n- [psup:10014] BUT - Gestion des entreprises et des administrations | I.U.T. de Mantes en Yvelines | Mantes-la-Jolie (score 0.33)\n- [psup:10015] BUT - Techniques de commercialisation | I.U.T. de Mantes en Yvelines | Mantes-la-Jolie (score 0.33)\n- [psup:10016] BUT - Génie chimique génie des procédés | I.U.T de Velizy - Antenne de Rambouillet | Rambouillet (score 0.33)\n- [psup:10017] BUT - Techniques de commercialisation | I.U.T de Velizy - Antenne de Rambouillet | Rambouillet (score 0.33)\n1307 candidats ont le même score que le 10e, dont 1297 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+ },
+ {
+  "vise": "concours:ecricome_tremplin",
+  "formulation": "c'est quoi Tremplin ?",
+  "outil": "chercher_connaissance",
+  "arguments": {
+   "question": "c'est quoi Tremplin"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Aucune section du corpus de procédures ne répond à « c'est quoi Tremplin » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.\n\n[fiche concours:ecricome_tremplin]\nEcricome Tremplin Bac+2 et Tremplin Bac+3 : concours commun à plusieurs écoles (document du ministère des places 2026, annexe 1 « Banques et concours communs »).\nÉcoles et programmes du document qui recrutent par lui : 5, pour 2 080 places offertes à la session 2026 : KEDGE Business School (programme grande école) : 710 ; NEOMA Business School (programme grande école - Reims & Rouen) : 690 ; Rennes School of Business (ESC Rennes) (programme grande école) : 330 ; EM Strasbourg (programme grande école) : 180 ; Montpellier Business School (MBS School of Businessà Montpellier et Paris (programme grande école) : 170.\nLe document cite aussi, sans les compter ici : « Ecricome Tremplin Bac+2 Profils scientifiques Concours MBS Bac+2 » (45 places, libellé qui ne se réduit pas au nom de la banque).\nClaire ne connaît ni les épreuves ni les dates. Le document dit : « Les candidats sont invités à se reporter aux communications des banques d'épreuves ou des écoles pour les modalités d'inscription et pour les dates de concours. »"
+ },
+ {
+  "vise": "concours:ecricome_tremplin",
+  "formulation": "quelles écoles recrutent par Tremplin ?",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "concours Ecricome Tremplin Bac+2 et Tremplin Bac+3"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Concours communs qui correspondent (à lire avec lire_fiche) :\n- [concours:ecricome_tremplin] Ecricome Tremplin Bac+2 et Tremplin Bac+3 : concours commun à plusieurs écoles\nles 12 candidats les plus proches, tous à égalité au meilleur score, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:174] Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences | 3iL | Limoges (score 0.5)\n- [psup:26466] Formation Bac + 3 - Bachelors - Bacs séries générale, STI2D, STAV, STL, ST2S, bacs pros identifiés | EPF Montpellier | Montpellier (score 0.5)\n- [psup:26467] Formation Bac + 3 - Bachelors - Bacs séries générale, STI2D, STAV, STL, ST2S, bacs pros identifiés | ESILV - Paris la Défense | Courbevoie (score 0.5)\n- [psup:26468] Formation Bac + 3 - Bachelors - Bacs séries générale, STI2D, STAV, STL, ST2S, bacs pros identifiés | EPF Paris-Cachan | Cachan (score 0.5)\n- [psup:33353] Formation Bac + 3 - Bachelors - Bacs séries générale, STI2D, STAV, STL, ST2S, bacs pros identifiés | BUILDERS Caen | Épron (score 0.5)\n- [psup:51305] Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International - Progressive Track | ISG Lyon (Lyon 2e  Arrondissement - 69) | Lyon (score 0.5)\n- [psup:53154] Formation Bac + 3 - Bachelors - Bacs séries générale, STI2D, STAV, STL, ST2S, STMG, bacs pros identifiés - Bachelor \"Intelligence Artificielle\" | ECE Paris | Paris (score 0.5)\n- [psup_app:49575] Formation professionnelle - Titre Professionnel - Formateur Professionnel d'Adultes (Bac + 2) - en apprentissage | Institut supérieur privé de préparation aux examens et concours (INPEC) - ADONIS | Toulouse (score 0.5)\n- [psup_app:49700] Formation professionnelle - Titre Professionnel - Monteur audiovisuel (Bac+2) - en apprentissage | Institut supérieur privé de préparation aux examens et concours (INPEC) - ADONIS | Toulouse (score 0.5)\n- [psup_app:53298] Formation professionnelle - Titre professionnel - Graphiste (Bac +2) - en apprentissage | Institut supérieur pri"
+ },
+ {
+  "vise": "concours:sesame",
+  "formulation": "c'est quoi le concours Sésame ?",
+  "outil": "chercher_connaissance",
+  "arguments": {
+   "question": "c'est quoi le concours Sésame"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Aucune section du corpus de procédures ne répond à « c'est quoi le concours Sésame » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.\n\n[fiche concours:sesame]\nSésame : concours commun à plusieurs écoles (document du ministère des places 2026, annexe 1 « Banques et concours communs »).\nÉcoles et programmes du document qui recrutent par lui : 18, pour 5 994 places offertes à la session 2026 : EM Normandie Programme grande école (Bac+5) : 900 ; NEOMA Bachelor en sciences du management – Diplôme d’études supérieures en développement international et entrepreneuriat - GBBA (Bac+4) : 770 ; SKEMA Business School Diplôme d’études supérieures en management international des entreprises (Bac+4) : 650 ; ESSEC - Diplôme d’études supérieures de management international (Bac+4) : 620 ; emlyon business school - Diplôme d’études supérieures en management international (Bac+4) : 584 ; EMLV Programme grande école (Bac+5) : 480 ; Kedge Business School - Diplôme de gestion et commerce international (Bac+4) : 310 ; Kedge Business School EBP International (Bac+5) : 240 ; et 10 autres.\nLe document cite aussi, sans les compter ici : « SESAME, nombre total de places toutes voies confondues » (1072 places, total écrit de la ligne, pas une porte de la banque).\nClaire ne connaît ni les épreuves ni les dates. Le document dit : « Les candidats sont invités à se reporter aux communications des banques d'épreuves ou des écoles pour les modalités d'inscription et pour les dates de concours. »"
+ },
+ {
+  "vise": "concours:sesame",
+  "formulation": "quelles écoles recrutent par le concours Sésame ?",
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "concours Sésame"
+  },
+  "erreur": null,
+  "verdict": "VERT",
+  "texte": "Concours communs qui correspondent (à lire avec lire_fiche) :\n- [concours:sesame] Sésame : concours commun à plusieurs écoles\nles 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [mm:0900967B56UE] DROIT PUBLIC - Concours A+ | Université Paris-Panthéon-Assas | Paris (score 0.5)\n- [mm:1604347AB8GJ] PATRIMOINE ET MUSEES - Préparation aux concours du patrimoine | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.5)\n- [mm:1800440DBC73] HISTOIRE DE L'ART - Recherche et concours en histoire de l'art | Université de Tours | Tours (score 0.5)\n- [mm:1800838MZVB7] LETTRES - Recherche et concours | Aix-Marseille Université | Aix-en-Provence (score 0.5)\n- [psup:12483] CUPGE - Préparation aux concours des écoles de commerce, Parcours Economie- Finance | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille (score 0.5)\n- [psup:12484] CUPGE - Préparation aux concours des écoles de commerce, Parcours Gestion | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille (score 0.5)\n- [psup:23965] Licence - Portail Préparation concours IEP Sciences politiques (mention Histoire) | Institut national universitaire Champollion | Albi (score 0.5)\n- [psup:23966] Licence - Portail Préparation concours IEP Sciences politiques (mention Sociologie) | Institut national universitaire Champollion | Albi (score 0.5)\n- [psup:23967] Licence - Portail Préparation concours IEP Sciences politiques (mention Géographie et aménagement) | Institut national universitaire Champollion | Albi (score 0.5)\n- [psup:25048] FCIL - préparation aux concours de la sécurité publique et civile | Lycée professionnel Estaque (L') | Marseille (score 0.5)\n34 candidats ont le même score que le 10e, dont 24 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+ }
+]

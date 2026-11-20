@@ -26,7 +26,8 @@ import sqlite3
 
 from src.api import domaines
 
-SABOTAGES = ("chiffre_bloc_invente", "lien_invente", "sources_brutes", "forme_ignoree", "univ_en_parcoursup")
+SABOTAGES = ("chiffre_bloc_invente", "lien_invente", "sources_brutes", "forme_ignoree", "univ_en_parcoursup",
+             "ecole_en_universite", "annee_ecole_envoyee")
 logger = logging.getLogger("orientia.api.forme")
 URL_MM = "https://monmaster.gouv.fr/formation/{uai}/{ifc}/detail"   # vérifié au navigateur le 01/10 (faisabilité, 3)
 SEUIL_TABLEAU = 6
@@ -38,7 +39,20 @@ NOTIONS_BLOC = ("taux_acces", "places", "capacite_accueil", "candidatures_campag
 # Lot Dauphine, F1 (CONCEPTION-F1.md, défaut 2) : une fiche née d'un site d'université a son bloc. Avant, le
 # `.get(espace, "parcoursup")` la rangeait sans bruit sous Parcoursup. Levier `univ_en_parcoursup`.
 PLATEFORME = {"psup": "parcoursup", "psup_app": "parcoursup", "mm": "monmaster", "univ": "universite"}
-ORDRE_PLATEFORMES = ("parcoursup", "monmaster", "universite")
+ORDRE_PLATEFORMES = ("parcoursup", "monmaster", "universite", "ecole")
+# V3b couche 1, C4 (PLAN-construction-couche1.md) : une fiche neuve d'école (`univ:e…`, nature « ecole ») n'est pas lue
+# sur le site d'une université ; le front la libellait « Site de l'université » et « Voir sa page sur le site de … »
+# alors que son lien est la page Onisep (lecture d'OrientAI_Platform origin/main df599f9, 18/11 : Cartes.tsx, fiche.ts).
+# Levier `ecole_en_universite` : la plateforme d'avant. ATTENTION : l'énumération PLATEFORMES du front est fermée
+# (fiches-schemas.ts, forme-schemas.ts) ; une valeur inconnue fait rendre null à tout le lot : le front qui connaît
+# « ecole » doit être en prod AVANT ce code (procédure du train).
+NATURE_ECOLE = "ecole"
+
+
+def plateforme(f: dict) -> str:
+    if f.get("nature") == NATURE_ECOLE and _sabotage() != "ecole_en_universite":
+        return "ecole"
+    return PLATEFORME.get(f["espace"], "parcoursup")
 # Domaines internes jamais envoyés au front : raison sans domaine sûr (B263), fiches d'un site (conception B du lot).
 DOMAINES_INTERNES = ("non_precise", "site_universite")
 SOURCES_COURTES = {
@@ -74,6 +88,11 @@ def fiche(con: sqlite3.Connection, id_: str) -> dict | None:
         f["annee"] = a[0] if a and a[0] not in (None, "?") else None
         f["site_nom"] = a[1] if a else None
         f["nature"] = a[2] if a else None     # « sise » (vague 2) ou « site_universite » (Dauphine) : libellé de source
+        if f["nature"] == NATURE_ECOLE and _sabotage() != "annee_ecole_envoyee":
+            # V3b (B536) : l'« annee » d'une école est sa porte d'entrée (L1, L3, M1), pas une année d'études ; la frise du
+            # front la lirait comme UNE année sourcée « Site de l'université » (lib/panneau/durees.ts, ANNEE_SITE). Sans
+            # elle, pas de barre (K3 : jamais une durée sans source). Levier `annee_ecole_envoyee`.
+            f["annee"] = None
     return f
 
 
@@ -147,7 +166,7 @@ def formations(trace: dict, con: sqlite3.Connection) -> dict | None:
     valeurs = trace.get("valeurs_designees") or []
     groupes: dict[str, list[dict]] = {}
     for f in fiches:
-        p = PLATEFORME.get(f["espace"], "parcoursup")
+        p = plateforme(f)
         if _sabotage() == "univ_en_parcoursup" and p == "universite":
             p = "parcoursup"
         groupes.setdefault(p, []).append(f)

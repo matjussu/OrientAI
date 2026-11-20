@@ -347,7 +347,7 @@ def test_texte_onisep_garde_le_texte_source(par_code):
 
 def test_texte_non_disponible_dit_pourquoi(par_code):
     t = fiche_to_text(par_code["47188"])
-    assert "Coût : non disponible (aucune formation de ce lieu d'enseignement dans le jeu Onisep)" in t
+    assert "Coût : non disponible (aucune formation de ce lieu d'enseignement dans les données de l'Onisep)" in t
 
 
 def test_texte_apprentissage_sans_taux_acces(par_code):

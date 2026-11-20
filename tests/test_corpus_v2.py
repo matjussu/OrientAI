@@ -59,12 +59,13 @@ def test_le_controle_du_compte_sait_rougir(corpus):
     # en principal + 240 « domaine non précisé ».
     # Lot Dauphine, v2t (Matteo 13863) : 33 631, les 130 fiches nées du site de Dauphine comprises.
     # Train 1 (catalogue 2026, texte validé mot pour mot par Matteo 15626) : 34 846.
-    assert cn.ecart_compte_fiche(corpus, _base_factice(34846)) is None
-    assert cn.ecart_compte_fiche(corpus, _base_factice(34779)) == "la fiche cite 34846 formations, la base en range 34779"
+    # Train V3b (19/11, texte de Matteo 15782) : 35 000, compte de la base finale 6c6761484548 (34 846 + les écoles).
+    assert cn.ecart_compte_fiche(corpus, _base_factice(35000)) is None
+    assert cn.ecart_compte_fiche(corpus, _base_factice(34846)) == "la fiche cite 35000 formations, la base en range 34846"
 
 
 def test_une_fiche_a_deux_domaines_compte_une_fois(corpus):
-    con = _base_factice(34846)
+    con = _base_factice(35000)
     con.execute("INSERT INTO rangement_lu VALUES ('psup:0', 'principal', 'maths')")      # même fiche, second domaine
     assert cn.ecart_compte_fiche(corpus, con) is None
 

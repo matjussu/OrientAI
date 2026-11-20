@@ -8,7 +8,7 @@ def test_neuve_sans_alternance_connue_non_fondee():
     assert alternance_non_fondee(neuve=True, existe_en_apprentissage=False)
     assert not alternance_non_fondee(neuve=True, existe_en_apprentissage=True)
     assert not alternance_non_fondee(neuve=False, existe_en_apprentissage=False)
-    assert "ne dit pas" in RAISON_ALTERNANCE_NEUVE and "alternance_neuve_dite_non" in SABOTAGES
+    assert "ne disent pas" in RAISON_ALTERNANCE_NEUVE and "alternance_neuve_dite_non" in SABOTAGES
 
 
 def test_double_licence_dit_ses_deux_mentions():
