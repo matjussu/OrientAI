@@ -15,7 +15,7 @@ une étape dont le témoin rougit arrête la procédure (section 7 si un geste d
 
 ## 0. Ce que la PR embarque
 
-Branche `docs/apres-prepa-lot-a`, PR brouillon vers `main`. Version servie : **v2w** (inchangée).
+Branche `docs/apres-prepa-lot-a`, PR brouillon **#347** vers `main`. Version servie : **v2w** (inchangée).
 
 | Empreinte | Prod au 20/11 21h47 (témoins V3b) | PR |
 |---|---|---|
@@ -81,16 +81,21 @@ du §1.
 4. Témoin : `railway deployment list $P --json` jusqu'à l'état final, SUCCESS. Un build en échec laisse 0688b624
    servir : `/health` resterait d496e341b0b5, section 6.1 rouge, rapport à Jarvis (rien à défaire en prod).
 
-## 6. Témoins après déploiement (budget à fixer par Jarvis avec le banc, ordre de grandeur 0,40 USD)
+## 6. Témoins après déploiement (budget 0,40 USD, go de Jarvis du 21/11)
 
 1. `/health` : bloc `v2` égal à `docs/prod/empreintes_attendues.json` de `main` (v2w, 48e853905c25, b76f2e49189e,
    6c6761484548 / 32ea3ed05ef4, 1c66a8112920), `ok` true ; cerveau Scaleway, secours Mistral, `anomalie` et `sabotage`
    null ; mémoire on ; `mistral_cle` actif. Rouge : un seul écart.
 2. Canary local (`scripts/prod/canary_health.py`, Actions GitHub bloquées) : vert.
-3. Trois vraies questions, une conversation chacune, arrêt au premier rouge (lanceur à écrire au moment du banc, sur
-   le modèle de `docs/catalogue/v3b/lanceurs/temoins_prod_v3b.py`) : une PCSI par la fiche (chaîne PC et PSI, places
-   SCEI 2026), une ECG (places BCE et Ecricome Prépa, fiche HEC citée), une voie hors lot (B/L : « pas encore le
-   détail », aucune place). Chaque critère mesuré discriminant hors ligne avant (moteur servi contre tête).
+3. Trois vraies questions, une conversation chacune, arrêt au premier rouge, plafond 0,40 USD, VERSION v2w, ENTREE_MAX
+   9 501 lu dans `results/multiversion/2026-11-21_apres_prepa_lot_a/entree_max.json` : lanceur
+   `docs/catalogue/apres-prepa/lanceurs/temoins_prod_lot_a.py` (ÉCRIT le 21/11, non joué). Tours : PCSI du lycée du Parc,
+   places en PC au concours Mines-Ponts (« 417 ») ; ECG, places à la BCE et l'ECT (« ECT ») ; B/L hors lot, aucun nombre
+   de places (chaînes interdites). Discriminance des critères, outils seuls, moteur servi contre tête :
+   `docs/catalogue/apres-prepa/lanceurs/TEMOINS-discriminance.md`.
+   ```
+   railway run -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api -- .venv/bin/python docs/catalogue/apres-prepa/lanceurs/temoins_prod_lot_a.py tours --entree-max results/multiversion/2026-11-21_apres_prepa_lot_a/entree_max.json --sortie results/demo/<date>-lot-a-prod-temoins/tours.json
+   ```
 4. Lignes de journal (`railway logs $P --json -n 500`) : une ligne par tour, v2w, secours « aucun » ; 1er appel au plus
    `ENTREE_MAX` du lanceur (B473 : témoin, pas motif de retour arrière à lui seul).
 5. Réponses relues en entier ; `/health` après les tours : 0 écart.
@@ -113,9 +118,9 @@ variable à remettre : la base et la consigne n'ont pas changé.
 UNE seule phrase, tapée dans le terminal de Claudette 1 (le classifieur refuse ces gestes sur le seul accord de Jarvis) ;
 elle tient lieu de merge-approval. Les témoins de la section 6 sont donnés par Jarvis.
 
-1. Phrase unique (section 5) : « J'autorise Claudette 1 à mettre en prod le lot A après prépa : passer la PR #<n> en
+1. Phrase unique (section 5) : « J'autorise Claudette 1 à mettre en prod le lot A après prépa : passer la PR #347 en
    prête et la fusionner à sa tête vérifiée, puis, si Railway saute le déploiement, déployer le commit de la fusion avec
-   la commande railway up qu'elle a préparée, et jouer les témoins jusqu'à <budget> USD ».
+   la commande railway up qu'elle a préparée, et jouer les témoins jusqu'à 0,40 USD ».
 2. Retour arrière (section 7), s'il le faut : Matteo clique lui-même « Redeploy » sur 0688b624 dans Railway.
 
 ## 9. Ce qui n'est pas établi

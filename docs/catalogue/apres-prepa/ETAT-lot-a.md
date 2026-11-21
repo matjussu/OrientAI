@@ -2,6 +2,31 @@
 
 Ordre 2026-11-21-1235 (Jarvis). Fichier tenu par Claudette 1 pour qu'une session suivante reparte sans contexte.
 
+## Reprise de la mise en prod (prévue le 22/11 au matin, Matteo 15900) : ce qu'une session neuve doit faire
+
+- Branche `docs/apres-prepa-lot-a`, worktree `~/projets/OrientIA-wt-apres-prepa`, **PR #347** (brouillon, MERGEABLE au
+  21/11 selon Jarvis). Tête finale : voir le dernier commit de la branche (`git log -1 origin/docs/apres-prepa-lot-a`) ;
+  **rien sous `src/` ni `tests/` n'a changé depuis 701aa07e**, où la suite locale complète est verte (335 fichiers,
+  6 695 verts, 0 échec) : à revérifier par `git diff --stat 701aa07e <tête> -- src tests` (vide attendu ; sinon la suite
+  se rejoue).
+- Empreinte : **`src_v2_sha` 48e853905c25** (git archive de 5236f4c6), dans `ATTENDU_V2W` (`src/api/v2.py`) et
+  `docs/prod/empreintes_attendues.json` ; base 6c6761484548 / 32ea3ed05ef4, prompt b76f2e49189e, corpus 1c66a8112920,
+  inchangés. Code seul : aucune base, aucune variable.
+- Procédure : **`docs/catalogue/apres-prepa/PROCEDURE-prod-lot-a.md`**, à suivre section par section, chaque témoin
+  avant le geste suivant. Ancre de retour : déploiement **0688b624-f8e4-4565-9e2e-84d7c088baa5** (à relire au geste).
+- Phrase de Matteo (section 8), à taper par lui dans le terminal de Claudette 1 : « J'autorise Claudette 1 à mettre en
+  prod le lot A après prépa : passer la PR #347 en prête et la fusionner à sa tête vérifiée, puis, si Railway saute le
+  déploiement, déployer le commit de la fusion avec la commande railway up qu'elle a préparée, et jouer les témoins
+  jusqu'à 0,40 USD ».
+- Témoins (section 6.3) : `docs/catalogue/apres-prepa/lanceurs/temoins_prod_lot_a.py` (écrit, non joué), VERSION v2w,
+  ENTREE_MAX 9 501 (`results/multiversion/2026-11-21_apres_prepa_lot_a/entree_max.json`), plafond 0,40 USD, arrêt au
+  premier rouge ; discriminance : `lanceurs/TEMOINS-discriminance.md`.
+- À relire au geste (section 1 de la procédure) : `/health` de la prod (v2w, d496e341b0b5) ; le déploiement actif ; les
+  noms des variables (`ORIENTIA_BASE_C_PATH` sur `base_c_20261119_v3b/`) ; `main` ancêtre de la tête ; la PR MERGEABLE
+  et le dépôt PRIVATE ; aucun tour en cours ; l'heure hors de :15 à :35 ; `df -m /mnt/c` au-dessus de 10 Go.
+- Après : rapport de témoins dans `results/demo/<date>-lot-a-prod-temoins/`, ping à Jarvis ; `main` mis à jour
+  (le canary lit `docs/prod/empreintes_attendues.json` de `main`).
+
 ## Où en est le lot
 
 - Branche `docs/apres-prepa-lot-a`, worktree `~/projets/OrientIA-wt-apres-prepa`, PR brouillon #347 vers `main`.
