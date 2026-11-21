@@ -52,7 +52,8 @@ LIBELLE_A_REPRENDRE = (f"Libellé à reprendre : « la [2e année] prépare aux 
                        f"{MILLESIME} aux candidats de [2e année] (SCEI) » ; pour des places « partagées » : « [n] places "
                        "communes à plusieurs 2e années, dont SCEI ne donne pas la part de [2e année] ». Jamais « mène à » "
                        "une école, jamais une chance, jamais un taux d'intégration, jamais des places additionnées d'un "
-                       "regroupement à l'autre, jamais un regroupement de SCEI pris pour une école.")
+                       "regroupement à l'autre, jamais un regroupement de SCEI pris pour une école, jamais une école "
+                       "rattachée à un regroupement dont le détail n'a pas été lu (suites avec « concours »).")
 BORNES = (f"à la session {MILLESIME}, au niveau national, tous lycées confondus, parmi ceux qui ont intégré via SCEI")
 HORS_LOT = ("La chaîne de cette voie n'est pas encore relue dans ma base (sont relues : MPSI et MP2I, et les CUPGE "
             "par leur fiche).")
@@ -524,7 +525,20 @@ def _bloc_arrete(voie: str, enrs: dict) -> tuple[list[str], list[str]]:
     if a.get("option"):
         o = _enr(f"arrete1995|{voie}|option", "condition_option", "arrete_1995", a["option"])
         enrs[o["id"]] = o
-        lignes.append(f"   Condition [[{o['id']}]] : « {a['option']} »")
+        art = (a.get("conditions_articles") or [""])[0].split(" et ")[0]
+        lignes.append(f"   Condition [[{o['id']}]] (arrêté du 10/02/1995, art. {art}) : « {a['option']} »")
+        # Banc du 21/11 (Q07, B618) : la condition de l'option SI, écrite pour la PSI, était étendue à la MPI par le
+        # modèle. Pour une 2e année que l'article 2 soumet à des conditions sans que la phrase d'option la nomme, on dit
+        # ce que l'arrêté écrit, et rien de plus. Levier `prepa_condition_muette` : la ligne d'avant, sans cette phrase.
+        manque = [d for d in a.get("conditionnees", []) if d not in a.get("option_couvre", [])]
+        if manque and sabotage() != "prepa_condition_muette":
+            lignes.append(f"   Pour la {', '.join(manque)} : l'article {art} ne pose pas de condition d'option (il ne nomme "
+                          f"que la {', '.join(a['option_couvre'])}) ; l'article 18 vaut pour toutes les 2e années.")
+    adm = CHAINE["arrete"].get("admission")
+    if adm and any("18" in c for c in a.get("conditions_articles", [])):
+        k = _enr("arrete1995|admission", "admission_deuxieme_annee", "arrete_1995", adm["phrase"])
+        enrs[k["id"]] = k
+        lignes.append(f"   Admission en 2e année [[{k['id']}]] (arrêté du 10/02/1995, art. 18) : « {adm['phrase']} »")
     return lignes, fils
 
 
@@ -686,12 +700,21 @@ def _chaine_commerce(quoi: str, voie: str, fid: str | None, enrs: dict, commerce
     m = CHAINE["ministere"]
     valeurs: list[dict] = []
     lignes = [f"Suite d'études : {quoi}.", PHRASE_PREPA]
-    phrase = m["commerce_prepare_aux"]
-    if sabotage() == "prepa_ministere_coupe":          # la coupe d'avant : la première phrase seule
-        phrase = phrase.split(" Outre les voies D1 et D2")[0]
+    # Banc du 21/11 (Q05) : citée entière, la phrase du ministère faisait dire au modèle que l'ECG prépare les concours
+    # D1 et D2 des ENS. On ne cite que ce qui porte sur l'ECG et l'ECT, en deux morceaux exacts, coupes marquées « […] »,
+    # et la place de D1 et D2 est dite hors citation, d'après la même page. Levier `prepa_ministere_entier` : la phrase
+    # entière d'avant.
+    if sabotage() == "prepa_ministere_entier":
+        phrase = m["commerce_prepare_aux"]
+        texte_1 = f"« {phrase} »"
+    else:
+        phrase = f"{m['commerce_ecoles']} […] {m['commerce_voies']}"
+        texte_1 = (f"« {m['commerce_ecoles']} […] » ; cette filière comporte « […] {m['commerce_voies']} ». D'après la même "
+                   "page, les concours des écoles normales supérieures (D1 à Rennes, D2 à Paris-Saclay) sont ceux de deux "
+                   "autres voies de la filière, D1 et D2, distinctes de l'ECG et de l'ECT")
     e = _enr("esr|commerce_prepare_aux", "concours_de_la_voie", "esr_cpge", phrase)
     enrs[e["id"]] = e
-    lignes.append(f"1. Concours [[{e['id']}]] (page des CPGE du ministère) : « {phrase} »")
+    lignes.append(f"1. Concours [[{e['id']}]] (page des CPGE du ministère) : {texte_1}.")
     if fid and fid in CHAINE["lycees"]["fiches"]:
         lignes.append(_ligne_lycee(fid, [voie], enrs))
     src = commerce["source"]
@@ -737,7 +760,9 @@ def _chaine_commerce(quoi: str, voie: str, fid: str | None, enrs: dict, commerce
                 else "dont la part réservée à l'ECT")   # R3 N1 (21/11) : rien de plus que ce que le document dit
         lignes.append(f"{k}. Places offertes en 2026 aux candidats de prépa par {x['nom']} [[{r['id']}]] (fiche du concours "
                       f": [{cid}]) : {_n(x['places'])} places sur les {len(x['ecoles'])} programmes dont le document du "
-                      f"ministère des places 2026 donne un nombre (colonne « prépa » ; {part}). Places par programme : "
+                      f"ministère des places 2026 donne un nombre (colonne « prépa » ; {part}) ; ce document, consacré aux "
+                      f"établissements privés et consulaires, n'est pas la liste des écoles qui recrutent par {x['nom']}. "
+                      "Places par programme : "
                       + " ; ".join(progs) + ".")
         valeurs.append(_valeur_places(x["places"], r["id"], f"places2026.{cid}.total",
                                       f"Places 2026 offertes par {x['nom']} aux candidats de prépa", src["id"]))

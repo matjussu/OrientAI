@@ -51,7 +51,14 @@
     "conditions_articles": [
      "4 et 18"
     ],
-    "option": "En deuxième période, les classes de première année de mathématique, physique et sciences de l'ingénieur (MPSI) et de physique, technologie et sciences de l'ingénieur (PTSI) comportent chacune une option Sciences de l'ingénieur sous la forme d'un module optionnel spécifique, requis des étudiants souhaitant accéder en classe de seconde année de physique et sciences de l'ingénieur (PSI)."
+    "option": "En deuxième période, les classes de première année de mathématique, physique et sciences de l'ingénieur (MPSI) et de physique, technologie et sciences de l'ingénieur (PTSI) comportent chacune une option Sciences de l'ingénieur sous la forme d'un module optionnel spécifique, requis des étudiants souhaitant accéder en classe de seconde année de physique et sciences de l'ingénieur (PSI).",
+    "conditionnees": [
+     "PSI",
+     "MPI"
+    ],
+    "option_couvre": [
+     "PSI"
+    ]
    },
    "MP2I": {
     "deuxiemes_annees": [
@@ -64,7 +71,17 @@
     "conditions_articles": [
      "4-1 et 18"
     ],
-    "option": "L'affectation des étudiants, dont on a préalablement recueilli les vœux, soit en option sciences informatiques, soit en option sciences industrielles, est effectuée sur décision et après avis des instances compétentes, à l'issue de la première période. Elle détermine l'accès des étudiants en classe de seconde année, l'option sciences industrielles conduisant en classe de mathématiques et physique (MP) ou de physique et sciences de l'ingénieur (PSI), et l'option de sciences informatiques en classe de mathématiques, physique, informatique (MPI)."
+    "option": "L'affectation des étudiants, dont on a préalablement recueilli les vœux, soit en option sciences informatiques, soit en option sciences industrielles, est effectuée sur décision et après avis des instances compétentes, à l'issue de la première période. Elle détermine l'accès des étudiants en classe de seconde année, l'option sciences industrielles conduisant en classe de mathématiques et physique (MP) ou de physique et sciences de l'ingénieur (PSI), et l'option de sciences informatiques en classe de mathématiques, physique, informatique (MPI).",
+    "conditionnees": [
+     "MP",
+     "MPI",
+     "PSI"
+    ],
+    "option_couvre": [
+     "MP",
+     "MPI",
+     "PSI"
+    ]
    },
    "PCSI": {
     "deuxiemes_annees": [
@@ -76,7 +93,15 @@
     "conditions_articles": [
      "5 et 18"
     ],
-    "option": "L'affectation des élèves, dont on a préalablement recueilli les voeux, soit en option Physique et chimie, soit en option Physique et sciences de l'ingénieur est effectuée sur décision et après avis des instances compétentes, à l'issue de la première période. Elle détermine l'accès des étudiants respectivement en classe de seconde année de physique et chimie (PC) ou en classe de seconde année de physique et sciences de l'ingénieur (PSI)."
+    "option": "L'affectation des élèves, dont on a préalablement recueilli les voeux, soit en option Physique et chimie, soit en option Physique et sciences de l'ingénieur est effectuée sur décision et après avis des instances compétentes, à l'issue de la première période. Elle détermine l'accès des étudiants respectivement en classe de seconde année de physique et chimie (PC) ou en classe de seconde année de physique et sciences de l'ingénieur (PSI).",
+    "conditionnees": [
+     "PC",
+     "PSI"
+    ],
+    "option_couvre": [
+     "PC",
+     "PSI"
+    ]
    },
    "PTSI": {
     "deuxiemes_annees": [
@@ -88,7 +113,13 @@
     "conditions_articles": [
      "4 et 18"
     ],
-    "option": "En deuxième période, les classes de première année de mathématique, physique et sciences de l'ingénieur (MPSI) et de physique, technologie et sciences de l'ingénieur (PTSI) comportent chacune une option Sciences de l'ingénieur sous la forme d'un module optionnel spécifique, requis des étudiants souhaitant accéder en classe de seconde année de physique et sciences de l'ingénieur (PSI)."
+    "option": "En deuxième période, les classes de première année de mathématique, physique et sciences de l'ingénieur (MPSI) et de physique, technologie et sciences de l'ingénieur (PTSI) comportent chacune une option Sciences de l'ingénieur sous la forme d'un module optionnel spécifique, requis des étudiants souhaitant accéder en classe de seconde année de physique et sciences de l'ingénieur (PSI).",
+    "conditionnees": [
+     "PSI"
+    ],
+    "option_couvre": [
+     "PSI"
+    ]
    },
    "TSI": {
     "deuxiemes_annees": [
@@ -145,12 +176,18 @@
   "etoile": {
    "phrase": "L'organisation des études et les horaires hebdomadaires fixés aux titres Ier et VII du présent arrêté sont applicables aux classes mentionnées à l'article 7, affectées d'une étoile (*).",
    "article": "9"
+  },
+  "admission": {
+   "phrase": "A l'issue de la première année d'études, les étudiants sont admis en seconde année sur décision et après avis des instances compétentes.",
+   "article": "18"
   }
  },
  "ministere": {
   "troisieme_annee": "Le cursus de deux ans, ou trois en cas de redoublement de la seconde année, n’est pas diplômant, mais, dans la mesure où il s’inscrit dans le schéma européen des études fondé sur les trois grades de licence, master et doctorat, et où il donne lieu à l’attribution de 60 crédits européens pour la première année d’études et de 120 pour le parcours complet de formation, il autorise, en cas d’échec aux concours, une poursuite d’études à l’université.",
   "banques_filiere": "Les concours de la filière scientifique s’organisent en 8 grands concours communs ou banques d’épreuves : banques X-ENS et inter-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque filière PT, banque agro-véto, G2E.",
   "prepare_aux": "La filière scientifique prépare aux concours des quatre écoles normales supérieures, des écoles d’ingénieurs, des écoles vétérinaires et des écoles militaires.",
+  "commerce_ecoles": "La filière économique et commerciale prépare aux concours des écoles supérieures de commerce et de management (groupes BCE et Ecricome)",
+  "commerce_voies": "une voie générale (ECG), qui offre quatre parcours possibles, et une voie technologique (ECT)",
   "commerce_prepare_aux": "La filière économique et commerciale prépare aux concours des écoles supérieures de commerce et de management (groupes BCE et Ecricome), ainsi que des écoles normales supérieures de Paris-Saclay (concours Économie et gestion, dit D2) et de Rennes (concours Droit – économie, dit D1). Outre les voies D1 et D2 qui conduisent aux ENS, cette filière en comporte deux autres : une voie générale (ECG), qui offre quatre parcours possibles, et une voie technologique (ECT)."
  },
  "lycees": {

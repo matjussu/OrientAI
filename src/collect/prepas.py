@@ -108,6 +108,14 @@ def _phrase(texte: str, debut: str, fin: str = ".") -> str:
     return re.sub(r"\s+", " ", texte[i:j + len(fin)]).strip()
 
 
+def _exacte(texte: str, morceau: str) -> str:
+    """Un morceau cité tel quel : il doit figurer mot pour mot dans la source (espaces normalisés), sinon la construction
+    s'arrête. Sert aux coupes marquées « […] » d'une citation."""
+    if morceau not in re.sub(r"\s+", " ", texte):
+        raise ValueError(f"morceau absent de la source : {morceau[:60]!r}")
+    return morceau
+
+
 # ── Arrêté de 1995 : voie -> 2e année ──────────────────────────────────────────────────────
 def voies_arrete(copie: Path, esr: Path) -> dict:
     """Voie de 1re année -> 2e année, lue dans la copie de l'arrêté, jamais tapée (lot prépas, puis lot A) :
@@ -173,7 +181,16 @@ def voies_arrete(copie: Path, esr: Path) -> dict:
                              + _phrase(t, "Elle détermine l'accès des étudiants respectivement en classe de seconde année"))
     etoile = _phrase(t, "L'organisation des études et les horaires hebdomadaires fixés aux titres Ier et VII du présent "
                         "arrêté sont applicables aux classes mentionnées à l'article 7, affectées d'une étoile")
-    return {"voies": out, "etoile": {"phrase": etoile, "article": "9"}}
+    # Lot A, retouche après le banc (Q07, B618) : quelles 2e années la phrase de l'article 2 soumet à des conditions
+    # (celles nommées après « dans les conditions fixées aux articles ... ci-dessous »), et lesquelles la phrase d'option
+    # citée couvre. MPSI : PSI et MPI conditionnées, l'article 4 ne nomme que la PSI (relu le 21/11).
+    for x in out.values():
+        if x["article"] == "2":
+            apres = x["phrase"].split("ci-dessous", 1)[1] if "ci-dessous" in x["phrase"] else ""
+            x["conditionnees"] = list(dict.fromkeys(re.findall(r"\((MP|MPI|PSI|PC|PT)\)", apres)))
+            x["option_couvre"] = [d for d in x["deuxiemes_annees"] if f"({d})" in x.get("option", "")]
+    admission = _phrase(t, "A l'issue de la première année d'études, les étudiants sont admis en seconde année")
+    return {"voies": out, "etoile": {"phrase": etoile, "article": "9"}, "admission": {"phrase": admission, "article": "18"}}
 
 
 # ── Page du ministère : 3e année, banques, poursuite à l'université ───────────────────────
@@ -186,6 +203,12 @@ def faits_ministere(copie: Path) -> dict:
         "prepare_aux": _phrase(t, "La filière scientifique prépare aux concours"),
         # lot A, morceau 2 : le seul texte officiel lu qui relie les voies de commerce aux banques BCE et Ecricome (l. 19)
         # avec la phrase qui suit (constat R3 C4) : sans elle, une ECG lit que sa voie prépare aussi les concours D1, D2
+        # retouche après le banc (Q05) : les deux morceaux de la l. 19 qui portent sur l'ECG et l'ECT, cités tels quels
+        # avec une coupe marquée ; un morceau absent de la source arrête la construction
+        "commerce_ecoles": _exacte(t, "La filière économique et commerciale prépare aux concours des écoles supérieures "
+                                      "de commerce et de management (groupes BCE et Ecricome)"),
+        "commerce_voies": _exacte(t, "une voie générale (ECG), qui offre quatre parcours possibles, et une voie "
+                                     "technologique (ECT)"),
         "commerce_prepare_aux": (_phrase(t, "La filière économique et commerciale prépare aux concours des écoles "
                                             "supérieures de commerce et de management (groupes BCE et Ecricome)") + " "
                                  + _phrase(t, "Outre les voies D1 et D2 qui conduisent aux ENS")),

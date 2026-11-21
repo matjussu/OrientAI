@@ -101,7 +101,7 @@ SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", 
              # retouches de la relecture du lot A (21/11)
              "scei_agregats_par_libelle", "prepa_places_partagees_attribuees", "prepa_banque_sans_concours",
              "prepa_parts_petits_effectifs", "prepa_lycee_phrase_avant", "prepa_commerce_une_fiche",
-             "prepa_ministere_coupe", "prepa_listes_repetees",
+             "prepa_ministere_coupe", "prepa_listes_repetees", "prepa_condition_muette", "prepa_ministere_entier",
              "metiers_r8_avant",          # R8 (contre-relecture de la PR A, 18/11) : src/v2/metiers.py
              "metiers_entete_sans_type",  # contrôle ciblé de la PR A (18/11) : src/v2/metiers.py
              "diplomes_au_pluriel", "dcg_mention_ignoree", "perimetre_fige", "perimetre_sans_droit",

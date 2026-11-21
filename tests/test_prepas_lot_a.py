@@ -392,7 +392,11 @@ def test_commerce_toutes_les_fiches_et_la_phrase_entiere(srv):
     t = _suites(srv, id=ECG_PARC)
     assert "Audencia Business School Nantes (programme grande école) : 525, places pour toute l'école, tous campus" in t
     assert "[univ:e4d377b4651] à Nantes" in t
-    assert "Outre les voies D1 et D2 qui conduisent aux ENS, cette filière en comporte deux autres" in t
+    # banc du 21/11 (Q05) : la phrase du ministère est citée en deux morceaux exacts, D1 et D2 dits hors citation
+    assert ("« La filière économique et commerciale prépare aux concours des écoles supérieures de commerce et de "
+            "management (groupes BCE et Ecricome) […] »") in t
+    assert "ainsi que des écoles normales supérieures" not in t
+    assert "sont ceux de deux autres voies de la filière, D1 et D2, distinctes de l'ECG et de l'ECT" in t
     assert "sur les 18 programmes dont le document du ministère des places 2026 donne un nombre" in t
 
 
@@ -403,9 +407,9 @@ def test_levier_commerce_une_fiche_rougit(srv, levier):
 
 
 @avec_base
-def test_levier_ministere_coupe_rougit(srv, levier):
-    levier("prepa_ministere_coupe")
-    assert "Outre les voies D1 et D2" not in _suites(srv, id=ECG_PARC)
+def test_levier_ministere_entier_rougit(srv, levier):
+    levier("prepa_ministere_entier")
+    assert "ainsi que des écoles normales supérieures" in _suites(srv, id=ECG_PARC)
 
 
 @avec_base
@@ -439,3 +443,33 @@ def test_resume_simple_et_places_partagees_et_etrangers(srv):
     assert "254 places pour la PC, dont 2 places sur des lignes de SCEI pour candidats étrangers" in _suites(srv,
                                                                                                           mention="PC")
     assert "d'une banque à l'autre" not in mp
+
+
+# ── 8. Retouches après le banc éclaireur du 21/11 (Q04 à Q07) ────────────────────────────────────────────
+@avec_base
+def test_mpsi_dit_ce_que_l_arrete_ecrit_pour_la_mpi(srv):
+    """Q07 (B618) : l'article 2 soumet PSI et MPI aux articles 4 et 18 ; l'article 4 ne nomme que la PSI. La chaîne le
+    dit, et cite l'article 18 (admission sur décision). Relu dans la copie le 21/11."""
+    t = _suites(srv, mention="MPSI")
+    assert "Pour la MPI : l'article 4 ne pose pas de condition d'option (il ne nomme que la PSI)" in t
+    assert "(arrêté du 10/02/1995, art. 18) : « A l'issue de la première année d'études, les étudiants sont admis" in t
+    assert "Pour la" not in _suites(srv, mention="PCSI")      # l'article 5 couvre PC et PSI : rien à dire
+
+
+@avec_base
+def test_levier_condition_muette_rougit(srv, levier):
+    levier("prepa_condition_muette")
+    assert "Pour la MPI" not in _suites(srv, mention="MPSI")
+
+
+@avec_base
+def test_document_des_places_n_est_pas_la_liste_de_la_banque(srv):
+    """Q06 : « 18 programmes » lu comme « la BCE fédère 18 écoles »."""
+    t = _suites(srv, id=ECG_PARC)
+    assert "n'est pas la liste des écoles qui recrutent par BCE" in t
+
+
+def test_libelle_interdit_d_attribuer_une_ecole_sans_le_detail():
+    """Q04 : une école attribuée à un regroupement dont la sortie ne donnait que le résumé. Consigne de sortie de l'outil
+    (le libellé à reprendre), pas du prompt ; garantie de texte, non falsifiable par levier."""
+    assert "jamais une école rattachée à un regroupement dont le détail n'a pas été lu" in prepas.LIBELLE_A_REPRENDRE
