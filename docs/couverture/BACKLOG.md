@@ -975,3 +975,12 @@ Constats corrigés dans la version 2 (B1 à B5, C1 à C11 de Jarvis) : voir le c
 | B644 | Par an : le site dit 12 500, Claire « environ 13 000 » | PSB, 62 500 € sur 5 ans : le site calcule à la centaine (relecture E2, C11), la phrase de la base garde l'arrondi D7 | Basse : aligner la phrase de la base au train du 17/12 (avec B630) |
 | B645 | Disposition de la table des places : les parts d'une porte rangées en colonne d'admission sur titres | 133 lignes `egalite_partie` sur 133 sont dans une colonne `ast_*` alors que leur porte est `principale` (mesure du 21/11) ; le rôle le dit, le bloc le transmet | Interne : ranger les parts sous leur porte au train du 17/12 |
 | B646 | Fiches sans tuile de places | 46 fiches sur 379 en version 2 (40 en version 1) : ni Parcoursup, ni porte de l'entrée de la fiche, ou parcours sans places | Basse : la section dit ce qui existe ; à relire |
+
+### Fiche d'école, variante B : contre-relecture du 21/11 au soir, ce qui reste après la version 3
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B647 | TEMA de Reims (psup:26128) « Non publié » alors que la fiche sœur a un devenir | Même RNCP42260 que univ:e00ac5f1a9c (devenir publié) ; clés d'école différentes (AF.32386 contre AF.36207) ; psup:26128 n'a pas de `ecole_devenir_12m` en base (relecture E1 N4) | Moyenne : rattachement InserSup par diplôme et RNCP à la construction, au train du 17/12 ; mesurer combien de fiches sœurs sont dans ce cas |
+| B648 | Libellés bruts du ministère dans les lignes de places | « par Internationaux », « Voie de la diversité », « Post Bac International », « Bac+ 2 International », « AST One Year Intensive Track » (E2 N5) | Basse : table de libellés relue, avec B640 |
+| B649 | Portes réservées comptées comme portes d'entrée | « Formation continue », « Accords de partenariat (5ème année) », « ENS Paris-Saclay », « Institut de l'Engagement » (E1 N1) : depuis la version 3, elles ne sont plus additionnées (« Plusieurs voies ») mais restent des portes | Basse : marquer les portes réservées à la construction |
+| B650 | Places : 56 fiches en « Plusieurs voies », 51 en « Non publié » | Version 3, sur 379 (oracle) : 193 Parcoursup, 79 une porte, 56 plusieurs voies, 51 non publié | À relire avec Matteo : une tuile « Plusieurs voies » est vraie mais peu utile |

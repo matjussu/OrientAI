@@ -1,7 +1,7 @@
 {
  "_origine": {
   "base_sha_fichier": "6c6761484548",
-  "ecrit_par": "docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py (version 2)"
+  "ecrit_par": "docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py (version 3)"
  },
  "seuils": {
   "autre_pct": 50,
@@ -43,6 +43,7 @@
      "max_eur": null,
      "premiere_annee_eur": null,
      "annee_tarif": "2026",
+     "suite": null,
      "gratuit_apprentissage": null
     },
     "places": {
@@ -119,7 +120,7 @@
      },
      {
       "valeur": "18 100 €",
-      "libelle": "par an en moyenne, 4 ans"
+      "libelle": "par an en moyenne"
      },
      {
       "valeur": "290",
@@ -127,7 +128,7 @@
      },
      {
       "valeur": "64 %",
-      "libelle": "poursuivent leurs études en France, 28 % non détaillés, toute l'école"
+      "libelle": "étudient en France, 28 % non détaillés"
      }
     ]
    }
@@ -166,6 +167,7 @@
      "max_eur": null,
      "premiere_annee_eur": null,
      "annee_tarif": "2026",
+     "suite": null,
      "gratuit_apprentissage": null
     },
     "places": {
@@ -292,7 +294,7 @@
      },
      {
       "valeur": "12 500 €",
-      "libelle": "par an en moyenne, 5 ans"
+      "libelle": "par an en moyenne"
      },
      {
       "valeur": "260",
@@ -339,6 +341,7 @@
      "max_eur": null,
      "premiere_annee_eur": null,
      "annee_tarif": "2026",
+     "suite": null,
      "gratuit_apprentissage": null
     },
     "places": {
@@ -414,7 +417,7 @@
      },
      {
       "valeur": "5 900 €",
-      "libelle": "par an en moyenne, 3 ans"
+      "libelle": "par an en moyenne"
      },
      {
       "valeur": "20",
@@ -461,6 +464,7 @@
      "max_eur": null,
      "premiere_annee_eur": null,
      "annee_tarif": "2026",
+     "suite": null,
      "gratuit_apprentissage": null
     },
     "places": {
@@ -532,19 +536,19 @@
     "bandeau": [
      {
       "valeur": "Bac+5",
-      "libelle": "en 3 ans, après un bac+2"
+      "libelle": "en 3 ans, après une prépa"
      },
      {
       "valeur": "22 300 €",
-      "libelle": "par an en moyenne, 3 ans"
+      "libelle": "par an en moyenne"
      },
      {
       "valeur": "445",
-      "libelle": "places au concours en 2026, entrée après un bac+2"
+      "libelle": "places au concours BCE, après une prépa"
      },
      {
       "valeur": "56 %",
-      "libelle": "en emploi salarié en France, 38 % non détaillés, toute l'école"
+      "libelle": "en emploi salarié en France, 38 % non détaillés"
      }
     ]
    }
@@ -583,6 +587,7 @@
      "max_eur": null,
      "premiere_annee_eur": null,
      "annee_tarif": "2026",
+     "suite": null,
      "gratuit_apprentissage": null
     },
     "places": {
@@ -669,7 +674,7 @@
      },
      {
       "valeur": "14 000 €",
-      "libelle": "par an en moyenne, 4 ans"
+      "libelle": "par an en moyenne"
      },
      {
       "valeur": "110",
@@ -677,7 +682,7 @@
      },
      {
       "valeur": "81 %",
-      "libelle": "poursuivent leurs études en France, 13 % non détaillés, toute l'école"
+      "libelle": "étudient en France, 13 % non détaillés"
      }
     ]
    }
@@ -716,6 +721,7 @@
      "max_eur": null,
      "premiere_annee_eur": null,
      "annee_tarif": "2026",
+     "suite": null,
      "gratuit_apprentissage": null
     },
     "places": {
@@ -797,15 +803,15 @@
     "bandeau": [
      {
       "valeur": "Bac+5",
-      "libelle": "en 3 ans, après un bac+2"
+      "libelle": "en 3 ans, après une prépa ou un bac+2"
      },
      {
       "valeur": "11 900 €",
-      "libelle": "par an en moyenne, 3 ans"
+      "libelle": "par an en moyenne"
      },
      {
-      "valeur": "80",
-      "libelle": "places au concours en 2026, entrée après un bac+2"
+      "valeur": "Plusieurs voies",
+      "libelle": "d'entrée, voir Places"
      },
      {
       "valeur": "51 %",
@@ -848,6 +854,7 @@
      "max_eur": 42630,
      "premiere_annee_eur": null,
      "annee_tarif": "2026",
+     "suite": null,
      "gratuit_apprentissage": null
     },
     "places": {
@@ -893,11 +900,11 @@
      },
      {
       "valeur": "29 240 à 42 630 €",
-      "libelle": "le cursus de 2 ans, selon le parcours"
+      "libelle": "le cursus, selon le parcours"
      },
      {
       "valeur": "100",
-      "libelle": "places sur dossier en 2026, entrée après un bac+3"
+      "libelle": "places en admission sur dossier, après un bac+3"
      },
      {
       "valeur": "Devenir mal connu",
@@ -940,6 +947,7 @@
      "max_eur": null,
      "premiere_annee_eur": null,
      "annee_tarif": "2026",
+     "suite": null,
      "gratuit_apprentissage": null
     },
     "places": {
@@ -1025,15 +1033,15 @@
      },
      {
       "valeur": "17 000 €",
-      "libelle": "par an en moyenne, 2 ans"
+      "libelle": "par an en moyenne"
      },
      {
       "valeur": "380",
-      "libelle": "places au concours en 2026, entrée après un bac+3, tous campus"
+      "libelle": "places après un bac+3, sur titres"
      },
      {
       "valeur": "51 %",
-      "libelle": "en emploi salarié en France, 34 % non détaillés, toute l'école"
+      "libelle": "en emploi salarié en France, 34 % non détaillés"
      }
     ]
    }
@@ -1072,6 +1080,7 @@
      "max_eur": null,
      "premiere_annee_eur": null,
      "annee_tarif": "2026",
+     "suite": null,
      "gratuit_apprentissage": null
     },
     "places": {
@@ -1187,11 +1196,15 @@
      },
      {
       "valeur": "9 500 €",
-      "libelle": "par an en moyenne, 3 ans"
+      "libelle": "par an en moyenne"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "places de ce parcours"
      },
      {
       "valeur": "75 %",
-      "libelle": "poursuivent leurs études en France, 17 % non détaillés"
+      "libelle": "étudient en France, 17 % non détaillés"
      }
     ]
    }
@@ -1230,6 +1243,7 @@
      "max_eur": null,
      "premiere_annee_eur": null,
      "annee_tarif": "2026",
+     "suite": null,
      "gratuit_apprentissage": null
     },
     "places": {
@@ -1288,7 +1302,7 @@
      },
      {
       "valeur": "200",
-      "libelle": "places sur titres en 2026, entrée après le bac, tous campus"
+      "libelle": "places après le bac, sur titres"
      },
      {
       "valeur": "Non publié",
@@ -1331,6 +1345,7 @@
      "max_eur": null,
      "premiere_annee_eur": null,
      "annee_tarif": "2026",
+     "suite": null,
      "gratuit_apprentissage": "en_apprentissage"
     },
     "places": {
@@ -1416,7 +1431,7 @@
      },
      {
       "valeur": "8 500 €",
-      "libelle": "par an en moyenne, 3 ans, gratuit en apprentissage"
+      "libelle": "par an en moyenne, gratuit en apprentissage"
      },
      {
       "valeur": "160",
@@ -1458,11 +1473,12 @@
      "statut": "total",
      "total_eur": 24100,
      "annees": 2,
-     "par_an_eur": 12000,
+     "par_an_eur": 12100,
      "min_eur": null,
      "max_eur": null,
      "premiere_annee_eur": null,
      "annee_tarif": "2025",
+     "suite": null,
      "gratuit_apprentissage": null
     },
     "places": {
@@ -1517,16 +1533,16 @@
       "libelle": "en 2 ans, après un bac+3"
      },
      {
-      "valeur": "12 000 €",
-      "libelle": "par an en moyenne, 2 ans"
+      "valeur": "12 100 €",
+      "libelle": "par an en moyenne"
      },
      {
       "valeur": "75",
-      "libelle": "places au concours en 2026, entrée après un bac+3"
+      "libelle": "places au concours propre, après un bac+3"
      },
      {
       "valeur": "49 %",
-      "libelle": "en emploi salarié en France, 49 % non détaillés, sur 45 diplômés"
+      "libelle": "en emploi salarié en France, sur 45 diplômés"
      }
     ]
    }
@@ -1565,6 +1581,7 @@
      "max_eur": null,
      "premiere_annee_eur": null,
      "annee_tarif": "2026",
+     "suite": null,
      "gratuit_apprentissage": "pour_l_apprenti"
     },
     "places": {
@@ -1630,7 +1647,7 @@
      },
      {
       "valeur": "Gratuit",
-      "libelle": "pour l'apprenti, selon la fiche"
+      "libelle": "pour l'apprenti"
      },
      {
       "valeur": "50",
@@ -1645,7 +1662,7 @@
   },
   {
    "id": "psup:12047",
-   "pourquoi": "EGC, prix de la 1re année seulement",
+   "pourquoi": "EGC, prix de la 1re année seulement, suite du cursus",
    "ecole": {
     "version": "2",
     "titre": {
@@ -1677,6 +1694,7 @@
      "max_eur": null,
      "premiere_annee_eur": 5500,
      "annee_tarif": "2026",
+     "suite": "2e et 3e années gratuits en apprentissage",
      "gratuit_apprentissage": null
     },
     "places": {
@@ -1757,6 +1775,333 @@
      {
       "valeur": "35",
       "libelle": "places sur Parcoursup en 2025"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "devenir des diplômés"
+     }
+    ]
+   }
+  },
+  {
+   "id": "univ:e622e70ead2",
+   "pourquoi": "Rennes, porte egalite dont une part entre à bac+4 : « Plusieurs voies » (C1 v3)",
+   "ecole": {
+    "version": "2",
+    "titre": {
+     "type": null,
+     "type_source": null,
+     "libelle": "Diplôme d'école visé par l'État, Rennes School of Business",
+     "intitule": "Diplôme supérieur en finance internationale",
+     "precision": null
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "master",
+     "rncp": "RNCP41231",
+     "rncp_fin": "31/08/2030"
+    },
+    "niveau": {
+     "entree_bac_plus": 3,
+     "sortie_bac_plus": 5,
+     "duree_ans": 2
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'un master.",
+    "valeur_reference": null,
+    "prix": {
+     "statut": "total",
+     "total_eur": 28900,
+     "annees": 2,
+     "par_an_eur": 14500,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "suite": null,
+     "gratuit_apprentissage": null
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": true,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "Concours propre",
+       "nombre": 500,
+       "debut_programme": 3,
+       "entree_bac_plus": 3,
+       "role": "egalite",
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": null,
+       "nombre": 200,
+       "debut_programme": 3,
+       "entree_bac_plus": 3,
+       "role": "egalite_partie",
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": null,
+       "nombre": 300,
+       "debut_programme": 3,
+       "entree_bac_plus": 4,
+       "role": "egalite_partie",
+       "internationale": false,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": {
+     "portee": "diplome",
+     "suivis": 43,
+     "parts_pct": {
+      "emploi_salarie_fr": 58,
+      "poursuite_etudes": 14,
+      "autre": 28
+     },
+     "promotion": "2024",
+     "salaire_median_net_eur": null,
+     "salaire_promotion": null
+    }
+   },
+   "places_parcoursup": null,
+   "etablissement": "Rennes School of Business",
+   "affichage": {
+    "titre": "Diplôme d'école visé par l'État, Rennes School of Business",
+    "sous_titre": "Diplôme supérieur en finance internationale",
+    "etiquette": "Grade de master",
+    "bandeau": [
+     {
+      "valeur": "Bac+5",
+      "libelle": "en 2 ans, après un bac+3"
+     },
+     {
+      "valeur": "14 500 €",
+      "libelle": "par an en moyenne"
+     },
+     {
+      "valeur": "Plusieurs voies",
+      "libelle": "d'entrée, voir Places"
+     },
+     {
+      "valeur": "58 %",
+      "libelle": "en emploi salarié en France, sur 43 diplômés"
+     }
+    ]
+   }
+  },
+  {
+   "id": "univ:e264d66baf4",
+   "pourquoi": "ISC, deux portes de même nombre à l'entrée : jamais additionnées (C1 v3)",
+   "ecole": {
+    "version": "2",
+    "titre": {
+     "type": null,
+     "type_source": null,
+     "libelle": "Diplôme d'école visé par l'État, Institut Supérieur de Commerce",
+     "intitule": "Diplôme d'études avancées en management international des entreprises",
+     "precision": null
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": null,
+     "rncp": "RNCP42666",
+     "rncp_fin": "31/08/2029"
+    },
+    "niveau": {
+     "entree_bac_plus": 3,
+     "sortie_bac_plus": 5,
+     "duree_ans": 2
+    },
+    "valeur": "Il est contrôlé par l'État, au niveau bac+5, mais il n'a pas la valeur d'un master. Pour reprendre des études à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide.",
+    "valeur_reference": "Code de l'éducation, D. 613-38 à D. 613-45",
+    "prix": {
+     "statut": "fourchette",
+     "total_eur": null,
+     "annees": null,
+     "par_an_eur": null,
+     "min_eur": 13850,
+     "max_eur": 22000,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "suite": null,
+     "gratuit_apprentissage": null
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": true,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "Concours propre",
+       "nombre": 150,
+       "debut_programme": 3,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": null,
+       "nombre": 150,
+       "debut_programme": 3,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "International",
+       "nombre": 50,
+       "debut_programme": 3,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": true,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": null,
+       "nombre": 150,
+       "debut_programme": 3,
+       "entree_bac_plus": 4,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": "International",
+       "nombre": 50,
+       "debut_programme": 3,
+       "entree_bac_plus": 4,
+       "role": null,
+       "internationale": true,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": null
+   },
+   "places_parcoursup": null,
+   "etablissement": "Institut Supérieur de Commerce",
+   "affichage": {
+    "titre": "Diplôme d'école visé par l'État, Institut Supérieur de Commerce",
+    "sous_titre": "Diplôme d'études avancées en management international des entreprises",
+    "etiquette": "Visé, sans valeur de master",
+    "bandeau": [
+     {
+      "valeur": "Bac+5",
+      "libelle": "en 2 ans, après un bac+3"
+     },
+     {
+      "valeur": "13 850 à 22 000 €",
+      "libelle": "le cursus, selon le parcours"
+     },
+     {
+      "valeur": "Plusieurs voies",
+      "libelle": "d'entrée, voir Places"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "devenir des diplômés"
+     }
+    ]
+   }
+  },
+  {
+   "id": "psup:50683",
+   "pourquoi": "European track : précision du parcours (C3 v3)",
+   "ecole": {
+    "version": "2",
+    "titre": {
+     "type": "Bachelor",
+     "type_source": "onisep",
+     "libelle": "Bachelor, EMLV - École de Management Léonard De Vinci",
+     "intitule": "Bachelor en sciences du management - affaires et relations internationales",
+     "precision": "European track"
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "licence",
+     "rncp": "RNCP42739",
+     "rncp_fin": "31/08/2029"
+    },
+    "niveau": {
+     "entree_bac_plus": 0,
+     "sortie_bac_plus": 3,
+     "duree_ans": 3
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'une licence. Avec lui, on peut candidater en master, à l'université comme en école.",
+    "valeur_reference": null,
+    "prix": {
+     "statut": "total",
+     "total_eur": 25500,
+     "annees": 3,
+     "par_an_eur": 8500,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "suite": null,
+     "gratuit_apprentissage": null
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": false,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "Concours propre",
+       "nombre": 60,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": null,
+       "nombre": 10,
+       "debut_programme": 0,
+       "entree_bac_plus": 1,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": null
+   },
+   "places_parcoursup": null,
+   "etablissement": "EMLV - École de Management Léonard De Vinci",
+   "affichage": {
+    "titre": "Bachelor, EMLV - École de Management Léonard De Vinci",
+    "sous_titre": "European track, Bachelor en sciences du management - affaires et relations internationales",
+    "etiquette": "Grade de licence",
+    "bandeau": [
+     {
+      "valeur": "Bac+3",
+      "libelle": "en 3 ans, après le bac"
+     },
+     {
+      "valeur": "8 500 €",
+      "libelle": "par an en moyenne"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "places de ce parcours"
      },
      {
       "valeur": "Non publié",

@@ -6,7 +6,7 @@ Question au relecteur : un élève comprend-il d'un coup d'œil quel diplôme c'
 **Diplôme d'école visé par l'État, NEOMA Business School**  
 Diplôme d'études supérieures spécialisées en management international  
 Étiquette : Grade de master
-Bac+5 (en 2 ans, après un bac+3) | 19 500 à 33 500 € (le cursus de 2 ans, selon le parcours) | 90 (places au concours en 2026, entrée après un bac+3, tous campus) | Devenir mal connu (70 % dans une situation non détaillée)
+Bac+5 (en 2 ans, après un bac+3) | 19 500 à 33 500 € (le cursus, selon le parcours) | 90 (places au concours propre, après un bac+3) | Devenir mal connu (70 % dans une situation non détaillée)
 ```json
 {
  "version": "2",
@@ -40,6 +40,7 @@ Bac+5 (en 2 ans, après un bac+3) | 19 500 à 33 500 € (le cursus de 2 ans,
   "max_eur": 33500,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "entre 19 500 et 33 500 euros pour le cursus, selon le parcours (selon l'Onisep, tarif 2026)"
  },
@@ -95,7 +96,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, Institut Supérieur de Commerce**  
 Diplôme d'études avancées en management international des entreprises  
 Étiquette : Visé, sans valeur de master
-Bac+5 (en 2 ans, après un bac+3) | 13 850 à 22 000 € (le cursus de 2 ans, selon le parcours) | 300 (places en 2026, entrée après un bac+3, tous campus) | Non publié (devenir des diplômés)
+Bac+5 (en 2 ans, après un bac+3) | 13 850 à 22 000 € (le cursus, selon le parcours) | Plusieurs voies (d'entrée, voir Places) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -129,6 +130,7 @@ Bac+5 (en 2 ans, après un bac+3) | 13 850 à 22 000 € (le cursus de 2 ans,
   "max_eur": 22000,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "entre 13 850 et 22 000 euros pour le cursus, selon le parcours (selon l'Onisep, tarif 2026)"
  },
@@ -202,7 +204,7 @@ Phrases d'aujourd'hui :
 **Programme grande école, ESDES LYON BUSINESS SCHOOL**  
 Diplôme en management et gestion des entreprises (PGE) de l'ESDES  
 Étiquette : Grade de master
-Bac+5 (en 5 ans, après le bac) | 12 600 € (par an en moyenne, 5 ans) | 120 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
+Bac+5 (en 5 ans, après le bac) | 12 600 € (par an en moyenne) | 120 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -236,6 +238,7 @@ Bac+5 (en 5 ans, après le bac) | 12 600 € (par an en moyenne, 5 ans) | 120 
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "62 900 euros pour les 5 ans (selon l'Onisep, tarif 2026), soit environ 13 000 euros par an en moyenne (le total divisé par 5)"
  },
@@ -329,7 +332,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, 3IS Institut International de l'Image et du Son**  
 Option Son, Diplôme d'études supérieures en techniques de l'image et du son  
 Étiquette : Visé, sans valeur de licence
-Bac+3 (en 3 ans, après le bac) | 28 200 à 34 500 € (le cursus de 3 ans, selon le parcours) | 100 (places sur Parcoursup en 2025) | Devenir mal connu (51 % dans une situation non détaillée)
+Bac+3 (en 3 ans, après le bac) | 28 200 à 34 500 € (le cursus, selon le parcours) | 100 (places sur Parcoursup en 2025) | Devenir mal connu (51 % dans une situation non détaillée)
 ```json
 {
  "version": "2",
@@ -363,6 +366,7 @@ Bac+3 (en 3 ans, après le bac) | 28 200 à 34 500 € (le cursus de 3 ans, s
   "max_eur": 34500,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "entre 28 200 et 34 500 euros pour le cursus, selon le parcours (selon l'Onisep, tarif 2026)"
  },
@@ -438,7 +442,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, École Émile Cohl**  
 Dessinateur praticien  
 Étiquette : Visé, sans valeur de licence
-Bac+3 (en 3 ans, après le bac) | 9 100 € (par an en moyenne, 3 ans) | 220 (places au concours en 2026, entrée après le bac, tous campus) | 63 % (poursuivent leurs études en France, 22 % non détaillés, toute l'école)
+Bac+3 (en 3 ans, après le bac) | 9 100 € (par an en moyenne) | 220 (places au concours propre, après le bac) | 63 % (étudient en France, 22 % non détaillés)
 ```json
 {
  "version": "2",
@@ -472,6 +476,7 @@ Bac+3 (en 3 ans, après le bac) | 9 100 € (par an en moyenne, 3 ans) | 220 (
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "27 180 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 9 100 euros par an en moyenne (le total divisé par 3)"
  },
@@ -527,7 +532,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, Rennes School of Business**  
 Diplôme supérieur en finance internationale  
 Étiquette : Grade de master
-Bac+5 (en 2 ans, après un bac+3) | 14 400 € (par an en moyenne, 2 ans) | 500 (places au concours en 2026, entrée après un bac+3, tous campus) | 58 % (en emploi salarié en France, 28 % non détaillés, sur 43 diplômés)
+Bac+5 (en 2 ans, après un bac+3) | 14 500 € (par an en moyenne) | Plusieurs voies (d'entrée, voir Places) | 58 % (en emploi salarié en France, sur 43 diplômés)
 ```json
 {
  "version": "2",
@@ -556,11 +561,12 @@ Bac+5 (en 2 ans, après un bac+3) | 14 400 € (par an en moyenne, 2 ans) | 50
   "statut": "total",
   "total_eur": 28900,
   "annees": 2,
-  "par_an_eur": 14400,
+  "par_an_eur": 14500,
   "min_eur": null,
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "28 900 euros pour les 2 ans (selon l'Onisep, tarif 2026), soit environ 14 000 euros par an en moyenne (le total divisé par 2)"
  },
@@ -626,7 +632,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, ESSEC Business School**  
 Diplôme en gestion du luxe  
 Étiquette : Grade de master
-Bac+5 (en 2 ans, après un bac+3) | 22 900 € (par an en moyenne, 2 ans) | 40 (places sur dossier en 2026, entrée après un bac+3) | Non publié (devenir des diplômés)
+Bac+5 (en 2 ans, après un bac+3) | 22 900 € (par an en moyenne) | 40 (places en admission sur dossier, après un bac+3) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -660,6 +666,7 @@ Bac+5 (en 2 ans, après un bac+3) | 22 900 € (par an en moyenne, 2 ans) | 40
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "45 830 euros pour les 2 ans (selon l'Onisep, tarif 2026), soit environ 23 000 euros par an en moyenne (le total divisé par 2)"
  },
@@ -693,7 +700,7 @@ Phrases d'aujourd'hui :
 **Bachelor, EDC Paris Business School**  
 Bachelor en management  
 Étiquette : Grade de licence
-Bac+3 (en 3 ans, après le bac) | 10 300 € (par an en moyenne, 3 ans) | 20 (places sur Parcoursup en 2025) | 83 % (poursuivent leurs études en France, 11 % non détaillés)
+Bac+3 (en 3 ans, après le bac) | 10 300 € (par an en moyenne) | 20 (places sur Parcoursup en 2025) | 83 % (étudient en France, 11 % non détaillés)
 ```json
 {
  "version": "2",
@@ -727,6 +734,7 @@ Bac+3 (en 3 ans, après le bac) | 10 300 € (par an en moyenne, 3 ans) | 20 (
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2025",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "30 900 euros pour les 3 ans (selon l'Onisep, tarif 2025), soit environ 10 000 euros par an en moyenne (le total divisé par 3)"
  },
@@ -802,7 +810,7 @@ Phrases d'aujourd'hui :
 **Bachelor, ECOLE CENTRALE LYON**  
 Bachelor science des données pour une entreprise responsable  
 Étiquette : Grade de licence
-Bac+4 (en 4 ans, après le bac) | 15 200 € (par an en moyenne, 4 ans) | 60 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
+Bac+4 (en 4 ans, après le bac) | 15 200 € (par an en moyenne) | 60 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -836,6 +844,7 @@ Bac+4 (en 4 ans, après le bac) | 15 200 € (par an en moyenne, 4 ans) | 60 (
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "60 600 euros pour les 4 ans (selon l'Onisep, tarif 2026), soit environ 15 000 euros par an en moyenne (le total divisé par 4)"
  },
@@ -852,7 +861,7 @@ Phrases d'aujourd'hui :
 **MSc, Excelia**  
 Diplôme d'études supérieures spécialisées en management global - MSc en Business Management  
 Étiquette : Grade de master
-Bac+5 (en 2 ans, après un bac+3) | 12 600 € (par an en moyenne, 2 ans) | 360 (places sur titres en 2026, entrée après un bac+3, tous campus) | Non publié (devenir des diplômés)
+Bac+5 (en 2 ans, après un bac+3) | 12 600 € (par an en moyenne) | 360 (places après un bac+3, sur titres) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -886,6 +895,7 @@ Bac+5 (en 2 ans, après un bac+3) | 12 600 € (par an en moyenne, 2 ans) | 36
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "25 150 euros pour les 2 ans (selon l'Onisep, tarif 2026), soit environ 13 000 euros par an en moyenne (le total divisé par 2)"
  },
@@ -949,7 +959,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, ESRA - Paris**  
 Diplôme d'études supérieures du film d'animation  
 Étiquette : Visé, sans valeur de licence
-Bac+3 (en 3 ans, après le bac) | 9 300 € (par an en moyenne, 3 ans) | 30 (places sur Parcoursup en 2025) | 39 % (en emploi salarié en France, 47 % non détaillés, sur 28 diplômés)
+Bac+3 (en 3 ans, après le bac) | 9 300 € (par an en moyenne) | 30 (places sur Parcoursup en 2025) | 39 % (en emploi salarié en France, sur 28 diplômés)
 ```json
 {
  "version": "2",
@@ -983,6 +993,7 @@ Bac+3 (en 3 ans, après le bac) | 9 300 € (par an en moyenne, 3 ans) | 30 (p
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "27 900 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 9 300 euros par an en moyenne (le total divisé par 3)"
  },
@@ -1058,7 +1069,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, ESCP Business School**  
 Diplôme d'études avancées en management international des entreprises  
 Étiquette : Grade de master
-Bac+5 (en 2 ans, après un bac+3) | 17 500 à 33 000 € (le cursus de 2 ans, selon le parcours) | 1 500 (places au concours en 2026, entrée après un bac+3) | Non publié (devenir des diplômés)
+Bac+5 (en 2 ans, après un bac+3) | 17 500 à 33 000 € (le cursus, selon le parcours) | 1 500 (places au concours propre, après un bac+3) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -1092,6 +1103,7 @@ Bac+5 (en 2 ans, après un bac+3) | 17 500 à 33 000 € (le cursus de 2 ans,
   "max_eur": 33000,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "entre 17 500 et 33 000 euros pour le cursus, selon le parcours (selon l'Onisep, tarif 2026)"
  },
@@ -1125,7 +1137,7 @@ Phrases d'aujourd'hui :
 **Bachelor, GEM Alpine Business School**  
 Bachelor en sciences du management - diplôme supérieur en développement digital et commercial  
 Étiquette : Grade de licence
-Bac+3 (en 3 ans, après le bac) | 8 900 € (par an, 2 années sur 3 publiées) | 200 (places sur titres en 2026, entrée après le bac, tous campus) | Non publié (devenir des diplômés)
+Bac+3 (en 3 ans, après le bac) | 8 900 € (par an, 2 années sur 3 publiées) | 200 (places après le bac, sur titres) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -1159,6 +1171,7 @@ Bac+3 (en 3 ans, après le bac) | 8 900 € (par an, 2 années sur 3 publiées
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "8 900 euros par an (selon l'Onisep, tarif 2026) ; le total publié, 17 800 euros, ne couvre que 2 années sur les 3 du cursus"
  },
@@ -1212,7 +1225,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, Ecole Camondo**  
 Architecte d'intérieur - designer  
 Étiquette : Grade de master
-Bac+5 (en 5 ans, après le bac) | 10 800 € (par an en moyenne, 5 ans) | 70 (places sur Parcoursup en 2025) | Devenir mal connu (68 % dans une situation non détaillée)
+Bac+5 (en 5 ans, après le bac) | 10 800 € (par an en moyenne) | 70 (places sur Parcoursup en 2025) | Devenir mal connu (68 % dans une situation non détaillée)
 ```json
 {
  "version": "2",
@@ -1246,6 +1259,7 @@ Bac+5 (en 5 ans, après le bac) | 10 800 € (par an en moyenne, 5 ans) | 70 (
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "53 800 euros pour les 5 ans (selon l'Onisep, tarif 2026), soit environ 11 000 euros par an en moyenne (le total divisé par 5)"
  },
@@ -1321,7 +1335,7 @@ Phrases d'aujourd'hui :
 **Bachelor, NEOMA Business School - Campus de Reims**  
 Bachelor en sciences du management - diplôme d'études supérieures en développement international et entrepreneuriat  
 Étiquette : Grade de licence
-Bac+4 (en 4 ans, après le bac) | 14 000 € (par an en moyenne, 4 ans) | 110 (places sur Parcoursup en 2025) | 81 % (poursuivent leurs études en France, 13 % non détaillés, toute l'école)
+Bac+4 (en 4 ans, après le bac) | 14 000 € (par an en moyenne) | 110 (places sur Parcoursup en 2025) | 81 % (étudient en France, 13 % non détaillés)
 ```json
 {
  "version": "2",
@@ -1355,6 +1369,7 @@ Bac+4 (en 4 ans, après le bac) | 14 000 € (par an en moyenne, 4 ans) | 110 
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "56 000 euros pour les 4 ans (selon l'Onisep, tarif 2026), soit environ 14 000 euros par an en moyenne (le total divisé par 4)"
  },
@@ -1430,7 +1445,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, Rennes School of Business**  
 Diplôme supérieur en logistique et gestion de la chaîne d'approvisionnement  
 Étiquette : Grade de master
-Bac+5 (en 2 ans, après un bac+3) | 14 400 € (par an en moyenne, 2 ans) | 200 (places au concours en 2026, entrée après un bac+3, tous campus) | 63 % (en emploi salarié en France, 26 % non détaillés, sur 27 diplômés)
+Bac+5 (en 2 ans, après un bac+3) | 14 500 € (par an en moyenne) | Plusieurs voies (d'entrée, voir Places) | 63 % (en emploi salarié en France, sur 27 diplômés)
 ```json
 {
  "version": "2",
@@ -1459,11 +1474,12 @@ Bac+5 (en 2 ans, après un bac+3) | 14 400 € (par an en moyenne, 2 ans) | 20
   "statut": "total",
   "total_eur": 28900,
   "annees": 2,
-  "par_an_eur": 14400,
+  "par_an_eur": 14500,
   "min_eur": null,
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "28 900 euros pour les 2 ans (selon l'Onisep, tarif 2026), soit environ 14 000 euros par an en moyenne (le total divisé par 2)"
  },
@@ -1529,7 +1545,7 @@ Phrases d'aujourd'hui :
 **Programme grande école, TBS Education**  
 Diplôme du programme grande école de TBS Education  
 Étiquette : Grade de master
-Bac+5 (en 2 ans, après un bac+3) | 17 000 € (par an en moyenne, 2 ans) | 380 (places au concours en 2026, entrée après un bac+3, tous campus) | 51 % (en emploi salarié en France, 34 % non détaillés, toute l'école)
+Bac+5 (en 2 ans, après un bac+3) | 17 000 € (par an en moyenne) | 380 (places après un bac+3, sur titres) | 51 % (en emploi salarié en France, 34 % non détaillés)
 ```json
 {
  "version": "2",
@@ -1563,6 +1579,7 @@ Bac+5 (en 2 ans, après un bac+3) | 17 000 € (par an en moyenne, 2 ans) | 38
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "34 000 euros pour les 2 ans (selon l'Onisep, tarif 2026), soit environ 17 000 euros par an en moyenne (le total divisé par 2)"
  },
@@ -1648,7 +1665,7 @@ Phrases d'aujourd'hui :
 **Bachelor, ICD International Business School - Campus de Paris**  
 Option Event Management, Bachelor en sciences du management - diplôme de responsable du développement commercial et marketing  
 Étiquette : Grade de licence
-Bac+3 (en 3 ans, après le bac) | 9 000 € (par an en moyenne, 3 ans) | 30 (places sur Parcoursup en 2025) | 73 % (poursuivent leurs études en France, 15 % non détaillés)
+Bac+3 (en 3 ans, après le bac) | 9 000 € (par an en moyenne) | 30 (places sur Parcoursup en 2025) | 73 % (étudient en France, 15 % non détaillés)
 ```json
 {
  "version": "2",
@@ -1682,6 +1699,7 @@ Bac+3 (en 3 ans, après le bac) | 9 000 € (par an en moyenne, 3 ans) | 30 (p
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "26 850 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 9 000 euros par an en moyenne (le total divisé par 3)"
  },
@@ -1757,7 +1775,7 @@ Phrases d'aujourd'hui :
 **Bachelor, Ecole management Strasbourg**  
 Bachelor en sciences du management - diplôme d'affaires internationales  
 Étiquette : Grade de licence
-Bac+3 (en 3 ans, après le bac) | 8 500 € (par an en moyenne, 3 ans, gratuit en apprentissage) | 160 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
+Bac+3 (en 3 ans, après le bac) | 8 500 € (par an en moyenne, gratuit en apprentissage) | 160 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -1791,6 +1809,7 @@ Bac+3 (en 3 ans, après le bac) | 8 500 € (par an en moyenne, 3 ans, gratuit
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": "en_apprentissage",
   "texte": "25 500 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 8 500 euros par an en moyenne (le total divisé par 3)"
  },
@@ -1864,7 +1883,7 @@ Phrases d'aujourd'hui :
 **Bachelor, Institut Supérieur de Commerce de Paris**  
 Parcours Sport-Etudes (Football), Bachelor en sciences du management - diplôme d'études supérieures en management  
 Étiquette : Grade de licence
-Bac+3 (en 3 ans, après le bac) | 9 500 € (par an en moyenne, 3 ans) | 75 % (poursuivent leurs études en France, 17 % non détaillés)
+Bac+3 (en 3 ans, après le bac) | 9 500 € (par an en moyenne) | Non publié (places de ce parcours) | 75 % (étudient en France, 17 % non détaillés)
 ```json
 {
  "version": "2",
@@ -1898,6 +1917,7 @@ Bac+3 (en 3 ans, après le bac) | 9 500 € (par an en moyenne, 3 ans) | 75 %
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "28 600 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 9 500 euros par an en moyenne (le total divisé par 3)"
  },
@@ -2013,7 +2033,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, Brassart Paris**  
 Expert en conception, réalisation et animation 3D  
 Étiquette : Visé, sans valeur de master
-Bac+5 (en 2 ans, après un bac+3) | 8 300 € (par an en moyenne, 2 ans) | Non publié (devenir des diplômés)
+Bac+5 (en 2 ans, après un bac+3) | 8 300 € (par an en moyenne) | Non publié (places) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -2047,6 +2067,7 @@ Bac+5 (en 2 ans, après un bac+3) | 8 300 € (par an en moyenne, 2 ans) | Non
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "16 580 euros pour les 2 ans (selon l'Onisep, tarif 2026), soit environ 8 300 euros par an en moyenne (le total divisé par 2)"
  },
@@ -2063,7 +2084,7 @@ Phrases d'aujourd'hui :
 **Bachelor, EDHEC Nice**  
 Bachelor en sciences du management - diplôme supérieur de management international de l'entreprise  
 Étiquette : Grade de licence
-Bac+4 (en 4 ans, après le bac) | 50 000 à 95 600 € (le cursus de 4 ans, selon le parcours) | 20 (places sur Parcoursup en 2025) | 69 % (poursuivent leurs études en France, 22 % non détaillés, toute l'école)
+Bac+4 (en 4 ans, après le bac) | 50 000 à 95 600 € (le cursus, selon le parcours) | 20 (places sur Parcoursup en 2025) | 69 % (étudient en France, 22 % non détaillés)
 ```json
 {
  "version": "2",
@@ -2097,6 +2118,7 @@ Bac+4 (en 4 ans, après le bac) | 50 000 à 95 600 € (le cursus de 4 ans, s
   "max_eur": 95600,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "entre 50 000 et 95 600 euros pour le cursus, selon le parcours (selon l'Onisep, tarif 2026)"
  },
@@ -2162,7 +2184,7 @@ Phrases d'aujourd'hui :
 **Bachelor, Ecole Supérieure de Gestion et Finance**  
 Diplôme de finance  
 Étiquette : Visé, sans valeur de licence
-Bac+3 (en 3 ans, après le bac) | 9 600 € (par an en moyenne, 3 ans, gratuit en apprentissage) | 30 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
+Bac+3 (en 3 ans, après le bac) | 9 600 € (par an en moyenne, gratuit en apprentissage) | 30 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -2196,6 +2218,7 @@ Bac+3 (en 3 ans, après le bac) | 9 600 € (par an en moyenne, 3 ans, gratuit
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": "en_apprentissage",
   "texte": "28 900 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 9 600 euros par an en moyenne (le total divisé par 3)"
  },
@@ -2279,7 +2302,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, Montpellier Business School**  
 Diplôme d'études supérieures spécialisées en management des organisations  
 Étiquette : Visé, sans valeur de master
-Bac+5 (en 2 ans, après un bac+3) | 17 200 à 27 200 € (le cursus de 2 ans, selon le parcours) | 150 (places au concours en 2026, entrée après un bac+3, tous campus) | Devenir mal connu (58 % dans une situation non détaillée)
+Bac+5 (en 2 ans, après un bac+3) | 17 200 à 27 200 € (le cursus, selon le parcours) | 150 (places au concours propre, après un bac+3) | Devenir mal connu (58 % dans une situation non détaillée)
 ```json
 {
  "version": "2",
@@ -2313,6 +2336,7 @@ Bac+5 (en 2 ans, après un bac+3) | 17 200 à 27 200 € (le cursus de 2 ans,
   "max_eur": 27200,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "entre 17 200 et 27 200 euros pour le cursus, selon le parcours (selon l'Onisep, tarif 2026)"
  },
@@ -2378,7 +2402,7 @@ Phrases d'aujourd'hui :
 **Bachelor, ASCENCIA Business School**  
 Bachelor gestion et développement commercial  
 Étiquette : Visé, sans valeur de licence
-Bac+3 (en 3 ans, après le bac) | Gratuit (pour l'apprenti, selon la fiche) | 50 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
+Bac+3 (en 3 ans, après le bac) | Gratuit (pour l'apprenti) | 50 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -2412,6 +2436,7 @@ Bac+3 (en 3 ans, après le bac) | Gratuit (pour l'apprenti, selon la fiche) | 50
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": "pour_l_apprenti",
   "texte": "19 900 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 6 600 euros par an en moyenne (le total divisé par 3)"
  },
@@ -2465,7 +2490,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, ICN Business School**  
 Diplôme d'études supérieures spécialisées en management par l'innovation  
 Étiquette : Grade de master
-Bac+5 (en 2 ans, après un bac+3) | 12 000 € (par an en moyenne, 2 ans) | 300 (places au concours en 2026, entrée après un bac+3, tous campus) | 57 % (en emploi salarié en France, 33 % non détaillés, sur 30 diplômés, toute l'école)
+Bac+5 (en 2 ans, après un bac+3) | 12 000 € (par an en moyenne) | 300 (places au concours propre, après un bac+3) | 57 % (en emploi salarié en France, sur 30 diplômés)
 ```json
 {
  "version": "2",
@@ -2499,6 +2524,7 @@ Bac+5 (en 2 ans, après un bac+3) | 12 000 € (par an en moyenne, 2 ans) | 30
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "24 000 euros pour les 2 ans (selon l'Onisep, tarif 2026), soit environ 12 000 euros par an en moyenne (le total divisé par 2)"
  },
@@ -2552,9 +2578,9 @@ Phrases d'aujourd'hui :
 
 ## psup:52144 (graine 3) : sans_devenir
 **Programme grande école, ESDES LYON BUSINESS SCHOOL**  
-Parcours Sciences et Technologies, Diplôme en management et gestion des entreprises (PGE) de l'ESDES  
+Programme Grande Ecole Parcours Sciences et Technologies, Diplôme en management et gestion des entreprises (PGE) de l'ESDES  
 Étiquette : Grade de master
-Bac+5 (en 5 ans, après le bac) | 12 600 € (par an en moyenne, 5 ans) | Non publié (devenir des diplômés)
+Bac+5 (en 5 ans, après le bac) | 12 600 € (par an en moyenne) | Non publié (places de ce parcours) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -2564,7 +2590,7 @@ Bac+5 (en 5 ans, après le bac) | 12 600 € (par an en moyenne, 5 ans) | Non 
   "type_source": "parcoursup",
   "libelle": "Programme grande école, ESDES LYON BUSINESS SCHOOL",
   "intitule": "Diplôme en management et gestion des entreprises (PGE) de l'ESDES",
-  "precision": "Parcours Sciences et Technologies"
+  "precision": "Programme Grande Ecole Parcours Sciences et Technologies"
  },
  "reconnaissance": {
   "vise": true,
@@ -2588,6 +2614,7 @@ Bac+5 (en 5 ans, après le bac) | 12 600 € (par an en moyenne, 5 ans) | Non 
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "62 900 euros pour les 5 ans (selon l'Onisep, tarif 2026), soit environ 13 000 euros par an en moyenne (le total divisé par 5)"
  },
@@ -2681,7 +2708,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, NEOMA Business School**  
 Diplôme d'études supérieures en tech et management - programme TEMA  
 Étiquette : Grade de master
-Bac+5 (en 2 ans, après un bac+3) | 11 500 € (par an en moyenne, 2 ans) | 5 (places au concours en 2026, entrée après un bac+3, tous campus) | 60 % (en emploi salarié en France, 30 % non détaillés, toute l'école)
+Bac+5 (en 2 ans, après un bac+3) | 11 500 € (par an en moyenne) | 5 (places après un bac+3, sur titres) | 60 % (en emploi salarié en France, 30 % non détaillés)
 ```json
 {
  "version": "2",
@@ -2715,6 +2742,7 @@ Bac+5 (en 2 ans, après un bac+3) | 11 500 € (par an en moyenne, 2 ans) | 5 
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "23 000 euros pour les 2 ans (selon l'Onisep, tarif 2026), soit environ 12 000 euros par an en moyenne (le total divisé par 2)"
  },
@@ -2790,7 +2818,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, NEOMA Business School - Campus de Reims**  
 Diplôme d'études supérieures en tech et management - programme TEMA  
 Étiquette : Grade de master
-Bac+5 (en 5 ans, après le bac) | 11 500 € (par an en moyenne, 5 ans) | 50 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
+Bac+5 (en 5 ans, après le bac) | 11 500 € (par an en moyenne) | 50 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -2824,6 +2852,7 @@ Bac+5 (en 5 ans, après le bac) | 11 500 € (par an en moyenne, 5 ans) | 50 (
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "57 500 euros pour les 5 ans (selon l'Onisep, tarif 2026), soit environ 12 000 euros par an en moyenne (le total divisé par 5)"
  },
@@ -2887,7 +2916,7 @@ Phrases d'aujourd'hui :
 **Bachelor, Brest Business School**  
 Bachelor en sciences du management - diplôme d'études supérieures en management  
 Étiquette : Grade de licence
-Bac+3 (en 3 ans, après le bac) | 8 400 € (par an en moyenne, 3 ans) | 40 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
+Bac+3 (en 3 ans, après le bac) | 8 400 € (par an en moyenne) | 40 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -2921,6 +2950,7 @@ Bac+3 (en 3 ans, après le bac) | 8 400 € (par an en moyenne, 3 ans) | 40 (p
   "max_eur": null,
   "premiere_annee_eur": null,
   "annee_tarif": "2026",
+  "suite": null,
   "gratuit_apprentissage": null,
   "texte": "25 200 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 8 400 euros par an en moyenne (le total divisé par 3)"
  },

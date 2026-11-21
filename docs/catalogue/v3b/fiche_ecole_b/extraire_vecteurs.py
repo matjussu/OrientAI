@@ -4,6 +4,8 @@ servie par ce script, jamais tapés. C'est l'oracle : il lit la base et `data/re
 ici ; le site doit afficher `affichage` (titre, intitulé dessous, étiquette de reconnaissance, tuiles du bandeau).
 
 Version 2 : relecture indépendante E1 et E2 du 21/11, constats classés par Jarvis (B1 à B5, C1 à C11).
+Version 3 : contre-relecture du même soir (B1 : moment selon la colonne de la porte ; C1 : la tuile ne somme jamais ;
+C2, C6 : étiquettes de deux lignes, portée et effectif dans la section ; C3 : track et cursus ; C7 : parcours « Non publié »).
 
 Usage : PYTHONPATH=. .venv/bin/python docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py <base.sqlite> [<sortie.json>]
 Sans sortie : imprime les mesures sur toutes les fiches d'école (étendue des règles).
@@ -36,7 +38,10 @@ VECTEURS = {
     "psup:26268": "EM Strasbourg, gratuit en apprentissage (C6)",
     "univ:e4293d13080": "autre situation entre 40 et 50 % : le chiffre reste, la part non détaillée est dite (B2)",
     "psup_app:48138": "ASCENCIA en apprentissage : gratuit pour l'apprenti (R2)",
-    "psup:12047": "EGC, prix de la 1re année seulement",
+    "psup:12047": "EGC, prix de la 1re année seulement, suite du cursus",
+    "univ:e622e70ead2": "Rennes, porte egalite dont une part entre à bac+4 : « Plusieurs voies » (C1 v3)",
+    "univ:e264d66baf4": "ISC, deux portes de même nombre à l'entrée : jamais additionnées (C1 v3)",
+    "psup:50683": "European track : précision du parcours (C3 v3)",
 }
 TYPES = [("Bachelor", r"\bbachelor\b"), ("BBA", r"\bbba\b"), ("Programme grande école", r"programme grande [ée]cole"),
          ("MSc", r"\bmsc\b"), ("MBA", r"\bmba\b"), ("Master", r"\bmaster\b"), ("Diplôme d'ingénieur", r"ing[ée]nieur")]
@@ -69,11 +74,12 @@ def prix(con, id_: str, a: dict) -> dict:
         if k:
             out.update(statut="partiel", total_eur=int(p["total"]), annees=k[0], par_an_eur=int(k[1]))
         else:
-            out.update(total_eur=int(p["total"]), annees=duree, par_an_eur=int(round(p["total"] / duree / 100) * 100))
+            out.update(total_eur=int(p["total"]), annees=duree, par_an_eur=int(p["total"] / duree / 100 + 0.5) * 100)
     elif st == "fourchette":
         out.update(min_eur=int(p["min"]), max_eur=int(p["max"]))
     elif st == "premiere_annee":
         out.update(premiere_annee_eur=int(p["premiere_annee"]))
+    out["suite"] = (p.get("suite") or None) if st == "premiere_annee" else None
     g = {c for (c,) in con.execute("SELECT champ FROM valeur WHERE id = ? AND champ LIKE 'cout.gratuit%' AND statut = 'disponible'", (id_,))}
     out["gratuit_apprentissage"] = ("pour_l_apprenti" if id_.startswith("psup_app:") and g else
                                     "en_apprentissage" if "cout.gratuit_en_apprentissage" in g else None)
@@ -91,7 +97,9 @@ def bloc(con, f: dict, act: dict) -> dict:
     valeur = re.sub(r"\s*\(RNCP\d+\)", "", (v["ecole_valeur_diplome"][1] or "").split(" Mot officiel")[0])
     m = re.search(r"\s*\((Code de l'éducation[^)]*)\)", valeur)
     valeur = re.sub(r"\s*\((Code de l'éducation[^)]*)\)", "", valeur).strip()
-    pr = re.search(r"\b((?:Parcours|Option)\b.*)$", f["nom"], re.I) if f["id"].startswith("psup") else None
+    segs = [x.strip() for x in re.split(r"\s+[-–]\s+", f["nom"]) if x.strip()] if f["id"].startswith("psup") else []
+    k = next((k for k in range(1, len(segs)) if re.search(r"\b(?:parcours|option|track|cursus)\b", segs[k], re.I)), None)
+    precision = " ".join(segs[k:]) if k else None
     places = None
     if "ecole_places_2026" in v:
         brut = json.loads(v["ecole_places_2026"][1])
@@ -113,7 +121,7 @@ def bloc(con, f: dict, act: dict) -> dict:
                    "salaire_promotion": sal["promo"] if sal else None}
     return {"version": "2",
             "titre": {"type": typ, "type_source": src, "libelle": f"{typ or REPLI}, {f['etablissement']}",
-                      "intitule": intitule[:1].upper() + intitule[1:], "precision": pr.group(1).strip() if pr else None},
+                      "intitule": intitule[:1].upper() + intitule[1:], "precision": precision},
             "reconnaissance": {"vise": "visé" in t or "conférant" in t, "grade": gr, "rncp": v["ecole_rncp"][1],
                                "rncp_fin": v["ecole_rncp_fin"][1]},
             "niveau": {"entree_bac_plus": a["entree_bac_plus"], "sortie_bac_plus": a["sortie_bac_plus"], "duree_ans": a["duree_ans"]},
@@ -141,52 +149,66 @@ def portes(b: dict) -> list[dict]:
             and x["role"] not in ("partie", "egalite_partie", "total")]
 
 
-def sorte(x: dict) -> str:
+def moment_fiche(b: dict) -> str:
+    n = b["niveau"]
+    ps = [x for x in (b["places"] or {"voies": []})["voies"] if x["entree_bac_plus"] == n["entree_bac_plus"] and not x["internationale"]]
+    prepa, autre = any(x["colonne"] == "prepa" for x in ps), any(x["colonne"] != "prepa" for x in ps)
+    return "une prépa" if prepa and not autre else f"une prépa ou {moment(n['entree_bac_plus'])}" if prepa else moment(n["entree_bac_plus"])
+
+
+def nom_porte(x: dict) -> str:
+    quand = "une prépa" if x["colonne"] == "prepa" else moment(x["entree_bac_plus"])
     v = x["voie"] or ""
-    return "dossier" if "dossier" in v.lower() else "concours" if x["colonne"] in ("principale", "prepa") or "concours" in v.lower() else "titres"
+    if x["colonne"] not in ("principale", "prepa"):
+        return f"après {quand}, sur titres"
+    if re.search(r"dossier|admission", v, re.I):
+        return f"{'en ' + v.lower() if v.lower().startswith('admission') else 'sur dossier'}, après {quand}"
+    return f"{'au concours' if not v else 'au ' + v[0].lower() + v[1:] if v.lower().startswith('concours') else 'au concours ' + v}, après {quand}"
 
 
 def affichage(f: dict, b: dict) -> dict:
-    """Titre, étiquette et bandeau de quatre chiffres (CONTRACT.md, section 4), règle par règle."""
+    """Titre, étiquette et bandeau de quatre chiffres (CONTRACT.md, section 4, version 3), règle par règle."""
     n, p, d, r = b["niveau"], b["prix"], b["devenir"], b["reconnaissance"]
-    t = []
-    t.append({"valeur": f"Bac+{n['sortie_bac_plus']}", "libelle": f"en {n['duree_ans']} ans, après {moment(n['entree_bac_plus'])}"})
+    t = [{"valeur": f"Bac+{n['sortie_bac_plus']}", "libelle": f"en {n['duree_ans']} ans, après {moment_fiche(b)}"}]
     app = ", gratuit en apprentissage" if p["gratuit_apprentissage"] == "en_apprentissage" else ""
-    if p["gratuit_apprentissage"] == "pour_l_apprenti":
-        t.append({"valeur": "Gratuit", "libelle": "pour l'apprenti, selon la fiche"})
-    elif p["statut"] == "total":
-        t.append({"valeur": eur(p["par_an_eur"]), "libelle": f"par an en moyenne, {p['annees']} ans{app}"})
-    elif p["statut"] == "partiel":
-        t.append({"valeur": eur(p["par_an_eur"]), "libelle": f"par an, {p['annees']} années sur {n['duree_ans']} publiées{app}"})
-    elif p["statut"] == "fourchette":
-        t.append({"valeur": f"{nb(p['min_eur'])} à {eur(p['max_eur'])}", "libelle": f"le cursus de {n['duree_ans']} ans, selon le parcours{app}"})
-    elif p["statut"] == "premiere_annee":
-        t.append({"valeur": eur(p["premiere_annee_eur"]), "libelle": f"la 1re année{app}"})
-    else:
+    if p["statut"] == "non_publie":
         t.append({"valeur": "Non publié", "libelle": "prix"})
+    elif p["gratuit_apprentissage"] == "pour_l_apprenti":
+        t.append({"valeur": "Gratuit", "libelle": "pour l'apprenti"})
+    elif p["statut"] == "total":
+        t.append({"valeur": eur(p["par_an_eur"]), "libelle": f"par an en moyenne{app}"})
+    elif p["statut"] == "partiel":
+        t.append({"valeur": eur(p["par_an_eur"]), "libelle": f"par an, {p['annees']} années sur {n['duree_ans']} publiées"})
+    elif p["statut"] == "fourchette":
+        t.append({"valeur": f"{nb(p['min_eur'])} à {eur(p['max_eur'])}", "libelle": "le cursus, selon le parcours"})
+    elif p["statut"] == "premiere_annee":
+        t.append({"valeur": eur(p["premiere_annee_eur"]), "libelle": "la 1re année"})
     ps = f["rubriques"].get("places")
     if ps:
         t.append({"valeur": nb(ps["valeur"]), "libelle": f"places sur Parcoursup en {ps['session']}"})
-    elif not b["titre"]["precision"] and b["places"]:
-        ps_ = portes(b)
-        if ps_:
-            s = {sorte(x) for x in ps_}
-            mot = "" if len(s) > 1 else {"dossier": " sur dossier", "titres": " sur titres", "concours": " au concours"}[s.pop()]
-            c = {x["campus"] for x in ps_}
-            ou = f", campus de {next(iter(c))}" if len(c) == 1 and None not in c else ", tous campus" if b["places"]["toute_ecole"] else ""
-            t.append({"valeur": nb(sum(x["nombre"] for x in ps_)),
-                      "libelle": f"places{mot} en {b['places']['session']}, entrée après {moment(n['entree_bac_plus'])}{ou}"})
+    elif b["titre"]["precision"]:
+        t.append({"valeur": "Non publié", "libelle": "places de ce parcours"})
+    else:
+        po = portes(b)
+        voies = (b["places"] or {"voies": []})["voies"]
+        total = any(x["role"] == "egalite" for x in po) and any(
+            x["role"] == "egalite_partie" and x["entree_bac_plus"] != n["entree_bac_plus"] for x in voies)
+        if len(po) == 1 and not total:
+            t.append({"valeur": nb(po[0]["nombre"]), "libelle": f"places {nom_porte(po[0])}"})
+        elif po:
+            t.append({"valeur": "Plusieurs voies", "libelle": "d'entrée, voir Places"})
+        else:
+            t.append({"valeur": "Non publié", "libelle": "places"})
     if not d:
         t.append({"valeur": "Non publié", "libelle": "devenir des diplômés"})
     elif d["parts_pct"]["autre"] > SEUIL_AUTRE:
-        t.append({"valeur": "Devenir mal connu", "libelle": f"{d['parts_pct']['autre']} % dans une situation non détaillée"})
+        t.append({"valeur": "Devenir mal connu", "libelle": f"{d['parts_pct']['autre']}\u00a0% dans une situation non détaillée"})
     else:
         e, s_, au = d["parts_pct"]["emploi_salarie_fr"], d["parts_pct"]["poursuite_etudes"], d["parts_pct"]["autre"]
-        t.append({"valeur": f"{max(e, s_)} %",
-                  "libelle": ("poursuivent leurs études en France" if s_ > e else "en emploi salarié en France")
-                  + (f", {au} % non détaillés" if au >= SEUIL_AUTRE_DIT else "")
-                  + (f", sur {nb(d['suivis'])} diplômés" if d["suivis"] < SEUIL_PETIT else "")
-                  + (", toute l'école" if d["portee"] == "ecole_tous_campus" else "")})
+        tete = "étudient en France" if s_ > e else "en emploi salarié en France"
+        reserve = (f", sur {nb(d['suivis'])} diplômés" if d["suivis"] < SEUIL_PETIT else
+                   f", {au}\u00a0% non détaillés" if au >= SEUIL_AUTRE_DIT else "")
+        t.append({"valeur": f"{max(e, s_)}\u00a0%", "libelle": tete + reserve})
     etiquette = f"Grade de {r['grade']}" if r["grade"] else (
         ("Visé, sans valeur de master" if n["sortie_bac_plus"] >= 5 else "Visé, sans valeur de licence") if r["vise"] else None)
     sous = ", ".join(x for x in (b["titre"]["precision"], b["titre"]["intitule"]) if x)
@@ -206,12 +228,15 @@ def main() -> None:
     print("titre, type retenu :", collections.Counter(b["titre"]["type"] or "repli" for b in blocs.values()).most_common())
     print("prix :", collections.Counter(b["prix"]["statut"] for b in blocs.values()).most_common())
     lib = lambda i, k: next((x["libelle"] for x in aff[i]["bandeau"] if x["libelle"].startswith(k)), None)  # noqa: E731
-    print("places :", collections.Counter((lib(i, "places") or "absente").split(" en 20")[0].split(",")[0] for i in aff).most_common())
+    pl = lambda i: next((x for x in aff[i]["bandeau"] if x["libelle"].startswith(("places", "d'entrée"))), None)  # noqa: E731
+    print("places :", collections.Counter(("Parcoursup" if "Parcoursup" in x["libelle"] else x["valeur"] if not x["valeur"][0].isdigit()
+                                           else "une porte") if x else "absente" for x in map(pl, aff)).most_common())
+    print("moment :", collections.Counter(aff[i]["bandeau"][0]["libelle"].split("après ")[1] for i in aff).most_common(6))
     print("devenir :", collections.Counter(aff[i]["bandeau"][-1]["valeur"] if not aff[i]["bandeau"][-1]["valeur"].endswith("%")
                                            else "pourcentage" for i in aff).most_common())
     if len(sys.argv) > 2:
         out = {"_origine": {"base_sha_fichier": hashlib.sha256(base.read_bytes()).hexdigest()[:12],
-                            "ecrit_par": "docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py (version 2)"},
+                            "ecrit_par": "docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py (version 3)"},
                "seuils": {"autre_pct": SEUIL_AUTRE, "autre_dit_pct": SEUIL_AUTRE_DIT, "petit_effectif": SEUIL_PETIT},
                "vecteurs": [{"id": i, "pourquoi": why, "ecole": blocs[i], "places_parcoursup": fs[i]["rubriques"].get("places"),
                              "etablissement": fs[i]["etablissement"], "affichage": aff[i]} for i, why in VECTEURS.items()]}

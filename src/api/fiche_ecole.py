@@ -145,7 +145,7 @@ def bloc(con: sqlite3.Connection, id_: str, nom: str, etablissement: str | None,
         p = e["prix"]
         prix = {"statut": p["statut"], "total_eur": _int(p["total"]), "annees": _int(p["annees"]), "par_an_eur": _int(p["par_an"]),
                 "min_eur": _int(p["min"]), "max_eur": _int(p["max"]), "premiere_annee_eur": _int(p["premiere_annee"]),
-                "annee_tarif": p.get("annee_tarif"), "gratuit_apprentissage": gratuit}
+                "annee_tarif": p.get("annee_tarif"), "suite": p.get("suite"), "gratuit_apprentissage": gratuit}
     else:
         # Mode « base seule » : le type ne se lit que dans le nom de la fiche (155 fiches sur 379, mesure du 21/11) ; le
         # prix est celui de la base, sans sa structure.
@@ -153,7 +153,7 @@ def bloc(con: sqlite3.Connection, id_: str, nom: str, etablissement: str | None,
         intitule, niveau, precision = None, None, None
         prix = {"statut": "total" if num("ecole_prix_total") is not None else "texte", "total_eur": _int(num("ecole_prix_total")),
                 "annees": None, "par_an_eur": _int(num("ecole_prix")), "min_eur": None, "max_eur": None,
-                "premiere_annee_eur": None, "annee_tarif": None, "gratuit_apprentissage": gratuit} \
+                "premiere_annee_eur": None, "annee_tarif": None, "suite": None, "gratuit_apprentissage": gratuit} \
             if txt("ecole_prix") or num("ecole_prix_total") is not None else None
     if prix is not None:
         prix["texte"] = txt("ecole_prix") or None

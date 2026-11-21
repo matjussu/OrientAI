@@ -227,3 +227,19 @@ def test_leviers_v2_font_rougir_les_vecteurs(con, monkeypatch, levier):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", levier)
     assert ecarts() > 0
 
+
+@avec_base
+def test_precision_track_et_cursus_v3(con):
+    """Contre-relecture R3 (21/11) : « track » et « cursus » sont des parcours ; la parenthèse reste entière. 27 fiches."""
+    assert _ecole(con, "psup:50683")["titre"]["precision"] == "European track"
+    assert _ecole(con, "psup:50586")["titre"]["precision"] == "cursus francophone"
+    assert _ecole(con, "psup:52355")["titre"]["precision"].endswith("(Parcours Anglophone)")
+    ref = json.loads(FE.REF.read_text(encoding="utf-8"))
+    assert sum(1 for e in ref["fiches"].values() if e["precision"]) == 27
+
+
+@avec_base
+def test_arrondi_par_an_a_la_demi_centaine_superieure(con):
+    """Contre-relecture E1 N3 : 28 900 € sur 2 ans font 14 450, arrondi à 14 500 (et non 14 400, arrondi au pair)."""
+    assert _ecole(con, "univ:e622e70ead2")["prix"]["par_an_eur"] == 14500
+

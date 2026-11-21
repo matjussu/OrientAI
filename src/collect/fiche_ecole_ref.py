@@ -23,9 +23,18 @@ from pathlib import Path
 from src.api import fiche_ecole, forme
 from src.collect.controles_v3b import couverture
 
-# Parcours ou option d'une fiche Parcoursup, lu dans son nom (« ... - Parcours Sport-Etudes (Football) ») : 18 fiches
-# sur les 225 fiches Parcoursup d'école (mesure du 21/11, relecture E1, B4).
-_PRECISION = re.compile(r"\b((?:Parcours|Option)\b.*)$", re.I)
+# Parcours, option, track ou cursus d'une fiche Parcoursup, lu dans son nom : le segment (après « - ») qui porte le mot, et
+# ce qui le suit (« Parcours Sport-Etudes (Football) », « European track », « cursus francophone »). Relecture E1 B4, puis
+# contre-relecture R3 du 21/11 (« track » et « cursus » y échappaient).
+_PRECISION = re.compile(r"\b(?:parcours|option|track|cursus)\b", re.I)
+
+
+def precision(nom: str) -> str | None:
+    segs = [x.strip() for x in re.split(r"\s+[-–]\s+", nom) if x.strip()]
+    for k, s in enumerate(segs[1:], start=1):
+        if _PRECISION.search(s):
+            return " ".join(segs[k:])
+    return None
 
 
 def prix(a: dict) -> dict:
@@ -37,17 +46,17 @@ def prix(a: dict) -> dict:
     p = a.get("prix") or {}
     st, duree = p.get("statut"), a.get("duree_ans")
     out = {"statut": st or "non_publie", "annee_tarif": p.get("annee_tarif"), "total": None, "annees": None, "par_an": None,
-           "min": None, "max": None, "premiere_annee": None}
+           "min": None, "max": None, "premiere_annee": None, "suite": None}
     if st == "total" and p.get("total"):
         part = couverture(p, duree)
         if part:
             out.update(statut="partiel", total=int(p["total"]), annees=part[0], par_an=int(part[1]))
         else:
-            out.update(total=int(p["total"]), annees=int(duree), par_an=int(round(p["total"] / duree / 100) * 100))
+            out.update(total=int(p["total"]), annees=int(duree), par_an=int(p["total"] / duree / 100 + 0.5) * 100)
     elif st == "fourchette":
         out.update(min=int(p["min"]), max=int(p["max"]))
     elif st == "premiere_annee":
-        out.update(premiere_annee=int(p["premiere_annee"]))
+        out.update(premiere_annee=int(p["premiere_annee"]), suite=p.get("suite") or None)
     return out
 
 
@@ -64,10 +73,10 @@ def construire(con: sqlite3.Connection, actions: dict[str, dict]) -> dict[str, d
         intitule = re.sub(r"\s*\([^)]*\)\s*$", "", a["intitule_onisep"].strip())
         typ, src = fiche_ecole.type_lisible(("onisep", a["intitule_onisep"]), ("parcoursup", forme.nom_affiche(f)),
                                             ("rncp", a.get("rncp_intitule")))
-        m = _PRECISION.search(forme.nom_affiche(f)) if id_.startswith("psup") else None
         out[id_] = {"cle": cle, "intitule": intitule[:1].upper() + intitule[1:], "entree_bac_plus": int(a["entree_bac_plus"]),
                     "sortie_bac_plus": int(a["sortie_bac_plus"]), "duree_ans": int(a["duree_ans"]), "type": typ,
-                    "type_source": src, "precision": m.group(1).strip() if m else None, "prix": prix(a)}
+                    "type_source": src, "precision": precision(forme.nom_affiche(f)) if id_.startswith("psup") else None,
+                    "prix": prix(a)}
     return out
 
 

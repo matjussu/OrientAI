@@ -19,6 +19,7 @@
 "par_an": 5900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 17700
 },
 "sortie_bac_plus": 3,
@@ -39,6 +40,7 @@
 "par_an": null,
 "premiere_annee": 5500,
 "statut": "premiere_annee",
+"suite": "2e et 3e années gratuits en apprentissage",
 "total": null
 },
 "sortie_bac_plus": 3,
@@ -59,6 +61,7 @@
 "par_an": 4900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 14700
 },
 "sortie_bac_plus": 3,
@@ -79,6 +82,7 @@
 "par_an": 5900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 17700
 },
 "sortie_bac_plus": 3,
@@ -99,6 +103,7 @@
 "par_an": 4400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 13200
 },
 "sortie_bac_plus": 3,
@@ -119,6 +124,7 @@
 "par_an": 6200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 18450
 },
 "sortie_bac_plus": 3,
@@ -139,6 +145,7 @@
 "par_an": 5700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 17100
 },
 "sortie_bac_plus": 3,
@@ -159,6 +166,7 @@
 "par_an": 4900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 14700
 },
 "sortie_bac_plus": 3,
@@ -179,6 +187,7 @@
 "par_an": 5500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16500
 },
 "sortie_bac_plus": 3,
@@ -199,6 +208,7 @@
 "par_an": 5700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 17100
 },
 "sortie_bac_plus": 3,
@@ -219,6 +229,7 @@
 "par_an": 5500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16500
 },
 "sortie_bac_plus": 3,
@@ -239,6 +250,7 @@
 "par_an": 7900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 23700
 },
 "sortie_bac_plus": 3,
@@ -259,6 +271,7 @@
 "par_an": 6900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 20700
 },
 "sortie_bac_plus": 3,
@@ -279,6 +292,7 @@
 "par_an": 8400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25200
 },
 "sortie_bac_plus": 3,
@@ -299,6 +313,7 @@
 "par_an": 5500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16500
 },
 "sortie_bac_plus": 3,
@@ -319,6 +334,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 3,
@@ -339,6 +355,7 @@
 "par_an": 7500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 22500
 },
 "sortie_bac_plus": 3,
@@ -359,6 +376,7 @@
 "par_an": 5500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16500
 },
 "sortie_bac_plus": 3,
@@ -379,6 +397,7 @@
 "par_an": 9000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26850
 },
 "sortie_bac_plus": 3,
@@ -399,6 +418,7 @@
 "par_an": 9000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26850
 },
 "sortie_bac_plus": 3,
@@ -419,6 +439,7 @@
 "par_an": 11400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 56800
 },
 "sortie_bac_plus": 5,
@@ -436,9 +457,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 3800,
+"par_an": 3900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 11550
 },
 "sortie_bac_plus": 3,
@@ -459,6 +481,7 @@
 "par_an": 6800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 34000
 },
 "sortie_bac_plus": 5,
@@ -479,6 +502,7 @@
 "par_an": 6500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 19500
 },
 "sortie_bac_plus": 3,
@@ -499,6 +523,7 @@
 "par_an": 8500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25500
 },
 "sortie_bac_plus": 3,
@@ -519,6 +544,7 @@
 "par_an": 9800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 29400
 },
 "sortie_bac_plus": 3,
@@ -539,6 +565,7 @@
 "par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 72350
 },
 "sortie_bac_plus": 5,
@@ -559,6 +586,7 @@
 "par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 72350
 },
 "sortie_bac_plus": 5,
@@ -579,6 +607,7 @@
 "par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 72350
 },
 "sortie_bac_plus": 5,
@@ -599,6 +628,7 @@
 "par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 72350
 },
 "sortie_bac_plus": 5,
@@ -619,6 +649,7 @@
 "par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 72350
 },
 "sortie_bac_plus": 5,
@@ -639,6 +670,7 @@
 "par_an": 12600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 62900
 },
 "sortie_bac_plus": 5,
@@ -659,6 +691,7 @@
 "par_an": 14200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 71150
 },
 "sortie_bac_plus": 5,
@@ -679,6 +712,7 @@
 "par_an": 14200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 71150
 },
 "sortie_bac_plus": 5,
@@ -699,6 +733,7 @@
 "par_an": 10900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 32700
 },
 "sortie_bac_plus": 3,
@@ -719,6 +754,7 @@
 "par_an": 12100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 60400
 },
 "sortie_bac_plus": 5,
@@ -739,6 +775,7 @@
 "par_an": 11000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 32990
 },
 "sortie_bac_plus": 3,
@@ -759,6 +796,7 @@
 "par_an": 11000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 33000
 },
 "sortie_bac_plus": 3,
@@ -779,6 +817,7 @@
 "par_an": 11000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 55000
 },
 "sortie_bac_plus": 5,
@@ -799,6 +838,7 @@
 "par_an": 10900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 54500
 },
 "sortie_bac_plus": 5,
@@ -819,6 +859,7 @@
 "par_an": 13800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 68750
 },
 "sortie_bac_plus": 5,
@@ -839,6 +880,7 @@
 "par_an": 13800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 68750
 },
 "sortie_bac_plus": 5,
@@ -859,6 +901,7 @@
 "par_an": 12500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 62500
 },
 "sortie_bac_plus": 5,
@@ -879,6 +922,7 @@
 "par_an": 11400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 56800
 },
 "sortie_bac_plus": 5,
@@ -899,6 +943,7 @@
 "par_an": 11400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 56800
 },
 "sortie_bac_plus": 5,
@@ -919,6 +964,7 @@
 "par_an": 11400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 56800
 },
 "sortie_bac_plus": 5,
@@ -939,6 +985,7 @@
 "par_an": 11400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 56800
 },
 "sortie_bac_plus": 5,
@@ -959,6 +1006,7 @@
 "par_an": 11400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 56800
 },
 "sortie_bac_plus": 5,
@@ -979,6 +1027,7 @@
 "par_an": 14000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 56000
 },
 "sortie_bac_plus": 4,
@@ -999,6 +1048,7 @@
 "par_an": 14000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 56000
 },
 "sortie_bac_plus": 4,
@@ -1019,6 +1069,7 @@
 "par_an": 11500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 57500
 },
 "sortie_bac_plus": 5,
@@ -1039,6 +1090,7 @@
 "par_an": 12500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 62500
 },
 "sortie_bac_plus": 5,
@@ -1059,6 +1111,7 @@
 "par_an": 14000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 56000
 },
 "sortie_bac_plus": 4,
@@ -1079,6 +1132,7 @@
 "par_an": 11800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 35400
 },
 "sortie_bac_plus": 3,
@@ -1099,6 +1153,7 @@
 "par_an": 11800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 35400
 },
 "sortie_bac_plus": 3,
@@ -1119,6 +1174,7 @@
 "par_an": 11800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 35400
 },
 "sortie_bac_plus": 3,
@@ -1139,6 +1195,7 @@
 "par_an": 11800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 35400
 },
 "sortie_bac_plus": 3,
@@ -1159,6 +1216,7 @@
 "par_an": 11800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 35400
 },
 "sortie_bac_plus": 3,
@@ -1179,6 +1237,7 @@
 "par_an": 18100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 72253
 },
 "sortie_bac_plus": 4,
@@ -1199,6 +1258,7 @@
 "par_an": 18100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 72253
 },
 "sortie_bac_plus": 4,
@@ -1219,6 +1279,7 @@
 "par_an": 10800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 53800
 },
 "sortie_bac_plus": 5,
@@ -1239,6 +1300,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -1259,6 +1321,7 @@
 "par_an": 10200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 30510
 },
 "sortie_bac_plus": 3,
@@ -1279,6 +1342,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 4,
@@ -1299,6 +1363,7 @@
 "par_an": 7300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 22000
 },
 "sortie_bac_plus": 3,
@@ -1319,6 +1384,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -1339,6 +1405,7 @@
 "par_an": 19700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 59100
 },
 "sortie_bac_plus": 3,
@@ -1359,6 +1426,7 @@
 "par_an": 11000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 54760
 },
 "sortie_bac_plus": 5,
@@ -1379,6 +1447,7 @@
 "par_an": 8500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25500
 },
 "sortie_bac_plus": 3,
@@ -1399,6 +1468,7 @@
 "par_an": 8600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 43100
 },
 "sortie_bac_plus": 5,
@@ -1419,6 +1489,7 @@
 "par_an": 11700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 58500
 },
 "sortie_bac_plus": 5,
@@ -1439,6 +1510,7 @@
 "par_an": 11400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 45600
 },
 "sortie_bac_plus": 4,
@@ -1459,6 +1531,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 3,
@@ -1476,9 +1549,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 9600,
+"par_an": 9700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28950
 },
 "sortie_bac_plus": 3,
@@ -1496,9 +1570,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 9000,
+"par_an": 9100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27150
 },
 "sortie_bac_plus": 3,
@@ -1516,9 +1591,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 9600,
+"par_an": 9700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28950
 },
 "sortie_bac_plus": 3,
@@ -1536,9 +1612,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 9000,
+"par_an": 9100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27150
 },
 "sortie_bac_plus": 3,
@@ -1559,6 +1636,7 @@
 "par_an": 9300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27900
 },
 "sortie_bac_plus": 3,
@@ -1576,9 +1654,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 8600,
+"par_an": 8700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25950
 },
 "sortie_bac_plus": 3,
@@ -1599,6 +1678,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 3,
@@ -1619,6 +1699,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 3,
@@ -1639,6 +1720,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 3,
@@ -1659,6 +1741,7 @@
 "par_an": 8900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26650
 },
 "sortie_bac_plus": 3,
@@ -1679,6 +1762,7 @@
 "par_an": 8700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26000
 },
 "sortie_bac_plus": 3,
@@ -1699,6 +1783,7 @@
 "par_an": 8300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25000
 },
 "sortie_bac_plus": 3,
@@ -1719,6 +1804,7 @@
 "par_an": 6500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 19500
 },
 "sortie_bac_plus": 3,
@@ -1739,6 +1825,7 @@
 "par_an": 5900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 17700
 },
 "sortie_bac_plus": 3,
@@ -1759,6 +1846,7 @@
 "par_an": 8900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26650
 },
 "sortie_bac_plus": 3,
@@ -1779,6 +1867,7 @@
 "par_an": 9200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27600
 },
 "sortie_bac_plus": 3,
@@ -1799,6 +1888,7 @@
 "par_an": 8700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26000
 },
 "sortie_bac_plus": 3,
@@ -1819,6 +1909,7 @@
 "par_an": 9500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 47500
 },
 "sortie_bac_plus": 5,
@@ -1839,6 +1930,7 @@
 "par_an": 12100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 36300
 },
 "sortie_bac_plus": 3,
@@ -1859,6 +1951,7 @@
 "par_an": 12100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 36300
 },
 "sortie_bac_plus": 3,
@@ -1876,9 +1969,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 9400,
+"par_an": 9500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28350
 },
 "sortie_bac_plus": 3,
@@ -1896,9 +1990,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 9600,
+"par_an": 9700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28950
 },
 "sortie_bac_plus": 3,
@@ -1919,6 +2014,7 @@
 "par_an": 9100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27250
 },
 "sortie_bac_plus": 3,
@@ -1936,9 +2032,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 9600,
+"par_an": 9700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28950
 },
 "sortie_bac_plus": 3,
@@ -1959,6 +2056,7 @@
 "par_an": 9100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27410
 },
 "sortie_bac_plus": 3,
@@ -1979,6 +2077,7 @@
 "par_an": 8900,
 "premiere_annee": null,
 "statut": "partiel",
+"suite": null,
 "total": 17800
 },
 "sortie_bac_plus": 3,
@@ -1999,6 +2098,7 @@
 "par_an": 10900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 54500
 },
 "sortie_bac_plus": 5,
@@ -2019,6 +2119,7 @@
 "par_an": 10900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 54500
 },
 "sortie_bac_plus": 5,
@@ -2039,6 +2140,7 @@
 "par_an": 11000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 55000
 },
 "sortie_bac_plus": 5,
@@ -2059,6 +2161,7 @@
 "par_an": 14000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 56000
 },
 "sortie_bac_plus": 4,
@@ -2079,6 +2182,7 @@
 "par_an": 9500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28600
 },
 "sortie_bac_plus": 3,
@@ -2099,6 +2203,7 @@
 "par_an": 9500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28600
 },
 "sortie_bac_plus": 3,
@@ -2116,9 +2221,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 9600,
+"par_an": 9700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28950
 },
 "sortie_bac_plus": 3,
@@ -2139,6 +2245,7 @@
 "par_an": 10300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 30900
 },
 "sortie_bac_plus": 3,
@@ -2159,6 +2266,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 3,
@@ -2179,6 +2287,7 @@
 "par_an": 14400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 72000
 },
 "sortie_bac_plus": 5,
@@ -2199,6 +2308,7 @@
 "par_an": 12500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 62500
 },
 "sortie_bac_plus": 5,
@@ -2219,6 +2329,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 3,
@@ -2236,9 +2347,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 10200,
+"par_an": 10300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 30750
 },
 "sortie_bac_plus": 3,
@@ -2256,9 +2368,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 10200,
+"par_an": 10300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 30750
 },
 "sortie_bac_plus": 3,
@@ -2279,6 +2392,7 @@
 "par_an": 10900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 32700
 },
 "sortie_bac_plus": 3,
@@ -2299,6 +2413,7 @@
 "par_an": 10900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 32700
 },
 "sortie_bac_plus": 3,
@@ -2319,6 +2434,7 @@
 "par_an": 12100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 60400
 },
 "sortie_bac_plus": 5,
@@ -2339,6 +2455,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 3,
@@ -2350,7 +2467,7 @@
 "duree_ans": 3,
 "entree_bac_plus": 0,
 "intitule": "Chef de projet mode et industries créatives",
-"precision": null,
+"precision": "Cursus anglophone",
 "prix": {
 "annee_tarif": "2025",
 "annees": 2,
@@ -2359,6 +2476,7 @@
 "par_an": 14200,
 "premiere_annee": null,
 "statut": "partiel",
+"suite": null,
 "total": 28400
 },
 "sortie_bac_plus": 3,
@@ -2370,7 +2488,7 @@
 "duree_ans": 3,
 "entree_bac_plus": 0,
 "intitule": "Designer concepteur de mode",
-"precision": null,
+"precision": "Cursus francophone ou anglophone",
 "prix": {
 "annee_tarif": "2025",
 "annees": 3,
@@ -2379,6 +2497,7 @@
 "par_an": 14900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 44700
 },
 "sortie_bac_plus": 3,
@@ -2399,6 +2518,7 @@
 "par_an": 11800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 35400
 },
 "sortie_bac_plus": 3,
@@ -2419,6 +2539,7 @@
 "par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 72350
 },
 "sortie_bac_plus": 5,
@@ -2439,6 +2560,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 4,
@@ -2459,6 +2581,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 4,
@@ -2479,6 +2602,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 4,
@@ -2499,6 +2623,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 4,
@@ -2519,6 +2644,7 @@
 "par_an": 10300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 30900
 },
 "sortie_bac_plus": 3,
@@ -2539,6 +2665,7 @@
 "par_an": 11000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 33000
 },
 "sortie_bac_plus": 3,
@@ -2559,6 +2686,7 @@
 "par_an": 12600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 62900
 },
 "sortie_bac_plus": 5,
@@ -2579,6 +2707,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 59750
 },
 "sortie_bac_plus": 5,
@@ -2599,6 +2728,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 59750
 },
 "sortie_bac_plus": 5,
@@ -2619,6 +2749,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 59750
 },
 "sortie_bac_plus": 5,
@@ -2639,6 +2770,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 59750
 },
 "sortie_bac_plus": 5,
@@ -2659,6 +2791,7 @@
 "par_an": 12500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 62500
 },
 "sortie_bac_plus": 5,
@@ -2679,6 +2812,7 @@
 "par_an": 14400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 72000
 },
 "sortie_bac_plus": 5,
@@ -2699,6 +2833,7 @@
 "par_an": 9300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27990
 },
 "sortie_bac_plus": 3,
@@ -2719,6 +2854,7 @@
 "par_an": 9600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 48000
 },
 "sortie_bac_plus": 5,
@@ -2739,6 +2875,7 @@
 "par_an": 9600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 48000
 },
 "sortie_bac_plus": 5,
@@ -2756,9 +2893,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 10200,
+"par_an": 10300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 30750
 },
 "sortie_bac_plus": 3,
@@ -2779,6 +2917,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 47950
 },
 "sortie_bac_plus": 4,
@@ -2799,6 +2938,7 @@
 "par_an": 7900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 23700
 },
 "sortie_bac_plus": 3,
@@ -2819,6 +2959,7 @@
 "par_an": 11000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 54760
 },
 "sortie_bac_plus": 5,
@@ -2839,6 +2980,7 @@
 "par_an": 21000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 83900
 },
 "sortie_bac_plus": 4,
@@ -2859,6 +3001,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 4,
@@ -2879,6 +3022,7 @@
 "par_an": 11400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 45600
 },
 "sortie_bac_plus": 4,
@@ -2899,6 +3043,7 @@
 "par_an": 16200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 64800
 },
 "sortie_bac_plus": 4,
@@ -2919,6 +3064,7 @@
 "par_an": 9100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 45270
 },
 "sortie_bac_plus": 5,
@@ -2939,6 +3085,7 @@
 "par_an": 8700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26000
 },
 "sortie_bac_plus": 3,
@@ -2959,6 +3106,7 @@
 "par_an": 8700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26000
 },
 "sortie_bac_plus": 3,
@@ -2979,6 +3127,7 @@
 "par_an": 8700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26000
 },
 "sortie_bac_plus": 3,
@@ -2999,6 +3148,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 3,
@@ -3019,6 +3169,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 47950
 },
 "sortie_bac_plus": 4,
@@ -3039,6 +3190,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 3,
@@ -3059,6 +3211,7 @@
 "par_an": 8700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26000
 },
 "sortie_bac_plus": 3,
@@ -3079,6 +3232,7 @@
 "par_an": 12100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 60400
 },
 "sortie_bac_plus": 5,
@@ -3099,6 +3253,7 @@
 "par_an": 8700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26000
 },
 "sortie_bac_plus": 3,
@@ -3119,6 +3274,7 @@
 "par_an": 9000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27000
 },
 "sortie_bac_plus": 3,
@@ -3139,6 +3295,7 @@
 "par_an": 9000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27000
 },
 "sortie_bac_plus": 3,
@@ -3156,9 +3313,10 @@
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 8000,
+"par_an": 8100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 24150
 },
 "sortie_bac_plus": 3,
@@ -3179,6 +3337,7 @@
 "par_an": 9600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 48000
 },
 "sortie_bac_plus": 5,
@@ -3199,6 +3358,7 @@
 "par_an": 9600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 48000
 },
 "sortie_bac_plus": 5,
@@ -3216,9 +3376,10 @@
 "annees": 4,
 "max": null,
 "min": null,
-"par_an": 12200,
+"par_an": 12300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 49000
 },
 "sortie_bac_plus": 4,
@@ -3239,6 +3400,7 @@
 "par_an": 9600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 48000
 },
 "sortie_bac_plus": 5,
@@ -3250,7 +3412,7 @@
 "duree_ans": 4,
 "entree_bac_plus": 0,
 "intitule": "Bachelor en management et sciences de l'ingénieur",
-"precision": null,
+"precision": "Bachelor en Management et Sciences de l'Ingénieur cursus anglophone",
 "prix": {
 "annee_tarif": "2026",
 "annees": 4,
@@ -3259,6 +3421,7 @@
 "par_an": 14000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 56000
 },
 "sortie_bac_plus": 4,
@@ -3279,6 +3442,7 @@
 "par_an": 15200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 60600
 },
 "sortie_bac_plus": 4,
@@ -3299,6 +3463,7 @@
 "par_an": 8500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25500
 },
 "sortie_bac_plus": 3,
@@ -3319,6 +3484,7 @@
 "par_an": 11000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 44000
 },
 "sortie_bac_plus": 4,
@@ -3339,6 +3505,7 @@
 "par_an": 14000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 56000
 },
 "sortie_bac_plus": 4,
@@ -3359,6 +3526,7 @@
 "par_an": 10500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 52500
 },
 "sortie_bac_plus": 5,
@@ -3376,9 +3544,10 @@
 "annees": 5,
 "max": null,
 "min": null,
-"par_an": 9400,
+"par_an": 9500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 47250
 },
 "sortie_bac_plus": 5,
@@ -3396,9 +3565,10 @@
 "annees": 5,
 "max": null,
 "min": null,
-"par_an": 9400,
+"par_an": 9500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 47250
 },
 "sortie_bac_plus": 5,
@@ -3416,9 +3586,10 @@
 "annees": 5,
 "max": null,
 "min": null,
-"par_an": 9400,
+"par_an": 9500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 47250
 },
 "sortie_bac_plus": 5,
@@ -3439,6 +3610,7 @@
 "par_an": 6600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 19900
 },
 "sortie_bac_plus": 3,
@@ -3459,6 +3631,7 @@
 "par_an": 6600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 19900
 },
 "sortie_bac_plus": 3,
@@ -3479,6 +3652,7 @@
 "par_an": 6600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 19900
 },
 "sortie_bac_plus": 3,
@@ -3499,6 +3673,7 @@
 "par_an": 6600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 19900
 },
 "sortie_bac_plus": 3,
@@ -3519,6 +3694,7 @@
 "par_an": 8500,
 "premiere_annee": null,
 "statut": "partiel",
+"suite": null,
 "total": 17000
 },
 "sortie_bac_plus": 3,
@@ -3539,6 +3715,7 @@
 "par_an": 5700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 17100
 },
 "sortie_bac_plus": 3,
@@ -3559,6 +3736,7 @@
 "par_an": 6200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 18450
 },
 "sortie_bac_plus": 3,
@@ -3579,6 +3757,7 @@
 "par_an": 7100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 21300
 },
 "sortie_bac_plus": 3,
@@ -3599,6 +3778,7 @@
 "par_an": 7100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 21300
 },
 "sortie_bac_plus": 3,
@@ -3619,6 +3799,7 @@
 "par_an": 9100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27250
 },
 "sortie_bac_plus": 3,
@@ -3639,6 +3820,7 @@
 "par_an": 14400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 72000
 },
 "sortie_bac_plus": 5,
@@ -3659,6 +3841,7 @@
 "par_an": null,
 "premiere_annee": 4500,
 "statut": "premiere_annee",
+"suite": "gratuit en apprentissage la 2e et 3e années",
 "total": null
 },
 "sortie_bac_plus": 3,
@@ -3670,7 +3853,7 @@
 "duree_ans": 4,
 "entree_bac_plus": 0,
 "intitule": "Bachelor en sciences du management - diplôme d'études supérieures en management des affaires internationales",
-"precision": null,
+"precision": "International BBA cursus anglophone",
 "prix": {
 "annee_tarif": "2026",
 "annees": 4,
@@ -3679,6 +3862,7 @@
 "par_an": 10800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 43100
 },
 "sortie_bac_plus": 4,
@@ -3699,6 +3883,7 @@
 "par_an": 12100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 60400
 },
 "sortie_bac_plus": 5,
@@ -3719,6 +3904,7 @@
 "par_an": 9600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28900
 },
 "sortie_bac_plus": 3,
@@ -3739,6 +3925,7 @@
 "par_an": 7300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 21900
 },
 "sortie_bac_plus": 3,
@@ -3759,6 +3946,7 @@
 "par_an": 9600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28880
 },
 "sortie_bac_plus": 3,
@@ -3779,6 +3967,7 @@
 "par_an": 9000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26850
 },
 "sortie_bac_plus": 3,
@@ -3799,6 +3988,7 @@
 "par_an": 12400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 49600
 },
 "sortie_bac_plus": 4,
@@ -3819,6 +4009,7 @@
 "par_an": 12400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 49600
 },
 "sortie_bac_plus": 4,
@@ -3839,6 +4030,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 48000
 },
 "sortie_bac_plus": 4,
@@ -3850,7 +4042,7 @@
 "duree_ans": 3,
 "entree_bac_plus": 0,
 "intitule": "Bachelor en sciences du management - diplôme d'études supérieures en affaires internationales",
-"precision": null,
+"precision": "cursus francophone",
 "prix": {
 "annee_tarif": "2026",
 "annees": 3,
@@ -3859,6 +4051,7 @@
 "par_an": 12100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 36300
 },
 "sortie_bac_plus": 3,
@@ -3879,6 +4072,7 @@
 "par_an": 9000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26850
 },
 "sortie_bac_plus": 3,
@@ -3899,6 +4093,7 @@
 "par_an": 9000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26850
 },
 "sortie_bac_plus": 3,
@@ -3919,6 +4114,7 @@
 "par_an": 8500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25500
 },
 "sortie_bac_plus": 3,
@@ -3939,6 +4135,7 @@
 "par_an": 8500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25500
 },
 "sortie_bac_plus": 3,
@@ -3950,7 +4147,7 @@
 "duree_ans": 3,
 "entree_bac_plus": 0,
 "intitule": "Bachelor en sciences du management - affaires et relations internationales",
-"precision": null,
+"precision": "European track",
 "prix": {
 "annee_tarif": "2026",
 "annees": 3,
@@ -3959,6 +4156,7 @@
 "par_an": 8500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25500
 },
 "sortie_bac_plus": 3,
@@ -3970,7 +4168,7 @@
 "duree_ans": 3,
 "entree_bac_plus": 0,
 "intitule": "Bachelor en sciences du management - digital et business international",
-"precision": null,
+"precision": "European track",
 "prix": {
 "annee_tarif": "2026",
 "annees": 3,
@@ -3979,6 +4177,7 @@
 "par_an": 8500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25500
 },
 "sortie_bac_plus": 3,
@@ -3990,7 +4189,7 @@
 "duree_ans": 4,
 "entree_bac_plus": 0,
 "intitule": "Bachelor en sciences du management - diplôme supérieur de management international de l'entreprise",
-"precision": "Parcours Business Management - Sciences Humaines et Management Track",
+"precision": "Parcours Business Management Sciences Humaines et Management Track",
 "prix": {
 "annee_tarif": "2026",
 "annees": null,
@@ -3999,6 +4198,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 4,
@@ -4010,7 +4210,7 @@
 "duree_ans": 4,
 "entree_bac_plus": 0,
 "intitule": "Bachelor en sciences du management - diplôme supérieur de management international de l'entreprise",
-"precision": "Parcours Business Management - Sciences des Données et Management Track",
+"precision": "Parcours Business Management Sciences des Données et Management Track",
 "prix": {
 "annee_tarif": "2026",
 "annees": null,
@@ -4019,6 +4219,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 4,
@@ -4030,7 +4231,7 @@
 "duree_ans": 3,
 "entree_bac_plus": 0,
 "intitule": "Diplôme en management international",
-"precision": null,
+"precision": "Progressive Track",
 "prix": {
 "annee_tarif": "2027",
 "annees": 3,
@@ -4039,6 +4240,7 @@
 "par_an": 11300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 33900
 },
 "sortie_bac_plus": 3,
@@ -4059,6 +4261,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 59750
 },
 "sortie_bac_plus": 5,
@@ -4079,6 +4282,7 @@
 "par_an": 5500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16500
 },
 "sortie_bac_plus": 3,
@@ -4099,6 +4303,7 @@
 "par_an": 5500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16500
 },
 "sortie_bac_plus": 3,
@@ -4110,15 +4315,16 @@
 "duree_ans": 3,
 "entree_bac_plus": 0,
 "intitule": "Diplôme de développeur commercial et marketing",
-"precision": null,
+"precision": "ENGLISH TRACK",
 "prix": {
 "annee_tarif": "2026",
 "annees": 3,
 "max": null,
 "min": null,
-"par_an": 9400,
+"par_an": 9500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28350
 },
 "sortie_bac_plus": 3,
@@ -4139,6 +4345,7 @@
 "par_an": 9500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28600
 },
 "sortie_bac_plus": 3,
@@ -4159,6 +4366,7 @@
 "par_an": 9500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28600
 },
 "sortie_bac_plus": 3,
@@ -4179,6 +4387,7 @@
 "par_an": 9500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28600
 },
 "sortie_bac_plus": 3,
@@ -4190,7 +4399,7 @@
 "duree_ans": 5,
 "entree_bac_plus": 0,
 "intitule": "Diplôme en management et gestion des entreprises (PGE) de l'ESDES",
-"precision": "Parcours Sciences et Technologies",
+"precision": "Programme Grande Ecole Parcours Sciences et Technologies",
 "prix": {
 "annee_tarif": "2026",
 "annees": 5,
@@ -4199,6 +4408,7 @@
 "par_an": 12600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 62900
 },
 "sortie_bac_plus": 5,
@@ -4219,6 +4429,7 @@
 "par_an": 9900,
 "premiere_annee": null,
 "statut": "partiel",
+"suite": null,
 "total": 19800
 },
 "sortie_bac_plus": 4,
@@ -4239,6 +4450,7 @@
 "par_an": 9000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27000
 },
 "sortie_bac_plus": 3,
@@ -4250,7 +4462,7 @@
 "duree_ans": 3,
 "entree_bac_plus": 0,
 "intitule": "Bachelor en sciences du management - diplôme d'études supérieures en commerce et management opérationnel",
-"precision": "Parcours Droit",
+"precision": "Bachelor in Business et Parcours Droit",
 "prix": {
 "annee_tarif": "2025",
 "annees": 3,
@@ -4259,6 +4471,7 @@
 "par_an": 9000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27000
 },
 "sortie_bac_plus": 3,
@@ -4270,7 +4483,7 @@
 "duree_ans": 3,
 "entree_bac_plus": 0,
 "intitule": "Bachelor en sciences du management - diplôme d'études supérieures en commerce et management opérationnel",
-"precision": "Parcours Droit",
+"precision": "Bachelor in Business et Parcours Droit",
 "prix": {
 "annee_tarif": "2026",
 "annees": 3,
@@ -4279,6 +4492,7 @@
 "par_an": 9200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27600
 },
 "sortie_bac_plus": 3,
@@ -4290,7 +4504,7 @@
 "duree_ans": 3,
 "entree_bac_plus": 0,
 "intitule": "Bachelor en sciences du management - diplôme d'études supérieures en commerce et management opérationnel",
-"precision": "Parcours Psychologie et Management",
+"precision": "Bachelor in Business et Parcours Psychologie et Management",
 "prix": {
 "annee_tarif": "2026",
 "annees": 3,
@@ -4299,6 +4513,7 @@
 "par_an": 9200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27600
 },
 "sortie_bac_plus": 3,
@@ -4310,7 +4525,7 @@
 "duree_ans": 3,
 "entree_bac_plus": 0,
 "intitule": "Bachelor en sciences du management - diplôme d'études supérieures en commerce et management opérationnel",
-"precision": "Parcours Anglophone)",
+"precision": "Bachelor in Business International Track (Parcours Anglophone)",
 "prix": {
 "annee_tarif": "2026",
 "annees": 3,
@@ -4319,6 +4534,7 @@
 "par_an": 9200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27600
 },
 "sortie_bac_plus": 3,
@@ -4339,6 +4555,7 @@
 "par_an": 9500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28600
 },
 "sortie_bac_plus": 3,
@@ -4359,6 +4576,7 @@
 "par_an": 8300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25000
 },
 "sortie_bac_plus": 3,
@@ -4379,6 +4597,7 @@
 "par_an": 5900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 17700
 },
 "sortie_bac_plus": 3,
@@ -4399,6 +4618,7 @@
 "par_an": 6600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 19900
 },
 "sortie_bac_plus": 3,
@@ -4419,6 +4639,7 @@
 "par_an": 6600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 19900
 },
 "sortie_bac_plus": 3,
@@ -4439,6 +4660,7 @@
 "par_an": 6600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 19900
 },
 "sortie_bac_plus": 3,
@@ -4459,6 +4681,7 @@
 "par_an": 6600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 19900
 },
 "sortie_bac_plus": 3,
@@ -4479,6 +4702,7 @@
 "par_an": 8400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25200
 },
 "sortie_bac_plus": 3,
@@ -4499,6 +4723,7 @@
 "par_an": 8800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26300
 },
 "sortie_bac_plus": 3,
@@ -4519,6 +4744,7 @@
 "par_an": 11500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 23000
 },
 "sortie_bac_plus": 5,
@@ -4539,6 +4765,7 @@
 "par_an": 18500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 55500
 },
 "sortie_bac_plus": 5,
@@ -4559,6 +4786,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -4579,6 +4807,7 @@
 "par_an": 19200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 38400
 },
 "sortie_bac_plus": 5,
@@ -4599,6 +4828,7 @@
 "par_an": 12500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 12500
 },
 "sortie_bac_plus": 5,
@@ -4619,6 +4849,7 @@
 "par_an": 8200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16360
 },
 "sortie_bac_plus": 5,
@@ -4639,6 +4870,7 @@
 "par_an": 13400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 40130
 },
 "sortie_bac_plus": 5,
@@ -4659,6 +4891,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "non_publie",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -4679,6 +4912,7 @@
 "par_an": 8900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 17720
 },
 "sortie_bac_plus": 5,
@@ -4699,6 +4933,7 @@
 "par_an": 8600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 17120
 },
 "sortie_bac_plus": 5,
@@ -4719,6 +4954,7 @@
 "par_an": 17300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 52000
 },
 "sortie_bac_plus": 5,
@@ -4736,9 +4972,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 9200,
+"par_an": 9300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 18500
 },
 "sortie_bac_plus": 5,
@@ -4759,6 +4996,7 @@
 "par_an": 10800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 21600
 },
 "sortie_bac_plus": 5,
@@ -4779,6 +5017,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -4799,6 +5038,7 @@
 "par_an": 11200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 33500
 },
 "sortie_bac_plus": 5,
@@ -4819,6 +5059,7 @@
 "par_an": 11500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 23000
 },
 "sortie_bac_plus": 5,
@@ -4836,9 +5077,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 9600,
+"par_an": 9700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 19300
 },
 "sortie_bac_plus": 5,
@@ -4859,6 +5101,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -4879,6 +5122,7 @@
 "par_an": 15100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 45200
 },
 "sortie_bac_plus": 5,
@@ -4899,6 +5143,7 @@
 "par_an": 9200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27700
 },
 "sortie_bac_plus": 3,
@@ -4919,6 +5164,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "non_publie",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -4939,6 +5185,7 @@
 "par_an": 16300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 32550
 },
 "sortie_bac_plus": 5,
@@ -4956,9 +5203,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 14400,
+"par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28900
 },
 "sortie_bac_plus": 5,
@@ -4979,6 +5227,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -4999,6 +5248,7 @@
 "par_an": 12600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25150
 },
 "sortie_bac_plus": 5,
@@ -5019,6 +5269,7 @@
 "par_an": 12400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 37100
 },
 "sortie_bac_plus": 5,
@@ -5039,6 +5290,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -5059,6 +5311,7 @@
 "par_an": 22400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 44700
 },
 "sortie_bac_plus": 5,
@@ -5079,6 +5332,7 @@
 "par_an": 20500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 61400
 },
 "sortie_bac_plus": 5,
@@ -5099,6 +5353,7 @@
 "par_an": 5400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16341
 },
 "sortie_bac_plus": 3,
@@ -5119,6 +5374,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 24000
 },
 "sortie_bac_plus": 5,
@@ -5139,6 +5395,7 @@
 "par_an": 18300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 55000
 },
 "sortie_bac_plus": 5,
@@ -5159,6 +5416,7 @@
 "par_an": 13800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27500
 },
 "sortie_bac_plus": 5,
@@ -5179,6 +5437,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -5199,6 +5458,7 @@
 "par_an": 15100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 45200
 },
 "sortie_bac_plus": 5,
@@ -5219,6 +5479,7 @@
 "par_an": 14200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 42500
 },
 "sortie_bac_plus": 5,
@@ -5239,6 +5500,7 @@
 "par_an": 14600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 29270
 },
 "sortie_bac_plus": 5,
@@ -5256,9 +5518,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 14400,
+"par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28900
 },
 "sortie_bac_plus": 5,
@@ -5279,6 +5542,7 @@
 "par_an": 6800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 13600
 },
 "sortie_bac_plus": 5,
@@ -5299,6 +5563,7 @@
 "par_an": 26200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26200
 },
 "sortie_bac_plus": 5,
@@ -5319,6 +5584,7 @@
 "par_an": 17000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 51000
 },
 "sortie_bac_plus": 5,
@@ -5339,6 +5605,7 @@
 "par_an": 16000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 31900
 },
 "sortie_bac_plus": 5,
@@ -5359,6 +5626,7 @@
 "par_an": 8100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16140
 },
 "sortie_bac_plus": 5,
@@ -5379,6 +5647,7 @@
 "par_an": 9600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 48100
 },
 "sortie_bac_plus": 5,
@@ -5399,6 +5668,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -5419,6 +5689,7 @@
 "par_an": 16700,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 50000
 },
 "sortie_bac_plus": 5,
@@ -5439,6 +5710,7 @@
 "par_an": 14200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 42500
 },
 "sortie_bac_plus": 5,
@@ -5459,6 +5731,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -5479,6 +5752,7 @@
 "par_an": 10500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 21000
 },
 "sortie_bac_plus": 5,
@@ -5499,6 +5773,7 @@
 "par_an": 14000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27900
 },
 "sortie_bac_plus": 5,
@@ -5516,9 +5791,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 12000,
+"par_an": 12100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 24100
 },
 "sortie_bac_plus": 5,
@@ -5539,6 +5815,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 24000
 },
 "sortie_bac_plus": 5,
@@ -5559,6 +5836,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 23900
 },
 "sortie_bac_plus": 5,
@@ -5579,6 +5857,7 @@
 "par_an": 8000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 15940
 },
 "sortie_bac_plus": 5,
@@ -5599,6 +5878,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -5619,6 +5899,7 @@
 "par_an": 4800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 9565
 },
 "sortie_bac_plus": 5,
@@ -5639,6 +5920,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -5659,6 +5941,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -5679,6 +5962,7 @@
 "par_an": 11000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 22000
 },
 "sortie_bac_plus": 5,
@@ -5699,6 +5983,7 @@
 "par_an": 22300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 66940
 },
 "sortie_bac_plus": 5,
@@ -5716,9 +6001,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 14400,
+"par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28900
 },
 "sortie_bac_plus": 5,
@@ -5739,6 +6025,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -5759,6 +6046,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -5776,9 +6064,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 14400,
+"par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28900
 },
 "sortie_bac_plus": 5,
@@ -5799,6 +6088,7 @@
 "par_an": 12600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25150
 },
 "sortie_bac_plus": 5,
@@ -5819,6 +6109,7 @@
 "par_an": 11300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 11300
 },
 "sortie_bac_plus": 3,
@@ -5839,6 +6130,7 @@
 "par_an": 11500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 34500
 },
 "sortie_bac_plus": 5,
@@ -5859,6 +6151,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -5879,6 +6172,7 @@
 "par_an": 10900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 10900
 },
 "sortie_bac_plus": 3,
@@ -5896,9 +6190,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 14400,
+"par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28900
 },
 "sortie_bac_plus": 5,
@@ -5919,6 +6214,7 @@
 "par_an": 16000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 48000
 },
 "sortie_bac_plus": 5,
@@ -5939,6 +6235,7 @@
 "par_an": 22300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 44550
 },
 "sortie_bac_plus": 5,
@@ -5956,9 +6253,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 14400,
+"par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28900
 },
 "sortie_bac_plus": 5,
@@ -5979,6 +6277,7 @@
 "par_an": 12600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25150
 },
 "sortie_bac_plus": 5,
@@ -5999,6 +6298,7 @@
 "par_an": 13400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 40130
 },
 "sortie_bac_plus": 5,
@@ -6019,6 +6319,7 @@
 "par_an": 10800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 21600
 },
 "sortie_bac_plus": 5,
@@ -6039,6 +6340,7 @@
 "par_an": 8100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16240
 },
 "sortie_bac_plus": 5,
@@ -6059,6 +6361,7 @@
 "par_an": 19000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 38000
 },
 "sortie_bac_plus": 5,
@@ -6079,6 +6382,7 @@
 "par_an": 14000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27900
 },
 "sortie_bac_plus": 5,
@@ -6099,6 +6403,7 @@
 "par_an": 13600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27200
 },
 "sortie_bac_plus": 5,
@@ -6119,6 +6424,7 @@
 "par_an": 19000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 38000
 },
 "sortie_bac_plus": 5,
@@ -6139,6 +6445,7 @@
 "par_an": 11000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 22000
 },
 "sortie_bac_plus": 5,
@@ -6159,6 +6466,7 @@
 "par_an": 8300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16580
 },
 "sortie_bac_plus": 5,
@@ -6179,6 +6487,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -6199,6 +6508,7 @@
 "par_an": 8200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16360
 },
 "sortie_bac_plus": 5,
@@ -6219,6 +6529,7 @@
 "par_an": 11800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 23600
 },
 "sortie_bac_plus": 5,
@@ -6239,6 +6550,7 @@
 "par_an": 8150,
 "premiere_annee": null,
 "statut": "partiel",
+"suite": null,
 "total": 16300
 },
 "sortie_bac_plus": 3,
@@ -6259,6 +6571,7 @@
 "par_an": 19000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 38000
 },
 "sortie_bac_plus": 5,
@@ -6279,6 +6592,7 @@
 "par_an": 11000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 22000
 },
 "sortie_bac_plus": 5,
@@ -6299,6 +6613,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 24000
 },
 "sortie_bac_plus": 5,
@@ -6319,6 +6634,7 @@
 "par_an": 9100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27180
 },
 "sortie_bac_plus": 3,
@@ -6339,6 +6655,7 @@
 "par_an": 19200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 38400
 },
 "sortie_bac_plus": 5,
@@ -6359,6 +6676,7 @@
 "par_an": 13000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 26000
 },
 "sortie_bac_plus": 5,
@@ -6379,6 +6697,7 @@
 "par_an": 15500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 46500
 },
 "sortie_bac_plus": 5,
@@ -6396,9 +6715,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 14400,
+"par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28900
 },
 "sortie_bac_plus": 5,
@@ -6419,6 +6739,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -6439,6 +6760,7 @@
 "par_an": 7600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 22700
 },
 "sortie_bac_plus": 5,
@@ -6459,6 +6781,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -6479,6 +6802,7 @@
 "par_an": 16300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 32550
 },
 "sortie_bac_plus": 5,
@@ -6499,6 +6823,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -6519,6 +6844,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -6539,6 +6865,7 @@
 "par_an": 11500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 23000
 },
 "sortie_bac_plus": 5,
@@ -6559,6 +6886,7 @@
 "par_an": 13600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 27200
 },
 "sortie_bac_plus": 5,
@@ -6579,6 +6907,7 @@
 "par_an": 10900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 10900
 },
 "sortie_bac_plus": 3,
@@ -6599,6 +6928,7 @@
 "par_an": 17000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 34000
 },
 "sortie_bac_plus": 5,
@@ -6619,6 +6949,7 @@
 "par_an": 14400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28700
 },
 "sortie_bac_plus": 5,
@@ -6639,6 +6970,7 @@
 "par_an": 17000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 51000
 },
 "sortie_bac_plus": 5,
@@ -6659,6 +6991,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -6676,9 +7009,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 14400,
+"par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28900
 },
 "sortie_bac_plus": 5,
@@ -6699,6 +7033,7 @@
 "par_an": 18300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 55000
 },
 "sortie_bac_plus": 5,
@@ -6716,9 +7051,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 18400,
+"par_an": 18500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 36900
 },
 "sortie_bac_plus": 5,
@@ -6739,6 +7075,7 @@
 "par_an": 13400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 40130
 },
 "sortie_bac_plus": 5,
@@ -6759,6 +7096,7 @@
 "par_an": 12600,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25150
 },
 "sortie_bac_plus": 5,
@@ -6779,6 +7117,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -6799,6 +7138,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 24000
 },
 "sortie_bac_plus": 5,
@@ -6819,6 +7159,7 @@
 "par_an": 8900,
 "premiere_annee": null,
 "statut": "partiel",
+"suite": null,
 "total": 17800
 },
 "sortie_bac_plus": 3,
@@ -6839,6 +7180,7 @@
 "par_an": 20300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 60900
 },
 "sortie_bac_plus": 5,
@@ -6859,6 +7201,7 @@
 "par_an": 9900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 29700
 },
 "sortie_bac_plus": 3,
@@ -6879,6 +7222,7 @@
 "par_an": 8800,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 17660
 },
 "sortie_bac_plus": 5,
@@ -6899,6 +7243,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -6916,9 +7261,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 14400,
+"par_an": 14500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28900
 },
 "sortie_bac_plus": 5,
@@ -6939,6 +7285,7 @@
 "par_an": 18500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 55500
 },
 "sortie_bac_plus": 5,
@@ -6959,6 +7306,7 @@
 "par_an": 8200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16360
 },
 "sortie_bac_plus": 5,
@@ -6979,6 +7327,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -6999,6 +7348,7 @@
 "par_an": 12400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 37100
 },
 "sortie_bac_plus": 5,
@@ -7019,6 +7369,7 @@
 "par_an": 22900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 45830
 },
 "sortie_bac_plus": 5,
@@ -7039,6 +7390,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -7059,6 +7411,7 @@
 "par_an": 14000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28000
 },
 "sortie_bac_plus": 4,
@@ -7079,6 +7432,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -7099,6 +7453,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -7119,6 +7474,7 @@
 "par_an": 10900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 10900
 },
 "sortie_bac_plus": 3,
@@ -7139,6 +7495,7 @@
 "par_an": 11500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 23000
 },
 "sortie_bac_plus": 5,
@@ -7159,6 +7516,7 @@
 "par_an": 22400,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 44700
 },
 "sortie_bac_plus": 5,
@@ -7179,6 +7537,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -7199,6 +7558,7 @@
 "par_an": 8900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 17800
 },
 "sortie_bac_plus": 3,
@@ -7219,6 +7579,7 @@
 "par_an": 8100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16140
 },
 "sortie_bac_plus": 5,
@@ -7239,6 +7600,7 @@
 "par_an": 17300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 52000
 },
 "sortie_bac_plus": 5,
@@ -7259,6 +7621,7 @@
 "par_an": 8150,
 "premiere_annee": null,
 "statut": "partiel",
+"suite": null,
 "total": 16300
 },
 "sortie_bac_plus": 3,
@@ -7279,6 +7642,7 @@
 "par_an": 8150,
 "premiere_annee": null,
 "statut": "partiel",
+"suite": null,
 "total": 16300
 },
 "sortie_bac_plus": 3,
@@ -7299,6 +7663,7 @@
 "par_an": 11300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 11300
 },
 "sortie_bac_plus": 3,
@@ -7316,9 +7681,10 @@
 "annees": 2,
 "max": null,
 "min": null,
-"par_an": 12200,
+"par_an": 12300,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 24500
 },
 "sortie_bac_plus": 5,
@@ -7339,6 +7705,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -7359,6 +7726,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 24000
 },
 "sortie_bac_plus": 5,
@@ -7379,6 +7747,7 @@
 "par_an": 8100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16140
 },
 "sortie_bac_plus": 5,
@@ -7399,6 +7768,7 @@
 "par_an": 8100,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 16190
 },
 "sortie_bac_plus": 5,
@@ -7419,6 +7789,7 @@
 "par_an": null,
 "premiere_annee": 10500,
 "statut": "premiere_annee",
+"suite": "tarif année 2 en fonction du MSc choisi",
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -7439,6 +7810,7 @@
 "par_an": 12500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 25000
 },
 "sortie_bac_plus": 5,
@@ -7459,6 +7831,7 @@
 "par_an": 11900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 35700
 },
 "sortie_bac_plus": 5,
@@ -7479,6 +7852,7 @@
 "par_an": 12000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 24000
 },
 "sortie_bac_plus": 5,
@@ -7499,6 +7873,7 @@
 "par_an": 14000,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 28000
 },
 "sortie_bac_plus": 5,
@@ -7519,6 +7894,7 @@
 "par_an": 10900,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 10900
 },
 "sortie_bac_plus": 3,
@@ -7539,6 +7915,7 @@
 "par_an": 10500,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 21000
 },
 "sortie_bac_plus": 5,
@@ -7559,6 +7936,7 @@
 "par_an": null,
 "premiere_annee": null,
 "statut": "fourchette",
+"suite": null,
 "total": null
 },
 "sortie_bac_plus": 5,
@@ -7579,6 +7957,7 @@
 "par_an": 19200,
 "premiere_annee": null,
 "statut": "total",
+"suite": null,
 "total": 38400
 },
 "sortie_bac_plus": 5,

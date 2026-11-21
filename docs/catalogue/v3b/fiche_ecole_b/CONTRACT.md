@@ -1,4 +1,9 @@
-# Contrat site-moteur : bloc `ecole` de `GET /v2/fiches` (fiche d'école, variante B), version 2
+# Contrat site-moteur : bloc `ecole` de `GET /v2/fiches` (fiche d'école, variante B), version 2 (bloc) et 3 (affichage)
+
+Affichage version 3 (contre-relecture du 21/11 au soir) : le moment d'entrée suit la colonne de la porte (« après une
+prépa ») ; la tuile des places ne somme jamais ; étiquettes de deux lignes, portée et effectif du devenir dans la
+section ; parcours étendu à « track » et « cursus » (27 fiches) ; `prix.suite` pour un prix de 1re année. Le bloc garde
+`version: "2"` : ses champs n'ont fait que s'ajouter (`prix.suite`).
 
 Version 2 (21/11, après la relecture indépendante E1 et E2, constats classés par Jarvis) : précision du parcours, repli
 « Diplôme d'école visé par l'État », référence juridique hors de la phrase, prix structuré, rôle, entrée et caractère
@@ -35,12 +40,13 @@ Conception : `../CONCEPTION-fiche-ecole-b.md`. Les deux côtés valident les mê
 | `niveau` | objet ou null : `entree_bac_plus`, `sortie_bac_plus`, `duree_ans`, entiers | bac+N, années | null en mode `base_seule` : la tuile de niveau est absente |
 | `valeur` | chaîne | phrase sans « (RNCPnnnnn) », sans référence juridique, sans consigne réservée au modèle | jamais |
 | `valeur_reference` | chaîne ou null | « Code de l'éducation, D. 613-38 à D. 613-45 », cité en source (140 fiches) | null |
-| `prix.statut` | chaîne | total, partiel (le total ne couvre pas toute la durée : `controles_v3b.couverture`), fourchette, premiere_annee, non_publie ; `texte` en mode `base_seule` | `prix` null si rien |
+| `prix.statut` | chaîne | total, partiel (le total ne couvre pas toute la durée : `controles_v3b.couverture`), fourchette, premiere_annee, non_publie ; `texte` en mode `base_seule` | en mode `reference`, `prix` est toujours un objet (`statut: non_publie` si rien) ; null seulement en mode `base_seule` sans aucun prix |
 | `prix.total_eur`, `prix.annees` | entier ou null | euros ; années couvertes par le total | null |
 | `prix.par_an_eur` | entier ou null | total ÷ années, arrondi à la centaine (partiel : le montant annuel publié) | null |
 | `prix.min_eur`, `prix.max_eur` | entier ou null | bornes d'une fourchette, tout le cursus | null |
 | `prix.premiere_annee_eur` | entier ou null | prix de la 1re année seule | null |
 | `prix.annee_tarif` | chaîne ou null | « 2026 » | null |
+| `prix.suite` | chaîne ou null | suite du cursus quand seul le prix de la 1re année est publié (texte de l'Onisep) | null |
 | `prix.gratuit_apprentissage` | chaîne ou null | pour_l_apprenti (fiche d'apprentissage, selon la fiche), en_apprentissage (selon l'école) ; lu dans la base (`cout.gratuit_*`), 20 fiches | null |
 | `prix.texte` | chaîne ou null | phrase de la base (celle de Claire) | null |
 | `places.portee` | chaîne | « programme » : chiffres du ministère pour tout le programme | `places` null si aucune porte |
@@ -57,24 +63,30 @@ Conception : `../CONCEPTION-fiche-ecole-b.md`. Les deux côtés valident les mê
 
 `ecole.places` dit les places du ministère pour **tout le programme**. Les places de **cette formation** restent dans
 `rubriques.places` (Parcoursup). Le site ne les additionne jamais. Dans le bandeau, Parcoursup passe d'abord. Sinon, et
-seulement si la fiche n'est pas un parcours (`titre.precision` null), le site prend les portes **de l'entrée de la
-fiche** (`entree_bac_plus` égal à `niveau.entree_bac_plus`), non internationales, hors parts et totaux d'une autre
-porte, et dit le moment d'entrée (« places au concours en 2026, entrée après un bac+3 »), jamais « tout le programme ».
+seulement si la fiche n'est pas un parcours (`titre.precision` null ; sinon « Non publié, places de ce parcours »), le
+site prend les portes **de l'entrée de la fiche** (`entree_bac_plus` égal à `niveau.entree_bac_plus`), non
+internationales, hors parts et totaux d'une autre porte. Version 3 : il ne les additionne **jamais**. Une seule porte :
+son nombre et son nom, avec le moment selon sa colonne (« 445 places au concours BCE, après une prépa » ; « 380 places
+après un bac+3, sur titres »). Plusieurs portes, ou une porte `egalite` dont une part entre à une autre année :
+« Plusieurs voies d'entrée, voir Places ». Aucune : « Non publié ». Jamais « tout le programme » dans la tuile.
 Une part qui nomme un campus (`egalite_partie`) s'écrit « dont N à X » sous sa porte ; la table la range dans une colonne
 d'admission sur titres (133 lignes sur 133, mesure du 21/11), le rôle fait foi.
 
 ## 4. Bandeau (site)
 
 Règles écrites dans `extraire_vecteurs.affichage` (version 2) et à reproduire à l'identique :
-- niveau : « Bac+N », « en D ans, après le bac » ou « après un bac+N » ; étiquette de reconnaissance sous le titre
+- niveau : « Bac+N », « en D ans, après le bac », « après un bac+N », « après une prépa » (portes de cette entrée toutes de
+  prépa) ou « après une prépa ou un bac+2 » (les deux) ; étiquette de reconnaissance sous le titre
   (« Grade de master », « Visé, sans valeur de master ou de licence ») ;
 - prix : selon `prix.statut` (par an en moyenne ; par an, k années sur D publiées ; fourchette du cursus ; 1re année ;
   « Gratuit, pour l'apprenti » ; « Non publié ») ;
 - places : section 3 ;
-- devenir : la situation la plus fréquente, avec le libellé de la source (« en emploi salarié en France »,
-  « poursuivent leurs études en France »), la part non détaillée dès `seuils.autre_dit_pct` (10), l'effectif sous
-  `seuils.petit_effectif` (50), « toute l'école » si c'est la portée ; au-delà de `seuils.autre_pct` (50, Matteo 15892) :
-  « Devenir mal connu ».
+- devenir : la situation la plus fréquente (« en emploi salarié en France », « étudient en France ») ; sous
+  `seuils.petit_effectif` (50) « sur N diplômés » (les comptes par situation ne sont pas en base : parts au dixième
+  seulement, relevé du 21/11), sinon la part non détaillée dès `seuils.autre_dit_pct` (10) ; au-delà de
+  `seuils.autre_pct` (50, Matteo 15892) : « Devenir mal connu ». Portée (« ce diplôme, tous campus ») et effectif en tête
+  de la note de la section, jamais dans la tuile ;
+- étiquettes de deux lignes au plus à 390 px (mesurées dans le navigateur par verify/ecole-b.verif.mjs).
 
 ## 5. Vecteurs
 
