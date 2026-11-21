@@ -132,7 +132,8 @@ def test_levier_voies_lot_a_ignorees_rougit(srv, levier):
 @pytest.mark.parametrize("texte,voie", [("TB", "TB"), ("prépa TB", "TB"), ("classe préparatoire technologie et biologie",
                                                                            "TB"),
                                          ("mention TB", None), ("bac TB", None), ("j'ai eu TB au bac", None),
-                                         ("prépa véto", "CPGE"), ("PT*", "2e:PT"), ("PC étoile", "2e:PC")])
+                                         ("prépa véto", "CPGE"), ("PT*", "2e:PT"), ("PC étoile", "2e:PC"),
+                                         ("B/L", "LITT"), ("A/L", "LITT"), ("licence B/L", None)])
 def test_tb_ne_se_lit_qu_en_contexte(texte, voie):
     """« TB » est aussi la mention très bien : son sigle seul, ou à côté d'un mot de prépa ; jamais « mention TB »."""
     assert prepas.voie_demandee(texte) == voie

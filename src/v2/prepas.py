@@ -187,8 +187,10 @@ def voie_demandee(texte: str | None) -> str | None:
                 return voie
         if _PREPA_ECO.search(n):
             return "ECO"
+    # Lot A (B552) : « B/L » ou « A/L » demandé seul est la voie littéraire (mesure du 18/11 : `suites` le lisait comme
+    # une mention de licence et rendait une erreur) ; la règle du contexte reste pour ces lettres dans une phrase.
     if sabotage() != "prepa_litteraire_ignoree" and (
-            _VOIES_LITT.search(n) or (_LITT_EN_CONTEXTE.search(n) and _CONTEXTE_D.search(n))):
+            _VOIES_LITT.search(n) or n in ("a l", "b l") or (_LITT_EN_CONTEXTE.search(n) and _CONTEXTE_D.search(n))):
         return "LITT"
     m = _DEUXIEME.search(n)
     if m and (len(n.split()) <= 3 or _CPGE.search(n)):
