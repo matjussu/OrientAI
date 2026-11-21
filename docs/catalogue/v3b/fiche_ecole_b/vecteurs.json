@@ -1,0 +1,701 @@
+{
+ "_origine": {
+  "base_sha_fichier": "6c6761484548",
+  "ecrit_par": "docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py"
+ },
+ "seuils": {
+  "autre_pct": 50,
+  "petit_effectif": 50
+ },
+ "vecteurs": [
+  {
+   "id": "psup:26156",
+   "pourquoi": "ESSEC, bachelor, Parcoursup, devenir, grade de licence",
+   "ecole": {
+    "version": "1",
+    "titre": {
+     "type": "Bachelor",
+     "type_source": "onisep",
+     "libelle": "Bachelor, ESSEC Business School",
+     "intitule": "Bachelor en sciences du management - diplôme d'études supérieures de management international"
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "licence",
+     "rncp": "RNCP40810",
+     "rncp_fin": "31/08/2030"
+    },
+    "niveau": {
+     "entree_bac_plus": 0,
+     "sortie_bac_plus": 4,
+     "duree_ans": 4
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'une licence. Avec lui, on peut candidater en master, à l'université comme en école.",
+    "prix": {
+     "total_eur": 72253,
+     "par_an_eur": 18000,
+     "texte": "72 253 euros pour les 4 ans (selon l'Onisep, tarif 2026), soit environ 18 000 euros par an en moyenne (le total divisé par 4)"
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": false,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "SESAME",
+       "nombre": 620,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "Admissions internationales",
+       "nombre": 265,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_3e_annee",
+       "voie": "AST",
+       "nombre": 10,
+       "debut_programme": 0,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": {
+     "portee": "ecole_tous_campus",
+     "suivis": 596,
+     "parts_pct": {
+      "emploi_salarie_fr": 8,
+      "poursuite_etudes": 64,
+      "autre": 28
+     },
+     "promotion": "2024",
+     "salaire_median_net_eur": null,
+     "salaire_promotion": null
+    }
+   },
+   "affichage": {
+    "titre": "Bachelor, ESSEC Business School",
+    "sous_titre": "Bachelor en sciences du management - diplôme d'études supérieures de management international",
+    "bandeau": [
+     {
+      "valeur": "Bac+4",
+      "libelle": "visé, grade de licence"
+     },
+     {
+      "valeur": "18 000 €",
+      "libelle": "par an environ"
+     },
+     {
+      "valeur": "290",
+      "libelle": "places sur Parcoursup en 2025"
+     },
+     {
+      "valeur": "64 %",
+      "libelle": "poursuivent leurs études"
+     }
+    ]
+   }
+  },
+  {
+   "id": "psup:26129",
+   "pourquoi": "PSB, titrée « Formation des écoles de commerce et de management », programme grande école, salaire",
+   "ecole": {
+    "version": "1",
+    "titre": {
+     "type": "Programme grande école",
+     "type_source": "onisep",
+     "libelle": "Programme grande école, PSB Paris School of Business",
+     "intitule": "Diplôme du programme grande école de PSB"
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "master",
+     "rncp": "RNCP42389",
+     "rncp_fin": "31/08/2031"
+    },
+    "niveau": {
+     "entree_bac_plus": 0,
+     "sortie_bac_plus": 5,
+     "duree_ans": 5
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'un master.",
+    "prix": {
+     "total_eur": 62500,
+     "par_an_eur": 13000,
+     "texte": "62 500 euros pour les 5 ans (selon l'Onisep, tarif 2026), soit environ 13 000 euros par an en moyenne (le total divisé par 5)"
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": false,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "SESAME",
+       "nombre": 200,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "Admission internationale",
+       "nombre": 50,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": "Concours France",
+       "nombre": 30,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": "Admission internationale",
+       "nombre": 30,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_3e_annee",
+       "voie": "Concours France",
+       "nombre": 50,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_3e_annee",
+       "voie": "Admission internationale",
+       "nombre": 50,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_4e_annee",
+       "voie": "Concours France",
+       "nombre": 800,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_4e_annee",
+       "voie": "Admission internationale",
+       "nombre": 200,
+       "debut_programme": 0,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": {
+     "portee": "diplome",
+     "suivis": 1177,
+     "parts_pct": {
+      "emploi_salarie_fr": 56,
+      "poursuite_etudes": 11,
+      "autre": 33
+     },
+     "promotion": "2024",
+     "salaire_median_net_eur": 2690,
+     "salaire_promotion": "2022"
+    }
+   },
+   "affichage": {
+    "titre": "Programme grande école, PSB Paris School of Business",
+    "sous_titre": "Diplôme du programme grande école de PSB",
+    "bandeau": [
+     {
+      "valeur": "Bac+5",
+      "libelle": "visé, grade de master"
+     },
+     {
+      "valeur": "13 000 €",
+      "libelle": "par an environ"
+     },
+     {
+      "valeur": "260",
+      "libelle": "places sur Parcoursup en 2025"
+     },
+     {
+      "valeur": "56 %",
+      "libelle": "en emploi 12 mois après"
+     }
+    ]
+   }
+  },
+  {
+   "id": "psup:12043",
+   "pourquoi": "EGC Chalon, sans devenir, visé sans grade (repli du titre), places pour toute l'école",
+   "ecole": {
+    "version": "1",
+    "titre": {
+     "type": null,
+     "type_source": null,
+     "libelle": "Diplôme visé par l'État, EGC de Chalon-sur-Saône",
+     "intitule": "Diplôme supérieur en marketing, commerce et gestion"
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": null,
+     "rncp": "RNCP41223",
+     "rncp_fin": "31/08/2030"
+    },
+    "niveau": {
+     "entree_bac_plus": 0,
+     "sortie_bac_plus": 3,
+     "duree_ans": 3
+    },
+    "valeur": "Il est contrôlé par l'État, au niveau bac+3, mais il n'a pas la valeur d'une licence. Pour entrer en master à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide (Code de l'éducation, D. 613-38 à D. 613-45).",
+    "prix": {
+     "total_eur": 17700,
+     "par_an_eur": 5900,
+     "texte": "17 700 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 5 900 euros par an en moyenne (le total divisé par 3)"
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": true,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "Concours EGC",
+       "nombre": 70,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": null,
+       "nombre": 50,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": null,
+       "nombre": 10,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_3e_annee",
+       "voie": null,
+       "nombre": 10,
+       "debut_programme": 0,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": null
+   },
+   "affichage": {
+    "titre": "Diplôme visé par l'État, EGC de Chalon-sur-Saône",
+    "sous_titre": "Diplôme supérieur en marketing, commerce et gestion",
+    "bandeau": [
+     {
+      "valeur": "Bac+3",
+      "libelle": "visé, sans grade"
+     },
+     {
+      "valeur": "5 900 €",
+      "libelle": "par an environ"
+     },
+     {
+      "valeur": "20",
+      "libelle": "places sur Parcoursup en 2025"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "devenir des diplômés"
+     }
+    ]
+   }
+  },
+  {
+   "id": "univ:e503246ef39",
+   "pourquoi": "ESSEC, programme grande école, fiche `univ:` d'école, sans Parcoursup",
+   "ecole": {
+    "version": "1",
+    "titre": {
+     "type": "Programme grande école",
+     "type_source": "onisep",
+     "libelle": "Programme grande école, ESSEC Business School",
+     "intitule": "Diplôme du programme grande école de l'ESSEC"
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "master",
+     "rncp": "RNCP41200",
+     "rncp_fin": "31/08/2030"
+    },
+    "niveau": {
+     "entree_bac_plus": 2,
+     "sortie_bac_plus": 5,
+     "duree_ans": 3
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'un master.",
+    "prix": {
+     "total_eur": 66940,
+     "par_an_eur": 22000,
+     "texte": "66 940 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 22 000 euros par an en moyenne (le total divisé par 3)"
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": false,
+     "voies": [
+      {
+       "colonne": "prepa",
+       "voie": "BCE",
+       "nombre": 445,
+       "debut_programme": 2,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": "AST France",
+       "nombre": 175,
+       "debut_programme": 2,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": "AST International",
+       "nombre": 355,
+       "debut_programme": 2,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": "AST One Year Intensive Track",
+       "nombre": 15,
+       "debut_programme": 2,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": {
+     "portee": "ecole_tous_campus",
+     "suivis": 867,
+     "parts_pct": {
+      "emploi_salarie_fr": 56,
+      "poursuite_etudes": 6,
+      "autre": 38
+     },
+     "promotion": "2024",
+     "salaire_median_net_eur": 3450,
+     "salaire_promotion": "2022"
+    }
+   },
+   "affichage": {
+    "titre": "Programme grande école, ESSEC Business School",
+    "sous_titre": "Diplôme du programme grande école de l'ESSEC",
+    "bandeau": [
+     {
+      "valeur": "Bac+5",
+      "libelle": "visé, grade de master"
+     },
+     {
+      "valeur": "22 000 €",
+      "libelle": "par an environ"
+     },
+     {
+      "valeur": "445",
+      "libelle": "places au concours, tout le programme"
+     },
+     {
+      "valeur": "56 %",
+      "libelle": "en emploi 12 mois après"
+     }
+    ]
+   }
+  },
+  {
+   "id": "psup:26125",
+   "pourquoi": "NEOMA Reims, école à plusieurs campus, devenir « tous campus confondus »",
+   "ecole": {
+    "version": "1",
+    "titre": {
+     "type": "Bachelor",
+     "type_source": "onisep",
+     "libelle": "Bachelor, NEOMA Business School - Campus de Reims",
+     "intitule": "Bachelor en sciences du management - diplôme d'études supérieures en développement international et entrepreneuriat"
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "licence",
+     "rncp": "RNCP42261",
+     "rncp_fin": "31/08/2031"
+    },
+    "niveau": {
+     "entree_bac_plus": 0,
+     "sortie_bac_plus": 4,
+     "duree_ans": 4
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'une licence. Avec lui, on peut candidater en master, à l'université comme en école.",
+    "prix": {
+     "total_eur": 56000,
+     "par_an_eur": 14000,
+     "texte": "56 000 euros pour les 4 ans (selon l'Onisep, tarif 2026), soit environ 14 000 euros par an en moyenne (le total divisé par 4)"
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": true,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "SESAME",
+       "nombre": 770,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "Concours international",
+       "nombre": 70,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": "Concours international",
+       "nombre": 20,
+       "debut_programme": 0,
+       "campus": null
+      },
+      {
+       "colonne": "ast_3e_annee",
+       "voie": "Concours international",
+       "nombre": 10,
+       "debut_programme": 0,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": {
+     "portee": "ecole_tous_campus",
+     "suivis": 378,
+     "parts_pct": {
+      "emploi_salarie_fr": 6,
+      "poursuite_etudes": 81,
+      "autre": 13
+     },
+     "promotion": "2024",
+     "salaire_median_net_eur": null,
+     "salaire_promotion": null
+    }
+   },
+   "affichage": {
+    "titre": "Bachelor, NEOMA Business School - Campus de Reims",
+    "sous_titre": "Bachelor en sciences du management - diplôme d'études supérieures en développement international et entrepreneuriat",
+    "bandeau": [
+     {
+      "valeur": "Bac+4",
+      "libelle": "visé, grade de licence"
+     },
+     {
+      "valeur": "14 000 €",
+      "libelle": "par an environ"
+     },
+     {
+      "valeur": "110",
+      "libelle": "places sur Parcoursup en 2025"
+     },
+     {
+      "valeur": "81 %",
+      "libelle": "poursuivent leurs études"
+     }
+    ]
+   }
+  },
+  {
+   "id": "univ:ef185526a77",
+   "pourquoi": "Clermont School of Business, porte BCE au campus de Clermont (40), Marrakech hors fiche (B597)",
+   "ecole": {
+    "version": "1",
+    "titre": {
+     "type": "Programme grande école",
+     "type_source": "onisep",
+     "libelle": "Programme grande école, Clermont School of Business (ESC Clermont)",
+     "intitule": "Diplôme du programme grande école de Clermont School of Business"
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "master",
+     "rncp": "RNCP42672",
+     "rncp_fin": "31/08/2029"
+    },
+    "niveau": {
+     "entree_bac_plus": 2,
+     "sortie_bac_plus": 5,
+     "duree_ans": 3
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'un master.",
+    "prix": {
+     "total_eur": 35700,
+     "par_an_eur": 12000,
+     "texte": "35 700 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 12 000 euros par an en moyenne (le total divisé par 3)"
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": false,
+     "voies": [
+      {
+       "colonne": "prepa",
+       "voie": "BCE (campus Clermont)",
+       "nombre": 40,
+       "debut_programme": 2,
+       "campus": "Clermont-Ferrand"
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "Concours propre AST 1",
+       "nombre": 40,
+       "debut_programme": 2,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "Admissions internationales",
+       "nombre": 10,
+       "debut_programme": 2,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": "Concours propre AST 2",
+       "nombre": 400,
+       "debut_programme": 2,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": "Admissions internationales",
+       "nombre": 190,
+       "debut_programme": 2,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": {
+     "portee": "diplome",
+     "suivis": 432,
+     "parts_pct": {
+      "emploi_salarie_fr": 51,
+      "poursuite_etudes": 20,
+      "autre": 29
+     },
+     "promotion": "2024",
+     "salaire_median_net_eur": 2450,
+     "salaire_promotion": "2022"
+    }
+   },
+   "affichage": {
+    "titre": "Programme grande école, Clermont School of Business (ESC Clermont)",
+    "sous_titre": "Diplôme du programme grande école de Clermont School of Business",
+    "bandeau": [
+     {
+      "valeur": "Bac+5",
+      "libelle": "visé, grade de master"
+     },
+     {
+      "valeur": "12 000 €",
+      "libelle": "par an environ"
+     },
+     {
+      "valeur": "40",
+      "libelle": "places au concours, campus de Clermont-Ferrand"
+     },
+     {
+      "valeur": "51 %",
+      "libelle": "en emploi 12 mois après"
+     }
+    ]
+   }
+  },
+  {
+   "id": "univ:ed51e2fcf34",
+   "pourquoi": "ESSEC et CentraleSupélec, prix en fourchette (pas de total ni de prix par an), autre > 50 %",
+   "ecole": {
+    "version": "1",
+    "titre": {
+     "type": null,
+     "type_source": null,
+     "libelle": "Diplôme visé par l'État, ESSEC Business School",
+     "intitule": "Diplôme sciences des données et techniques analytiques pour la gestion"
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "master",
+     "rncp": "RNCP42392",
+     "rncp_fin": "31/08/2027"
+    },
+    "niveau": {
+     "entree_bac_plus": 3,
+     "sortie_bac_plus": 5,
+     "duree_ans": 2
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'un master.",
+    "prix": {
+     "total_eur": null,
+     "par_an_eur": null,
+     "texte": "entre 29 240 et 42 630 euros pour le cursus, selon le parcours (selon l'Onisep, tarif 2026)"
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": false,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "Admission sur dossier",
+       "nombre": 100,
+       "debut_programme": 3,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": {
+     "portee": "ecole_tous_campus",
+     "suivis": 64,
+     "parts_pct": {
+      "emploi_salarie_fr": 39,
+      "poursuite_etudes": 2,
+      "autre": 59
+     },
+     "promotion": "2024",
+     "salaire_median_net_eur": 3210,
+     "salaire_promotion": "2022"
+    }
+   },
+   "affichage": {
+    "titre": "Diplôme visé par l'État, ESSEC Business School",
+    "sous_titre": "Diplôme sciences des données et techniques analytiques pour la gestion",
+    "bandeau": [
+     {
+      "valeur": "Bac+5",
+      "libelle": "visé, grade de master"
+     },
+     {
+      "valeur": "Selon le parcours",
+      "libelle": "prix, voir le coût"
+     },
+     {
+      "valeur": "100",
+      "libelle": "places au concours, tout le programme"
+     },
+     {
+      "valeur": "Peu suivi",
+      "libelle": "59 % en situation non détaillée"
+     }
+    ]
+   }
+  }
+ ]
+}
