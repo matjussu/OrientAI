@@ -1,0 +1,172 @@
+"""Fiche d'école, variante B (ordre 2026-11-21-1625) : bloc `ecole` de `GET /v2/fiches` (src/api/fiche_ecole.py).
+
+Le contrat (docs/catalogue/v3b/fiche_ecole_b/CONTRACT.md) est vérifié contre ses vecteurs, écrits par un script
+indépendant du module (`extraire_vecteurs.py`) : même base, même sortie. Chaque garantie a son levier
+`ORIENTIA_SABOTAGE_PROD`, qui la casse ; le contrôle de la garantie doit alors rougir, et le test l'exige.
+
+Base : `V3B_BASE_CONSTRUITE`, sinon `data/processed/base_etape_c.sqlite`, lue en lecture seule, et seulement si son
+empreinte est celle des vecteurs (sinon sauté, avec la raison : une autre base rendrait d'autres valeurs).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from src.api import fiche_ecole as FE
+from src.api import fiches as F
+
+RACINE = Path(__file__).resolve().parents[2]
+VECTEURS = json.loads((RACINE / "docs/catalogue/v3b/fiche_ecole_b/vecteurs.json").read_text(encoding="utf-8"))
+SHA = VECTEURS["_origine"]["base_sha_fichier"]
+BASE = Path(os.environ.get("V3B_BASE_CONSTRUITE") or RACINE / "data/processed/base_etape_c.sqlite")
+
+
+def _sha_base() -> str | None:
+    if not BASE.is_file():
+        return None
+    h = hashlib.sha256()
+    with BASE.open("rb") as fh:
+        for bloc in iter(lambda: fh.read(1 << 20), b""):
+            h.update(bloc)
+    return h.hexdigest()[:12]
+
+
+_SHA_LOCAL = _sha_base()
+avec_base = pytest.mark.skipif(_SHA_LOCAL != SHA, reason=f"base locale {_SHA_LOCAL} au lieu de {SHA} (vecteurs)")
+
+
+@pytest.fixture()
+def con(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
+    FE._charger.cache_clear()
+    c = sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
+    yield c
+    c.close()
+    FE._charger.cache_clear()
+
+
+def _ecole(con, id_: str, base_sha: str | None = SHA) -> dict:
+    return F.lire(con, [id_], base_sha=base_sha)["fiches"][0]["ecole"]
+
+
+def test_le_fichier_est_dans_l_image_et_tire_de_la_base_des_vecteurs():
+    from tests.api.test_image_fichiers import hors_image
+    chemin = str(FE.REF.relative_to(RACINE))
+    assert hors_image({chemin}, (RACINE / "Dockerfile").read_text(), (RACINE / ".dockerignore").read_text()) == []
+    assert not chemin.startswith("src/v2/"), "hors de src/v2 : src_v2_sha ne bouge pas"
+    ref = json.loads(FE.REF.read_text(encoding="utf-8"))
+    assert ref["_origine"]["base_sha_fichier"] == SHA
+    assert len(ref["fiches"]) == 379
+
+
+@avec_base
+@pytest.mark.parametrize("v", VECTEURS["vecteurs"], ids=lambda v: v["id"])
+def test_vecteurs_du_contrat(con, v):
+    b = _ecole(con, v["id"])
+    assert b["mode"] == "reference"
+    assert {k: b[k] for k in v["ecole"]} == v["ecole"]
+
+
+@avec_base
+def test_etendue_du_titre_reference_et_base_seule(con):
+    ids = [r[0] for r in con.execute("SELECT id FROM valeur WHERE champ = 'ecole_cle'")]
+    ref = [b["ecole"] for i in range(0, len(ids), 50) for b in F.lire(con, ids[i:i + 50], base_sha=SHA)["fiches"]]
+    seul = [b["ecole"] for i in range(0, len(ids), 50) for b in F.lire(con, ids[i:i + 50], base_sha="autre")["fiches"]]
+    assert len(ref) == len(seul) == 379
+    # Mesures du 21/11 (conception, sections 1 et 3) : 217 titres typés avec le fichier, 155 sans lui.
+    assert sum(1 for b in ref if b["titre"]["type"]) == 217
+    assert sum(1 for b in seul if b["titre"]["type"]) == 155
+    assert {b["mode"] for b in seul} == {"base_seule"} and all(b["niveau"] is None and b["titre"]["intitule"] is None for b in seul)
+    assert not any("BBA" in b["titre"]["libelle"] for b in ref)
+
+
+def _garde_tient(con) -> bool:
+    b = _ecole(con, "psup:26156", base_sha="0123456789ab")
+    return b["mode"] == "base_seule" and b["titre"]["intitule"] is None
+
+
+@avec_base
+def test_garde_d_empreinte_et_son_levier(con, monkeypatch):
+    assert _garde_tient(con)
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", "fiche_ecole_sans_garde")
+    assert not _garde_tient(con)
+
+
+def _cle_verifiee(con, monkeypatch) -> bool:
+    ref = json.loads(FE.REF.read_text(encoding="utf-8"))
+    ref["fiches"]["psup:26156"]["cle"] = "AF.0|0000000X"
+    monkeypatch.setattr(FE, "reference", lambda: {**ref, "_sha": "test"})
+    return _ecole(con, "psup:26156")["mode"] == "base_seule"
+
+
+@avec_base
+def test_cle_d_ecole_verifiee_et_son_levier(con, monkeypatch):
+    assert _cle_verifiee(con, monkeypatch)
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", "fiche_ecole_cle_ignoree")
+    assert not _cle_verifiee(con, monkeypatch)
+
+
+@avec_base
+def test_fiche_absente_du_fichier(con, monkeypatch):
+    ref = json.loads(FE.REF.read_text(encoding="utf-8"))
+    del ref["fiches"]["psup:26156"]
+    monkeypatch.setattr(FE, "reference", lambda: {**ref, "_sha": "test"})
+    assert _ecole(con, "psup:26156")["mode"] == "base_seule"
+    assert _ecole(con, "psup:26129")["mode"] == "reference"
+
+
+@avec_base
+def test_fichier_absent_sans_erreur_et_son_levier(con, monkeypatch, tmp_path):
+    monkeypatch.setattr(FE, "REF", tmp_path / "absent.json")
+    FE._charger.cache_clear()
+    assert _ecole(con, "psup:26156")["mode"] == "base_seule"
+    assert FE.sante(SHA) == {"fichier": None, "actif": False}
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", "fiche_ecole_absent_plante")
+    FE._charger.cache_clear()
+    with pytest.raises(OSError):
+        _ecole(con, "psup:26156")
+
+
+@avec_base
+def test_aucun_rncp_dans_valeur_et_son_levier(con, monkeypatch):
+    ids = [r[0] for r in con.execute("SELECT id FROM valeur WHERE champ = 'ecole_cle'")]
+    valeurs = lambda: [b["ecole"]["valeur"] for i in range(0, len(ids), 50) for b in F.lire(con, ids[i:i + 50], base_sha=SHA)["fiches"]]
+    assert len(valeurs()) == 379 and not any(re.search(r"RNCP\d", x) for x in valeurs())
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", "ecole_rncp_dans_valeur")
+    assert sum(1 for x in valeurs() if re.search(r"RNCP\d", x)) == 379
+
+
+@avec_base
+def test_absence_jamais_zero_et_son_levier(con, monkeypatch):
+    # psup:48261 : une porte « non communiqué par l'école », sans nombre (mesure du 21/11, seule de la base).
+    nombres = lambda: [x["nombre"] for x in _ecole(con, "psup:48261")["places"]["voies"]]
+    assert None in nombres() and 0 not in nombres()
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", "ecole_absent_en_zero")
+    assert None not in nombres() and 0 in nombres()
+
+
+def test_sante_temoin_de_deploiement(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
+    FE._charger.cache_clear()
+    s = FE.sante(SHA)
+    assert s == {"fichier": FE.sha_fichier(FE.REF), "base_attendue": SHA, "actif": True}
+    assert FE.sante("autre")["actif"] is False and FE.sante(None)["actif"] is False
+
+
+@avec_base
+def test_fiche_sans_ecole_cle_inchangee(con):
+    f = F.lire(con, ["psup:25821"], base_sha=SHA)["fiches"][0]
+    assert "ecole" not in f and "selon_ecole" not in f
+
+
+@avec_base
+def test_selon_ecole_garde_ses_lignes(con):
+    f = F.lire(con, ["psup:26156"], base_sha=SHA)["fiches"][0]
+    assert any(l.startswith("Que deviennent les 596 diplômés") for l in f["selon_ecole"]["lignes"])
+    assert any("(RNCP40810)" in l for l in f["selon_ecole"]["lignes"]), "Claire garde ses phrases telles quelles"

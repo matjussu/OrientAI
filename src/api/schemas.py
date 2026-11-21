@@ -110,6 +110,9 @@ class HealthResponse(BaseModel):
     memoire: dict | None = None
     # Contrat de reprise (docs/reprise/CONTRACT.md, 2) : état servi de `ORIENTIA_REPRISE`, garde, tours gardés. Dernier.
     reprise: dict | None = None
+    # Fiche d'école, variante B (ordre 2026-11-21-1625) : empreinte du fichier de référence lu au démarrage, base dont il
+    # est tiré, et s'il est actif sur la base servie (src/api/fiche_ecole.sante). Dernier, même raison.
+    fiche_ecole: dict | None = None
 
 
 class V2Request(BaseModel):
