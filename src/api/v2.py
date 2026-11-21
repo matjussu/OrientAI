@@ -286,10 +286,10 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # c2429537c99c, 4e7f5b8c6378 / d0430277a98e (19/11 après-midi) ; bf5d8e0da77a / b3502dd143a9 (matin) ; 22014a4edbe7,
 # 614aab176ff7 / 45585a2ac032 (PR B). Base et code ensemble (volume et ORIENTIA_BASE_C_PATH avec le déploiement), sur go
 # de Matteo.
-# Lot A après prépa (ordre 2026-11-21-1235), C6 du 21/11 : src_v2_sha 88c1654a0a71 relevé sur git archive de 997241a4
-# (avant d496e341b0b5, train V3b en prod) ; base, prompt et corpus inchangés. À merger seulement sur go de Matteo : merger,
+# Lot A après prépa (ordre 2026-11-21-1235), C6 du 21/11 : src_v2_sha 48e853905c25 relevé sur git archive de 5236f4c6 (retouches
+# après le banc éclaireur ; avant 88c1654a0a71, puis d496e341b0b5 en prod) ; base, prompt et corpus inchangés. À merger seulement sur go de Matteo : merger,
 # c'est mettre le lot en prod (code seul, docs/catalogue/apres-prepa/PROCEDURE-prod-lot-a.md).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "88c1654a0a71", "prompt_fichier_sha": "b76f2e49189e",
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "48e853905c25", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "1c66a8112920", "base_sha256": "6c6761484548c60574bb8f69f3f3ef775247f3094534ae86ea89225272bc39d6"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
