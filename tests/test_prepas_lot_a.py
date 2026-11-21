@@ -119,7 +119,7 @@ CAS_VOIES = [{"id": PCSI_PARC}, {"id": PTSI_LAZ}, {"id": TSI_BRANLY}, {"id": BCP
 @pytest.mark.parametrize("a", CAS_VOIES)
 def test_voie_couverte_recoit_la_chaine(srv, a):
     t = _suites(srv, **a)
-    assert "Banques de concours ouvertes à la" in t and "SCEI, statistiques 2026" in t, t[:600]
+    assert "Regroupements de la page SCEI de la" in t and "statistiques 2026" in t, t[:600]
     assert "pas encore le détail" not in t
 
 
@@ -127,7 +127,7 @@ def test_voie_couverte_recoit_la_chaine(srv, a):
 def test_levier_voies_lot_a_ignorees_rougit(srv, levier):
     levier("prepa_voies_lot_a_ignorees")
     r = srv.executer("suites", {"mention": "PCSI"})      # sous le levier : l'erreur d'avant le lot
-    assert "Banques de concours ouvertes à la" not in r.texte
+    assert "Regroupements de la page SCEI de la" not in r.texte
 
 
 @pytest.mark.parametrize("texte,voie", [("TB", "TB"), ("prépa TB", "TB"), ("classe préparatoire technologie et biologie",
@@ -162,7 +162,8 @@ def test_levier_hors_lot_liste_figee_rougit(srv, levier):
                                {"mention": "PC", "concours": "Mines-Ponts"}, {"mention": "TPC", "concours": "CESI"}])
 def test_places_dites_par_2e_annee_jamais_sommees(srv, a):
     t = _suites(srv, **a)
-    assert "Places : offertes à la session 2026 aux candidats de" in t
+    # une liste toute partagée (TPC, CESI) n'a que la phrase des places partagées (contre-relecture R4 N4, 21/11)
+    assert "Places : offertes à la session 2026 aux candidats de" in t or "Places « partagées » : communes" in t
     assert "au total" not in t
     assert not re.search(r"\(0 places?\b", t), "une ligne sans place se tait"
 
@@ -212,7 +213,7 @@ def test_commerce_rend_les_places_par_programme_et_la_fiche(srv, a):
     assert f"HEC Paris (programme grande école) : 415 (fiche : [{HEC_L3}] à Jouy-en-Josas)" in t
     assert "EXCELIA Business School (programme grande école) : 50 (je n'ai pas de fiche sur son entrée après prépa)" in t
     assert "ma base" not in t.split("Places offertes")[1]
-    assert "le document ne sépare pas l'ECG de l'ECT" in t
+    assert "ce document ne sépare pas l'ECG de l'ECT" in t
     assert "pas encore le détail" not in t
 
 
@@ -256,7 +257,7 @@ def test_levier_commerce_partout_rougit(srv, levier):
 @avec_base
 def test_levier_ect_part_inventee_rougit(srv, levier):
     levier("prepa_ect_part_inventee")
-    assert "le document ne sépare pas l'ECG de l'ECT" not in _suites(srv, id=ECT_DUCHERE)
+    assert "ce document ne sépare pas l'ECG de l'ECT" not in _suites(srv, id=ECT_DUCHERE)
 
 
 @avec_base
@@ -327,19 +328,24 @@ def test_levier_lycee_phrase_avant_rougit(srv, levier):
 
 @avec_base
 def test_regroupement_range_ses_ecoles_par_concours(srv):
-    """B4 (R2 C5, R4 B3) : « ENS » en BCPST réunit 3 ENS à concours propre, les Ponts et Mines Paris par le CCMP, 4
-    Centrale par leur concours ; le résumé le dit, la vue du regroupement range les écoles par concours."""
+    """B4 (R2 C5, R4 B3, contre-relecture du 21/11) : « ENS » en BCPST : 3 ENS sans total de concours, les Ponts et Mines
+    Paris sous le total « Concours CCMP BCPST », 4 Centrale sous le leur. Le résumé ne donne aucun total sous le nom
+    « ENS » (99 dont 70 aux ENS) ; la vue range les lignes comme la page, avec le total de chaque concours."""
     t = _suites(srv, mention="BCPST")
-    assert "ENS (9 écoles : 3 à concours propre et 2 concours communs ; 99 places pour la BCPST)" in t
+    assert ("ENS (9 écoles ou voies d'école, sous 2 totaux de concours de la page et 3 sans total ; places : par total, "
+            "dans le détail du regroupement)") in t
+    assert "99 places" not in t
     d = _suites(srv, mention="BCPST", concours="ENS")
-    assert "Écoles à concours propre : ENS Ulm (21 places) ; ENS de Lyon (34 places) ; ENS Paris-Saclay (15 places)." in d
-    assert "| « Concours CCMP BCPST » : Ecole Nationale des Ponts et Chaussées (4 places) ; MINES Paris - PSL (5 places)" in d
+    assert "Sans total de concours sur la page : ENS Ulm (21 places) ; ENS de Lyon (34 places) ; ENS Paris-Saclay (15 places)." in d
+    assert ("Sous le total « Concours CCMP BCPST » (9 places pour la BCPST) : Ecole Nationale des Ponts et Chaussées "
+            "(4 places) ; MINES Paris - PSL (5 places).") in d
 
 
 @avec_base
 def test_levier_banque_sans_concours_rougit(srv, levier):
     levier("prepa_banque_sans_concours")
-    assert "Écoles à concours propre" not in _suites(srv, mention="BCPST", concours="ENS")
+    assert "Sans total de concours sur la page" not in _suites(srv, mention="BCPST", concours="ENS")
+    assert "ENS (9 écoles ou voies d'école ; 99 places pour la BCPST)" in _suites(srv, mention="BCPST")
 
 
 @avec_base
@@ -347,7 +353,7 @@ def test_petit_effectif_sans_pourcentage_et_egalites_dites(srv):
     """C2 (R4) : TPC, 28 intégrés ; pas de pourcentage sous SEUIL_PARTS, et les lignes à égalité au 5e rang toutes dites."""
     t = _suites(srv, mention="TPC")
     ligne = next(lg for lg in t.splitlines() if lg.startswith("- Distribution observée en TPC"))
-    assert "28 intégrés seulement" in ligne and "%" not in ligne and "à égalité au 5e rang" in ligne
+    assert "28 intégrés seulement" in ligne and "%" not in ligne and "(à égalité : 7 lignes à 2 intégrés)" in ligne
     assert "%" in next(lg for lg in _suites(srv, mention="PCSI").splitlines() if "Distribution observée en PC" in lg)
 
 
@@ -365,7 +371,8 @@ def test_libelle_qui_ne_nomme_pas_la_filiere_est_dit(srv):
     n = sum(1 for b in prepas.SCEI["filieres"]["TSI"]["banques"] for e in b["ecoles"] if e["hors_filiere_libelle"])
     assert n == 6
     t = _suites(srv, mention="TSI", concours="Ingeni'Up")
-    assert t.count("[le libellé de SCEI ne nomme pas la TSI]") == 5
+    assert t.count("[libellé de SCEI sans la TSI : ouverture à la TSI non établie par la page, à vérifier auprès du "
+                   "concours]") == 5
 
 
 def test_citations_portent_ce_qu_elles_affirment():
@@ -407,11 +414,14 @@ def test_liste_identique_renvoie_a_la_precedente(srv):
     (115 lignes) est celle de la MP et y renvoie, la MPI a son propre « Concours POLYTECH » (36 lignes) et reste entière.
     Aucune ligne perdue (C3 : plus de liste coupée)."""
     t = _suites(srv, mention="MPSI", concours="Concours POLYTECH")
-    assert t.count("avec les mêmes places, qu'en MP") == 1 and "En MPI, le regroupement « Concours POLYTECH » de SCEI " \
-        "recrute pour 36 écoles" in t and "autres, non listées" not in t
+    assert t.count("avec les mêmes places, que la liste de la MP ci-dessus") == 1
+    assert "En MPI, regroupement « Concours POLYTECH » de la page SCEI (titre d'un bloc de la page) : 36 écoles" in t
+    assert "autres, non listées" not in t
+    i, j = t.index("- En MP, regroupement « Concours POLYTECH Inter-Filière »"), t.index("que la liste de la MP ci-dessus")
+    assert i < j                                       # la liste visée est dans la même réponse, au-dessus du renvoi
 
 
 @avec_base
 def test_levier_listes_repetees_rougit(srv, levier):
     levier("prepa_listes_repetees")
-    assert "avec les mêmes places, qu'en" not in _suites(srv, mention="MPSI", concours="Concours POLYTECH")
+    assert "que la liste de la" not in _suites(srv, mention="MPSI", concours="Concours POLYTECH")

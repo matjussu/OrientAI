@@ -41,7 +41,8 @@ L = ["# 1. Voie de 1re année vers 2e année", "", entete,
      "| Voie | 2e année(s) | Article | Phrase citée | Complément | Option |", "|---|---|---|---|---|---|"]
 for v, x in pp.CHAINE["arrete"]["voies"].items():
     c = x.get("complement") or {}
-    L.append(f"| {v} | {', '.join(x['deuxiemes_annees'])} | {x['article']} | {x['phrase']} | "
+    art = x["article"] or ("page des CPGE du ministère" if x.get("source") == "esr_cpge" else "")
+    L.append(f"| {v} | {', '.join(x['deuxiemes_annees'])} | {art} | {x['phrase']} | "
              f"{(c.get('phrase', '') + ' (' + c.get('source', '') + ')') if c else ''} | {x.get('option', '')} |")
 (out / "01_table_voies.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
@@ -101,6 +102,12 @@ for f in NEUVES:
     b = max(S[f]["banques"], key=lambda x: (len(x["ecoles"]), x["banque"]))
     L += [f"## {f}, « {b['banque']} » ({len(b['ecoles'])} lignes)", "", "```", suites(mention=f, concours=b["banque"]),
           "```", ""]
+L += ["# Vues ajoutées (contre-relecture du 21/11, point 2) : regroupements à plusieurs totaux de concours, et renvoi", ""]
+for titre, a in (("BCPST, regroupement « ENS »", {"mention": "BCPST", "concours": "ENS"}),
+                 ("MP, regroupement « Banque CENTRALE-SUPELEC »", {"mention": "MP", "concours": "Banque CENTRALE-SUPELEC"}),
+                 ("MPSI avec « Concours POLYTECH » (trois 2e années : le renvoi joue pour la PSI)",
+                  {"mention": "MPSI", "concours": "Concours POLYTECH"})):
+    L += [f"## {titre}", "", "```", suites(**a), "```", ""]
 (out / "03bis_banque_complete.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 # 4. Commerce

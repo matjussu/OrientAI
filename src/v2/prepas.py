@@ -17,6 +17,7 @@ SCEI refuse sa réutilisation, K-outil-4).
 from __future__ import annotations
 
 import json
+from collections import Counter
 import re
 import unicodedata
 from pathlib import Path
@@ -251,7 +252,8 @@ def _places_ecole(x: dict, fil: str) -> str:
     if x.get("places_communes"):
         if sabotage() == "prepa_places_partagees_attribuees":
             return f" ({_places(x['places_communes'])})"
-        return f" ({_places(x['places_communes'])} partagées)"
+        n = x["places_communes"]
+        return f" ({_places(n)} partagée" + ("s" if n > 1 else "") + ")"
     return ""
 
 
@@ -263,43 +265,61 @@ def _valeur_places(n: int, eid: str, cle: str, libelle: str, source_id: str) -> 
     return {"valeur": float(n), "unite": "places", "id": eid, "cle": cle, "source_id": source_id, "libelle": libelle}
 
 
-def _def_places(fils: list[str], partagees: bool, resume: bool) -> str:
-    """Ce que comptent les places et les noms des regroupements, une fois par chaîne (mesure du 21/11 : répétés par 2e
-    année, ils allongeaient une fiche MPSI de plusieurs milliers de caractères) ; la phrase des places partagées n'est
-    imprimée que si la chaîne en montre."""
-    qui = " ou de ".join(fils)
-    t = ""
-    if resume:
-        t += ("Chaque nom de banque est un regroupement de la page SCEI (noms et abréviations de SCEI, que la page ne "
-              "définit pas), qui peut réunir des écoles à concours propre et plusieurs concours communs. ")
-    t += (f"Places : offertes à la session {MILLESIME} aux candidats de {qui}, école par école (SCEI) ; jamais "
-          "additionnées d'une banque à l'autre, une école qui recrute par plusieurs concours y figure plusieurs fois.")
+def _def_places(fils: list[str], propres: bool, partagees: bool) -> str:
+    """Ce que comptent les places, une fois par chaîne (mesure du 21/11 : répété par 2e année, cela allongeait une fiche
+    MPSI de plusieurs milliers de caractères) ; chaque phrase n'est imprimée que si la chaîne montre de telles places
+    (constat R4 N4 : la phrase des places propres au-dessus d'une liste toute partagée était fausse pour elle)."""
+    qui = fils[0] if len(fils) == 1 else "la 2e année de chaque bloc (" + ", ".join(fils) + ")"
+    t = []
+    if propres:
+        t.append(f"Places : offertes à la session {MILLESIME} aux candidats de {qui}, école par école (SCEI) ; jamais "
+                 "additionnées d'une banque à l'autre, une école qui recrute par plusieurs concours y figure plusieurs "
+                 "fois.")
     if partagees:
-        t += (" « Partagées » : places communes à plusieurs 2e années, que SCEI ne répartit pas ; elles ne sont pas "
-              f"réservées aux candidats de {qui}, et SCEI n'en donne pas la part.")
-    return t
+        t.append("Places « partagées » : communes à plusieurs 2e années, que SCEI ne répartit pas ; elles ne sont pas "
+                 f"réservées aux candidats de {qui}, et SCEI n'en donne pas la part.")
+    return " ".join(t)
 
 
 def _hors_filiere(x: dict, fil: str) -> str:
-    """R2 C2 (21/11) : une ligne de la page dont le libellé, ou le nom de son concours, énumère des 2e années sans celle
-    de la page. On ne tranche pas à la place de la page : on le dit."""
-    return f" [le libellé de SCEI ne nomme pas la {fil}]" if x.get("hors_filiere_libelle") else ""
+    """R2 C2 et R4 N3 (21/11) : une ligne dont le libellé, ou le nom de son concours, énumère des 2e années sans celle de
+    la page. On ne tranche pas à la place de la page : on le dit, avec ce que l'élève peut faire."""
+    return (f" [libellé de SCEI sans la {fil} : ouverture à la {fil} non établie par la page, à vérifier auprès du "
+            "concours]") if x.get("hors_filiere_libelle") else ""
 
 
 def _groupes(b: dict) -> list[tuple[str | None, list[dict]]]:
-    """Les écoles d'un regroupement de SCEI, rangées par concours : celles à concours propre d'abord (concours None),
-    puis chaque concours commun avec ses écoles, dans l'ordre de la page (constat R4 B3 et R2 C4/C5, 21/11)."""
+    """Les lignes d'un regroupement de SCEI, rangées comme la page les porte : celles sans total de concours d'abord
+    (concours None), puis celles sous chaque total, dans l'ordre de la page (constat R4 B3 et R2 C4/C5, 21/11)."""
     ordre: dict = {}
     for x in b["ecoles"]:
         ordre.setdefault(x.get("concours"), []).append(x)
     return sorted(ordre.items(), key=lambda kv: kv[0] is not None)
 
 
+def _mixte(b: dict) -> bool:
+    """Un regroupement dont les lignes ne sont pas toutes sous un même total : son nom ne couvre qu'une partie de ses
+    lignes, un total sous ce nom tromperait (« ENS », 99 places dont 70 aux ENS, constat R4 B3 du 21/11)."""
+    conc = b.get("concours") or []
+    return len(conc) >= 2 or (bool(conc) and b.get("ecoles_concours_propre", 0) > 0)
+
+
+def _total_de(b: dict, nom: str, fil: str) -> str:
+    c = next((x for x in b.get("concours") or [] if x["nom"] == nom), None)
+    if not c:
+        return ""
+    if c.get("places"):
+        return f" ({_places(c['places'])} pour la {fil})"
+    if c.get("places_communes"):
+        return f" ({_places(c['places_communes'])}, partagées)"
+    return ""
+
+
 def _bloc_scei(fil: str, enrs: dict, valeurs: list, concours: str | None, deja: dict | None = None) -> list[str]:
-    """Un bloc par 2e année. `deja` (vue d'une banque) : les listes déjà rendues pour une 2e année précédente de la même
-    chaîne ; une liste identique (mêmes écoles, mêmes places, même rangement) renvoie à elle au lieu d'être réimprimée
-    (mesure du 21/11 : « MPSI, Concours POLYTECH », 3 listes de 115 lignes interfilières identiques). Levier
-    `prepa_listes_repetees` : chaque liste réimprimée."""
+    """Un bloc par 2e année. `deja` (vue d'un regroupement) : les listes déjà rendues pour une 2e année précédente de la
+    même chaîne ; une liste identique (mêmes lignes, mêmes places, même rangement) renvoie à la liste de la même réponse,
+    au-dessus, au lieu d'être réimprimée (mesure du 21/11 : « MPSI, Concours POLYTECH », la liste interfilière de la PSI
+    est celle de la MP). Levier `prepa_listes_repetees` : chaque liste réimprimée."""
     if SCEI is None:
         return []
     f = SCEI["filieres"][fil]
@@ -313,31 +333,39 @@ def _bloc_scei(fil: str, enrs: dict, valeurs: list, concours: str | None, deja: 
         if not demandees:
             return [f"- En {fil} : aucun regroupement de SCEI ne correspond à « {concours} » ; regroupements de cette 2e "
                     "année : " + ", ".join(x["banque"] for x in banques) + "."]
-        partagees = False
+        marques = set()
         for b in demandees:
             e = _enr(f"scei{m}|{fil}|{b['banque']}", "ecoles_d_une_banque", "scei",
                      f"{fil}, {b['banque']} : " + " ; ".join(x["ecole"] + _places_ecole(x, fil) for x in b["ecoles"]))
             enrs[e["id"]] = e
             choix = b["ecoles"][:ECOLES_MAX]
             reste = len(b["ecoles"]) - len(choix)
-            partagees = partagees or any(x.get("places_communes") for x in choix)
-            nom = lambda x: x["ecole"] + _places_ecole(x, fil) + _hors_filiere(x, fil)  # noqa: E731
-            if a_plat or len(_groupes({"ecoles": choix})) == 1:
-                corps = " ; ".join(nom(x) for x in choix)
+            if any(x.get("places") for x in choix):
+                marques.add("__PROPRES__")
+            if any(x.get("places_communes") for x in choix):
+                marques.add("__PARTAGEES__")
+            groupes = [(None, choix)] if a_plat else _groupes({"ecoles": choix})
+
+            def liste(xs):
+                vus = Counter(x["ecole"] for x in xs)
+                return " ; ".join(x["ecole"] + _places_ecole(x, fil) + _hors_filiere(x, fil)
+                                  + (" [deux lignes de ce nom sur la page, que SCEI ne distingue pas]"
+                                     if vus[x["ecole"]] > 1 else "") for x in xs) + "."
+            if len(groupes) == 1:
+                corps = liste(groupes[0][1])
             else:
-                corps = " ".join(
-                    ("Écoles à concours propre : " if c is None else f"| « {c} » : ")
-                    + " ; ".join(nom(x) for x in xs) + "." for c, xs in _groupes({"ecoles": choix}))
+                corps = " ".join(("Sans total de concours sur la page : " if c is None
+                                  else f"Sous le total « {c} »{_total_de(b, c, fil)} : ") + liste(xs) for c, xs in groupes)
             cle_liste = (b["banque"], corps)
             if deja is not None and cle_liste in deja and sabotage() != "prepa_listes_repetees":
-                lignes.append(f"- En {fil}, le regroupement « {b['banque']} » de SCEI recrute pour les mêmes "
-                              f"{len(b['ecoles'])} écoles ou voies d'école, avec les mêmes places, qu'en {deja[cle_liste]} "
-                              f"[[{e['id']}]].")
+                lignes.append(f"- En {fil}, regroupement « {b['banque']} » : les mêmes {len(b['ecoles'])} écoles ou voies "
+                              f"d'école, avec les mêmes places, que la liste de la {deja[cle_liste]} ci-dessus [[{e['id']}]].")
                 continue
             if deja is not None:
                 deja[cle_liste] = fil
-            lignes.append(f"- En {fil}, le regroupement « {b['banque']} » de SCEI recrute pour {len(b['ecoles'])} écoles ou "
-                          f"voies d'école (intitulés de SCEI, ordre de SCEI, pas un classement) [[{e['id']}]] : " + corps
+            lignes.append(f"- En {fil}, regroupement « {b['banque']} » de la page SCEI (titre d'un bloc de la page) : "
+                          f"{len(b['ecoles'])} écoles ou voies d'école (intitulés de SCEI, ordre de la page, pas un "
+                          f"classement) [[{e['id']}]] : " + corps
                           + (f" Et {reste} autres, non listées ici (page SCEI de la {fil}, "
                              f"https://www.scei-concours.fr/stat{m}/{fil.lower()}.html)." if reste else ""))
             valeurs += [_valeur_places(x["places"], e["id"], f"scei{m}.{fil}.places.{b['banque']}.{x['ecole']}",
@@ -347,39 +375,52 @@ def _bloc_scei(fil: str, enrs: dict, valeurs: list, concours: str | None, deja: 
                                        f"scei{m}.{fil}.places_communes.{b['banque']}.{x['ecole']}",
                                        f"Places partagées de {x['ecole']}, {b['banque']} (SCEI {m})", sid)
                         for x in choix if x.get("places_communes")]
+            valeurs += [_valeur_places(c["places"], e["id"], f"scei{m}.{fil}.places_concours.{b['banque']}.{c['nom']}",
+                                       f"Places du total {c['nom']} en {fil} (SCEI {m})", sid)
+                        for c in b.get("concours") or [] if c.get("places")]
             if b.get("site"):
                 lignes.append(f"  Site officiel du concours : {b['site']}")
-        lignes.append(("__PARTAGEES__" if partagees else "__PLACES__"))
+        lignes += sorted(marques)
         return lignes
 
     def _resume(x):
         n_ec = len(x["ecoles"])
-        t = f"{x['banque']} ({n_ec} école" + ("s" if n_ec > 1 else "")
-        conc, propre = len(x.get("concours") or []), x.get("ecoles_concours_propre", n_ec)
-        if not a_plat and conc and (conc > 1 or propre):
-            t += " : " + (f"{propre} à concours propre et " if propre else "") + f"{conc} concours commun" + (
-                "s" if conc > 1 else "")
-        if x.get("places_filiere"):
-            t += f" ; {_places(x['places_filiere'])} pour la {fil}"
-        if x.get("lignes_places_communes"):
-            k = x["lignes_places_communes"]
-            t += f" ; {k} école" + ("s" if k > 1 else "") + " à places partagées"
+        t = f"{x['banque']} ({n_ec} école" + ("s" if n_ec > 1 else "") + " ou voie" + ("s" if n_ec > 1 else "") + " d'école"
+        conc, sans = len(x.get("concours") or []), x.get("ecoles_concours_propre", n_ec)
+        k = x.get("lignes_places_communes") or 0
+        if k and k == n_ec:
+            t += ", toutes à places partagées" if n_ec > 1 else ", à places partagées"
+        elif _mixte(x) and not a_plat:
+            # R4 B3, R2 C3 et C5 (21/11) : aucun total sous un nom qui ne couvre qu'une partie des lignes ; les places se
+            # lisent par total de concours, dans la vue du regroupement
+            t += (f", sous {conc} " + ("totaux" if conc > 1 else "total") + " de concours de la page"
+                  + (f" et {sans} sans total" if sans else "") + " ; places : par total, dans le détail du regroupement")
+        else:
+            if x.get("places_filiere"):
+                t += f" ; {_places(x['places_filiere'])} pour la {fil}"
+            if k:
+                t += f" ; {k} à places partagées"
         hf = sum(1 for y in x["ecoles"] if y.get("hors_filiere_libelle"))
         if hf:
-            t += f" ; {hf} dont le libellé de SCEI ne nomme pas la {fil}"
+            t += f" ; {hf} dont le libellé de SCEI ne nomme pas la {fil} : ouverture non établie par la page, à vérifier " \
+                 "auprès du concours"
         return t + ")"
     e = _enr(f"scei{m}|{fil}|banques", "banques_d_une_2e_annee", "scei",
              f"{fil} : banques " + " ; ".join(_resume(x) for x in banques))
     enrs[e["id"]] = e
-    lignes.append(f"- Banques de concours ouvertes à la {fil} (SCEI, statistiques {m}) [[{e['id']}]], ses écoles ou voies "
-                  "d'école et leurs places : " + " ; ".join(_resume(x) for x in banques)
+    lignes.append(f"- Regroupements de la page SCEI de la {fil} (statistiques {m}) [[{e['id']}]] (un regroupement est le "
+                  "titre d'un bloc de la page, il peut réunir plusieurs totaux de concours ; noms et abréviations de "
+                  "SCEI, que la page ne définit pas) : " + " ; ".join(_resume(x) for x in banques)
                   + (f" ; soit {_n(sum(x.get('places_filiere') or 0 for x in banques))} places au total"
                      if sabotage() == "prepa_places_sommees" else "")
                   + ".")
-    lignes.append("__PARTAGEES__" if any(x.get("lignes_places_communes") for x in banques) else "__PLACES__")
+    if any(x.get("places_filiere") and not _mixte(x) for x in banques):
+        lignes.append("__PROPRES__")
+    if any(x.get("lignes_places_communes") for x in banques):
+        lignes.append("__PARTAGEES__")
     valeurs += [_valeur_places(x["places_filiere"], e["id"], f"scei{m}.{fil}.places_banque.{x['banque']}",
                                f"Places de la banque {x['banque']} en {fil} (SCEI {m})", sid)
-                for x in banques if x.get("places_filiere")]
+                for x in banques if x.get("places_filiere") and (a_plat or not _mixte(x))]
     lignes += _distribution(fil, f, enrs, valeurs)
     return lignes
 
@@ -415,9 +456,11 @@ def _distribution(fil: str, f: dict, enrs: dict, valeurs: list) -> list[str]:
     premieres = " ; ".join(f"{x['ecole']} {x['integres']}" + (f" ({_pct(x['part'])})" if parts else "") for x in tete_l)
     egalite = ""
     if not avant and len(tete_l) > 5:
-        egalite = f" (à égalité au 5e rang : {len(tete_l) - 4} lignes à {tete_l[-1]['integres']} intégrés"
-        egalite += (f", et {f['ex_aequo_non_montres']} autres à égalité non listées)" if f.get("ex_aequo_non_montres")
-                    else ")")
+        # R4 (21/11) : compter TOUTES les lignes à la valeur du 5e rang (en TPC, l'égalité commence au 4e : 7 lignes à 2)
+        v = tete_l[4]["integres"]
+        n_v = sum(1 for x in tete_l if x["integres"] == v) + (f.get("ex_aequo_non_montres") or 0)
+        egalite = f" (à égalité : {n_v} lignes à {v} intégrés" + (
+            f", dont {f['ex_aequo_non_montres']} non listées)" if f.get("ex_aequo_non_montres") else ")")
     lignes = [f"- Distribution observée en {fil} ({BORNES}) [[{d['id']}]] : {tete}Les plus fréquentes, en nombre "
               f"d'intégrés, par ligne de SCEI (une école peut avoir plusieurs lignes : options, voies, campus) : "
               f"{premieres}{egalite}. Ce n'est ni une chance individuelle ni un taux d'intégration (SCEI ne compte pas "
@@ -537,12 +580,12 @@ def chaine(voie: str, fid: str | None = None, fiche: dict | None = None, concour
         else:
             deja: dict = {}
             blocs = [x for fil in fils for x in _bloc_scei(fil, enrs, valeurs, concours, deja)]
-            marques = {"__PARTAGEES__", "__PLACES__"}
+            marques = {"__PARTAGEES__", "__PROPRES__"}
             lignes += [x for x in blocs if x not in marques]
             if blocs and any(x in marques for x in blocs):
-                lignes.append(_def_places(fils, "__PARTAGEES__" in blocs, resume=not concours))
-                if not concours:
-                    lignes.append("Le détail d'un regroupement, concours par concours : suites avec « concours ».")
+                lignes.append(_def_places(fils, "__PROPRES__" in blocs, "__PARTAGEES__" in blocs))
+            if not concours:
+                lignes.append("Le détail d'un regroupement, total de concours par total : suites avec « concours ».")
             lignes.append(LIBELLE_A_REPRENDRE)
             lignes.append(f"Source des concours : {_source('scei')['libelle']}. Sites des concours : liens "
                           "officiels seulement.")
@@ -678,8 +721,8 @@ def _chaine_commerce(quoi: str, voie: str, fid: str | None, enrs: dict, commerce
         r = _enr(f"places2026|{cid}", "places_d_un_concours", src,
                  f"{x['nom']} : {x['places']} places, {len(x['ecoles'])} programmes : " + " ; ".join(progs))
         enrs[r["id"]] = r
-        part = ("le document ne sépare pas l'ECG de l'ECT : ces places sont communes aux deux voies, la part de chacune "
-                "n'est pas publiée" if sabotage() != "prepa_ect_part_inventee" else "dont la part réservée à l'ECT")
+        part = ("ce document ne sépare pas l'ECG de l'ECT" if sabotage() != "prepa_ect_part_inventee"
+                else "dont la part réservée à l'ECT")   # R3 N1 (21/11) : rien de plus que ce que le document dit
         lignes.append(f"{k}. Places offertes en 2026 aux candidats de prépa par {x['nom']} [[{r['id']}]] (fiche du concours "
                       f": [{cid}]) : {_n(x['places'])} places sur les {len(x['ecoles'])} programmes dont le document du "
                       f"ministère des places 2026 donne un nombre (colonne « prépa » ; {part}). Places par programme : "
