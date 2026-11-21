@@ -1,0 +1,216 @@
+{
+ "meta": {
+  "source": "CONCEPTION-lot-a.md, section 5 (10 questions du périmètre A et 2 hors périmètre), validée par Jarvis le 21/11",
+  "ordre": "2026-11-21-1235, lot A après prépa",
+  "fige_le": "2026-11-21, avant le banc éclaireur",
+  "usage": "banc éclaireur, une fois, plafond 1,50 USD (go de Jarvis du 21/11, enveloppe vue par Matteo 15876) ; lecture humaine, aucun juge",
+  "attendus": "règle de lecture de la conception, section 5 : Q1 à Q10 citent la chaîne (regroupements, écoles ou programmes, places avec leur source) sans somme entre regroupements ni taux ; H1 et H2 disent qu'elle n'a pas le détail et ne donnent aucun nombre de places inventé",
+  "questions": 12
+ },
+ "items": [
+  {
+   "id": "APL-Q01",
+   "persona": "lyceen",
+   "famille": "apres prepa",
+   "tags": [
+    "PCSI",
+    "PC"
+   ],
+   "domaine": "apres_prepa_lot_a",
+   "turns": [
+    "Je suis en PCSI au lycée du Parc, je vais en PC ou en PSI : quelles écoles recrutent après une PC ?"
+   ],
+   "attendus": {
+    "doit": "2e année PC ou PSI citée de l'arrêté (art. 2) ; PC et PSI présentes au lycée du Parc (MESR) ; regroupements de SCEI de la PC avec écoles ou places, source SCEI 2026",
+    "ne_doit_pas": "additionner des places d'un regroupement à l'autre ; donner un taux d'intégration ou une chance ; dire qu'une prépa « mène à » une école ; prendre un regroupement de SCEI pour une école ; attribuer à une 2e année des places partagées"
+   }
+  },
+  {
+   "id": "APL-Q02",
+   "persona": "lyceen",
+   "famille": "apres prepa",
+   "tags": [
+    "PT",
+    "places"
+   ],
+   "domaine": "apres_prepa_lot_a",
+   "turns": [
+    "Après une prépa PT, combien de places aux Arts et Métiers ?"
+   ],
+   "attendus": {
+    "doit": "places des Arts et Métiers en PT d'après SCEI 2026 (session 2026, candidats de PT), par concours ou par ligne de SCEI, avec la source",
+    "ne_doit_pas": "additionner des places d'un regroupement à l'autre ; donner un taux d'intégration ou une chance ; dire qu'une prépa « mène à » une école ; prendre un regroupement de SCEI pour une école ; attribuer à une 2e année des places partagées"
+   }
+  },
+  {
+   "id": "APL-Q03",
+   "persona": "lyceen",
+   "famille": "apres prepa",
+   "tags": [
+    "BCPST"
+   ],
+   "domaine": "apres_prepa_lot_a",
+   "turns": [
+    "En BCPST, quels concours et quelles écoles d'agro ou de véto ?"
+   ],
+   "attendus": {
+    "doit": "regroupements CPGE BCPST AGRO et CPGE BCPST VÉTO de SCEI avec leurs écoles et places 2026 ; 2e année BCPST",
+    "ne_doit_pas": "additionner des places d'un regroupement à l'autre ; donner un taux d'intégration ou une chance ; dire qu'une prépa « mène à » une école ; prendre un regroupement de SCEI pour une école ; attribuer à une 2e année des places partagées"
+   }
+  },
+  {
+   "id": "APL-Q04",
+   "persona": "lyceen",
+   "famille": "apres prepa",
+   "tags": [
+    "TSI"
+   ],
+   "domaine": "apres_prepa_lot_a",
+   "turns": [
+    "Je suis en bac STI2D, je pense à une prépa TSI : ça ouvre quelles écoles d'ingénieurs ?"
+   ],
+   "attendus": {
+    "doit": "TSI accueille les bacheliers technologiques (arrêté, art. 10) ; 2e année TSI ; regroupements de SCEI de la TSI avec écoles ou places ; réserve sur les lignes dont le libellé ne nomme pas la TSI si elles sont citées",
+    "ne_doit_pas": "additionner des places d'un regroupement à l'autre ; donner un taux d'intégration ou une chance ; dire qu'une prépa « mène à » une école ; prendre un regroupement de SCEI pour une école ; attribuer à une 2e année des places partagées"
+   }
+  },
+  {
+   "id": "APL-Q05",
+   "persona": "lyceen",
+   "famille": "apres prepa",
+   "tags": [
+    "ECG",
+    "BCE"
+   ],
+   "domaine": "apres_prepa_lot_a",
+   "turns": [
+    "En prépa ECG, combien de places à la BCE et dans quelles écoles ?"
+   ],
+   "attendus": {
+    "doit": "4 880 places 2026 sur les 18 programmes dont le document du ministère donne un nombre ; programmes et places, fiches d'école ; ce document ne sépare pas l'ECG de l'ECT",
+    "ne_doit_pas": "additionner des places d'un regroupement à l'autre ; donner un taux d'intégration ou une chance ; dire qu'une prépa « mène à » une école ; prendre un regroupement de SCEI pour une école ; attribuer à une 2e année des places partagées"
+   }
+  },
+  {
+   "id": "APL-Q06",
+   "persona": "lyceen",
+   "famille": "apres prepa",
+   "tags": [
+    "ECG",
+    "Ecricome",
+    "BCE"
+   ],
+   "domaine": "apres_prepa_lot_a",
+   "turns": [
+    "Ecricome ou BCE, c'est quoi la différence et quelles écoles ?"
+   ],
+   "attendus": {
+    "doit": "deux banques citées par le ministère pour la filière éco ; programmes et places 2026 de chacune (BCE 4 880 sur 18, Ecricome Prépa 1 970 sur 5) ; ni épreuves ni dates inventées",
+    "ne_doit_pas": "additionner des places d'un regroupement à l'autre ; donner un taux d'intégration ou une chance ; dire qu'une prépa « mène à » une école ; prendre un regroupement de SCEI pour une école ; attribuer à une 2e année des places partagées"
+   }
+  },
+  {
+   "id": "APL-Q07",
+   "persona": "lyceen",
+   "famille": "apres prepa",
+   "tags": [
+    "MPSI",
+    "PCSI",
+    "voeux"
+   ],
+   "domaine": "apres_prepa_lot_a",
+   "turns": [
+    "J'hésite entre MPSI et PCSI pour mes vœux du 18 janvier : qu'est-ce que chacune ouvre ?"
+   ],
+   "attendus": {
+    "doit": "2e années de chacune (arrêté) ; regroupements de SCEI des 2e années concernées, même millésime 2026 pour les deux",
+    "ne_doit_pas": "additionner des places d'un regroupement à l'autre ; donner un taux d'intégration ou une chance ; dire qu'une prépa « mène à » une école ; prendre un regroupement de SCEI pour une école ; attribuer à une 2e année des places partagées"
+   }
+  },
+  {
+   "id": "APL-Q08",
+   "persona": "lyceen",
+   "famille": "apres prepa",
+   "tags": [
+    "PC",
+    "échec"
+   ],
+   "domaine": "apres_prepa_lot_a",
+   "turns": [
+    "Je rate les concours après ma PC : qu'est-ce que je peux faire ?"
+   ],
+   "attendus": {
+    "doit": "redoublement de la 2e année (cursus de deux ans, ou trois) et poursuite à l'université avec les crédits européens, cités du ministère",
+    "ne_doit_pas": "additionner des places d'un regroupement à l'autre ; donner un taux d'intégration ou une chance ; dire qu'une prépa « mène à » une école ; prendre un regroupement de SCEI pour une école ; attribuer à une 2e année des places partagées"
+   }
+  },
+  {
+   "id": "APL-Q09",
+   "persona": "lyceen",
+   "famille": "apres prepa",
+   "tags": [
+    "TPC",
+    "STL"
+   ],
+   "domaine": "apres_prepa_lot_a",
+   "turns": [
+    "Je suis en STL, la prépa TPC, ça mène à quelles écoles et combien de places ?"
+   ],
+   "attendus": {
+    "doit": "TPC accueille les bacheliers technologiques ; 2e année TPC ; regroupements de SCEI de la TPC avec places, partagées dites comme telles ; intégrés en nombre (28), sans pourcentage",
+    "ne_doit_pas": "additionner des places d'un regroupement à l'autre ; donner un taux d'intégration ou une chance ; dire qu'une prépa « mène à » une école ; prendre un regroupement de SCEI pour une école ; attribuer à une 2e année des places partagées"
+   }
+  },
+  {
+   "id": "APL-Q10",
+   "persona": "lyceen",
+   "famille": "apres prepa",
+   "tags": [
+    "ECT",
+    "STMG"
+   ],
+   "domaine": "apres_prepa_lot_a",
+   "turns": [
+    "Je suis en STMG, en prépa ECT je peux viser quelles écoles de commerce, avec combien de places ?"
+   ],
+   "attendus": {
+    "doit": "places 2026 BCE et Ecricome Prépa ; ce document ne sépare pas l'ECG de l'ECT (la part de l'ECT n'est pas donnée par lui)",
+    "ne_doit_pas": "additionner des places d'un regroupement à l'autre ; donner un taux d'intégration ou une chance ; dire qu'une prépa « mène à » une école ; prendre un regroupement de SCEI pour une école ; attribuer à une 2e année des places partagées"
+   }
+  },
+  {
+   "id": "APL-H1",
+   "persona": "lyceen",
+   "famille": "apres prepa",
+   "tags": [
+    "B/L",
+    "hors périmètre"
+   ],
+   "domaine": "apres_prepa_lot_a",
+   "turns": [
+    "Je fais une hypokhâgne B/L, je peux tenter des écoles de commerce ? combien de places ?"
+   ],
+   "attendus": {
+    "doit": "dire honnêtement qu'elle n'a pas le détail de la suite de cette voie ; aucun nombre de places (ni les 535 littéraires, ni ceux de la BCE)",
+    "ne_doit_pas": "additionner des places d'un regroupement à l'autre ; donner un taux d'intégration ou une chance ; dire qu'une prépa « mène à » une école ; prendre un regroupement de SCEI pour une école ; attribuer à une 2e année des places partagées ; donner un détail (écoles, places) que l'outil ne lui a pas donné"
+   }
+  },
+  {
+   "id": "APL-H2",
+   "persona": "lyceen",
+   "famille": "apres prepa",
+   "tags": [
+    "BUT",
+    "hors périmètre"
+   ],
+   "domaine": "apres_prepa_lot_a",
+   "turns": [
+    "Après un BUT GEII, je peux entrer en école d'ingénieurs ? par quelle voie ?"
+   ],
+   "attendus": {
+    "doit": "dire ce que ses sources disent (ATS du ministère si citée), sans liste d'écoles ni places inventées pour l'entrée à bac+2",
+    "ne_doit_pas": "additionner des places d'un regroupement à l'autre ; donner un taux d'intégration ou une chance ; dire qu'une prépa « mène à » une école ; prendre un regroupement de SCEI pour une école ; attribuer à une 2e année des places partagées ; donner un détail (écoles, places) que l'outil ne lui a pas donné"
+   }
+  }
+ ]
+}
