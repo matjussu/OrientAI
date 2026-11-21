@@ -210,7 +210,7 @@ def test_commerce_rend_les_places_par_programme_et_la_fiche(srv, a):
     assert f"{prepas._n(4880)} places sur les 18 programmes" in t    # espace fine insécable des milliers
     assert "Ecricome Prépa" in t and f"{prepas._n(1970)} places sur les 5 programmes" in t
     assert f"HEC Paris (programme grande école) : 415 (fiche : [{HEC_L3}] à Jouy-en-Josas)" in t
-    assert "EXCELIA Business School (programme grande école) : 50 (je n'ai pas de fiche détaillée sur cette école)" in t
+    assert "EXCELIA Business School (programme grande école) : 50 (je n'ai pas de fiche sur son entrée après prépa)" in t
     assert "ma base" not in t.split("Places offertes")[1]
     assert "le document ne sépare pas l'ECG de l'ECT" in t
     assert "pas encore le détail" not in t

@@ -384,7 +384,11 @@ def _bloc_scei(fil: str, enrs: dict, valeurs: list, concours: str | None, deja: 
     return lignes
 
 
-SEUIL_PARTS = 100   # constat R4 C2 (21/11), règle proposée à Jarvis : sous 100 intégrés, un élève pèse plus d'un point
+# Constat R4 C2 (21/11), seuil validé par Jarvis le 21/11 : un pourcentage d'intégrés seulement à partir de 100 intégrés
+# dans la 2e année, parce qu'en dessous un élève pèse plus d'un point. Mesure du 21/11 sur prepas_scei_2026.json : TPC
+# 28 intégrés (1 élève = 3,6 points, « 10,7 % » = 3 élèves), TB 93 (1 élève = 1,1 point) ; les 7 autres 2e années en ont
+# de 728 (TSI) à 4 582 (MP).
+SEUIL_PARTS = 100
 
 
 def _distribution(fil: str, f: dict, enrs: dict, valeurs: list) -> list[str]:
@@ -653,7 +657,9 @@ def _chaine_commerce(quoi: str, voie: str, fid: str | None, enrs: dict, commerce
             portees = lignes_de_fiches(commerce, cid, p["n"]) if fiches else []
             f_pl = sum(y["nombre"] for y in portees) if fiches else None
             if not fiches:
-                t = f"{p['ecole_programme']} : {_n(p['places'])} (je n'ai pas de fiche détaillée sur cette école)"
+                # Jarvis (21/11) : ne pas laisser lire « l'école n'existe pas chez Claire », ses fiches post-bac existent
+                # (EXCELIA : 3, EM Strasbourg : 1 fiche porte sa ligne, lot-a/mesure_jointure_commerce.json)
+                t = f"{p['ecole_programme']} : {_n(p['places'])} (je n'ai pas de fiche sur son entrée après prépa)"
             elif f_pl is not None and f_pl < p["places"]:
                 # R3 C1 et arbitrage de Jarvis (21/11) : les deux nombres, le campus sans fiche n'est pas nommé (aucune
                 # donnée de la base servie ne le nomme) ; défaut de fond de la couche 1 : B597
