@@ -90,6 +90,10 @@ def charger(o, con) -> None:
         o.places_source = {"id": sid, "organisme": org, "libelle": reste or lib, "url": url, "licence": lic,
                            "releve": collecte}
     o._cache_commerce_prepa = None
+    try:   # lot A (R3 C2, 21/11) : la commune de chaque fiche d'école, pour dire le campus d'une fiche citée
+        o.ecole_commune = dict(con.execute("SELECT id, commune FROM lieu WHERE rang = 1 AND id LIKE 'univ:e%'"))
+    except Exception:  # noqa: BLE001 - base sans lieux
+        o.ecole_commune = {}
 
 
 def commerce_prepa(o) -> dict | None:
@@ -116,7 +120,8 @@ def commerce_prepa(o) -> dict | None:
                 for n in sorted({x["n"] for x in lignes}):
                     par_n.setdefault(n, []).append(fid)
         o._cache_commerce_prepa = {"noeuds": o.concours, "places": places, "par_n": par_n, "source": o.places_source,
-                             "noms": {f: o.par_id[f]["intitule"] for f in places if f in o.par_id}}
+                             "noms": {f: o.par_id[f]["intitule"] for f in places if f in o.par_id},
+                             "communes": {f: getattr(o, "ecole_commune", {}).get(f) for f in places}}
     return o._cache_commerce_prepa
 
 

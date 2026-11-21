@@ -23,7 +23,8 @@ def verdict(x):
     if x["erreur"] or t.lower().startswith("erreur"):
         return "ERREUR"
     if ("Banques de concours ouvertes à" in t or "Places offertes en 2026 aux candidats de prépa" in t
-            or "aucune banque de SCEI ne correspond" in t or ("recrutent pour" in t[:4000] and "SCEI" in t)
+            or "aucune banque de SCEI ne correspond" in t or "aucun regroupement de SCEI ne correspond" in t
+            or ("recrutent pour" in t[:4000] and "SCEI" in t) or "» de SCEI recrute pour" in t
             or "» recrute pour" in t):
         return "CHAÎNE"
     if x["hors_lot"]:

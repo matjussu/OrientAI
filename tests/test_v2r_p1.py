@@ -47,7 +47,7 @@ def test_cpge_litteraire_sans_chaine_scientifique(outils, regle):
     """Témoins tirés de la base (règle 13 iii) : une fiche par règle littéraire de la table A."""
     for fid in _ids_cpge(regle):
         r = outils.executer("metiers", {"id": fid}, EtatConversation())
-        assert r.erreur is None and "pas encore relue" in r.texte
+        assert r.erreur is None and "pas encore le détail" in r.texte   # lot A : phrase de l'élève, générée
         assert not any(x in r.texte for x in ("étoilées", "MP*", "X-ENS", "Mines-Ponts", "banques"))
 
 

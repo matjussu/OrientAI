@@ -137,12 +137,17 @@ def voies_arrete(copie: Path, esr: Path) -> dict:
                        "sciences de la terre (BCPST)")
     art15 = _phrase(t, "Les classes de technologie et biologie (TB) sont destinées")
     seconde = _phrase(m_esr, "9 voies en seconde année :", "\n").rstrip(",")   # la ligne entière, virgule finale ôtée
-    for voie, phrase, article, complement in (
-            ("TSI", art10, "10 et 11", {"phrase": art11, "source": "arrete_1995", "article": "11"}),
-            ("TPC", art10, "10 et 11", {"phrase": art11, "source": "arrete_1995", "article": "11"}),
-            ("BCPST", art12, "12", None),
-            ("TB", art15, "15", {"phrase": seconde, "source": "esr_cpge", "article": None})):
-        out[voie] = {"deuxiemes_annees": [voie], "phrase": phrase, "article": article, "conditions_articles": []}
+    # Constat R4 C4 du 21/11 : la phrase citée en tête doit PORTER la 2e année. TSI, TPC : l'article 11 (« classes de
+    # première et seconde années mentionnées à l'article 10 »), l'article 10 en contexte (qui elles accueillent) ;
+    # BCPST : l'article 12 ; TB : la page du ministère, l'article 15 en contexte (l'article 16 qui nommait ses deux
+    # années est abrogé depuis le 02/09/2004, constat R1 m2).
+    for voie, phrase, source, article, complement in (
+            ("TSI", art11, "arrete_1995", "11", {"phrase": art10, "source": "arrete_1995", "article": "10"}),
+            ("TPC", art11, "arrete_1995", "11", {"phrase": art10, "source": "arrete_1995", "article": "10"}),
+            ("BCPST", art12, "arrete_1995", "12", None),
+            ("TB", seconde, "esr_cpge", None, {"phrase": art15, "source": "arrete_1995", "article": "15"})):
+        out[voie] = {"deuxiemes_annees": [voie], "phrase": phrase, "source": source, "article": article,
+                     "conditions_articles": []}
         if complement:
             out[voie]["complement"] = complement
     attendu = {"MPSI": {"MP", "PSI", "MPI"}, "MP2I": {"MP", "MPI", "PSI"},   # témoin : relu dans la copie, l. 55 et 57
@@ -156,11 +161,16 @@ def voies_arrete(copie: Path, esr: Path) -> dict:
         raise ValueError(f"voies lues {sorted(out)}, ministère {sorted(sigles(premiere))}, attendu {VOIES_LOT}")
     if sigles(seconde) != set(FILIERES_2E) or {d for x in out.values() for d in x["deuxiemes_annees"]} != set(FILIERES_2E):
         raise ValueError(f"2e années du ministère {sorted(sigles(seconde))}, attendu {FILIERES_2E}")
-    out["MP2I"]["option"] = _phrase(t, "Elle détermine l'accès des étudiants en classe de seconde année")
+    # Constat R4 C4 : « Elle détermine » sans son sujet ; la phrase de l'affectation qui le porte est citée avant.
+    out["MP2I"]["option"] = (_phrase(t, "L'affectation des étudiants, dont on a préalablement recueilli les vœux, soit en "
+                                        "option sciences informatiques") + " "
+                             + _phrase(t, "Elle détermine l'accès des étudiants en classe de seconde année"))
     out["MPSI"]["option"] = _phrase(t, "En deuxième période, les classes de première année de mathématique, physique "
                                        "et sciences de l'ingénieur (MPSI)")
     out["PTSI"]["option"] = out["MPSI"]["option"]   # article 4 : la même phrase nomme MPSI et PTSI
-    out["PCSI"]["option"] = _phrase(t, "Elle détermine l'accès des étudiants respectivement en classe de seconde année")
+    out["PCSI"]["option"] = (_phrase(t, "L'affectation des élèves, dont on a préalablement recueilli les voeux, soit en "
+                                        "option Physique et chimie") + " "
+                             + _phrase(t, "Elle détermine l'accès des étudiants respectivement en classe de seconde année"))
     etoile = _phrase(t, "L'organisation des études et les horaires hebdomadaires fixés aux titres Ier et VII du présent "
                         "arrêté sont applicables aux classes mentionnées à l'article 7, affectées d'une étoile")
     return {"voies": out, "etoile": {"phrase": etoile, "article": "9"}}
@@ -175,8 +185,10 @@ def faits_ministere(copie: Path) -> dict:
                                       "communs ou banques d’épreuves"),
         "prepare_aux": _phrase(t, "La filière scientifique prépare aux concours"),
         # lot A, morceau 2 : le seul texte officiel lu qui relie les voies de commerce aux banques BCE et Ecricome (l. 19)
-        "commerce_prepare_aux": _phrase(t, "La filière économique et commerciale prépare aux concours des écoles "
-                                           "supérieures de commerce et de management (groupes BCE et Ecricome)"),
+        # avec la phrase qui suit (constat R3 C4) : sans elle, une ECG lit que sa voie prépare aussi les concours D1, D2
+        "commerce_prepare_aux": (_phrase(t, "La filière économique et commerciale prépare aux concours des écoles "
+                                            "supérieures de commerce et de management (groupes BCE et Ecricome)") + " "
+                                 + _phrase(t, "Outre les voies D1 et D2 qui conduisent aux ENS")),
     }
 
 
@@ -239,6 +251,10 @@ class _Table(HTMLParser):
             self.cellule = ""
             if tag == "td":
                 self.attrs.update({k: v for k, v in attrs if k.startswith("data-")})
+                if self.ligne is not None and not self.ligne:   # lot A : marqueurs de structure de la 1re cellule
+                    self.attrs["_classe"] = dict(attrs).get("class") or ""
+        elif tag == "strong" and self.ligne is not None and not self.ligne and self.cellule is not None:
+            self.attrs["_gras"] = "1"
         elif tag == "h3":
             self.h3 = ""
 
@@ -264,17 +280,41 @@ def _entier(x: str) -> int | None:
     return int(x) if x.isdigit() else None
 
 
+# Lot A : structure de la page SCEI, relevée le 21/11 sur les 9 pages 2026 (constats R1 et R2 de la relecture) : la 1re
+# cellule d'une ligne de total d'un concours porte la classe `tdAvecBarreNoireEnBas` (177 lignes, toutes en gras, aucune
+# ligne d'école ne la porte) ; les lignes d'école de ce concours, au-dessus de lui, portent `tdAvecBarreNoireAGauche`
+# (1 897 lignes, aucune sans son total, chaque total égal à la somme de ses lignes) ; une ligne d'école à concours propre
+# n'a aucune classe (324 lignes).
+TOTAL, FILLE = "tdAvecBarreNoireEnBas", "tdAvecBarreNoireAGauche"
+_SIGLES_2E = re.compile(r"\b(?:MPI|MP|PSI|PCI|PC|PT|TSI|TPC|BCPST|TB)\b")
+
+
+def filieres_du_libelle(libelle: str) -> list[str] | None:
+    """Les 2e années qu'un libellé de SCEI énumère entre parenthèses (« ECOLE POLYTECHNIQUE (MP,MPI,PCI,PSI,PT,BCPST) »,
+    « Concours UniLaSalle (interfilière MP,MPI,PC,PSI) »), ou None s'il n'en énumère pas au moins deux. « PCI » est lu
+    comme PC (graphie de la page)."""
+    for m in re.finditer(r"\(([^()]*)\)", libelle or ""):
+        sig = _SIGLES_2E.findall(m.group(1))
+        if len(sig) >= 2 and re.fullmatch(r"[^\d()]*", m.group(1)):   # des mots et des sigles, pas de nombre
+            return ["PC" if x == "PCI" else x for x in sig]
+    return None
+
+
 def scei(dossier: Path) -> dict:
-    """Une ligne « école - concours » de SCEI est gardée telle que SCEI la nomme. Une ligne est un agrégat de concours
-    (inscrits du concours, écoles comptées ailleurs) si son libellé commence par « Concours » et que 2 autres lignes au
-    moins de la page partagent son code de concours : règle des sources du lot 7, relue ligne à ligne par
-    `relecture_scei` (sortie à part).
+    """Une ligne « école - concours » de SCEI est gardée telle que SCEI la nomme. Une ligne de total d'un concours
+    (inscrits du concours, places somme de ses écoles) est écartée sur le marqueur de structure de la page (`TOTAL`),
+    jamais sur son libellé : la règle d'avant (« commence par Concours » et code partagé par 3 lignes) laissait passer
+    les deux totaux de G2E écrits avec une minuscule (constat R1 B1 du 21/11). Levier `scei_agregats_par_libelle` : la
+    règle d'avant. Chaque ligne d'école porte son `concours` : le libellé du total de son bloc, ou None pour une école à
+    concours propre.
 
     Places (lot A) : la colonne « Places » d'une ligne d'école est propre à la 2e année de la page (mesure du 21/11 sur
     les pages 2026 : entre MP et PC, 157 lignes non étoilées ont des places différentes, 48 égales ; légende de la page :
     « les écoles pour lesquelles sont affichés les nombres de places et d'intégrés »). Une ligne marquée d'une étoile
     (« 76* ») est interfilière : ses places sont communes à plusieurs 2e années (« Nb intégrés interfilières »), elles
     vont dans `places_communes`, jamais dans `places`. Une ligne sans place (0 ou vide) n'a pas de `places`."""
+    import os
+    ancienne = os.environ.get("ORIENTIA_SABOTAGE_V2") == "scei_agregats_par_libelle"
     out = {}
     for fil in FILIERES_2E:
         p = _Table()
@@ -282,29 +322,54 @@ def scei(dossier: Path) -> dict:
         brutes = [(b, r, a) for b, r, a in p.lignes if "data-eco_cod" in a and len(r) >= 17]
         n_con = Counter(a.get("data-con_cod") for _, _, a in brutes)
         banques: dict[str, list] = defaultdict(list)
-        agregats = []
+        concours: dict[str, list] = defaultdict(list)
+        agregats, en_attente = [], []
         for b, r, a in brutes:
             commune = "*" in r[16]
             n = _entier(r[16]) or None
             ligne = {"ecole": r[0], "integres": _entier(r[10]), "places": None if commune else n,
-                     "places_communes": n if commune else None}
-            if r[0].startswith("Concours") and n_con[a.get("data-con_cod")] >= 3:
+                     "places_communes": n if commune else None, "concours": None,
+                     "gras": a.get("_gras") == "1", "hors_filiere_libelle": None}
+            classes = a.get("_classe", "").split()
+            total = (r[0].startswith("Concours") and n_con[a.get("data-con_cod")] >= 3) if ancienne else TOTAL in classes
+            if total:
                 agregats.append({"banque": b, **ligne})
-            else:
-                banques[b].append(ligne)
+                fils_c = filieres_du_libelle(r[0])
+                for x in en_attente:
+                    x["concours"] = r[0]
+                    if fils_c and fil not in fils_c:       # le nom du concours énumère des 2e années sans la sienne
+                        x["hors_filiere_libelle"] = fils_c
+                concours[b].append({"nom": r[0], "places": None if commune else n, "places_communes": n if commune
+                                    else None, "lignes": len(en_attente)})
+                en_attente = []
+                continue
+            fils = filieres_du_libelle(r[0])
+            if fils and fil not in fils:
+                ligne["hors_filiere_libelle"] = fils
+            banques[b].append(ligne)
+            if FILLE in classes:
+                en_attente.append(ligne)
+        if en_attente and not ancienne:
+            raise ValueError(f"{fil} : {len(en_attente)} lignes d'un concours sans ligne de total")
         lignes = [x for v in banques.values() for x in v]
         avec = sorted((x for x in lignes if x["integres"]), key=lambda x: (-x["integres"], x["ecole"]))
         total = sum(x["integres"] for x in avec)
+        # Les plus fréquentes : les 5 premières lignes, et toutes celles à égalité avec la 5e, jusqu'à 10 (constat R4 C2)
+        seuil = avec[4]["integres"] if len(avec) >= 5 else 0
+        tete = [x for x in avec if x["integres"] >= seuil]
         out[fil] = {
             "banques": [{"banque": b, "site": SITES_CONCOURS.get(b), "ecoles": v,
                          "places_filiere": sum(x["places"] for x in v if x["places"]),
-                         "lignes_places_communes": sum(1 for x in v if x["places_communes"])}
+                         "lignes_places_communes": sum(1 for x in v if x["places_communes"]),
+                         "concours": concours.get(b, []),
+                         "ecoles_concours_propre": sum(1 for x in v if x["concours"] is None)}
                         for b, v in banques.items()],
             "agregats_ecartes": agregats,
             "lignes_ecole": len(lignes), "lignes_avec_integre": len(avec), "integres_lignes_ecole": total,
             "part_5_premieres": round(100 * sum(x["integres"] for x in avec[:5]) / total, 1) if total else None,
             "premieres": [{"ecole": x["ecole"], "integres": x["integres"],
-                           "part": round(100 * x["integres"] / total, 1)} for x in avec[:5]],
+                           "part": round(100 * x["integres"] / total, 1)} for x in tete[:10]],
+            "ex_aequo_non_montres": max(0, len(tete) - 10),
         }
     return out
 

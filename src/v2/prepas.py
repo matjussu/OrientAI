@@ -48,8 +48,10 @@ PHRASE_PREPA = ("Une classe préparatoire ne délivre pas de diplôme et ne mèn
 # (2025) » serait faux aux vœux du 18/01/2027).
 LIBELLE_A_REPRENDRE = (f"Libellé à reprendre : « la [2e année] prépare aux concours de [banque], qui recrutent pour "
                        f"[écoles] (SCEI, statistiques {MILLESIME}) » ; pour des places : « [n] places offertes à la session "
-                       f"{MILLESIME} aux candidats de [2e année] (SCEI) ». Jamais « mène à » une école, jamais une chance, "
-                       "jamais un taux d'intégration, jamais des places additionnées d'une banque à l'autre.")
+                       f"{MILLESIME} aux candidats de [2e année] (SCEI) » ; pour des places « partagées » : « [n] places "
+                       "communes à plusieurs 2e années, dont SCEI ne donne pas la part de [2e année] ». Jamais « mène à » "
+                       "une école, jamais une chance, jamais un taux d'intégration, jamais des places additionnées d'une "
+                       "banque à l'autre, jamais un regroupement de SCEI pris pour une école.")
 BORNES = (f"à la session {MILLESIME}, au niveau national, tous lycées confondus, parmi ceux qui ont intégré via SCEI")
 HORS_LOT = ("La chaîne de cette voie n'est pas encore relue dans ma base (sont relues : MPSI et MP2I, et les CUPGE "
             "par leur fiche).")
@@ -85,11 +87,12 @@ VOIES_SANS_ETOILE = frozenset(v for v, x in CHAINE["arrete"]["voies"].items()
 # Un CUPGE est un parcours de licence d'université : la phrase des CPGE (« ne délivre pas de diplôme ») n'y est pas établie.
 PHRASE_CUPGE = ("Un CUPGE est un parcours d'université qui prépare aux grandes écoles ; ce qu'il prépare dépend de "
                 "l'université, et aucun métier n'est relié à ce parcours dans ma base.")
-ECOLES_MAX = 60
+ECOLES_MAX = 150   # lot A (R4 C3) : la plus grande banque a 115 lignes ; au-delà, la liste dit où lire la suite
 
 
 def _norme(texte: str) -> str:
-    s = unicodedata.normalize("NFKD", (texte or "").lower()).encode("ascii", "ignore").decode("ascii")
+    # lot A : l'apostrophe typographique compte comme la droite (« Ingeni’Up » de SCEI demandé « Ingeni'Up »)
+    s = unicodedata.normalize("NFKD", (texte or "").replace("’", "'").lower()).encode("ascii", "ignore").decode("ascii")
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9*]+", " ", s)).strip()
 
 
@@ -240,11 +243,15 @@ def _banques_demandees(concours: str, fil: str) -> list[dict]:
 
 def _places_ecole(x: dict, fil: str) -> str:
     """Les places d'une ligne d'école de SCEI, dites de ce qu'elles comptent ; rien si la ligne n'en a pas (jamais
-    « 0 place », demande b de Jarvis du 21/11)."""
+    « 0 place », demande b de Jarvis du 21/11). Une ligne interfilière dit « places partagées » (constat R4 B2 : ses
+    places ne sont pas offertes aux seuls candidats de la 2e année) ; levier `prepa_places_partagees_attribuees` : ses
+    places dites comme celles de la 2e année."""
     if x.get("places"):
         return f" ({_places(x['places'])})"
     if x.get("places_communes"):
-        return f" ({_places(x['places_communes'])}*)"   # l'étoile est définie une fois par bloc (`def_places`)
+        if sabotage() == "prepa_places_partagees_attribuees":
+            return f" ({_places(x['places_communes'])})"
+        return f" ({_places(x['places_communes'])} partagées)"
     return ""
 
 
@@ -256,7 +263,43 @@ def _valeur_places(n: int, eid: str, cle: str, libelle: str, source_id: str) -> 
     return {"valeur": float(n), "unite": "places", "id": eid, "cle": cle, "source_id": source_id, "libelle": libelle}
 
 
-def _bloc_scei(fil: str, enrs: dict, valeurs: list, concours: str | None) -> list[str]:
+def _def_places(fils: list[str], partagees: bool, resume: bool) -> str:
+    """Ce que comptent les places et les noms des regroupements, une fois par chaîne (mesure du 21/11 : répétés par 2e
+    année, ils allongeaient une fiche MPSI de plusieurs milliers de caractères) ; la phrase des places partagées n'est
+    imprimée que si la chaîne en montre."""
+    qui = " ou de ".join(fils)
+    t = ""
+    if resume:
+        t += ("Chaque nom de banque est un regroupement de la page SCEI (noms et abréviations de SCEI, que la page ne "
+              "définit pas), qui peut réunir des écoles à concours propre et plusieurs concours communs. ")
+    t += (f"Places : offertes à la session {MILLESIME} aux candidats de {qui}, école par école (SCEI) ; jamais "
+          "additionnées d'une banque à l'autre, une école qui recrute par plusieurs concours y figure plusieurs fois.")
+    if partagees:
+        t += (" « Partagées » : places communes à plusieurs 2e années, que SCEI ne répartit pas ; elles ne sont pas "
+              f"réservées aux candidats de {qui}, et SCEI n'en donne pas la part.")
+    return t
+
+
+def _hors_filiere(x: dict, fil: str) -> str:
+    """R2 C2 (21/11) : une ligne de la page dont le libellé, ou le nom de son concours, énumère des 2e années sans celle
+    de la page. On ne tranche pas à la place de la page : on le dit."""
+    return f" [le libellé de SCEI ne nomme pas la {fil}]" if x.get("hors_filiere_libelle") else ""
+
+
+def _groupes(b: dict) -> list[tuple[str | None, list[dict]]]:
+    """Les écoles d'un regroupement de SCEI, rangées par concours : celles à concours propre d'abord (concours None),
+    puis chaque concours commun avec ses écoles, dans l'ordre de la page (constat R4 B3 et R2 C4/C5, 21/11)."""
+    ordre: dict = {}
+    for x in b["ecoles"]:
+        ordre.setdefault(x.get("concours"), []).append(x)
+    return sorted(ordre.items(), key=lambda kv: kv[0] is not None)
+
+
+def _bloc_scei(fil: str, enrs: dict, valeurs: list, concours: str | None, deja: dict | None = None) -> list[str]:
+    """Un bloc par 2e année. `deja` (vue d'une banque) : les listes déjà rendues pour une 2e année précédente de la même
+    chaîne ; une liste identique (mêmes écoles, mêmes places, même rangement) renvoie à elle au lieu d'être réimprimée
+    (mesure du 21/11 : « MPSI, Concours POLYTECH », 3 listes de 115 lignes interfilières identiques). Levier
+    `prepa_listes_repetees` : chaque liste réimprimée."""
     if SCEI is None:
         return []
     f = SCEI["filieres"][fil]
@@ -264,73 +307,124 @@ def _bloc_scei(fil: str, enrs: dict, valeurs: list, concours: str | None) -> lis
     sid = SCEI["source"]["id"]
     lignes = []
     banques = f["banques"]
-    def_places = (f"Places : offertes à la session {m} aux candidats de {fil}, école par école (SCEI) ; jamais "
-                  "additionnées d'une banque à l'autre, une école qui recrute par plusieurs banques y figure plusieurs "
-                  "fois ; « * » : places communes à plusieurs 2e années, que SCEI ne répartit pas.")
+    a_plat = sabotage() == "prepa_banque_sans_concours"
     if concours:
         demandees = _banques_demandees(concours, fil)
         if not demandees:
-            return [f"- En {fil} : aucune banque de SCEI ne correspond à « {concours} » ; banques de cette 2e année : "
-                    + ", ".join(x["banque"] for x in banques) + "."]
+            return [f"- En {fil} : aucun regroupement de SCEI ne correspond à « {concours} » ; regroupements de cette 2e "
+                    "année : " + ", ".join(x["banque"] for x in banques) + "."]
+        partagees = False
         for b in demandees:
             e = _enr(f"scei{m}|{fil}|{b['banque']}", "ecoles_d_une_banque", "scei",
                      f"{fil}, {b['banque']} : " + " ; ".join(x["ecole"] + _places_ecole(x, fil) for x in b["ecoles"]))
             enrs[e["id"]] = e
             choix = b["ecoles"][:ECOLES_MAX]
             reste = len(b["ecoles"]) - len(choix)
-            noms = [x["ecole"] + _places_ecole(x, fil) for x in choix]
-            lignes.append(f"- En {fil}, « {b['banque']} » recrute pour {len(b['ecoles'])} écoles ou voies d'école "
-                          f"(intitulés de SCEI, ordre de SCEI, pas un classement) [[{e['id']}]] : " + " ; ".join(noms)
-                          + (f" ; et {reste} autres" if reste else "") + ".")
+            partagees = partagees or any(x.get("places_communes") for x in choix)
+            nom = lambda x: x["ecole"] + _places_ecole(x, fil) + _hors_filiere(x, fil)  # noqa: E731
+            if a_plat or len(_groupes({"ecoles": choix})) == 1:
+                corps = " ; ".join(nom(x) for x in choix)
+            else:
+                corps = " ".join(
+                    ("Écoles à concours propre : " if c is None else f"| « {c} » : ")
+                    + " ; ".join(nom(x) for x in xs) + "." for c, xs in _groupes({"ecoles": choix}))
+            cle_liste = (b["banque"], corps)
+            if deja is not None and cle_liste in deja and sabotage() != "prepa_listes_repetees":
+                lignes.append(f"- En {fil}, le regroupement « {b['banque']} » de SCEI recrute pour les mêmes "
+                              f"{len(b['ecoles'])} écoles ou voies d'école, avec les mêmes places, qu'en {deja[cle_liste]} "
+                              f"[[{e['id']}]].")
+                continue
+            if deja is not None:
+                deja[cle_liste] = fil
+            lignes.append(f"- En {fil}, le regroupement « {b['banque']} » de SCEI recrute pour {len(b['ecoles'])} écoles ou "
+                          f"voies d'école (intitulés de SCEI, ordre de SCEI, pas un classement) [[{e['id']}]] : " + corps
+                          + (f" Et {reste} autres, non listées ici (page SCEI de la {fil}, "
+                             f"https://www.scei-concours.fr/stat{m}/{fil.lower()}.html)." if reste else ""))
             valeurs += [_valeur_places(x["places"], e["id"], f"scei{m}.{fil}.places.{b['banque']}.{x['ecole']}",
                                        f"Places de {x['ecole']} en {fil}, {b['banque']} (SCEI {m})", sid)
                         for x in choix if x.get("places")]
             valeurs += [_valeur_places(x["places_communes"], e["id"],
                                        f"scei{m}.{fil}.places_communes.{b['banque']}.{x['ecole']}",
-                                       f"Places communes de {x['ecole']}, {b['banque']} (SCEI {m})", sid)
+                                       f"Places partagées de {x['ecole']}, {b['banque']} (SCEI {m})", sid)
                         for x in choix if x.get("places_communes")]
             if b.get("site"):
                 lignes.append(f"  Site officiel du concours : {b['site']}")
-        lignes.append("  " + def_places)
+        lignes.append(("__PARTAGEES__" if partagees else "__PLACES__"))
         return lignes
 
     def _resume(x):
-        t = f"{x['banque']} ({len(x['ecoles'])}"
+        n_ec = len(x["ecoles"])
+        t = f"{x['banque']} ({n_ec} école" + ("s" if n_ec > 1 else "")
+        conc, propre = len(x.get("concours") or []), x.get("ecoles_concours_propre", n_ec)
+        if not a_plat and conc and (conc > 1 or propre):
+            t += " : " + (f"{propre} à concours propre et " if propre else "") + f"{conc} concours commun" + (
+                "s" if conc > 1 else "")
         if x.get("places_filiere"):
-            t += f" ; {_places(x['places_filiere'])}" + (" hors *" if x.get("lignes_places_communes") else "")
+            t += f" ; {_places(x['places_filiere'])} pour la {fil}"
+        if x.get("lignes_places_communes"):
+            k = x["lignes_places_communes"]
+            t += f" ; {k} école" + ("s" if k > 1 else "") + " à places partagées"
+        hf = sum(1 for y in x["ecoles"] if y.get("hors_filiere_libelle"))
+        if hf:
+            t += f" ; {hf} dont le libellé de SCEI ne nomme pas la {fil}"
         return t + ")"
     e = _enr(f"scei{m}|{fil}|banques", "banques_d_une_2e_annee", "scei",
              f"{fil} : banques " + " ; ".join(_resume(x) for x in banques))
     enrs[e["id"]] = e
-    lignes.append(f"- Banques de concours ouvertes à la {fil} (SCEI, statistiques {m}) [[{e['id']}]], avec le nombre "
-                  "d'écoles ou de voies d'école qui y recrutent et leurs places : "
-                  + " ; ".join(_resume(x) for x in banques)
+    lignes.append(f"- Banques de concours ouvertes à la {fil} (SCEI, statistiques {m}) [[{e['id']}]], ses écoles ou voies "
+                  "d'école et leurs places : " + " ; ".join(_resume(x) for x in banques)
                   + (f" ; soit {_n(sum(x.get('places_filiere') or 0 for x in banques))} places au total"
                      if sabotage() == "prepa_places_sommees" else "")
-                  + ". Les écoles d'une banque : suites avec « concours ».")
-    lignes.append("  " + def_places)
+                  + ".")
+    lignes.append("__PARTAGEES__" if any(x.get("lignes_places_communes") for x in banques) else "__PLACES__")
     valeurs += [_valeur_places(x["places_filiere"], e["id"], f"scei{m}.{fil}.places_banque.{x['banque']}",
                                f"Places de la banque {x['banque']} en {fil} (SCEI {m})", sid)
                 for x in banques if x.get("places_filiere")]
+    lignes += _distribution(fil, f, enrs, valeurs)
+    return lignes
+
+
+SEUIL_PARTS = 100   # constat R4 C2 (21/11), règle proposée à Jarvis : sous 100 intégrés, un élève pèse plus d'un point
+
+
+def _distribution(fil: str, f: dict, enrs: dict, valeurs: list) -> list[str]:
+    """Les intégrés de la 2e année, en nombre toujours, en pourcentage seulement à partir de `SEUIL_PARTS` ; les 5
+    premières lignes et toutes celles à égalité avec la 5e (jusqu'à 10, puis « et N autres à égalité »). Levier
+    `prepa_parts_petits_effectifs` : les pourcentages partout, sans les égalités (la forme d'avant)."""
+    m, sid = MILLESIME, SCEI["source"]["id"]
+    total = f["integres_lignes_ecole"]
+    avant = sabotage() == "prepa_parts_petits_effectifs"
+    parts = avant or total >= SEUIL_PARTS
+    tete_l = f["premieres"][:5] if avant else f["premieres"]
+    d = _enr(f"scei{m}|{fil}|distribution", "distribution_observee", "scei",
+             f"{fil} : {total} intégrés, {f['lignes_avec_integre']} lignes, "
+             + " ; ".join(f"{x['ecole']} {x['integres']}" for x in tete_l))
+    enrs[d["id"]] = d
     if sabotage() == "prepa_sans_dispersion":
         tete = ""
+    elif parts:
+        tete = (f"{_n(total)} intégrés répartis sur {f['lignes_avec_integre']} écoles ou voies d'école ; les 5 premières "
+                f"lignes pèsent {_pct(f['part_5_premieres'])}. ")
     else:
-        tete = (f"{_n(f['integres_lignes_ecole'])} intégrés répartis sur {f['lignes_avec_integre']} écoles ou voies d'école "
-                f"; les 5 premières pèsent {_pct(f['part_5_premieres'])}. ")
-    d = _enr(f"scei{m}|{fil}|distribution", "distribution_observee", "scei",
-             f"{fil} : {f['integres_lignes_ecole']} intégrés, {f['lignes_avec_integre']} écoles, 5 premières "
-             f"{f['part_5_premieres']} %")
-    enrs[d["id"]] = d
-    premieres = " ; ".join(f"{x['ecole']} {_pct(x['part'])}" for x in f["premieres"])
-    lignes.append(f"- Distribution observée en {fil} ({BORNES}) [[{d['id']}]] : {tete}Les plus fréquentes : "
-                  f"{premieres}. Ce n'est ni une chance individuelle ni un taux d'intégration (SCEI ne compte pas ceux "
-                  "qui n'intègrent pas), et rien n'est publié par lycée.")
-    valeurs.append({"valeur": float(f["part_5_premieres"]), "unite": "pct", "id": d["id"],
-                    "cle": f"scei{m}.{fil}.part_5_premieres", "source_id": sid,
-                    "libelle": f"Part des 5 premières écoles parmi les intégrés de {fil} (SCEI {m}, national)"})
-    valeurs += [{"valeur": float(x["part"]), "unite": "pct", "id": d["id"], "cle": f"scei{m}.{fil}.part.{x['ecole']}",
-                 "source_id": sid, "libelle": f"Part de {x['ecole']} parmi les intégrés de {fil} (SCEI {m}, national)"}
-                for x in f["premieres"]]
+        tete = (f"{_n(total)} intégrés seulement, répartis sur {f['lignes_avec_integre']} écoles ou voies d'école : pas de "
+                "pourcentage sur si peu d'élèves. ")
+    premieres = " ; ".join(f"{x['ecole']} {x['integres']}" + (f" ({_pct(x['part'])})" if parts else "") for x in tete_l)
+    egalite = ""
+    if not avant and len(tete_l) > 5:
+        egalite = f" (à égalité au 5e rang : {len(tete_l) - 4} lignes à {tete_l[-1]['integres']} intégrés"
+        egalite += (f", et {f['ex_aequo_non_montres']} autres à égalité non listées)" if f.get("ex_aequo_non_montres")
+                    else ")")
+    lignes = [f"- Distribution observée en {fil} ({BORNES}) [[{d['id']}]] : {tete}Les plus fréquentes, en nombre "
+              f"d'intégrés, par ligne de SCEI (une école peut avoir plusieurs lignes : options, voies, campus) : "
+              f"{premieres}{egalite}. Ce n'est ni une chance individuelle ni un taux d'intégration (SCEI ne compte pas "
+              "ceux qui n'intègrent pas), et rien n'est publié par lycée."]
+    if parts:
+        valeurs.append({"valeur": float(f["part_5_premieres"]), "unite": "pct", "id": d["id"],
+                        "cle": f"scei{m}.{fil}.part_5_premieres", "source_id": sid,
+                        "libelle": f"Part des 5 premières écoles parmi les intégrés de {fil} (SCEI {m}, national)"})
+        valeurs += [{"valeur": float(x["part"]), "unite": "pct", "id": d["id"],
+                     "cle": f"scei{m}.{fil}.part.{x['ecole']}", "source_id": sid,
+                     "libelle": f"Part de {x['ecole']} parmi les intégrés de {fil} (SCEI {m}, national)"} for x in tete_l]
     return lignes
 
 
@@ -354,17 +448,21 @@ def _bloc_arrete(voie: str, enrs: dict) -> tuple[list[str], list[str]]:
     """La 2e année d'une voie scientifique, citée de sa source (arrêté, ou page du ministère pour la TB)."""
     a = CHAINE["arrete"]["voies"][voie]
     fils = list(a["deuxiemes_annees"])
-    e = _enr(f"arrete1995|{voie}|deuxieme_annee", "deuxieme_annee", "arrete_1995", a["phrase"])
+    src = a.get("source", "arrete_1995")
+    e = _enr(f"{'arrete1995' if src == 'arrete_1995' else src}|{voie}|deuxieme_annee", "deuxieme_annee", src, a["phrase"])
     enrs[e["id"]] = e
     if a["article"] == "2":       # « (VOIE) conduit en seconde année à ... » : la phrase nomme les 2e années
-        lignes = [f"1. 2e année [[{e['id']}]] : « {a['phrase']} »"]
-    else:                          # même nom en 2e année (art. 10 à 12 ; page du ministère pour la TB)
-        lignes = [f"1. 2e année : {', '.join(fils)}, du même nom que la 1re année. Source [[{e['id']}]] : « {a['phrase']} »"]
+        lignes = [f"1. 2e année [[{e['id']}]] (arrêté du 10/02/1995, art. 2) : « {a['phrase']} »"]
+    else:                          # même nom en 2e année ; la phrase citée est celle qui porte la seconde année (R4 C4)
+        ou = f"arrêté du 10/02/1995, art. {a['article']}" if src == "arrete_1995" else "page des CPGE du ministère"
+        lignes = [f"1. 2e année : {', '.join(fils)}, du même nom que la 1re année. Source [[{e['id']}]] ({ou}) : "
+                  f"« {a['phrase']} »"]
     c = a.get("complement")
     if c:
         k = _enr(f"{c['source']}|{voie}|seconde_annee", "deuxieme_annee", c["source"], c["phrase"])
         enrs[k["id"]] = k
-        lignes.append(f"   Et [[{k['id']}]] : « {c['phrase']} »")
+        lignes.append(f"   Contexte [[{k['id']}]] (arrêté du 10/02/1995, art. {c['article']}) : « {c['phrase']} »"
+                      if c.get("article") else f"   Contexte [[{k['id']}]] : « {c['phrase']} »")
     if a.get("option"):
         o = _enr(f"arrete1995|{voie}|option", "condition_option", "arrete_1995", a["option"])
         enrs[o["id"]] = o
@@ -433,8 +531,14 @@ def chaine(voie: str, fid: str | None = None, fiche: dict | None = None, concour
         if SCEI is None:
             lignes += _sans_scei(enrs)
         else:
-            for fil in fils:
-                lignes += _bloc_scei(fil, enrs, valeurs, concours)
+            deja: dict = {}
+            blocs = [x for fil in fils for x in _bloc_scei(fil, enrs, valeurs, concours, deja)]
+            marques = {"__PARTAGEES__", "__PLACES__"}
+            lignes += [x for x in blocs if x not in marques]
+            if blocs and any(x in marques for x in blocs):
+                lignes.append(_def_places(fils, "__PARTAGEES__" in blocs, resume=not concours))
+                if not concours:
+                    lignes.append("Le détail d'un regroupement, concours par concours : suites avec « concours ».")
             lignes.append(LIBELLE_A_REPRENDRE)
             lignes.append(f"Source des concours : {_source('scei')['libelle']}. Sites des concours : liens "
                           "officiels seulement.")
@@ -452,9 +556,17 @@ def _ligne_lycee(fid: str, fils: list[str], enrs: dict) -> str:
              f"{ly['etablissement']} ({ly['uai']}) : {', '.join(ly['sur_place'] or [])}")
     enrs[e["id"]] = e
     manque = [x for x in fils if x not in (ly["sur_place"] or []) and f"{x}*" not in (ly["sur_place"] or [])]
-    return (f"   Dans ce lycée ({ly['etablissement']}) en 2025-2026 [[{e['id']}]] : "
-            + (", ".join(ly["sur_place"]) if ly["sur_place"] else "aucune de ces 2e années")
-            + (f" ; pas de {', '.join(manque)} sur place (elle se fait alors dans un autre lycée)." if manque else "."))
+    if sabotage() == "prepa_lycee_phrase_avant":    # la phrase d'avant, servie en prod jusqu'au lot A
+        return (f"   Dans ce lycée ({ly['etablissement']}) en 2025-2026 [[{e['id']}]] : "
+                + (", ".join(ly["sur_place"]) if ly["sur_place"] else "aucune de ces 2e années")
+                + (f" ; pas de {', '.join(manque)} sur place (elle se fait alors dans un autre lycée)." if manque else "."))
+    # Constat R4 B2 (21/11) : « pas de MP, PSI sur place » se lisait « PSI sur place », et « elle se fait alors dans un
+    # autre lycée » n'avait pas de source (mesure : servi en prod sur 165 fiches, 42 avec deux absentes). Présentes et
+    # absentes sont dites en deux phrases, rien n'est dit au-delà de la source (MESR, classes du lycée).
+    present = ", ".join(ly["sur_place"])
+    return (f"   Dans ce lycée ({ly['etablissement']}) en 2025-2026, classes de 2e année de cette voie (MESR) "
+            f"[[{e['id']}]] : " + (f"présentes : {present}." if ly["sur_place"] else "aucune.")
+            + (f" Absentes de ce lycée : {', '.join(manque)}." if manque and ly["sur_place"] else ""))
 
 
 # ── Lot A, morceau 2 : les prépas de commerce vers les écoles et les places de la couche 1 ─────────────────
@@ -494,18 +606,33 @@ def desaccords_noeud_fiches(commerce: dict) -> list[tuple]:
     return out
 
 
+def _fiches_du_programme(commerce: dict, fiches: list[str], cid: str, n: int, places: int) -> str:
+    """Les fiches d'entrée après prépa qui portent la ligne `n`, chacune avec sa commune (constat R3 C2 : citer la seule
+    première fiche donnait le campus secondaire d'Audencia, BSB, GEM, ISC...). Levier `prepa_commerce_une_fiche` : la
+    première seule, comme avant."""
+    if sabotage() == "prepa_commerce_une_fiche":
+        fiches = fiches[:1]
+    com = commerce.get("communes", {})
+    return (f"fiche{'s' if len(fiches) > 1 else ''} : "
+            + ", ".join(f"[{f}]" + (f" à {com[f]}" if com.get(f) else "") for f in fiches))
+
+
 def _chaine_commerce(quoi: str, voie: str, fid: str | None, enrs: dict, commerce: dict,
                      concours: str | None) -> tuple[str, dict, list[dict]]:
-    """ECG, ECT et une prépa de commerce non précisée : la phrase du ministère qui relie la voie aux banques BCE et
-    Ecricome (page des CPGE, l. 19), puis les programmes de chaque banque avec leurs places 2026 (document du ministère,
-    colonne « prépa », nœuds de la couche 1) et la fiche d'entrée après prépa qui porte la même ligne du document (`n`).
-    Le document ne sépare pas l'ECG de l'ECT : les mêmes places sont rendues aux deux, et la chaîne le dit."""
+    """ECG, ECT et une prépa de commerce non précisée : les deux phrases du ministère qui relient la filière aux banques
+    BCE et Ecricome et disent que D1 et D2 sont d'autres voies (page des CPGE, l. 19, constat R3 C4), puis les
+    programmes de chaque banque avec leurs places 2026 (document du ministère, colonne « prépa », nœuds de la couche 1)
+    et les fiches d'entrée après prépa qui portent la même ligne du document (`n`). Le document ne sépare pas l'ECG de
+    l'ECT : les mêmes places sont rendues aux deux, et la chaîne le dit."""
     m = CHAINE["ministere"]
     valeurs: list[dict] = []
     lignes = [f"Suite d'études : {quoi}.", PHRASE_PREPA]
-    e = _enr("esr|commerce_prepare_aux", "concours_de_la_voie", "esr_cpge", m["commerce_prepare_aux"])
+    phrase = m["commerce_prepare_aux"]
+    if sabotage() == "prepa_ministere_coupe":          # la coupe d'avant : la première phrase seule
+        phrase = phrase.split(" Outre les voies D1 et D2")[0]
+    e = _enr("esr|commerce_prepare_aux", "concours_de_la_voie", "esr_cpge", phrase)
     enrs[e["id"]] = e
-    lignes.append(f"1. Concours [[{e['id']}]] : « {m['commerce_prepare_aux']} »")
+    lignes.append(f"1. Concours [[{e['id']}]] (page des CPGE du ministère) : « {phrase} »")
     if fid and fid in CHAINE["lycees"]["fiches"]:
         lignes.append(_ligne_lycee(fid, [voie], enrs))
     src = commerce["source"]
@@ -523,14 +650,21 @@ def _chaine_commerce(quoi: str, voie: str, fid: str | None, enrs: dict, commerce
                 fiches = [f for f, nomf in commerce["noms"].items() if _plat(p["ecole_programme"])[:12] in _plat(nomf)]
             else:
                 fiches = [f for f in commerce["par_n"].get(p["n"], [])]
-            f_pl = sum(y["nombre"] for y in lignes_de_fiches(commerce, cid, p["n"])) if fiches else None
+            portees = lignes_de_fiches(commerce, cid, p["n"]) if fiches else []
+            f_pl = sum(y["nombre"] for y in portees) if fiches else None
             if not fiches:
-                t = f"{p['ecole_programme']} : {_n(p['places'])} (pas de fiche d'entrée après prépa dans ma base)"
+                t = f"{p['ecole_programme']} : {_n(p['places'])} (je n'ai pas de fiche détaillée sur cette école)"
             elif f_pl is not None and f_pl < p["places"]:
-                t = (f"[{fiches[0]}] {p['ecole_programme']} : {_n(p['places'])} places tous campus, dont {_n(f_pl)} sur "
-                     "le campus de la fiche")
+                # R3 C1 et arbitrage de Jarvis (21/11) : les deux nombres, le campus sans fiche n'est pas nommé (aucune
+                # donnée de la base servie ne le nomme) ; défaut de fond de la couche 1 : B597
+                t = (f"{p['ecole_programme']} : {_n(p['places'])} places tous campus, dont {_n(f_pl)} sur le campus de "
+                     f"cette fiche et {_n(p['places'] - f_pl)} sur un autre campus, sans fiche "
+                     f"({_fiches_du_programme(commerce, fiches, cid, p['n'], p['places'])})")
             else:
-                t = f"[{fiches[0]}] {p['ecole_programme']} : {_n(p['places'])}"
+                toute = len(fiches) > 1 and portees and all(y.get("toute_ecole") for y in portees)
+                t = (f"{p['ecole_programme']} : {_n(p['places'])}" + (", places pour toute l'école, tous campus"
+                                                                     if toute else "")
+                     + f" ({_fiches_du_programme(commerce, fiches, cid, p['n'], p['places'])})")
             progs.append(t)
             valeurs.append(_valeur_places(p["places"], ident("p", f"places2026|{cid}"), f"places2026.{cid}.{p['n']}",
                                           f"Places 2026 de {p['ecole_programme']} par {x['nom']} (document du ministère)",
@@ -538,16 +672,16 @@ def _chaine_commerce(quoi: str, voie: str, fid: str | None, enrs: dict, commerce
         r = _enr(f"places2026|{cid}", "places_d_un_concours", src,
                  f"{x['nom']} : {x['places']} places, {len(x['ecoles'])} programmes : " + " ; ".join(progs))
         enrs[r["id"]] = r
-        part = ("le document ne sépare pas l'ECG de l'ECT" if sabotage() != "prepa_ect_part_inventee"
-                else "dont la part réservée à l'ECT")
+        part = ("le document ne sépare pas l'ECG de l'ECT : ces places sont communes aux deux voies, la part de chacune "
+                "n'est pas publiée" if sabotage() != "prepa_ect_part_inventee" else "dont la part réservée à l'ECT")
         lignes.append(f"{k}. Places offertes en 2026 aux candidats de prépa par {x['nom']} [[{r['id']}]] (fiche du concours "
-                      f": [{cid}]) : "
-                      f"{_n(x['places'])} places sur {len(x['ecoles'])} programmes (document du ministère des places "
-                      f"2026, colonne « prépa » ; {part}). Places par programme : " + " ; ".join(progs) + ".")
+                      f": [{cid}]) : {_n(x['places'])} places sur les {len(x['ecoles'])} programmes dont le document du "
+                      f"ministère des places 2026 donne un nombre (colonne « prépa » ; {part}). Places par programme : "
+                      + " ; ".join(progs) + ".")
         valeurs.append(_valeur_places(x["places"], r["id"], f"places2026.{cid}.total",
                                       f"Places 2026 offertes par {x['nom']} aux candidats de prépa", src["id"]))
         k += 1
-    lignes.append("Une fiche d'école : lire_fiche sur son id. Épreuves et dates des concours : non connues de ma base.")
+    lignes.append("Une fiche d'école : lire_fiche sur son id. Je ne connais ni les épreuves ni les dates de ces concours.")
     t = _enr("esr|troisieme_annee", "troisieme_annee", "esr_cpge", m["troisieme_annee"])
     enrs[t["id"]] = t
     lignes.append(f"{k}. Cursus et après la prépa sans concours [[{t['id']}]] : « {m['troisieme_annee']} »")

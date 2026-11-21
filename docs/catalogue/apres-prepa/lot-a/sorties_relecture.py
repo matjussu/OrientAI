@@ -47,15 +47,19 @@ for v, x in pp.CHAINE["arrete"]["voies"].items():
 
 # 2. Agrégats écartés, lignes « Concours » gardées
 L = ["# 2. Agrégats SCEI écartés (9 pages 2026) et lignes gardées dont le libellé commence par « Concours »", "", entete,
-     "Règle : libellé commençant par « Concours » ET code de concours partagé par 3 lignes au moins de la page. À relire "
+     "Règle (retouche du 21/11) : la 1re cellule de la ligne porte la classe `tdAvecBarreNoireEnBas` de la page (ligne de "
+     "total d'un concours), jamais le libellé. Contrôle, autre signal : le gras. Places étoilées : « * ». À relire "
      "contre les pages `data/raw/prepas/scei2026/<filière>.html` (hors git ; copie dans "
      "`~/projets/_orientai-ref/apres-prepa-lot-a-2026-11-21/sources/scei2026/`).", ""]
 for f, x in S.items():
     L += [f"## {f} : {len(x['agregats_ecartes'])} écartés", "", "| Banque | Libellé | Intégrés | Places |", "|---|---|---|---|"]
-    L += [f"| {a['banque']} | {a['ecole']} | {a['integres']} | {a['places'] or a.get('places_communes') or ''} |"
+    L += [f"| {a['banque']} | {a['ecole']} | {'' if a['integres'] is None else a['integres']} | "
+          f"{a['places'] or ((str(a['places_communes']) + '*') if a.get('places_communes') else '')} |"
           for a in x["agregats_ecartes"]]
-    gardes = [(b["banque"], e["ecole"]) for b in x["banques"] for e in b["ecoles"] if e["ecole"].startswith("Concours")]
-    L += ["", f"Lignes gardées commençant par « Concours » : {len(gardes)}"] + [f"- {b} : {e}" for b, e in gardes] + [""]
+    gardes = [(b["banque"], e["ecole"]) for b in x["banques"] for e in b["ecoles"]
+              if e["gras"] or e["ecole"].lower().startswith(("concours", "banque", "total"))]
+    L += ["", f"Lignes gardées en gras, ou dont le libellé commence par concours, banque ou total, sans tenir compte de la "
+              f"casse : {len(gardes)}"] + [f"- {b} : {e}" for b, e in gardes] + [""]
 (out / "02_agregats.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 # 3. Lignes école et places : tirage par filière neuve, libellés nouveaux de MP, MPI, PSI, totaux par banque
@@ -67,8 +71,9 @@ for f in NEUVES:
     lignes = [(b["banque"], e) for b in S[f]["banques"] for e in b["ecoles"]]
     tir = sorted(rng.sample(range(len(lignes)), min(30, len(lignes))))
     L += [f"## {f} : tirage de {len(tir)} lignes sur {len(lignes)} (graine {GRAINES[0]})", "",
-          "| # | Banque | École | Intégrés | Places | Communes |", "|---|---|---|---|---|---|"]
-    L += [f"| {i} | {lignes[i][0]} | {lignes[i][1]['ecole']} | {lignes[i][1]['integres']} | "
+          "| # | Banque | Concours (total du bloc) | École | Intégrés | Places | Partagées |", "|---|---|---|---|---|---|---|"]
+    L += [f"| {i} | {lignes[i][0]} | {lignes[i][1]['concours'] or '(concours propre)'} | {lignes[i][1]['ecole']} | "
+          f"{'' if lignes[i][1]['integres'] is None else lignes[i][1]['integres']} | "
           f"{lignes[i][1]['places'] or ''} | {lignes[i][1]['places_communes'] or ''} |" for i in tir] + [""]
 anciens = {}
 for f in ("MP", "MPI", "PSI"):
@@ -78,13 +83,14 @@ for f in ("MP", "MPI", "PSI"):
 nouveaux = [(f, b["banque"], e) for f in ("MP", "MPI", "PSI") for b in S[f]["banques"] for e in b["ecoles"]
             if (b["banque"], e["ecole"]) not in anciens[f]]
 L += [f"## MP, MPI, PSI : {len(nouveaux)} lignes dont le couple (banque, libellé) n'existait pas en 2025", "",
-      "| 2e année | Banque | École | Intégrés | Places | Communes |", "|---|---|---|---|---|---|"]
-L += [f"| {f} | {b} | {e['ecole']} | {e['integres']} | {e['places'] or ''} | {e['places_communes'] or ''} |"
-      for f, b, e in nouveaux] + [""]
+      "| 2e année | Banque | Concours (total du bloc) | École | Intégrés | Places | Partagées |", "|---|---|---|---|---|---|---|"]
+L += [f"| {f} | {b} | {e['concours'] or '(concours propre)'} | {e['ecole']} | {'' if e['integres'] is None else e['integres']} | "
+      f"{e['places'] or ''} | {e['places_communes'] or ''} |" for f, b, e in nouveaux] + [""]
 L += ["## Totaux par banque, 9 filières (places propres à la 2e année ; lignes à places communes comptées à part)", "",
-      "| 2e année | Banque | Lignes | Places (somme des lignes non étoilées) | Lignes à places communes |",
-      "|---|---|---|---|---|"]
-L += [f"| {f} | {b['banque']} | {len(b['ecoles'])} | {b['places_filiere']} | {b['lignes_places_communes']} |"
+      "| 2e année | Banque | Lignes | Places (somme des lignes non étoilées) | Lignes à places partagées | Écoles à concours propre | Concours communs (places du total) |",
+      "|---|---|---|---|---|---|---|"]
+L += [f"| {f} | {b['banque']} | {len(b['ecoles'])} | {b['places_filiere']} | {b['lignes_places_communes']} | "
+      f"{b['ecoles_concours_propre']} | " + " ; ".join(f"{c['nom']} ({c['places'] or (str(c['places_communes']) + ' partagées') if (c['places'] or c['places_communes']) else ''})" for c in b["concours"]) + " |"
       for f, x in S.items() for b in x["banques"]] + [""]
 (out / "03_lignes_et_places.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 

@@ -98,6 +98,10 @@ SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", 
              # Lot A après prépa (ordre 2026-11-21-1235) : src/v2/prepas.py, tests/test_prepas_lot_a.py
              "prepa_voies_lot_a_ignorees", "prepa_hors_lot_liste_figee", "prepa_places_sommees",
              "prepa_commerce_par_nom", "prepa_commerce_partout", "prepa_ect_part_inventee",
+             # retouches de la relecture du lot A (21/11)
+             "scei_agregats_par_libelle", "prepa_places_partagees_attribuees", "prepa_banque_sans_concours",
+             "prepa_parts_petits_effectifs", "prepa_lycee_phrase_avant", "prepa_commerce_une_fiche",
+             "prepa_ministere_coupe", "prepa_listes_repetees",
              "metiers_r8_avant",          # R8 (contre-relecture de la PR A, 18/11) : src/v2/metiers.py
              "metiers_entete_sans_type",  # contrôle ciblé de la PR A (18/11) : src/v2/metiers.py
              "diplomes_au_pluriel", "dcg_mention_ignoree", "perimetre_fige", "perimetre_sans_droit",

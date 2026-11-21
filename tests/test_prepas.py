@@ -129,6 +129,9 @@ def test_k_outil_2_sur_place_mesr(v2i):
 def test_k_outil_2_scei_recoupe_le_compte_independant():
     """Compte indépendant des 9 pages SCEI 2026 par les scripts du lot 7 (parse_scei.py et classe_scei.py, autre
     parseur, écrits le 08/10), relevé le 21/11 dans `docs/catalogue/apres-prepa/lot-a/compte_scei2026_independant.json`.
+    Le classement du lot 7 avait la faille de casse de la règle servie (constat R1 B1) : il est rejoué avec la seule
+    casse corrigée (`lot-a/classe_scei_lot7_casse.py`), règle de libellé toujours, donc indépendante du marqueur de
+    structure qu'emploie le collecteur.
     Lignes étoilées : SCEI en compte une de plus par filière, la ligne « 0* » (aucune place), qui n'a ni `places` ni
     `places_communes`."""
     f = prepas.SCEI["filieres"]
@@ -184,13 +187,14 @@ def test_k_outil_3_dispersion_avant_les_ecoles_et_trois_bornes(v2i):
     for fil in ("MP", "PSI", "MPI"):
         ligne = next(lg for lg in t.splitlines() if lg.startswith(f"- Distribution observée en {fil} "))
         assert prepas.BORNES in ligne
-        assert ligne.index("les 5 premières pèsent") < ligne.index("Les plus fréquentes"), ligne
+        assert ligne.index("les 5 premières lignes pèsent") < ligne.index("Les plus fréquentes"), ligne
 
 
 @pytest.mark.skipif(prepas.SCEI is None, reason="SCEI retiré")
 def test_k_outil_3_levier_sans_dispersion_rougit(v2i, levier):
     levier("prepa_sans_dispersion")
-    assert "les 5 premières pèsent" not in v2i.executer("suites", {"mention": "MPSI"}).texte
+    t = v2i.executer("suites", {"mention": "MPSI"}).texte
+    assert "Les plus fréquentes" in t and "les 5 premières lignes pèsent" not in t
 
 
 @pytest.mark.skipif(prepas.SCEI is None, reason="SCEI retiré")

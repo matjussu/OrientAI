@@ -64,7 +64,7 @@
     "conditions_articles": [
      "4-1 et 18"
     ],
-    "option": "Elle détermine l'accès des étudiants en classe de seconde année, l'option sciences industrielles conduisant en classe de mathématiques et physique (MP) ou de physique et sciences de l'ingénieur (PSI), et l'option de sciences informatiques en classe de mathématiques, physique, informatique (MPI)."
+    "option": "L'affectation des étudiants, dont on a préalablement recueilli les vœux, soit en option sciences informatiques, soit en option sciences industrielles, est effectuée sur décision et après avis des instances compétentes, à l'issue de la première période. Elle détermine l'accès des étudiants en classe de seconde année, l'option sciences industrielles conduisant en classe de mathématiques et physique (MP) ou de physique et sciences de l'ingénieur (PSI), et l'option de sciences informatiques en classe de mathématiques, physique, informatique (MPI)."
    },
    "PCSI": {
     "deuxiemes_annees": [
@@ -76,7 +76,7 @@
     "conditions_articles": [
      "5 et 18"
     ],
-    "option": "Elle détermine l'accès des étudiants respectivement en classe de seconde année de physique et chimie (PC) ou en classe de seconde année de physique et sciences de l'ingénieur (PSI)."
+    "option": "L'affectation des élèves, dont on a préalablement recueilli les voeux, soit en option Physique et chimie, soit en option Physique et sciences de l'ingénieur est effectuée sur décision et après avis des instances compétentes, à l'issue de la première période. Elle détermine l'accès des étudiants respectivement en classe de seconde année de physique et chimie (PC) ou en classe de seconde année de physique et sciences de l'ingénieur (PSI)."
    },
    "PTSI": {
     "deuxiemes_annees": [
@@ -94,26 +94,28 @@
     "deuxiemes_annees": [
      "TSI"
     ],
-    "phrase": "Les classes de technologie et sciences industrielles (TSI) et de technologie, physique et chimie (TPC) sont destinées à accueillir les titulaires d'un baccalauréat technologique.",
-    "article": "10 et 11",
+    "phrase": "Les horaires hebdomadaires des classes de première et seconde années mentionnées à l'article 10 ci-dessus sont fixés respectivement aux annexes II et III du présent arrêté.",
+    "source": "arrete_1995",
+    "article": "11",
     "conditions_articles": [],
     "complement": {
-     "phrase": "Les horaires hebdomadaires des classes de première et seconde années mentionnées à l'article 10 ci-dessus sont fixés respectivement aux annexes II et III du présent arrêté.",
+     "phrase": "Les classes de technologie et sciences industrielles (TSI) et de technologie, physique et chimie (TPC) sont destinées à accueillir les titulaires d'un baccalauréat technologique.",
      "source": "arrete_1995",
-     "article": "11"
+     "article": "10"
     }
    },
    "TPC": {
     "deuxiemes_annees": [
      "TPC"
     ],
-    "phrase": "Les classes de technologie et sciences industrielles (TSI) et de technologie, physique et chimie (TPC) sont destinées à accueillir les titulaires d'un baccalauréat technologique.",
-    "article": "10 et 11",
+    "phrase": "Les horaires hebdomadaires des classes de première et seconde années mentionnées à l'article 10 ci-dessus sont fixés respectivement aux annexes II et III du présent arrêté.",
+    "source": "arrete_1995",
+    "article": "11",
     "conditions_articles": [],
     "complement": {
-     "phrase": "Les horaires hebdomadaires des classes de première et seconde années mentionnées à l'article 10 ci-dessus sont fixés respectivement aux annexes II et III du présent arrêté.",
+     "phrase": "Les classes de technologie et sciences industrielles (TSI) et de technologie, physique et chimie (TPC) sont destinées à accueillir les titulaires d'un baccalauréat technologique.",
      "source": "arrete_1995",
-     "article": "11"
+     "article": "10"
     }
    },
    "BCPST": {
@@ -121,6 +123,7 @@
      "BCPST"
     ],
     "phrase": "L'horaire hebdomadaire des classes de première et seconde années de biologie, chimie, physique et sciences de la terre (BCPST) est fixé à l'annexe IV du présent arrêté.",
+    "source": "arrete_1995",
     "article": "12",
     "conditions_articles": []
    },
@@ -128,13 +131,14 @@
     "deuxiemes_annees": [
      "TB"
     ],
-    "phrase": "Les classes de technologie et biologie (TB) sont destinées à accueillir les titulaires d'un baccalauréat technologique.",
-    "article": "15",
+    "phrase": "9 voies en seconde année : MP, MPI, PC, PSI, PT, BCPST, TSI, TPC et TB",
+    "source": "esr_cpge",
+    "article": null,
     "conditions_articles": [],
     "complement": {
-     "phrase": "9 voies en seconde année : MP, MPI, PC, PSI, PT, BCPST, TSI, TPC et TB",
-     "source": "esr_cpge",
-     "article": null
+     "phrase": "Les classes de technologie et biologie (TB) sont destinées à accueillir les titulaires d'un baccalauréat technologique.",
+     "source": "arrete_1995",
+     "article": "15"
     }
    }
   },
@@ -147,7 +151,7 @@
   "troisieme_annee": "Le cursus de deux ans, ou trois en cas de redoublement de la seconde année, n’est pas diplômant, mais, dans la mesure où il s’inscrit dans le schéma européen des études fondé sur les trois grades de licence, master et doctorat, et où il donne lieu à l’attribution de 60 crédits européens pour la première année d’études et de 120 pour le parcours complet de formation, il autorise, en cas d’échec aux concours, une poursuite d’études à l’université.",
   "banques_filiere": "Les concours de la filière scientifique s’organisent en 8 grands concours communs ou banques d’épreuves : banques X-ENS et inter-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque filière PT, banque agro-véto, G2E.",
   "prepare_aux": "La filière scientifique prépare aux concours des quatre écoles normales supérieures, des écoles d’ingénieurs, des écoles vétérinaires et des écoles militaires.",
-  "commerce_prepare_aux": "La filière économique et commerciale prépare aux concours des écoles supérieures de commerce et de management (groupes BCE et Ecricome), ainsi que des écoles normales supérieures de Paris-Saclay (concours Économie et gestion, dit D2) et de Rennes (concours Droit – économie, dit D1)."
+  "commerce_prepare_aux": "La filière économique et commerciale prépare aux concours des écoles supérieures de commerce et de management (groupes BCE et Ecricome), ainsi que des écoles normales supérieures de Paris-Saclay (concours Économie et gestion, dit D2) et de Rennes (concours Droit – économie, dit D1). Outre les voies D1 et D2 qui conduisent aux ENS, cette filière en comporte deux autres : une voie générale (ECG), qui offre quatre parcours possibles, et une voie technologique (ECT)."
  },
  "lycees": {
   "annee": "2025-2026",
