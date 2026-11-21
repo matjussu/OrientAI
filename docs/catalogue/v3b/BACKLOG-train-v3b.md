@@ -1,6 +1,6 @@
 # Backlog du train V3b (écoles privées, couche 1, avec la PR B), par gravité
 
-État au 19/11/2026, tête `feat/v3b-couche1-c3` ; B590 complété et B592 à B596 ajoutés le 21/11 (ordre 2026-11-21-1155).
+État au 19/11/2026, tête `feat/v3b-couche1-c3` ; B590 complété et B592 à B597 ajoutés le 21/11 (ordre 2026-11-21-1155).
 Le détail de chaque entrée (mesure, sortie, citation) est dans
 `docs/couverture/BACKLOG.md` sous le même numéro. « Élevée » : peut faire lire à l'élève un chiffre ou un fait faux, ou
 aveugler un témoin de prod. « Moyenne » : lisibilité, confiance, donnée incomplète. « Basse » : forme. Les numéros B540 à
@@ -29,6 +29,7 @@ B547 sont ceux de Claudette 1 (PR B).
 | B594 | « (RNCPnnnnn) » dans une phrase lue par l'élève : 379 fiches sur 379 (même lot) |
 | B595 | Section de l'école en bloc de texte dense : 216 fiches sur 379 au-delà de 1 000 caractères (même lot) |
 | B596 | Devenir d'une école sans forme structurée dans `/v2/fiches` (suite propre de B592, moteur : 186 fiches avec devenir, 193 sans) |
+| B597 | Nœud de concours : 60 places BCE pour Clermont School of Business = 40 à Clermont + 20 au campus de Marrakech, sans fiche, sans le dire (1 cas sur 18 banques) |
 | B591 | Faux voisin du bloc des écoles par l'expansion d'un sigle de diplôme national : « DCG » rend HEC « diplôme en comptabilité et gestion financière » dans le bloc des écoles (suite du 20/11) |
 | B574 | Cases « Internationaux », « Formation continue »… rangées sous « concours propre de l'école » (566 cases, 181 fiches ; l'en-tête du document dit « Admissions sur titres (concours propre) ») : à trancher |
 | B575 | Emploi « tous campus confondus » à côté de places sans campus |
