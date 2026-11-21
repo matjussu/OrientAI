@@ -944,14 +944,15 @@ Numéros pris à partir de B570 (git grep des branches distantes le 19/11 : B565
 Construit sur `feat/fiche-ecole-b` (moteur) et `feat/fiche-ecole-b` du front, pas encore en prod. Il traite B593 (titre
 « type, école » : 217 fiches typées sur 379, repli « Diplôme visé par l'État » sur 162, jamais « BBA »), B594 (RNCP dans
 les sources seulement, 0 sur 379 dans la phrase de valeur), B595 (bandeau de quatre chiffres et un bloc par sujet) et
-B596 (bloc structuré `ecole` de `/v2/fiches`) ; leurs lignes restent dans #346 et se closent à la mise en prod. Mesures
+B596 (bloc structuré `ecole` de `/v2/fiches`) ; leurs lignes restent dans #346 et se closent à la mise en prod. B578 (« autre situation » entre 40 et 50 %) est tranché par Matteo
+(15892, 21/11) : seuil à 50 %, rien n'est signalé en dessous. Mesures
 sur la base 6c6761484548 (379 fiches d'école) par `docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py`.
 
 | # | Sujet | Mesure | Proposition |
 |---|---|---|---|
 | B630 | Intitulé de l'Onisep, niveau et type de diplôme hors de la base, dans un fichier à plat | `src/api/fiche_ecole_ref.json` (379 entrées, gardé par l'empreinte de la base et la clé d'école) ; sans lui, 155 titres typés au lieu de 217 | Interne : rentrer ces trois champs dans la base au train du catalogue 2027 (17/12), puis supprimer le fichier et son collecteur (arbitrage de Jarvis du 21/11) |
 | B631 | Cartes de la conversation : nom Parcoursup, pas le titre de la fiche | Le titre « type, école » ne vit que dans la fiche (`ecole.titre`) ; `nom`, les cartes et la désignation par Claire gardent l'intitulé officiel, dont « Formation des écoles de commerce et de management » (35 fiches) | Moyenne : porter `ecole.titre` sur la carte sans toucher `nom` ni la désignation |
-| B632 | Seuil de « autre situation » au-delà duquel le devenir n'est pas mis en avant | 50 % : 20 fiches en « Peu suivi » ; 40 % : 32 fiches (constante `SEUIL_AUTRE_PCT` du site) | À trancher par Matteo (question posée par Jarvis le 21/11) |
+| B632 | Seuil de « autre situation » au-delà duquel le devenir n'est pas mis en avant | 50 % : 20 fiches en « Peu suivi » ; 40 % : 32 fiches (constante `SEUIL_AUTRE_PCT` du site) | Tranché : 50 %, décision de Matteo 15892 (21/11, option A). Tranche aussi B578 pour le bandeau |
 | B633 | Aucun chiffre de places dans le bandeau | 40 fiches sur 379 : ni places Parcoursup ni porte principale du ministère avec un nombre | Basse : la section des places dit ce qui existe ; voir si une phrase manque |
 | B634 | Prix en fourchette rendu « Selon le parcours » | 49 fiches : pas de total ni de prix par an, la phrase de l'Onisep est dans la section Coût | Basse : forme ; garder les bornes en nombres à la construction (avec B630) |
 | B635 | Titre au repli pour 162 fiches | 102 visés sans grade, 58 de grade master, 2 de grade licence : aucun mot de diplôme dans l'intitulé de l'Onisep, le nom ni l'intitulé RNCP | Moyenne : relire un échantillon contre la page de l'école ; jamais un type inventé |

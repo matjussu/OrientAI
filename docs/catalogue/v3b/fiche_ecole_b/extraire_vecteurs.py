@@ -29,7 +29,7 @@ VECTEURS = {
 }
 TYPES = [("Bachelor", r"\bbachelor\b"), ("BBA", r"\bbba\b"), ("Programme grande école", r"programme grande [ée]cole"),
          ("MSc", r"\bmsc\b"), ("MBA", r"\bmba\b"), ("Master", r"\bmaster\b"), ("Diplôme d'ingénieur", r"ing[ée]nieur")]
-SEUIL_AUTRE = 50     # proposition : au-delà, le bandeau ne met pas le devenir en avant (B578, Matteo tranche)
+SEUIL_AUTRE = 50     # au-delà, le bandeau ne met pas le devenir en avant (B578, B632) : décision de Matteo 15892 (21/11)
 SEUIL_PETIT = 50     # proposition : sous ce nombre de diplômés suivis, l'effectif est écrit à côté du chiffre (B577)
 
 
