@@ -19,7 +19,7 @@ Branche `docs/apres-prepa-lot-a`, PR brouillon vers `main`. Version servie : **v
 
 | Empreinte | Prod au 20/11 21h47 (témoins V3b) | PR |
 |---|---|---|
-| `src_v2_sha` | d496e341b0b5 | **à poser au C6**, sur `git archive` de la tête finale, après la relecture |
+| `src_v2_sha` | d496e341b0b5 | **88c1654a0a71** (C6 du 21/11, `git archive` de 997241a4 ; `src/v2` inchangé depuis) |
 | `prompt_fichier_sha` | b76f2e49189e | b76f2e49189e (inchangé) |
 | `corpus_sha` | 1c66a8112920 | 1c66a8112920 (inchangé) |
 | base, fichier / canonique | 6c6761484548 / 32ea3ed05ef4 | inchangée |
@@ -35,7 +35,7 @@ dans `tests/test_prepas_lot_a.py`, test d'accès `lot-a/TABLEAU-acces-lot-a.md`,
 | Déploiement actif | **0688b624-f8e4-4565-9e2e-84d7c088baa5**, SUCCESS du 20/11 à 21:47:14 : c'est l'**ancre de retour**, relue et notée ici au geste |
 | Variables (noms seulement) | `ORIENTIA_BASE_C_PATH` sur `base_c_20261119_v3b/` ; ni `ORIENTIA_V2_VERSION` ni `ORIENTIA_SABOTAGE_*` |
 | `main` | ancêtre de la tête (`git merge-base --is-ancestor origin/main <tête>`) ; sinon fusion de `main` dans la branche, annoncée au peer avant, et section 3 rejouée |
-| Tête | sha COMPLET noté ; `src_v2_sha` de `git archive <tête>` = celui du C6 |
+| Tête | sha COMPLET noté ; `src_v2_sha` de `git archive <tête>` = 88c1654a0a71 (C6) |
 | PR | MERGEABLE ; dépôt PRIVATE (`gh repo view --json visibility`) ; base de la PR = `main` |
 | Tour en cours | aucune ligne `POST /v2/answer/stream` des 3 dernières minutes sans ligne de tour après elle |
 | Heure | hors des minutes :15 à :35 (canary à :23) pour les sections 5 et 7 |
@@ -74,7 +74,7 @@ du §1.
    D=<dossier jetable> ; rm -rf "${D:?}" ; mkdir -p "$D"
    CHEMINS=$(git show <fusion>:Dockerfile | grep -E "^COPY " | awk '{print $2}' | sed 's:/$::' | sort -u)
    git archive <fusion> Dockerfile .dockerignore $CHEMINS | tar -x -C "$D"
-   # témoin avant envoi : sha_src_v2($D/src/v2) == src_v2_sha du C6 ; $D/src/v2/prepas_scei_2026.json présent,
+   # témoin avant envoi : sha_src_v2($D/src/v2) == 88c1654a0a71 (C6) ; $D/src/v2/prepas_scei_2026.json présent,
    # prepas_scei_2025.json absent
    cd "$D" && railway up "$D" $P --ci      # chemin ABSOLU (« railway up . » échoue, 12/11)
    ```
@@ -83,7 +83,7 @@ du §1.
 
 ## 6. Témoins après déploiement (budget à fixer par Jarvis avec le banc, ordre de grandeur 0,40 USD)
 
-1. `/health` : bloc `v2` égal à `docs/prod/empreintes_attendues.json` de `main` (v2w, `src_v2_sha` du C6, b76f2e49189e,
+1. `/health` : bloc `v2` égal à `docs/prod/empreintes_attendues.json` de `main` (v2w, 88c1654a0a71, b76f2e49189e,
    6c6761484548 / 32ea3ed05ef4, 1c66a8112920), `ok` true ; cerveau Scaleway, secours Mistral, `anomalie` et `sabotage`
    null ; mémoire on ; `mistral_cle` actif. Rouge : un seul écart.
 2. Canary local (`scripts/prod/canary_health.py`, Actions GitHub bloquées) : vert.
