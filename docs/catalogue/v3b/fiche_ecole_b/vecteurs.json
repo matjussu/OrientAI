@@ -77,6 +77,19 @@
      "salaire_promotion": null
     }
    },
+   "places_parcoursup": {
+    "champ": "places",
+    "libelle": "Places",
+    "session": "2025",
+    "valeur": 290,
+    "unite": "places",
+    "source": {
+     "id": "parcoursup_2025",
+     "libelle": "Parcoursup 2025 (MESR)",
+     "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+    }
+   },
+   "etablissement": "ESSEC Business School",
    "affichage": {
     "titre": "Bachelor, ESSEC Business School",
     "sous_titre": "Bachelor en sciences du management - diplôme d'études supérieures de management international",
@@ -204,6 +217,19 @@
      "salaire_promotion": "2022"
     }
    },
+   "places_parcoursup": {
+    "champ": "places",
+    "libelle": "Places",
+    "session": "2025",
+    "valeur": 260,
+    "unite": "places",
+    "source": {
+     "id": "parcoursup_2025",
+     "libelle": "Parcoursup 2025 (MESR)",
+     "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+    }
+   },
+   "etablissement": "PSB Paris School of Business",
    "affichage": {
     "titre": "Programme grande école, PSB Paris School of Business",
     "sous_titre": "Diplôme du programme grande école de PSB",
@@ -292,6 +318,19 @@
     },
     "devenir": null
    },
+   "places_parcoursup": {
+    "champ": "places",
+    "libelle": "Places",
+    "session": "2025",
+    "valeur": 20,
+    "unite": "places",
+    "source": {
+     "id": "parcoursup_2025",
+     "libelle": "Parcoursup 2025 (MESR)",
+     "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+    }
+   },
+   "etablissement": "EGC de Chalon-sur-Saône",
    "affichage": {
     "titre": "Diplôme visé par l'État, EGC de Chalon-sur-Saône",
     "sous_titre": "Diplôme supérieur en marketing, commerce et gestion",
@@ -391,6 +430,8 @@
      "salaire_promotion": "2022"
     }
    },
+   "places_parcoursup": null,
+   "etablissement": "ESSEC Business School",
    "affichage": {
     "titre": "Programme grande école, ESSEC Business School",
     "sous_titre": "Diplôme du programme grande école de l'ESSEC",
@@ -490,6 +531,19 @@
      "salaire_promotion": null
     }
    },
+   "places_parcoursup": {
+    "champ": "places",
+    "libelle": "Places",
+    "session": "2025",
+    "valeur": 110,
+    "unite": "places",
+    "source": {
+     "id": "parcoursup_2025",
+     "libelle": "Parcoursup 2025 (MESR)",
+     "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+    }
+   },
+   "etablissement": "NEOMA Business School - Campus de Reims",
    "affichage": {
     "titre": "Bachelor, NEOMA Business School - Campus de Reims",
     "sous_titre": "Bachelor en sciences du management - diplôme d'études supérieures en développement international et entrepreneuriat",
@@ -596,6 +650,8 @@
      "salaire_promotion": "2022"
     }
    },
+   "places_parcoursup": null,
+   "etablissement": "Clermont School of Business (ESC Clermont)",
    "affichage": {
     "titre": "Programme grande école, Clermont School of Business (ESC Clermont)",
     "sous_titre": "Diplôme du programme grande école de Clermont School of Business",
@@ -674,6 +730,8 @@
      "salaire_promotion": "2022"
     }
    },
+   "places_parcoursup": null,
+   "etablissement": "ESSEC Business School",
    "affichage": {
     "titre": "Diplôme visé par l'État, ESSEC Business School",
     "sous_titre": "Diplôme sciences des données et techniques analytiques pour la gestion",

@@ -135,7 +135,8 @@ def main() -> None:
         out = {"_origine": {"base_sha_fichier": hashlib.sha256(base.read_bytes()).hexdigest()[:12],
                             "ecrit_par": "docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py"},
                "seuils": {"autre_pct": SEUIL_AUTRE, "petit_effectif": SEUIL_PETIT},
-               "vecteurs": [{"id": i, "pourquoi": why, "ecole": blocs[i], "affichage": affichage(fs[i], blocs[i])}
+               "vecteurs": [{"id": i, "pourquoi": why, "ecole": blocs[i], "places_parcoursup": fs[i]["rubriques"].get("places"),
+                             "etablissement": fs[i]["etablissement"], "affichage": affichage(fs[i], blocs[i])}
                             for i, why in VECTEURS.items()]}
         Path(sys.argv[2]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
