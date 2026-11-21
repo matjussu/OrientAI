@@ -14,6 +14,13 @@ R="results/multiversion/$TAG"
 export ORIENTIA_V2_VERSION=v2w ORIENTIA_MEMOIRE=on ORIENTIA_RELECTURE=comptage ORIENTIA_VERIFICATEUR=observation \
   ORIENTIA_ECHEANCE_S=210 ORIENTIA_DATE_FIGEE=2026-11-21 ORIENTIA_BASE_C_PATH="$BASE"
 unset ORIENTIA_CERVEAU ORIENTIA_SABOTAGE_C ORIENTIA_SABOTAGE_V2
+# demarrer() (src/api/v2.py) lit MISTRAL_API_KEY dans l'environnement seulement : on l'y pose, SEULE, lue dans .env par
+# dotenv ; jamais `source .env` (autres clés), jamais la valeur affichée.
+if [ -z "${MISTRAL_API_KEY:-}" ]; then
+  MISTRAL_API_KEY="$(.venv/bin/python -c 'from dotenv import dotenv_values; print(dotenv_values(".env").get("MISTRAL_API_KEY") or "")')"
+  export MISTRAL_API_KEY
+fi
+[ -n "$MISTRAL_API_KEY" ] || { echo "MISTRAL_API_KEY absente de l'environnement et du .env"; exit 2; }
 echo "$(date '+%d/%m %H:%M') C: $(df -m /mnt/c | tail -1 | awk '{print $4}') Mo, mémoire disponible $(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo) Mo" >> "$R/garde.txt"
 jouer() {
   flock -n /tmp/clairiere-lourd.lock timeout -s KILL 560 .venv/bin/python -m src.eval.multiversion run \
