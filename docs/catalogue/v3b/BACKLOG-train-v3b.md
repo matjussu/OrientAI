@@ -1,6 +1,7 @@
 # Backlog du train V3b (écoles privées, couche 1, avec la PR B), par gravité
 
-État au 19/11/2026, tête `feat/v3b-couche1-c3`. Le détail de chaque entrée (mesure, sortie, citation) est dans
+État au 19/11/2026, tête `feat/v3b-couche1-c3` ; B590 complété et B592 à B596 ajoutés le 21/11 (ordre 2026-11-21-1155).
+Le détail de chaque entrée (mesure, sortie, citation) est dans
 `docs/couverture/BACKLOG.md` sous le même numéro. « Élevée » : peut faire lire à l'élève un chiffre ou un fait faux, ou
 aveugler un témoin de prod. « Moyenne » : lisibilité, confiance, donnée incomplète. « Basse » : forme. Les numéros B540 à
 B547 sont ceux de Claudette 1 (PR B).
@@ -23,7 +24,11 @@ B547 sont ceux de Claudette 1 (PR B).
 
 | # | Sujet |
 |---|---|
-| B590 | Mots du modèle que rien ne retire : « reconnu par l'État » repris de la question (Q02), tirets longs du modèle (Q04, Q07, Q08, Q09) |
+| B590 | Mots du modèle que rien ne retire : « reconnu par l'État » repris de la question (Q02), tirets longs du modèle (Q04, Q07, Q08, Q09) ; en prod le 20/11 (3e tour des témoins) : un tiret long et « l'école publie son propre rapport d'insertion… », qu'aucune sortie ne porte |
+| B593 | Titre de la fiche = libellé Parcoursup : 130 fiches Parcoursup d'école sur 225 sans « Bachelor » ni « BBA » (lot « fiche d'école sur le site ») |
+| B594 | « (RNCPnnnnn) » dans une phrase lue par l'élève : 379 fiches sur 379 (même lot) |
+| B595 | Section de l'école en bloc de texte dense : 216 fiches sur 379 au-delà de 1 000 caractères (même lot) |
+| B596 | Devenir d'une école sans forme structurée dans `/v2/fiches` (suite propre de B592, moteur : 186 fiches avec devenir, 193 sans) |
 | B591 | Faux voisin du bloc des écoles par l'expansion d'un sigle de diplôme national : « DCG » rend HEC « diplôme en comptabilité et gestion financière » dans le bloc des écoles (suite du 20/11) |
 | B574 | Cases « Internationaux », « Formation continue »… rangées sous « concours propre de l'école » (566 cases, 181 fiches ; l'en-tête du document dit « Admissions sur titres (concours propre) ») : à trancher |
 | B575 | Emploi « tous campus confondus » à côté de places sans campus |
@@ -70,6 +75,8 @@ B547 sont ceux de Claudette 1 (PR B).
 
 ## Traité pendant le train
 
+- B592 (après le train, recette du 20/11) : « Pas encore de chiffres d'insertion » sous le devenir de l'école, 186 fiches ;
+  corrigé côté front, OrientAI_Platform #192 en brouillon, mise en ligne sur go de Matteo.
 - B585 : rendu des fiches d'école déplacé dans `src/v2`, sous l'empreinte (04040c59, témoin d'un caractère).
 - B509, B511, B512, B513, B517, B521, B536 : traités par la couche 1 (C2 à C5) et la PR du front ; à revérifier dans
   `docs/couverture/BACKLOG.md` avant de les clore.
