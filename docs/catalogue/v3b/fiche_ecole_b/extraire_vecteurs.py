@@ -42,6 +42,7 @@ VECTEURS = {
     "univ:e622e70ead2": "Rennes, porte egalite dont une part entre à bac+4 : « Plusieurs voies » (C1 v3)",
     "univ:e264d66baf4": "ISC, deux portes de même nombre à l'entrée : jamais additionnées (C1 v3)",
     "psup:50683": "European track : précision du parcours (C3 v3)",
+    "psup:26443": "ESRA, 28 diplômés et 47 % non détaillés : la part et l'effectif dans la tuile (B2, arbitrage du 21/11 au soir)",
 }
 TYPES = [("Bachelor", r"\bbachelor\b"), ("BBA", r"\bbba\b"), ("Programme grande école", r"programme grande [ée]cole"),
          ("MSc", r"\bmsc\b"), ("MBA", r"\bmba\b"), ("Master", r"\bmaster\b"), ("Diplôme d'ingénieur", r"ing[ée]nieur")]
@@ -207,9 +208,9 @@ def affichage(f: dict, b: dict) -> dict:
         t.append({"valeur": "Devenir mal connu", "libelle": f"{d['parts_pct']['autre']}\u00a0% dans une situation non détaillée"})
     else:
         e, s_, au = d["parts_pct"]["emploi_salarie_fr"], d["parts_pct"]["poursuite_etudes"], d["parts_pct"]["autre"]
-        tete = "étudient en France" if s_ > e else "en emploi salarié en France"
-        reserve = (f", sur {nb(d['suivis'])} diplômés" if d["suivis"] < SEUIL_PETIT else
-                   f", {au}\u00a0% non détaillés" if au >= SEUIL_AUTRE_DIT else "")
+        tete = "poursuivent leurs études en France" if s_ > e else "en emploi salarié en France"
+        reserve = ((f", {au}\u00a0% non détaillés" if au >= SEUIL_AUTRE_DIT else "")
+                   + (f", sur {nb(d['suivis'])} diplômés" if d["suivis"] < SEUIL_PETIT else ""))
         t.append({"valeur": f"{max(e, s_)}\u00a0%", "libelle": tete + reserve})
     etiquette = f"Grade de {r['grade']}" if r["grade"] else (
         ("Visé, sans valeur de master" if n["sortie_bac_plus"] >= 5 else "Visé, sans valeur de licence") if r["vise"] else None)

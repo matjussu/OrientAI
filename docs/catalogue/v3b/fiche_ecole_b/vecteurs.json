@@ -128,7 +128,7 @@
      },
      {
       "valeur": "64 %",
-      "libelle": "étudient en France, 28 % non détaillés"
+      "libelle": "poursuivent leurs études en France, 28 % non détaillés"
      }
     ]
    }
@@ -682,7 +682,7 @@
      },
      {
       "valeur": "81 %",
-      "libelle": "étudient en France, 13 % non détaillés"
+      "libelle": "poursuivent leurs études en France, 13 % non détaillés"
      }
     ]
    }
@@ -1204,7 +1204,7 @@
      },
      {
       "valeur": "75 %",
-      "libelle": "étudient en France, 17 % non détaillés"
+      "libelle": "poursuivent leurs études en France, 17 % non détaillés"
      }
     ]
    }
@@ -1542,7 +1542,7 @@
      },
      {
       "valeur": "49 %",
-      "libelle": "en emploi salarié en France, sur 45 diplômés"
+      "libelle": "en emploi salarié en France, 49 % non détaillés, sur 45 diplômés"
      }
     ]
    }
@@ -1891,7 +1891,7 @@
      },
      {
       "valeur": "58 %",
-      "libelle": "en emploi salarié en France, sur 43 diplômés"
+      "libelle": "en emploi salarié en France, 28 % non détaillés, sur 43 diplômés"
      }
     ]
    }
@@ -2106,6 +2106,140 @@
      {
       "valeur": "Non publié",
       "libelle": "devenir des diplômés"
+     }
+    ]
+   }
+  },
+  {
+   "id": "psup:26443",
+   "pourquoi": "ESRA, 28 diplômés et 47 % non détaillés : la part et l'effectif dans la tuile (B2, arbitrage du 21/11 au soir)",
+   "ecole": {
+    "version": "2",
+    "titre": {
+     "type": null,
+     "type_source": null,
+     "libelle": "Diplôme d'école visé par l'État, ESRA - Paris",
+     "intitule": "Diplôme d'études supérieures du film d'animation",
+     "precision": null
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": null,
+     "rncp": "RNCP41244",
+     "rncp_fin": "31/08/2029"
+    },
+    "niveau": {
+     "entree_bac_plus": 0,
+     "sortie_bac_plus": 3,
+     "duree_ans": 3
+    },
+    "valeur": "Il est contrôlé par l'État, au niveau bac+3, mais il n'a pas la valeur d'une licence. Pour entrer en master à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide.",
+    "valeur_reference": "Code de l'éducation, D. 613-38 à D. 613-45",
+    "prix": {
+     "statut": "total",
+     "total_eur": 27900,
+     "annees": 3,
+     "par_an_eur": 9300,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "suite": null,
+     "gratuit_apprentissage": null
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": false,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "Concours propre",
+       "nombre": 100,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "Internationaux",
+       "nombre": 30,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": true,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": null,
+       "nombre": 20,
+       "debut_programme": 0,
+       "entree_bac_plus": 1,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_3e_annee",
+       "voie": null,
+       "nombre": 20,
+       "debut_programme": 0,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": {
+     "portee": "diplome",
+     "suivis": 28,
+     "parts_pct": {
+      "emploi_salarie_fr": 39,
+      "poursuite_etudes": 14,
+      "autre": 47
+     },
+     "promotion": "2024",
+     "salaire_median_net_eur": null,
+     "salaire_promotion": null
+    }
+   },
+   "places_parcoursup": {
+    "champ": "places",
+    "libelle": "Places",
+    "session": "2025",
+    "valeur": 30,
+    "unite": "places",
+    "source": {
+     "id": "parcoursup_2025",
+     "libelle": "Parcoursup 2025 (MESR)",
+     "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+    }
+   },
+   "etablissement": "ESRA - Paris",
+   "affichage": {
+    "titre": "Diplôme d'école visé par l'État, ESRA - Paris",
+    "sous_titre": "Diplôme d'études supérieures du film d'animation",
+    "etiquette": "Visé, sans valeur de licence",
+    "bandeau": [
+     {
+      "valeur": "Bac+3",
+      "libelle": "en 3 ans, après le bac"
+     },
+     {
+      "valeur": "9 300 €",
+      "libelle": "par an en moyenne"
+     },
+     {
+      "valeur": "30",
+      "libelle": "places sur Parcoursup en 2025"
+     },
+     {
+      "valeur": "39 %",
+      "libelle": "en emploi salarié en France, 47 % non détaillés, sur 28 diplômés"
      }
     ]
    }

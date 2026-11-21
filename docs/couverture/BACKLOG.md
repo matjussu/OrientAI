@@ -983,4 +983,16 @@ Constats corrigés dans la version 2 (B1 à B5, C1 à C11 de Jarvis) : voir le c
 | B647 | TEMA de Reims (psup:26128) « Non publié » alors que la fiche sœur a un devenir | Même RNCP42260 que univ:e00ac5f1a9c (devenir publié) ; clés d'école différentes (AF.32386 contre AF.36207) ; psup:26128 n'a pas de `ecole_devenir_12m` en base (relecture E1 N4) | Moyenne : rattachement InserSup par diplôme et RNCP à la construction, au train du 17/12 ; mesurer combien de fiches sœurs sont dans ce cas |
 | B648 | Libellés bruts du ministère dans les lignes de places | « par Internationaux », « Voie de la diversité », « Post Bac International », « Bac+ 2 International », « AST One Year Intensive Track » (E2 N5) | Basse : table de libellés relue, avec B640 |
 | B649 | Portes réservées comptées comme portes d'entrée | « Formation continue », « Accords de partenariat (5ème année) », « ENS Paris-Saclay », « Institut de l'Engagement » (E1 N1) : depuis la version 3, elles ne sont plus additionnées (« Plusieurs voies ») mais restent des portes | Basse : marquer les portes réservées à la construction |
-| B650 | Places : 56 fiches en « Plusieurs voies », 51 en « Non publié » | Version 3, sur 379 (oracle) : 193 Parcoursup, 79 une porte, 56 plusieurs voies, 51 non publié | À relire avec Matteo : une tuile « Plusieurs voies » est vraie mais peu utile |
+| B660 | Places : 56 fiches en « Plusieurs voies », 51 en « Non publié » | Version 3, sur 379 (oracle) : 193 Parcoursup, 79 une porte, 56 plusieurs voies, 51 non publié | À relire avec Matteo : une tuile « Plusieurs voies » est vraie mais peu utile |
+
+### Fiche d'école, variante B : contrôle ciblé du 21/11 au soir (relecteurs E1 et E2, constats/apres2), sans correction
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B661 | L'autre voie d'entrée d'un programme n'a ni durée ni coût sur la fiche | TBS univ:ea785331ae9 (entrée après un bac+3) : l'entrée après une prépa a sa propre fiche (univ:e3ce794685a, 3 ans, 50 000 €) que la section des places ne cite pas ; même cas à l'ESSEC | Moyenne : renvoyer, dans la section des places, vers la fiche de l'autre entrée |
+| B662 | Arrondi du prix par an à la centaine, demi-centaine vers le haut | IFM univ:e4293d13080 : 24 100 € sur 2 ans font 12 050, affiché 12 100 (règle choisie le 21/11, E1 N3) ; à confirmer avec Matteo plutôt que l'arrondi de la base (12 000) | Basse : à trancher avec B644 |
+| B663 | « sur titres » pour une entrée après le bac | GEM univ:eb39fbd029e : 200 places en 1re année, colonne d'admission sur titres du document ; la définition le dit, le mot reste du jargon pour un lycéen | Basse : avec la table de libellés (B648) |
+| B664 | « selon l'école » retiré de la gratuité dans la tuile | Strasbourg psup:26268 : « par an, gratuit en apprentissage » (la section garde « selon l'école ») | Basse : forme |
+| B665 | Deux « Non publié » empilés | EMLV (E2) : places et devenir non publiés, deux tuiles pleine largeur vides l'une sous l'autre | Basse : une ligne « Places et devenir non publiés » |
+| B666 | Fiches sans Parcoursup sans aucun nombre de places dans le bandeau | 107 fiches : 56 « Plusieurs voies », 51 « Non publié » (oracle, version 3), avec B660 | À relire avec Matteo |
+| B667 | Titre « Bachelor, Ecole management Strasbourg » | Nom de l'établissement tel que la base le porte (ni accent ni « de ») ; psup:26268 | Basse : nom d'usage de l'école, comme `site_nom` pour les universités |

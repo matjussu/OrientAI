@@ -442,7 +442,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, École Émile Cohl**  
 Dessinateur praticien  
 Étiquette : Visé, sans valeur de licence
-Bac+3 (en 3 ans, après le bac) | 9 100 € (par an en moyenne) | 220 (places au concours propre, après le bac) | 63 % (étudient en France, 22 % non détaillés)
+Bac+3 (en 3 ans, après le bac) | 9 100 € (par an en moyenne) | 220 (places au concours propre, après le bac) | 63 % (poursuivent leurs études en France, 22 % non détaillés)
 ```json
 {
  "version": "2",
@@ -532,7 +532,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, Rennes School of Business**  
 Diplôme supérieur en finance internationale  
 Étiquette : Grade de master
-Bac+5 (en 2 ans, après un bac+3) | 14 500 € (par an en moyenne) | Plusieurs voies (d'entrée, voir Places) | 58 % (en emploi salarié en France, sur 43 diplômés)
+Bac+5 (en 2 ans, après un bac+3) | 14 500 € (par an en moyenne) | Plusieurs voies (d'entrée, voir Places) | 58 % (en emploi salarié en France, 28 % non détaillés, sur 43 diplômés)
 ```json
 {
  "version": "2",
@@ -632,7 +632,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, ESSEC Business School**  
 Diplôme en gestion du luxe  
 Étiquette : Grade de master
-Bac+5 (en 2 ans, après un bac+3) | 22 900 € (par an en moyenne) | 40 (places en admission sur dossier, après un bac+3) | Non publié (devenir des diplômés)
+Bac+5 (en 2 ans, après un bac+3) | 22 900 € (par an en moyenne) | 40 (places sur dossier, après un bac+3) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -700,7 +700,7 @@ Phrases d'aujourd'hui :
 **Bachelor, EDC Paris Business School**  
 Bachelor en management  
 Étiquette : Grade de licence
-Bac+3 (en 3 ans, après le bac) | 10 300 € (par an en moyenne) | 20 (places sur Parcoursup en 2025) | 83 % (étudient en France, 11 % non détaillés)
+Bac+3 (en 3 ans, après le bac) | 10 300 € (par an en moyenne) | 20 (places sur Parcoursup en 2025) | 83 % (poursuivent leurs études en France, 11 % non détaillés)
 ```json
 {
  "version": "2",
@@ -959,7 +959,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, ESRA - Paris**  
 Diplôme d'études supérieures du film d'animation  
 Étiquette : Visé, sans valeur de licence
-Bac+3 (en 3 ans, après le bac) | 9 300 € (par an en moyenne) | 30 (places sur Parcoursup en 2025) | 39 % (en emploi salarié en France, sur 28 diplômés)
+Bac+3 (en 3 ans, après le bac) | 9 300 € (par an en moyenne) | 30 (places sur Parcoursup en 2025) | 39 % (en emploi salarié en France, 47 % non détaillés, sur 28 diplômés)
 ```json
 {
  "version": "2",
@@ -1335,7 +1335,7 @@ Phrases d'aujourd'hui :
 **Bachelor, NEOMA Business School - Campus de Reims**  
 Bachelor en sciences du management - diplôme d'études supérieures en développement international et entrepreneuriat  
 Étiquette : Grade de licence
-Bac+4 (en 4 ans, après le bac) | 14 000 € (par an en moyenne) | 110 (places sur Parcoursup en 2025) | 81 % (étudient en France, 13 % non détaillés)
+Bac+4 (en 4 ans, après le bac) | 14 000 € (par an en moyenne) | 110 (places sur Parcoursup en 2025) | 81 % (poursuivent leurs études en France, 13 % non détaillés)
 ```json
 {
  "version": "2",
@@ -1445,7 +1445,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, Rennes School of Business**  
 Diplôme supérieur en logistique et gestion de la chaîne d'approvisionnement  
 Étiquette : Grade de master
-Bac+5 (en 2 ans, après un bac+3) | 14 500 € (par an en moyenne) | Plusieurs voies (d'entrée, voir Places) | 63 % (en emploi salarié en France, sur 27 diplômés)
+Bac+5 (en 2 ans, après un bac+3) | 14 500 € (par an en moyenne) | Plusieurs voies (d'entrée, voir Places) | 63 % (en emploi salarié en France, 26 % non détaillés, sur 27 diplômés)
 ```json
 {
  "version": "2",
@@ -1665,7 +1665,7 @@ Phrases d'aujourd'hui :
 **Bachelor, ICD International Business School - Campus de Paris**  
 Option Event Management, Bachelor en sciences du management - diplôme de responsable du développement commercial et marketing  
 Étiquette : Grade de licence
-Bac+3 (en 3 ans, après le bac) | 9 000 € (par an en moyenne) | 30 (places sur Parcoursup en 2025) | 73 % (étudient en France, 15 % non détaillés)
+Bac+3 (en 3 ans, après le bac) | 9 000 € (par an en moyenne) | 30 (places sur Parcoursup en 2025) | 73 % (poursuivent leurs études en France, 15 % non détaillés)
 ```json
 {
  "version": "2",
@@ -1775,7 +1775,7 @@ Phrases d'aujourd'hui :
 **Bachelor, Ecole management Strasbourg**  
 Bachelor en sciences du management - diplôme d'affaires internationales  
 Étiquette : Grade de licence
-Bac+3 (en 3 ans, après le bac) | 8 500 € (par an en moyenne, gratuit en apprentissage) | 160 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
+Bac+3 (en 3 ans, après le bac) | 8 500 € (par an, gratuit en apprentissage) | 160 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -1883,7 +1883,7 @@ Phrases d'aujourd'hui :
 **Bachelor, Institut Supérieur de Commerce de Paris**  
 Parcours Sport-Etudes (Football), Bachelor en sciences du management - diplôme d'études supérieures en management  
 Étiquette : Grade de licence
-Bac+3 (en 3 ans, après le bac) | 9 500 € (par an en moyenne) | Non publié (places de ce parcours) | 75 % (étudient en France, 17 % non détaillés)
+Bac+3 (en 3 ans, après le bac) | 9 500 € (par an en moyenne) | Non publié (places de ce parcours) | 75 % (poursuivent leurs études en France, 17 % non détaillés)
 ```json
 {
  "version": "2",
@@ -2084,7 +2084,7 @@ Phrases d'aujourd'hui :
 **Bachelor, EDHEC Nice**  
 Bachelor en sciences du management - diplôme supérieur de management international de l'entreprise  
 Étiquette : Grade de licence
-Bac+4 (en 4 ans, après le bac) | 50 000 à 95 600 € (le cursus, selon le parcours) | 20 (places sur Parcoursup en 2025) | 69 % (étudient en France, 22 % non détaillés)
+Bac+4 (en 4 ans, après le bac) | 50 000 à 95 600 € (le cursus, selon le parcours) | 20 (places sur Parcoursup en 2025) | 69 % (poursuivent leurs études en France, 22 % non détaillés)
 ```json
 {
  "version": "2",
@@ -2184,7 +2184,7 @@ Phrases d'aujourd'hui :
 **Bachelor, Ecole Supérieure de Gestion et Finance**  
 Diplôme de finance  
 Étiquette : Visé, sans valeur de licence
-Bac+3 (en 3 ans, après le bac) | 9 600 € (par an en moyenne, gratuit en apprentissage) | 30 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
+Bac+3 (en 3 ans, après le bac) | 9 600 € (par an, gratuit en apprentissage) | 30 (places sur Parcoursup en 2025) | Non publié (devenir des diplômés)
 ```json
 {
  "version": "2",
@@ -2490,7 +2490,7 @@ Phrases d'aujourd'hui :
 **Diplôme d'école visé par l'État, ICN Business School**  
 Diplôme d'études supérieures spécialisées en management par l'innovation  
 Étiquette : Grade de master
-Bac+5 (en 2 ans, après un bac+3) | 12 000 € (par an en moyenne) | 300 (places au concours propre, après un bac+3) | 57 % (en emploi salarié en France, sur 30 diplômés)
+Bac+5 (en 2 ans, après un bac+3) | 12 000 € (par an en moyenne) | 300 (places au concours propre, après un bac+3) | 57 % (en emploi salarié en France, 33 % non détaillés, sur 30 diplômés)
 ```json
 {
  "version": "2",
