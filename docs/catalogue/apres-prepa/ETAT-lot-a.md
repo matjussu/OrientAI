@@ -18,6 +18,9 @@ Ordre 2026-11-21-1235 (Jarvis). Fichier tenu par Claudette 1 pour qu'une session
 - `results/multiversion/2026-11-21_apres_prepa_lot_a/LECTURE.md` : 7 conformes, 5 partiels (erreurs du modèle sur des
   sorties justes), 0 échec ; 0,4192 USD facturés sur 1,50 ; ENTREE_MAX du lot 9 501.
 - Suite locale complète verte sur 5e0053a8 (335 fichiers, 6 691 verts, 0 échec).
+- Retouches après le banc (Q04 à Q07, commit 5236f4c6), C6 `src_v2_sha` **48e853905c25** ; suite complète verte sur
+  701aa07e (335 fichiers, 6 695 verts) ; rejeu de Q04 à Q07 lu (LECTURE.md, section finale) : Q04, Q05, Q07 corrigés,
+  Q06 non (modèle) ; 0,6003 USD facturés au total sur 1,50.
 - Reste : la décision de Jarvis et Matteo sur la mise en prod (code seul, `PROCEDURE-prod-lot-a.md`).
 
 ## Ce qui restait avant le banc, dans l'ordre (fait)

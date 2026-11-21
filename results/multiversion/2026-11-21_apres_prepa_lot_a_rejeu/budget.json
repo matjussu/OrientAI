@@ -1,0 +1,47 @@
+{
+ "plafonds_usd": {
+  "openai": 9.5,
+  "mistral": 0.35
+ },
+ "depense_usd": {
+  "mistral": 0.181118
+ },
+ "max_conversation_usd": {
+  "mistral": 0.076852
+ },
+ "non_mesures": 0,
+ "runs": [
+  {
+   "at": "2026-11-21T20:54:05+01:00",
+   "version": "v2w",
+   "banc": "apres_prepa_lot_a",
+   "banc_sha256": "c1f5da68e6d3ced2e6882db728b0cda60bb026fe6736c72c5afeaa22773e048d",
+   "git_commit": "018a980e4b731e5adfe57775ccbdb7343862c792",
+   "git_dirty": false,
+   "empreinte": {
+    "version": "v2w",
+    "modele": "zai-glm-5-3",
+    "modele_filtre": "mistral-small-2603",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt": "v11",
+    "prompt_fichier_sha": "b76f2e49189e",
+    "src_v2_sha": "48e853905c25",
+    "base_sha_fichier": "6c6761484548",
+    "corpus_sha": "1c66a8112920",
+    "config_index": "page",
+    "seuil_cosinus": 0.82,
+    "base_empreinte": "32ea3ed05ef4"
+   },
+   "tours_joues": 4,
+   "erreurs": 0,
+   "cout_usd": 0.2818,
+   "secondes": 122,
+   "cout_facture_usd": 0.181118,
+   "garde": "facture",
+   "arret": null,
+   "restantes": 0,
+   "fichier": "v2w__apres_prepa_lot_a.jsonl"
+  }
+ ],
+ "estimations": []
+}

@@ -77,3 +77,23 @@ le modèle : à suivre au banc de prod, pas de correctif dans ce lot.
 - 12 questions jouées une fois : une erreur du modèle peut ne pas revenir, ou en cacher une autre.
 - Le cerveau du banc est Mistral (`zai-glm-5-3`), comme pour la couche 1 ; la prod sert le même modèle chez Scaleway.
 - La comparaison de coût avec la couche 1 porte sur des questions différentes.
+
+## Rejeu de Q04 à Q07 après les retouches de l'outil (21/11, soir)
+
+Règle : `results/multiversion/2026-11-21_apres_prepa_lot_a_rejeu/REGLE.md`. Tête `018a980e` (git propre), `src_v2_sha`
+**48e853905c25** (retouches de 5236f4c6, C6), base servie en local, mêmes conditions, une fois. Sorties :
+`../2026-11-21_apres_prepa_lot_a_rejeu/v2w__apres_prepa_lot_a.jsonl`. Verdicts de Claudette 1.
+
+| | Avant (banc éclaireur) | Après (rejeu) | Point visé |
+|---|---|---|---|
+| Q04 TSI | « Banque épreuves CCINP : 33 écoles (dont Arts et Métiers) », faux | Claire lit le détail de 7 regroupements et dit des autres : « Autres regroupements, dont je n'ai pas lu le détail école par école » ; aucune école attribuée à tort. Restent : « donne accès à la quasi-totalité des écoles d'ingénieurs » (sans source) et la réserve d'Ingeni'Up (libellé sans la TSI) toujours omise | **corrigé** |
+| Q05 ECG, BCE | « La prépa ECG prépare aussi aux concours [...] des ENS (D2) et (D1) », faux | plus aucun D1 ni D2 ; « sur les 18 programmes dont le document du ministère publie un nombre » ; « ce n'est pas la liste complète des écoles qui recrutent par la BCE » | **corrigé** |
+| Q06 BCE ou Ecricome | « la BCE fédère 18 écoles » ; jugements de rang | « la BCE [...] réunit 18 écoles, dont les plus réputées ; Ecricome en réunit 5 » : la phrase de l'outil est reprise en bas (« Ces chiffres viennent du document [...] ») mais le chiffre de tête reste lu comme une liste d'écoles ; « banque commune d'épreuves », développement sans source | **non corrigé** (modèle) |
+| Q07 MPSI ou PCSI | « PSI ou MPI, à condition de prendre l'option Sciences de l'ingénieur », faux pour la MPI | « MP sans condition ; PSI seulement si tu prends l'option Sciences de l'ingénieur en 2e période ; MPI sans condition d'option » : juste. Erreur neuve : « La PC est la seule 2e année accessible depuis la PCSI », que la puce suivante contredit (« La PSI est commune aux deux prépas ») | **corrigé**, une erreur neuve du modèle |
+
+Coût du rejeu : **0,1811 USD facturés** (0,2819 estimés), la plus chère 0,077 USD facturés (Q04, 8 appels à `suites`) ;
+plafond 0,35. Coût du lot au total : 0,6003 USD facturés sur 1,50.
+
+Lecture d'ensemble : les deux retouches qui changent ce que l'outil dit (Q05, Q07) ont pris ; celle de Q04, consigne
+dans le libellé à reprendre, a été suivie sur ce tirage (une seule fois : B653). Q06 et l'erreur neuve de Q07 viennent du
+modèle sur une sortie juste : à suivre en prod avec B650 et B651.
