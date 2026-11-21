@@ -957,3 +957,21 @@ sur la base 6c6761484548 (379 fiches d'école) par `docs/catalogue/v3b/fiche_eco
 | B634 | Prix en fourchette rendu « Selon le parcours » | 49 fiches : pas de total ni de prix par an, la phrase de l'Onisep est dans la section Coût | Basse : forme ; garder les bornes en nombres à la construction (avec B630) |
 | B635 | Titre au repli pour 162 fiches | 102 visés sans grade, 58 de grade master, 2 de grade licence : aucun mot de diplôme dans l'intitulé de l'Onisep, le nom ni l'intitulé RNCP | Moyenne : relire un échantillon contre la page de l'école ; jamais un type inventé |
 | B636 | Places du ministère et places Parcoursup : deux chiffres qui ne comptent pas la même chose | 170 fiches où le concours principal du ministère (tout le programme) diffère des places Parcoursup (cette formation) ; ESSEC 620 contre 290, EGC 70 contre 20. Le bandeau prend Parcoursup d'abord, jamais l'addition ; la section le dit | Moyenne : faire relire la phrase de portée par des élèves |
+
+### Fiche d'école, variante B : relecture indépendante du 21/11 (E1, E2), ce qui reste après la version 2
+
+Constats corrigés dans la version 2 (B1 à B5, C1 à C11 de Jarvis) : voir le commit de la version 2 et
+`docs/catalogue/v3b/fiche_ecole_b/CONTRACT.md`. Ce qui suit reste ouvert, avec sa mesure.
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B637 | Salaire d'une promotion à côté de taux d'une autre | « promotion 2024 [...] Salaire net médian : 3 450 € par mois (promotion 2022) » (E2, M2) ; 89 fiches ont un salaire | Basse : dire l'écart d'années ou ne pas les rapprocher |
+| B638 | Sous-titre qui répète le titre | « Programme grande école, PSB » au-dessus de « Diplôme du programme grande école de PSB » (E2, M1) ; 82 fiches typées « Programme grande école » | Basse : sous-titre omis quand il ne dit rien de plus |
+| B639 | Deux diplômes différents, même intitulé | ISC et ESCP : même intitulé mot pour mot, RNCP et grade différents ; parenthèse « (ESCP - CentraleSupélec) » retirée par la règle du titre (E1, M2) | Moyenne : garder une parenthèse qui nomme un partenaire, pas l'école seule |
+| B640 | Libellés bruts du ministère dans la section des places | « AST One Year Intensive Track », « Concours propre AST 1 », « Concours France » (E2, C4) | Basse : table de libellés relue, une fois |
+| B641 | Retour à la ligne de « TB » seul dans la légende des mentions au téléphone | psup:12043, psup:26129, psup:25821 à 390 px (E2, M7) ; bloc existant, pas de la variante B | Basse : forme |
+| B642 | Fond « Écoles de commerce » derrière la fiche Dauphine dans les captures | E2, M8 : effet de la trame du harness (titre « Écoles de commerce » posé pour toutes les fiches) | Interne : harness seulement, à confirmer |
+| B643 | Année de chaque chiffre du bandeau | Parcoursup 2025, ministère et tarif 2026, devenir promotion 2024 : la tuile de places dit son année, les autres non (E1, M5) | Basse : à trancher sur captures |
+| B644 | Par an : le site dit 12 500, Claire « environ 13 000 » | PSB, 62 500 € sur 5 ans : le site calcule à la centaine (relecture E2, C11), la phrase de la base garde l'arrondi D7 | Basse : aligner la phrase de la base au train du 17/12 (avec B630) |
+| B645 | Disposition de la table des places : les parts d'une porte rangées en colonne d'admission sur titres | 133 lignes `egalite_partie` sur 133 sont dans une colonne `ast_*` alors que leur porte est `principale` (mesure du 21/11) ; le rôle le dit, le bloc le transmet | Interne : ranger les parts sous leur porte au train du 17/12 |
+| B646 | Fiches sans tuile de places | 46 fiches sur 379 en version 2 (40 en version 1) : ni Parcoursup, ni porte de l'entrée de la fiche, ou parcours sans places | Basse : la section dit ce qui existe ; à relire |

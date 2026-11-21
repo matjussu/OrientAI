@@ -157,5 +157,86 @@
   "cas": [
    "plusieurs_campus"
   ]
+ },
+ {
+  "graine": 3,
+  "id": "univ:e81fb08057b",
+  "cas": [
+   "repli",
+   "sans_devenir"
+  ]
+ },
+ {
+  "graine": 3,
+  "id": "psup:39082",
+  "cas": [
+   "sans_prix_chiffre",
+   "plusieurs_campus"
+  ]
+ },
+ {
+  "graine": 3,
+  "id": "psup:48969",
+  "cas": [
+   "sans_devenir"
+  ]
+ },
+ {
+  "graine": 3,
+  "id": "univ:e4816c74972",
+  "cas": [
+   "repli",
+   "sans_prix_chiffre",
+   "peu_suivi",
+   "plusieurs_campus"
+  ]
+ },
+ {
+  "graine": 3,
+  "id": "psup_app:48141",
+  "cas": [
+   "sans_devenir",
+   "plusieurs_campus"
+  ]
+ },
+ {
+  "graine": 3,
+  "id": "univ:e8df36cfabf",
+  "cas": [
+   "repli",
+   "plusieurs_campus",
+   "petit_effectif"
+  ]
+ },
+ {
+  "graine": 3,
+  "id": "psup:52144",
+  "cas": [
+   "sans_devenir"
+  ]
+ },
+ {
+  "graine": 3,
+  "id": "univ:e00ac5f1a9c",
+  "cas": [
+   "repli",
+   "plusieurs_campus"
+  ]
+ },
+ {
+  "graine": 3,
+  "id": "psup:26128",
+  "cas": [
+   "repli",
+   "sans_devenir",
+   "plusieurs_campus"
+  ]
+ },
+ {
+  "graine": 3,
+  "id": "psup:18079",
+  "cas": [
+   "sans_devenir"
+  ]
  }
 ]

@@ -1,6 +1,7 @@
 """Fiche d'école, variante B : sorties pour une relecture indépendante de l'affichage (ordre 2026-11-21-1625).
 
-20 fiches, deux graines de 10, tirées dans la base servie de sorte que chaque cas soit couvert : titre au repli, prix sans
+Version 2 (après la relecture E1 et E2 du 21/11) : les 20 fiches des graines 1 et 2, mêmes tirages, plus 10 fiches
+neuves de la graine 3. Fiches tirées dans la base servie de sorte que chaque cas soit couvert : titre au repli, prix sans
 total ni par an, sans devenir, « Peu suivi », plusieurs campus (places de toute l'école ou porte à campus), petit effectif.
 Pour chaque fiche, le dossier montre ce que le site affiche (titre, intitulé, bandeau : oracle du contrat) et le bloc
 `ecole` de la route, à côté des phrases de `selon_ecole` d'aujourd'hui, pour juger l'écart.
@@ -44,7 +45,7 @@ def main() -> None:
     for i in range(0, len(ids), 50):
         fs.update({f["id"]: f for f in fiches.lire(con, ids[i:i + 50], base_sha=sha)["fiches"]})
     pris: list[tuple[int, str, list[str]]] = []
-    for graine in (1, 2):
+    for graine in (1, 2, 3):
         rng = random.Random(graine)
         ordre = sorted(fs)
         rng.shuffle(ordre)
@@ -56,7 +57,7 @@ def main() -> None:
         lot += [i for i in ordre if i not in lot and i not in [p[1] for p in pris]][:10 - len(lot)]
         pris += [(graine, i, [c for c, t in CAS.items() if t(fs[i]["ecole"])]) for i in lot[:10]]
     lignes = [f"# Relecture de l'affichage, fiche d'école variante B\n",
-              f"Base `{sha}`, 20 fiches (graines 1 et 2). Pour chaque fiche : ce que le site affiche en haut (titre, intitulé,"
+              f"Base `{sha}`, 30 fiches (graines 1 et 2 : les 20 de la première relecture ; graine 3 : 10 neuves), version 2. Pour chaque fiche : ce que le site affiche en haut (titre, intitulé,"
               " quatre chiffres), puis le bloc `ecole` en entier, puis les phrases d'aujourd'hui (`selon_ecole`).\n",
               "Question au relecteur : un élève comprend-il d'un coup d'œil quel diplôme c'est, combien il coûte, combien de"
               " places et ce que deviennent les diplômés ? Un chiffre est-il faux, trompeur, ou contredit par la phrase ?\n"]
@@ -64,7 +65,7 @@ def main() -> None:
         f = fs[i]
         a = O.affichage(f, f["ecole"])
         lignes += [f"\n## {i} (graine {graine}) : {', '.join(cas) or 'aucun cas particulier'}\n",
-                   f"**{a['titre']}**  \n{a['sous_titre'] or ''}\n",
+                   f"**{a['titre']}**  \n{a['sous_titre'] or ''}  \nÉtiquette : {a['etiquette'] or 'aucune'}\n",
                    " | ".join(f"{t['valeur']} ({t['libelle']})" for t in a["bandeau"]) + "\n",
                    "```json\n" + json.dumps(f["ecole"], ensure_ascii=False, indent=1) + "\n```\n",
                    "Phrases d'aujourd'hui :\n" + "\n".join(f"- {l}" for l in f["selon_ecole"]["lignes"]) + "\n"]

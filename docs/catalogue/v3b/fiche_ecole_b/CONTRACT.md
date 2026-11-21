@@ -1,4 +1,8 @@
-# Contrat site-moteur : bloc `ecole` de `GET /v2/fiches` (fiche d'école, variante B), version 1
+# Contrat site-moteur : bloc `ecole` de `GET /v2/fiches` (fiche d'école, variante B), version 2
+
+Version 2 (21/11, après la relecture indépendante E1 et E2, constats classés par Jarvis) : précision du parcours, repli
+« Diplôme d'école visé par l'État », référence juridique hors de la phrase, prix structuré, rôle, entrée et caractère
+international de chaque porte. Les règles d'affichage sont celles de `extraire_vecteurs.affichage` (version 2).
 
 Conception : `../CONCEPTION-fiche-ecole-b.md`. Les deux côtés valident les mêmes vecteurs : `vecteurs.json`, écrit par
 `extraire_vecteurs.py` sur la base servie (`_origine.base_sha_fichier`). Le moteur rend, pour chaque vecteur, exactement
@@ -17,25 +21,32 @@ Conception : `../CONCEPTION-fiche-ecole-b.md`. Les deux côtés valident les mê
 
 | Champ | Type | Unité ou valeurs | Absent |
 |---|---|---|---|
-| `version` | chaîne | « 1 » | jamais |
+| `version` | chaîne | « 2 » | jamais |
 | `mode` | chaîne | `reference` : entrée du fichier `src/api/fiche_ecole_ref.json` lue ; `base_seule` : fichier absent, tiré d'une autre base, ou sans entrée pour cette fiche | jamais |
 | `titre.type` | chaîne ou null | Bachelor, BBA, Programme grande école, MSc, MBA, Master, Diplôme d'ingénieur | null : repli |
 | `titre.type_source` | chaîne ou null | onisep, parcoursup, rncp | null avec `type` |
-| `titre.libelle` | chaîne | « type, établissement » ; repli « Diplôme visé par l'État, établissement » | jamais |
+| `titre.libelle` | chaîne | « type, établissement » ; repli « Diplôme d'école visé par l'État, établissement » | jamais |
+| `titre.precision` | chaîne ou null | parcours ou option lu dans le nom Parcoursup (« Parcours Sport-Etudes (Football) ») ; 18 fiches | null |
 | `titre.intitule` | chaîne ou null | intitulé de l'Onisep, sans l'école entre parenthèses, majuscule initiale | null en mode `base_seule` |
 | `reconnaissance.vise` | booléen | visé par l'État ou conférant un grade | jamais |
 | `reconnaissance.grade` | chaîne ou null | licence, master | null : sans grade |
 | `reconnaissance.rncp` | chaîne | « RNCP40810 » ; cité en source, jamais dans une phrase | jamais |
 | `reconnaissance.rncp_fin` | chaîne | « JJ/MM/AAAA », comme la base | null si inconnu |
 | `niveau` | objet ou null : `entree_bac_plus`, `sortie_bac_plus`, `duree_ans`, entiers | bac+N, années | null en mode `base_seule` : la tuile de niveau est absente |
-| `valeur` | chaîne | phrase sans « (RNCPnnnnn) » ni consigne réservée au modèle | jamais |
-| `prix.total_eur` | entier ou null | euros, tout le cursus, tarif publié par l'Onisep | null : fourchette ou total non publié |
-| `prix.par_an_eur` | entier ou null | euros, moyenne annuelle déjà calculée à la construction | null |
-| `prix.texte` | chaîne ou null | phrase de l'Onisep (fourchette, total partiel, apprentissage) | null |
+| `valeur` | chaîne | phrase sans « (RNCPnnnnn) », sans référence juridique, sans consigne réservée au modèle | jamais |
+| `valeur_reference` | chaîne ou null | « Code de l'éducation, D. 613-38 à D. 613-45 », cité en source (140 fiches) | null |
+| `prix.statut` | chaîne | total, partiel (le total ne couvre pas toute la durée : `controles_v3b.couverture`), fourchette, premiere_annee, non_publie ; `texte` en mode `base_seule` | `prix` null si rien |
+| `prix.total_eur`, `prix.annees` | entier ou null | euros ; années couvertes par le total | null |
+| `prix.par_an_eur` | entier ou null | total ÷ années, arrondi à la centaine (partiel : le montant annuel publié) | null |
+| `prix.min_eur`, `prix.max_eur` | entier ou null | bornes d'une fourchette, tout le cursus | null |
+| `prix.premiere_annee_eur` | entier ou null | prix de la 1re année seule | null |
+| `prix.annee_tarif` | chaîne ou null | « 2026 » | null |
+| `prix.gratuit_apprentissage` | chaîne ou null | pour_l_apprenti (fiche d'apprentissage, selon la fiche), en_apprentissage (selon l'école) ; lu dans la base (`cout.gratuit_*`), 20 fiches | null |
+| `prix.texte` | chaîne ou null | phrase de la base (celle de Claire) | null |
 | `places.portee` | chaîne | « programme » : chiffres du ministère pour tout le programme | `places` null si aucune porte |
 | `places.session` | entier | 2026 | |
 | `places.toute_ecole` | booléen | le document ne précise pas le campus | |
-| `places.voies[]` | liste | `colonne` (principale, prepa, ast_1re_annee...), `voie` (libellé du document ou null), `nombre` (entier ou null : non communiqué), `debut_programme` (entier), `campus` (chaîne ou null) | |
+| `places.voies[]` | liste | `colonne` (principale, prepa, ast_1re_annee...), `voie` (libellé du document ou null), `nombre` (entier ou null : non communiqué), `debut_programme`, `entree_bac_plus` (entier : bac+N auquel la porte fait entrer ; ast_Ne : debut + N - 1), `role` (null, egalite, egalite_partie, partie, total), `internationale` (booléen), `campus` (chaîne ou null) | |
 | `devenir.portee` | chaîne | ecole_tous_campus, diplome | `devenir` null : non publié |
 | `devenir.suivis` | entier | diplômés suivis | |
 | `devenir.parts_pct` | objet | `emploi_salarie_fr`, `poursuite_etudes`, `autre` : entiers qui font 100 (plus grand reste, `rendu_v3b.parts_devenir`) | |
@@ -45,14 +56,25 @@ Conception : `../CONCEPTION-fiche-ecole-b.md`. Les deux côtés valident les mê
 ## 3. Portée des places
 
 `ecole.places` dit les places du ministère pour **tout le programme**. Les places de **cette formation** restent dans
-`rubriques.places` (Parcoursup). Le site ne les additionne jamais. Dans le bandeau, Parcoursup passe d'abord. Sinon, le
-site prend la somme des portes `principale` et `prepa` qui ont un nombre, et dit sa portée : « tout le programme », ou
-« campus de X » quand toutes ces portes nomment le même campus.
+`rubriques.places` (Parcoursup). Le site ne les additionne jamais. Dans le bandeau, Parcoursup passe d'abord. Sinon, et
+seulement si la fiche n'est pas un parcours (`titre.precision` null), le site prend les portes **de l'entrée de la
+fiche** (`entree_bac_plus` égal à `niveau.entree_bac_plus`), non internationales, hors parts et totaux d'une autre
+porte, et dit le moment d'entrée (« places au concours en 2026, entrée après un bac+3 »), jamais « tout le programme ».
+Une part qui nomme un campus (`egalite_partie`) s'écrit « dont N à X » sous sa porte ; la table la range dans une colonne
+d'admission sur titres (133 lignes sur 133, mesure du 21/11), le rôle fait foi.
 
 ## 4. Bandeau (site)
 
-Règles écrites dans `extraire_vecteurs.affichage` et à reproduire à l'identique ; le détail est dans la conception,
-section 4. Seuils proposés, que Matteo tranche : `seuils.autre_pct` = 50 et `seuils.petit_effectif` = 50.
+Règles écrites dans `extraire_vecteurs.affichage` (version 2) et à reproduire à l'identique :
+- niveau : « Bac+N », « en D ans, après le bac » ou « après un bac+N » ; étiquette de reconnaissance sous le titre
+  (« Grade de master », « Visé, sans valeur de master ou de licence ») ;
+- prix : selon `prix.statut` (par an en moyenne ; par an, k années sur D publiées ; fourchette du cursus ; 1re année ;
+  « Gratuit, pour l'apprenti » ; « Non publié ») ;
+- places : section 3 ;
+- devenir : la situation la plus fréquente, avec le libellé de la source (« en emploi salarié en France »,
+  « poursuivent leurs études en France »), la part non détaillée dès `seuils.autre_dit_pct` (10), l'effectif sous
+  `seuils.petit_effectif` (50), « toute l'école » si c'est la portée ; au-delà de `seuils.autre_pct` (50, Matteo 15892) :
+  « Devenir mal connu ».
 
 ## 5. Vecteurs
 
@@ -64,7 +86,8 @@ section 4. Seuils proposés, que Matteo tranche : `seuils.autre_pct` = 50 et `se
 | univ:e503246ef39 | ESSEC, programme grande école, fiche `univ:` d'école, sans Parcoursup |
 | psup:26125 | NEOMA Reims, école à plusieurs campus, devenir « tous campus confondus » |
 | univ:ef185526a77 | Clermont School of Business, porte BCE au campus de Clermont (40), Marrakech hors fiche (B597) |
-| univ:ed51e2fcf34 | ESSEC et CentraleSupélec, prix en fourchette, repli du titre, « autre » au-dessus de 50 % |
+| univ:ed51e2fcf34 | ESSEC et CentraleSupélec, prix en fourchette, admission sur dossier, « autre » au-dessus de 50 % |
+| univ:ea785331ae9, psup:51917, univ:eb39fbd029e, psup:26268, univ:e4293d13080, psup_app:48138, psup:12047 | version 2 : porte de l'entrée (TBS), parcours (ISC), prix partiel (GEM), gratuité (EM Strasbourg), autre entre 40 et 50 % (IFM), gratuit pour l'apprenti, 1re année seule |
 
 À l'étape 2, une fiche est ajoutée aux vecteurs si la construction en révèle une qui n'est pas couverte, par exemple une
 porte « non communiqué » (psup:48261).
