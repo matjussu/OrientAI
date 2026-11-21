@@ -87,7 +87,9 @@ def test_voie_litteraire_falsification(monkeypatch):
 def test_chaine_litteraire_sans_contenu_scientifique():
     from src.v2 import prepas as pp
     texte, meta, valeurs = pp.chaine("LITT")
-    assert meta["prepa"] == "LITT" and valeurs == [] and "pas encore relue" in texte
+    # lot A (21/11) : la phrase des voies hors lot est celle de l'élève, générée (`prepas.hors_lot_eleve`), et non plus
+    # « pas encore relue dans ma base »
+    assert meta["prepa"] == "LITT" and valeurs == [] and "pas encore le détail" in texte
     assert not any(x in texte for x in ("étoilées", "MP*", "X-ENS", "Mines-Ponts", "banques"))
 
 
