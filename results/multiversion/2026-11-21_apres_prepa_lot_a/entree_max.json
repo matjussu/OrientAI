@@ -1,0 +1,24 @@
+{
+ "version": "v2w",
+ "mesure": "results/multiversion/2026-11-21_apres_prepa_lot_a/v2w__apres_prepa_lot_a.jsonl",
+ "conversations": 12,
+ "entree_min": 9290,
+ "entree_max_mesuree": 9351,
+ "marge": 150,
+ "entree_max": 9501,
+ "seuil_en_vigueur_couche1": 9441,
+ "par_question": {
+  "APL-H1": 9300,
+  "APL-H2": 9297,
+  "APL-Q01": 9306,
+  "APL-Q02": 9290,
+  "APL-Q03": 9296,
+  "APL-Q04": 9305,
+  "APL-Q05": 9294,
+  "APL-Q06": 9291,
+  "APL-Q07": 9303,
+  "APL-Q08": 9351,
+  "APL-Q09": 9299,
+  "APL-Q10": 9302
+ }
+}

@@ -13,7 +13,14 @@ Ordre 2026-11-21-1235 (Jarvis). Fichier tenu par Claudette 1 pour qu'une session
 - Suite locale complète : 1re passe sur 5bf72d33 rouge au 215e fichier (test périmé, recalé) ; 2e passe lancée le 21/11
   vers 16h20 sur 5e0053a8. Avant elle, les 9 fichiers qui touchent aux prépas, joués seuls : 487 verts.
 
-## Ce qui reste, dans l'ordre
+## Banc éclaireur : joué le 21/11 (18h07 à 18h30), lu
+
+- `results/multiversion/2026-11-21_apres_prepa_lot_a/LECTURE.md` : 7 conformes, 5 partiels (erreurs du modèle sur des
+  sorties justes), 0 échec ; 0,4192 USD facturés sur 1,50 ; ENTREE_MAX du lot 9 501.
+- Suite locale complète verte sur 5e0053a8 (335 fichiers, 6 691 verts, 0 échec).
+- Reste : la décision de Jarvis et Matteo sur la mise en prod (code seul, `PROCEDURE-prod-lot-a.md`).
+
+## Ce qui restait avant le banc, dans l'ordre (fait)
 
 1. Résultat de la suite complète sur 5e0053a8 (journal : scratchpad de la session, `suite_finale2/suite_locale.log`) ;
    ping à Jarvis. Rouge ou coupée : ping, pas de banc.
