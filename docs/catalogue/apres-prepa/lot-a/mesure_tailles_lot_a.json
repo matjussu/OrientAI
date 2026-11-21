@@ -1,0 +1,122 @@
+{
+ "MPSI": {
+  "cas": 143,
+  "fiches": 124,
+  "max_car": 12151,
+  "max_jetons_estimes": 3750,
+  "max_cas": [
+   "concours",
+   "{\"mention\": \"MPSI\", \"concours\": \"Concours POLYTECH\"}"
+  ],
+  "max_fiche": 7594,
+  "erreurs": []
+ },
+ "MP2I": {
+  "cas": 61,
+  "fiches": 42,
+  "max_car": 12036,
+  "max_jetons_estimes": 3715,
+  "max_cas": [
+   "concours",
+   "{\"mention\": \"MP2I\", \"concours\": \"Concours POLYTECH\"}"
+  ],
+  "max_fiche": 7480,
+  "erreurs": []
+ },
+ "PCSI": {
+  "cas": 158,
+  "fiches": 138,
+  "max_car": 10700,
+  "max_jetons_estimes": 3302,
+  "max_cas": [
+   "concours",
+   "{\"mention\": \"PCSI\", \"concours\": \"Concours Commun INP\"}"
+  ],
+  "max_fiche": 5724,
+  "erreurs": []
+ },
+ "PTSI": {
+  "cas": 90,
+  "fiches": 67,
+  "max_car": 9440,
+  "max_jetons_estimes": 2914,
+  "max_cas": [
+   "concours",
+   "{\"mention\": \"PTSI\", \"concours\": \"Concours POLYTECH\"}"
+  ],
+  "max_fiche": 5726,
+  "erreurs": []
+ },
+ "TSI": {
+  "cas": 61,
+  "fiches": 48,
+  "max_car": 4411,
+  "max_jetons_estimes": 1361,
+  "max_cas": [
+   "concours",
+   "{\"mention\": \"TSI\", \"concours\": \"Réseau Polytech\"}"
+  ],
+  "max_fiche": 3475,
+  "erreurs": []
+ },
+ "TPC": {
+  "cas": 9,
+  "fiches": 5,
+  "max_car": 3667,
+  "max_jetons_estimes": 1132,
+  "max_cas": [
+   "concours",
+   "{\"mention\": \"TPC\", \"concours\": \"CESI\"}"
+  ],
+  "max_fiche": 2998,
+  "erreurs": []
+ },
+ "BCPST": {
+  "cas": 66,
+  "fiches": 55,
+  "max_car": 3592,
+  "max_jetons_estimes": 1109,
+  "max_cas": [
+   "concours",
+   "{\"mention\": \"BCPST\", \"concours\": \"Concours POLYTECH BCPST\"}"
+  ],
+  "max_fiche": 3224,
+  "erreurs": []
+ },
+ "TB": {
+  "cas": 15,
+  "fiches": 8,
+  "max_car": 3058,
+  "max_jetons_estimes": 944,
+  "max_cas": [
+   "concours",
+   "{\"mention\": \"TB\", \"concours\": \"CPGE TB AGRO\"}"
+  ],
+  "max_fiche": 2986,
+  "erreurs": []
+ },
+ "ECG": {
+  "cas": 273,
+  "fiches": 270,
+  "max_car": 3808,
+  "max_jetons_estimes": 1175,
+  "max_cas": [
+   "fiche",
+   "{\"id\": \"psup:32434\"}"
+  ],
+  "max_fiche": 3808,
+  "erreurs": []
+ },
+ "ECT": {
+  "cas": 51,
+  "fiches": 48,
+  "max_car": 3758,
+  "max_jetons_estimes": 1160,
+  "max_cas": [
+   "fiche",
+   "{\"id\": \"psup:7953\"}"
+  ],
+  "max_fiche": 3758,
+  "erreurs": []
+ }
+}

@@ -95,6 +95,9 @@ SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", 
              "prepa_eco_ignoree", "prepa_voie_non_scientifique_ignoree", "prepa_litteraire_ignoree", "sigle_metiers_ignore",
              "prepa_generique_partout",   # M10d (relecture de la prod) : src/v2/prepas.py
              "prepa_eco_phrase_avant",    # R7 (contre-relecture de la PR A, 18/11) : src/v2/prepas.py
+             # Lot A après prépa (ordre 2026-11-21-1235) : src/v2/prepas.py, tests/test_prepas_lot_a.py
+             "prepa_voies_lot_a_ignorees", "prepa_hors_lot_liste_figee", "prepa_places_sommees",
+             "prepa_commerce_par_nom", "prepa_commerce_partout", "prepa_ect_part_inventee",
              "metiers_r8_avant",          # R8 (contre-relecture de la PR A, 18/11) : src/v2/metiers.py
              "metiers_entete_sans_type",  # contrôle ciblé de la PR A (18/11) : src/v2/metiers.py
              "diplomes_au_pluriel", "dcg_mention_ignoree", "perimetre_fige", "perimetre_sans_droit",

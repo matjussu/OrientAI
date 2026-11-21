@@ -65,6 +65,77 @@
      "4-1 et 18"
     ],
     "option": "Elle détermine l'accès des étudiants en classe de seconde année, l'option sciences industrielles conduisant en classe de mathématiques et physique (MP) ou de physique et sciences de l'ingénieur (PSI), et l'option de sciences informatiques en classe de mathématiques, physique, informatique (MPI)."
+   },
+   "PCSI": {
+    "deuxiemes_annees": [
+     "PC",
+     "PSI"
+    ],
+    "phrase": "La classe de physique, chimie et sciences de l'ingénieur (PCSI) conduit en seconde année, dans les conditions fixées aux articles 5 et 18 ci-dessous, à la classe de physique et chimie (PC) ou à la classe de physique et sciences de l'ingénieur (PSI) ;",
+    "article": "2",
+    "conditions_articles": [
+     "5 et 18"
+    ],
+    "option": "Elle détermine l'accès des étudiants respectivement en classe de seconde année de physique et chimie (PC) ou en classe de seconde année de physique et sciences de l'ingénieur (PSI)."
+   },
+   "PTSI": {
+    "deuxiemes_annees": [
+     "PT",
+     "PSI"
+    ],
+    "phrase": "La classe de physique, technologie et sciences de l'ingénieur (PTSI) conduit en seconde année à la classe de physique et technologie (PT) ou, dans les conditions fixées aux articles 4 et 18 ci-dessous, à la classe de physique et sciences de l'ingénieur (PSI).",
+    "article": "2",
+    "conditions_articles": [
+     "4 et 18"
+    ],
+    "option": "En deuxième période, les classes de première année de mathématique, physique et sciences de l'ingénieur (MPSI) et de physique, technologie et sciences de l'ingénieur (PTSI) comportent chacune une option Sciences de l'ingénieur sous la forme d'un module optionnel spécifique, requis des étudiants souhaitant accéder en classe de seconde année de physique et sciences de l'ingénieur (PSI)."
+   },
+   "TSI": {
+    "deuxiemes_annees": [
+     "TSI"
+    ],
+    "phrase": "Les classes de technologie et sciences industrielles (TSI) et de technologie, physique et chimie (TPC) sont destinées à accueillir les titulaires d'un baccalauréat technologique.",
+    "article": "10 et 11",
+    "conditions_articles": [],
+    "complement": {
+     "phrase": "Les horaires hebdomadaires des classes de première et seconde années mentionnées à l'article 10 ci-dessus sont fixés respectivement aux annexes II et III du présent arrêté.",
+     "source": "arrete_1995",
+     "article": "11"
+    }
+   },
+   "TPC": {
+    "deuxiemes_annees": [
+     "TPC"
+    ],
+    "phrase": "Les classes de technologie et sciences industrielles (TSI) et de technologie, physique et chimie (TPC) sont destinées à accueillir les titulaires d'un baccalauréat technologique.",
+    "article": "10 et 11",
+    "conditions_articles": [],
+    "complement": {
+     "phrase": "Les horaires hebdomadaires des classes de première et seconde années mentionnées à l'article 10 ci-dessus sont fixés respectivement aux annexes II et III du présent arrêté.",
+     "source": "arrete_1995",
+     "article": "11"
+    }
+   },
+   "BCPST": {
+    "deuxiemes_annees": [
+     "BCPST"
+    ],
+    "phrase": "L'horaire hebdomadaire des classes de première et seconde années de biologie, chimie, physique et sciences de la terre (BCPST) est fixé à l'annexe IV du présent arrêté.",
+    "article": "12",
+    "conditions_articles": []
+   },
+   "TB": {
+    "deuxiemes_annees": [
+     "TB"
+    ],
+    "phrase": "Les classes de technologie et biologie (TB) sont destinées à accueillir les titulaires d'un baccalauréat technologique.",
+    "article": "15",
+    "conditions_articles": [],
+    "complement": {
+     "phrase": "9 voies en seconde année : MP, MPI, PC, PSI, PT, BCPST, TSI, TPC et TB",
+     "source": "esr_cpge",
+     "article": null
+    }
    }
   },
   "etoile": {
@@ -75,7 +146,8 @@
  "ministere": {
   "troisieme_annee": "Le cursus de deux ans, ou trois en cas de redoublement de la seconde année, n’est pas diplômant, mais, dans la mesure où il s’inscrit dans le schéma européen des études fondé sur les trois grades de licence, master et doctorat, et où il donne lieu à l’attribution de 60 crédits européens pour la première année d’études et de 120 pour le parcours complet de formation, il autorise, en cas d’échec aux concours, une poursuite d’études à l’université.",
   "banques_filiere": "Les concours de la filière scientifique s’organisent en 8 grands concours communs ou banques d’épreuves : banques X-ENS et inter-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque filière PT, banque agro-véto, G2E.",
-  "prepare_aux": "La filière scientifique prépare aux concours des quatre écoles normales supérieures, des écoles d’ingénieurs, des écoles vétérinaires et des écoles militaires."
+  "prepare_aux": "La filière scientifique prépare aux concours des quatre écoles normales supérieures, des écoles d’ingénieurs, des écoles vétérinaires et des écoles militaires.",
+  "commerce_prepare_aux": "La filière économique et commerciale prépare aux concours des écoles supérieures de commerce et de management (groupes BCE et Ecricome), ainsi que des écoles normales supérieures de Paris-Saclay (concours Économie et gestion, dit D2) et de Rennes (concours Droit – économie, dit D1)."
  },
  "lycees": {
   "annee": "2025-2026",
@@ -86,6 +158,15 @@
     "etablissement": "Lycée Jeanne D'Albret",
     "sur_place": [
      "MP",
+     "PSI"
+    ]
+   },
+   "psup:10022": {
+    "voie": "PCSI",
+    "uai": "0782132U",
+    "etablissement": "Lycée Jeanne D'Albret",
+    "sur_place": [
+     "PC",
      "PSI"
     ]
    },
@@ -109,6 +190,34 @@
      "PSI*"
     ]
    },
+   "psup:10044": {
+    "voie": "PCSI",
+    "uai": "0782562L",
+    "etablissement": "Lycée Hoche",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:10045": {
+    "voie": "BCPST",
+    "uai": "0782562L",
+    "etablissement": "Lycée Hoche",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:10050": {
+    "voie": "PTSI",
+    "uai": "0782565P",
+    "etablissement": "Lycée Jules Ferry",
+    "sur_place": [
+     "PSI",
+     "PT",
+     "PT*"
+    ]
+   },
    "psup:10072": {
     "voie": "MPSI",
     "uai": "0783053V",
@@ -117,6 +226,40 @@
      "MP",
      "MP*",
      "PSI*"
+    ]
+   },
+   "psup:10073": {
+    "voie": "PCSI",
+    "uai": "0783053V",
+    "etablissement": "Lycée Sainte Geneviève",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:10074": {
+    "voie": "BCPST",
+    "uai": "0783053V",
+    "etablissement": "Lycée Sainte Geneviève",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:10089": {
+    "voie": "ECT",
+    "uai": "0783351U",
+    "etablissement": "Lycée Notre Dame du Grandchamp",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:10130": {
+    "voie": "ECT",
+    "uai": "0791062A",
+    "etablissement": "Lycée de la Venise Verte",
+    "sur_place": [
+     "ECT"
     ]
    },
    "psup:10150": {
@@ -128,6 +271,57 @@
      "MP*",
      "MPI",
      "MPI*",
+     "PSI"
+    ]
+   },
+   "psup:10151": {
+    "voie": "PCSI",
+    "uai": "0800009A",
+    "etablissement": "Lycée Louis Thuillier",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:10152": {
+    "voie": "TSI",
+    "uai": "0800009A",
+    "etablissement": "Lycée Louis Thuillier",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:10153": {
+    "voie": "BCPST",
+    "uai": "0800009A",
+    "etablissement": "Lycée Louis Thuillier",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:10155": {
+    "voie": "ECT",
+    "uai": "0800009A",
+    "etablissement": "Lycée Louis Thuillier",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:10257": {
+    "voie": "TSI",
+    "uai": "0810004P",
+    "etablissement": "Lycée Louis Rascol",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:10267": {
+    "voie": "PCSI",
+    "uai": "0810006S",
+    "etablissement": "Lycée Laperouse",
+    "sur_place": [
+     "PC",
      "PSI"
     ]
    },
@@ -146,6 +340,48 @@
     "sur_place": [
      "MP",
      "PSI*"
+    ]
+   },
+   "psup:10343": {
+    "voie": "PCSI",
+    "uai": "0830053G",
+    "etablissement": "Lycée Dumont d'Urville",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:10402": {
+    "voie": "PTSI",
+    "uai": "0831616F",
+    "etablissement": "Lycée Rouvière",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:10403": {
+    "voie": "TSI",
+    "uai": "0831616F",
+    "etablissement": "Lycée Rouvière",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:10410": {
+    "voie": "PCSI",
+    "uai": "0840003X",
+    "etablissement": "Lycée Frédéric Mistral",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:10436": {
+    "voie": "PCSI",
+    "uai": "0840072X",
+    "etablissement": "Lycée St Joseph",
+    "sur_place": [
+     "PC"
     ]
    },
    "psup:10491": {
@@ -168,6 +404,23 @@
      "PSI*"
     ]
    },
+   "psup:10585": {
+    "voie": "PCSI",
+    "uai": "0860035W",
+    "etablissement": "Lycée Camille Guérin",
+    "sur_place": [
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:10586": {
+    "voie": "BCPST",
+    "uai": "0860035W",
+    "etablissement": "Lycée Camille Guérin",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
    "psup:10660": {
     "voie": "MPSI",
     "uai": "0870015U",
@@ -178,12 +431,54 @@
      "PSI"
     ]
    },
+   "psup:10661": {
+    "voie": "PCSI",
+    "uai": "0870015U",
+    "etablissement": "Lycée Gay-Lussac",
+    "sur_place": [
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:10675": {
+    "voie": "PTSI",
+    "uai": "0870056N",
+    "etablissement": "Lycée Turgot",
+    "sur_place": [
+     "PT"
+    ]
+   },
    "psup:10731": {
     "voie": "MPSI",
     "uai": "0880020U",
     "etablissement": "Lycée Claude Gellee",
     "sur_place": [
      "MP"
+    ]
+   },
+   "psup:10770": {
+    "voie": "PCSI",
+    "uai": "0890003V",
+    "etablissement": "Lycée Jacques Amyot",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:10808": {
+    "voie": "PTSI",
+    "uai": "0900004R",
+    "etablissement": "Lycée Raoul Follereau",
+    "sur_place": [
+     "PSI",
+     "PT"
+    ]
+   },
+   "psup:10839": {
+    "voie": "TSI",
+    "uai": "0910620E",
+    "etablissement": "Lycée Robert Doisneau",
+    "sur_place": [
+     "TSI"
     ]
    },
    "psup:10859": {
@@ -195,12 +490,45 @@
      "PSI"
     ]
    },
+   "psup:10860": {
+    "voie": "PCSI",
+    "uai": "0910626L",
+    "etablissement": "Lycée Blaise Pascal",
+    "sur_place": [
+     "PC*",
+     "PSI"
+    ]
+   },
    "psup:10861": {
     "voie": "MPSI",
     "uai": "0910627M",
     "etablissement": "Lycée Jean Baptiste Corot",
     "sur_place": [
      "MP"
+    ]
+   },
+   "psup:10862": {
+    "voie": "PCSI",
+    "uai": "0910627M",
+    "etablissement": "Lycée Jean Baptiste Corot",
+    "sur_place": [
+     "PC*"
+    ]
+   },
+   "psup:10872": {
+    "voie": "PTSI",
+    "uai": "0910727W",
+    "etablissement": "Lycée Parc de Vilgenis",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:10874": {
+    "voie": "ECT",
+    "uai": "0910727W",
+    "etablissement": "Lycée Parc de Vilgenis",
+    "sur_place": [
+     "ECT"
     ]
    },
    "psup:10926": {
@@ -210,6 +538,38 @@
     "sur_place": [
      "MP",
      "PSI"
+    ]
+   },
+   "psup:10927": {
+    "voie": "PCSI",
+    "uai": "0911251R",
+    "etablissement": "Lycée du Parc des Loges",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:10931": {
+    "voie": "PCSI",
+    "uai": "0911492C",
+    "etablissement": "Lycée de l'Essouriau",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:10981": {
+    "voie": "BCPST",
+    "uai": "0920134W",
+    "etablissement": "Lycée Jacques Prevert",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:10991": {
+    "voie": "PTSI",
+    "uai": "0920136Y",
+    "etablissement": "Lycée Newton-Enrea",
+    "sur_place": [
+     "PT"
     ]
    },
    "psup:11004": {
@@ -222,6 +582,16 @@
      "PSI"
     ]
    },
+   "psup:11005": {
+    "voie": "PCSI",
+    "uai": "0920142E",
+    "etablissement": "Lycée Louis Pasteur",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI"
+    ]
+   },
    "psup:11012": {
     "voie": "MPSI",
     "uai": "0920145H",
@@ -229,6 +599,24 @@
     "sur_place": [
      "MP",
      "PSI*"
+    ]
+   },
+   "psup:11013": {
+    "voie": "PCSI",
+    "uai": "0920145H",
+    "etablissement": "Lycée Lakanal",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:11014": {
+    "voie": "BCPST",
+    "uai": "0920145H",
+    "etablissement": "Lycée Lakanal",
+    "sur_place": [
+     "BCPST"
     ]
    },
    "psup:11022": {
@@ -240,6 +628,31 @@
      "PSI"
     ]
    },
+   "psup:11023": {
+    "voie": "PCSI",
+    "uai": "0920149M",
+    "etablissement": "Lycée Michelet",
+    "sur_place": [
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:11025": {
+    "voie": "ECT",
+    "uai": "0920149M",
+    "etablissement": "Lycée Michelet",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:11028": {
+    "voie": "TSI",
+    "uai": "0920799U",
+    "etablissement": "Lycée Richelieu",
+    "sur_place": [
+     "TSI"
+    ]
+   },
    "psup:11048": {
     "voie": "MPSI",
     "uai": "0920904H",
@@ -249,12 +662,59 @@
      "PSI"
     ]
    },
+   "psup:11049": {
+    "voie": "PCSI",
+    "uai": "0920904H",
+    "etablissement": "Lycée Sainte Marie",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:11052": {
+    "voie": "PTSI",
+    "uai": "0920928J",
+    "etablissement": "Lycée La Salle Passy Buzenval",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:11161": {
+    "voie": "PTSI",
+    "uai": "0930117X",
+    "etablissement": "Lycée Le Corbusier",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:11162": {
+    "voie": "TSI",
+    "uai": "0930117X",
+    "etablissement": "Lycée Le Corbusier",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:11177": {
+    "voie": "PCSI",
+    "uai": "0930121B",
+    "etablissement": "Lycée Jean Jaurès",
+    "sur_place": []
+   },
    "psup:11189": {
     "voie": "MPSI",
     "uai": "0930125F",
     "etablissement": "Lycée Paul Eluard",
     "sur_place": [
      "MP",
+     "PSI"
+    ]
+   },
+   "psup:11190": {
+    "voie": "PCSI",
+    "uai": "0930125F",
+    "etablissement": "Lycée Paul Eluard",
+    "sur_place": [
      "PSI"
     ]
    },
@@ -268,6 +728,47 @@
      "PSI"
     ]
    },
+   "psup:11201": {
+    "voie": "PCSI",
+    "uai": "0930830X",
+    "etablissement": "Lycée Albert Schweitzer",
+    "sur_place": [
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:11202": {
+    "voie": "BCPST",
+    "uai": "0930830X",
+    "etablissement": "Lycée Albert Schweitzer",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:11363": {
+    "voie": "PTSI",
+    "uai": "0940580V",
+    "etablissement": "Lycée polyvalent de Cachan",
+    "sur_place": [
+     "PT*"
+    ]
+   },
+   "psup:11364": {
+    "voie": "TSI",
+    "uai": "0940580V",
+    "etablissement": "Lycée polyvalent de Cachan",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:11369": {
+    "voie": "PTSI",
+    "uai": "0940113M",
+    "etablissement": "Lycée Langevin-Wallon",
+    "sur_place": [
+     "PT"
+    ]
+   },
    "psup:11391": {
     "voie": "MPSI",
     "uai": "0940120V",
@@ -279,6 +780,57 @@
      "PSI*"
     ]
    },
+   "psup:11392": {
+    "voie": "PCSI",
+    "uai": "0940120V",
+    "etablissement": "Lycée Marcelin Berthelot",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:11393": {
+    "voie": "BCPST",
+    "uai": "0940120V",
+    "etablissement": "Lycée Marcelin Berthelot",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:11398": {
+    "voie": "PCSI",
+    "uai": "0940121W",
+    "etablissement": "Lycée D'Arsonval",
+    "sur_place": [
+     "PSI*"
+    ]
+   },
+   "psup:11399": {
+    "voie": "TPC",
+    "uai": "0940121W",
+    "etablissement": "Lycée D'Arsonval",
+    "sur_place": [
+     "TPC"
+    ]
+   },
+   "psup:11519": {
+    "voie": "ECT",
+    "uai": "0941347D",
+    "etablissement": "Lycée Pablo Picasso",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:11554": {
+    "voie": "PCSI",
+    "uai": "0950641F",
+    "etablissement": "Lycée Jean Jaures",
+    "sur_place": [
+     "PSI"
+    ]
+   },
    "psup:11561": {
     "voie": "MPSI",
     "uai": "0952196W",
@@ -287,12 +839,73 @@
      "MP"
     ]
    },
+   "psup:11562": {
+    "voie": "PCSI",
+    "uai": "0952196W",
+    "etablissement": "LYCEE POLYVALENT GUSTAVE MONOD",
+    "sur_place": [
+     "PC"
+    ]
+   },
    "psup:11574": {
     "voie": "MPSI",
     "uai": "0950649P",
     "etablissement": "Lycée Camille Pissarro",
     "sur_place": [
      "MP"
+    ]
+   },
+   "psup:11595": {
+    "voie": "TSI",
+    "uai": "0951104J",
+    "etablissement": "Lycée Jean Perrin",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:11603": {
+    "voie": "ECT",
+    "uai": "0951399E",
+    "etablissement": "Lycée Alfred Kastler",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:11671": {
+    "voie": "PCSI",
+    "uai": "0290007A",
+    "etablissement": "Lycée La Pérouse - Kerichen",
+    "sur_place": [
+     "PC",
+     "PC*"
+    ]
+   },
+   "psup:11672": {
+    "voie": "PCSI",
+    "uai": "0350710G",
+    "etablissement": "Lycée Francois René De Chateaubriand",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:11674": {
+    "voie": "ECT",
+    "uai": "0770930T",
+    "etablissement": "Lycée Henri Moissan",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:11678": {
+    "voie": "PTSI",
+    "uai": "6200002H",
+    "etablissement": "Lycée Laetitia Bonaparte",
+    "sur_place": [
+     "PSI",
+     "PT"
     ]
    },
    "psup:11733": {
@@ -304,12 +917,86 @@
      "PSI"
     ]
    },
+   "psup:11734": {
+    "voie": "PCSI",
+    "uai": "9710003B",
+    "etablissement": "Lycée Baimbridge",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:11735": {
+    "voie": "BCPST",
+    "uai": "9710003B",
+    "etablissement": "Lycée Baimbridge",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:11736": {
+    "voie": "ECT",
+    "uai": "9710003B",
+    "etablissement": "Lycée Baimbridge",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:11759": {
+    "voie": "PTSI",
+    "uai": "9711032V",
+    "etablissement": "Lycée Charles Coeffin",
+    "sur_place": [
+     "PT"
+    ]
+   },
    "psup:11783": {
     "voie": "MPSI",
     "uai": "9720003W",
     "etablissement": "Lycée Bellevue",
     "sur_place": [
      "MP",
+     "PSI"
+    ]
+   },
+   "psup:11784": {
+    "voie": "PCSI",
+    "uai": "9720003W",
+    "etablissement": "Lycée Bellevue",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:11795": {
+    "voie": "TSI",
+    "uai": "9720004X",
+    "etablissement": "Lycée Joseph Gaillard",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:11806": {
+    "voie": "ECT",
+    "uai": "9720350Y",
+    "etablissement": "Lycée Frantz Fanon",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:11832": {
+    "voie": "BCPST",
+    "uai": "9720825P",
+    "etablissement": "Lycée Paulette NARDAL (Ex Centre Sud)",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:11859": {
+    "voie": "PCSI",
+    "uai": "9730196A",
+    "etablissement": "Lycée Leon-Gontran Damas",
+    "sur_place": [
      "PSI"
     ]
    },
@@ -323,12 +1010,135 @@
      "PSI*"
     ]
    },
+   "psup:11880": {
+    "voie": "PCSI",
+    "uai": "9740001H",
+    "etablissement": "Lycée Leconte de Lisle",
+    "sur_place": [
+     "PC",
+     "PSI*"
+    ]
+   },
+   "psup:11885": {
+    "voie": "BCPST",
+    "uai": "9740002J",
+    "etablissement": "Lycée Roland Garros",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:11901": {
+    "voie": "PTSI",
+    "uai": "9740054R",
+    "etablissement": "Lycée Lislet Geoffroy",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:11939": {
+    "voie": "ECT",
+    "uai": "9741046U",
+    "etablissement": "Lycée Marguerite Jauzelon",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:13180": {
+    "voie": "BCPST",
+    "uai": "0870016V",
+    "etablissement": "Lycée Leonard Limosin",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:13188": {
+    "voie": "PTSI",
+    "uai": "0783053V",
+    "etablissement": "Lycée Sainte Geneviève",
+    "sur_place": [
+     "PSI*",
+     "PT"
+    ]
+   },
    "psup:13218": {
     "voie": "MPSI",
     "uai": "9741255W",
     "etablissement": "Lycée Catholique St Charles",
     "sur_place": [
      "MP"
+    ]
+   },
+   "psup:13312": {
+    "voie": "TSI",
+    "uai": "0754025T",
+    "etablissement": "Lycée Saint-Nicolas",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:14480": {
+    "voie": "PTSI",
+    "uai": "0860037Y",
+    "etablissement": "Lycée Nelson Mandela",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:14482": {
+    "voie": "TSI",
+    "uai": "9740471U",
+    "etablissement": "Lycée Jean Claude Fruteau",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:14486": {
+    "voie": "TSI",
+    "uai": "0782565P",
+    "etablissement": "Lycée Jules Ferry",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:14543": {
+    "voie": "TSI",
+    "uai": "0300080Z",
+    "etablissement": "Lycée Emmanuel d'Alzon",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:15990": {
+    "voie": "ECT",
+    "uai": "9840386X",
+    "etablissement": "Lycée de Papara",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:15991": {
+    "voie": "TSI",
+    "uai": "0671509B",
+    "etablissement": "Lycée des métiers CFA Heinrich-Nessel",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:15992": {
+    "voie": "PTSI",
+    "uai": "0820021C",
+    "etablissement": "Lycée Antoine Bourdelle",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:17638": {
+    "voie": "PCSI",
+    "uai": "0900004R",
+    "etablissement": "Lycée Raoul Follereau",
+    "sur_place": [
+     "PC",
+     "PSI"
     ]
    },
    "psup:17639": {
@@ -339,12 +1149,52 @@
      "MP"
     ]
    },
+   "psup:17641": {
+    "voie": "ECT",
+    "uai": "0791062A",
+    "etablissement": "Lycée de la Venise Verte",
+    "sur_place": [
+     "ECT"
+    ]
+   },
    "psup:17642": {
     "voie": "MPSI",
     "uai": "0120022J",
     "etablissement": "Lycée Ferdinand Foch",
     "sur_place": [
      "MP"
+    ]
+   },
+   "psup:18673": {
+    "voie": "TSI",
+    "uai": "0300080Z",
+    "etablissement": "Lycée Emmanuel d'Alzon",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:18981": {
+    "voie": "PTSI",
+    "uai": "9840482B",
+    "etablissement": "Lycée du Diadème - Te tara o mai'ao",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:19594": {
+    "voie": "PCSI",
+    "uai": "9740002J",
+    "etablissement": "Lycée Roland Garros",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:19596": {
+    "voie": "TPC",
+    "uai": "0330135T",
+    "etablissement": "Lycée Alfred Kastler",
+    "sur_place": [
+     "TPC"
     ]
    },
    "psup:2000": {
@@ -354,6 +1204,63 @@
     "sur_place": [
      "MP",
      "PSI"
+    ]
+   },
+   "psup:2001": {
+    "voie": "PCSI",
+    "uai": "0010013J",
+    "etablissement": "Lycée Lalande",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:20093": {
+    "voie": "TSI",
+    "uai": "0340076Y",
+    "etablissement": "Lycée Irene et Frederic Joliot Curie",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:20373": {
+    "voie": "TSI",
+    "uai": "0450051L",
+    "etablissement": "Lycée BENJAMIN FRANKLIN",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:20377": {
+    "voie": "TSI",
+    "uai": "0730016W",
+    "etablissement": "Lycée Monge",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:2058": {
+    "voie": "PCSI",
+    "uai": "0020049T",
+    "etablissement": "Lycée Pierre de La Ramee",
+    "sur_place": [
+     "PC"
+    ]
+   },
+   "psup:2113": {
+    "voie": "PTSI",
+    "uai": "0030026M",
+    "etablissement": "Lycée Paul Constans",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:2194": {
+    "voie": "TSI",
+    "uai": "0060014H",
+    "etablissement": "Lycée Jules Ferry",
+    "sur_place": [
+     "TSI"
     ]
    },
    "psup:2206": {
@@ -366,12 +1273,64 @@
      "PSI"
     ]
    },
+   "psup:2207": {
+    "voie": "PCSI",
+    "uai": "0060030A",
+    "etablissement": "Lycée Masséna",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:2208": {
+    "voie": "BCPST",
+    "uai": "0060030A",
+    "etablissement": "Lycée Masséna",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:2221": {
+    "voie": "ECT",
+    "uai": "0060033D",
+    "etablissement": "Lycée Honoré d'Estienne d'Orves (Beau-Site)",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:2228": {
+    "voie": "PCSI",
+    "uai": "0060075Z",
+    "etablissement": "Lycée Les Eucalyptus",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:2229": {
+    "voie": "PTSI",
+    "uai": "0060075Z",
+    "etablissement": "Lycée Les Eucalyptus",
+    "sur_place": [
+     "PSI",
+     "PT",
+     "PT*"
+    ]
+   },
    "psup:2237": {
     "voie": "MPSI",
     "uai": "0060673Z",
     "etablissement": "Lycée Stanislas",
     "sur_place": [
      "MP",
+     "PSI"
+    ]
+   },
+   "psup:2238": {
+    "voie": "PCSI",
+    "uai": "0060673Z",
+    "etablissement": "Lycée Stanislas",
+    "sur_place": [
      "PSI"
     ]
    },
@@ -386,6 +1345,23 @@
      "PSI*"
     ]
    },
+   "psup:2315": {
+    "voie": "PCSI",
+    "uai": "0061642C",
+    "etablissement": "Lycée International de Valbonne",
+    "sur_place": [
+     "PC",
+     "PSI*"
+    ]
+   },
+   "psup:2340": {
+    "voie": "PCSI",
+    "uai": "0071126L",
+    "etablissement": "Institut Supérieur Saint-Denis",
+    "sur_place": [
+     "PSI"
+    ]
+   },
    "psup:2405": {
     "voie": "MPSI",
     "uai": "0100022V",
@@ -393,6 +1369,23 @@
     "sur_place": [
      "MP",
      "PSI"
+    ]
+   },
+   "psup:2406": {
+    "voie": "PCSI",
+    "uai": "0100022V",
+    "etablissement": "Lycée Chrestien de Troyes",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:2414": {
+    "voie": "TSI",
+    "uai": "0100025Y",
+    "etablissement": "Lycée Les Lombards",
+    "sur_place": [
+     "TSI"
     ]
    },
    "psup:25067": {
@@ -412,6 +1405,25 @@
      "PSI"
     ]
    },
+   "psup:2528": {
+    "voie": "PCSI",
+    "uai": "0130002G",
+    "etablissement": "Lycée Paul Cezanne",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:2532": {
+    "voie": "PTSI",
+    "uai": "0130003H",
+    "etablissement": "Lycée Vauvenargues",
+    "sur_place": [
+     "PT",
+     "PT*"
+    ]
+   },
    "psup:2546": {
     "voie": "MPSI",
     "uai": "0130040Y",
@@ -422,6 +1434,74 @@
      "MPI",
      "MPI*",
      "PSI*"
+    ]
+   },
+   "psup:2547": {
+    "voie": "PCSI",
+    "uai": "0130040Y",
+    "etablissement": "Lycée Thiers",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:2548": {
+    "voie": "BCPST",
+    "uai": "0130040Y",
+    "etablissement": "Lycée Thiers",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:2580": {
+    "voie": "TB",
+    "uai": "0130051K",
+    "etablissement": "Lycée Marie Curie",
+    "sur_place": [
+     "TB"
+    ]
+   },
+   "psup:2594": {
+    "voie": "PCSI",
+    "uai": "0130053M",
+    "etablissement": "Lycée Jean Perrin",
+    "sur_place": [
+     "PSI*"
+    ]
+   },
+   "psup:2595": {
+    "voie": "PTSI",
+    "uai": "0130053M",
+    "etablissement": "Lycée Jean Perrin",
+    "sur_place": [
+     "PSI*",
+     "PT",
+     "PT*"
+    ]
+   },
+   "psup:2596": {
+    "voie": "ECT",
+    "uai": "0130053M",
+    "etablissement": "Lycée Jean Perrin",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:2611": {
+    "voie": "ECT",
+    "uai": "0130053M",
+    "etablissement": "Lycée Jean Perrin",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:2618": {
+    "voie": "PCSI",
+    "uai": "0130160D",
+    "etablissement": "Lycée de L'Emperi",
+    "sur_place": [
+     "PC"
     ]
    },
    "psup:2628": {
@@ -442,6 +1522,31 @@
      "PSI"
     ]
    },
+   "psup:2654": {
+    "voie": "PCSI",
+    "uai": "0131596P",
+    "etablissement": "Lycée Militaire d'Aix-en-Provence",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:2663": {
+    "voie": "ECT",
+    "uai": "0131684K",
+    "etablissement": "Lycée Jeanne Perrimond",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:2775": {
+    "voie": "TSI",
+    "uai": "0132733A",
+    "etablissement": "Lycée Antonin Artaud",
+    "sur_place": [
+     "TSI"
+    ]
+   },
    "psup:2817": {
     "voie": "MPSI",
     "uai": "0140013N",
@@ -449,6 +1554,48 @@
     "sur_place": [
      "MP",
      "MP*"
+    ]
+   },
+   "psup:2818": {
+    "voie": "BCPST",
+    "uai": "0140013N",
+    "etablissement": "Lycée Malherbe",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:2910": {
+    "voie": "ECT",
+    "uai": "0141796B",
+    "etablissement": "Lycée Salvador Allende",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:2918": {
+    "voie": "PCSI",
+    "uai": "0142059M",
+    "etablissement": "Lycée Victor Hugo",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:2923": {
+    "voie": "PTSI",
+    "uai": "0142133T",
+    "etablissement": "Lycée Dumont d'Urville Laplace",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:29417": {
+    "voie": "PTSI",
+    "uai": "9760127J",
+    "etablissement": "Lycée Younoussa Bamana",
+    "sur_place": [
+     "PT"
     ]
    },
    "psup:30164": {
@@ -468,12 +1615,1964 @@
      "PSI"
     ]
    },
+   "psup:3026": {
+    "voie": "PCSI",
+    "uai": "0170028N",
+    "etablissement": "Lycée Jean Dautet",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:3029": {
+    "voie": "TSI",
+    "uai": "0170029P",
+    "etablissement": "LPO Léonce Vieljeux",
+    "sur_place": [
+     "TSI"
+    ]
+   },
    "psup:3089": {
     "voie": "MPSI",
     "uai": "0180005H",
     "etablissement": "Lycée Alain-Fournier",
     "sur_place": [
      "MP"
+    ]
+   },
+   "psup:31267": {
+    "voie": "ECG",
+    "uai": "0050006E",
+    "etablissement": "Lycée Dominique Villars",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31268": {
+    "voie": "ECG",
+    "uai": "0783351U",
+    "etablissement": "Lycée Notre Dame du Grandchamp",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31269": {
+    "voie": "ECG",
+    "uai": "0130002G",
+    "etablissement": "Lycée Paul Cezanne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31270": {
+    "voie": "ECG",
+    "uai": "0130040Y",
+    "etablissement": "Lycée Thiers",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31272": {
+    "voie": "ECG",
+    "uai": "0130048G",
+    "etablissement": "Lycée Saint Exupery",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31273": {
+    "voie": "ECG",
+    "uai": "0131319N",
+    "etablissement": "Lycée Nativite (La)",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31274": {
+    "voie": "ECG",
+    "uai": "0132828D",
+    "etablissement": "Lycée CADENELLE",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31275": {
+    "voie": "ECG",
+    "uai": "0131341M",
+    "etablissement": "Lycée Notre Dame De Sion",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31276": {
+    "voie": "ECG",
+    "uai": "0800009A",
+    "etablissement": "Lycée Louis Thuillier",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31278": {
+    "voie": "ECG",
+    "uai": "0600040T",
+    "etablissement": "Lycée Jean Calvin",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31279": {
+    "voie": "ECG",
+    "uai": "0900003P",
+    "etablissement": "Lycée Gustave Courbet",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31280": {
+    "voie": "ECG",
+    "uai": "0250010A",
+    "etablissement": "Lycée Louis Pergaud",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31281": {
+    "voie": "ECG",
+    "uai": "0330021U",
+    "etablissement": "Lycée Montaigne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31282": {
+    "voie": "ECG",
+    "uai": "0640010N",
+    "etablissement": "Lycée René Cassin Bayonne-Biarritz",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31283": {
+    "voie": "ECG",
+    "uai": "0640055M",
+    "etablissement": "Lycée Louis Barthou",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31284": {
+    "voie": "ECG",
+    "uai": "0331503E",
+    "etablissement": "Lycée Sainte Marie Grand Lebrun",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31285": {
+    "voie": "ECG",
+    "uai": "0630018C",
+    "etablissement": "Lycée Blaise Pascal",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31287": {
+    "voie": "ECG",
+    "uai": "0631075B",
+    "etablissement": "Institution Saint Alyre",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31288": {
+    "voie": "ECG",
+    "uai": "0772737G",
+    "etablissement": "Lycée Internat d'Excellence de Sourdun",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31289": {
+    "voie": "ECG",
+    "uai": "0930830X",
+    "etablissement": "Lycée Albert Schweitzer",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31290": {
+    "voie": "ECG",
+    "uai": "0770930T",
+    "etablissement": "Lycée Henri Moissan",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31291": {
+    "voie": "ECG",
+    "uai": "0770933W",
+    "etablissement": "Lycée Jacques Amyot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31292": {
+    "voie": "ECG",
+    "uai": "0770926N",
+    "etablissement": "Lycée Francois Couperin",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31293": {
+    "voie": "ECG",
+    "uai": "0930123D",
+    "etablissement": "Lycée Olympe De Gouges",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31294": {
+    "voie": "ECG",
+    "uai": "0940124Z",
+    "etablissement": "Lycée Hector Berlioz",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31295": {
+    "voie": "ECG",
+    "uai": "0940120V",
+    "etablissement": "Lycée Marcelin Berthelot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31296": {
+    "voie": "ECG",
+    "uai": "0940878U",
+    "etablissement": "Lycée Teilhard De Chardin",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31297": {
+    "voie": "ECG",
+    "uai": "0210015C",
+    "etablissement": "Lycée Carnot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31299": {
+    "voie": "ECG",
+    "uai": "0380027Y",
+    "etablissement": "Lycée Champollion",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31300": {
+    "voie": "ECG",
+    "uai": "0740003B",
+    "etablissement": "Lycée Berthollet",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31303": {
+    "voie": "ECG",
+    "uai": "9710003B",
+    "etablissement": "Lycée Baimbridge",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31304": {
+    "voie": "ECG",
+    "uai": "9710002A",
+    "etablissement": "LGT Gerville Reache",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31305": {
+    "voie": "ECG",
+    "uai": "0590258K",
+    "etablissement": "Lycée Gaston Berger",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31307": {
+    "voie": "ECG",
+    "uai": "0590071G",
+    "etablissement": "Lycée Jean Bart",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31308": {
+    "voie": "ECG",
+    "uai": "0590119J",
+    "etablissement": "Lycée Faidherbe",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31309": {
+    "voie": "ECG",
+    "uai": "0592940A",
+    "etablissement": "Lycée Saint-Jean",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:3131": {
+    "voie": "TSI",
+    "uai": "0190010H",
+    "etablissement": "Lycée Georges Cabanis",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:31310": {
+    "voie": "ECG",
+    "uai": "0593114P",
+    "etablissement": "Lycée Saint-Paul",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31311": {
+    "voie": "ECG",
+    "uai": "0870015U",
+    "etablissement": "Lycée Gay-Lussac",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31313": {
+    "voie": "ECG",
+    "uai": "0690023A",
+    "etablissement": "Lycée Ampère",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31314": {
+    "voie": "ECG",
+    "uai": "0690026D",
+    "etablissement": "Lycée du Parc",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31315": {
+    "voie": "ECG",
+    "uai": "0690028F",
+    "etablissement": "Lycée De Saint Just",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31316": {
+    "voie": "ECG",
+    "uai": "0420041S",
+    "etablissement": "Lycée Claude Fauriel",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31317": {
+    "voie": "ECG",
+    "uai": "0010014K",
+    "etablissement": "Lycée Edgar Quinet",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31318": {
+    "voie": "ECG",
+    "uai": "0690519P",
+    "etablissement": "Lycée Notre Dame Des Minimes",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31319": {
+    "voie": "ECG",
+    "uai": "0690521S",
+    "etablissement": "Lycée Sainte - Marie Lyon",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31320": {
+    "voie": "ECG",
+    "uai": "0690564N",
+    "etablissement": "Institution des Chartreux",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31322": {
+    "voie": "ECG",
+    "uai": "9720003W",
+    "etablissement": "Lycée Bellevue",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31323": {
+    "voie": "ECG",
+    "uai": "9760182U",
+    "etablissement": "Lycée de Sada",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31324": {
+    "voie": "ECG",
+    "uai": "0340038G",
+    "etablissement": "Lycée Joffre",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31325": {
+    "voie": "ECG",
+    "uai": "0300021K",
+    "etablissement": "Lycée Alphonse DAUDET",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31327": {
+    "voie": "ECG",
+    "uai": "0340881Y",
+    "etablissement": "Lycée Notre Dame De La Merci",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31328": {
+    "voie": "ECG",
+    "uai": "0660059F",
+    "etablissement": "Lycée Notre-Dame De Bon Secours",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31329": {
+    "voie": "ECG",
+    "uai": "0540038Y",
+    "etablissement": "Lycée Henri Poincaré",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31330": {
+    "voie": "ECG",
+    "uai": "0572757M",
+    "etablissement": "Lycée Georges De La Tour",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31331": {
+    "voie": "ECG",
+    "uai": "0570054Z",
+    "etablissement": "Lycée Fabert",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31333": {
+    "voie": "ECG",
+    "uai": "0440021J",
+    "etablissement": "Lycée général Clemenceau",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31334": {
+    "voie": "ECG",
+    "uai": "0442765S",
+    "etablissement": "Lycée polyvalent Nelson Mandela",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31335": {
+    "voie": "ECG",
+    "uai": "0491966W",
+    "etablissement": "Lycée général et technologique Henri Bergson",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31336": {
+    "voie": "ECG",
+    "uai": "0490002L",
+    "etablissement": "Lycée général et technologique Joachim Du Bellay",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31337": {
+    "voie": "ECG",
+    "uai": "0720033V",
+    "etablissement": "Lycée Polyvalent Gabriel Touchard - Washington",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31338": {
+    "voie": "ECG",
+    "uai": "0442699V",
+    "etablissement": "Lycée général privé Externat Chavagnes",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31339": {
+    "voie": "ECG",
+    "uai": "0440161L",
+    "etablissement": "Lycée St Joseph du Loquidy",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31341": {
+    "voie": "ECG",
+    "uai": "0721684P",
+    "etablissement": "Lycée Polyvalent Saint-Charles Sainte-Croix",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31342": {
+    "voie": "ECG",
+    "uai": "0060030A",
+    "etablissement": "Lycée Masséna",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31343": {
+    "voie": "ECG",
+    "uai": "0061642C",
+    "etablissement": "Lycée International de Valbonne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31345": {
+    "voie": "ECG",
+    "uai": "0060673Z",
+    "etablissement": "Lycée Stanislas",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31346": {
+    "voie": "ECG",
+    "uai": "0142107P",
+    "etablissement": "Lycée Charles-De-Gaulle",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31347": {
+    "voie": "ECG",
+    "uai": "0140013N",
+    "etablissement": "Lycée Malherbe",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31348": {
+    "voie": "ECG",
+    "uai": "0500065Z",
+    "etablissement": "Lycée Le Verrier",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31349": {
+    "voie": "ECG",
+    "uai": "0141161L",
+    "etablissement": "Lycée Jeanne D'Arc",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31350": {
+    "voie": "ECG",
+    "uai": "0760096S",
+    "etablissement": "Lycée Gustave Flaubert",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31351": {
+    "voie": "ECG",
+    "uai": "0760090K",
+    "etablissement": "Lycée Pierre Corneille",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31353": {
+    "voie": "ECG",
+    "uai": "0761710W",
+    "etablissement": "Lycée Saint-Joseph",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31355": {
+    "voie": "ECG",
+    "uai": "0370035M",
+    "etablissement": "Lycée Descartes",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31356": {
+    "voie": "ECG",
+    "uai": "0450049J",
+    "etablissement": "Lycée Pothier",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31357": {
+    "voie": "ECG",
+    "uai": "0450782F",
+    "etablissement": "Lycée Voltaire",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31358": {
+    "voie": "ECG",
+    "uai": "0750654D",
+    "etablissement": "Lycée Henri IV",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31359": {
+    "voie": "ECG",
+    "uai": "0750655E",
+    "etablissement": "Lycée Louis Le Grand",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31360": {
+    "voie": "ECG",
+    "uai": "0750683K",
+    "etablissement": "Lycée Claude Monet",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31361": {
+    "voie": "ECG",
+    "uai": "0750656F",
+    "etablissement": "Lycée Lavoisier",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31362": {
+    "voie": "ECG",
+    "uai": "0750657G",
+    "etablissement": "Lycée Montaigne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31363": {
+    "voie": "ECG",
+    "uai": "0750663N",
+    "etablissement": "Lycée Chaptal",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31364": {
+    "voie": "ECG",
+    "uai": "0750707L",
+    "etablissement": "Ecole Nationale De Commerce",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31368": {
+    "voie": "ECG",
+    "uai": "0750698B",
+    "etablissement": "Lycée Claude Bernard",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31369": {
+    "voie": "ECG",
+    "uai": "0750699C",
+    "etablissement": "Lycée Janson De Sailly",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31370": {
+    "voie": "ECG",
+    "uai": "0750704H",
+    "etablissement": "Lycée Carnot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31371": {
+    "voie": "ECG",
+    "uai": "0750714U",
+    "etablissement": "Lycée Hélène Boucher",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31372": {
+    "voie": "ECG",
+    "uai": "0753840S",
+    "etablissement": "Lycée Stanislas",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31373": {
+    "voie": "ECG",
+    "uai": "0753897D",
+    "etablissement": "Lycée Saint Michel de Picpus",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31374": {
+    "voie": "ECG",
+    "uai": "0753947H",
+    "etablissement": "Lycée Saint Jean de Passy",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31375": {
+    "voie": "ECG",
+    "uai": "0753933T",
+    "etablissement": "Lycée Saint-Louis De Gonzague",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31377": {
+    "voie": "ECG",
+    "uai": "0860038Z",
+    "etablissement": "Lycée Aliénor d' Aquitaine",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31378": {
+    "voie": "ECG",
+    "uai": "9840002E",
+    "etablissement": "Lycée Paul Gauguin",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31380": {
+    "voie": "ECG",
+    "uai": "0510031G",
+    "etablissement": "Lycée CLEMENCEAU",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31381": {
+    "voie": "ECG",
+    "uai": "0100023W",
+    "etablissement": "Lycée Marie De Champagne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31382": {
+    "voie": "ECG",
+    "uai": "0220056S",
+    "etablissement": "Lycée Francois Rabelais",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31383": {
+    "voie": "ECG",
+    "uai": "0290007A",
+    "etablissement": "Lycée La Pérouse - Kerichen",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31384": {
+    "voie": "ECG",
+    "uai": "0350710G",
+    "etablissement": "Lycée Francois René De Chateaubriand",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31385": {
+    "voie": "ECG",
+    "uai": "0560025Y",
+    "etablissement": "Lycée Dupuy De Lôme",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31386": {
+    "voie": "ECG",
+    "uai": "0350776D",
+    "etablissement": "Lycée St Vincent-Providence",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31389": {
+    "voie": "ECG",
+    "uai": "0670080Y",
+    "etablissement": "Lycée Kléber",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31392": {
+    "voie": "ECG",
+    "uai": "0310036W",
+    "etablissement": "Lycée Pierre De Fermat",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31393": {
+    "voie": "ECG",
+    "uai": "0310047H",
+    "etablissement": "Lycée Ozenne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31395": {
+    "voie": "ECG",
+    "uai": "0650025Z",
+    "etablissement": "Lycée Théophile Gautier",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31396": {
+    "voie": "ECG",
+    "uai": "0810005R",
+    "etablissement": "Lycée BELLEVUE",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31397": {
+    "voie": "ECG",
+    "uai": "0782562L",
+    "etablissement": "Lycée Hoche",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31398": {
+    "voie": "ECG",
+    "uai": "0920801W",
+    "etablissement": "Lycée Alexandre Dumas",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31399": {
+    "voie": "ECG",
+    "uai": "0951399E",
+    "etablissement": "Lycée Alfred Kastler",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31400": {
+    "voie": "ECG",
+    "uai": "0782539L",
+    "etablissement": "Lycée Saint Exupéry",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31401": {
+    "voie": "ECG",
+    "uai": "0910627M",
+    "etablissement": "Lycée Jean Baptiste Corot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31402": {
+    "voie": "ECG",
+    "uai": "0920143F",
+    "etablissement": "Lycée de La Folie Saint-James",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31403": {
+    "voie": "ECG",
+    "uai": "0950650R",
+    "etablissement": "Lycée Jean-Jacques Rousseau",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31405": {
+    "voie": "ECG",
+    "uai": "0920145H",
+    "etablissement": "Lycée Lakanal",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31406": {
+    "voie": "ECG",
+    "uai": "0920130S",
+    "etablissement": "Lycée Descartes",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31407": {
+    "voie": "ECG",
+    "uai": "0782563M",
+    "etablissement": "Lycée La Bruyère",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31408": {
+    "voie": "ECG",
+    "uai": "0782132U",
+    "etablissement": "Lycée Jeanne D'Albret",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31409": {
+    "voie": "ECG",
+    "uai": "0921365J",
+    "etablissement": "Lycée Madeleine Daniélou",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31410": {
+    "voie": "ECG",
+    "uai": "0920919Z",
+    "etablissement": "Lycée Notre Dame de Ste Croix",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31455": {
+    "voie": "ECG",
+    "uai": "0690023A",
+    "etablissement": "Lycée Ampère",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31456": {
+    "voie": "ECG",
+    "uai": "0592940A",
+    "etablissement": "Lycée Saint-Jean",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31457": {
+    "voie": "ECG",
+    "uai": "0750704H",
+    "etablissement": "Lycée Carnot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31458": {
+    "voie": "ECG",
+    "uai": "0782562L",
+    "etablissement": "Lycée Hoche",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31459": {
+    "voie": "ECG",
+    "uai": "0380027Y",
+    "etablissement": "Lycée Champollion",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:3146": {
+    "voie": "PCSI",
+    "uai": "0190032G",
+    "etablissement": "Lycée Edmond Perrier",
+    "sur_place": [
+     "PC"
+    ]
+   },
+   "psup:31460": {
+    "voie": "ECG",
+    "uai": "0740003B",
+    "etablissement": "Lycée Berthollet",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31461": {
+    "voie": "ECG",
+    "uai": "0260035X",
+    "etablissement": "Lycée CAMILLE VERNET",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31462": {
+    "voie": "ECG",
+    "uai": "0383208F",
+    "etablissement": "Lycée PHILIPPINE DUCHESNE ITEC BOISFLEURY",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31463": {
+    "voie": "ECG",
+    "uai": "0593114P",
+    "etablissement": "Lycée Saint-Paul",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31464": {
+    "voie": "ECG",
+    "uai": "0290007A",
+    "etablissement": "Lycée La Pérouse - Kerichen",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31465": {
+    "voie": "ECG",
+    "uai": "0750654D",
+    "etablissement": "Lycée Henri IV",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31466": {
+    "voie": "ECG",
+    "uai": "0753897D",
+    "etablissement": "Lycée Saint Michel de Picpus",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31467": {
+    "voie": "ECG",
+    "uai": "0510031G",
+    "etablissement": "Lycée CLEMENCEAU",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31468": {
+    "voie": "ECG",
+    "uai": "0680032R",
+    "etablissement": "Lycée Michel De Montaigne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31469": {
+    "voie": "ECG",
+    "uai": "0920919Z",
+    "etablissement": "Lycée Notre Dame de Ste Croix",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31470": {
+    "voie": "ECG",
+    "uai": "0630018C",
+    "etablissement": "Lycée Blaise Pascal",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31471": {
+    "voie": "ECG",
+    "uai": "0350710G",
+    "etablissement": "Lycée Francois René De Chateaubriand",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31472": {
+    "voie": "ECG",
+    "uai": "0920801W",
+    "etablissement": "Lycée Alexandre Dumas",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31473": {
+    "voie": "ECG",
+    "uai": "0331503E",
+    "etablissement": "Lycée Sainte Marie Grand Lebrun",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31474": {
+    "voie": "ECG",
+    "uai": "0590258K",
+    "etablissement": "Lycée Gaston Berger",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31475": {
+    "voie": "ECG",
+    "uai": "0690028F",
+    "etablissement": "Lycée De Saint Just",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31476": {
+    "voie": "ECG",
+    "uai": "0420041S",
+    "etablissement": "Lycée Claude Fauriel",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31477": {
+    "voie": "ECG",
+    "uai": "0690521S",
+    "etablissement": "Lycée Sainte - Marie Lyon",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31478": {
+    "voie": "ECG",
+    "uai": "0690564N",
+    "etablissement": "Institution des Chartreux",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31479": {
+    "voie": "ECG",
+    "uai": "0350776D",
+    "etablissement": "Lycée St Vincent-Providence",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31480": {
+    "voie": "ECG",
+    "uai": "0310047H",
+    "etablissement": "Lycée Ozenne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31481": {
+    "voie": "ECG",
+    "uai": "0951399E",
+    "etablissement": "Lycée Alfred Kastler",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31482": {
+    "voie": "ECG",
+    "uai": "0330021U",
+    "etablissement": "Lycée Montaigne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31483": {
+    "voie": "ECG",
+    "uai": "0940120V",
+    "etablissement": "Lycée Marcelin Berthelot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31484": {
+    "voie": "ECG",
+    "uai": "0210015C",
+    "etablissement": "Lycée Carnot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31485": {
+    "voie": "ECG",
+    "uai": "0690519P",
+    "etablissement": "Lycée Notre Dame Des Minimes",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31486": {
+    "voie": "ECG",
+    "uai": "0540038Y",
+    "etablissement": "Lycée Henri Poincaré",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31487": {
+    "voie": "ECG",
+    "uai": "0830053G",
+    "etablissement": "Lycée Dumont d'Urville",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31488": {
+    "voie": "ECG",
+    "uai": "0750657G",
+    "etablissement": "Lycée Montaigne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31489": {
+    "voie": "ECG",
+    "uai": "0670080Y",
+    "etablissement": "Lycée Kléber",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31490": {
+    "voie": "ECG",
+    "uai": "9741046U",
+    "etablissement": "Lycée Marguerite Jauzelon",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31491": {
+    "voie": "ECG",
+    "uai": "0783351U",
+    "etablissement": "Lycée Notre Dame du Grandchamp",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31571": {
+    "voie": "ECG",
+    "uai": "0690023A",
+    "etablissement": "Lycée Ampère",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31572": {
+    "voie": "ECG",
+    "uai": "0592940A",
+    "etablissement": "Lycée Saint-Jean",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31573": {
+    "voie": "ECG",
+    "uai": "0750704H",
+    "etablissement": "Lycée Carnot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31574": {
+    "voie": "ECG",
+    "uai": "0782562L",
+    "etablissement": "Lycée Hoche",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31575": {
+    "voie": "ECG",
+    "uai": "0380027Y",
+    "etablissement": "Lycée Champollion",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31576": {
+    "voie": "ECG",
+    "uai": "0740003B",
+    "etablissement": "Lycée Berthollet",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31579": {
+    "voie": "ECG",
+    "uai": "0593114P",
+    "etablissement": "Lycée Saint-Paul",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31580": {
+    "voie": "ECG",
+    "uai": "0290007A",
+    "etablissement": "Lycée La Pérouse - Kerichen",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31581": {
+    "voie": "ECG",
+    "uai": "0750654D",
+    "etablissement": "Lycée Henri IV",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31582": {
+    "voie": "ECG",
+    "uai": "0753897D",
+    "etablissement": "Lycée Saint Michel de Picpus",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31583": {
+    "voie": "ECG",
+    "uai": "0510031G",
+    "etablissement": "Lycée CLEMENCEAU",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31585": {
+    "voie": "ECG",
+    "uai": "0920919Z",
+    "etablissement": "Lycée Notre Dame de Ste Croix",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31586": {
+    "voie": "ECG",
+    "uai": "0630018C",
+    "etablissement": "Lycée Blaise Pascal",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31587": {
+    "voie": "ECG",
+    "uai": "0350710G",
+    "etablissement": "Lycée Francois René De Chateaubriand",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31588": {
+    "voie": "ECG",
+    "uai": "0920801W",
+    "etablissement": "Lycée Alexandre Dumas",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31589": {
+    "voie": "ECG",
+    "uai": "0331503E",
+    "etablissement": "Lycée Sainte Marie Grand Lebrun",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31590": {
+    "voie": "ECG",
+    "uai": "0590258K",
+    "etablissement": "Lycée Gaston Berger",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31591": {
+    "voie": "ECG",
+    "uai": "0690028F",
+    "etablissement": "Lycée De Saint Just",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31592": {
+    "voie": "ECG",
+    "uai": "0420041S",
+    "etablissement": "Lycée Claude Fauriel",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31593": {
+    "voie": "ECG",
+    "uai": "0690521S",
+    "etablissement": "Lycée Sainte - Marie Lyon",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31594": {
+    "voie": "ECG",
+    "uai": "0690564N",
+    "etablissement": "Institution des Chartreux",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31595": {
+    "voie": "ECG",
+    "uai": "0350776D",
+    "etablissement": "Lycée St Vincent-Providence",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31596": {
+    "voie": "ECG",
+    "uai": "0310047H",
+    "etablissement": "Lycée Ozenne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31597": {
+    "voie": "ECG",
+    "uai": "0951399E",
+    "etablissement": "Lycée Alfred Kastler",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31598": {
+    "voie": "ECG",
+    "uai": "0330021U",
+    "etablissement": "Lycée Montaigne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31599": {
+    "voie": "ECG",
+    "uai": "0940120V",
+    "etablissement": "Lycée Marcelin Berthelot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31600": {
+    "voie": "ECG",
+    "uai": "0210015C",
+    "etablissement": "Lycée Carnot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31601": {
+    "voie": "ECG",
+    "uai": "0690519P",
+    "etablissement": "Lycée Notre Dame Des Minimes",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31602": {
+    "voie": "ECG",
+    "uai": "0540038Y",
+    "etablissement": "Lycée Henri Poincaré",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31604": {
+    "voie": "ECG",
+    "uai": "0750657G",
+    "etablissement": "Lycée Montaigne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31605": {
+    "voie": "ECG",
+    "uai": "0670080Y",
+    "etablissement": "Lycée Kléber",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31606": {
+    "voie": "ECG",
+    "uai": "9741046U",
+    "etablissement": "Lycée Marguerite Jauzelon",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31607": {
+    "voie": "ECG",
+    "uai": "0783351U",
+    "etablissement": "Lycée Notre Dame du Grandchamp",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31608": {
+    "voie": "ECG",
+    "uai": "0690023A",
+    "etablissement": "Lycée Ampère",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31609": {
+    "voie": "ECG",
+    "uai": "0592940A",
+    "etablissement": "Lycée Saint-Jean",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31610": {
+    "voie": "ECG",
+    "uai": "0750704H",
+    "etablissement": "Lycée Carnot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31611": {
+    "voie": "ECG",
+    "uai": "0782562L",
+    "etablissement": "Lycée Hoche",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31612": {
+    "voie": "ECG",
+    "uai": "0380027Y",
+    "etablissement": "Lycée Champollion",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31613": {
+    "voie": "ECG",
+    "uai": "0740003B",
+    "etablissement": "Lycée Berthollet",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31614": {
+    "voie": "ECG",
+    "uai": "0260035X",
+    "etablissement": "Lycée CAMILLE VERNET",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31615": {
+    "voie": "ECG",
+    "uai": "0383208F",
+    "etablissement": "Lycée PHILIPPINE DUCHESNE ITEC BOISFLEURY",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31616": {
+    "voie": "ECG",
+    "uai": "0593114P",
+    "etablissement": "Lycée Saint-Paul",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31617": {
+    "voie": "ECG",
+    "uai": "0290007A",
+    "etablissement": "Lycée La Pérouse - Kerichen",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31618": {
+    "voie": "ECG",
+    "uai": "0750654D",
+    "etablissement": "Lycée Henri IV",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31619": {
+    "voie": "ECG",
+    "uai": "0753897D",
+    "etablissement": "Lycée Saint Michel de Picpus",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31620": {
+    "voie": "ECG",
+    "uai": "0510031G",
+    "etablissement": "Lycée CLEMENCEAU",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31621": {
+    "voie": "ECG",
+    "uai": "0680032R",
+    "etablissement": "Lycée Michel De Montaigne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31622": {
+    "voie": "ECG",
+    "uai": "0920919Z",
+    "etablissement": "Lycée Notre Dame de Ste Croix",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31623": {
+    "voie": "ECG",
+    "uai": "0630018C",
+    "etablissement": "Lycée Blaise Pascal",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31624": {
+    "voie": "ECG",
+    "uai": "0350710G",
+    "etablissement": "Lycée Francois René De Chateaubriand",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31625": {
+    "voie": "ECG",
+    "uai": "0920801W",
+    "etablissement": "Lycée Alexandre Dumas",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31626": {
+    "voie": "ECG",
+    "uai": "0331503E",
+    "etablissement": "Lycée Sainte Marie Grand Lebrun",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31627": {
+    "voie": "ECG",
+    "uai": "0590258K",
+    "etablissement": "Lycée Gaston Berger",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31628": {
+    "voie": "ECG",
+    "uai": "0690028F",
+    "etablissement": "Lycée De Saint Just",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31629": {
+    "voie": "ECG",
+    "uai": "0420041S",
+    "etablissement": "Lycée Claude Fauriel",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31630": {
+    "voie": "ECG",
+    "uai": "0690521S",
+    "etablissement": "Lycée Sainte - Marie Lyon",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31631": {
+    "voie": "ECG",
+    "uai": "0690564N",
+    "etablissement": "Institution des Chartreux",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31632": {
+    "voie": "ECG",
+    "uai": "0350776D",
+    "etablissement": "Lycée St Vincent-Providence",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31633": {
+    "voie": "ECG",
+    "uai": "0310047H",
+    "etablissement": "Lycée Ozenne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31634": {
+    "voie": "ECG",
+    "uai": "0951399E",
+    "etablissement": "Lycée Alfred Kastler",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31635": {
+    "voie": "ECG",
+    "uai": "0330021U",
+    "etablissement": "Lycée Montaigne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31636": {
+    "voie": "ECG",
+    "uai": "0940120V",
+    "etablissement": "Lycée Marcelin Berthelot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31637": {
+    "voie": "ECG",
+    "uai": "0210015C",
+    "etablissement": "Lycée Carnot",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31638": {
+    "voie": "ECG",
+    "uai": "0690519P",
+    "etablissement": "Lycée Notre Dame Des Minimes",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31639": {
+    "voie": "ECG",
+    "uai": "0540038Y",
+    "etablissement": "Lycée Henri Poincaré",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31640": {
+    "voie": "ECG",
+    "uai": "0830053G",
+    "etablissement": "Lycée Dumont d'Urville",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31641": {
+    "voie": "ECG",
+    "uai": "0750657G",
+    "etablissement": "Lycée Montaigne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31642": {
+    "voie": "ECG",
+    "uai": "0670080Y",
+    "etablissement": "Lycée Kléber",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31643": {
+    "voie": "ECG",
+    "uai": "9741046U",
+    "etablissement": "Lycée Marguerite Jauzelon",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31644": {
+    "voie": "ECG",
+    "uai": "0783351U",
+    "etablissement": "Lycée Notre Dame du Grandchamp",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31648": {
+    "voie": "ECG",
+    "uai": "0870015U",
+    "etablissement": "Lycée Gay-Lussac",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31649": {
+    "voie": "ECG",
+    "uai": "0130002G",
+    "etablissement": "Lycée Paul Cezanne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31650": {
+    "voie": "ECG",
+    "uai": "0060030A",
+    "etablissement": "Lycée Masséna",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31651": {
+    "voie": "ECG",
+    "uai": "0750699C",
+    "etablissement": "Lycée Janson De Sailly",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31652": {
+    "voie": "ECG",
+    "uai": "0753840S",
+    "etablissement": "Lycée Stanislas",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31653": {
+    "voie": "ECG",
+    "uai": "0590119J",
+    "etablissement": "Lycée Faidherbe",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31654": {
+    "voie": "ECG",
+    "uai": "0690026D",
+    "etablissement": "Lycée du Parc",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31655": {
+    "voie": "ECG",
+    "uai": "0310036W",
+    "etablissement": "Lycée Pierre De Fermat",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31656": {
+    "voie": "ECG",
+    "uai": "0800009A",
+    "etablissement": "Lycée Louis Thuillier",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31659": {
+    "voie": "ECG",
+    "uai": "0753933T",
+    "etablissement": "Lycée Saint-Louis De Gonzague",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31661": {
+    "voie": "ECG",
+    "uai": "0010014K",
+    "etablissement": "Lycée Edgar Quinet",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31662": {
+    "voie": "ECG",
+    "uai": "0440161L",
+    "etablissement": "Lycée St Joseph du Loquidy",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31663": {
+    "voie": "ECG",
+    "uai": "0590071G",
+    "etablissement": "Lycée Jean Bart",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31664": {
+    "voie": "ECG",
+    "uai": "0671609K",
+    "etablissement": "Collège Episcopal St Etienne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31665": {
+    "voie": "ECG",
+    "uai": "0131319N",
+    "etablissement": "Lycée Nativite (La)",
+    "sur_place": [
+     "ECG"
     ]
    },
    "psup:31677": {
@@ -559,6 +3658,121 @@
      "MPI",
      "MPI*",
      "PSI*"
+    ]
+   },
+   "psup:3178": {
+    "voie": "PCSI",
+    "uai": "0210015C",
+    "etablissement": "Lycée Carnot",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:3179": {
+    "voie": "BCPST",
+    "uai": "0210015C",
+    "etablissement": "Lycée Carnot",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:31870": {
+    "voie": "ECG",
+    "uai": "0211090W",
+    "etablissement": "Lycée saint bénigne",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31871": {
+    "voie": "ECG",
+    "uai": "0750658H",
+    "etablissement": "Lycée Saint-Louis (6ème)",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31874": {
+    "voie": "ECG",
+    "uai": "0312408Z",
+    "etablissement": "Lycée Saliège",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31876": {
+    "voie": "ECG",
+    "uai": "0312408Z",
+    "etablissement": "Lycée Saliège",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31877": {
+    "voie": "ECG",
+    "uai": "0312408Z",
+    "etablissement": "Lycée Saliège",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31878": {
+    "voie": "ECG",
+    "uai": "0312408Z",
+    "etablissement": "Lycée Saliège",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31879": {
+    "voie": "ECG",
+    "uai": "0910727W",
+    "etablissement": "Lycée Parc de Vilgenis",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:31881": {
+    "voie": "ECG",
+    "uai": "0783053V",
+    "etablissement": "Lycée Sainte Geneviève",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:3191": {
+    "voie": "ECT",
+    "uai": "0210019G",
+    "etablissement": "Lycée Le Castel",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:31976": {
+    "voie": "ECG",
+    "uai": "0930974D",
+    "etablissement": "Lycée St Louis Blanche De Castille",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:3205": {
+    "voie": "PTSI",
+    "uai": "0211033J",
+    "etablissement": "Lycée Gustave Eiffel",
+    "sur_place": [
+     "PSI",
+     "PT"
+    ]
+   },
+   "psup:3206": {
+    "voie": "TSI",
+    "uai": "0211033J",
+    "etablissement": "Lycée Gustave Eiffel",
+    "sur_place": [
+     "TSI"
     ]
    },
    "psup:32080": {
@@ -789,6 +4003,50 @@
      "PSI*"
     ]
    },
+   "psup:32432": {
+    "voie": "ECG",
+    "uai": "0131596P",
+    "etablissement": "Lycée Militaire d'Aix-en-Provence",
+    "sur_place": []
+   },
+   "psup:32433": {
+    "voie": "ECG",
+    "uai": "0711064W",
+    "etablissement": "Lycée Militaire d'Autun",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:32434": {
+    "voie": "ECG",
+    "uai": "0780015T",
+    "etablissement": "Lycée Militaire de Saint-Cyr",
+    "sur_place": []
+   },
+   "psup:32435": {
+    "voie": "ECG",
+    "uai": "0720896H",
+    "etablissement": "Lycée Militaire Prytanee National",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:33058": {
+    "voie": "ECG",
+    "uai": "0624430D",
+    "etablissement": "GAMBETTA CARNOT",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:33059": {
+    "voie": "ECG",
+    "uai": "0624430D",
+    "etablissement": "GAMBETTA CARNOT",
+    "sur_place": [
+     "ECG"
+    ]
+   },
    "psup:3315": {
     "voie": "MPSI",
     "uai": "0220056S",
@@ -796,6 +4054,39 @@
     "sur_place": [
      "MP",
      "PSI"
+    ]
+   },
+   "psup:3316": {
+    "voie": "PCSI",
+    "uai": "0220056S",
+    "etablissement": "Lycée Francois Rabelais",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:3324": {
+    "voie": "TSI",
+    "uai": "0220058U",
+    "etablissement": "Lycée Chaptal",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:33241": {
+    "voie": "ECG",
+    "uai": "0060673Z",
+    "etablissement": "Lycée Stanislas",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:3421": {
+    "voie": "PCSI",
+    "uai": "0240024W",
+    "etablissement": "Lycée Bertran De Born",
+    "sur_place": [
+     "PC"
     ]
    },
    "psup:3450": {
@@ -810,6 +4101,48 @@
      "PSI"
     ]
    },
+   "psup:3451": {
+    "voie": "PCSI",
+    "uai": "0250007X",
+    "etablissement": "Lycée Victor Hugo",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:3452": {
+    "voie": "BCPST",
+    "uai": "0250007X",
+    "etablissement": "Lycée Victor Hugo",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:3460": {
+    "voie": "ECT",
+    "uai": "0250010A",
+    "etablissement": "Lycée Louis Pergaud",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:3469": {
+    "voie": "PTSI",
+    "uai": "0250011B",
+    "etablissement": "Lycée Jules Haag",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:3483": {
+    "voie": "TSI",
+    "uai": "0251994G",
+    "etablissement": "Lycée polyvalent Germaine Tillion",
+    "sur_place": [
+     "TSI"
+    ]
+   },
    "psup:35995": {
     "voie": "MP2I",
     "uai": "0540038Y",
@@ -820,6 +4153,14 @@
      "MPI",
      "MPI*",
      "PSI"
+    ]
+   },
+   "psup:35996": {
+    "voie": "ECT",
+    "uai": "0830053G",
+    "etablissement": "Lycée Dumont d'Urville",
+    "sur_place": [
+     "ECT"
     ]
    },
    "psup:35998": {
@@ -854,12 +4195,78 @@
      "PSI*"
     ]
    },
+   "psup:36002": {
+    "voie": "ECG",
+    "uai": "0622107D",
+    "etablissement": "Lycée NAZARETH-HAFFREINGUE",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:36003": {
+    "voie": "ECG",
+    "uai": "0860038Z",
+    "etablissement": "Lycée Aliénor d' Aquitaine",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:36004": {
+    "voie": "ECG",
+    "uai": "0860038Z",
+    "etablissement": "Lycée Aliénor d' Aquitaine",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:36005": {
+    "voie": "ECG",
+    "uai": "0860038Z",
+    "etablissement": "Lycée Aliénor d' Aquitaine",
+    "sur_place": [
+     "ECG"
+    ]
+   },
    "psup:3621": {
     "voie": "MPSI",
     "uai": "0260035X",
     "etablissement": "Lycée CAMILLE VERNET",
     "sur_place": [
      "MP",
+     "PSI"
+    ]
+   },
+   "psup:3622": {
+    "voie": "PCSI",
+    "uai": "0260035X",
+    "etablissement": "Lycée CAMILLE VERNET",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:3629": {
+    "voie": "ECT",
+    "uai": "0260074P",
+    "etablissement": "Lycée Montplaisir",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:36347": {
+    "voie": "ECT",
+    "uai": "0690023A",
+    "etablissement": "Lycée Ampère",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:3682": {
+    "voie": "PCSI",
+    "uai": "0270016W",
+    "etablissement": "Lycée Aristide Briand",
+    "sur_place": [
+     "PC",
      "PSI"
     ]
    },
@@ -871,6 +4278,14 @@
      "MP"
     ]
    },
+   "psup:3725": {
+    "voie": "PCSI",
+    "uai": "0280007F",
+    "etablissement": "Lycée Marceau",
+    "sur_place": [
+     "PC"
+    ]
+   },
    "psup:3759": {
     "voie": "MPSI",
     "uai": "0290007A",
@@ -878,6 +4293,23 @@
     "sur_place": [
      "MP",
      "MP*"
+    ]
+   },
+   "psup:3764": {
+    "voie": "PTSI",
+    "uai": "0290012F",
+    "etablissement": "Lycée Vauban",
+    "sur_place": [
+     "PSI",
+     "PT"
+    ]
+   },
+   "psup:3772": {
+    "voie": "ECT",
+    "uai": "0290013G",
+    "etablissement": "Lycée Jules Lesven",
+    "sur_place": [
+     "ECT"
     ]
    },
    "psup:3791": {
@@ -889,6 +4321,32 @@
      "PSI"
     ]
    },
+   "psup:3792": {
+    "voie": "PCSI",
+    "uai": "0290063L",
+    "etablissement": "Lycée Naval",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:3794": {
+    "voie": "PCSI",
+    "uai": "0290069T",
+    "etablissement": "Lycée Auguste Brizeux",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:3842": {
+    "voie": "PTSI",
+    "uai": "0290335G",
+    "etablissement": "Lycée La Croix Rouge",
+    "sur_place": [
+     "PSI",
+     "PT"
+    ]
+   },
    "psup:3849": {
     "voie": "MPSI",
     "uai": "0290338K",
@@ -898,6 +4356,23 @@
      "PSI"
     ]
    },
+   "psup:3850": {
+    "voie": "PCSI",
+    "uai": "0290338K",
+    "etablissement": "Lycée Sainte Anne",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:3921": {
+    "voie": "TSI",
+    "uai": "0300002P",
+    "etablissement": "Lycée Jean-Baptiste Dumas",
+    "sur_place": [
+     "TSI"
+    ]
+   },
    "psup:3926": {
     "voie": "MPSI",
     "uai": "0300021K",
@@ -905,6 +4380,23 @@
     "sur_place": [
      "MP",
      "PSI"
+    ]
+   },
+   "psup:3927": {
+    "voie": "PCSI",
+    "uai": "0300021K",
+    "etablissement": "Lycée Alphonse DAUDET",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:3936": {
+    "voie": "PTSI",
+    "uai": "0300026R",
+    "etablissement": "Lycée Dhuoda",
+    "sur_place": [
+     "PT"
     ]
    },
    "psup:39552": {
@@ -941,6 +4433,22 @@
      "PSI*"
     ]
    },
+   "psup:39555": {
+    "voie": "TPC",
+    "uai": "0690037R",
+    "etablissement": "Lycée La Martinière-Diderot",
+    "sur_place": [
+     "TPC"
+    ]
+   },
+   "psup:39559": {
+    "voie": "ECT",
+    "uai": "9720350Y",
+    "etablissement": "Lycée Frantz Fanon",
+    "sur_place": [
+     "ECT"
+    ]
+   },
    "psup:39560": {
     "voie": "MP2I",
     "uai": "0340038G",
@@ -972,6 +4480,14 @@
     "etablissement": "Lycée Emmanuel d'Alzon",
     "sur_place": [
      "MP"
+    ]
+   },
+   "psup:3961": {
+    "voie": "BCPST",
+    "uai": "0300080Z",
+    "etablissement": "Lycée Emmanuel d'Alzon",
+    "sur_place": [
+     "BCPST"
     ]
    },
    "psup:39817": {
@@ -1011,12 +4527,107 @@
      "PSI*"
     ]
    },
+   "psup:4037": {
+    "voie": "PCSI",
+    "uai": "0310036W",
+    "etablissement": "Lycée Pierre De Fermat",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:4038": {
+    "voie": "BCPST",
+    "uai": "0310036W",
+    "etablissement": "Lycée Pierre De Fermat",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
    "psup:4042": {
     "voie": "MPSI",
     "uai": "0310038Y",
     "etablissement": "Lycée BELLEVUE",
     "sur_place": [
      "MP",
+     "PSI"
+    ]
+   },
+   "psup:4043": {
+    "voie": "PCSI",
+    "uai": "0310038Y",
+    "etablissement": "Lycée BELLEVUE",
+    "sur_place": [
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:4052": {
+    "voie": "PCSI",
+    "uai": "0310044E",
+    "etablissement": "Lycée Déodat de Séverac",
+    "sur_place": [
+     "PC",
+     "PSI*"
+    ]
+   },
+   "psup:4053": {
+    "voie": "PTSI",
+    "uai": "0310044E",
+    "etablissement": "Lycée Déodat de Séverac",
+    "sur_place": [
+     "PSI*",
+     "PT*"
+    ]
+   },
+   "psup:4065": {
+    "voie": "TB",
+    "uai": "0310047H",
+    "etablissement": "Lycée Ozenne",
+    "sur_place": [
+     "TB"
+    ]
+   },
+   "psup:4066": {
+    "voie": "BCPST",
+    "uai": "0310047H",
+    "etablissement": "Lycée Ozenne",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:4069": {
+    "voie": "ECT",
+    "uai": "0310047H",
+    "etablissement": "Lycée Ozenne",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:4124": {
+    "voie": "BCPST",
+    "uai": "0311262D",
+    "etablissement": "L.E.G.T.A. Toulouse Auzeville",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:4217": {
+    "voie": "TSI",
+    "uai": "0312289V",
+    "etablissement": "Lycée Pierre-Paul Riquet",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:4227": {
+    "voie": "PCSI",
+    "uai": "0312408Z",
+    "etablissement": "Lycée Saliège",
+    "sur_place": [
+     "PC",
+     "PC*",
      "PSI"
     ]
    },
@@ -1033,12 +4644,77 @@
      "PSI*"
     ]
    },
+   "psup:4272": {
+    "voie": "PCSI",
+    "uai": "0330021U",
+    "etablissement": "Lycée Montaigne",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:4273": {
+    "voie": "BCPST",
+    "uai": "0330021U",
+    "etablissement": "Lycée Montaigne",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
    "psup:4278": {
     "voie": "MPSI",
     "uai": "0330023W",
     "etablissement": "Lycée Camille Jullian",
     "sur_place": [
      "MP"
+    ]
+   },
+   "psup:4279": {
+    "voie": "PCSI",
+    "uai": "0330023W",
+    "etablissement": "Lycée Camille Jullian",
+    "sur_place": [
+     "PC"
+    ]
+   },
+   "psup:4287": {
+    "voie": "PCSI",
+    "uai": "0330028B",
+    "etablissement": "Lycée Gustave Eiffel",
+    "sur_place": [
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:4288": {
+    "voie": "PTSI",
+    "uai": "0330028B",
+    "etablissement": "Lycée Gustave Eiffel",
+    "sur_place": [
+     "PSI",
+     "PSI*",
+     "PT",
+     "PT*"
+    ]
+   },
+   "psup:42999": {
+    "voie": "PTSI",
+    "uai": "0690522T",
+    "etablissement": "Lycée Aux Lazaristes",
+    "sur_place": [
+     "PSI",
+     "PSI*",
+     "PT"
+    ]
+   },
+   "psup:43002": {
+    "voie": "ECG",
+    "uai": "0130039X",
+    "etablissement": "Lycée Saint Charles",
+    "sur_place": [
+     "ECG"
     ]
    },
    "psup:43003": {
@@ -1050,6 +4726,26 @@
      "PSI"
     ]
    },
+   "psup:43006": {
+    "voie": "PCSI",
+    "uai": "0592921E",
+    "etablissement": "Lycée Saint Rémi",
+    "sur_place": [
+     "PC"
+    ]
+   },
+   "psup:43007": {
+    "voie": "TSI",
+    "uai": "0750663N",
+    "etablissement": "Lycée Chaptal",
+    "sur_place": []
+   },
+   "psup:43008": {
+    "voie": "ECT",
+    "uai": "0750677D",
+    "etablissement": "Lycée Elisa Lemonnier",
+    "sur_place": []
+   },
    "psup:43009": {
     "voie": "MP2I",
     "uai": "0750698B",
@@ -1058,6 +4754,30 @@
      "MPI",
      "PSI",
      "PSI*"
+    ]
+   },
+   "psup:43012": {
+    "voie": "ECT",
+    "uai": "0870017W",
+    "etablissement": "Lycée Auguste Renoir",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:43013": {
+    "voie": "TSI",
+    "uai": "9711032V",
+    "etablissement": "Lycée Charles Coeffin",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:4302": {
+    "voie": "ECT",
+    "uai": "0330029C",
+    "etablissement": "Lycée Nicolas Bremontier",
+    "sur_place": [
+     "ECT"
     ]
    },
    "psup:4481": {
@@ -1073,12 +4793,80 @@
      "PSI*"
     ]
    },
+   "psup:4482": {
+    "voie": "PCSI",
+    "uai": "0340038G",
+    "etablissement": "Lycée Joffre",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:4483": {
+    "voie": "BCPST",
+    "uai": "0340038G",
+    "etablissement": "Lycée Joffre",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:4487": {
+    "voie": "ECT",
+    "uai": "0340040J",
+    "etablissement": "Lycée Jules Guesde",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:4494": {
+    "voie": "PTSI",
+    "uai": "0340042L",
+    "etablissement": "Lycée Jean Mermoz",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:4495": {
+    "voie": "TPC",
+    "uai": "0340042L",
+    "etablissement": "Lycée Jean Mermoz",
+    "sur_place": [
+     "TPC"
+    ]
+   },
    "psup:4533": {
     "voie": "MPSI",
     "uai": "0340881Y",
     "etablissement": "Lycée Notre Dame De La Merci",
     "sur_place": [
      "MP"
+    ]
+   },
+   "psup:46349": {
+    "voie": "ECG",
+    "uai": "0750668U",
+    "etablissement": "Lycée Jacques Decour",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:4642": {
+    "voie": "PTSI",
+    "uai": "0350029S",
+    "etablissement": "Lycée Joliot-Curie",
+    "sur_place": [
+     "PSI",
+     "PT"
+    ]
+   },
+   "psup:4666": {
+    "voie": "TB",
+    "uai": "0350700W",
+    "etablissement": "Lycée agricole Theodore Monod",
+    "sur_place": [
+     "TB"
     ]
    },
    "psup:4671": {
@@ -1092,12 +4880,53 @@
      "PSI*"
     ]
    },
+   "psup:4672": {
+    "voie": "BCPST",
+    "uai": "0350710G",
+    "etablissement": "Lycée Francois René De Chateaubriand",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:4683": {
+    "voie": "PCSI",
+    "uai": "0350778F",
+    "etablissement": "Lycée ASSOMPTION",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:4689": {
+    "voie": "ECT",
+    "uai": "0350795Z",
+    "etablissement": "Lycée / Pôle Sup de La Salle - Groupe Saint Jean",
+    "sur_place": [
+     "ECT"
+    ]
+   },
    "psup:47923": {
     "voie": "MP2I",
     "uai": "0300080Z",
     "etablissement": "Lycée Emmanuel d'Alzon",
     "sur_place": [
      "MP"
+    ]
+   },
+   "psup:48049": {
+    "voie": "ECG",
+    "uai": "0750699C",
+    "etablissement": "Lycée Janson De Sailly",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:48142": {
+    "voie": "ECG",
+    "uai": "0753947H",
+    "etablissement": "Lycée Saint Jean de Passy",
+    "sur_place": [
+     "ECG"
     ]
    },
    "psup:4823": {
@@ -1110,6 +4939,78 @@
      "MPI*",
      "PSI",
      "PSI*"
+    ]
+   },
+   "psup:4824": {
+    "voie": "PCSI",
+    "uai": "0370035M",
+    "etablissement": "Lycée Descartes",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:4825": {
+    "voie": "BCPST",
+    "uai": "0370035M",
+    "etablissement": "Lycée Descartes",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:48260": {
+    "voie": "PCSI",
+    "uai": "0341521U",
+    "etablissement": "Lycée St Joseph Pierre Rouge",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:48271": {
+    "voie": "ECT",
+    "uai": "0750677D",
+    "etablissement": "Lycée Elisa Lemonnier",
+    "sur_place": []
+   },
+   "psup:48483": {
+    "voie": "ECG",
+    "uai": "0800009A",
+    "etablissement": "Lycée Louis Thuillier",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:48484": {
+    "voie": "ECG",
+    "uai": "0800009A",
+    "etablissement": "Lycée Louis Thuillier",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:48764": {
+    "voie": "ECG",
+    "uai": "9730371R",
+    "etablissement": "Lycée Lumina Sophie",
+    "sur_place": []
+   },
+   "psup:48770": {
+    "voie": "TSI",
+    "uai": "0590223X",
+    "etablissement": "Lycée Du Hainaut",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:4908": {
+    "voie": "PTSI",
+    "uai": "0371418R",
+    "etablissement": "Lycée Jacques De Vaucanson",
+    "sur_place": [
+     "PT",
+     "PT*"
     ]
    },
    "psup:4920": {
@@ -1125,6 +5026,50 @@
      "PSI*"
     ]
    },
+   "psup:4921": {
+    "voie": "PCSI",
+    "uai": "0380027Y",
+    "etablissement": "Lycée Champollion",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:4922": {
+    "voie": "BCPST",
+    "uai": "0380027Y",
+    "etablissement": "Lycée Champollion",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:4926": {
+    "voie": "ECT",
+    "uai": "0380029A",
+    "etablissement": "Lycée Les Eaux Claires",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:4928": {
+    "voie": "PTSI",
+    "uai": "0380033E",
+    "etablissement": "Lycée VAUCANSON",
+    "sur_place": [
+     "PT",
+     "PT*"
+    ]
+   },
+   "psup:4957": {
+    "voie": "PTSI",
+    "uai": "0380092U",
+    "etablissement": "Lycée Ferdinand Buisson",
+    "sur_place": [
+     "PT"
+    ]
+   },
    "psup:4961": {
     "voie": "MPSI",
     "uai": "0381513N",
@@ -1132,6 +5077,40 @@
     "sur_place": [
      "MP",
      "PSI"
+    ]
+   },
+   "psup:4962": {
+    "voie": "PCSI",
+    "uai": "0381513N",
+    "etablissement": "Ecole des Pupilles de l'Air - lycée de la défense",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:50975": {
+    "voie": "MP2I",
+    "uai": "0381513N",
+    "etablissement": "Ecole des Pupilles de l'Air - lycée de la défense",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:52111": {
+    "voie": "ECG",
+    "uai": "0920149M",
+    "etablissement": "Lycée Michelet",
+    "sur_place": [
+     "ECG"
+    ]
+   },
+   "psup:52112": {
+    "voie": "ECG",
+    "uai": "0300080Z",
+    "etablissement": "Lycée Emmanuel d'Alzon",
+    "sur_place": [
+     "ECG"
     ]
    },
    "psup:5233": {
@@ -1153,6 +5132,46 @@
      "MPI*"
     ]
    },
+   "psup:5280": {
+    "voie": "PCSI",
+    "uai": "0420041S",
+    "etablissement": "Lycée Claude Fauriel",
+    "sur_place": [
+     "PC",
+     "PC*"
+    ]
+   },
+   "psup:5281": {
+    "voie": "BCPST",
+    "uai": "0420041S",
+    "etablissement": "Lycée Claude Fauriel",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:52810": {
+    "voie": "BCPST",
+    "uai": "9730196A",
+    "etablissement": "Lycée Leon-Gontran Damas",
+    "sur_place": []
+   },
+   "psup:5298": {
+    "voie": "PTSI",
+    "uai": "0420046X",
+    "etablissement": "Lycée Etienne Mimard",
+    "sur_place": [
+     "PSI",
+     "PT"
+    ]
+   },
+   "psup:5299": {
+    "voie": "TSI",
+    "uai": "0420046X",
+    "etablissement": "Lycée Etienne Mimard",
+    "sur_place": [
+     "TSI"
+    ]
+   },
    "psup:5421": {
     "voie": "MPSI",
     "uai": "0440021J",
@@ -1165,12 +5184,73 @@
      "PSI*"
     ]
    },
+   "psup:5422": {
+    "voie": "PCSI",
+    "uai": "0440021J",
+    "etablissement": "Lycée général Clemenceau",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:5423": {
+    "voie": "BCPST",
+    "uai": "0440021J",
+    "etablissement": "Lycée général Clemenceau",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:5432": {
+    "voie": "PTSI",
+    "uai": "0440029T",
+    "etablissement": "LGT Livet",
+    "sur_place": [
+     "PT",
+     "PT*"
+    ]
+   },
+   "psup:5457": {
+    "voie": "PCSI",
+    "uai": "0440069L",
+    "etablissement": "LGT Aristide Briand",
+    "sur_place": [
+     "PC"
+    ]
+   },
+   "psup:5458": {
+    "voie": "TSI",
+    "uai": "0440069L",
+    "etablissement": "LGT Aristide Briand",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:5489": {
+    "voie": "BCPST",
+    "uai": "0442699V",
+    "etablissement": "Lycée général privé Externat Chavagnes",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
    "psup:5492": {
     "voie": "MPSI",
     "uai": "0440163N",
     "etablissement": "LGT Saint-Stanislas",
     "sur_place": [
      "MP",
+     "PSI"
+    ]
+   },
+   "psup:5493": {
+    "voie": "PCSI",
+    "uai": "0440163N",
+    "etablissement": "LGT Saint-Stanislas",
+    "sur_place": [
+     "PC",
      "PSI"
     ]
    },
@@ -1185,6 +5265,73 @@
      "PSI*"
     ]
    },
+   "psup:5650": {
+    "voie": "PCSI",
+    "uai": "0450049J",
+    "etablissement": "Lycée Pothier",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:5651": {
+    "voie": "BCPST",
+    "uai": "0450049J",
+    "etablissement": "Lycée Pothier",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:5657": {
+    "voie": "PTSI",
+    "uai": "0450051L",
+    "etablissement": "Lycée BENJAMIN FRANKLIN",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:5677": {
+    "voie": "TB",
+    "uai": "0450094H",
+    "etablissement": "Lycée agricole Le Chesnoy - Les Barres",
+    "sur_place": [
+     "TB"
+    ]
+   },
+   "psup:5678": {
+    "voie": "BCPST",
+    "uai": "0450094H",
+    "etablissement": "Lycée agricole Le Chesnoy - Les Barres",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:5695": {
+    "voie": "ECT",
+    "uai": "0450782F",
+    "etablissement": "Lycée Voltaire",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:5825": {
+    "voie": "PTSI",
+    "uai": "0490003M",
+    "etablissement": "Lycée Polyvalent Chevrollier",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:5826": {
+    "voie": "ECT",
+    "uai": "0490003M",
+    "etablissement": "Lycée Polyvalent Chevrollier",
+    "sur_place": [
+     "ECT"
+    ]
+   },
    "psup:5896": {
     "voie": "MPSI",
     "uai": "0492532L",
@@ -1193,12 +5340,37 @@
      "PSI"
     ]
    },
+   "psup:5911": {
+    "voie": "PTSI",
+    "uai": "0492420P",
+    "etablissement": "LPO SAINT AUBIN LA SALLE",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:5919": {
+    "voie": "BCPST",
+    "uai": "0490946M",
+    "etablissement": "Lycée agricole Angers le Fresne",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
    "psup:5953": {
     "voie": "MPSI",
     "uai": "0491966W",
     "etablissement": "Lycée général et technologique Henri Bergson",
     "sur_place": [
      "MP",
+     "PSI"
+    ]
+   },
+   "psup:5954": {
+    "voie": "PCSI",
+    "uai": "0491966W",
+    "etablissement": "Lycée général et technologique Henri Bergson",
+    "sur_place": [
+     "PC",
      "PSI"
     ]
    },
@@ -1219,6 +5391,14 @@
      "MP*"
     ]
    },
+   "psup:6058": {
+    "voie": "BCPST",
+    "uai": "0510031G",
+    "etablissement": "Lycée CLEMENCEAU",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
    "psup:6061": {
     "voie": "MPSI",
     "uai": "0510034K",
@@ -1227,6 +5407,35 @@
      "MPI",
      "PSI",
      "PSI*"
+    ]
+   },
+   "psup:6062": {
+    "voie": "PCSI",
+    "uai": "0510034K",
+    "etablissement": "Lycée Franklin Roosevelt",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:6063": {
+    "voie": "PTSI",
+    "uai": "0510034K",
+    "etablissement": "Lycée Franklin Roosevelt",
+    "sur_place": [
+     "PSI",
+     "PSI*",
+     "PT"
+    ]
+   },
+   "psup:6065": {
+    "voie": "ECT",
+    "uai": "0510034K",
+    "etablissement": "Lycée Franklin Roosevelt",
+    "sur_place": [
+     "ECT"
     ]
    },
    "psup:6245": {
@@ -1241,12 +5450,66 @@
      "PSI"
     ]
    },
+   "psup:6246": {
+    "voie": "PCSI",
+    "uai": "0540038Y",
+    "etablissement": "Lycée Henri Poincaré",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:6247": {
+    "voie": "BCPST",
+    "uai": "0540038Y",
+    "etablissement": "Lycée Henri Poincaré",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:6251": {
+    "voie": "ECT",
+    "uai": "0540040A",
+    "etablissement": "Lycée Frédéric Chopin",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:6262": {
+    "voie": "PCSI",
+    "uai": "0540042C",
+    "etablissement": "Lycée Henri Loritz",
+    "sur_place": [
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:6263": {
+    "voie": "PTSI",
+    "uai": "0540042C",
+    "etablissement": "Lycée Henri Loritz",
+    "sur_place": [
+     "PSI",
+     "PSI*",
+     "PT*"
+    ]
+   },
    "psup:6419": {
     "voie": "MPSI",
     "uai": "0560025Y",
     "etablissement": "Lycée Dupuy De Lôme",
     "sur_place": [
      "MP",
+     "PSI"
+    ]
+   },
+   "psup:6420": {
+    "voie": "PCSI",
+    "uai": "0560025Y",
+    "etablissement": "Lycée Dupuy De Lôme",
+    "sur_place": [
+     "PC",
      "PSI"
     ]
    },
@@ -1258,6 +5521,22 @@
      "MP",
      "MPI",
      "MPI*"
+    ]
+   },
+   "psup:6436": {
+    "voie": "PTSI",
+    "uai": "0560051B",
+    "etablissement": "Lycée Alain René Lesage",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:6450": {
+    "voie": "TSI",
+    "uai": "0560181T",
+    "etablissement": "Lycée St Joseph - LaSalle Lorient",
+    "sur_place": [
+     "TSI"
     ]
    },
    "psup:6517": {
@@ -1278,6 +5557,58 @@
      "PSI*"
     ]
    },
+   "psup:6526": {
+    "voie": "PCSI",
+    "uai": "0570054Z",
+    "etablissement": "Lycée Fabert",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:6537": {
+    "voie": "TSI",
+    "uai": "0570058D",
+    "etablissement": "Lycée Louis Vincent",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:6643": {
+    "voie": "BCPST",
+    "uai": "0572757M",
+    "etablissement": "Lycée Georges De La Tour",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:6648": {
+    "voie": "PTSI",
+    "uai": "0573227Y",
+    "etablissement": "Lycée Louis De Cormontaigne",
+    "sur_place": [
+     "PSI",
+     "PT"
+    ]
+   },
+   "psup:6675": {
+    "voie": "PTSI",
+    "uai": "0580031U",
+    "etablissement": "Lycée Jules Renard",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:6708": {
+    "voie": "PTSI",
+    "uai": "0590011S",
+    "etablissement": "Lycée Gustave Eiffel",
+    "sur_place": [
+     "PT",
+     "PT*"
+    ]
+   },
    "psup:6734": {
     "voie": "MPSI",
     "uai": "0590063Y",
@@ -1287,6 +5618,23 @@
      "PSI*"
     ]
    },
+   "psup:6735": {
+    "voie": "PCSI",
+    "uai": "0590063Y",
+    "etablissement": "Lycée Albert Chatelet",
+    "sur_place": [
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:6736": {
+    "voie": "BCPST",
+    "uai": "0590063Y",
+    "etablissement": "Lycée Albert Chatelet",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
    "psup:6746": {
     "voie": "MPSI",
     "uai": "0590071G",
@@ -1294,6 +5642,23 @@
     "sur_place": [
      "MP",
      "PSI"
+    ]
+   },
+   "psup:6747": {
+    "voie": "PCSI",
+    "uai": "0590071G",
+    "etablissement": "Lycée Jean Bart",
+    "sur_place": [
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:6750": {
+    "voie": "PTSI",
+    "uai": "0590072H",
+    "etablissement": "Lycée De L'Europe",
+    "sur_place": [
+     "PT"
     ]
    },
    "psup:6780": {
@@ -1308,6 +5673,60 @@
      "PSI*"
     ]
    },
+   "psup:6781": {
+    "voie": "PCSI",
+    "uai": "0590119J",
+    "etablissement": "Lycée Faidherbe",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:6782": {
+    "voie": "BCPST",
+    "uai": "0590119J",
+    "etablissement": "Lycée Faidherbe",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:6786": {
+    "voie": "PCSI",
+    "uai": "0590121L",
+    "etablissement": "Lycée Cesar Baggio",
+    "sur_place": [
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:6787": {
+    "voie": "PTSI",
+    "uai": "0590121L",
+    "etablissement": "Lycée Cesar Baggio",
+    "sur_place": [
+     "PSI",
+     "PSI*",
+     "PT",
+     "PT*"
+    ]
+   },
+   "psup:6802": {
+    "voie": "TB",
+    "uai": "0590122M",
+    "etablissement": "Lycée Valentine Labbe",
+    "sur_place": [
+     "TB"
+    ]
+   },
+   "psup:6831": {
+    "voie": "TSI",
+    "uai": "0590214M",
+    "etablissement": "Lycée Colbert",
+    "sur_place": [
+     "TSI"
+    ]
+   },
    "psup:6841": {
     "voie": "MPSI",
     "uai": "0590221V",
@@ -1316,6 +5735,31 @@
      "MP",
      "MPI",
      "PSI"
+    ]
+   },
+   "psup:6842": {
+    "voie": "PCSI",
+    "uai": "0590221V",
+    "etablissement": "Lycée Henri Wallon",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:6850": {
+    "voie": "TSI",
+    "uai": "0590223X",
+    "etablissement": "Lycée Du Hainaut",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:6861": {
+    "voie": "ECT",
+    "uai": "0590258K",
+    "etablissement": "Lycée Gaston Berger",
+    "sur_place": [
+     "ECT"
     ]
    },
    "psup:6896": {
@@ -1351,6 +5795,22 @@
      "MP"
     ]
    },
+   "psup:7221": {
+    "voie": "PCSI",
+    "uai": "0600014P",
+    "etablissement": "Lycée Pierre d'Ailly",
+    "sur_place": [
+     "PC"
+    ]
+   },
+   "psup:7228": {
+    "voie": "PTSI",
+    "uai": "0600020W",
+    "etablissement": "Lycée Marie Curie",
+    "sur_place": [
+     "PT"
+    ]
+   },
    "psup:7326": {
     "voie": "MPSI",
     "uai": "0620006V",
@@ -1358,6 +5818,23 @@
     "sur_place": [
      "MP",
      "PSI"
+    ]
+   },
+   "psup:7327": {
+    "voie": "PCSI",
+    "uai": "0620006V",
+    "etablissement": "Lycée Robespierre",
+    "sur_place": [
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:7328": {
+    "voie": "BCPST",
+    "uai": "0620006V",
+    "etablissement": "Lycée Robespierre",
+    "sur_place": [
+     "BCPST"
     ]
    },
    "psup:7460": {
@@ -1378,6 +5855,32 @@
      "PSI"
     ]
    },
+   "psup:7546": {
+    "voie": "PCSI",
+    "uai": "0630018C",
+    "etablissement": "Lycée Blaise Pascal",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:7547": {
+    "voie": "BCPST",
+    "uai": "0630018C",
+    "etablissement": "Lycée Blaise Pascal",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:7551": {
+    "voie": "ECT",
+    "uai": "0630020E",
+    "etablissement": "Lycée Sidoine Apollinaire",
+    "sur_place": [
+     "ECT"
+    ]
+   },
    "psup:7562": {
     "voie": "MPSI",
     "uai": "0630021F",
@@ -1388,12 +5891,52 @@
      "PSI*"
     ]
    },
+   "psup:7563": {
+    "voie": "PCSI",
+    "uai": "0630021F",
+    "etablissement": "Lycée La Fayette",
+    "sur_place": [
+     "PSI*"
+    ]
+   },
+   "psup:7564": {
+    "voie": "TSI",
+    "uai": "0630021F",
+    "etablissement": "Lycée La Fayette",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:7580": {
+    "voie": "PTSI",
+    "uai": "0630069H",
+    "etablissement": "Lycée Jean Zay",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:7591": {
+    "voie": "BCPST",
+    "uai": "0630984C",
+    "etablissement": "LEGTPA Louis Pasteur (Clermont-Marmilhat)",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
    "psup:7603": {
     "voie": "MPSI",
     "uai": "0631068U",
     "etablissement": "Lycée Godefroy De Bouillon",
     "sur_place": [
      "MP"
+    ]
+   },
+   "psup:7690": {
+    "voie": "PCSI",
+    "uai": "0640010N",
+    "etablissement": "Lycée René Cassin Bayonne-Biarritz",
+    "sur_place": [
+     "PC"
     ]
    },
    "psup:7704": {
@@ -1405,12 +5948,63 @@
      "PSI"
     ]
    },
+   "psup:7705": {
+    "voie": "PCSI",
+    "uai": "0640055M",
+    "etablissement": "Lycée Louis Barthou",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:7706": {
+    "voie": "BCPST",
+    "uai": "0640055M",
+    "etablissement": "Lycée Louis Barthou",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:7709": {
+    "voie": "TSI",
+    "uai": "0640057P",
+    "etablissement": "Lycée Saint-Cricq",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:7804": {
+    "voie": "PCSI",
+    "uai": "0650025Z",
+    "etablissement": "Lycée Théophile Gautier",
+    "sur_place": [
+     "PC"
+    ]
+   },
+   "psup:7816": {
+    "voie": "PTSI",
+    "uai": "0650027B",
+    "etablissement": "Lycée Jean Dupuy",
+    "sur_place": [
+     "PT"
+    ]
+   },
    "psup:7844": {
     "voie": "MPSI",
     "uai": "0660010C",
     "etablissement": "Lycée François Arago",
     "sur_place": [
      "MP",
+     "PSI"
+    ]
+   },
+   "psup:7845": {
+    "voie": "PCSI",
+    "uai": "0660010C",
+    "etablissement": "Lycée François Arago",
+    "sur_place": [
+     "PC",
      "PSI"
     ]
    },
@@ -1427,12 +6021,81 @@
      "PSI*"
     ]
    },
+   "psup:7917": {
+    "voie": "PCSI",
+    "uai": "0670080Y",
+    "etablissement": "Lycée Kléber",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:7921": {
+    "voie": "TB",
+    "uai": "0670084C",
+    "etablissement": "Lycée Jean Rostand",
+    "sur_place": [
+     "TB"
+    ]
+   },
+   "psup:7922": {
+    "voie": "BCPST",
+    "uai": "0670084C",
+    "etablissement": "Lycée Jean Rostand",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:7933": {
+    "voie": "PCSI",
+    "uai": "0670085D",
+    "etablissement": "Lycée Louis Couffignal",
+    "sur_place": [
+     "PSI*"
+    ]
+   },
+   "psup:7934": {
+    "voie": "PTSI",
+    "uai": "0670085D",
+    "etablissement": "Lycée Louis Couffignal",
+    "sur_place": [
+     "PSI*",
+     "PT",
+     "PT*"
+    ]
+   },
+   "psup:7942": {
+    "voie": "ECT",
+    "uai": "0670086E",
+    "etablissement": "Lycée des métiers René Cassin",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:7953": {
+    "voie": "ECT",
+    "uai": "0670086E",
+    "etablissement": "Lycée des métiers René Cassin",
+    "sur_place": [
+     "ECT"
+    ]
+   },
    "psup:7975": {
     "voie": "MPSI",
     "uai": "0671636P",
     "etablissement": "Lycée ORT STRASBOURG",
     "sur_place": [
      "PSI"
+    ]
+   },
+   "psup:8088": {
+    "voie": "TSI",
+    "uai": "0680010S",
+    "etablissement": "Lycée Blaise Pascal",
+    "sur_place": [
+     "TSI"
     ]
    },
    "psup:8096": {
@@ -1443,6 +6106,23 @@
      "MP",
      "MP*",
      "PSI"
+    ]
+   },
+   "psup:8097": {
+    "voie": "PCSI",
+    "uai": "0680031P",
+    "etablissement": "Lycée Albert Schweitzer",
+    "sur_place": [
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:8165": {
+    "voie": "TPC",
+    "uai": "0681768C",
+    "etablissement": "Lycée Laurent de Lavoisier",
+    "sur_place": [
+     "TPC"
     ]
    },
    "psup:8182": {
@@ -1458,6 +6138,41 @@
      "PSI*"
     ]
    },
+   "psup:8183": {
+    "voie": "PCSI",
+    "uai": "0690026D",
+    "etablissement": "Lycée du Parc",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:8184": {
+    "voie": "BCPST",
+    "uai": "0690026D",
+    "etablissement": "Lycée du Parc",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:8213": {
+    "voie": "TB",
+    "uai": "0690038S",
+    "etablissement": "Lycée La Martinière Duchère",
+    "sur_place": [
+     "TB"
+    ]
+   },
+   "psup:8214": {
+    "voie": "ECT",
+    "uai": "0690038S",
+    "etablissement": "Lycée La Martinière Duchère",
+    "sur_place": [
+     "ECT"
+    ]
+   },
    "psup:8235": {
     "voie": "MPSI",
     "uai": "0690082P",
@@ -1465,6 +6180,31 @@
     "sur_place": [
      "MP",
      "PSI"
+    ]
+   },
+   "psup:8236": {
+    "voie": "PCSI",
+    "uai": "0690082P",
+    "etablissement": "Lycée Jean Perrin",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:8239": {
+    "voie": "ECT",
+    "uai": "0690097F",
+    "etablissement": "Lycée Claude Bernard",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:8247": {
+    "voie": "TSI",
+    "uai": "0690128P",
+    "etablissement": "Lycée Edouard Branly",
+    "sur_place": [
+     "TSI"
     ]
    },
    "psup:8291": {
@@ -1480,6 +6220,41 @@
      "PSI*"
     ]
    },
+   "psup:8292": {
+    "voie": "PCSI",
+    "uai": "0690522T",
+    "etablissement": "Lycée Aux Lazaristes",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:8293": {
+    "voie": "TSI",
+    "uai": "0690522T",
+    "etablissement": "Lycée Aux Lazaristes",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:8295": {
+    "voie": "PCSI",
+    "uai": "0690539L",
+    "etablissement": "Lycée Assomption Bellevue",
+    "sur_place": [
+     "PC"
+    ]
+   },
+   "psup:8296": {
+    "voie": "BCPST",
+    "uai": "0690539L",
+    "etablissement": "Lycée Assomption Bellevue",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
    "psup:8550": {
     "voie": "MPSI",
     "uai": "0692866R",
@@ -1491,6 +6266,68 @@
      "MPI*",
      "PSI",
      "PSI*"
+    ]
+   },
+   "psup:8551": {
+    "voie": "PCSI",
+    "uai": "0692866R",
+    "etablissement": "Lycée La Martiniere Monplaisir",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:8552": {
+    "voie": "PTSI",
+    "uai": "0692866R",
+    "etablissement": "Lycée La Martiniere Monplaisir",
+    "sur_place": [
+     "PSI",
+     "PSI*",
+     "PT",
+     "PT*"
+    ]
+   },
+   "psup:8553": {
+    "voie": "BCPST",
+    "uai": "0692866R",
+    "etablissement": "Lycée La Martiniere Monplaisir",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:8567": {
+    "voie": "ECT",
+    "uai": "0693478F",
+    "etablissement": "Lycée Condorcet",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:8620": {
+    "voie": "PTSI",
+    "uai": "0710012C",
+    "etablissement": "Lycée polyvalent Niépce-Balleure",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:8627": {
+    "voie": "PTSI",
+    "uai": "0710023P",
+    "etablissement": "Lycée La Prat's",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:8641": {
+    "voie": "TSI",
+    "uai": "0710054Y",
+    "etablissement": "Lycée Henri Parriat",
+    "sur_place": [
+     "TSI"
     ]
    },
    "psup:8648": {
@@ -1510,12 +6347,46 @@
      "PSI*"
     ]
    },
+   "psup:8691": {
+    "voie": "PCSI",
+    "uai": "0720029R",
+    "etablissement": "Lycée Montesquieu",
+    "sur_place": [
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:8693": {
+    "voie": "PTSI",
+    "uai": "0720033V",
+    "etablissement": "Lycée Polyvalent Gabriel Touchard - Washington",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:8694": {
+    "voie": "TSI",
+    "uai": "0720033V",
+    "etablissement": "Lycée Polyvalent Gabriel Touchard - Washington",
+    "sur_place": [
+     "TSI"
+    ]
+   },
    "psup:8732": {
     "voie": "MPSI",
     "uai": "0720896H",
     "etablissement": "Lycée Militaire Prytanee National",
     "sur_place": [
      "MP*",
+     "PSI"
+    ]
+   },
+   "psup:8733": {
+    "voie": "PCSI",
+    "uai": "0720896H",
+    "etablissement": "Lycée Militaire Prytanee National",
+    "sur_place": [
+     "PC",
      "PSI"
     ]
    },
@@ -1526,6 +6397,22 @@
     "sur_place": [
      "MP",
      "PSI"
+    ]
+   },
+   "psup:8781": {
+    "voie": "PCSI",
+    "uai": "0730013T",
+    "etablissement": "Lycée Vaugelas",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:8782": {
+    "voie": "TSI",
+    "uai": "0730016W",
+    "etablissement": "Lycée Monge",
+    "sur_place": [
+     "TSI"
     ]
    },
    "psup:8844": {
@@ -1539,6 +6426,40 @@
      "PSI*"
     ]
    },
+   "psup:8845": {
+    "voie": "PCSI",
+    "uai": "0740003B",
+    "etablissement": "Lycée Berthollet",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:8855": {
+    "voie": "PTSI",
+    "uai": "0740006E",
+    "etablissement": "Lycée Louis Lachenal",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:8946": {
+    "voie": "PCSI",
+    "uai": "0750647W",
+    "etablissement": "Lycée Turgot",
+    "sur_place": [
+     "PC"
+    ]
+   },
+   "psup:8947": {
+    "voie": "ECT",
+    "uai": "0750647W",
+    "etablissement": "Lycée Turgot",
+    "sur_place": [
+     "ECT"
+    ]
+   },
    "psup:8960": {
     "voie": "MPSI",
     "uai": "0750652B",
@@ -1546,6 +6467,15 @@
     "sur_place": [
      "MP",
      "MP*"
+    ]
+   },
+   "psup:8961": {
+    "voie": "PCSI",
+    "uai": "0750652B",
+    "etablissement": "Lycée Charlemagne",
+    "sur_place": [
+     "PC",
+     "PC*"
     ]
    },
    "psup:8964": {
@@ -1557,6 +6487,22 @@
      "MP*"
     ]
    },
+   "psup:8965": {
+    "voie": "PCSI",
+    "uai": "0750654D",
+    "etablissement": "Lycée Henri IV",
+    "sur_place": [
+     "PC*"
+    ]
+   },
+   "psup:8966": {
+    "voie": "BCPST",
+    "uai": "0750654D",
+    "etablissement": "Lycée Henri IV",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
    "psup:8974": {
     "voie": "MPSI",
     "uai": "0750655E",
@@ -1566,6 +6512,23 @@
      "MP*",
      "MPI*",
      "PSI*"
+    ]
+   },
+   "psup:8975": {
+    "voie": "PCSI",
+    "uai": "0750655E",
+    "etablissement": "Lycée Louis Le Grand",
+    "sur_place": [
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:8978": {
+    "voie": "PCSI",
+    "uai": "0750656F",
+    "etablissement": "Lycée Lavoisier",
+    "sur_place": [
+     "PC"
     ]
    },
    "psup:8982": {
@@ -1581,6 +6544,25 @@
      "PSI*"
     ]
    },
+   "psup:8983": {
+    "voie": "PCSI",
+    "uai": "0750658H",
+    "etablissement": "Lycée Saint-Louis (6ème)",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:8984": {
+    "voie": "BCPST",
+    "uai": "0750658H",
+    "etablissement": "Lycée Saint-Louis (6ème)",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
    "psup:8986": {
     "voie": "MPSI",
     "uai": "0750660K",
@@ -1588,6 +6570,22 @@
     "sur_place": [
      "MP",
      "MP*"
+    ]
+   },
+   "psup:8987": {
+    "voie": "PCSI",
+    "uai": "0750660K",
+    "etablissement": "Lycée Fénelon",
+    "sur_place": [
+     "PC*"
+    ]
+   },
+   "psup:8988": {
+    "voie": "BCPST",
+    "uai": "0750660K",
+    "etablissement": "Lycée Fénelon",
+    "sur_place": [
+     "BCPST"
     ]
    },
    "psup:8991": {
@@ -1601,6 +6599,35 @@
      "PSI*"
     ]
    },
+   "psup:8992": {
+    "voie": "PCSI",
+    "uai": "0750663N",
+    "etablissement": "Lycée Chaptal",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:8993": {
+    "voie": "PTSI",
+    "uai": "0750663N",
+    "etablissement": "Lycée Chaptal",
+    "sur_place": [
+     "PSI",
+     "PSI*",
+     "PT*"
+    ]
+   },
+   "psup:8994": {
+    "voie": "BCPST",
+    "uai": "0750663N",
+    "etablissement": "Lycée Chaptal",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
    "psup:8998": {
     "voie": "MPSI",
     "uai": "0750667T",
@@ -1608,6 +6635,15 @@
     "sur_place": [
      "MP",
      "MP*",
+     "PSI*"
+    ]
+   },
+   "psup:8999": {
+    "voie": "PCSI",
+    "uai": "0750667T",
+    "etablissement": "Lycée Condorcet",
+    "sur_place": [
+     "PC",
      "PSI*"
     ]
    },
@@ -1621,6 +6657,32 @@
      "PSI*"
     ]
    },
+   "psup:9002": {
+    "voie": "PCSI",
+    "uai": "0750668U",
+    "etablissement": "Lycée Jacques Decour",
+    "sur_place": [
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:9024": {
+    "voie": "PTSI",
+    "uai": "0750675B",
+    "etablissement": "Lycée Voltaire",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:9025": {
+    "voie": "PTSI",
+    "uai": "0750676C",
+    "etablissement": "Lycée des Métiers Dorian",
+    "sur_place": [
+     "PT"
+    ]
+   },
    "psup:9043": {
     "voie": "MPSI",
     "uai": "0750679F",
@@ -1629,6 +6691,14 @@
      "MP",
      "MPI",
      "MPI*",
+     "PSI"
+    ]
+   },
+   "psup:9044": {
+    "voie": "PCSI",
+    "uai": "0750679F",
+    "etablissement": "Lycée Paul Valery",
+    "sur_place": [
      "PSI"
     ]
    },
@@ -1641,6 +6711,57 @@
      "PSI"
     ]
    },
+   "psup:9071": {
+    "voie": "PCSI",
+    "uai": "0750685M",
+    "etablissement": "Lycée Pierre-Gilles de Gennes - ENCPB",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:9072": {
+    "voie": "TB",
+    "uai": "0750685M",
+    "etablissement": "Lycée Pierre-Gilles de Gennes - ENCPB",
+    "sur_place": [
+     "TB"
+    ]
+   },
+   "psup:9073": {
+    "voie": "BCPST",
+    "uai": "0750685M",
+    "etablissement": "Lycée Pierre-Gilles de Gennes - ENCPB",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:9102": {
+    "voie": "PCSI",
+    "uai": "0750691U",
+    "etablissement": "Lycée Raspail",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:9103": {
+    "voie": "PTSI",
+    "uai": "0750691U",
+    "etablissement": "Lycée Raspail",
+    "sur_place": [
+     "PSI",
+     "PT",
+     "PT*"
+    ]
+   },
+   "psup:9104": {
+    "voie": "TSI",
+    "uai": "0750691U",
+    "etablissement": "Lycée Raspail",
+    "sur_place": [
+     "TSI"
+    ]
+   },
    "psup:9114": {
     "voie": "MPSI",
     "uai": "0750693W",
@@ -1648,6 +6769,24 @@
     "sur_place": [
      "MP*",
      "PSI"
+    ]
+   },
+   "psup:9115": {
+    "voie": "PCSI",
+    "uai": "0750693W",
+    "etablissement": "Lycée Buffon",
+    "sur_place": [
+     "PC*",
+     "PSI"
+    ]
+   },
+   "psup:9128": {
+    "voie": "PCSI",
+    "uai": "0750698B",
+    "etablissement": "Lycée Claude Bernard",
+    "sur_place": [
+     "PSI",
+     "PSI*"
     ]
    },
    "psup:9130": {
@@ -1663,6 +6802,74 @@
      "PSI*"
     ]
    },
+   "psup:9131": {
+    "voie": "PCSI",
+    "uai": "0750699C",
+    "etablissement": "Lycée Janson De Sailly",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:9132": {
+    "voie": "BCPST",
+    "uai": "0750699C",
+    "etablissement": "Lycée Janson De Sailly",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:9137": {
+    "voie": "PCSI",
+    "uai": "0750700D",
+    "etablissement": "Lycée Jean-Baptiste Say",
+    "sur_place": [
+     "PSI*"
+    ]
+   },
+   "psup:9138": {
+    "voie": "PTSI",
+    "uai": "0750700D",
+    "etablissement": "Lycée Jean-Baptiste Say",
+    "sur_place": [
+     "PSI*",
+     "PT*"
+    ]
+   },
+   "psup:9139": {
+    "voie": "BCPST",
+    "uai": "0750700D",
+    "etablissement": "Lycée Jean-Baptiste Say",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:9141": {
+    "voie": "PCSI",
+    "uai": "0750704H",
+    "etablissement": "Lycée Carnot",
+    "sur_place": [
+     "PC"
+    ]
+   },
+   "psup:9144": {
+    "voie": "PCSI",
+    "uai": "0750705J",
+    "etablissement": "Lycée Honoré De Balzac",
+    "sur_place": [
+     "PC"
+    ]
+   },
+   "psup:9149": {
+    "voie": "ECT",
+    "uai": "0750707L",
+    "etablissement": "Ecole Nationale De Commerce",
+    "sur_place": [
+     "ECT"
+    ]
+   },
    "psup:9467": {
     "voie": "MPSI",
     "uai": "0753840S",
@@ -1670,6 +6877,17 @@
     "sur_place": [
      "MP",
      "MP*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:9468": {
+    "voie": "PCSI",
+    "uai": "0753840S",
+    "etablissement": "Lycée Stanislas",
+    "sur_place": [
+     "PC",
+     "PC*",
      "PSI",
      "PSI*"
     ]
@@ -1686,12 +6904,45 @@
      "PSI*"
     ]
    },
+   "psup:9475": {
+    "voie": "PCSI",
+    "uai": "0753873C",
+    "etablissement": "Lycée Fénelon Sainte-Marie",
+    "sur_place": [
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:9503": {
+    "voie": "ECT",
+    "uai": "0754042L",
+    "etablissement": "Lycée Le Rebours",
+    "sur_place": [
+     "ECT"
+    ]
+   },
    "psup:9570": {
     "voie": "MPSI",
     "uai": "0760052U",
     "etablissement": "Lycée François 1er",
     "sur_place": [
      "MP"
+    ]
+   },
+   "psup:9571": {
+    "voie": "PCSI",
+    "uai": "0760052U",
+    "etablissement": "Lycée François 1er",
+    "sur_place": [
+     "PC"
+    ]
+   },
+   "psup:9579": {
+    "voie": "PTSI",
+    "uai": "0760058A",
+    "etablissement": "Lycée Schuman Perret",
+    "sur_place": [
+     "PT"
     ]
    },
    "psup:9586": {
@@ -1706,6 +6957,56 @@
      "PSI*"
     ]
    },
+   "psup:9587": {
+    "voie": "PCSI",
+    "uai": "0760090K",
+    "etablissement": "Lycée Pierre Corneille",
+    "sur_place": [
+     "PC",
+     "PC*",
+     "PSI*"
+    ]
+   },
+   "psup:9588": {
+    "voie": "BCPST",
+    "uai": "0760090K",
+    "etablissement": "Lycée Pierre Corneille",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:9601": {
+    "voie": "PTSI",
+    "uai": "0760095R",
+    "etablissement": "Lycée Blaise Pascal",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:9613": {
+    "voie": "ECT",
+    "uai": "0760109F",
+    "etablissement": "Lycée Les Bruyères",
+    "sur_place": [
+     "ECT"
+    ]
+   },
+   "psup:9616": {
+    "voie": "TSI",
+    "uai": "0760110G",
+    "etablissement": "Lycée Marcel Sembat",
+    "sur_place": [
+     "TSI"
+    ]
+   },
+   "psup:9779": {
+    "voie": "PTSI",
+    "uai": "0770920G",
+    "etablissement": "Lycée polyvalent La Fayette",
+    "sur_place": [
+     "PT*"
+    ]
+   },
    "psup:9796": {
     "voie": "MPSI",
     "uai": "0770927P",
@@ -1713,6 +7014,47 @@
     "sur_place": [
      "MP",
      "PSI"
+    ]
+   },
+   "psup:9797": {
+    "voie": "PCSI",
+    "uai": "0770927P",
+    "etablissement": "Lycée Francois Ier",
+    "sur_place": [
+     "PC",
+     "PSI"
+    ]
+   },
+   "psup:9798": {
+    "voie": "BCPST",
+    "uai": "0770927P",
+    "etablissement": "Lycée Francois Ier",
+    "sur_place": [
+     "BCPST"
+    ]
+   },
+   "psup:9799": {
+    "voie": "PCSI",
+    "uai": "0770930T",
+    "etablissement": "Lycée Henri Moissan",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:9802": {
+    "voie": "PTSI",
+    "uai": "0770931U",
+    "etablissement": "Lycée Pierre de Coubertin",
+    "sur_place": [
+     "PT"
+    ]
+   },
+   "psup:9803": {
+    "voie": "TSI",
+    "uai": "0770931U",
+    "etablissement": "Lycée Pierre de Coubertin",
+    "sur_place": [
+     "TSI"
     ]
    },
    "psup:9808": {
@@ -1723,6 +7065,14 @@
      "MP"
     ]
    },
+   "psup:9809": {
+    "voie": "PCSI",
+    "uai": "0770933W",
+    "etablissement": "Lycée Jacques Amyot",
+    "sur_place": [
+     "PC"
+    ]
+   },
    "psup:9954": {
     "voie": "MPSI",
     "uai": "0780015T",
@@ -1730,6 +7080,14 @@
     "sur_place": [
      "MP",
      "PSI"
+    ]
+   },
+   "psup:9969": {
+    "voie": "PCSI",
+    "uai": "0781512V",
+    "etablissement": "Lycée Descartes",
+    "sur_place": [
+     "PC"
     ]
    }
   }

@@ -1,9 +1,11 @@
 """Lot prépas (ordre 2026-10-09-1335 ; décisions de Matteo 11993, 11998, 12001 ; D12 de Jarvis) : la chaîne d'une
 prépa, servie par `suites` et par le refus de `metiers` sur une prépa, produite ici par UNE seule fonction (`chaine`).
 
-Chaîne : voie de 1re année -> 2e année (arrêté de 1995, art. 2), étoilée ou non et sur place ou non (MESR) -> 3e année
-possible (ministère) -> banques de concours de la 2e année et leurs écoles (SCEI, statistiques 2025) -> distribution
-observée des intégrés (SCEI : dispersion d'abord, trois bornes). Une prépa ne mène jamais à un métier ici, et aucune
+Chaîne : voie de 1re année -> 2e année (arrêté de 1995 ; page du ministère pour la TB), étoilée ou non et sur place ou
+non (MESR) -> 3e année possible (ministère) -> banques de concours de la 2e année, leurs écoles et leurs places (SCEI,
+statistiques du millésime de `prepas_scei_<millésime>.json`) -> distribution observée des intégrés (SCEI : dispersion
+d'abord, trois bornes). Lot A après prépa (ordre 2026-11-21-1235) : les 8 voies scientifiques de 1re année, et les voies
+de commerce ECG et ECT câblées aux places 2026 de la couche 1 (`_chaine_commerce`). Une prépa ne mène jamais à un métier ici, et aucune
 école n'est dite « destination » : « la MP prépare aux concours de [banque], qui recrutent pour [écoles] ».
 
 Les données viennent de `src/v2/prepas_chaine.json`, `prepas_scei_2025.json` et `cs_acces.json`, construites par
@@ -28,7 +30,7 @@ def sabotage() -> str | None:
 
 DOSSIER = Path(__file__).parent
 CHAINE = json.loads((DOSSIER / "prepas_chaine.json").read_text(encoding="utf-8"))
-_SCEI_FICHIER = DOSSIER / "prepas_scei_2025.json"
+_SCEI_FICHIER = DOSSIER / "prepas_scei_2026.json"   # lot A : un seul millésime pour les 9 2e années (arbitrage 1 de Jarvis)
 
 
 def charger_scei(chemin: Path) -> dict | None:
@@ -37,23 +39,49 @@ def charger_scei(chemin: Path) -> dict | None:
 
 
 SCEI = charger_scei(_SCEI_FICHIER)
+MILLESIME = (SCEI or {}).get("source", {}).get("millesime")
 CS_ACCES = json.loads((DOSSIER / "cs_acces.json").read_text(encoding="utf-8"))
 
 PHRASE_PREPA = ("Une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle "
                 "conduit en 2e année, puis aux concours des écoles.")
-LIBELLE_A_REPRENDRE = ("Libellé à reprendre : « la [2e année] prépare aux concours de [banque], qui recrutent pour "
-                       "[écoles] (SCEI, statistiques 2025) ». Jamais « mène à » une école, jamais une chance, jamais un "
-                       "taux d'intégration.")
-BORNES = "l'an passé (2025), au niveau national, tous lycées confondus, parmi ceux qui ont intégré via SCEI"
+# Lot A : le millésime de SCEI est lu dans le fichier servi, jamais tapé (arbitrage 1 de Jarvis, 21/11 : « l'an passé
+# (2025) » serait faux aux vœux du 18/01/2027).
+LIBELLE_A_REPRENDRE = (f"Libellé à reprendre : « la [2e année] prépare aux concours de [banque], qui recrutent pour "
+                       f"[écoles] (SCEI, statistiques {MILLESIME}) » ; pour des places : « [n] places offertes à la session "
+                       f"{MILLESIME} aux candidats de [2e année] (SCEI) ». Jamais « mène à » une école, jamais une chance, "
+                       "jamais un taux d'intégration, jamais des places additionnées d'une banque à l'autre.")
+BORNES = (f"à la session {MILLESIME}, au niveau national, tous lycées confondus, parmi ceux qui ont intégré via SCEI")
 HORS_LOT = ("La chaîne de cette voie n'est pas encore relue dans ma base (sont relues : MPSI et MP2I, et les CUPGE "
             "par leur fiche).")
 # M10d (relecture de la prod) : la phrase d'avant était du jargon de relecture (« relue dans ma base ») ; celle-ci est
 # écrite pour l'élève. Les voies bio et techno (BCPST, TB, TPC : 68 fiches) n'ont aucune 2e année MP, MPI ou PSI : les
 # classes étoilées « (MP*, MPI*, PSI*…) » ne leur sont plus servies (mesure du 17/11, relecture-prod/M10.md). Levier
 # `prepa_generique_partout` : la phrase et les classes étoilées d'avant.
-HORS_LOT_ELEVE = ("Je n'ai pas encore le détail de la suite de cette voie (2e année et concours qui lui sont propres) ; "
-                  "je l'ai pour MPSI et MP2I, et pour les CUPGE par leur fiche.")
-VOIES_SANS_ETOILE = frozenset({"BCPST", "TB", "TPC"})
+VOIES_CHAINE = tuple(CHAINE["arrete"]["voies"])        # lot A : les voies scientifiques dont la chaîne est servie
+VOIES_COMMERCE = ("ECG", "ECT")
+
+
+def couvertes(commerce: bool = True) -> str:
+    """Les voies dont la chaîne est servie, tirées des données (B6xx du lot A : la phrase disait « MPSI et MP2I » en dur et
+    serait devenue fausse le jour du merge). Levier `prepa_hors_lot_liste_figee` : la liste d'avant."""
+    if sabotage() == "prepa_hors_lot_liste_figee":
+        return "MPSI et MP2I"
+    v = list(VOIES_CHAINE) + (list(VOIES_COMMERCE) if commerce else [])
+    return ", ".join(v[:-1]) + " et " + v[-1]
+
+
+def hors_lot_eleve(commerce: bool = True) -> str:
+    return ("Je n'ai pas encore le détail de la suite de cette voie (2e année et concours qui lui sont propres) ; je l'ai "
+            f"pour {couvertes(commerce)}, et pour les CUPGE par leur fiche.")
+
+
+HORS_LOT_ELEVE = hors_lot_eleve()
+# Lot A : une voie n'a pas de classes étoilées si aucune de ses 2e années n'est étoilée dans un lycée du MESR (mesure du
+# 21/11 sur prepas_chaine.json : PSI* 123, MP* 73, PC* 59, MPI* 55, PT* 19, aucune TSI*, TPC*, BCPST*, TB*). Avant, la
+# liste était tapée (BCPST, TB, TPC) et la TSI recevait les classes étoilées.
+_ETOILEES = {c.rstrip("*") for x in CHAINE["lycees"]["fiches"].values() for c in (x["sur_place"] or []) if c.endswith("*")}
+VOIES_SANS_ETOILE = frozenset(v for v, x in CHAINE["arrete"]["voies"].items()
+                              if not set(x["deuxiemes_annees"]) & _ETOILEES)
 # Un CUPGE est un parcours de licence d'université : la phrase des CPGE (« ne délivre pas de diplôme ») n'y est pas établie.
 PHRASE_CUPGE = ("Un CUPGE est un parcours d'université qui prépare aux grandes écoles ; ce qu'il prépare dépend de "
                 "l'université, et aucun métier n'est relié à ce parcours dans ma base.")
@@ -66,7 +94,17 @@ def _norme(texte: str) -> str:
 
 
 _VOIES = {"MP2I": re.compile(r"\bmp2i\b|mathematiques physique ingenierie (et )?informatique"),
-          "MPSI": re.compile(r"\bmpsi\b|mathematiques? physique (et )?sciences de l ingenieur")}
+          "MPSI": re.compile(r"\bmpsi\b|mathematiques? physique (et )?sciences de l ingenieur"),
+          # lot A : sigles et noms de l'arrêté de 1995 (copie du corpus, l. 59, 61, 165, 181, 213)
+          "PCSI": re.compile(r"\bpcsi\b|physique chimie (et )?sciences de l ingenieur"),
+          "PTSI": re.compile(r"\bptsi\b|physique technologie (et )?sciences de l ingenieur"),
+          "TSI": re.compile(r"\btsi\b|technologie (et )?sciences industrielles"),
+          "BCPST": re.compile(r"\bbcpst\b|biologie chimie physique (et )?sciences de la terre"),
+          "TPC": re.compile(r"\btpc\b|technologie physique (et )?chimie"),
+          "TB": re.compile(r"\btb\b|technologie (et )?biologie")}
+# « TB » est aussi la mention très bien (« mention TB », « bac TB ») : son sigle ne se lit qu'à côté d'un mot de prépa,
+# ou demandé seul (même règle que D1 et D2, cf. `_CONTEXTE_D`). Son nom complet suffit.
+_NOM_SEUL = {"TB": re.compile(r"technologie (et )?biologie")}
 _CUPGE = re.compile(r"\bcupge\b|cycle universitaire (de )?prepara|classe preparatoire universitaire|prepa (a la fac|"
                     r"universitaire|integree)")
 # Lot 1 éco-gestion (ordre 2026-10-22-1450, B118) : les voies de la classe préparatoire économique et commerciale, telles
@@ -96,10 +134,8 @@ HORS_LOT_ECO = ("La suite de cette voie (2e année, concours des écoles de comm
 # qui ne préparent pas d'abord les concours des écoles de commerce (G8 N2, psup:4289), et disait « ma base ». ECG, ECT et
 # une voie éco non précisée gardent la parenthèse des écoles de commerce ; D1 et D2 n'en reçoivent aucune. Levier
 # `prepa_eco_phrase_avant` : la phrase d'avant pour toutes.
-HORS_LOT_ECO_ELEVE = ("Je n'ai pas encore le détail de la suite de cette voie (2e année, concours des écoles de commerce, "
-                      "banques BCE et Ecricome) ; je l'ai pour MPSI et MP2I, et pour les CUPGE par leur fiche.")
-HORS_LOT_D = ("Je n'ai pas encore le détail de la suite de cette voie (2e année et concours qui lui sont propres) ; je "
-              "l'ai pour MPSI et MP2I, et pour les CUPGE par leur fiche.")
+# Lot A : la phrase éco des voies ECG, ECT et éco non précisée n'est plus servie qu'en l'absence de la couche 1
+# (`_chaine_eco`) ; elle et celle de D1, D2 nomment les voies couvertes par `couvertes()`, jamais une liste tapée.
 
 
 # B212 (train P1, ordre 2026-10-27-1915) : la chaîne générique d'une fiche (classes étoilées, banques de la filière
@@ -109,8 +145,6 @@ HORS_LOT_D = ("Je n'ai pas encore le détail de la suite de cette voie (2e anné
 # voies éco. Test d'accès L3 (docs/couverture/l3/mesures/ACCES-l3.md) : psup:10024 (Lettres) et psup:11017 (B/L)
 # recevaient MP*, PSI* et les banques X-ENS, Mines-Ponts. Une voie hors de ces règles et hors éco n'est pas relue.
 REGLES_SCIENTIFIQUES = ("M01", "I10")
-HORS_LOT_AUTRE = ("La suite de cette voie (2e année, concours, écoles) n'est pas encore relue dans ma base : sont relues "
-                  "les voies MPSI et MP2I, et les CUPGE par leur fiche.")
 
 
 def voie_non_scientifique(fiche: dict | None) -> bool:
@@ -127,7 +161,7 @@ def voie_eco_fiche(fiche: dict | None) -> str | None:
             return voie
     return None
 _CPGE = re.compile(r"\bcpge\b|\bclasses? prepa(ratoire)?s?\b|\bprepas?\b")
-_DEUXIEME = re.compile(r"(?:^| )(mpi|mp|psi)( ?\*| etoile)?(?= |$)")
+_DEUXIEME = re.compile(r"(?:^| )(mpi|mp|psi|pc|pt)( ?\*| etoile)?(?= |$)")   # lot A : PC et PT
 _NIVEAUX = re.compile(r"\b(licence|master|bts|but|doctorat|deust|dut)\b")
 
 
@@ -138,7 +172,12 @@ def voie_demandee(texte: str | None) -> str | None:
     if not n or _NIVEAUX.search(n):
         return None
     for voie, motif in _VOIES.items():
+        if voie not in ("MP2I", "MPSI") and sabotage() == "prepa_voies_lot_a_ignorees":
+            continue
         if motif.search(n):
+            nom = _NOM_SEUL.get(voie)
+            if nom and not nom.search(n) and not (_CONTEXTE_D.search(n) or n == voie.lower()):
+                continue
             return voie
     if _CUPGE.search(n):
         return "CUPGE"
@@ -163,13 +202,15 @@ def est_prepa(fiche: dict | None) -> bool:
     return bool(fiche) and (fiche.get("type") in ("cpge", "cupge") or (fiche.get("intitule") or "").startswith("CUPGE - "))
 
 
-def _source(cle: str) -> dict:
-    s = (SCEI or {}).get("source") if cle == "scei_2025" else CHAINE["sources"][cle]
+def _source(cle) -> dict:
+    """`cle` : une clé de `CHAINE["sources"]`, « scei » (la source du fichier SCEI servi), ou une source déjà formée
+    (dict : la source des places 2026, lue dans la base par `_chaine_commerce`)."""
+    s = cle if isinstance(cle, dict) else (SCEI or {}).get("source") if cle == "scei" else CHAINE["sources"][cle]
     return {"id": s["id"], "organisme": s["organisme"], "url": s["url"], "licence": s["licence"],
             "libelle": f"{s['organisme']} : « {s['libelle']} », {s['url']} (relevé le {s['releve']})"}
 
 
-def _enr(cle: str, relation: str, source: str, texte: str, titre: str | None = None) -> dict:
+def _enr(cle: str, relation: str, source, texte: str, titre: str | None = None) -> dict:
     s = _source(source)
     return {"id": ident("p", cle), "relation": relation, "source": s, "url": s["url"], "titre": titre,
             "date_releve": None, "diplome": None, "diplomes": [], "metier": None, "niveau": None, "texte": texte,
@@ -180,54 +221,101 @@ def _banques(fil: str) -> list[dict]:
     return (SCEI or {}).get("filieres", {}).get(fil, {}).get("banques", [])
 
 
-def _banque_demandee(concours: str, fil: str) -> dict | None:
-    n = _norme(concours).replace("ccinp", "commun inp").replace("x ens", "polytechnique")
+def _banques_demandees(concours: str, fil: str) -> list[dict]:
+    """Les banques de la 2e année qui partagent le plus de mots avec le concours demandé, TOUTES celles à égalité (lot A :
+    « Agro-Véto » en BCPST touche « CPGE BCPST AGRO » et « CPGE BCPST VÉTO » ; l'ancienne règle n'en gardait qu'une)."""
+    def norme(t: str) -> str:   # même normalisation des deux côtés (avant, « ccinp » n'était réécrit que dans la demande)
+        return _norme(t).replace("ccinp", "commun inp").replace("x ens", "polytechnique")
+    n = norme(concours)
+    exactes = [b for b in _banques(fil) if norme(b["banque"]) == n]
+    if exactes:                 # un nom de banque exact l'emporte seul
+        return exactes
     mots = set(n.split()) - {"concours", "banque", "commun", "de", "des", "la", "le"}
-    meilleures = []
-    for b in _banques(fil):
-        nb = set(_norme(b["banque"]).split())
-        score = len(mots & nb)
-        if score:
-            meilleures.append((score, b))
-    meilleures.sort(key=lambda x: -x[0])
-    return meilleures[0][1] if meilleures else None
+    scores = [(len(mots & set(norme(b["banque"]).split())), b) for b in _banques(fil)]
+    meilleur = max((x for x, _ in scores), default=0)
+    return [b for x, b in scores if x and x == meilleur]
+
+
+def _places_ecole(x: dict, fil: str) -> str:
+    """Les places d'une ligne d'école de SCEI, dites de ce qu'elles comptent ; rien si la ligne n'en a pas (jamais
+    « 0 place », demande b de Jarvis du 21/11)."""
+    if x.get("places"):
+        return f" ({_places(x['places'])})"
+    if x.get("places_communes"):
+        return f" ({_places(x['places_communes'])}*)"   # l'étoile est définie une fois par bloc (`def_places`)
+    return ""
+
+
+def _places(n: int) -> str:
+    return f"{_n(n)} place" + ("s" if n > 1 else "")
+
+
+def _valeur_places(n: int, eid: str, cle: str, libelle: str, source_id: str) -> dict:
+    return {"valeur": float(n), "unite": "places", "id": eid, "cle": cle, "source_id": source_id, "libelle": libelle}
 
 
 def _bloc_scei(fil: str, enrs: dict, valeurs: list, concours: str | None) -> list[str]:
     if SCEI is None:
         return []
     f = SCEI["filieres"][fil]
+    m = MILLESIME
+    sid = SCEI["source"]["id"]
     lignes = []
     banques = f["banques"]
+    def_places = (f"Places : offertes à la session {m} aux candidats de {fil}, école par école (SCEI) ; jamais "
+                  "additionnées d'une banque à l'autre, une école qui recrute par plusieurs banques y figure plusieurs "
+                  "fois ; « * » : places communes à plusieurs 2e années, que SCEI ne répartit pas.")
     if concours:
-        b = _banque_demandee(concours, fil)
-        if not b:
+        demandees = _banques_demandees(concours, fil)
+        if not demandees:
             return [f"- En {fil} : aucune banque de SCEI ne correspond à « {concours} » ; banques de cette 2e année : "
                     + ", ".join(x["banque"] for x in banques) + "."]
-        e = _enr(f"scei2025|{fil}|{b['banque']}", "ecoles_d_une_banque", "scei_2025",
-                 f"{fil}, {b['banque']} : " + " ; ".join(x["ecole"] for x in b["ecoles"]))
-        enrs[e["id"]] = e
-        noms = [x["ecole"] for x in b["ecoles"]][:ECOLES_MAX]
-        reste = len(b["ecoles"]) - len(noms)
-        lignes.append(f"- En {fil}, « {b['banque']} » recrute pour {len(b['ecoles'])} écoles ou voies d'école "
-                      f"(intitulés de SCEI, ordre de SCEI, pas un classement) [[{e['id']}]] : " + " ; ".join(noms)
-                      + (f" ; et {reste} autres" if reste else "") + ".")
-        if b.get("site"):
-            lignes.append(f"  Site officiel du concours : {b['site']}")
+        for b in demandees:
+            e = _enr(f"scei{m}|{fil}|{b['banque']}", "ecoles_d_une_banque", "scei",
+                     f"{fil}, {b['banque']} : " + " ; ".join(x["ecole"] + _places_ecole(x, fil) for x in b["ecoles"]))
+            enrs[e["id"]] = e
+            choix = b["ecoles"][:ECOLES_MAX]
+            reste = len(b["ecoles"]) - len(choix)
+            noms = [x["ecole"] + _places_ecole(x, fil) for x in choix]
+            lignes.append(f"- En {fil}, « {b['banque']} » recrute pour {len(b['ecoles'])} écoles ou voies d'école "
+                          f"(intitulés de SCEI, ordre de SCEI, pas un classement) [[{e['id']}]] : " + " ; ".join(noms)
+                          + (f" ; et {reste} autres" if reste else "") + ".")
+            valeurs += [_valeur_places(x["places"], e["id"], f"scei{m}.{fil}.places.{b['banque']}.{x['ecole']}",
+                                       f"Places de {x['ecole']} en {fil}, {b['banque']} (SCEI {m})", sid)
+                        for x in choix if x.get("places")]
+            valeurs += [_valeur_places(x["places_communes"], e["id"],
+                                       f"scei{m}.{fil}.places_communes.{b['banque']}.{x['ecole']}",
+                                       f"Places communes de {x['ecole']}, {b['banque']} (SCEI {m})", sid)
+                        for x in choix if x.get("places_communes")]
+            if b.get("site"):
+                lignes.append(f"  Site officiel du concours : {b['site']}")
+        lignes.append("  " + def_places)
         return lignes
-    e = _enr(f"scei2025|{fil}|banques", "banques_d_une_2e_annee", "scei_2025",
-             f"{fil} : banques " + " ; ".join(f"{x['banque']} ({len(x['ecoles'])})" for x in banques))
+
+    def _resume(x):
+        t = f"{x['banque']} ({len(x['ecoles'])}"
+        if x.get("places_filiere"):
+            t += f" ; {_places(x['places_filiere'])}" + (" hors *" if x.get("lignes_places_communes") else "")
+        return t + ")"
+    e = _enr(f"scei{m}|{fil}|banques", "banques_d_une_2e_annee", "scei",
+             f"{fil} : banques " + " ; ".join(_resume(x) for x in banques))
     enrs[e["id"]] = e
-    lignes.append(f"- Banques de concours ouvertes à la {fil} (SCEI, statistiques 2025) [[{e['id']}]], avec le nombre "
-                  "d'écoles ou de voies d'école qui y recrutent : "
-                  + " ; ".join(f"{x['banque']} ({len(x['ecoles'])})" for x in banques)
+    lignes.append(f"- Banques de concours ouvertes à la {fil} (SCEI, statistiques {m}) [[{e['id']}]], avec le nombre "
+                  "d'écoles ou de voies d'école qui y recrutent et leurs places : "
+                  + " ; ".join(_resume(x) for x in banques)
+                  + (f" ; soit {_n(sum(x.get('places_filiere') or 0 for x in banques))} places au total"
+                     if sabotage() == "prepa_places_sommees" else "")
                   + ". Les écoles d'une banque : suites avec « concours ».")
+    lignes.append("  " + def_places)
+    valeurs += [_valeur_places(x["places_filiere"], e["id"], f"scei{m}.{fil}.places_banque.{x['banque']}",
+                               f"Places de la banque {x['banque']} en {fil} (SCEI {m})", sid)
+                for x in banques if x.get("places_filiere")]
     if sabotage() == "prepa_sans_dispersion":
         tete = ""
     else:
         tete = (f"{_n(f['integres_lignes_ecole'])} intégrés répartis sur {f['lignes_avec_integre']} écoles ou voies d'école "
                 f"; les 5 premières pèsent {_pct(f['part_5_premieres'])}. ")
-    d = _enr(f"scei2025|{fil}|distribution", "distribution_observee", "scei_2025",
+    d = _enr(f"scei{m}|{fil}|distribution", "distribution_observee", "scei",
              f"{fil} : {f['integres_lignes_ecole']} intégrés, {f['lignes_avec_integre']} écoles, 5 premières "
              f"{f['part_5_premieres']} %")
     enrs[d["id"]] = d
@@ -236,17 +324,16 @@ def _bloc_scei(fil: str, enrs: dict, valeurs: list, concours: str | None) -> lis
                   f"{premieres}. Ce n'est ni une chance individuelle ni un taux d'intégration (SCEI ne compte pas ceux "
                   "qui n'intègrent pas), et rien n'est publié par lycée.")
     valeurs.append({"valeur": float(f["part_5_premieres"]), "unite": "pct", "id": d["id"],
-                    "cle": f"scei2025.{fil}.part_5_premieres", "source_id": SCEI["source"]["id"],
-                    "libelle": f"Part des 5 premières écoles parmi les intégrés de {fil} (SCEI 2025, national)"})
-    valeurs += [{"valeur": float(x["part"]), "unite": "pct", "id": d["id"], "cle": f"scei2025.{fil}.part.{x['ecole']}",
-                 "source_id": SCEI["source"]["id"],
-                 "libelle": f"Part de {x['ecole']} parmi les intégrés de {fil} (SCEI 2025, national)"}
+                    "cle": f"scei{m}.{fil}.part_5_premieres", "source_id": sid,
+                    "libelle": f"Part des 5 premières écoles parmi les intégrés de {fil} (SCEI {m}, national)"})
+    valeurs += [{"valeur": float(x["part"]), "unite": "pct", "id": d["id"], "cle": f"scei{m}.{fil}.part.{x['ecole']}",
+                 "source_id": sid, "libelle": f"Part de {x['ecole']} parmi les intégrés de {fil} (SCEI {m}, national)"}
                 for x in f["premieres"]]
     return lignes
 
 
 def _n(x: int) -> str:
-    return f"{x:,}".replace(",", "\u202f")
+    return f"{x:,}".replace(",", " ")
 
 
 def _pct(x: float) -> str:
@@ -261,9 +348,33 @@ def _sans_scei(enrs: dict) -> list[str]:
             f"{m['banques_filiere']} »"]
 
 
-def chaine(voie: str, fid: str | None = None, fiche: dict | None = None,
-           concours: str | None = None) -> tuple[str, dict, list[dict]]:
-    """(texte, meta, valeurs). `voie` : MPSI, MP2I, CUPGE, CPGE, « 2e:MP » ; `fid` et `fiche` : la fiche demandée."""
+def _bloc_arrete(voie: str, enrs: dict) -> tuple[list[str], list[str]]:
+    """La 2e année d'une voie scientifique, citée de sa source (arrêté, ou page du ministère pour la TB)."""
+    a = CHAINE["arrete"]["voies"][voie]
+    fils = list(a["deuxiemes_annees"])
+    e = _enr(f"arrete1995|{voie}|deuxieme_annee", "deuxieme_annee", "arrete_1995", a["phrase"])
+    enrs[e["id"]] = e
+    if a["article"] == "2":       # « (VOIE) conduit en seconde année à ... » : la phrase nomme les 2e années
+        lignes = [f"1. 2e année [[{e['id']}]] : « {a['phrase']} »"]
+    else:                          # même nom en 2e année (art. 10 à 12 ; page du ministère pour la TB)
+        lignes = [f"1. 2e année : {', '.join(fils)}, du même nom que la 1re année. Source [[{e['id']}]] : « {a['phrase']} »"]
+    c = a.get("complement")
+    if c:
+        k = _enr(f"{c['source']}|{voie}|seconde_annee", "deuxieme_annee", c["source"], c["phrase"])
+        enrs[k["id"]] = k
+        lignes.append(f"   Et [[{k['id']}]] : « {c['phrase']} »")
+    if a.get("option"):
+        o = _enr(f"arrete1995|{voie}|option", "condition_option", "arrete_1995", a["option"])
+        enrs[o["id"]] = o
+        lignes.append(f"   Condition [[{o['id']}]] : « {a['option']} »")
+    return lignes, fils
+
+
+def chaine(voie: str, fid: str | None = None, fiche: dict | None = None, concours: str | None = None,
+           commerce: dict | None = None) -> tuple[str, dict, list[dict]]:
+    """(texte, meta, valeurs). `voie` : une voie de `VOIES_CHAINE`, ECG, ECT, D1, D2, ECO, LITT, CUPGE, CPGE, « 2e:MP » ;
+    `fid` et `fiche` : la fiche demandée ; `commerce` : les nœuds de concours et l'index des places de la couche 1
+    (`ecoles.commerce_prepa`), None sans la couche 1."""
     enrs: dict[str, dict] = {}
     valeurs: list[dict] = []
     quoi = f"[{fid}] {fiche['intitule']}" if fid and fiche else {"CPGE": "classe préparatoire (CPGE), voie non précisée",
@@ -273,21 +384,20 @@ def chaine(voie: str, fid: str | None = None, fiche: dict | None = None,
                                                                   }.get(voie, voie.replace("2e:", "2e année "))
     if voie == "CUPGE":
         return _chaine_cupge(fid, [f"Suite d'études : {quoi}.", PHRASE_CUPGE], enrs)
-    if (voie in VOIES_ECO or voie_eco_fiche(fiche)) and sabotage() != "prepa_eco_ignoree":
-        return _chaine_eco(quoi, enrs, voie if voie in VOIES_ECO else voie_eco_fiche(fiche))
+    v_eco = voie if voie in VOIES_ECO else voie_eco_fiche(fiche)
+    if v_eco and sabotage() != "prepa_eco_ignoree":
+        if v_eco in ("ECG", "ECT", "ECO") and commerce and sabotage() != "prepa_voies_lot_a_ignorees":
+            return _chaine_commerce(quoi, v_eco, fid, enrs, commerce, concours)
+        return _chaine_eco(quoi, enrs, v_eco, commerce=bool(commerce))
+    if sabotage() == "prepa_commerce_partout" and commerce and (voie == "LITT" or voie_non_scientifique(fiche)):
+        return _chaine_commerce(quoi, "ECO", fid, enrs, commerce, concours)
     if voie == "LITT" or (voie_non_scientifique(fiche) and sabotage() != "prepa_voie_non_scientifique_ignoree"):
-        return _chaine_autre(quoi, fiche, enrs)
+        return _chaine_autre(quoi, fiche, enrs, commerce=bool(commerce))
     lignes = [f"Suite d'études : {quoi}.", PHRASE_PREPA]
     m = CHAINE["ministere"]
-    if voie in ("MPSI", "MP2I"):
-        a = CHAINE["arrete"]["voies"][voie]
-        e = _enr(f"arrete1995|{voie}|deuxieme_annee", "deuxieme_annee", "arrete_1995", a["phrase"])
-        enrs[e["id"]] = e
-        lignes.append(f"1. 2e année [[{e['id']}]] : « {a['phrase']} »")
-        o = _enr(f"arrete1995|{voie}|option", "condition_option", "arrete_1995", a["option"])
-        enrs[o["id"]] = o
-        lignes.append(f"   Condition [[{o['id']}]] : « {a['option']} »")
-        fils = [x for x in a["deuxiemes_annees"]]
+    if voie in VOIES_CHAINE:
+        bloc, fils = _bloc_arrete(voie, enrs)
+        lignes += bloc
     elif voie.startswith("2e:"):
         fils = [voie[3:]]
         lignes.append(f"1. 2e année : {fils[0]}.")
@@ -295,12 +405,16 @@ def chaine(voie: str, fid: str | None = None, fiche: dict | None = None,
         fils = []
         voies = " ; ".join(f"{v} -> {', '.join(x['deuxiemes_annees'])}" for v, x in CHAINE["arrete"]["voies"].items())
         if fiche:
-            hors = HORS_LOT if sabotage() == "prepa_generique_partout" else HORS_LOT_ELEVE
+            hors = HORS_LOT if sabotage() == "prepa_generique_partout" else hors_lot_eleve(bool(commerce))
             lignes.append(f"1. Voie de cette fiche : {fiche.get('filiere') or '?'}. {hors}")
         else:
-            lignes.append(f"1. La suite dépend de la voie de 1re année. Voies relues ici : {voies} (arrêté du "
-                          "10/02/1995, art. 2) ; les autres voies ne sont pas encore relues dans ma base.")
-    if not (fiche and fiche.get("filiere") in VOIES_SANS_ETOILE and sabotage() != "prepa_generique_partout"):
+            lignes.append(f"1. La suite dépend de la voie de 1re année. Voies scientifiques dont j'ai le détail : {voies} "
+                          "(arrêté du 10/02/1995 ; page du ministère pour la TB)"
+                          + (" ; et les voies de commerce ECG et ECT (concours BCE et Ecricome)" if commerce else "")
+                          + ". Pour les autres voies, je n'ai pas encore le détail.")
+    voie_fiche = voie if voie in VOIES_CHAINE else (fiche or {}).get("filiere")
+    sans_etoile = voie_fiche in VOIES_SANS_ETOILE
+    if not (sans_etoile and sabotage() != "prepa_generique_partout"):
         et = CHAINE["arrete"]["etoile"]
         e = _enr("arrete1995|etoile", "classes_etoilees", "arrete_1995", et["phrase"])
         enrs[e["id"]] = e
@@ -308,15 +422,7 @@ def chaine(voie: str, fid: str | None = None, fiche: dict | None = None,
                       "étoile (*) », avec les mêmes horaires. Comment on y entre, et ce qu'elles changent aux concours : "
                       "non dit par ces sources.")
     if fid and fid in CHAINE["lycees"]["fiches"]:
-        ly = CHAINE["lycees"]["fiches"][fid]
-        e = _enr(f"mesr2025|{fid}", "deuxieme_annee_sur_place", "mesr_cpge",
-                 f"{ly['etablissement']} ({ly['uai']}) : {', '.join(ly['sur_place'] or [])}")
-        enrs[e["id"]] = e
-        manque = [x for x in fils if x not in (ly["sur_place"] or []) and f"{x}*" not in (ly["sur_place"] or [])]
-        lignes.append(f"   Dans ce lycée ({ly['etablissement']}) en 2025-2026 [[{e['id']}]] : "
-                      + (", ".join(ly["sur_place"]) if ly["sur_place"] else "aucune de ces 2e années")
-                      + (f" ; pas de {', '.join(manque)} sur place (elle se fait alors dans un autre lycée)."
-                         if manque else "."))
+        lignes.append(_ligne_lycee(fid, fils, enrs))
     t = _enr("esr|troisieme_annee", "troisieme_annee", "esr_cpge", m["troisieme_annee"])
     enrs[t["id"]] = t
     lignes.append(f"2. 3e année possible et après la prépa sans concours [[{t['id']}]] : « {m['troisieme_annee']} »")
@@ -328,7 +434,7 @@ def chaine(voie: str, fid: str | None = None, fiche: dict | None = None,
             for fil in fils:
                 lignes += _bloc_scei(fil, enrs, valeurs, concours)
             lignes.append(LIBELLE_A_REPRENDRE)
-            lignes.append(f"Source des concours : {_source('scei_2025')['libelle']}. Sites des concours : liens "
+            lignes.append(f"Source des concours : {_source('scei')['libelle']}. Sites des concours : liens "
                           "officiels seulement.")
     else:
         lignes.append("3. Concours :")
@@ -338,30 +444,141 @@ def chaine(voie: str, fid: str | None = None, fiche: dict | None = None,
     return "\n".join(lignes), meta, valeurs
 
 
-def _chaine_eco(quoi: str, enrs: dict, voie: str | None = None) -> tuple[str, dict, list[dict]]:
+def _ligne_lycee(fid: str, fils: list[str], enrs: dict) -> str:
+    ly = CHAINE["lycees"]["fiches"][fid]
+    e = _enr(f"mesr2025|{fid}", "deuxieme_annee_sur_place", "mesr_cpge",
+             f"{ly['etablissement']} ({ly['uai']}) : {', '.join(ly['sur_place'] or [])}")
+    enrs[e["id"]] = e
+    manque = [x for x in fils if x not in (ly["sur_place"] or []) and f"{x}*" not in (ly["sur_place"] or [])]
+    return (f"   Dans ce lycée ({ly['etablissement']}) en 2025-2026 [[{e['id']}]] : "
+            + (", ".join(ly["sur_place"]) if ly["sur_place"] else "aucune de ces 2e années")
+            + (f" ; pas de {', '.join(manque)} sur place (elle se fait alors dans un autre lycée)." if manque else "."))
+
+
+# ── Lot A, morceau 2 : les prépas de commerce vers les écoles et les places de la couche 1 ─────────────────
+BANQUES_COMMERCE = ("concours:bce", "concours:ecricome_prepa")
+
+
+def _plat(s: str) -> str:
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()).strip()
+
+
+def lignes_de_fiches(commerce: dict, cid: str, n: int) -> list[dict]:
+    """Les lignes de places « prépa » de la banque `cid`, ligne `n` du document, portées par les fiches d'entrée après
+    une prépa (porte L3) ; une ligne est comptée une fois même si plusieurs fiches de l'école la portent
+    (`toute_ecole`)."""
+    nom = _plat(commerce["noeuds"][cid]["nom"])
+    vues, out = set(), []
+    for fid in commerce["par_n"].get(n, []):
+        for x in commerce["places"][fid]:
+            k = (x["n"], x["libelle"], x["nombre"])
+            if x["n"] == n and x["colonne"] == "prepa" and _plat(x["libelle"]).startswith(nom) and k not in vues:
+                vues.add(k)
+                out.append(x)
+    return out
+
+
+def desaccords_noeud_fiches(commerce: dict) -> list[tuple]:
+    """Contrôle (arbitrage 3 de Jarvis, 21/11) : les programmes dont le nombre de places du nœud n'est pas celui que
+    portent leurs fiches d'entrée après prépa. Mesure du 21/11 sur la base servie : le seul cas attendu est Clermont
+    (nœud 60 = campus Clermont 40 + campus Marrakech 20, sans fiche pour Marrakech ; B597 de la couche 1)."""
+    out = []
+    for cid in BANQUES_COMMERCE:
+        for e in commerce["noeuds"].get(cid, {}).get("ecoles", []):
+            if commerce["par_n"].get(e["n"]):
+                f = sum(x["nombre"] for x in lignes_de_fiches(commerce, cid, e["n"]))
+                if f != e["places"]:
+                    out.append((cid, e["n"], e["places"], f))
+    return out
+
+
+def _chaine_commerce(quoi: str, voie: str, fid: str | None, enrs: dict, commerce: dict,
+                     concours: str | None) -> tuple[str, dict, list[dict]]:
+    """ECG, ECT et une prépa de commerce non précisée : la phrase du ministère qui relie la voie aux banques BCE et
+    Ecricome (page des CPGE, l. 19), puis les programmes de chaque banque avec leurs places 2026 (document du ministère,
+    colonne « prépa », nœuds de la couche 1) et la fiche d'entrée après prépa qui porte la même ligne du document (`n`).
+    Le document ne sépare pas l'ECG de l'ECT : les mêmes places sont rendues aux deux, et la chaîne le dit."""
+    m = CHAINE["ministere"]
+    valeurs: list[dict] = []
+    lignes = [f"Suite d'études : {quoi}.", PHRASE_PREPA]
+    e = _enr("esr|commerce_prepare_aux", "concours_de_la_voie", "esr_cpge", m["commerce_prepare_aux"])
+    enrs[e["id"]] = e
+    lignes.append(f"1. Concours [[{e['id']}]] : « {m['commerce_prepare_aux']} »")
+    if fid and fid in CHAINE["lycees"]["fiches"]:
+        lignes.append(_ligne_lycee(fid, [voie], enrs))
+    src = commerce["source"]
+    cids = [c for c in BANQUES_COMMERCE if c in commerce["noeuds"]]
+    if concours:
+        nc = _plat(concours)
+        choisis = [c for c in cids if any(w in nc for w in _plat(commerce["noeuds"][c]["nom"]).split()[:1])]
+        cids = choisis or cids
+    k = 2
+    for cid in cids:
+        x = commerce["noeuds"][cid]
+        progs = []
+        for p in x["ecoles"]:
+            if sabotage() == "prepa_commerce_par_nom":
+                fiches = [f for f, nomf in commerce["noms"].items() if _plat(p["ecole_programme"])[:12] in _plat(nomf)]
+            else:
+                fiches = [f for f in commerce["par_n"].get(p["n"], [])]
+            f_pl = sum(y["nombre"] for y in lignes_de_fiches(commerce, cid, p["n"])) if fiches else None
+            if not fiches:
+                t = f"{p['ecole_programme']} : {_n(p['places'])} (pas de fiche d'entrée après prépa dans ma base)"
+            elif f_pl is not None and f_pl < p["places"]:
+                t = (f"[{fiches[0]}] {p['ecole_programme']} : {_n(p['places'])} places tous campus, dont {_n(f_pl)} sur "
+                     "le campus de la fiche")
+            else:
+                t = f"[{fiches[0]}] {p['ecole_programme']} : {_n(p['places'])}"
+            progs.append(t)
+            valeurs.append(_valeur_places(p["places"], ident("p", f"places2026|{cid}"), f"places2026.{cid}.{p['n']}",
+                                          f"Places 2026 de {p['ecole_programme']} par {x['nom']} (document du ministère)",
+                                          src["id"]))
+        r = _enr(f"places2026|{cid}", "places_d_un_concours", src,
+                 f"{x['nom']} : {x['places']} places, {len(x['ecoles'])} programmes : " + " ; ".join(progs))
+        enrs[r["id"]] = r
+        part = ("le document ne sépare pas l'ECG de l'ECT" if sabotage() != "prepa_ect_part_inventee"
+                else "dont la part réservée à l'ECT")
+        lignes.append(f"{k}. Places offertes en 2026 aux candidats de prépa par {x['nom']} [[{r['id']}]] (fiche du concours "
+                      f": [{cid}]) : "
+                      f"{_n(x['places'])} places sur {len(x['ecoles'])} programmes (document du ministère des places "
+                      f"2026, colonne « prépa » ; {part}). Places par programme : " + " ; ".join(progs) + ".")
+        valeurs.append(_valeur_places(x["places"], r["id"], f"places2026.{cid}.total",
+                                      f"Places 2026 offertes par {x['nom']} aux candidats de prépa", src["id"]))
+        k += 1
+    lignes.append("Une fiche d'école : lire_fiche sur son id. Épreuves et dates des concours : non connues de ma base.")
+    t = _enr("esr|troisieme_annee", "troisieme_annee", "esr_cpge", m["troisieme_annee"])
+    enrs[t["id"]] = t
+    lignes.append(f"{k}. Cursus et après la prépa sans concours [[{t['id']}]] : « {m['troisieme_annee']} »")
+    return "\n".join(lignes), {"prepa": "ECO", "enregistrements": enrs, "nb": len(cids), "mentions_master": [],
+                               "scei": False, "deuxiemes_annees": [], "concours": cids}, valeurs
+
+
+def _chaine_eco(quoi: str, enrs: dict, voie: str | None = None, commerce: bool = False) -> tuple[str, dict, list[dict]]:
     """Lot 1 éco-gestion : une prépa éco reçoit la phrase des CPGE et le cursus du ministère (page générale des CPGE,
     toutes voies), jamais les classes étoilées ni les banques scientifiques ; sa suite n'est pas dans la base. `voie` :
-    ECG, ECT, D1, D2, ECO ou None (R7)."""
+    ECG, ECT, D1, D2, ECO ou None (R7). Lot A : ne sert plus que D1, D2, et ECG, ECT sans la couche 1."""
     m = CHAINE["ministere"]
     t = _enr("esr|troisieme_annee", "troisieme_annee", "esr_cpge", m["troisieme_annee"])
     enrs[t["id"]] = t
     hors = (HORS_LOT_ECO if sabotage() == "prepa_eco_phrase_avant"
-            else HORS_LOT_D if voie in ("D1", "D2") else HORS_LOT_ECO_ELEVE)
+            else hors_lot_eleve(commerce) if voie in ("D1", "D2")
+            else ("Je n'ai pas encore le détail de la suite de cette voie (2e année, concours des écoles de commerce, "
+                  f"banques BCE et Ecricome) ; je l'ai pour {couvertes(False)}, et pour les CUPGE par leur fiche."))
     lignes = [f"Suite d'études : {quoi}.", PHRASE_PREPA, f"1. {hors}",
               f"2. Cursus et après la prépa sans concours [[{t['id']}]] : « {m['troisieme_annee']} »"]
     return "\n".join(lignes), {"prepa": "ECO", "enregistrements": enrs, "nb": 0, "mentions_master": [], "scei": False,
                                "deuxiemes_annees": []}, []
 
 
-def _chaine_autre(quoi: str, fiche: dict | None, enrs: dict) -> tuple[str, dict, list[dict]]:
+def _chaine_autre(quoi: str, fiche: dict | None, enrs: dict, commerce: bool = False) -> tuple[str, dict, list[dict]]:
     """B212 : une prépa d'une voie ni scientifique ni éco reçoit la phrase des CPGE et le cursus du ministère (page
     générale des CPGE, toutes voies, comme `_chaine_eco`), jamais les classes étoilées ni les banques scientifiques."""
     m = CHAINE["ministere"]
     t = _enr("esr|troisieme_annee", "troisieme_annee", "esr_cpge", m["troisieme_annee"])
     enrs[t["id"]] = t
     lignes = [f"Suite d'études : {quoi}.", PHRASE_PREPA,
-              (f"1. Voie de cette fiche : {fiche.get('filiere') or '?'}. {HORS_LOT_AUTRE}" if fiche
-               else f"1. {HORS_LOT_AUTRE}"),
+              (f"1. Voie de cette fiche : {fiche.get('filiere') or '?'}. {hors_lot_eleve(commerce)}" if fiche
+               else f"1. {hors_lot_eleve(commerce)}"),
               f"2. Cursus et après la prépa sans concours [[{t['id']}]] : « {m['troisieme_annee']} »"]
     return "\n".join(lignes), {"prepa": "LITT" if fiche is None else "AUTRE", "enregistrements": enrs, "nb": 0,
                                 "mentions_master": [], "scei": False, "deuxiemes_annees": []}, []
