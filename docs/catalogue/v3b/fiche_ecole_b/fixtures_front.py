@@ -1,5 +1,5 @@
 """Fiche d'école, variante B : fixtures du site tirées de VRAIES sorties de la route (`src/api/fiches.lire`, avec le bloc
-`ecole`) et de la trame `formations`, jamais écrites à la main. Les 7 fiches des vecteurs, plus psup:25821 (fiche
+`ecole`) et de la trame `formations`, jamais écrites à la main. Les fiches des vecteurs, plus psup:25821 (fiche
 publique sans couche 1, qui doit rester inchangée).
 
 Usage : PYTHONPATH=. python docs/catalogue/v3b/fiche_ecole_b/fixtures_front.py <base.sqlite> <racine du dépôt front>
@@ -15,8 +15,9 @@ from pathlib import Path
 
 from src.api import fiches, forme
 
-IDS = ["psup:26156", "psup:26129", "psup:12043", "univ:e503246ef39", "psup:26125", "univ:ef185526a77", "univ:ed51e2fcf34",
-       "psup:25821"]
+# Les fiches des vecteurs du contrat (lues dans vecteurs.json, jamais retapées), plus psup:25821 (fiche publique).
+VECTEURS = json.loads((Path(__file__).with_name("vecteurs.json")).read_text(encoding="utf-8"))["vecteurs"]
+IDS = [v["id"] for v in VECTEURS] + ["psup:25821"]
 
 
 def main() -> None:
@@ -26,7 +27,7 @@ def main() -> None:
     code = subprocess.run(["git", "rev-parse", "--short=8", "HEAD"], capture_output=True, text=True).stdout.strip()
     origine = {"base_sha_fichier": sha, "code_back": code, "ecrit_par": "OrientIA docs/catalogue/v3b/fiche_ecole_b/fixtures_front.py"}
     reponse = fiches.lire(con, IDS, base_sha=sha)
-    if reponse["inconnus"] or any("ecole" not in f for f in reponse["fiches"][:7]):
+    if reponse["inconnus"] or any("ecole" not in f for f in reponse["fiches"][:len(VECTEURS)]):
         raise SystemExit("fiche inconnue ou sans bloc ecole")
     trame = forme.formations({"designees": IDS}, con)
     d = front / "src/lib/api/__fixtures__"

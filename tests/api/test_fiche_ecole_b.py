@@ -63,6 +63,7 @@ def test_le_fichier_est_dans_l_image_et_tire_de_la_base_des_vecteurs():
     ref = json.loads(FE.REF.read_text(encoding="utf-8"))
     assert ref["_origine"]["base_sha_fichier"] == SHA
     assert len(ref["fiches"]) == 379
+    assert {e["prix"]["statut"] for e in ref["fiches"].values()} == {"total", "partiel", "fourchette", "premiere_annee", "non_publie"}
 
 
 @avec_base
@@ -70,6 +71,8 @@ def test_le_fichier_est_dans_l_image_et_tire_de_la_base_des_vecteurs():
 def test_vecteurs_du_contrat(con, v):
     b = _ecole(con, v["id"])
     assert b["mode"] == "reference"
+    # `prix.texte` (la phrase de la base) n'est pas dans l'oracle, qui lit la structure de l'Onisep.
+    b = {**b, "prix": {k: x for k, x in b["prix"].items() if k != "texte"}}
     assert {k: b[k] for k in v["ecole"]} == v["ecole"]
 
 
@@ -170,3 +173,57 @@ def test_selon_ecole_garde_ses_lignes(con):
     f = F.lire(con, ["psup:26156"], base_sha=SHA)["fiches"][0]
     assert any(l.startswith("Que deviennent les 596 diplômés") for l in f["selon_ecole"]["lignes"])
     assert any("(RNCP40810)" in l for l in f["selon_ecole"]["lignes"]), "Claire garde ses phrases telles quelles"
+
+
+@avec_base
+def test_portes_entree_et_roles_v2(con):
+    """Relecture E1, B1 et C9 : chaque porte dit son entrée (bac+N) et son rôle ; TBS (entrée après un bac+3) a sa porte AST2
+    à l'entrée 3, et ses portes BCE à l'entrée 2 ; la part « Campus Paris » d'ISC est une part de sa porte (egalite_partie)."""
+    tbs = {x["voie"]: x for x in _ecole(con, "univ:ea785331ae9")["places"]["voies"]}
+    assert tbs["Concours propre AST2"]["entree_bac_plus"] == 3 and tbs["BCE"]["entree_bac_plus"] == 2
+    assert tbs["Concours international"]["internationale"] is True
+    isc = {x["voie"]: x for x in _ecole(con, "psup:51917")["places"]["voies"]}
+    assert isc["Campus Paris"]["role"] == "egalite_partie" and isc["Concours propre"]["role"] == "egalite"
+
+
+@avec_base
+def test_reference_juridique_hors_de_la_phrase(con):
+    """Relecture E2, C10 : « (Code de l'éducation, D. 613-38 à D. 613-45) » sort de la phrase et va en `valeur_reference`
+    (140 fiches, mesure du 21/11)."""
+    ids = [r[0] for r in con.execute("SELECT id FROM valeur WHERE champ = 'ecole_cle'")]
+    bs = [b["ecole"] for i in range(0, len(ids), 50) for b in F.lire(con, ids[i:i + 50], base_sha=SHA)["fiches"]]
+    assert not any("Code de l'éducation" in b["valeur"] for b in bs)
+    assert sum(1 for b in bs if b["valeur_reference"]) == 140
+
+
+@avec_base
+def test_repli_du_titre_et_precision(con):
+    assert _ecole(con, "psup:12043")["titre"]["libelle"].startswith("Diplôme d'école visé par l'État, ")
+    assert _ecole(con, "psup:51917")["titre"]["precision"] == "Parcours Sport-Etudes (Football)"
+
+
+@avec_base
+def test_gratuite_lue_dans_la_base(con):
+    """Relecture E1, C6 : la gratuité vient de la base (`cout.gratuit_*`, 20 fiches), comme la phrase de Claire."""
+    assert _ecole(con, "psup:26268")["prix"]["gratuit_apprentissage"] == "en_apprentissage"
+    assert _ecole(con, "psup_app:48138")["prix"]["gratuit_apprentissage"] == "pour_l_apprenti"
+    ids = [r[0] for r in con.execute("SELECT id FROM valeur WHERE champ = 'ecole_cle'")]
+    bs = [b["ecole"] for i in range(0, len(ids), 50) for b in F.lire(con, ids[i:i + 50], base_sha=SHA)["fiches"]]
+    assert sum(1 for b in bs if b["prix"] and b["prix"]["gratuit_apprentissage"]) == 20
+
+
+@avec_base
+@pytest.mark.parametrize("levier", ["ecole_porte_sans_annee", "ecole_code_dans_valeur"])
+def test_leviers_v2_font_rougir_les_vecteurs(con, monkeypatch, levier):
+    """Chaque mécanisme de la version 2 a son levier : sous lui, au moins un vecteur du contrat n'est plus rendu."""
+    def ecarts() -> int:
+        n = 0
+        for v in VECTEURS["vecteurs"]:
+            b = _ecole(con, v["id"])
+            b = {**b, "prix": {k: x for k, x in b["prix"].items() if k != "texte"}}
+            n += {k: b[k] for k in v["ecole"]} != v["ecole"]
+        return n
+    assert ecarts() == 0
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", levier)
+    assert ecarts() > 0
+

@@ -1,10 +1,11 @@
 {
  "_origine": {
   "base_sha_fichier": "6c6761484548",
-  "ecrit_par": "docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py"
+  "ecrit_par": "docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py (version 2)"
  },
  "seuils": {
   "autre_pct": 50,
+  "autre_dit_pct": 10,
   "petit_effectif": 50
  },
  "vecteurs": [
@@ -12,12 +13,13 @@
    "id": "psup:26156",
    "pourquoi": "ESSEC, bachelor, Parcoursup, devenir, grade de licence",
    "ecole": {
-    "version": "1",
+    "version": "2",
     "titre": {
      "type": "Bachelor",
      "type_source": "onisep",
      "libelle": "Bachelor, ESSEC Business School",
-     "intitule": "Bachelor en sciences du management - diplôme d'études supérieures de management international"
+     "intitule": "Bachelor en sciences du management - diplôme d'études supérieures de management international",
+     "precision": null
     },
     "reconnaissance": {
      "vise": true,
@@ -31,10 +33,17 @@
      "duree_ans": 4
     },
     "valeur": "Il est contrôlé par l'État et il a la même valeur qu'une licence. Avec lui, on peut candidater en master, à l'université comme en école.",
+    "valeur_reference": null,
     "prix": {
+     "statut": "total",
      "total_eur": 72253,
-     "par_an_eur": 18000,
-     "texte": "72 253 euros pour les 4 ans (selon l'Onisep, tarif 2026), soit environ 18 000 euros par an en moyenne (le total divisé par 4)"
+     "annees": 4,
+     "par_an_eur": 18100,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "gratuit_apprentissage": null
     },
     "places": {
      "portee": "programme",
@@ -46,6 +55,9 @@
        "voie": "SESAME",
        "nombre": 620,
        "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": false,
        "campus": null
       },
       {
@@ -53,6 +65,9 @@
        "voie": "Admissions internationales",
        "nombre": 265,
        "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": true,
        "campus": null
       },
       {
@@ -60,6 +75,9 @@
        "voie": "AST",
        "nombre": 10,
        "debut_programme": 0,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": false,
        "campus": null
       }
      ]
@@ -93,14 +111,15 @@
    "affichage": {
     "titre": "Bachelor, ESSEC Business School",
     "sous_titre": "Bachelor en sciences du management - diplôme d'études supérieures de management international",
+    "etiquette": "Grade de licence",
     "bandeau": [
      {
       "valeur": "Bac+4",
-      "libelle": "visé, grade de licence"
+      "libelle": "en 4 ans, après le bac"
      },
      {
-      "valeur": "18 000 €",
-      "libelle": "par an environ"
+      "valeur": "18 100 €",
+      "libelle": "par an en moyenne, 4 ans"
      },
      {
       "valeur": "290",
@@ -108,21 +127,22 @@
      },
      {
       "valeur": "64 %",
-      "libelle": "poursuivent leurs études"
+      "libelle": "poursuivent leurs études en France, 28 % non détaillés, toute l'école"
      }
     ]
    }
   },
   {
    "id": "psup:26129",
-   "pourquoi": "PSB, titrée « Formation des écoles de commerce et de management », programme grande école, salaire",
+   "pourquoi": "PSB, titrée « Formation des écoles de commerce et de management », programme grande école, salaire, 62 500 € sur 5 ans (C11)",
    "ecole": {
-    "version": "1",
+    "version": "2",
     "titre": {
      "type": "Programme grande école",
      "type_source": "onisep",
      "libelle": "Programme grande école, PSB Paris School of Business",
-     "intitule": "Diplôme du programme grande école de PSB"
+     "intitule": "Diplôme du programme grande école de PSB",
+     "precision": null
     },
     "reconnaissance": {
      "vise": true,
@@ -136,10 +156,17 @@
      "duree_ans": 5
     },
     "valeur": "Il est contrôlé par l'État et il a la même valeur qu'un master.",
+    "valeur_reference": null,
     "prix": {
+     "statut": "total",
      "total_eur": 62500,
-     "par_an_eur": 13000,
-     "texte": "62 500 euros pour les 5 ans (selon l'Onisep, tarif 2026), soit environ 13 000 euros par an en moyenne (le total divisé par 5)"
+     "annees": 5,
+     "par_an_eur": 12500,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "gratuit_apprentissage": null
     },
     "places": {
      "portee": "programme",
@@ -151,6 +178,9 @@
        "voie": "SESAME",
        "nombre": 200,
        "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": false,
        "campus": null
       },
       {
@@ -158,6 +188,9 @@
        "voie": "Admission internationale",
        "nombre": 50,
        "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": true,
        "campus": null
       },
       {
@@ -165,6 +198,9 @@
        "voie": "Concours France",
        "nombre": 30,
        "debut_programme": 0,
+       "entree_bac_plus": 1,
+       "role": null,
+       "internationale": false,
        "campus": null
       },
       {
@@ -172,6 +208,9 @@
        "voie": "Admission internationale",
        "nombre": 30,
        "debut_programme": 0,
+       "entree_bac_plus": 1,
+       "role": null,
+       "internationale": true,
        "campus": null
       },
       {
@@ -179,6 +218,9 @@
        "voie": "Concours France",
        "nombre": 50,
        "debut_programme": 0,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": false,
        "campus": null
       },
       {
@@ -186,6 +228,9 @@
        "voie": "Admission internationale",
        "nombre": 50,
        "debut_programme": 0,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": true,
        "campus": null
       },
       {
@@ -193,6 +238,9 @@
        "voie": "Concours France",
        "nombre": 800,
        "debut_programme": 0,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": false,
        "campus": null
       },
       {
@@ -200,6 +248,9 @@
        "voie": "Admission internationale",
        "nombre": 200,
        "debut_programme": 0,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": true,
        "campus": null
       }
      ]
@@ -233,14 +284,15 @@
    "affichage": {
     "titre": "Programme grande école, PSB Paris School of Business",
     "sous_titre": "Diplôme du programme grande école de PSB",
+    "etiquette": "Grade de master",
     "bandeau": [
      {
       "valeur": "Bac+5",
-      "libelle": "visé, grade de master"
+      "libelle": "en 5 ans, après le bac"
      },
      {
-      "valeur": "13 000 €",
-      "libelle": "par an environ"
+      "valeur": "12 500 €",
+      "libelle": "par an en moyenne, 5 ans"
      },
      {
       "valeur": "260",
@@ -248,21 +300,22 @@
      },
      {
       "valeur": "56 %",
-      "libelle": "en emploi 12 mois après"
+      "libelle": "en emploi salarié en France, 33 % non détaillés"
      }
     ]
    }
   },
   {
    "id": "psup:12043",
-   "pourquoi": "EGC Chalon, sans devenir, visé sans grade (repli du titre), places pour toute l'école",
+   "pourquoi": "EGC Chalon, sans devenir, visé sans grade (repli du titre), parts sans campus d'une porte (egalite_partie)",
    "ecole": {
-    "version": "1",
+    "version": "2",
     "titre": {
      "type": null,
      "type_source": null,
-     "libelle": "Diplôme visé par l'État, EGC de Chalon-sur-Saône",
-     "intitule": "Diplôme supérieur en marketing, commerce et gestion"
+     "libelle": "Diplôme d'école visé par l'État, EGC de Chalon-sur-Saône",
+     "intitule": "Diplôme supérieur en marketing, commerce et gestion",
+     "precision": null
     },
     "reconnaissance": {
      "vise": true,
@@ -275,11 +328,18 @@
      "sortie_bac_plus": 3,
      "duree_ans": 3
     },
-    "valeur": "Il est contrôlé par l'État, au niveau bac+3, mais il n'a pas la valeur d'une licence. Pour entrer en master à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide (Code de l'éducation, D. 613-38 à D. 613-45).",
+    "valeur": "Il est contrôlé par l'État, au niveau bac+3, mais il n'a pas la valeur d'une licence. Pour entrer en master à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide.",
+    "valeur_reference": "Code de l'éducation, D. 613-38 à D. 613-45",
     "prix": {
+     "statut": "total",
      "total_eur": 17700,
+     "annees": 3,
      "par_an_eur": 5900,
-     "texte": "17 700 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 5 900 euros par an en moyenne (le total divisé par 3)"
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "gratuit_apprentissage": null
     },
     "places": {
      "portee": "programme",
@@ -291,6 +351,9 @@
        "voie": "Concours EGC",
        "nombre": 70,
        "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": "egalite",
+       "internationale": false,
        "campus": null
       },
       {
@@ -298,6 +361,9 @@
        "voie": null,
        "nombre": 50,
        "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": "egalite_partie",
+       "internationale": false,
        "campus": null
       },
       {
@@ -305,6 +371,9 @@
        "voie": null,
        "nombre": 10,
        "debut_programme": 0,
+       "entree_bac_plus": 1,
+       "role": "egalite_partie",
+       "internationale": false,
        "campus": null
       },
       {
@@ -312,6 +381,9 @@
        "voie": null,
        "nombre": 10,
        "debut_programme": 0,
+       "entree_bac_plus": 2,
+       "role": "egalite_partie",
+       "internationale": false,
        "campus": null
       }
      ]
@@ -332,16 +404,17 @@
    },
    "etablissement": "EGC de Chalon-sur-Saône",
    "affichage": {
-    "titre": "Diplôme visé par l'État, EGC de Chalon-sur-Saône",
+    "titre": "Diplôme d'école visé par l'État, EGC de Chalon-sur-Saône",
     "sous_titre": "Diplôme supérieur en marketing, commerce et gestion",
+    "etiquette": "Visé, sans valeur de licence",
     "bandeau": [
      {
       "valeur": "Bac+3",
-      "libelle": "visé, sans grade"
+      "libelle": "en 3 ans, après le bac"
      },
      {
       "valeur": "5 900 €",
-      "libelle": "par an environ"
+      "libelle": "par an en moyenne, 3 ans"
      },
      {
       "valeur": "20",
@@ -356,14 +429,15 @@
   },
   {
    "id": "univ:e503246ef39",
-   "pourquoi": "ESSEC, programme grande école, fiche `univ:` d'école, sans Parcoursup",
+   "pourquoi": "ESSEC, programme grande école, fiche `univ:` d'école, entrée après une prépa",
    "ecole": {
-    "version": "1",
+    "version": "2",
     "titre": {
      "type": "Programme grande école",
      "type_source": "onisep",
      "libelle": "Programme grande école, ESSEC Business School",
-     "intitule": "Diplôme du programme grande école de l'ESSEC"
+     "intitule": "Diplôme du programme grande école de l'ESSEC",
+     "precision": null
     },
     "reconnaissance": {
      "vise": true,
@@ -377,10 +451,17 @@
      "duree_ans": 3
     },
     "valeur": "Il est contrôlé par l'État et il a la même valeur qu'un master.",
+    "valeur_reference": null,
     "prix": {
+     "statut": "total",
      "total_eur": 66940,
-     "par_an_eur": 22000,
-     "texte": "66 940 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 22 000 euros par an en moyenne (le total divisé par 3)"
+     "annees": 3,
+     "par_an_eur": 22300,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "gratuit_apprentissage": null
     },
     "places": {
      "portee": "programme",
@@ -392,6 +473,9 @@
        "voie": "BCE",
        "nombre": 445,
        "debut_programme": 2,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": false,
        "campus": null
       },
       {
@@ -399,6 +483,9 @@
        "voie": "AST France",
        "nombre": 175,
        "debut_programme": 2,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": false,
        "campus": null
       },
       {
@@ -406,6 +493,9 @@
        "voie": "AST International",
        "nombre": 355,
        "debut_programme": 2,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": true,
        "campus": null
       },
       {
@@ -413,6 +503,9 @@
        "voie": "AST One Year Intensive Track",
        "nombre": 15,
        "debut_programme": 2,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": false,
        "campus": null
       }
      ]
@@ -435,22 +528,23 @@
    "affichage": {
     "titre": "Programme grande école, ESSEC Business School",
     "sous_titre": "Diplôme du programme grande école de l'ESSEC",
+    "etiquette": "Grade de master",
     "bandeau": [
      {
       "valeur": "Bac+5",
-      "libelle": "visé, grade de master"
+      "libelle": "en 3 ans, après un bac+2"
      },
      {
-      "valeur": "22 000 €",
-      "libelle": "par an environ"
+      "valeur": "22 300 €",
+      "libelle": "par an en moyenne, 3 ans"
      },
      {
       "valeur": "445",
-      "libelle": "places au concours, tout le programme"
+      "libelle": "places au concours en 2026, entrée après un bac+2"
      },
      {
       "valeur": "56 %",
-      "libelle": "en emploi 12 mois après"
+      "libelle": "en emploi salarié en France, 38 % non détaillés, toute l'école"
      }
     ]
    }
@@ -459,12 +553,13 @@
    "id": "psup:26125",
    "pourquoi": "NEOMA Reims, école à plusieurs campus, devenir « tous campus confondus »",
    "ecole": {
-    "version": "1",
+    "version": "2",
     "titre": {
      "type": "Bachelor",
      "type_source": "onisep",
      "libelle": "Bachelor, NEOMA Business School - Campus de Reims",
-     "intitule": "Bachelor en sciences du management - diplôme d'études supérieures en développement international et entrepreneuriat"
+     "intitule": "Bachelor en sciences du management - diplôme d'études supérieures en développement international et entrepreneuriat",
+     "precision": null
     },
     "reconnaissance": {
      "vise": true,
@@ -478,10 +573,17 @@
      "duree_ans": 4
     },
     "valeur": "Il est contrôlé par l'État et il a la même valeur qu'une licence. Avec lui, on peut candidater en master, à l'université comme en école.",
+    "valeur_reference": null,
     "prix": {
+     "statut": "total",
      "total_eur": 56000,
+     "annees": 4,
      "par_an_eur": 14000,
-     "texte": "56 000 euros pour les 4 ans (selon l'Onisep, tarif 2026), soit environ 14 000 euros par an en moyenne (le total divisé par 4)"
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "gratuit_apprentissage": null
     },
     "places": {
      "portee": "programme",
@@ -493,6 +595,9 @@
        "voie": "SESAME",
        "nombre": 770,
        "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": false,
        "campus": null
       },
       {
@@ -500,6 +605,9 @@
        "voie": "Concours international",
        "nombre": 70,
        "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": true,
        "campus": null
       },
       {
@@ -507,6 +615,9 @@
        "voie": "Concours international",
        "nombre": 20,
        "debut_programme": 0,
+       "entree_bac_plus": 1,
+       "role": null,
+       "internationale": true,
        "campus": null
       },
       {
@@ -514,6 +625,9 @@
        "voie": "Concours international",
        "nombre": 10,
        "debut_programme": 0,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": true,
        "campus": null
       }
      ]
@@ -547,14 +661,15 @@
    "affichage": {
     "titre": "Bachelor, NEOMA Business School - Campus de Reims",
     "sous_titre": "Bachelor en sciences du management - diplôme d'études supérieures en développement international et entrepreneuriat",
+    "etiquette": "Grade de licence",
     "bandeau": [
      {
       "valeur": "Bac+4",
-      "libelle": "visé, grade de licence"
+      "libelle": "en 4 ans, après le bac"
      },
      {
       "valeur": "14 000 €",
-      "libelle": "par an environ"
+      "libelle": "par an en moyenne, 4 ans"
      },
      {
       "valeur": "110",
@@ -562,7 +677,7 @@
      },
      {
       "valeur": "81 %",
-      "libelle": "poursuivent leurs études"
+      "libelle": "poursuivent leurs études en France, 13 % non détaillés, toute l'école"
      }
     ]
    }
@@ -571,12 +686,13 @@
    "id": "univ:ef185526a77",
    "pourquoi": "Clermont School of Business, porte BCE au campus de Clermont (40), Marrakech hors fiche (B597)",
    "ecole": {
-    "version": "1",
+    "version": "2",
     "titre": {
      "type": "Programme grande école",
      "type_source": "onisep",
      "libelle": "Programme grande école, Clermont School of Business (ESC Clermont)",
-     "intitule": "Diplôme du programme grande école de Clermont School of Business"
+     "intitule": "Diplôme du programme grande école de Clermont School of Business",
+     "precision": null
     },
     "reconnaissance": {
      "vise": true,
@@ -590,10 +706,17 @@
      "duree_ans": 3
     },
     "valeur": "Il est contrôlé par l'État et il a la même valeur qu'un master.",
+    "valeur_reference": null,
     "prix": {
+     "statut": "total",
      "total_eur": 35700,
-     "par_an_eur": 12000,
-     "texte": "35 700 euros pour les 3 ans (selon l'Onisep, tarif 2026), soit environ 12 000 euros par an en moyenne (le total divisé par 3)"
+     "annees": 3,
+     "par_an_eur": 11900,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "gratuit_apprentissage": null
     },
     "places": {
      "portee": "programme",
@@ -605,6 +728,9 @@
        "voie": "BCE (campus Clermont)",
        "nombre": 40,
        "debut_programme": 2,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": false,
        "campus": "Clermont-Ferrand"
       },
       {
@@ -612,6 +738,9 @@
        "voie": "Concours propre AST 1",
        "nombre": 40,
        "debut_programme": 2,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": false,
        "campus": null
       },
       {
@@ -619,6 +748,9 @@
        "voie": "Admissions internationales",
        "nombre": 10,
        "debut_programme": 2,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": true,
        "campus": null
       },
       {
@@ -626,6 +758,9 @@
        "voie": "Concours propre AST 2",
        "nombre": 400,
        "debut_programme": 2,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": false,
        "campus": null
       },
       {
@@ -633,6 +768,9 @@
        "voie": "Admissions internationales",
        "nombre": 190,
        "debut_programme": 2,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": true,
        "campus": null
       }
      ]
@@ -655,36 +793,38 @@
    "affichage": {
     "titre": "Programme grande école, Clermont School of Business (ESC Clermont)",
     "sous_titre": "Diplôme du programme grande école de Clermont School of Business",
+    "etiquette": "Grade de master",
     "bandeau": [
      {
       "valeur": "Bac+5",
-      "libelle": "visé, grade de master"
+      "libelle": "en 3 ans, après un bac+2"
      },
      {
-      "valeur": "12 000 €",
-      "libelle": "par an environ"
+      "valeur": "11 900 €",
+      "libelle": "par an en moyenne, 3 ans"
      },
      {
-      "valeur": "40",
-      "libelle": "places au concours, campus de Clermont-Ferrand"
+      "valeur": "80",
+      "libelle": "places au concours en 2026, entrée après un bac+2"
      },
      {
       "valeur": "51 %",
-      "libelle": "en emploi 12 mois après"
+      "libelle": "en emploi salarié en France, 29 % non détaillés"
      }
     ]
    }
   },
   {
    "id": "univ:ed51e2fcf34",
-   "pourquoi": "ESSEC et CentraleSupélec, prix en fourchette (pas de total ni de prix par an), autre > 50 %",
+   "pourquoi": "ESSEC et CentraleSupélec, prix en fourchette, admission sur dossier, autre > 50 % (B5, C2, C5)",
    "ecole": {
-    "version": "1",
+    "version": "2",
     "titre": {
      "type": null,
      "type_source": null,
-     "libelle": "Diplôme visé par l'État, ESSEC Business School",
-     "intitule": "Diplôme sciences des données et techniques analytiques pour la gestion"
+     "libelle": "Diplôme d'école visé par l'État, ESSEC Business School",
+     "intitule": "Diplôme sciences des données et techniques analytiques pour la gestion",
+     "precision": null
     },
     "reconnaissance": {
      "vise": true,
@@ -698,10 +838,17 @@
      "duree_ans": 2
     },
     "valeur": "Il est contrôlé par l'État et il a la même valeur qu'un master.",
+    "valeur_reference": null,
     "prix": {
+     "statut": "fourchette",
      "total_eur": null,
+     "annees": null,
      "par_an_eur": null,
-     "texte": "entre 29 240 et 42 630 euros pour le cursus, selon le parcours (selon l'Onisep, tarif 2026)"
+     "min_eur": 29240,
+     "max_eur": 42630,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "gratuit_apprentissage": null
     },
     "places": {
      "portee": "programme",
@@ -713,6 +860,9 @@
        "voie": "Admission sur dossier",
        "nombre": 100,
        "debut_programme": 3,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": false,
        "campus": null
       }
      ]
@@ -733,24 +883,884 @@
    "places_parcoursup": null,
    "etablissement": "ESSEC Business School",
    "affichage": {
-    "titre": "Diplôme visé par l'État, ESSEC Business School",
+    "titre": "Diplôme d'école visé par l'État, ESSEC Business School",
     "sous_titre": "Diplôme sciences des données et techniques analytiques pour la gestion",
+    "etiquette": "Grade de master",
     "bandeau": [
      {
       "valeur": "Bac+5",
-      "libelle": "visé, grade de master"
+      "libelle": "en 2 ans, après un bac+3"
      },
      {
-      "valeur": "Selon le parcours",
-      "libelle": "prix, voir le coût"
+      "valeur": "29 240 à 42 630 €",
+      "libelle": "le cursus de 2 ans, selon le parcours"
      },
      {
       "valeur": "100",
-      "libelle": "places au concours, tout le programme"
+      "libelle": "places sur dossier en 2026, entrée après un bac+3"
      },
      {
-      "valeur": "Peu suivi",
-      "libelle": "59 % en situation non détaillée"
+      "valeur": "Devenir mal connu",
+      "libelle": "59 % dans une situation non détaillée"
+     }
+    ]
+   }
+  },
+  {
+   "id": "univ:ea785331ae9",
+   "pourquoi": "TBS, entrée après un bac+3 : la tuile garde la seule porte AST2 (B1)",
+   "ecole": {
+    "version": "2",
+    "titre": {
+     "type": "Programme grande école",
+     "type_source": "onisep",
+     "libelle": "Programme grande école, TBS Education",
+     "intitule": "Diplôme du programme grande école de TBS Education",
+     "precision": null
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "master",
+     "rncp": "RNCP36421",
+     "rncp_fin": "31/08/2027"
+    },
+    "niveau": {
+     "entree_bac_plus": 3,
+     "sortie_bac_plus": 5,
+     "duree_ans": 2
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'un master.",
+    "valeur_reference": null,
+    "prix": {
+     "statut": "total",
+     "total_eur": 34000,
+     "annees": 2,
+     "par_an_eur": 17000,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "gratuit_apprentissage": null
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": true,
+     "voies": [
+      {
+       "colonne": "prepa",
+       "voie": "BCE",
+       "nombre": 360,
+       "debut_programme": 2,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "prepa",
+       "voie": "Littéraires",
+       "nombre": 30,
+       "debut_programme": 2,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "Concours propre AST1",
+       "nombre": 40,
+       "debut_programme": 2,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": "Concours propre AST2",
+       "nombre": 380,
+       "debut_programme": 2,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": "Concours international",
+       "nombre": 80,
+       "debut_programme": 2,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": true,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": {
+     "portee": "ecole_tous_campus",
+     "suivis": 1066,
+     "parts_pct": {
+      "emploi_salarie_fr": 51,
+      "poursuite_etudes": 15,
+      "autre": 34
+     },
+     "promotion": "2024",
+     "salaire_median_net_eur": 2680,
+     "salaire_promotion": "2022"
+    }
+   },
+   "places_parcoursup": null,
+   "etablissement": "TBS Education",
+   "affichage": {
+    "titre": "Programme grande école, TBS Education",
+    "sous_titre": "Diplôme du programme grande école de TBS Education",
+    "etiquette": "Grade de master",
+    "bandeau": [
+     {
+      "valeur": "Bac+5",
+      "libelle": "en 2 ans, après un bac+3"
+     },
+     {
+      "valeur": "17 000 €",
+      "libelle": "par an en moyenne, 2 ans"
+     },
+     {
+      "valeur": "380",
+      "libelle": "places au concours en 2026, entrée après un bac+3, tous campus"
+     },
+     {
+      "valeur": "51 %",
+      "libelle": "en emploi salarié en France, 34 % non détaillés, toute l'école"
+     }
+    ]
+   }
+  },
+  {
+   "id": "psup:51917",
+   "pourquoi": "ISC Paris, parcours Sport-Études : titre avec le parcours, pas de tuile de places du programme (B4) ; dont 200 à Paris (C9)",
+   "ecole": {
+    "version": "2",
+    "titre": {
+     "type": "Bachelor",
+     "type_source": "onisep",
+     "libelle": "Bachelor, Institut Supérieur de Commerce de Paris",
+     "intitule": "Bachelor en sciences du management - diplôme d'études supérieures en management",
+     "precision": "Parcours Sport-Etudes (Football)"
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "licence",
+     "rncp": "RNCP41008",
+     "rncp_fin": "31/08/2029"
+    },
+    "niveau": {
+     "entree_bac_plus": 0,
+     "sortie_bac_plus": 3,
+     "duree_ans": 3
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'une licence. Avec lui, on peut candidater en master, à l'université comme en école.",
+    "valeur_reference": null,
+    "prix": {
+     "statut": "total",
+     "total_eur": 28600,
+     "annees": 3,
+     "par_an_eur": 9500,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "gratuit_apprentissage": null
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": true,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "Concours propre",
+       "nombre": 300,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": "egalite",
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "Campus Paris",
+       "nombre": 200,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": "egalite_partie",
+       "internationale": false,
+       "campus": "Paris"
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "Internationaux",
+       "nombre": 75,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": true,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "Voie de la diversité",
+       "nombre": 40,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": null,
+       "nombre": 50,
+       "debut_programme": 0,
+       "entree_bac_plus": 1,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": "International",
+       "nombre": 20,
+       "debut_programme": 0,
+       "entree_bac_plus": 1,
+       "role": null,
+       "internationale": true,
+       "campus": null
+      },
+      {
+       "colonne": "ast_3e_annee",
+       "voie": null,
+       "nombre": 200,
+       "debut_programme": 0,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_3e_annee",
+       "voie": "International",
+       "nombre": 50,
+       "debut_programme": 0,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": true,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": {
+     "portee": "diplome",
+     "suivis": 287,
+     "parts_pct": {
+      "emploi_salarie_fr": 8,
+      "poursuite_etudes": 75,
+      "autre": 17
+     },
+     "promotion": "2024",
+     "salaire_median_net_eur": null,
+     "salaire_promotion": null
+    }
+   },
+   "places_parcoursup": null,
+   "etablissement": "Institut Supérieur de Commerce de Paris",
+   "affichage": {
+    "titre": "Bachelor, Institut Supérieur de Commerce de Paris",
+    "sous_titre": "Parcours Sport-Etudes (Football), Bachelor en sciences du management - diplôme d'études supérieures en management",
+    "etiquette": "Grade de licence",
+    "bandeau": [
+     {
+      "valeur": "Bac+3",
+      "libelle": "en 3 ans, après le bac"
+     },
+     {
+      "valeur": "9 500 €",
+      "libelle": "par an en moyenne, 3 ans"
+     },
+     {
+      "valeur": "75 %",
+      "libelle": "poursuivent leurs études en France, 17 % non détaillés"
+     }
+    ]
+   }
+  },
+  {
+   "id": "univ:eb39fbd029e",
+   "pourquoi": "GEM, prix publié pour 2 années sur 3 (C1), porte de la fiche en admission sur titres de 1re année (C3)",
+   "ecole": {
+    "version": "2",
+    "titre": {
+     "type": "Bachelor",
+     "type_source": "onisep",
+     "libelle": "Bachelor, GEM Alpine Business School",
+     "intitule": "Bachelor en sciences du management - diplôme supérieur en développement digital et commercial",
+     "precision": null
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "licence",
+     "rncp": "RNCP38755",
+     "rncp_fin": "31/08/2027"
+    },
+    "niveau": {
+     "entree_bac_plus": 0,
+     "sortie_bac_plus": 3,
+     "duree_ans": 3
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'une licence. Avec lui, on peut candidater en master, à l'université comme en école.",
+    "valeur_reference": null,
+    "prix": {
+     "statut": "partiel",
+     "total_eur": 17800,
+     "annees": 2,
+     "par_an_eur": 8900,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "gratuit_apprentissage": null
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": true,
+     "voies": [
+      {
+       "colonne": "ast_1re_annee",
+       "voie": null,
+       "nombre": 200,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": null,
+       "nombre": 25,
+       "debut_programme": 0,
+       "entree_bac_plus": 1,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_3e_annee",
+       "voie": null,
+       "nombre": 280,
+       "debut_programme": 0,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": null
+   },
+   "places_parcoursup": null,
+   "etablissement": "GEM Alpine Business School",
+   "affichage": {
+    "titre": "Bachelor, GEM Alpine Business School",
+    "sous_titre": "Bachelor en sciences du management - diplôme supérieur en développement digital et commercial",
+    "etiquette": "Grade de licence",
+    "bandeau": [
+     {
+      "valeur": "Bac+3",
+      "libelle": "en 3 ans, après le bac"
+     },
+     {
+      "valeur": "8 900 €",
+      "libelle": "par an, 2 années sur 3 publiées"
+     },
+     {
+      "valeur": "200",
+      "libelle": "places sur titres en 2026, entrée après le bac, tous campus"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "devenir des diplômés"
+     }
+    ]
+   }
+  },
+  {
+   "id": "psup:26268",
+   "pourquoi": "EM Strasbourg, gratuit en apprentissage (C6)",
+   "ecole": {
+    "version": "2",
+    "titre": {
+     "type": "Bachelor",
+     "type_source": "onisep",
+     "libelle": "Bachelor, Ecole management Strasbourg",
+     "intitule": "Bachelor en sciences du management - diplôme d'affaires internationales",
+     "precision": null
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "licence",
+     "rncp": "RNCP42405",
+     "rncp_fin": "31/08/2031"
+    },
+    "niveau": {
+     "entree_bac_plus": 0,
+     "sortie_bac_plus": 3,
+     "duree_ans": 3
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'une licence. Avec lui, on peut candidater en master, à l'université comme en école.",
+    "valeur_reference": null,
+    "prix": {
+     "statut": "total",
+     "total_eur": 25500,
+     "annees": 3,
+     "par_an_eur": 8500,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "gratuit_apprentissage": "en_apprentissage"
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": false,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "Ecricome Bachelor",
+       "nombre": 160,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "Post Bac International",
+       "nombre": 80,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": true,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "Concours propre",
+       "nombre": 10,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": "Bac+ 1  International",
+       "nombre": 10,
+       "debut_programme": 0,
+       "entree_bac_plus": 1,
+       "role": null,
+       "internationale": true,
+       "campus": null
+      },
+      {
+       "colonne": "ast_3e_annee",
+       "voie": "Bac+ 2  International",
+       "nombre": 20,
+       "debut_programme": 0,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": true,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": null
+   },
+   "places_parcoursup": {
+    "champ": "places",
+    "libelle": "Places",
+    "session": "2025",
+    "valeur": 160,
+    "unite": "places",
+    "source": {
+     "id": "parcoursup_2025",
+     "libelle": "Parcoursup 2025 (MESR)",
+     "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+    }
+   },
+   "etablissement": "Ecole management Strasbourg",
+   "affichage": {
+    "titre": "Bachelor, Ecole management Strasbourg",
+    "sous_titre": "Bachelor en sciences du management - diplôme d'affaires internationales",
+    "etiquette": "Grade de licence",
+    "bandeau": [
+     {
+      "valeur": "Bac+3",
+      "libelle": "en 3 ans, après le bac"
+     },
+     {
+      "valeur": "8 500 €",
+      "libelle": "par an en moyenne, 3 ans, gratuit en apprentissage"
+     },
+     {
+      "valeur": "160",
+      "libelle": "places sur Parcoursup en 2025"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "devenir des diplômés"
+     }
+    ]
+   }
+  },
+  {
+   "id": "univ:e4293d13080",
+   "pourquoi": "autre situation entre 40 et 50 % : le chiffre reste, la part non détaillée est dite (B2)",
+   "ecole": {
+    "version": "2",
+    "titre": {
+     "type": null,
+     "type_source": null,
+     "libelle": "Diplôme d'école visé par l'État, Institut Français de la Mode",
+     "intitule": "Créateur-concepteur de mode",
+     "precision": null
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "master",
+     "rncp": "RNCP42678",
+     "rncp_fin": "31/08/2031"
+    },
+    "niveau": {
+     "entree_bac_plus": 3,
+     "sortie_bac_plus": 5,
+     "duree_ans": 2
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'un master.",
+    "valeur_reference": null,
+    "prix": {
+     "statut": "total",
+     "total_eur": 24100,
+     "annees": 2,
+     "par_an_eur": 12000,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2025",
+     "gratuit_apprentissage": null
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": false,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "Concours propre",
+       "nombre": 75,
+       "debut_programme": 3,
+       "entree_bac_plus": 3,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": null,
+       "nombre": 3,
+       "debut_programme": 3,
+       "entree_bac_plus": 4,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": {
+     "portee": "diplome",
+     "suivis": 45,
+     "parts_pct": {
+      "emploi_salarie_fr": 49,
+      "poursuite_etudes": 2,
+      "autre": 49
+     },
+     "promotion": "2024",
+     "salaire_median_net_eur": 2800,
+     "salaire_promotion": "2021"
+    }
+   },
+   "places_parcoursup": null,
+   "etablissement": "Institut Français de la Mode",
+   "affichage": {
+    "titre": "Diplôme d'école visé par l'État, Institut Français de la Mode",
+    "sous_titre": "Créateur-concepteur de mode",
+    "etiquette": "Grade de master",
+    "bandeau": [
+     {
+      "valeur": "Bac+5",
+      "libelle": "en 2 ans, après un bac+3"
+     },
+     {
+      "valeur": "12 000 €",
+      "libelle": "par an en moyenne, 2 ans"
+     },
+     {
+      "valeur": "75",
+      "libelle": "places au concours en 2026, entrée après un bac+3"
+     },
+     {
+      "valeur": "49 %",
+      "libelle": "en emploi salarié en France, 49 % non détaillés, sur 45 diplômés"
+     }
+    ]
+   }
+  },
+  {
+   "id": "psup_app:48138",
+   "pourquoi": "ASCENCIA en apprentissage : gratuit pour l'apprenti (R2)",
+   "ecole": {
+    "version": "2",
+    "titre": {
+     "type": "Bachelor",
+     "type_source": "onisep",
+     "libelle": "Bachelor, ASCENCIA Business School - Evry",
+     "intitule": "Bachelor gestion et développement commercial",
+     "precision": null
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": null,
+     "rncp": "RNCP39135",
+     "rncp_fin": "31/08/2027"
+    },
+    "niveau": {
+     "entree_bac_plus": 0,
+     "sortie_bac_plus": 3,
+     "duree_ans": 3
+    },
+    "valeur": "Il est contrôlé par l'État, au niveau bac+3, mais il n'a pas la valeur d'une licence. Pour entrer en master à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide.",
+    "valeur_reference": "Code de l'éducation, D. 613-38 à D. 613-45",
+    "prix": {
+     "statut": "total",
+     "total_eur": 19900,
+     "annees": 3,
+     "par_an_eur": 6600,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "gratuit_apprentissage": "pour_l_apprenti"
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": true,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "Concours propre",
+       "nombre": 270,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": "International",
+       "nombre": 30,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": null,
+       "internationale": true,
+       "campus": null
+      },
+      {
+       "colonne": "ast_3e_annee",
+       "voie": null,
+       "nombre": 350,
+       "debut_programme": 0,
+       "entree_bac_plus": 2,
+       "role": null,
+       "internationale": false,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": null
+   },
+   "places_parcoursup": {
+    "champ": "places",
+    "libelle": "Places",
+    "session": "2025",
+    "valeur": 50,
+    "unite": "places",
+    "source": {
+     "id": "parcoursup_apprentissage_2025",
+     "libelle": "Parcoursup apprentissage 2025 (MESR)",
+     "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+    }
+   },
+   "etablissement": "ASCENCIA Business School - Evry",
+   "affichage": {
+    "titre": "Bachelor, ASCENCIA Business School - Evry",
+    "sous_titre": "Bachelor gestion et développement commercial",
+    "etiquette": "Visé, sans valeur de licence",
+    "bandeau": [
+     {
+      "valeur": "Bac+3",
+      "libelle": "en 3 ans, après le bac"
+     },
+     {
+      "valeur": "Gratuit",
+      "libelle": "pour l'apprenti, selon la fiche"
+     },
+     {
+      "valeur": "50",
+      "libelle": "places sur Parcoursup en 2025"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "devenir des diplômés"
+     }
+    ]
+   }
+  },
+  {
+   "id": "psup:12047",
+   "pourquoi": "EGC, prix de la 1re année seulement",
+   "ecole": {
+    "version": "2",
+    "titre": {
+     "type": null,
+     "type_source": null,
+     "libelle": "Diplôme d'école visé par l'État, EGC Guyane",
+     "intitule": "Diplôme supérieur en marketing, commerce et gestion",
+     "precision": null
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": null,
+     "rncp": "RNCP38353",
+     "rncp_fin": "31/08/2027"
+    },
+    "niveau": {
+     "entree_bac_plus": 0,
+     "sortie_bac_plus": 3,
+     "duree_ans": 3
+    },
+    "valeur": "Il est contrôlé par l'État, au niveau bac+3, mais il n'a pas la valeur d'une licence. Pour entrer en master à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide.",
+    "valeur_reference": "Code de l'éducation, D. 613-38 à D. 613-45",
+    "prix": {
+     "statut": "premiere_annee",
+     "total_eur": null,
+     "annees": null,
+     "par_an_eur": null,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": 5500,
+     "annee_tarif": "2026",
+     "gratuit_apprentissage": null
+    },
+    "places": {
+     "portee": "programme",
+     "session": 2026,
+     "toute_ecole": false,
+     "voies": [
+      {
+       "colonne": "principale",
+       "voie": "Concours EGC",
+       "nombre": 60,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": "egalite",
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_1re_annee",
+       "voie": null,
+       "nombre": 24,
+       "debut_programme": 0,
+       "entree_bac_plus": 0,
+       "role": "egalite_partie",
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_2e_annee",
+       "voie": null,
+       "nombre": 17,
+       "debut_programme": 0,
+       "entree_bac_plus": 1,
+       "role": "egalite_partie",
+       "internationale": false,
+       "campus": null
+      },
+      {
+       "colonne": "ast_3e_annee",
+       "voie": null,
+       "nombre": 19,
+       "debut_programme": 0,
+       "entree_bac_plus": 2,
+       "role": "egalite_partie",
+       "internationale": false,
+       "campus": null
+      }
+     ]
+    },
+    "devenir": null
+   },
+   "places_parcoursup": {
+    "champ": "places",
+    "libelle": "Places",
+    "session": "2025",
+    "valeur": 35,
+    "unite": "places",
+    "source": {
+     "id": "parcoursup_2025",
+     "libelle": "Parcoursup 2025 (MESR)",
+     "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+    }
+   },
+   "etablissement": "EGC Guyane",
+   "affichage": {
+    "titre": "Diplôme d'école visé par l'État, EGC Guyane",
+    "sous_titre": "Diplôme supérieur en marketing, commerce et gestion",
+    "etiquette": "Visé, sans valeur de licence",
+    "bandeau": [
+     {
+      "valeur": "Bac+3",
+      "libelle": "en 3 ans, après le bac"
+     },
+     {
+      "valeur": "5 500 €",
+      "libelle": "la 1re année"
+     },
+     {
+      "valeur": "35",
+      "libelle": "places sur Parcoursup en 2025"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "devenir des diplômés"
      }
     ]
    }
