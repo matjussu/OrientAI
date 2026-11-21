@@ -2,121 +2,121 @@
  "MPSI": {
   "cas": 143,
   "fiches": 124,
-  "max_car": 13376,
-  "max_jetons_estimes": 4128,
+  "max_car": 14047,
+  "max_jetons_estimes": 4335,
   "max_cas": [
    "concours",
-   "{\"mention\": \"MPSI\", \"concours\": \"Concours POLYTECH\"}"
+   "{\"mention\": \"MPSI\", \"concours\": \"Groupe INSA\"}"
   ],
-  "max_fiche": 9999,
+  "max_fiche": 11402,
   "erreurs": []
  },
  "MP2I": {
   "cas": 61,
   "fiches": 42,
-  "max_car": 13514,
-  "max_jetons_estimes": 4171,
+  "max_car": 14185,
+  "max_jetons_estimes": 4378,
   "max_cas": [
    "concours",
-   "{\"mention\": \"MP2I\", \"concours\": \"Concours POLYTECH\"}"
+   "{\"mention\": \"MP2I\", \"concours\": \"Groupe INSA\"}"
   ],
-  "max_fiche": 10138,
+  "max_fiche": 11541,
   "erreurs": []
  },
  "PCSI": {
   "cas": 158,
   "fiches": 138,
-  "max_car": 11272,
-  "max_jetons_estimes": 3479,
+  "max_car": 11569,
+  "max_jetons_estimes": 3571,
   "max_cas": [
    "concours",
    "{\"mention\": \"PCSI\", \"concours\": \"Concours Commun INP\"}"
   ],
-  "max_fiche": 7843,
+  "max_fiche": 8761,
   "erreurs": []
  },
  "PTSI": {
   "cas": 90,
   "fiches": 67,
-  "max_car": 14133,
-  "max_jetons_estimes": 4362,
+  "max_car": 14233,
+  "max_jetons_estimes": 4393,
   "max_cas": [
    "concours",
    "{\"mention\": \"PTSI\", \"concours\": \"Concours POLYTECH\"}"
   ],
-  "max_fiche": 7342,
+  "max_fiche": 8259,
   "erreurs": []
  },
  "TSI": {
   "cas": 61,
   "fiches": 48,
-  "max_car": 4668,
-  "max_jetons_estimes": 1441,
+  "max_car": 5030,
+  "max_jetons_estimes": 1552,
   "max_cas": [
    "fiche",
    "{\"id\": \"psup:14543\"}"
   ],
-  "max_fiche": 4668,
+  "max_fiche": 5030,
   "erreurs": []
  },
  "TPC": {
   "cas": 9,
   "fiches": 5,
-  "max_car": 4395,
-  "max_jetons_estimes": 1356,
+  "max_car": 4294,
+  "max_jetons_estimes": 1325,
   "max_cas": [
    "concours",
    "{\"mention\": \"TPC\", \"concours\": \"CESI\"}"
   ],
-  "max_fiche": 4011,
+  "max_fiche": 4009,
   "erreurs": []
  },
  "BCPST": {
   "cas": 66,
   "fiches": 55,
-  "max_car": 4016,
-  "max_jetons_estimes": 1240,
+  "max_car": 4213,
+  "max_jetons_estimes": 1300,
   "max_cas": [
    "fiche",
    "{\"id\": \"psup:7591\"}"
   ],
-  "max_fiche": 4016,
+  "max_fiche": 4213,
   "erreurs": []
  },
  "TB": {
   "cas": 15,
   "fiches": 8,
-  "max_car": 3961,
-  "max_jetons_estimes": 1223,
+  "max_car": 3955,
+  "max_jetons_estimes": 1221,
   "max_cas": [
    "fiche",
    "{\"id\": \"psup:5677\"}"
   ],
-  "max_fiche": 3961,
+  "max_fiche": 3955,
   "erreurs": []
  },
  "ECG": {
   "cas": 273,
   "fiches": 270,
-  "max_car": 5386,
-  "max_jetons_estimes": 1662,
+  "max_car": 5228,
+  "max_jetons_estimes": 1614,
   "max_cas": [
    "fiche",
    "{\"id\": \"psup:31337\"}"
   ],
-  "max_fiche": 5386,
+  "max_fiche": 5228,
   "erreurs": []
  },
  "ECT": {
   "cas": 51,
   "fiches": 48,
-  "max_car": 5400,
-  "max_jetons_estimes": 1667,
+  "max_car": 5242,
+  "max_jetons_estimes": 1618,
   "max_cas": [
    "fiche",
    "{\"id\": \"psup:7953\"}"
   ],
-  "max_fiche": 5400,
+  "max_fiche": 5242,
   "erreurs": []
  }
 }
