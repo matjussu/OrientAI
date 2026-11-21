@@ -106,7 +106,9 @@ L += ["# Vues ajoutées (contre-relecture du 21/11, point 2) : regroupements à 
 for titre, a in (("BCPST, regroupement « ENS »", {"mention": "BCPST", "concours": "ENS"}),
                  ("MP, regroupement « Banque CENTRALE-SUPELEC »", {"mention": "MP", "concours": "Banque CENTRALE-SUPELEC"}),
                  ("MPSI avec « Concours POLYTECH » (trois 2e années : le renvoi joue pour la PSI)",
-                  {"mention": "MPSI", "concours": "Concours POLYTECH"})):
+                  {"mention": "MPSI", "concours": "Concours POLYTECH"}),
+                 ("MPI, regroupement « Banque ECOLE POLYTECHNIQUE - interENS » (les deux « ENS de Lyon »)",
+                  {"mention": "MPI", "concours": "Banque ECOLE POLYTECHNIQUE - interENS"})):
     L += [f"## {titre}", "", "```", suites(**a), "```", ""]
 (out / "03bis_banque_complete.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 

@@ -332,8 +332,8 @@ def test_regroupement_range_ses_ecoles_par_concours(srv):
     Paris sous le total « Concours CCMP BCPST », 4 Centrale sous le leur. Le résumé ne donne aucun total sous le nom
     « ENS » (99 dont 70 aux ENS) ; la vue range les lignes comme la page, avec le total de chaque concours."""
     t = _suites(srv, mention="BCPST")
-    assert ("ENS (9 écoles ou voies d'école, sous 2 totaux de concours de la page et 3 sans total ; places : par total, "
-            "dans le détail du regroupement)") in t
+    assert ("ENS (9 écoles ou voies d'école ; les places se donnent concours par concours : les demander en nommant ce "
+            "regroupement)") in t
     assert "99 places" not in t
     d = _suites(srv, mention="BCPST", concours="ENS")
     assert "Sans total de concours sur la page : ENS Ulm (21 places) ; ENS de Lyon (34 places) ; ENS Paris-Saclay (15 places)." in d
@@ -425,3 +425,17 @@ def test_liste_identique_renvoie_a_la_precedente(srv):
 def test_levier_listes_repetees_rougit(srv, levier):
     levier("prepa_listes_repetees")
     assert "que la liste de la" not in _suites(srv, mention="MPSI", concours="Concours POLYTECH")
+
+
+@avec_base
+def test_resume_simple_et_places_partagees_et_etrangers(srv):
+    """Contrôle de Jarvis du 21/11 (R4 R1 et petits) : résumé régulier, sans les mots de structure de la page ;
+    places partagées dites partout ; lignes pour candidats étrangers dites quand un total les compte (2 cas mesurés)."""
+    mp = _suites(srv, mention="MP")
+    assert "totaux de concours" not in mp and "sans total" not in mp.split("- Distribution")[0]
+    assert "Groupe INSA (51 écoles ou voies d'école ; les places se donnent concours par concours" in mp
+    assert "; 29 à places partagées)" in mp
+    assert "265 places pour la MP, dont 1 place sur des lignes de SCEI pour candidats étrangers" in mp
+    assert "254 places pour la PC, dont 2 places sur des lignes de SCEI pour candidats étrangers" in _suites(srv,
+                                                                                                          mention="PC")
+    assert "d'une banque à l'autre" not in mp
