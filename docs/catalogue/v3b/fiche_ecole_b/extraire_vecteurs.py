@@ -161,8 +161,10 @@ def nom_porte(x: dict) -> str:
     v = x["voie"] or ""
     if x["colonne"] not in ("principale", "prepa"):
         return f"après {quand}, sur titres"
-    if re.search(r"dossier|admission", v, re.I):
-        return f"{'en ' + v.lower() if v.lower().startswith('admission') else 'sur dossier'}, après {quand}"
+    if re.search(r"dossier", v, re.I):
+        return f"sur dossier, après {quand}"
+    if re.search(r"admission", v, re.I):
+        return f"en {v.lower()}, après {quand}"
     return f"{'au concours' if not v else 'au ' + v[0].lower() + v[1:] if v.lower().startswith('concours') else 'au concours ' + v}, après {quand}"
 
 
@@ -176,7 +178,7 @@ def affichage(f: dict, b: dict) -> dict:
     elif p["gratuit_apprentissage"] == "pour_l_apprenti":
         t.append({"valeur": "Gratuit", "libelle": "pour l'apprenti"})
     elif p["statut"] == "total":
-        t.append({"valeur": eur(p["par_an_eur"]), "libelle": f"par an en moyenne{app}"})
+        t.append({"valeur": eur(p["par_an_eur"]), "libelle": f"par an{app}" if app else "par an en moyenne"})
     elif p["statut"] == "partiel":
         t.append({"valeur": eur(p["par_an_eur"]), "libelle": f"par an, {p['annees']} années sur {n['duree_ans']} publiées"})
     elif p["statut"] == "fourchette":
