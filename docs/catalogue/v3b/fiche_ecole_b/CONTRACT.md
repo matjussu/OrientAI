@@ -18,15 +18,16 @@ Conception : `../CONCEPTION-fiche-ecole-b.md`. Les deux côtés valident les mê
 | Champ | Type | Unité ou valeurs | Absent |
 |---|---|---|---|
 | `version` | chaîne | « 1 » | jamais |
+| `mode` | chaîne | `reference` : entrée du fichier `src/api/fiche_ecole_ref.json` lue ; `base_seule` : fichier absent, tiré d'une autre base, ou sans entrée pour cette fiche | jamais |
 | `titre.type` | chaîne ou null | Bachelor, BBA, Programme grande école, MSc, MBA, Master, Diplôme d'ingénieur | null : repli |
 | `titre.type_source` | chaîne ou null | onisep, parcoursup, rncp | null avec `type` |
 | `titre.libelle` | chaîne | « type, établissement » ; repli « Diplôme visé par l'État, établissement » | jamais |
-| `titre.intitule` | chaîne | intitulé de l'Onisep, sans l'école entre parenthèses, majuscule initiale | jamais |
+| `titre.intitule` | chaîne ou null | intitulé de l'Onisep, sans l'école entre parenthèses, majuscule initiale | null en mode `base_seule` |
 | `reconnaissance.vise` | booléen | visé par l'État ou conférant un grade | jamais |
 | `reconnaissance.grade` | chaîne ou null | licence, master | null : sans grade |
 | `reconnaissance.rncp` | chaîne | « RNCP40810 » ; cité en source, jamais dans une phrase | jamais |
 | `reconnaissance.rncp_fin` | chaîne | « JJ/MM/AAAA », comme la base | null si inconnu |
-| `niveau.entree_bac_plus`, `niveau.sortie_bac_plus`, `niveau.duree_ans` | entiers | bac+N, années | jamais |
+| `niveau` | objet ou null : `entree_bac_plus`, `sortie_bac_plus`, `duree_ans`, entiers | bac+N, années | null en mode `base_seule` : la tuile de niveau est absente |
 | `valeur` | chaîne | phrase sans « (RNCPnnnnn) » ni consigne réservée au modèle | jamais |
 | `prix.total_eur` | entier ou null | euros, tout le cursus, tarif publié par l'Onisep | null : fourchette ou total non publié |
 | `prix.par_an_eur` | entier ou null | euros, moyenne annuelle déjà calculée à la construction | null |
@@ -67,3 +68,13 @@ section 4. Seuils proposés, que Matteo tranche : `seuils.autre_pct` = 50 et `se
 
 À l'étape 2, une fiche est ajoutée aux vecteurs si la construction en révèle une qui n'est pas couverte, par exemple une
 porte « non communiqué » (psup:48261).
+
+## 6. Fichier de référence et témoin (construction, 21/11)
+
+L'intitulé de l'Onisep, le niveau et le type ne sont pas dans la base (conception, section 1). Ils viennent de
+`src/api/fiche_ecole_ref.json`, écrit par `python -m src.collect.fiche_ecole_ref <base>` et copié dans l'image (`COPY
+src/`). Le fichier porte l'empreinte de la base dont il est tiré. Si la base servie en a une autre, ou si la clé d'école
+d'une fiche diffère, le bloc passe en mode `base_seule` : type lu dans le nom seul (155 fiches sur 379), intitulé et
+niveau à null. `/health` porte le bloc `fiche_ecole` (dernier) : `fichier` (empreinte du fichier lu), `base_attendue`,
+`actif`. Provisoire : les trois champs rentrent dans la base au train du catalogue 2027, et le fichier disparaît.
+
