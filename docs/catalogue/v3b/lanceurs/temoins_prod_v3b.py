@@ -61,7 +61,10 @@ ENTREE_MAX = 9000
 ENTREE_MAX = 9400
 # V3b couche 1 : ENTREE_MAX n'est plus une constante ; il est lu dans `entree_max.json` (`charger_entree_max`).
 ENTREE_MAX: int | None = None
-VERSION: str | None = None      # nommée à C6 (v2x ou suivante), avec Jarvis ; None : le lanceur refuse de partir
+# Version servie, nommée avec Jarvis le 20/11 à 21:50 (accord relayé) : v2w, lue sur /health à 21:47 après le déploiement
+# 0688b624 (src_v2 d496e341b0b5, base 6c6761484548 / 32ea3ed05ef4, corpus 1c66a8112920) ; entree_max.json mesuré en v2w.
+# Le geste « version nommée à C6 » n'avait pas été fait : le lanceur a refusé de partir (21:49), sans aucun tour joué.
+VERSION: str | None = "v2w"     # None : le lanceur refuse de partir
 TOURS = [
     # (nom, question, chaînes dont une doit figurer dans la réponse) ; À CONFIRMER par le test d'accès « après ».
     # Prix moyen par an (D7) du bachelor de l'ESSEC, psup:26156 : 72 253 euros pour 4 ans, « environ 18 000 euros par an ».

@@ -23,7 +23,7 @@ import re
 import sqlite3
 from pathlib import Path
 
-from src.api import domaines, forme
+from src.api import domaines, fiche_ecole, forme
 from src.base_c import SANS_SESSION, montre_au_modele
 
 SABOTAGES = ("fiches_appel_modele", "fiche_chiffre_invente", "fiches_sans_validation", "fiches_fichier_hors_image",
@@ -214,7 +214,7 @@ def selectivite_et_prepa(con: sqlite3.Connection, id_: str) -> dict:
 
 
 def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: dict[str, str],
-          departements: dict[str, str] | None = None) -> dict | None:
+          departements: dict[str, str] | None = None, base_sha: str | None = None) -> dict | None:
     f = forme.fiche(con, id_)
     if f is None:
         return None
@@ -282,6 +282,10 @@ def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: d
     ecole = selon_ecole(con, id_, espace)
     if ecole:
         sortie["selon_ecole"] = ecole
+        # Fiche d'école, variante B (ordre 2026-11-21-1625) : bloc structuré du site, à côté de `selon_ecole` inchangé.
+        b = fiche_ecole.bloc(con, id_, sortie["nom"], f.get("etablissement"), base_sha)
+        if b:
+            sortie["ecole"] = b
     if _sabotage() == "fiches_c5_modifie_existant":
         sortie["nom"] = f"{sortie['nom']} "
     cles, rub = ajouts_c5(con, id_, f, regles, libelles, departements if departements is not None else noms_departements(con))
@@ -336,7 +340,7 @@ def selon_ecole(con: sqlite3.Connection, id_: str, espace: str) -> dict | None:
             "sources": [forme.source(con, s) for s in sids]}
 
 
-def lire(con: sqlite3.Connection, ids: list[str], appeler_modele=None) -> dict:
+def lire(con: sqlite3.Connection, ids: list[str], appeler_modele=None, base_sha: str | None = None) -> dict:
     """`{fiches, inconnus}` dans l'ordre de `ids`. `appeler_modele` n'est utilisé que par le levier G-P1."""
     if _sabotage() == "fiches_appel_modele" and appeler_modele is not None:
         appeler_modele()
@@ -345,7 +349,7 @@ def lire(con: sqlite3.Connection, ids: list[str], appeler_modele=None) -> dict:
     departements = noms_departements(con)
     fiches, inconnus = [], []
     for i in ids:
-        fi = fiche(con, i, regles, libelles, departements)
+        fi = fiche(con, i, regles, libelles, departements, base_sha=base_sha)
         (fiches.append(fi) if fi else inconnus.append(i))
     # Domaines (marche M2, trame v1.3) : bloc absent quand aucun principal n'est relu ; le front garde `domaine`.
     blocs = domaines.lire(con, [fi["id"] for fi in fiches])

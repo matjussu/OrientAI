@@ -1,0 +1,1835 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-11-18T10:10:32Z",
+ "plafond_usd": 0.4,
+ "tours": [
+  {
+   "nom": "alternance",
+   "question": "Le BTS collaborateur juriste notarial de l'INFN à Paris, je peux le faire en alternance dans cette école ?",
+   "conversation": "586abb3e",
+   "statut": 200,
+   "latence_s": 17.18,
+   "cout_usd": 0.073653,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.55,
+     "entree": 9292,
+     "cache": null,
+     "sortie": 121,
+     "raisonnement": 81,
+     "fin": "tool_calls",
+     "premier_octet_s": 1.022,
+     "silence_max_s": 1.022
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.95,
+     "entree": 9853,
+     "cache": null,
+     "sortie": 93,
+     "raisonnement": 68,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.911,
+     "silence_max_s": 0.911
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 12.57,
+     "entree": 12792,
+     "cache": null,
+     "sortie": 1212,
+     "raisonnement": 875,
+     "fin": "stop",
+     "premier_octet_s": 5.101,
+     "silence_max_s": 5.101
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": true,
+    "motifs": [
+     "lecture_office"
+    ],
+    "retraits": 0,
+    "lecture_office": 3,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Dans mes sources, l'INFN Paris ne propose pas ce BTS en apprentissage : aucune entrée en alternance n'est rattachée à l'établissement dans les données Parcoursup de l'apprentissage (session 2025). Mais cette absence ne prouve pas qu'il n'en propose pas : le mieux est de demander directement à l'école, car l'INFN gère aussi des formations hors Parcoursup.\n\n**Le même BTS en apprentissage, à Paris**\nD'après la fiche de l'INFN, le BTS collaborateur juriste notarial existe en apprentissage dans d'autres établissements de la commune :\n- H3 Campus Paris, 50 places\n- AURLOM BTS+, 50 places\n- Lycée Les Petits Champs, 20 places\n- La Compagnie de Formation Pigier Performance, 20 places\n- Lycée Fénelon Sup La Plaine Monceau\n\n**L'INFN en formation initiale**\nSi tu y vas en formation classique : 35 places, 3 800 € par an (7 600 € le cycle, selon la fiche), et 39 % des candidats ont reçu une proposition en 2025 — c'est une formation sélective, privée.\n\nTu veux que je compare l'une de ces formations en apprentissage avec l'INFN ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « BTS collaborateur juriste notarial INFN »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche BTS - Services - Collaborateur juriste notarial, Institut National des Formations Notariales INFN site de Paris",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "base_c",
+       "id": "psup_app:32654",
+       "nom": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+       "etablissement": "H3 Campus Paris",
+       "ville": "Paris",
+       "sources_ids": [
+        "base_c"
+       ]
+      },
+      {
+       "source": "base_c",
+       "id": "psup_app:38913",
+       "nom": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+       "etablissement": "AURLOM BTS+",
+       "ville": "Paris",
+       "sources_ids": [
+        "base_c"
+       ]
+      },
+      {
+       "source": "base_c",
+       "id": "psup_app:33770",
+       "nom": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+       "etablissement": "LA COMPAGNIE DE FORMATION PIGIER Performance",
+       "ville": "Paris",
+       "sources_ids": [
+        "base_c"
+       ]
+      },
+      {
+       "source": "base_c",
+       "id": "psup_app:34568",
+       "nom": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+       "etablissement": "Lycée Les Petits Champs",
+       "ville": "Paris",
+       "sources_ids": [
+        "base_c"
+       ]
+      },
+      {
+       "source": "parcoursup_2024",
+       "id": "psup:9555",
+       "nom": "BTS - Services - Collaborateur juriste notarial",
+       "etablissement": "Institut National des Formations Notariales INFN site de Paris",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "onisep_ideo_actions_es"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "tableau",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:9555",
+         "espace": "psup",
+         "nom": "BTS - Services - Collaborateur juriste notarial",
+         "specialite": "spécialité Collaborateur juriste notarial",
+         "etablissement": "Institut National des Formations Notariales INFN site de Paris",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9555&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "droit",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "droit",
+            "libelle": "Droit"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_annuel_eur",
+           "libelle": "Frais de scolarité par an",
+           "session": null,
+           "valeur": 3800,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 7600,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "7600 euros en 2025 (3800 euros par an)",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 39,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 35,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup_app:32654",
+         "espace": "psup_app",
+         "nom": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+         "specialite": "spécialité Collaborateur juriste notarial",
+         "etablissement": "H3 Campus Paris",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32654&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "droit",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "droit",
+            "libelle": "Droit"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.gratuit_pour_l_apprenti",
+           "libelle": "Gratuit pour l'apprenti",
+           "session": null,
+           "valeur": 1,
+           "unite": "0/1",
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "La formation est gratuite pour l'apprenti et pour son représentant légal.",
+           "unite": null,
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          }
+         ],
+         "chiffres": []
+        },
+        {
+         "id": "psup_app:38913",
+         "espace": "psup_app",
+         "nom": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+         "specialite": "spécialité Collaborateur juriste notarial",
+         "etablissement": "AURLOM BTS+",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=38913&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "droit",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "droit",
+            "libelle": "Droit"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.gratuit_pour_l_apprenti",
+           "libelle": "Gratuit pour l'apprenti",
+           "session": null,
+           "valeur": 1,
+           "unite": "0/1",
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "La formation est gratuite pour l'apprenti et pour son représentant légal.",
+           "unite": null,
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          }
+         ],
+         "chiffres": []
+        },
+        {
+         "id": "psup_app:34568",
+         "espace": "psup_app",
+         "nom": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+         "specialite": "spécialité Collaborateur juriste notarial",
+         "etablissement": "Lycée Les Petits Champs",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=34568&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "droit",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "droit",
+            "libelle": "Droit"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.gratuit_pour_l_apprenti",
+           "libelle": "Gratuit pour l'apprenti",
+           "session": null,
+           "valeur": 1,
+           "unite": "0/1",
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "La formation est gratuite pour l'apprenti et pour son représentant légal.",
+           "unite": null,
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          }
+         ],
+         "chiffres": []
+        },
+        {
+         "id": "psup_app:33770",
+         "espace": "psup_app",
+         "nom": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+         "specialite": "spécialité Collaborateur juriste notarial",
+         "etablissement": "LA COMPAGNIE DE FORMATION PIGIER Performance",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=33770&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "droit",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "droit",
+            "libelle": "Droit"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.gratuit_pour_l_apprenti",
+           "libelle": "Gratuit pour l'apprenti",
+           "session": null,
+           "valeur": 1,
+           "unite": "0/1",
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "La formation est gratuite pour l'apprenti et pour son représentant légal.",
+           "unite": null,
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          }
+         ],
+         "chiffres": []
+        },
+        {
+         "id": "psup_app:52728",
+         "espace": "psup_app",
+         "nom": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+         "specialite": "spécialité Collaborateur juriste notarial",
+         "etablissement": "Lycée Fenelon Sup La Plaine Monceau",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=52728&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "droit",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "droit",
+            "libelle": "Droit"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.gratuit_pour_l_apprenti",
+           "libelle": "Gratuit pour l'apprenti",
+           "session": null,
+           "valeur": 1,
+           "unite": "0/1",
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "La formation est gratuite pour l'apprenti et pour son représentant légal.",
+           "unite": null,
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          }
+         ],
+         "chiffres": []
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Dans mes sources, l'INFN Paris ne propose pas ce BTS en apprentissage : aucune entrée en alternance n'est rattachée à l'établissement dans les données Parcoursup de l'apprentissage (session 2025). Mais cette absence ne prouve pas qu'il n'en propose pas : le mieux est de demander directement à l'école, car l'INFN gère aussi des formations hors Parcoursup.\n\n**Le même BTS en apprentissage, à Paris**\nD'après la fiche de l'INFN, le BTS collaborateur juriste notarial existe en apprentissage dans d'autres établissements de la commune :\n- H3 Campus Paris, 50 places\n- AURLOM BTS+, 50 places\n- Lycée Les Petits Champs, 20 places\n- La Compagnie de Formation Pigier Performance, 20 places\n- Lycée Fénelon Sup La Plaine Monceau\n\n**L'INFN en formation initiale**\nSi tu y vas en formation classique : 35 places, 3 800 € par an (7 600 € le cycle, selon la fiche), et 39 % des candidats ont reçu une proposition en 2025 — c'est une formation sélective, privée.\n\nTu veux que je compare l'une de ces formations en apprentissage avec l'INFN ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 18245.7,
+     "conversation_id": "prod-relecture-alternance-2eab8e82",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « BTS collaborateur juriste notarial INFN »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche BTS - Services - Collaborateur juriste notarial, Institut National des Formations Notariales INFN site de Paris",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 8,
+      "fiches": 6,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:9555",
+        "etablissement": "Institut National des Formations Notariales INFN site de Paris",
+        "formation": "BTS - Services - Collaborateur juriste notarial",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup_app:32654",
+        "etablissement": "H3 Campus Paris",
+        "formation": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup_app:38913",
+        "etablissement": "AURLOM BTS+",
+        "formation": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup_app:34568",
+        "etablissement": "Lycée Les Petits Champs",
+        "formation": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup_app:33770",
+        "etablissement": "LA COMPAGNIE DE FORMATION PIGIER Performance",
+        "formation": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup_app:52728",
+        "etablissement": "Lycée Fenelon Sup La Plaine Monceau",
+        "formation": "BTS - Services - Collaborateur juriste notarial - en apprentissage",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-7ca4b286a13c4f499ec05160",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.073653,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.55,
+       "entree": 9292,
+       "cache": null,
+       "sortie": 121,
+       "raisonnement": 81,
+       "fin": "tool_calls",
+       "premier_octet_s": 1.022,
+       "silence_max_s": 1.022
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.95,
+       "entree": 9853,
+       "cache": null,
+       "sortie": 93,
+       "raisonnement": 68,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.911,
+       "silence_max_s": 0.911
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 12.57,
+       "entree": 12792,
+       "cache": null,
+       "sortie": 1212,
+       "raisonnement": 875,
+       "fin": "stop",
+       "premier_octet_s": 5.101,
+       "silence_max_s": 5.101
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": true,
+      "motifs": [
+       "lecture_office"
+      ],
+      "retraits": 0,
+      "lecture_office": 3,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Paris",
+         "texte": "BTS collaborateur juriste notarial INFN",
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "psup:9555"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "comparer_prix",
+   "question": "Compare le prix du DE éducateur de jeunes enfants en apprentissage à L'EDIAC Formations à Strasbourg et celui du DE assistant de service social à la Croix-Rouge de Limoges.",
+   "conversation": "35e98d77",
+   "statut": 200,
+   "latence_s": 30.88,
+   "cout_usd": 0.103772,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.59,
+     "entree": 9308,
+     "cache": null,
+     "sortie": 249,
+     "raisonnement": 170,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.38,
+     "silence_max_s": 0.38
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.19,
+     "entree": 9746,
+     "cache": null,
+     "sortie": 146,
+     "raisonnement": 109,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.532,
+     "silence_max_s": 0.532
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 4.99,
+     "entree": 11438,
+     "cache": null,
+     "sortie": 648,
+     "raisonnement": 624,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.541,
+     "silence_max_s": 0.541
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 24.02,
+     "entree": 14226,
+     "cache": null,
+     "sortie": 1078,
+     "raisonnement": 743,
+     "fin": "stop",
+     "premier_octet_s": 14.196,
+     "silence_max_s": 14.196
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Aucune différence : les deux formations en apprentissage sont gratuites pour l'apprenti, c'est la loi qui l'impose.\n\n**Le prix de chacune**\n- D.E éducateur de jeunes enfants en apprentissage, L'EDIAC Formations, Strasbourg : gratuit pour l'apprenti et son représentant légal, d'après le texte publié sur sa fiche.\n- D.E assistant de service social en apprentissage, École de service social de la Croix-Rouge française, Limoges : même chose, gratuit pour l'apprenti et son représentant légal.\n\nDans les deux cas, la gratuité vient du Code du travail (article L6211-1, en vigueur depuis le 3 août 2023) : le coût de la formation est pris en charge par l'employeur et l'organisme financeur, pas par l'apprenti. En contrepartie, l'apprenti est salarié et rémunéré pendant la formation.\n\n**Si tu pensais à la voie scolaire**\nLa Croix-Rouge de Limoges propose aussi le D.E assistant de service social en formation initiale classique : son coût n'est pas publié dans mes sources — demande-le directement à l'école, car les établissements privés du travail social pratiquent souvent des frais de scolarité.\n\nTu veux que je compare autre chose entre ces deux formations, comme les places ou le nombre de candidats ?\n\nSources :\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « éducateur de jeunes enfants EDIAC »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 4,
+     "erreur": null,
+     "texte": "4 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je retrouve « assistant de service social Croix-Rouge »",
+     "n": 2,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 4,
+     "erreur": null,
+     "texte": "4 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche D.E Assistant de Service Social, ECOLE DE SERVICE SOCIAL DE LA CROIX ROUGE FRANCAISE",
+     "n": 4,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL",
+       "provenance": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup_app:24981",
+         "espace": "psup_app",
+         "nom": "D.E Educateur de Jeunes Enfants - en apprentissage",
+         "specialite": null,
+         "etablissement": "L'EDIAC Formations",
+         "commune": "Strasbourg",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=24981&typeBac=0&originePc=0",
+         "type": "efts",
+         "type_libelle": "D.E Educateur de Jeunes Enfants",
+         "domaine": "sciences_humaines",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sciences_humaines",
+            "libelle": "Sciences humaines"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.gratuit_pour_l_apprenti",
+           "libelle": "Gratuit pour l'apprenti",
+           "session": null,
+           "valeur": 1,
+           "unite": "0/1",
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "La formation est gratuite pour l'apprenti et pour son représentant légal.",
+           "unite": null,
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 8,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup_app:44255",
+         "espace": "psup_app",
+         "nom": "D.E Assistant de Service Social - en apprentissage",
+         "specialite": null,
+         "etablissement": "ECOLE DE SERVICE SOCIAL DE LA CROIX ROUGE FRANCAISE",
+         "commune": "Limoges",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=44255&typeBac=0&originePc=0",
+         "type": "efts",
+         "type_libelle": "D.E Assistant de Service Social",
+         "domaine": "sciences_humaines",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sciences_humaines",
+            "libelle": "Sciences humaines"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.gratuit_pour_l_apprenti",
+           "libelle": "Gratuit pour l'apprenti",
+           "session": null,
+           "valeur": 1,
+           "unite": "0/1",
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "La formation est gratuite pour l'apprenti et pour son représentant légal.",
+           "unite": null,
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 10,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:25090",
+         "espace": "psup",
+         "nom": "D.E Assistant de Service Social",
+         "specialite": "D.E Assistant de Service Social",
+         "etablissement": "ECOLE DE SERVICE SOCIAL DE LA CROIX ROUGE FRANCAISE",
+         "commune": "Limoges",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25090&typeBac=0&originePc=0",
+         "type": "efts",
+         "type_libelle": "Diplôme d'État du travail social",
+         "domaine": "sciences_humaines",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sciences_humaines",
+            "libelle": "Sciences humaines"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 76,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 42,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Aucune différence : les deux formations en apprentissage sont gratuites pour l'apprenti, c'est la loi qui l'impose.\n\n**Le prix de chacune**\n- D.E éducateur de jeunes enfants en apprentissage, L'EDIAC Formations, Strasbourg : gratuit pour l'apprenti et son représentant légal, d'après le texte publié sur sa fiche.\n- D.E assistant de service social en apprentissage, École de service social de la Croix-Rouge française, Limoges : même chose, gratuit pour l'apprenti et son représentant légal.\n\nDans les deux cas, la gratuité vient du Code du travail (article L6211-1, en vigueur depuis le 3 août 2023) : le coût de la formation est pris en charge par l'employeur et l'organisme financeur, pas par l'apprenti. En contrepartie, l'apprenti est salarié et rémunéré pendant la formation.\n\n**Si tu pensais à la voie scolaire**\nLa Croix-Rouge de Limoges propose aussi le D.E assistant de service social en formation initiale classique : son coût n'est pas publié dans mes sources — demande-le directement à l'école, car les établissements privés du travail social pratiquent souvent des frais de scolarité.\n\nTu veux que je compare autre chose entre ces deux formations, comme les places ou le nombre de candidats ?\n\nSources :\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 32820.1,
+     "conversation_id": "prod-relecture-comparer_prix-567f32ef",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « éducateur de jeunes enfants EDIAC »",
+        "trouve": 4,
+        "erreur": null,
+        "texte_fin": "4 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « assistant de service social Croix-Rouge »",
+        "trouve": 4,
+        "erreur": null,
+        "texte_fin": "4 formations proches"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       },
+       {
+        "n": 4,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche D.E Assistant de Service Social, ECOLE DE SERVICE SOCIAL DE LA CROIX ROUGE FRANCAISE",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 3,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup_app:24981",
+        "etablissement": "L'EDIAC Formations",
+        "formation": "D.E Educateur de Jeunes Enfants - en apprentissage",
+        "commune": "Strasbourg",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup_app:44255",
+        "etablissement": "ECOLE DE SERVICE SOCIAL DE LA CROIX ROUGE FRANCAISE",
+        "formation": "D.E Assistant de Service Social - en apprentissage",
+        "commune": "Limoges",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25090",
+        "etablissement": "ECOLE DE SERVICE SOCIAL DE LA CROIX ROUGE FRANCAISE",
+        "formation": "D.E Assistant de Service Social",
+        "commune": "Limoges",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-5ebef8d4e01a4ecca806770a",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.103772,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.59,
+       "entree": 9308,
+       "cache": null,
+       "sortie": 249,
+       "raisonnement": 170,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.38,
+       "silence_max_s": 0.38
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.19,
+       "entree": 9746,
+       "cache": null,
+       "sortie": 146,
+       "raisonnement": 109,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.532,
+       "silence_max_s": 0.532
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 4.99,
+       "entree": 11438,
+       "cache": null,
+       "sortie": 648,
+       "raisonnement": 624,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.541,
+       "silence_max_s": 0.541
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 24.02,
+       "entree": 14226,
+       "cache": null,
+       "sortie": 1078,
+       "raisonnement": 743,
+       "fin": "stop",
+       "premier_octet_s": 14.196,
+       "silence_max_s": 14.196
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "éducateur de jeunes enfants EDIAC",
+         "commune": "Strasbourg",
+         "types": [
+          "efts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "assistant de service social Croix-Rouge",
+         "commune": "Limoges",
+         "types": [
+          "efts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "ids": [
+          "psup_app:24981",
+          "psup_app:44255"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "psup:25090"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "éducateur/trice de jeunes enfants",
+       "assistant/e de service social",
+       "assistant/e de service social"
+      ],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "las",
+   "question": "À l'Université de Bretagne Sud à Lorient, il y a deux licences portail Sciences de la vie et de la terre avec le même nom : c'est quoi la différence ?",
+   "conversation": "57b72362",
+   "statut": 200,
+   "latence_s": 63.87,
+   "cout_usd": 0.150179,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 0.75,
+     "entree": 9303,
+     "cache": null,
+     "sortie": 89,
+     "raisonnement": 57,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.319,
+     "silence_max_s": 0.319
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.65,
+     "entree": 10013,
+     "cache": null,
+     "sortie": 160,
+     "raisonnement": 125,
+     "fin": "tool_calls",
+     "premier_octet_s": 1.057,
+     "silence_max_s": 1.057
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 11.3,
+     "entree": 16765,
+     "cache": null,
+     "sortie": 1341,
+     "raisonnement": 1324,
+     "fin": "tool_calls",
+     "premier_octet_s": 2.618,
+     "silence_max_s": 2.618
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 53.11,
+     "entree": 19308,
+     "cache": null,
+     "sortie": 4556,
+     "raisonnement": 3967,
+     "fin": "stop",
+     "premier_octet_s": 0.813,
+     "silence_max_s": 0.813
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Même nom, mais deux volets bien différents : l'une est la licence portail SVT « classique », l'autre est la même licence avec l'option accès santé (LAS) — elle ajoute la possibilité de candidater, en fin de L1 ou de L2, en 2e année de médecine, maïeutique, odontologie, pharmacie ou kinésithérapie.\n\n**La licence classique**\n- 112 places ; taux d'accès de 99 % en 2025 (part des candidats qui ont reçu une proposition) : presque tout le monde en obtient une\n- 53 % des admis étaient des néo-bacheliers\n- Après : les masters de biodiversité, écologie, environnement, sciences de la Terre… (poursuites citées par l'Onisep au niveau national)\n\n**La LAS (option accès santé)**\n- 36 places ; taux d'accès de 84 % en 2025\n- 85 % des admis étaient des néo-bacheliers\n- Même contenu de licence, avec en plus un volet santé : au moins 10 crédits santé à valider pour pouvoir candidater en 2e année des filières de santé, avec deux candidatures possibles en tout\n- Si tu n'es pas admis en santé, tu continues simplement dans ta licence\n- Repère national : parmi les néo-bacheliers inscrits en 2022 en LAS sciences de la vie et de la terre, environ 1 sur 3 a été admis en 2e année de santé en un ou deux ans — un taux national, pas une chance personnelle\n\n**Ce qui ne change pas**\n- Même université, même site de Lorient, public, formation non sélective\n- Mêmes frais : 178 € de droits d'inscription + 105 € de CVEC (2026-2027)\n\n**À savoir pour une entrée en 2027** : le ministère annonce une réforme de l'accès santé (« licence portail santé ») pour la rentrée 2027 ; elle est annoncée mais aucun texte n'est publié au 10/10/2026, donc l'offre et les règles de 2027 ne sont pas encore connues.\n\nTu vises les études de santé ou plutôt la biologie ? Je peux creuser la voie qui t'intéresse.\n\nSources :\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)\n- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)\n- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « portail Sciences de la vie et de la terre »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de cette licence",
+     "n": 3,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 mention de master"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:6498",
+       "nom": "Licence - Portail Sciences de la vie et de la terre - Biologie générale, Biologie cellulaire moléculaire, Sciences de l'environnement, Biologie Biotechnologies, Biologie Biosanté, TACB",
+       "etablissement": "Université de Bretagne Sud - Site de Lorient",
+       "ville": "Lorient",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "tableau_droits_2026_2027",
+        "service_public_f36520"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:26695",
+       "nom": "Licence - Portail Sciences de la vie et de la terre - Biologie générale, Biologie cellulaire moléculaire, Sciences de l'environnement, Biologie Biotechnologies, Biologie Biosanté, TACB",
+       "etablissement": "Université de Bretagne Sud - Site de Lorient",
+       "ville": "Lorient",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "page_publique_parcoursup",
+        "parcoursup_2025",
+        "tableau_droits_2026_2027",
+        "service_public_f36520"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "sante:code_education",
+       "nom": "Légifrance (copie codes.droit.org, à jour au 01/10/2026)",
+       "titre": "Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)",
+       "provenance": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/"
+      },
+      {
+       "source": "procedure",
+       "id": "sante:sies",
+       "nom": "MESRE-SIES",
+       "titre": "MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf"
+      },
+      {
+       "source": "procedure",
+       "id": "sante:dp_rentree_2026",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:6498",
+         "espace": "psup",
+         "nom": "Licence - Portail Sciences de la vie et de la terre - Biologie générale, Biologie cellulaire moléculaire, Sciences de l'environnement, Biologie Biotechnologies, Biologie Biosanté, TACB",
+         "specialite": "mention Sciences de la vie et de la terre",
+         "etablissement": "Université de Bretagne Sud - Site de Lorient",
+         "commune": "Lorient",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=6498&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "vie",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "vie",
+            "libelle": "Sciences de la vie"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 99,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 112,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:26695",
+         "espace": "psup",
+         "nom": "Licence - Portail Sciences de la vie et de la terre - Biologie générale, Biologie cellulaire moléculaire, Sciences de l'environnement, Biologie Biotechnologies, Biologie Biosanté, TACB",
+         "specialite": "majeure Sciences de la vie et de la terre - Biologie générale, Biologie cellulaire moléculaire, Sciences de l'environnement, Biologie Biotechnologies, Biologie Biosanté, TACB",
+         "etablissement": "Université de Bretagne Sud - Site de Lorient",
+         "commune": "Lorient",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26695&typeBac=0&originePc=0",
+         "type": "las",
+         "type_libelle": "LAS (licence avec option accès santé)",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [
+           {
+            "cle": "vie",
+            "libelle": "Sciences de la vie"
+           }
+          ],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 84,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 36,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26695&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 625,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26695&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Même nom, mais deux volets bien différents : l'une est la licence portail SVT « classique », l'autre est la même licence avec l'option accès santé (LAS) — elle ajoute la possibilité de candidater, en fin de L1 ou de L2, en 2e année de médecine, maïeutique, odontologie, pharmacie ou kinésithérapie.\n\n**La licence classique**\n- 112 places ; taux d'accès de 99 % en 2025 (part des candidats qui ont reçu une proposition) : presque tout le monde en obtient une\n- 53 % des admis étaient des néo-bacheliers\n- Après : les masters de biodiversité, écologie, environnement, sciences de la Terre… (poursuites citées par l'Onisep au niveau national)\n\n**La LAS (option accès santé)**\n- 36 places ; taux d'accès de 84 % en 2025\n- 85 % des admis étaient des néo-bacheliers\n- Même contenu de licence, avec en plus un volet santé : au moins 10 crédits santé à valider pour pouvoir candidater en 2e année des filières de santé, avec deux candidatures possibles en tout\n- Si tu n'es pas admis en santé, tu continues simplement dans ta licence\n- Repère national : parmi les néo-bacheliers inscrits en 2022 en LAS sciences de la vie et de la terre, environ 1 sur 3 a été admis en 2e année de santé en un ou deux ans — un taux national, pas une chance personnelle\n\n**Ce qui ne change pas**\n- Même université, même site de Lorient, public, formation non sélective\n- Mêmes frais : 178 € de droits d'inscription + 105 € de CVEC (2026-2027)\n\n**À savoir pour une entrée en 2027** : le ministère annonce une réforme de l'accès santé (« licence portail santé ») pour la rentrée 2027 ; elle est annoncée mais aucun texte n'est publié au 10/10/2026, donc l'offre et les règles de 2027 ne sont pas encore connues.\n\nTu vises les études de santé ou plutôt la biologie ? Je peux creuser la voie qui t'intéresse.\n\nSources :\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)\n- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)\n- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 67976.7,
+     "conversation_id": "prod-relecture-las-37dfc7da",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « portail Sciences de la vie et de la terre »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       },
+       {
+        "n": 3,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de cette licence",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 mention de master"
+       }
+      ],
+      "chiffres_verifies": 9,
+      "fiches": 2,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:6498",
+        "etablissement": "Université de Bretagne Sud - Site de Lorient",
+        "formation": "Licence - Portail Sciences de la vie et de la terre - Biologie générale, Biologie cellulaire moléculaire, Sciences de l'environnement, Biologie Biotechnologies, Biologie Biosanté, TACB",
+        "commune": "Lorient",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:26695",
+        "etablissement": "Université de Bretagne Sud - Site de Lorient",
+        "formation": "Licence - Portail Sciences de la vie et de la terre - Biologie générale, Biologie cellulaire moléculaire, Sciences de l'environnement, Biologie Biotechnologies, Biologie Biosanté, TACB",
+        "commune": "Lorient",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-369b7fe282cc4ebaab7ba14e",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.150179,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 0.75,
+       "entree": 9303,
+       "cache": null,
+       "sortie": 89,
+       "raisonnement": 57,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.319,
+       "silence_max_s": 0.319
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.65,
+       "entree": 10013,
+       "cache": null,
+       "sortie": 160,
+       "raisonnement": 125,
+       "fin": "tool_calls",
+       "premier_octet_s": 1.057,
+       "silence_max_s": 1.057
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 11.3,
+       "entree": 16765,
+       "cache": null,
+       "sortie": 1341,
+       "raisonnement": 1324,
+       "fin": "tool_calls",
+       "premier_octet_s": 2.618,
+       "silence_max_s": 2.618
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 53.11,
+       "entree": 19308,
+       "cache": null,
+       "sortie": 4556,
+       "raisonnement": 3967,
+       "fin": "stop",
+       "premier_octet_s": 0.813,
+       "silence_max_s": 0.813
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Lorient",
+         "texte": "portail Sciences de la vie et de la terre"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "ids": [
+          "psup:26695",
+          "psup:6498"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "id": "psup:26695"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_apres": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "1764dbaf231a",
+  "base_sha_fichier": "0cf2d76283bc",
+  "corpus_sha": "7f55d16cf496",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "03cf2b976d58",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 3,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "scaleway",
+   "modele": "glm-5.3",
+   "serveur": "https://api.scaleway.ai",
+   "secours": {
+    "fournisseur": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai"
+   },
+   "silence_s": 15.0,
+   "demande": "scaleway",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "memoire_apres": {
+  "etat": "on",
+  "effectif": true,
+  "anomalie": null,
+  "secret": true
+ },
+ "total_usd": 0.327604,
+ "verdict": "VERT",
+ "fin": "2026-11-18T10:12:32Z"
+}
