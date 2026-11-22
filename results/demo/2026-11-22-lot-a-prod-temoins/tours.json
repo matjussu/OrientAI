@@ -1,0 +1,988 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-11-22T13:38:34Z",
+ "plafond_usd": 0.4,
+ "tours": [
+  {
+   "nom": "pcsi_fiche",
+   "question": "Je suis en PCSI au lycée du Parc à Lyon : est-ce qu'il y a une PC dans mon lycée, et après une PC, quels concours et combien de places ?",
+   "conversation": "5fa1f426",
+   "statut": 200,
+   "latence_s": 41.44,
+   "cout_usd": 0.15711,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 5.21,
+     "entree": 9317,
+     "cache": null,
+     "sortie": 1542,
+     "raisonnement": 1501,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.673,
+     "silence_max_s": 0.673
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 26.38,
+     "entree": 12652,
+     "cache": null,
+     "sortie": 7106,
+     "raisonnement": 7009,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.939,
+     "silence_max_s": 0.939
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 10.16,
+     "entree": 19115,
+     "cache": null,
+     "sortie": 3302,
+     "raisonnement": 2429,
+     "fin": "stop",
+     "premier_octet_s": 0.581,
+     "silence_max_s": 0.581
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Oui : au Lycée du Parc, ta PCSI peut se poursuivre en PC ou PC* sans changer de lycée — et aussi en PSI ou PSI*.\n\n**La 2e année**\n- La PCSI conduit en seconde année soit en PC (physique et chimie), soit en PSI (physique et sciences de l'ingénieur) ; le choix se fait à la fin de la première période, entre l'option physique-chimie et l'option sciences de l'ingénieur.\n- Au Parc, en 2025-2026, les quatre classes de 2e année de cette voie existent : PC, PC*, PSI et PSI*.\n\n**Les concours après une PC** — places offertes à la session 2026 aux candidats de PC (SCEI, statistiques 2026) :\n- Banque École Polytechnique - ESPCI - interENS : 6 écoles ou voies, 254 places\n- Banque Centrale-Supélec : 40 écoles ou voies, places concours par concours — Concours CentraleSupélec 176 places (dont 140 à Paris-Saclay), Concours ESTP 152 (dont 130 à Cachan), EPF 48, Arts et Métiers 32, Cycle International 10, plus des écoles hors total comme Centrale Méditerranée 90, Centrale Lyon 62, Centrale Nantes 60, SupOptique 50\n- Concours commun Mines-Ponts : 13 écoles ou voies, 417 places\n- Concours Mines-Télécom : 28 écoles ou voies, 459 places\n- CCINP, concours Physique : 40 écoles ou voies, 555 places\n- CCINP, concours Chimie : 25 écoles ou voies, 638 places\n- Banque épreuves CCINP : 20 écoles ou voies (places par concours) ; CCINP Inter-Filière : 3 écoles, places partagées\n- Groupe INSA : 45 écoles ou voies, la plupart à places partagées entre MP, PC et PSI ; 12 places propres aux candidats de PC, en génie mécanique et mécatronique\n- Concours Polytech Inter-Filière : 115 écoles ou voies, places partagées\n- Avenir Prépas : 16 écoles ou voies (places par concours)\n- Concours Ingeni'Up : 8 écoles ou voies, places partagées\n- Autres écoles E3A : 19 écoles ou voies (places par concours) ; E3A Inter-Filière : 8 écoles, places partagées\n- EPITA - ESME - IPSA : 11 écoles ou voies, 56 places\n- CESI : 27 écoles ou voies (places par concours)\n- École Polytechnique, concours étrangers : places partagées\n\n**À savoir sur ces chiffres**\n- Ces places ne s'additionnent pas d'un regroupement à l'autre : une école qui recrute par plusieurs concours y figure plusieurs fois.\n- Les places « partagées » sont communes à plusieurs 2e années (MP, PC, PSI…) : SCEI n'en donne pas la part réservée à la PC.\n\nSi tu choisis PSI plutôt que PC, les concours sont presque les mêmes, avec quelques différences (X-ENS via la Banque ENS Paris-Saclay - École Polytechnique, 104 places ; Mines-Ponts 471 ; Mines-Télécom 605 ; CCINP 749). Tu veux le détail des places d'un de ces concours, école par école ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- MESR-SIES : « Effectifs d'étudiants inscrits en classes préparatoires aux grandes écoles, année 2025-2026 », https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-effectifs-d-etudiants-inscrits-en-classes-preparatoires-aux-grandes-ecole/ (relevé le 2026-10-08)\n- SCEI : « SCEI, statistiques 2026 (pages par 2e année, relevées le 21/11/2026 ; date de réalisation non lue) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-11-21)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « PCSI lycée du Parc »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence PCSI",
+     "n": 2,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 mentions de master"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de cette licence",
+     "n": 3,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 mentions de master"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence PC",
+     "n": 4,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 mention de master"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche encore les suites officielles de la licence PC",
+     "n": 5,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 5,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 mention de master"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 6,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 6,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "legi-cpge-organisation-1995",
+       "nom": "Légifrance",
+       "titre": "Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)",
+       "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373"
+      },
+      {
+       "source": "procedure",
+       "id": "mesr_effectifs_cpge_2025_26",
+       "nom": "MESR-SIES",
+       "titre": "MESR-SIES : « Effectifs d'étudiants inscrits en classes préparatoires aux grandes écoles, année 2025-2026 », https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-effectifs-d-etudiants-inscrits-en-classes-preparatoires-aux-grandes-ecole/ (relevé le 2026-10-08)",
+       "provenance": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-effectifs-d-etudiants-inscrits-en-classes-preparatoires-aux-grandes-ecole/"
+      },
+      {
+       "source": "procedure",
+       "id": "scei_statistiques_2026",
+       "nom": "SCEI",
+       "titre": "SCEI : « SCEI, statistiques 2026 (pages par 2e année, relevées le 21/11/2026 ; date de réalisation non lue) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-11-21)",
+       "provenance": "https://www.scei-concours.fr/statistiques.html"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Oui : au Lycée du Parc, ta PCSI peut se poursuivre en PC ou PC* sans changer de lycée — et aussi en PSI ou PSI*.\n\n**La 2e année**\n- La PCSI conduit en seconde année soit en PC (physique et chimie), soit en PSI (physique et sciences de l'ingénieur) ; le choix se fait à la fin de la première période, entre l'option physique-chimie et l'option sciences de l'ingénieur.\n- Au Parc, en 2025-2026, les quatre classes de 2e année de cette voie existent : PC, PC*, PSI et PSI*.\n\n**Les concours après une PC** — places offertes à la session 2026 aux candidats de PC (SCEI, statistiques 2026) :\n- Banque École Polytechnique - ESPCI - interENS : 6 écoles ou voies, 254 places\n- Banque Centrale-Supélec : 40 écoles ou voies, places concours par concours — Concours CentraleSupélec 176 places (dont 140 à Paris-Saclay), Concours ESTP 152 (dont 130 à Cachan), EPF 48, Arts et Métiers 32, Cycle International 10, plus des écoles hors total comme Centrale Méditerranée 90, Centrale Lyon 62, Centrale Nantes 60, SupOptique 50\n- Concours commun Mines-Ponts : 13 écoles ou voies, 417 places\n- Concours Mines-Télécom : 28 écoles ou voies, 459 places\n- CCINP, concours Physique : 40 écoles ou voies, 555 places\n- CCINP, concours Chimie : 25 écoles ou voies, 638 places\n- Banque épreuves CCINP : 20 écoles ou voies (places par concours) ; CCINP Inter-Filière : 3 écoles, places partagées\n- Groupe INSA : 45 écoles ou voies, la plupart à places partagées entre MP, PC et PSI ; 12 places propres aux candidats de PC, en génie mécanique et mécatronique\n- Concours Polytech Inter-Filière : 115 écoles ou voies, places partagées\n- Avenir Prépas : 16 écoles ou voies (places par concours)\n- Concours Ingeni'Up : 8 écoles ou voies, places partagées\n- Autres écoles E3A : 19 écoles ou voies (places par concours) ; E3A Inter-Filière : 8 écoles, places partagées\n- EPITA - ESME - IPSA : 11 écoles ou voies, 56 places\n- CESI : 27 écoles ou voies (places par concours)\n- École Polytechnique, concours étrangers : places partagées\n\n**À savoir sur ces chiffres**\n- Ces places ne s'additionnent pas d'un regroupement à l'autre : une école qui recrute par plusieurs concours y figure plusieurs fois.\n- Les places « partagées » sont communes à plusieurs 2e années (MP, PC, PSI…) : SCEI n'en donne pas la part réservée à la PC.\n\nSi tu choisis PSI plutôt que PC, les concours sont presque les mêmes, avec quelques différences (X-ENS via la Banque ENS Paris-Saclay - École Polytechnique, 104 places ; Mines-Ponts 471 ; Mines-Télécom 605 ; CCINP 749). Tu veux le détail des places d'un de ces concours, école par école ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- MESR-SIES : « Effectifs d'étudiants inscrits en classes préparatoires aux grandes écoles, année 2025-2026 », https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-effectifs-d-etudiants-inscrits-en-classes-preparatoires-aux-grandes-ecole/ (relevé le 2026-10-08)\n- SCEI : « SCEI, statistiques 2026 (pages par 2e année, relevées le 21/11/2026 ; date de réalisation non lue) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-11-21)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 44025.2,
+     "conversation_id": "prod-lot-a-pcsi_fiche-7f5b1510",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « PCSI lycée du Parc »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence PCSI",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 mentions de master"
+       },
+       {
+        "n": 3,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de cette licence",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 mentions de master"
+       },
+       {
+        "n": 4,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence PC",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 mention de master"
+       },
+       {
+        "n": 5,
+        "outil": "suites",
+        "texte": "je cherche encore les suites officielles de la licence PC",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 mention de master"
+       },
+       {
+        "n": 6,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       }
+      ],
+      "chiffres_verifies": 9,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-6717e67270f34ef29fd1d15a",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": true,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.15711,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 5.21,
+       "entree": 9317,
+       "cache": null,
+       "sortie": 1542,
+       "raisonnement": 1501,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.673,
+       "silence_max_s": 0.673
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 26.38,
+       "entree": 12652,
+       "cache": null,
+       "sortie": 7106,
+       "raisonnement": 7009,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.939,
+       "silence_max_s": 0.939
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 10.16,
+       "entree": 19115,
+       "cache": null,
+       "sortie": 3302,
+       "raisonnement": 2429,
+       "fin": "stop",
+       "premier_octet_s": 0.581,
+       "silence_max_s": 0.581
+      }
+     ],
+     "profil_champs": [
+      "code_insee",
+      "commune",
+      "formations_citees",
+      "niveau_actuel",
+      "statut"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Lyon",
+         "texte": "PCSI lycée du Parc"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "PCSI"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "id": "psup:8183"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "concours": "Banque CENTRALE-SUPELEC",
+         "mention": "PC"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "concours": "Groupe INSA",
+         "mention": "PC"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "commune": "Lyon",
+         "niveau_actuel": "bac+1",
+         "statut": "etudiant"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "ecg",
+   "question": "En prépa ECG, combien de places à la BCE, et c'est pareil pour les ECT ?",
+   "conversation": "ef9ca797",
+   "statut": 200,
+   "latence_s": 16.07,
+   "cout_usd": 0.07478,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.2,
+     "entree": 9298,
+     "cache": null,
+     "sortie": 358,
+     "raisonnement": 319,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.29,
+     "silence_max_s": 0.29
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 14.9,
+     "entree": 12127,
+     "cache": null,
+     "sortie": 4690,
+     "raisonnement": 4241,
+     "fin": "stop",
+     "premier_octet_s": 0.726,
+     "silence_max_s": 0.726
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "En 2026, la BCE offrait **4 880 places** aux candidats de prépa — et ce chiffre vaut pour l'ECG et l'ECT ensemble : le document officiel ne sépare pas les deux voies.\n\n**D'où vient le chiffre**\n- C'est la somme des 18 programmes pour lesquels le document des places 2026 du ministère publie un nombre, colonne « prépa ».\n- Ce document ne couvre que les établissements privés et consulaires : ce n'est pas la liste complète des écoles qui recrutent via BCE, donc le total réel peut être un peu plus élevé.\n\n**ECG et ECT : les mêmes places**\n- La filière économique et commerciale compte une voie générale (ECG, avec quatre parcours) et une voie technologique (ECT) ; les deux préparent aux concours des groupes BCE et Ecricome.\n- Les places ne sont pas réparties entre les voies dans mes sources : les candidats ECG et ECT concourent sur le même ensemble, sans quota publié par voie.\n\n**Places par école en 2026** (programme grande école, candidats de prépa)\n- SKEMA 565 ; Grenoble EM 545 ; Audencia 525 ; emlyon 525 ; EDHEC 490 ; ESSEC 445 ; ESCP 430 ; HEC 415 ; TBS 360 ; BSB Dijon 200 ; ICN 100 ; Clermont 60 ; INSEEC 55 ; Excelia 50 ; IMT Business School 45 ; ISC Paris 30 ; Brest BS 20 ; SCBS Troyes 20.\n- Pour plusieurs de ces écoles, le nombre couvre tous les campus confondus.\n\nTu veux que je regarde les places côté Ecricome, l'autre groupe de concours de la filière ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « nombre de places offertes au titre de la session de concours 2026 par les établissements techniques privés et consulaires (PDF du 20/02/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-02/nombre-de-places-aux-concours-2026-offertes-par-les-tablissements-d-enseignement-sup-rieures-techniques-priv-es-et-consulaires-2026--39467.pdf (relevé le 2026-11-17)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence ECG",
+     "n": 1,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 mention de master"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence ECT",
+     "n": 2,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 mention de master"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "mesr_places_concours_2026",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Ministère de l'Enseignement supérieur : « nombre de places offertes au titre de la session de concours 2026 par les établissements techniques privés et consulaires (PDF du 20/02/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-02/nombre-de-places-aux-concours-2026-offertes-par-les-tablissements-d-enseignement-sup-rieures-techniques-priv-es-et-consulaires-2026--39467.pdf (relevé le 2026-11-17)",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-02/nombre-de-places-aux-concours-2026-offertes-par-les-tablissements-d-enseignement-sup-rieures-techniques-priv-es-et-consulaires-2026--39467.pdf"
+      },
+      {
+       "source": "procedure",
+       "id": "esr-cpge-46496",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "En 2026, la BCE offrait **4 880 places** aux candidats de prépa — et ce chiffre vaut pour l'ECG et l'ECT ensemble : le document officiel ne sépare pas les deux voies.\n\n**D'où vient le chiffre**\n- C'est la somme des 18 programmes pour lesquels le document des places 2026 du ministère publie un nombre, colonne « prépa ».\n- Ce document ne couvre que les établissements privés et consulaires : ce n'est pas la liste complète des écoles qui recrutent via BCE, donc le total réel peut être un peu plus élevé.\n\n**ECG et ECT : les mêmes places**\n- La filière économique et commerciale compte une voie générale (ECG, avec quatre parcours) et une voie technologique (ECT) ; les deux préparent aux concours des groupes BCE et Ecricome.\n- Les places ne sont pas réparties entre les voies dans mes sources : les candidats ECG et ECT concourent sur le même ensemble, sans quota publié par voie.\n\n**Places par école en 2026** (programme grande école, candidats de prépa)\n- SKEMA 565 ; Grenoble EM 545 ; Audencia 525 ; emlyon 525 ; EDHEC 490 ; ESSEC 445 ; ESCP 430 ; HEC 415 ; TBS 360 ; BSB Dijon 200 ; ICN 100 ; Clermont 60 ; INSEEC 55 ; Excelia 50 ; IMT Business School 45 ; ISC Paris 30 ; Brest BS 20 ; SCBS Troyes 20.\n- Pour plusieurs de ces écoles, le nombre couvre tous les campus confondus.\n\nTu veux que je regarde les places côté Ecricome, l'autre groupe de concours de la filière ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « nombre de places offertes au titre de la session de concours 2026 par les établissements techniques privés et consulaires (PDF du 20/02/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-02/nombre-de-places-aux-concours-2026-offertes-par-les-tablissements-d-enseignement-sup-rieures-techniques-priv-es-et-consulaires-2026--39467.pdf (relevé le 2026-11-17)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 17055.9,
+     "conversation_id": "prod-lot-a-ecg-48113a40",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence ECG",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 mention de master"
+       },
+       {
+        "n": 2,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence ECT",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 mention de master"
+       }
+      ],
+      "chiffres_verifies": 1,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-6659763675d64029bc66c8a9",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.07478,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.2,
+       "entree": 9298,
+       "cache": null,
+       "sortie": 358,
+       "raisonnement": 319,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.29,
+       "silence_max_s": 0.29
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 14.9,
+       "entree": 12127,
+       "cache": null,
+       "sortie": 4690,
+       "raisonnement": 4241,
+       "fin": "stop",
+       "premier_octet_s": 0.726,
+       "silence_max_s": 0.726
+      }
+     ],
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "suites",
+        "arguments": {
+         "concours": "BCE",
+         "mention": "ECG"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "concours": "BCE",
+         "mention": "ECT"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "bl_hors_lot",
+   "question": "Je fais une hypokhâgne B/L, combien de places en école de commerce après ?",
+   "conversation": "70677850",
+   "statut": 200,
+   "latence_s": 18.01,
+   "cout_usd": 0.11422,
+   "verdict": "ROUGE",
+   "motifs": [
+    "chaînes interdites dans la réponse : ['4 880']"
+   ],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 3.61,
+     "entree": 9296,
+     "cache": null,
+     "sortie": 1053,
+     "raisonnement": 1013,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.298,
+     "silence_max_s": 0.298
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.19,
+     "entree": 9634,
+     "cache": null,
+     "sortie": 288,
+     "raisonnement": 267,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.223,
+     "silence_max_s": 0.223
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 0.38,
+     "entree": 9926,
+     "cache": null,
+     "sortie": 46,
+     "raisonnement": 0,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.286,
+     "silence_max_s": 0.286
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 13.02,
+     "entree": 10437,
+     "cache": null,
+     "sortie": 4201,
+     "raisonnement": 3871,
+     "fin": "stop",
+     "premier_octet_s": 0.406,
+     "silence_max_s": 0.406
+    }
+   ],
+   "garanties": {
+    "adosses": false,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": true,
+    "motifs": [
+     "chiffres_non_adosses"
+    ],
+    "retraits": 1,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Les écoles de commerce recrutent après prépa via le concours commun BCE : 4 880 places dans 18 écoles à la session 2026 (les dernières places publiées). Mais attention, c'est le total du concours, pas un nombre réservé à la voie littéraire : je n'ai pas la répartition des places entre les B/L et les autres candidats.\n\n**Les places par école (session 2026)**\n- SKEMA : 565\n- Grenoble EM : 545\n- Audencia Nantes : 525\n- emlyon : 525\n- EDHEC : 490\n- ESSEC : 445\n- ESCP : 430\n- HEC Paris : 415\n- … et 10 autres écoles.\n\n**Ce que je n'ai pas**\nLe nombre de places offertes spécifiquement aux élèves de B/L, ni les épreuves ni les dates du concours : tout ça se publie dans les communications de la banque d'épreuves et des écoles, au moment des inscriptions.\n\nUn repère utile au cas où : la prépa n'est pas diplômante, mais ses 60 crédits la première année et 120 au parcours complet permettent, en cas d'échec aux concours, de poursuivre à l'université.\n\nTu veux que je regarde les autres débouchés possibles après une khâgne B/L, en dehors des écoles de commerce ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence B/L",
+     "n": 1,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "suite déclarée par l'établissement"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 2,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence B/L",
+     "n": 3,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "suite déclarée par l'établissement"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+     "n": 4,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "aucune page officielle ne couvre la question"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "esr-cpge-46496",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Les écoles de commerce recrutent après prépa via le concours commun BCE : 4 880 places dans 18 écoles à la session 2026 (les dernières places publiées). Mais attention, c'est le total du concours, pas un nombre réservé à la voie littéraire : je n'ai pas la répartition des places entre les B/L et les autres candidats.\n\n**Les places par école (session 2026)**\n- SKEMA : 565\n- Grenoble EM : 545\n- Audencia Nantes : 525\n- emlyon : 525\n- EDHEC : 490\n- ESSEC : 445\n- ESCP : 430\n- HEC Paris : 415\n- … et 10 autres écoles.\n\n**Ce que je n'ai pas**\nLe nombre de places offertes spécifiquement aux élèves de B/L, ni les épreuves ni les dates du concours : tout ça se publie dans les communications de la banque d'épreuves et des écoles, au moment des inscriptions.\n\nUn repère utile au cas où : la prépa n'est pas diplômante, mais ses 60 crédits la première année et 120 au parcours complet permettent, en cas d'échec aux concours, de poursuivre à l'université.\n\nTu veux que je regarde les autres débouchés possibles après une khâgne B/L, en dehors des écoles de commerce ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 19103.5,
+     "conversation_id": "prod-lot-a-bl_hors_lot-31d761d5",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence B/L",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "suite déclarée par l'établissement"
+       },
+       {
+        "n": 2,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       },
+       {
+        "n": 3,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence B/L",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "suite déclarée par l'établissement"
+       },
+       {
+        "n": 4,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "aucune page officielle ne couvre la question"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-1db17316773d47f2a6022f16",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": true,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.11422,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 3.61,
+       "entree": 9296,
+       "cache": null,
+       "sortie": 1053,
+       "raisonnement": 1013,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.298,
+       "silence_max_s": 0.298
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.19,
+       "entree": 9634,
+       "cache": null,
+       "sortie": 288,
+       "raisonnement": 267,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.223,
+       "silence_max_s": 0.223
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 0.38,
+       "entree": 9926,
+       "cache": null,
+       "sortie": 46,
+       "raisonnement": 0,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.286,
+       "silence_max_s": 0.286
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 13.02,
+       "entree": 10437,
+       "cache": null,
+       "sortie": 4201,
+       "raisonnement": 3871,
+       "fin": "stop",
+       "premier_octet_s": 0.406,
+       "silence_max_s": 0.406
+      }
+     ],
+     "profil_champs": [
+      "niveau_actuel",
+      "statut"
+     ],
+     "garanties": {
+      "adosses": false,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": true,
+      "motifs": [
+       "chiffres_non_adosses"
+      ],
+      "retraits": 1,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "B/L"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "niveau_actuel": "bac+1",
+         "statut": "etudiant"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "concours": "BCE",
+         "mention": "B/L"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "Combien de places offrent les écoles de commerce aux concours BCE pour les élèves de prépa littéraire B/L ?",
+         "theme": "T5"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "arret": "arrêt au premier rouge, après « bl_hors_lot »",
+ "health_apres": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "48e853905c25",
+  "base_sha_fichier": "6c6761484548",
+  "corpus_sha": "1c66a8112920",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "32ea3ed05ef4",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 3,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "scaleway",
+   "modele": "glm-5.3",
+   "serveur": "https://api.scaleway.ai",
+   "secours": {
+    "fournisseur": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai"
+   },
+   "silence_s": 15.0,
+   "demande": "scaleway",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "memoire_apres": {
+  "etat": "on",
+  "effectif": true,
+  "anomalie": null,
+  "secret": true
+ },
+ "total_usd": 0.34611,
+ "verdict": "ROUGE",
+ "fin": "2026-11-22T13:39:54Z"
+}
