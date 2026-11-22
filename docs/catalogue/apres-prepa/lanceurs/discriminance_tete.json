@@ -1,0 +1,113 @@
+{
+ "pcsi_fiche": [
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:8183"
+   },
+   "erreur": null,
+   "debut": "Suite d'études : [psup:8183] CPGE - PCSI.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, p",
+   "trouve": {
+    "PC*": true,
+    "417": true,
+    "555": true,
+    "638": true
+   }
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "PC"
+   },
+   "erreur": null,
+   "debut": "Suite d'études : 2e année PC.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux conc",
+   "trouve": {
+    "PC*": false,
+    "417": true,
+    "555": true,
+    "638": true
+   }
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:8183",
+    "concours": "Mines-Ponts"
+   },
+   "erreur": null,
+   "debut": "Suite d'études : [psup:8183] CPGE - PCSI.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, p",
+   "trouve": {
+    "PC*": true,
+    "417": false,
+    "555": false,
+    "638": false
+   }
+  }
+ ],
+ "ecg": [
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "ECG"
+   },
+   "erreur": null,
+   "debut": "Suite d'études : ECG.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des",
+   "trouve": {
+    "ECT": true
+   }
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "ECG",
+    "concours": "BCE"
+   },
+   "erreur": null,
+   "debut": "Suite d'études : ECG.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des",
+   "trouve": {
+    "ECT": true
+   }
+  },
+  {
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "en prépa ECG combien de places à la BCE"
+   },
+   "erreur": null,
+   "debut": "3 section(s) trouvée(s) pour « en prépa ECG combien de places à la BCE ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[psup-p",
+   "trouve": {
+    "ECT": false
+   }
+  }
+ ],
+ "bl_hors_lot": [
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "B/L"
+   },
+   "erreur": null,
+   "debut": "Suite d'études : classe préparatoire littéraire.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e a",
+   "trouve": {
+    "pas encore le détail": true,
+    "4 880": false,
+    "4\\u202f880": false,
+    "535": false
+   }
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:8187"
+   },
+   "erreur": null,
+   "debut": "Suite d'études : [psup:8187] CPGE - B/L - Lettres et sciences sociales.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier",
+   "trouve": {
+    "pas encore le détail": true,
+    "4 880": false,
+    "4\\u202f880": false,
+    "535": false
+   }
+  }
+ ]
+}

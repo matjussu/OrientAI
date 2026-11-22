@@ -365,4 +365,5 @@ def test_health_dit_l_etat_servi(valeur, etat, monkeypatch):
     monkeypatch.setattr(server, "_v2", service(Pipeline()))
     corps = TestClient(server.app).get("/health").json()
     assert corps["reprise"]["etat"] == etat and corps["reprise"]["garde_s"] == sv2.GARDE_REPRISE_S
-    assert list(corps)[-1] == "reprise"
+    # `fiche_ecole` (ordre 2026-11-21-1625) ajouté après reprise, en dernier ; reprise reste juste avant.
+    assert list(corps)[-2:] == ["reprise", "fiche_ecole"]

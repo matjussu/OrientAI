@@ -1,0 +1,113 @@
+{
+ "pcsi_fiche": [
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:8183"
+   },
+   "erreur": null,
+   "debut": "Suite d'études : [psup:8183] CPGE - PCSI.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, p",
+   "trouve": {
+    "PC*": false,
+    "417": false,
+    "555": false,
+    "638": false
+   }
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "PC"
+   },
+   "erreur": "filtre_invalide",
+   "debut": "erreur : mention de licence 'PC' sans suite connue dans ma base ; mentions proches couvertes : ['Administration et échanges internationaux', 'Administration pub",
+   "trouve": {
+    "PC*": false,
+    "417": false,
+    "555": false,
+    "638": false
+   }
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:8183",
+    "concours": "Mines-Ponts"
+   },
+   "erreur": null,
+   "debut": "Suite d'études : [psup:8183] CPGE - PCSI.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, p",
+   "trouve": {
+    "PC*": false,
+    "417": false,
+    "555": false,
+    "638": false
+   }
+  }
+ ],
+ "ecg": [
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "ECG"
+   },
+   "erreur": null,
+   "debut": "Suite d'études : ECG.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des",
+   "trouve": {
+    "ECT": false
+   }
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "ECG",
+    "concours": "BCE"
+   },
+   "erreur": null,
+   "debut": "Suite d'études : ECG.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des",
+   "trouve": {
+    "ECT": false
+   }
+  },
+  {
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "en prépa ECG combien de places à la BCE"
+   },
+   "erreur": null,
+   "debut": "3 section(s) trouvée(s) pour « en prépa ECG combien de places à la BCE ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[psup-p",
+   "trouve": {
+    "ECT": false
+   }
+  }
+ ],
+ "bl_hors_lot": [
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "B/L"
+   },
+   "erreur": "filtre_invalide",
+   "debut": "erreur : mention de licence 'B/L' sans suite connue dans ma base ; mentions proches couvertes : ['Administration et échanges internationaux', 'Administration pu",
+   "trouve": {
+    "pas encore le détail": false,
+    "4 880": false,
+    "4\\u202f880": false,
+    "535": false
+   }
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:8187"
+   },
+   "erreur": null,
+   "debut": "Suite d'études : [psup:8187] CPGE - B/L - Lettres et sciences sociales.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier",
+   "trouve": {
+    "pas encore le détail": false,
+    "4 880": false,
+    "4\\u202f880": false,
+    "535": false
+   }
+  }
+ ]
+}

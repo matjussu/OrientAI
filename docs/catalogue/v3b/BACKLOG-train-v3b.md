@@ -35,7 +35,7 @@ B547 sont ceux de Claudette 1 (PR B).
 | B575 | Emploi « tous campus confondus » à côté de places sans campus |
 | B576 | Insertion absente d'un bachelor expliquée par InserJeunes lycée |
 | B577 | Pourcentages sur une poignée de candidats ; 6 classés pour au moins 7 admis |
-| B578 | « Autre situation » entre 40 et 50 % sans avertissement : seuil à trancher par Matteo |
+| B578 | « Autre situation » entre 40 et 50 % sans avertissement : tranché, seuil à 50 % (Matteo 15892, 21/11 ; B632) |
 | B579 | Jargon et identifiants restants (sha256, fiches en base, XML du, relevé du, dans ma base, « (relecture de la prod, M5) ») |
 | B580 | Fiche FCIL vide |
 | B581 | Homonymes sans mention ; licence portée par une marque sans prix |

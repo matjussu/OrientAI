@@ -868,7 +868,8 @@ def test_health_ajoute_en_dernier(monkeypatch):
     client, _ = monter(monkeypatch)
     corps = client.get("/health").json()
     cles = list(corps)
-    assert cles[-5:] == ["budget", "billet", "relecture", "memoire", "reprise"] and cles.index("v2") < cles.index("mistral_cle") < cles.index("budget")
+    # Fiche d'école, variante B (ordre 2026-11-21-1625) : bloc `fiche_ecole` ajouté en dernier, même convention.
+    assert cles[-6:] == ["budget", "billet", "relecture", "memoire", "reprise", "fiche_ecole"] and cles.index("v2") < cles.index("mistral_cle") < cles.index("budget")
     rel = corps["relecture"]
     assert {k: rel[k] for k in ("etat", "anomalie", "secret_copie")} == {"etat": "off", "anomalie": None, "secret_copie": False}
     assert len(rel["src_relecture_sha"]) == len(rel["consigne_classement_sha"]) == 12
