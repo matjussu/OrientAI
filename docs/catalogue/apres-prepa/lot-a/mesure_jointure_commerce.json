@@ -1,0 +1,440 @@
+{
+ "base_sha_fichier": "6c6761484548",
+ "concours": {
+  "bce": {
+   "nom": "BCE",
+   "places": 4880,
+   "portes": 18,
+   "non_comptees": [],
+   "lignes": [
+    {
+     "n": 1,
+     "programme": "Audencia Business School Nantes (programme grande école)",
+     "places_noeud": 525,
+     "fiches": 2,
+     "fiches_L3": [
+      "univ:e3c8c7905e9",
+      "univ:e4d377b4651"
+     ],
+     "fiches_par_type": {
+      "autre": 2
+     },
+     "libelles_prepa": [
+      "BCE",
+      "Littéraires"
+     ]
+    },
+    {
+     "n": 2,
+     "programme": "Brest Business School (BBS) (programme grande école)",
+     "places_noeud": 20,
+     "fiches": 1,
+     "fiches_L3": [
+      "univ:e596894be72"
+     ],
+     "fiches_par_type": {
+      "autre": 1
+     },
+     "libelles_prepa": [
+      "BCE"
+     ]
+    },
+    {
+     "n": 3,
+     "programme": "BSB (ESC Dijon- Bourgogne) (programme grande école)",
+     "places_noeud": 200,
+     "fiches": 2,
+     "fiches_L3": [
+      "univ:e1acb0f8fb1",
+      "univ:e2b5fb8e8d2"
+     ],
+     "fiches_par_type": {
+      "autre": 2
+     },
+     "libelles_prepa": [
+      "BCE"
+     ]
+    },
+    {
+     "n": 4,
+     "programme": "EDHEC Business School (programme grande école)",
+     "places_noeud": 490,
+     "fiches": 3,
+     "fiches_L3": [
+      "univ:e27cb85d56d"
+     ],
+     "fiches_par_type": {
+      "autre": 3
+     },
+     "libelles_prepa": [
+      "BCE",
+      "Littéraires"
+     ]
+    },
+    {
+     "n": 6,
+     "programme": "emlyon Business School (programme grande école)",
+     "places_noeud": 525,
+     "fiches": 1,
+     "fiches_L3": [
+      "univ:eb5378a7065"
+     ],
+     "fiches_par_type": {
+      "autre": 1
+     },
+     "libelles_prepa": [
+      "BCE, ECG+ECT",
+      "Littéraires"
+     ]
+    },
+    {
+     "n": 7,
+     "programme": "Clermont School of Business (programme grande école)",
+     "places_noeud": 60,
+     "fiches": 1,
+     "fiches_L3": [
+      "univ:ef185526a77"
+     ],
+     "fiches_par_type": {
+      "autre": 1
+     },
+     "libelles_prepa": [
+      "BCE (campus Clermont)"
+     ]
+    },
+    {
+     "n": 8,
+     "programme": "ESCP Business School (programme grande école)",
+     "places_noeud": 430,
+     "fiches": 1,
+     "fiches_L3": [
+      "univ:e41ab321f58"
+     ],
+     "fiches_par_type": {
+      "autre": 1
+     },
+     "libelles_prepa": [
+      "BCE"
+     ]
+    },
+    {
+     "n": 9,
+     "programme": "ESSEC (programme grande école)",
+     "places_noeud": 445,
+     "fiches": 1,
+     "fiches_L3": [
+      "univ:e503246ef39"
+     ],
+     "fiches_par_type": {
+      "autre": 1
+     },
+     "libelles_prepa": [
+      "BCE"
+     ]
+    },
+    {
+     "n": 10,
+     "programme": "EXCELIA Business School (programme grande école)",
+     "places_noeud": 50,
+     "fiches": 3,
+     "fiches_L3": [],
+     "fiches_par_type": {
+      "autre": 3
+     },
+     "libelles_prepa": [
+      "BCE",
+      "Littéraires"
+     ]
+    },
+    {
+     "n": 11,
+     "programme": "GEM - Grenoble Ecole de Management (programme grande école)",
+     "places_noeud": 545,
+     "fiches": 2,
+     "fiches_L3": [
+      "univ:e120b3587cf",
+      "univ:ed86f091850"
+     ],
+     "fiches_par_type": {
+      "autre": 2
+     },
+     "libelles_prepa": [
+      "BCE",
+      "Littéraires"
+     ]
+    },
+    {
+     "n": 12,
+     "programme": "HEC Paris (programme grande école)",
+     "places_noeud": 415,
+     "fiches": 1,
+     "fiches_L3": [
+      "univ:ea14baf1a08"
+     ],
+     "fiches_par_type": {
+      "autre": 1
+     },
+     "libelles_prepa": [
+      "BCE"
+     ]
+    },
+    {
+     "n": 13,
+     "programme": "ICN Business School (programme grande école)",
+     "places_noeud": 100,
+     "fiches": 2,
+     "fiches_L3": [
+      "univ:e2ce9d04063",
+      "univ:e4086abc145"
+     ],
+     "fiches_par_type": {
+      "autre": 2
+     },
+     "libelles_prepa": [
+      "BCE",
+      "Littéraires"
+     ]
+    },
+    {
+     "n": 14,
+     "programme": "INSEEC Grande Ecole",
+     "places_noeud": 55,
+     "fiches": 3,
+     "fiches_L3": [
+      "univ:e0911f92e22",
+      "univ:e726cc285ae",
+      "univ:eb1be19dec0"
+     ],
+     "fiches_par_type": {
+      "autre": 3
+     },
+     "libelles_prepa": [
+      "BCE"
+     ]
+    },
+    {
+     "n": 15,
+     "programme": "Institut Mines-Télécom Business School Diplôme d’études supérieures de gestion (PGE)",
+     "places_noeud": 45,
+     "fiches": 1,
+     "fiches_L3": [
+      "univ:e14d552cad3"
+     ],
+     "fiches_par_type": {
+      "autre": 1
+     },
+     "libelles_prepa": [
+      "BCE",
+      "Littéraires"
+     ]
+    },
+    {
+     "n": 16,
+     "programme": "ISC Paris Grande Ecole (programme grande école)",
+     "places_noeud": 30,
+     "fiches": 2,
+     "fiches_L3": [
+      "univ:e249c9cdc02",
+      "univ:ec3ddb313b5"
+     ],
+     "fiches_par_type": {
+      "autre": 2
+     },
+     "libelles_prepa": [
+      "BCE"
+     ]
+    },
+    {
+     "n": 17,
+     "programme": "SCBS - South Champagne Business School (Troyes)",
+     "places_noeud": 20,
+     "fiches": 1,
+     "fiches_L3": [
+      "univ:e15ab80c1f1"
+     ],
+     "fiches_par_type": {
+      "autre": 1
+     },
+     "libelles_prepa": [
+      "BCE"
+     ]
+    },
+    {
+     "n": 18,
+     "programme": "SKEMA Business School (programme grande école)",
+     "places_noeud": 565,
+     "fiches": 2,
+     "fiches_L3": [
+      "univ:e072e499cd7",
+      "univ:ec240f2f386"
+     ],
+     "fiches_par_type": {
+      "autre": 2
+     },
+     "libelles_prepa": [
+      "BCE",
+      "Littéraires"
+     ]
+    },
+    {
+     "n": 19,
+     "programme": "Toulouse Business School (TBS Education) (programme grande école)",
+     "places_noeud": 360,
+     "fiches": 2,
+     "fiches_L3": [
+      "univ:e3ce794685a"
+     ],
+     "fiches_par_type": {
+      "autre": 2
+     },
+     "libelles_prepa": [
+      "BCE",
+      "Littéraires"
+     ]
+    }
+   ],
+   "lignes_sans_fiche": [],
+   "lignes_sans_fiche_L3": [
+    10
+   ]
+  },
+  "ecricome_prepa": {
+   "nom": "Ecricome Prépa",
+   "places": 1970,
+   "portes": 5,
+   "non_comptees": [
+    {
+     "libelle": "ECRICOME Littéraires",
+     "n": 20,
+     "nombre": 15,
+     "raison": "libellé qui ne se réduit pas au nom de la banque"
+    },
+    {
+     "libelle": "ECRICOME Littéraires",
+     "n": 21,
+     "nombre": 50,
+     "raison": "libellé qui ne se réduit pas au nom de la banque"
+    },
+    {
+     "libelle": "ECRICOME Littéraires",
+     "n": 22,
+     "nombre": 10,
+     "raison": "libellé qui ne se réduit pas au nom de la banque"
+    },
+    {
+     "libelle": "ECRICOM Littéraires",
+     "n": 23,
+     "nombre": 100,
+     "raison": "libellé qui ne se réduit pas au nom de la banque"
+    },
+    {
+     "libelle": "ECRICOM Littéraires",
+     "n": 24,
+     "nombre": 20,
+     "raison": "libellé qui ne se réduit pas au nom de la banque"
+    },
+    {
+     "libelle": "Concours Ecricome",
+     "n": 181,
+     "nombre": 320,
+     "raison": "libellé qui ne se réduit pas au nom de la banque"
+    }
+   ],
+   "lignes": [
+    {
+     "n": 20,
+     "programme": "EM Strasbourg (programme grande école)",
+     "places_noeud": 120,
+     "fiches": 1,
+     "fiches_L3": [],
+     "fiches_par_type": {
+      "autre": 1
+     },
+     "libelles_prepa": [
+      "ECRICOME Littéraires",
+      "ECRICOME PREPA"
+     ]
+    },
+    {
+     "n": 21,
+     "programme": "KEDGE Business School (programme grande école)",
+     "places_noeud": 560,
+     "fiches": 2,
+     "fiches_L3": [
+      "univ:e391539bea1",
+      "univ:eaa84bfaa69"
+     ],
+     "fiches_par_type": {
+      "autre": 2
+     },
+     "libelles_prepa": [
+      "ECRICOME Littéraires",
+      "ECRICOME PREPA"
+     ]
+    },
+    {
+     "n": 22,
+     "programme": "Montpellier Business School (MBS School of Businessà Montpellier et Paris (programme grande école)",
+     "places_noeud": 285,
+     "fiches": 1,
+     "fiches_L3": [
+      "univ:e69447c887a"
+     ],
+     "fiches_par_type": {
+      "autre": 1
+     },
+     "libelles_prepa": [
+      "ECRICOME Littéraires",
+      "ECRICOME PREPA"
+     ]
+    },
+    {
+     "n": 23,
+     "programme": "NEOMA Business School (programme grande école - Reims & Rouen)",
+     "places_noeud": 705,
+     "fiches": 2,
+     "fiches_L3": [
+      "univ:e29ccc5fee7",
+      "univ:eb009eaa144"
+     ],
+     "fiches_par_type": {
+      "autre": 2
+     },
+     "libelles_prepa": [
+      "ECRICOM Littéraires",
+      "ECRICOME PREPA"
+     ]
+    },
+    {
+     "n": 24,
+     "programme": "Rennes School of Business (ESC Rennes) (programme grande école)",
+     "places_noeud": 300,
+     "fiches": 1,
+     "fiches_L3": [
+      "univ:e9693264a56"
+     ],
+     "fiches_par_type": {
+      "autre": 1
+     },
+     "libelles_prepa": [
+      "ECRICOM Littéraires",
+      "ECRICOME PREPA"
+     ]
+    }
+   ],
+   "lignes_sans_fiche": [],
+   "lignes_sans_fiche_L3": [
+    20
+   ]
+  }
+ },
+ "libelles_colonne_prepa": {
+  "BCE": 16,
+  "Littéraires": 9,
+  "ECRICOME PREPA": 5,
+  "ECRICOME Littéraires": 3,
+  "ECRICOM Littéraires": 2,
+  "BCE, ECG+ECT": 1,
+  "BCE (campus Clermont)": 1
+ }
+}

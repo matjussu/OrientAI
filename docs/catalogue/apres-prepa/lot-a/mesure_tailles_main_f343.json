@@ -1,0 +1,134 @@
+{
+ "MPSI": {
+  "cas": 144,
+  "fiches": 124,
+  "max_car": 9215,
+  "max_jetons_estimes": 2844,
+  "max_cas": [
+   "concours",
+   "{\"mention\": \"MPSI\", \"concours\": \"Concours POLYTECH\"}"
+  ],
+  "max_fiche": 6195,
+  "erreurs": []
+ },
+ "MP2I": {
+  "cas": 62,
+  "fiches": 42,
+  "max_car": 9100,
+  "max_jetons_estimes": 2809,
+  "max_cas": [
+   "concours",
+   "{\"mention\": \"MP2I\", \"concours\": \"Concours POLYTECH\"}"
+  ],
+  "max_fiche": 6063,
+  "erreurs": []
+ },
+ "PCSI": {
+  "cas": 141,
+  "fiches": 138,
+  "max_car": 1463,
+  "max_jetons_estimes": 452,
+  "max_cas": [
+   "fiche",
+   "{\"id\": \"psup:48260\"}"
+  ],
+  "max_fiche": 1463,
+  "erreurs": [
+   "filtre_invalide"
+  ]
+ },
+ "PTSI": {
+  "cas": 70,
+  "fiches": 67,
+  "max_car": 1463,
+  "max_jetons_estimes": 452,
+  "max_cas": [
+   "fiche",
+   "{\"id\": \"psup:42999\"}"
+  ],
+  "max_fiche": 1463,
+  "erreurs": [
+   "filtre_invalide"
+  ]
+ },
+ "TSI": {
+  "cas": 51,
+  "fiches": 48,
+  "max_car": 1508,
+  "max_jetons_estimes": 465,
+  "max_cas": [
+   "fiche",
+   "{\"id\": \"psup:48770\"}"
+  ],
+  "max_fiche": 1508,
+  "erreurs": [
+   "filtre_invalide"
+  ]
+ },
+ "TPC": {
+  "cas": 8,
+  "fiches": 5,
+  "max_car": 2408,
+  "max_jetons_estimes": 743,
+  "max_cas": [
+   "voie",
+   "{\"mention\": \"TPC\"}"
+  ],
+  "max_fiche": 1245,
+  "erreurs": [
+   "filtre_invalide"
+  ]
+ },
+ "BCPST": {
+  "cas": 58,
+  "fiches": 55,
+  "max_car": 2410,
+  "max_jetons_estimes": 744,
+  "max_cas": [
+   "voie",
+   "{\"mention\": \"BCPST\"}"
+  ],
+  "max_fiche": 1249,
+  "erreurs": [
+   "filtre_invalide"
+  ]
+ },
+ "TB": {
+  "cas": 11,
+  "fiches": 8,
+  "max_car": 2407,
+  "max_jetons_estimes": 743,
+  "max_cas": [
+   "voie",
+   "{\"mention\": \"TB\"}"
+  ],
+  "max_fiche": 1242,
+  "erreurs": [
+   "filtre_invalide"
+  ]
+ },
+ "ECG": {
+  "cas": 273,
+  "fiches": 270,
+  "max_car": 929,
+  "max_jetons_estimes": 287,
+  "max_cas": [
+   "fiche",
+   "{\"id\": \"psup:31881\"}"
+  ],
+  "max_fiche": 929,
+  "erreurs": []
+ },
+ "ECT": {
+  "cas": 51,
+  "fiches": 48,
+  "max_car": 961,
+  "max_jetons_estimes": 297,
+  "max_cas": [
+   "fiche",
+   "{\"id\": \"psup:43008\"}"
+  ],
+  "max_fiche": 961,
+  "erreurs": []
+ }
+}

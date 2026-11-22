@@ -1,0 +1,211 @@
+{
+ "brut": {
+  "fichier": "ideo_es_2026-10-20.csv",
+  "sha256_12": "a0aa9c8070aa"
+ },
+ "base_sha256_12": "0cf2d76283bc",
+ "actions": 876,
+ "par_type": [
+  [
+   "diplôme d'ingénieur",
+   536
+  ],
+  [
+   "cycle préparatoire intégré",
+   252
+  ],
+  [
+   "cycle préparatoire commun",
+   69
+  ],
+  [
+   "diplôme d'ingénieur spécialisé",
+   19
+  ]
+ ],
+ "par_nature": [
+  [
+   "Titre habilité par la Commission des titres d'ingénieur (CTI)",
+   555
+  ],
+  [
+   "Certificat délivré par l'école",
+   321
+  ]
+ ],
+ "par_entree_calculee": [
+  [
+   -1,
+   4
+  ],
+  [
+   0,
+   331
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   517
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   19
+  ],
+  [
+   5,
+   2
+  ]
+ ],
+ "type_x_entree": [
+  [
+   [
+    "cycle préparatoire commun",
+    -1
+   ],
+   3
+  ],
+  [
+   [
+    "cycle préparatoire commun",
+    0
+   ],
+   66
+  ],
+  [
+   [
+    "cycle préparatoire intégré",
+    0
+   ],
+   252
+  ],
+  [
+   [
+    "diplôme d'ingénieur",
+    -1
+   ],
+   1
+  ],
+  [
+   [
+    "diplôme d'ingénieur",
+    0
+   ],
+   13
+  ],
+  [
+   [
+    "diplôme d'ingénieur",
+    1
+   ],
+   1
+  ],
+  [
+   [
+    "diplôme d'ingénieur",
+    2
+   ],
+   517
+  ],
+  [
+   [
+    "diplôme d'ingénieur",
+    3
+   ],
+   2
+  ],
+  [
+   [
+    "diplôme d'ingénieur",
+    4
+   ],
+   2
+  ],
+  [
+   [
+    "diplôme d'ingénieur spécialisé",
+    4
+   ],
+   17
+  ],
+  [
+   [
+    "diplôme d'ingénieur spécialisé",
+    5
+   ],
+   2
+  ]
+ ],
+ "cycles_preparatoires": 321,
+ "apres_bac2_hors_cycles": {
+  "actions": 517,
+  "etablissements_uai": 282,
+  "formations_distinctes": 420,
+  "statut": [
+   [
+    "public",
+    390
+   ],
+   [
+    "privé",
+    123
+   ],
+   [
+    "privé sous contrat",
+    4
+   ]
+  ],
+  "connu_de_la_base": [
+   [
+    "UAI avec une fiche ecole_ingenieur",
+    334
+   ],
+   [
+    "UAI absent de la base",
+    163
+   ],
+   [
+    "UAI en base, autre type",
+    20
+   ]
+  ],
+  "actions_dont_uai_a_une_fiche_ingenieur_postbac": 334
+ },
+ "apres_bac_hors_cycles": {
+  "actions": 13,
+  "connu_de_la_base": [
+   [
+    "UAI avec une fiche ecole_ingenieur",
+    12
+   ],
+   [
+    "UAI absent de la base",
+    1
+   ]
+  ]
+ },
+ "cycles_connu_de_la_base": [
+  [
+   "UAI avec une fiche ecole_ingenieur",
+   273
+  ],
+  [
+   "UAI absent de la base",
+   32
+  ],
+  [
+   "UAI en base, autre type",
+   16
+  ]
+ ],
+ "base": {
+  "fiches_ecole_ingenieur": 700,
+  "uai_ecole_ingenieur": 258
+ }
+}

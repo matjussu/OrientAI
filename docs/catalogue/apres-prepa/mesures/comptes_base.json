@@ -1,0 +1,37 @@
+{
+ "base_sha256_12": "0cf2d76283bc",
+ "cpge_total": 977,
+ "par_filiere": {
+  "PCSI": 138,
+  "MPSI": 124,
+  "Lettres": 99,
+  "ECG - Mathématiques appliquées + ESH": 95,
+  "PTSI": 67,
+  "ECG - Mathématiques approfondies + HGG": 65,
+  "ECG - Mathématiques appliquées + HGG": 63,
+  "BCPST": 55,
+  "ECT - Option technologique": 48,
+  "TSI": 48,
+  "ECG - Mathématiques approfondies + ESH": 47,
+  "MP2I": 42,
+  "B/L - Lettres et sciences sociales": 31,
+  "ENS Rennes D1": 19,
+  "ENS Cachan D2": 17,
+  "TB": 8,
+  "TPC": 5,
+  "Ecole nationale des Chartes": 3,
+  "Option lettres et sciences humaines (St Cyr)": 3
+ },
+ "par_famille": {
+  "littéraire": 136,
+  "scientifique non relue": 321,
+  "économique": 354,
+  "chaîne relue": 166
+ },
+ "cupge": 32,
+ "ecole_ingenieur": {
+  "Formation Bac + 3": 75,
+  "Formation Bac + 4": 1,
+  "Formation d'ingénieur Bac + 5": 624
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "lu_le": "2026-11-21T11:34:27Z",
+ "filieres": {
+  "MP": {
+   "2025": {
+    "banques": 17,
+    "lignes_ecole": 407,
+    "agregats": 29,
+    "integres": 4735,
+    "places": 6531
+   },
+   "2026": {
+    "banques": 16,
+    "lignes_ecole": 427,
+    "agregats": 28,
+    "integres": 4582,
+    "places": 6210
+   },
+   "sha12_2026_lu": "5cb93cdafe5d",
+   "lignes_communes": 336,
+   "seulement_2025": 71,
+   "seulement_2026": 84,
+   "banques_communes": 16,
+   "banques_seulement_2025": [
+    "Puissance Alpha"
+   ],
+   "banques_seulement_2026": []
+  },
+  "MPI": {
+   "2025": {
+    "banques": 17,
+    "lignes_ecole": 243,
+    "agregats": 24,
+    "integres": 858,
+    "places": 1995
+   },
+   "2026": {
+    "banques": 16,
+    "lignes_ecole": 264,
+    "agregats": 24,
+    "integres": 940,
+    "places": 1856
+   },
+   "sha12_2026_lu": "479483d7e9f0",
+   "lignes_communes": 194,
+   "seulement_2025": 49,
+   "seulement_2026": 69,
+   "banques_communes": 16,
+   "banques_seulement_2025": [
+    "Puissance Alpha"
+   ],
+   "banques_seulement_2026": []
+  },
+  "PSI": {
+   "2025": {
+    "banques": 17,
+    "lignes_ecole": 404,
+    "agregats": 29,
+    "integres": 3896,
+    "places": 5785
+   },
+   "2026": {
+    "banques": 16,
+    "lignes_ecole": 419,
+    "agregats": 28,
+    "integres": 3929,
+    "places": 5510
+   },
+   "sha12_2026_lu": "d5864d082e2f",
+   "lignes_communes": 331,
+   "seulement_2025": 73,
+   "seulement_2026": 88,
+   "banques_communes": 15,
+   "banques_seulement_2025": [
+    "Banque ENS PARIS-SACLAY - ECOLE POLYTECHNIQUE",
+    "Puissance Alpha"
+   ],
+   "banques_seulement_2026": [
+    "Banque ENS Paris-Saclay - ECOLE POLYTECHNIQUE"
+   ]
+  },
+  "PC": {
+   "2025": {
+    "banques": 18,
+    "lignes_ecole": 414,
+    "agregats": 30,
+    "integres": 3622,
+    "places": 5555
+   },
+   "2026": {
+    "banques": 17,
+    "lignes_ecole": 425,
+    "agregats": 29,
+    "integres": 3830,
+    "places": 5288
+   },
+   "sha12_2026_lu": "30336d146079",
+   "lignes_communes": 344,
+   "seulement_2025": 70,
+   "seulement_2026": 81,
+   "banques_communes": 17,
+   "banques_seulement_2025": [
+    "Puissance Alpha"
+   ],
+   "banques_seulement_2026": []
+  },
+  "PT": {
+   "2025": {
+    "banques": 15,
+    "lignes_ecole": 263,
+    "agregats": 25,
+    "integres": 1717,
+    "places": 2290
+   },
+   "2026": {
+    "banques": 14,
+    "lignes_ecole": 284,
+    "agregats": 25,
+    "integres": 1865,
+    "places": 2351
+   },
+   "sha12_2026_lu": "d595c32f34af",
+   "lignes_communes": 207,
+   "seulement_2025": 56,
+   "seulement_2026": 77,
+   "banques_communes": 14,
+   "banques_seulement_2025": [
+    "Puissance Alpha"
+   ],
+   "banques_seulement_2026": []
+  },
+  "TSI": {
+   "2025": {
+    "banques": 12,
+    "lignes_ecole": 211,
+    "agregats": 20,
+    "integres": 678,
+    "places": 1149
+   },
+   "2026": {
+    "banques": 12,
+    "lignes_ecole": 224,
+    "agregats": 23,
+    "integres": 728,
+    "places": 1163
+   },
+   "sha12_2026_lu": "72b655c4ec69",
+   "lignes_communes": 177,
+   "seulement_2025": 34,
+   "seulement_2026": 47,
+   "banques_communes": 12,
+   "banques_seulement_2025": [],
+   "banques_seulement_2026": []
+  },
+  "BCPST": {
+   "2025": {
+    "banques": 10,
+    "lignes_ecole": 94,
+    "agregats": 11,
+    "integres": 1853,
+    "places": 1935
+   },
+   "2026": {
+    "banques": 10,
+    "lignes_ecole": 97,
+    "agregats": 11,
+    "integres": 1889,
+    "places": 1966
+   },
+   "sha12_2026_lu": "e5a6da9a87e6",
+   "lignes_communes": 75,
+   "seulement_2025": 19,
+   "seulement_2026": 22,
+   "banques_communes": 10,
+   "banques_seulement_2025": [],
+   "banques_seulement_2026": []
+  },
+  "TB": {
+   "2025": {
+    "banques": 6,
+    "lignes_ecole": 36,
+    "agregats": 4,
+    "integres": 97,
+    "places": 101
+   },
+   "2026": {
+    "banques": 6,
+    "lignes_ecole": 37,
+    "agregats": 4,
+    "integres": 93,
+    "places": 112
+   },
+   "sha12_2026_lu": "edc8ab1c6853",
+   "lignes_communes": 25,
+   "seulement_2025": 11,
+   "seulement_2026": 12,
+   "banques_communes": 6,
+   "banques_seulement_2025": [],
+   "banques_seulement_2026": []
+  },
+  "TPC": {
+   "2025": {
+    "banques": 3,
+    "lignes_ecole": 46,
+    "agregats": 4,
+    "integres": 31,
+    "places": 173
+   },
+   "2026": {
+    "banques": 3,
+    "lignes_ecole": 46,
+    "agregats": 3,
+    "integres": 28,
+    "places": 164
+   },
+   "sha12_2026_lu": "8ad44c490b22",
+   "lignes_communes": 43,
+   "seulement_2025": 3,
+   "seulement_2026": 3,
+   "banques_communes": 3,
+   "banques_seulement_2025": [],
+   "banques_seulement_2026": []
+  }
+ }
+}

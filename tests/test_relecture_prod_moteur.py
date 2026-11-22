@@ -581,7 +581,8 @@ def _temoin_r7(o) -> bool:
 
 def test_r7_dauphine_et_prepa_d1(o, sabote):
     assert _temoin_r7(o)
-    assert "banques BCE et Ecricome" in o.executer("suites", {"id": "psup:35996"}).texte    # ECT : gardée
+    # lot A (21/11) : une ECT reçoit la chaîne de commerce (places BCE et Ecricome Prépa), plus la phrase hors lot
+    assert "Places offertes en 2026 aux candidats de prépa par BCE" in o.executer("suites", {"id": "psup:35996"}).texte
 
 
 def test_r7_leviers_rougissent(o, sabote):
