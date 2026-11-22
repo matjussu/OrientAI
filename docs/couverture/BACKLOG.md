@@ -972,3 +972,62 @@ Numéros pris à partir de B570 (git grep des branches distantes le 19/11 : B565
 | B651 | Banc éclaireur du lot A, Q06 et Q07 : jugements de rang sans source (« écoles de rang similaire », « les plus connues », « les plus sélectives par les maths ») | LECTURE.md, Q06, Q07 | Modèle : à suivre en prod |
 | B652 | Q05 (retouche du 21/11) : la chaîne dit que les concours des ENS (D1, D2) « sont ceux de deux autres voies de la filière, D1 et D2, distinctes de l'ECG et de l'ECT » (page du ministère, l. 19), et non que l'ECG et l'ECT « ne les préparent pas », que la page ne dit pas | copie `esr-cpge-46496.txt`, l. 19 | Fait au lot A ; formulation à garder sous la règle des affirmations porteuses |
 | B653 | Q04 (retouche du 21/11) : la règle « jamais une école rattachée à un regroupement dont le détail n'a pas été lu » est écrite dans le libellé à reprendre, sortie d'outil et non prompt ; garantie de texte, non falsifiable par levier : son effet ne se mesure qu'au banc | `tests/test_prepas_lot_a.py::test_libelle_interdit_d_attribuer_une_ecole_sans_le_detail` | À relire au rejeu de Q04 et en prod |
+
+## Fiche d'école, variante B (21/11/2026, ordre 2026-11-21-1625, Claudette 2)
+
+Construit sur `feat/fiche-ecole-b` (moteur) et `feat/fiche-ecole-b` du front, pas encore en prod. Il traite B593 (titre
+« type, école » : 217 fiches typées sur 379, repli « Diplôme visé par l'État » sur 162, jamais « BBA »), B594 (RNCP dans
+les sources seulement, 0 sur 379 dans la phrase de valeur), B595 (bandeau de quatre chiffres et un bloc par sujet) et
+B596 (bloc structuré `ecole` de `/v2/fiches`) ; leurs lignes restent dans #346 et se closent à la mise en prod. B578 (« autre situation » entre 40 et 50 %) est tranché par Matteo
+(15892, 21/11) : seuil à 50 %, rien n'est signalé en dessous. Mesures
+sur la base 6c6761484548 (379 fiches d'école) par `docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py`.
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B630 | Intitulé de l'Onisep, niveau et type de diplôme hors de la base, dans un fichier à plat | `src/api/fiche_ecole_ref.json` (379 entrées, gardé par l'empreinte de la base et la clé d'école) ; sans lui, 155 titres typés au lieu de 217 | Interne : rentrer ces trois champs dans la base au train du catalogue 2027 (17/12), puis supprimer le fichier et son collecteur (arbitrage de Jarvis du 21/11) |
+| B631 | Cartes de la conversation : nom Parcoursup, pas le titre de la fiche | Le titre « type, école » ne vit que dans la fiche (`ecole.titre`) ; `nom`, les cartes et la désignation par Claire gardent l'intitulé officiel, dont « Formation des écoles de commerce et de management » (35 fiches) | Moyenne : porter `ecole.titre` sur la carte sans toucher `nom` ni la désignation |
+| B632 | Seuil de « autre situation » au-delà duquel le devenir n'est pas mis en avant | 50 % : 20 fiches en « Peu suivi » ; 40 % : 32 fiches (constante `SEUIL_AUTRE_PCT` du site) | Tranché : 50 %, décision de Matteo 15892 (21/11, option A). Tranche aussi B578 pour le bandeau |
+| B633 | Aucun chiffre de places dans le bandeau | 40 fiches sur 379 : ni places Parcoursup ni porte principale du ministère avec un nombre | Basse : la section des places dit ce qui existe ; voir si une phrase manque |
+| B634 | Prix en fourchette rendu « Selon le parcours » | 49 fiches : pas de total ni de prix par an, la phrase de l'Onisep est dans la section Coût | Basse : forme ; garder les bornes en nombres à la construction (avec B630) |
+| B635 | Titre au repli pour 162 fiches | 102 visés sans grade, 58 de grade master, 2 de grade licence : aucun mot de diplôme dans l'intitulé de l'Onisep, le nom ni l'intitulé RNCP | Moyenne : relire un échantillon contre la page de l'école ; jamais un type inventé |
+| B636 | Places du ministère et places Parcoursup : deux chiffres qui ne comptent pas la même chose | 170 fiches où le concours principal du ministère (tout le programme) diffère des places Parcoursup (cette formation) ; ESSEC 620 contre 290, EGC 70 contre 20. Le bandeau prend Parcoursup d'abord, jamais l'addition ; la section le dit | Moyenne : faire relire la phrase de portée par des élèves |
+
+### Fiche d'école, variante B : relecture indépendante du 21/11 (E1, E2), ce qui reste après la version 2
+
+Constats corrigés dans la version 2 (B1 à B5, C1 à C11 de Jarvis) : voir le commit de la version 2 et
+`docs/catalogue/v3b/fiche_ecole_b/CONTRACT.md`. Ce qui suit reste ouvert, avec sa mesure.
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B637 | Salaire d'une promotion à côté de taux d'une autre | « promotion 2024 [...] Salaire net médian : 3 450 € par mois (promotion 2022) » (E2, M2) ; 89 fiches ont un salaire | Basse : dire l'écart d'années ou ne pas les rapprocher |
+| B638 | Sous-titre qui répète le titre | « Programme grande école, PSB » au-dessus de « Diplôme du programme grande école de PSB » (E2, M1) ; 82 fiches typées « Programme grande école » | Basse : sous-titre omis quand il ne dit rien de plus |
+| B639 | Deux diplômes différents, même intitulé | ISC et ESCP : même intitulé mot pour mot, RNCP et grade différents ; parenthèse « (ESCP - CentraleSupélec) » retirée par la règle du titre (E1, M2) | Moyenne : garder une parenthèse qui nomme un partenaire, pas l'école seule |
+| B640 | Libellés bruts du ministère dans la section des places | « AST One Year Intensive Track », « Concours propre AST 1 », « Concours France » (E2, C4) | Basse : table de libellés relue, une fois |
+| B641 | Retour à la ligne de « TB » seul dans la légende des mentions au téléphone | psup:12043, psup:26129, psup:25821 à 390 px (E2, M7) ; bloc existant, pas de la variante B | Basse : forme |
+| B642 | Fond « Écoles de commerce » derrière la fiche Dauphine dans les captures | E2, M8 : effet de la trame du harness (titre « Écoles de commerce » posé pour toutes les fiches) | Interne : harness seulement, à confirmer |
+| B643 | Année de chaque chiffre du bandeau | Parcoursup 2025, ministère et tarif 2026, devenir promotion 2024 : la tuile de places dit son année, les autres non (E1, M5) | Basse : à trancher sur captures |
+| B644 | Par an : le site dit 12 500, Claire « environ 13 000 » | PSB, 62 500 € sur 5 ans : le site calcule à la centaine (relecture E2, C11), la phrase de la base garde l'arrondi D7 | Basse : aligner la phrase de la base au train du 17/12 (avec B630) |
+| B645 | Disposition de la table des places : les parts d'une porte rangées en colonne d'admission sur titres | 133 lignes `egalite_partie` sur 133 sont dans une colonne `ast_*` alors que leur porte est `principale` (mesure du 21/11) ; le rôle le dit, le bloc le transmet | Interne : ranger les parts sous leur porte au train du 17/12 |
+| B646 | Fiches sans tuile de places | 46 fiches sur 379 en version 2 (40 en version 1) : ni Parcoursup, ni porte de l'entrée de la fiche, ou parcours sans places | Basse : la section dit ce qui existe ; à relire |
+
+### Fiche d'école, variante B : contre-relecture du 21/11 au soir, ce qui reste après la version 3
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B647 | TEMA de Reims (psup:26128) « Non publié » alors que la fiche sœur a un devenir | Même RNCP42260 que univ:e00ac5f1a9c (devenir publié) ; clés d'école différentes (AF.32386 contre AF.36207) ; psup:26128 n'a pas de `ecole_devenir_12m` en base (relecture E1 N4) | Moyenne : rattachement InserSup par diplôme et RNCP à la construction, au train du 17/12 ; mesurer combien de fiches sœurs sont dans ce cas |
+| B648 | Libellés bruts du ministère dans les lignes de places | « par Internationaux », « Voie de la diversité », « Post Bac International », « Bac+ 2 International », « AST One Year Intensive Track » (E2 N5) | Basse : table de libellés relue, avec B640 |
+| B649 | Portes réservées comptées comme portes d'entrée | « Formation continue », « Accords de partenariat (5ème année) », « ENS Paris-Saclay », « Institut de l'Engagement » (E1 N1) : depuis la version 3, elles ne sont plus additionnées (« Plusieurs voies ») mais restent des portes | Basse : marquer les portes réservées à la construction |
+| B660 | Places : 56 fiches en « Plusieurs voies », 51 en « Non publié » | Version 3, sur 379 (oracle) : 193 Parcoursup, 79 une porte, 56 plusieurs voies, 51 non publié | À relire avec Matteo : une tuile « Plusieurs voies » est vraie mais peu utile |
+
+### Fiche d'école, variante B : contrôle ciblé du 21/11 au soir (relecteurs E1 et E2, constats/apres2), sans correction
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B661 | L'autre voie d'entrée d'un programme n'a ni durée ni coût sur la fiche | TBS univ:ea785331ae9 (entrée après un bac+3) : l'entrée après une prépa a sa propre fiche (univ:e3ce794685a, 3 ans, 50 000 €) que la section des places ne cite pas ; même cas à l'ESSEC | Moyenne : renvoyer, dans la section des places, vers la fiche de l'autre entrée |
+| B662 | Arrondi du prix par an à la centaine, demi-centaine vers le haut | IFM univ:e4293d13080 : 24 100 € sur 2 ans font 12 050, affiché 12 100 (règle choisie le 21/11, E1 N3) ; à confirmer avec Matteo plutôt que l'arrondi de la base (12 000) | Basse : à trancher avec B644 |
+| B663 | « sur titres » pour une entrée après le bac | GEM univ:eb39fbd029e : 200 places en 1re année, colonne d'admission sur titres du document ; la définition le dit, le mot reste du jargon pour un lycéen | Basse : avec la table de libellés (B648) |
+| B664 | « selon l'école » retiré de la gratuité dans la tuile | Strasbourg psup:26268 : « par an, gratuit en apprentissage » (la section garde « selon l'école ») | Basse : forme |
+| B665 | Deux « Non publié » empilés | EMLV (E2) : places et devenir non publiés, deux tuiles pleine largeur vides l'une sous l'autre | Basse : une ligne « Places et devenir non publiés » |
+| B666 | Fiches sans Parcoursup sans aucun nombre de places dans le bandeau | 107 fiches : 56 « Plusieurs voies », 51 « Non publié » (oracle, version 3), avec B660 | À relire avec Matteo |
+| B667 | Titre « Bachelor, Ecole management Strasbourg » | Nom de l'établissement tel que la base le porte (ni accent ni « de ») ; psup:26268 | Basse : nom d'usage de l'école, comme `site_nom` pour les universités |
+| B668 | Seuil disque de la suite locale écrit en dur | `docs/catalogue/v3b/construction/suite_locale.sh`, ligne 54 : `garde.sh 10240` ; le 22/11, la garde abaissée à 9 000 Mo (Matteo 15924) a dû passer par une copie hors de l'arbre (voie a de Jarvis) | Interne, outillage : variable `V3B_GARDE_DISQUE_MO`, 10 240 par défaut |
