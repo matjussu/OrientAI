@@ -48,6 +48,7 @@ from src.api import billet as billets
 from src.api import budget as budgets
 from src.api import court as courts
 from src.api import fiches as fiches_base
+from src.api import fiche_ecole
 from src.api import recherche as recherche_base
 from src.api import signalements
 from src.api import v2 as service_v2
@@ -304,6 +305,7 @@ async def health() -> HealthResponse:
         relecture=_sante_relecture(),
         memoire=_sante_memoire(),
         reprise=_sante_reprise(),
+        fiche_ecole=fiche_ecole.sante(_v2.empreinte.get("base_sha_fichier") if _v2 is not None else None),
     )
 
 
@@ -607,7 +609,8 @@ async def v2_fiches(http_request: Request, ids: str = ""):
         return _erreur(400, "IDS_INVALIDES", str(exc), request_id)
     service = _v2
     corps = await asyncio.to_thread(lambda: fiches_base.lire(service_v2._connexion(service.outils), liste,
-                                                             appeler_modele=service.fil))
+                                                             appeler_modele=service.fil,
+                                                             base_sha=service.empreinte.get("base_sha_fichier")))
     corps["base_sha_fichier"] = service.empreinte.get("base_sha_fichier")
     return JSONResponse(corps, headers={"Cache-Control": "no-store"})
 

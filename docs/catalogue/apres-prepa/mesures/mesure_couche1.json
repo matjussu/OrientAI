@@ -1,0 +1,112 @@
+{
+ "lignes_places": 906,
+ "par_porte": [
+  [
+   "principale",
+   236
+  ],
+  [
+   "ast_2e_annee",
+   232
+  ],
+  [
+   "ast_1re_annee",
+   200
+  ],
+  [
+   "ast_3e_annee",
+   149
+  ],
+  [
+   "ast_4e_annee",
+   49
+  ],
+  [
+   "prepa",
+   39
+  ],
+  [
+   "ast",
+   1
+  ]
+ ],
+ "porte_prepa": {
+  "lignes": 39,
+  "programmes_n": 24,
+  "libelles": [
+   [
+    "BCE",
+    16
+   ],
+   [
+    "Littéraires",
+    9
+   ],
+   [
+    "ECRICOME PREPA",
+    5
+   ],
+   [
+    "ECRICOME Littéraires",
+    3
+   ],
+   [
+    "ECRICOM Littéraires",
+    2
+   ],
+   [
+    "/",
+    1
+   ],
+   [
+    "BCE, ECG+ECT",
+    1
+   ],
+   [
+    "BCE (campus Clermont)",
+    1
+   ],
+   [
+    "BCE (campus Marrakech)",
+    1
+   ]
+  ]
+ },
+ "bce": {
+  "lignes": 19,
+  "programmes": 18,
+  "places": 4880
+ },
+ "ecricome_prepa": {
+  "lignes": 5,
+  "programmes": 5,
+  "places": 1970
+ },
+ "litteraires": {
+  "lignes": 14,
+  "programmes": 14,
+  "places": 535
+ },
+ "sans_nombre": [
+  "5 EM Normandie Programme grande école (Bac+5) : '/'"
+ ],
+ "actions_porte_L3": 39,
+ "rncp_porte_L3": 24,
+ "rncp_places_prepa": 24,
+ "rncp_places_prepa_avec_action_L3": 21,
+ "rncp_places_prepa_sans_action_L3": [
+  "RNCP37716",
+  "RNCP41053",
+  "RNCP42244"
+ ],
+ "programmes_sans_action_L3": [
+  "EM Normandie Programme grande école (Bac+5)",
+  "EM Strasbourg (programme grande école)",
+  "EXCELIA Business School (programme grande école)"
+ ],
+ "rncp_L3_sans_places_prepa": [
+  "RNCP37131",
+  "RNCP42261",
+  "RNCP42676"
+ ]
+}

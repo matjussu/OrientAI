@@ -76,6 +76,53 @@ def charger(o, con) -> None:
             o.concours_alias.setdefault(i, []).append(_plat(v))
     except Exception:  # noqa: BLE001 - une base sans la couche 1 n'a ni nœud ni identifiant de concours
         o.concours, o.concours_alias = {}, {}
+    # Lot A après prépa : la source des places 2026 (celle des valeurs `ecole_places_2026`), citée par la chaîne de
+    # commerce de `prepas._chaine_commerce`.
+    o.places_source = None
+    try:
+        rangs = con.execute("SELECT DISTINCT s.source_id, s.libelle, s.url, s.licence, s.collecte FROM valeur v JOIN "
+                            "source s ON s.source_id = v.source_id WHERE v.champ = 'ecole_places_2026'").fetchall()
+    except Exception:  # noqa: BLE001 - base sans la couche 1
+        rangs = []
+    if len(rangs) == 1:
+        sid, lib, url, lic, collecte = rangs[0]
+        org, _, reste = lib.partition(", ")
+        o.places_source = {"id": sid, "organisme": org, "libelle": reste or lib, "url": url, "licence": lic,
+                           "releve": collecte}
+    o._cache_commerce_prepa = None
+    try:   # lot A (R3 C2, 21/11) : la commune de chaque fiche d'école, pour dire le campus d'une fiche citée
+        o.ecole_commune = dict(con.execute("SELECT id, commune FROM lieu WHERE rang = 1 AND id LIKE 'univ:e%'"))
+    except Exception:  # noqa: BLE001 - base sans lieux
+        o.ecole_commune = {}
+
+
+def commerce_prepa(o) -> dict | None:
+    """Lot A après prépa, morceau 2 : ce que la chaîne d'une prépa de commerce lit de la couche 1, construit une fois.
+    - `noeuds` : les nœuds `concours:*` (BCE, Ecricome Prépa...) ;
+    - `places` : pour chaque fiche d'école à porte d'entrée L3 (après une prépa ou un bac+2), ses lignes de places
+      « prépa » du document du ministère ;
+    - `par_n` : numéro de ligne du document (`n`) -> ces fiches. `n` est la clé de jointure entre un programme du nœud
+      et ses fiches (mesure du 21/11 sur la base servie, lot-a/mesure_jointure_commerce.json : 23 lignes, 21 avec une
+      fiche L3) ; aucun rapprochement par nom ;
+    - `noms` : l'intitulé de ces fiches (lu par le seul levier `prepa_commerce_par_nom`) ; `source` : la source des places.
+    None sans la couche 1."""
+    if not getattr(o, "concours", None) or getattr(o, "places_source", None) is None:
+        return None
+    if o._cache_commerce_prepa is None:
+        places, par_n = {}, {}
+        for fid in sorted(getattr(o, "ecoles", {})):
+            if o.ecoles[fid].get("porte") != "L3":
+                continue
+            txt = (o.ecole_val.get(fid, {}).get("ecole_places_2026") or (None, None))[1]
+            lignes = [x for x in json.loads(txt) if x["colonne"] == "prepa"] if txt else []
+            if lignes:
+                places[fid] = lignes
+                for n in sorted({x["n"] for x in lignes}):
+                    par_n.setdefault(n, []).append(fid)
+        o._cache_commerce_prepa = {"noeuds": o.concours, "places": places, "par_n": par_n, "source": o.places_source,
+                             "noms": {f: o.par_id[f]["intitule"] for f in places if f in o.par_id},
+                             "communes": {f: getattr(o, "ecole_commune", {}).get(f) for f in places}}
+    return o._cache_commerce_prepa
 
 
 # ── Listes ────────────────────────────────────────────────────────────────────────────────────
