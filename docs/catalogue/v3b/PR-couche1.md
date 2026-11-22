@@ -1,6 +1,6 @@
 # V3b couche 1 : écoles privées (diplômes visés et à grade) et concours communs, avec la PR B (#343)
 
-Branche `feat/v3b-couche1-c3` (ordre 2026-11-16-1340), vers `main`. **Brouillon : aucune fusion sans la phrase de Matteo.**
+Branche `feat/v3b-couche1-c3` (ordre 2026-11-16-1340), vers `main`. **Mise en prod autorisée par Matteo le 20/11** (phrase relayée, confirmée 15820, 15822, 15825) : fusion à la tête vérifiée `12794a86` dans la fenêtre de la section 5 de la procédure, jamais avant l'envoi de la base.
 
 **C'est la SEULE fusion du back pour ce train** (décision de Jarvis du 18/11). Elle contient la PR B de Claudette 1
 (#343), qui n'est pas fusionnée à part : une fusion, un déploiement, aucune fenêtre où le code de #343 servirait seul.
@@ -113,8 +113,15 @@ dossier 3 régénérées sont identiques à l'octet. Les autres modules hors de 
 
 ## Tests
 
-- 977 tests verts sur la base finale (api, V3b, relecture, B72, PASS/LAS, fil, insertion, hors ligne, métiers), joués
-  par tranches sous garde disque (une suite d'un bloc avait été coupée par la garde, rien de cassé).
+- **Suite locale complète sur la tête 12794a86** (tient lieu de CI, Actions GitHub bloquées par la facturation) :
+  `docs/catalogue/v3b/construction/suite_locale.sh`, le 20/11 de 19:55 à 21:20, base finale `6c6761484548`, catalogue
+  2026 de la construction du 19/11 : 334 unités, une par processus, garde mémoire 1 Go et garde disque
+  (`test_eco_gestion_lot1.py` test par test sous 300 Mo, accord de Matteo 15825 ; `test_v2_lotC.py` seul à la fin, 28 min) :
+  **6 628 verts, 0 échec**, 69 ignorés, aucune coupure. Point bas : mémoire 1 817 Mo, C: 11 160 Mo.
+- Recalages du 20/11 (0f04e48c, 12794a86), tests seulement, `src_v2_sha` inchangé `d496e341b0b5` : comptes exacts de la
+  couche 1 (+154 fiches d'école, fiche à 35 000, 146 lignes rangées, 10 au domaine non calculé, +4 à Toulouse), forme
+  P4 du millésime, et assertion explicite sur B591 (le bloc des écoles rend HEC « comptabilité et gestion financière »
+  pour « DCG » : faux voisin, au backlog, le test rougira à la correction).
 - Chaque garantie du jour a son levier : `titres_banque_propre`, `places_toutes_portes`, `lignes_confondues`,
   `borne_privees_muettes`, `devenir_arrondi_par_part`, `devenir_non_declare`, `prix_un_an_moyenne`, `virgules_mangees`,
   `jeu_dans_source`, `cause_affirmee`.
@@ -125,7 +132,9 @@ dossier 3 régénérées sont identiques à l'octet. Les autres modules hors de 
 
 ## Plan de test (avant la fusion)
 
-- Front déployé d'abord (PR OrientAI_Platform `feat/v3b-ecoles`), puis la procédure : base sur le volume, variable,
+- Front déployé d'abord : OrientAI_Platform #191 fusionnée le 20/11 à 21:22 (`960cdac5`), Vercel
+  `dpl_8yq95SwCSMgzAQ1ecHmX2BTcdov5` READY ; témoins sur clairiere.eu (fiches Parcoursup, Parcoursup de Dauphine et site
+  de Dauphine, ordinateur et téléphone, 0 erreur). Puis la procédure : base sur le volume, variable,
   `railway up`, `/health` égal à `docs/prod/empreintes_attendues.json`, témoins de prod (`temoins_prod_v3b.py`,
   `--entree-max`), retour arrière d'un bloc (section 7 de la procédure).
 
