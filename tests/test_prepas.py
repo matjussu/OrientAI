@@ -109,24 +109,42 @@ def test_k_outil_2_deuxiemes_annees_de_l_arrete():
 
 
 def test_k_outil_2_sur_place_mesr(v2i):
-    """Lycée du Parc (MPSI) : six 2e années ; Clemenceau (MP2I) : pas de MPI non étoilée, une MPI* (MESR 2025-2026)."""
-    assert prepas.CHAINE["lycees"]["fiches"][MPSI_PARC]["sur_place"] == ["MP", "MP*", "MPI", "MPI*", "PSI", "PSI*"]
-    assert prepas.CHAINE["lycees"]["fiches"][MP2I_CLEMENCEAU]["sur_place"] == ["MP", "MP*", "MPI*", "PSI", "PSI*"]
-    assert len(prepas.CHAINE["lycees"]["fiches"]) == 165 and all(
-        x["sur_place"] for x in prepas.CHAINE["lycees"]["fiches"].values())
+    """Lycée du Parc (MPSI) : six 2e années ; Clemenceau (MP2I) : pas de MPI non étoilée, une MPI* (MESR 2025-2026).
+    Lot A : les fiches des 8 voies ; celles qui ont la 2e année de leur voie sur place recoupent un compte indépendant
+    (`docs/catalogue/apres-prepa/lot-a/mesure_mesr_voies.py`, autre script, 21/11)."""
+    fiches = prepas.CHAINE["lycees"]["fiches"]
+    assert fiches[MPSI_PARC]["sur_place"] == ["MP", "MP*", "MPI", "MPI*", "PSI", "PSI*"]
+    assert fiches[MP2I_CLEMENCEAU]["sur_place"] == ["MP", "MP*", "MPI*", "PSI", "PSI*"]
+    avant = [x for x in fiches.values() if x["voie"] in ("MPSI", "MP2I")]
+    assert len(avant) == 166 and all(x["sur_place"] for x in avant)
+    indep = json.loads((RACINE / "docs/catalogue/apres-prepa/lot-a/mesure_mesr_voies.json").read_text(encoding="utf-8"))
+    assert {v: sum(1 for x in fiches.values() if x["voie"] == v and x["sur_place"]) for v in indep} == {
+        v: x["deuxieme_sur_place"] for v, x in indep.items()}
+    assert sum(x["deuxieme_sur_place"] for x in indep.values()) == 630   # une mesure sur zéro fiche échouerait
     t = v2i.executer("suites", {"id": MPSI_PARC}).texte
     assert "Dans ce lycée (Lycée du Parc) en 2025-2026" in t and "MP*" in t
 
 
 @pytest.mark.skipif(prepas.SCEI is None, reason="SCEI retiré")
-def test_k_outil_2_scei_recoupe_le_compte_du_08_10():
-    """Compte indépendant : sources du lot 7 (classe_scei.py, 08/10), MP 407 / 326 / 4 735 / 14,1 % ; MPI 243 / 136 / 858
-    / 22,4 % (notes-sources.md, section 2)."""
+def test_k_outil_2_scei_recoupe_le_compte_independant():
+    """Compte indépendant des 9 pages SCEI 2026 par les scripts du lot 7 (parse_scei.py et classe_scei.py, autre
+    parseur, écrits le 08/10), relevé le 21/11 dans `docs/catalogue/apres-prepa/lot-a/compte_scei2026_independant.json`.
+    Le classement du lot 7 avait la faille de casse de la règle servie (constat R1 B1) : il est rejoué avec la seule
+    casse corrigée (`lot-a/classe_scei_lot7_casse.py`), règle de libellé toujours, donc indépendante du marqueur de
+    structure qu'emploie le collecteur.
+    Lignes étoilées : SCEI en compte une de plus par filière, la ligne « 0* » (aucune place), qui n'a ni `places` ni
+    `places_communes`."""
     f = prepas.SCEI["filieres"]
-    assert (f["MP"]["lignes_ecole"], f["MP"]["lignes_avec_integre"], f["MP"]["integres_lignes_ecole"],
-            f["MP"]["part_5_premieres"]) == (407, 326, 4735, 14.1)
-    assert (f["MPI"]["lignes_ecole"], f["MPI"]["lignes_avec_integre"], f["MPI"]["integres_lignes_ecole"],
-            f["MPI"]["part_5_premieres"]) == (243, 136, 858, 22.4)
+    indep = json.loads((RACINE / "docs/catalogue/apres-prepa/lot-a/compte_scei2026_independant.json").read_text(
+        encoding="utf-8"))
+    assert set(f) == set(indep) and len(f) == 9
+    for fil, x in f.items():
+        i = indep[fil]
+        assert (x["lignes_ecole"], x["lignes_avec_integre"], x["integres_lignes_ecole"], x["part_5_premieres"],
+                len(x["agregats_ecartes"])) == (i["lignes_ecole"], i["lignes_avec_integre"], i["integres"],
+                                                i["part_5_premieres"], i["agregats"]), fil
+        communes = sum(1 for b in x["banques"] for e in b["ecoles"] if e["places_communes"])
+        assert communes in (i["lignes_places_etoilees"], i["lignes_places_etoilees"] - 1), fil
     assert all(not x["ecole"].startswith("Concours") for fil in f.values() for b in fil["banques"] for x in b["ecoles"])
 
 
@@ -169,20 +187,25 @@ def test_k_outil_3_dispersion_avant_les_ecoles_et_trois_bornes(v2i):
     for fil in ("MP", "PSI", "MPI"):
         ligne = next(lg for lg in t.splitlines() if lg.startswith(f"- Distribution observée en {fil} "))
         assert prepas.BORNES in ligne
-        assert ligne.index("les 5 premières pèsent") < ligne.index("Les plus fréquentes"), ligne
+        assert ligne.index("les 5 premières lignes pèsent") < ligne.index("Les plus fréquentes"), ligne
 
 
 @pytest.mark.skipif(prepas.SCEI is None, reason="SCEI retiré")
 def test_k_outil_3_levier_sans_dispersion_rougit(v2i, levier):
     levier("prepa_sans_dispersion")
-    assert "les 5 premières pèsent" not in v2i.executer("suites", {"mention": "MPSI"}).texte
+    t = v2i.executer("suites", {"mention": "MPSI"}).texte
+    assert "Les plus fréquentes" in t and "les 5 premières lignes pèsent" not in t
 
 
 @pytest.mark.skipif(prepas.SCEI is None, reason="SCEI retiré")
 def test_k_outil_3_parts_adossees_par_valeurs_structurees(v2i):
     r = v2i.executer("suites", {"mention": "MPSI"})
-    v = vf.verifier("Les 5 premières écoles pèsent 14,1 % des intégrés en MP.", r.valeurs)
+    v = vf.verifier("Les 5 premières écoles pèsent 13,6 % des intégrés en MP.", r.valeurs)
     assert v["adosses"] and not v["non_adosses"]
+    # témoin négatif (lot A, 21/11) : la tolérance de pourcentage adosse aussi 14,1 % (le chiffre de 2025) ; un chiffre
+    # éloigné ne l'est pas, sinon ce test ne prouverait rien
+    t = vf.verifier("Les 5 premières écoles pèsent 47,2 % des intégrés en MP.", r.valeurs)
+    assert t["non_adosses"] and not t["adosses"]
 
 
 # ── K-outil-4 : retrait de SCEI d'un seul geste ────────────────────────────────────────────
@@ -201,11 +224,16 @@ def test_k_outil_4_temoin_fichier_present_scei_servi(v2i):
 
 
 def test_k_outil_4_un_seul_lecteur_du_fichier_scei():
-    """Garantie structurelle : seul src/v2/prepas.py lit prepas_scei_2025.json (le constructeur l'écrit)."""
+    """Garantie structurelle : seul src/v2/prepas.py lit le fichier SCEI servi (le constructeur l'écrit). Lot A : le nom
+    du fichier est celui que `prepas` lit ; il existe, à plat dans src/v2 (sous src_v2_sha), et il est le seul de son
+    espèce (pas de 2025 resté à côté)."""
+    nom = prepas._SCEI_FICHIER.stem
+    assert nom == "prepas_scei_2026" and prepas._SCEI_FICHIER.is_file()
+    assert prepas._SCEI_FICHIER.parent == RACINE / "src/v2"
+    assert sorted(p.name for p in (RACINE / "src/v2").glob("prepas_scei_*.json")) == ["prepas_scei_2026.json"]
     lecteurs = [p for p in (RACINE / "src").rglob("*.py")
-                if "prepas_scei_2025" in p.read_text(encoding="utf-8") and p.name != "prepas.py"]
+                if nom in p.read_text(encoding="utf-8") and p.name != "prepas.py"]
     assert lecteurs == [], lecteurs
-    assert (RACINE / "src/v2/prepas_scei_2025.json").parent == RACINE / "src/v2"   # à plat : sous src_v2_sha
 
 
 # ── A3, A4, A5 et B31 (test d'accès, D4) ───────────────────────────────────────────────────

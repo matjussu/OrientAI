@@ -13,13 +13,15 @@ import pytest
 
 from src.v2.outils import catalogue
 
-# Empreintes relevées le 18/11 AVANT C3 (tête 2e322b77), catalogue sérialisé trié : (caractères, sha256[:12]).
+# Empreintes relevées le 18/11 AVANT C3 (tête 2e322b77), catalogue sérialisé trié : (caractères, sha256[:12]). Lot A après
+# prépa (21/11) : seule la doc de `suites` et l'exemple de `concours` du schéma servi (SuitesLP) changent, mesurés sur la
+# branche docs/apres-prepa-lot-a : v2w servi 18 204 -> 18 248, liste 18 793 -> 18 837 (+44 chacun) ; « base » inchangé.
 AVANT_C3 = {
     "v2w_servi": ((dict(connaissance=True, conversation=True, fil=True, metiers=True, metiers_v06=True, lot_v2=True,
-                        eco=True, compact=True, l4=True, memoire=True, licence_pro=True)), 18204, "2a776ce458de"),
+                        eco=True, compact=True, l4=True, memoire=True, licence_pro=True)), 18248, "9bdd97851e63"),
     "v2w_liste": ((dict(connaissance=True, conversation=True, fil=True, metiers=True, metiers_v06=True, lot_v2=True,
-                        eco=True, compact=True, l4=True, memoire=True, ma_liste=True, licence_pro=True)), 18793,
-                  "c22b6698f02d"),
+                        eco=True, compact=True, l4=True, memoire=True, ma_liste=True, licence_pro=True)), 18837,
+                  "69befe5fb7c8"),
     "base": ({}, 14164, "b7e027a39069"),
 }
 

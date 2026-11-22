@@ -1,0 +1,74 @@
+{
+ "BCPST": {
+  "lignes_ecole": 95,
+  "lignes_avec_integre": 86,
+  "integres": 1864,
+  "part_5_premieres": 38.0,
+  "agregats": 13,
+  "lignes_places_etoilees": 0
+ },
+ "MP": {
+  "lignes_ecole": 427,
+  "lignes_avec_integre": 343,
+  "integres": 4582,
+  "part_5_premieres": 13.6,
+  "agregats": 28,
+  "lignes_places_etoilees": 191
+ },
+ "MPI": {
+  "lignes_ecole": 264,
+  "lignes_avec_integre": 155,
+  "integres": 940,
+  "part_5_premieres": 22.4,
+  "agregats": 24,
+  "lignes_places_etoilees": 58
+ },
+ "PC": {
+  "lignes_ecole": 425,
+  "lignes_avec_integre": 317,
+  "integres": 3830,
+  "part_5_premieres": 16.0,
+  "agregats": 29,
+  "lignes_places_etoilees": 201
+ },
+ "PSI": {
+  "lignes_ecole": 419,
+  "lignes_avec_integre": 315,
+  "integres": 3929,
+  "part_5_premieres": 18.6,
+  "agregats": 28,
+  "lignes_places_etoilees": 195
+ },
+ "PT": {
+  "lignes_ecole": 284,
+  "lignes_avec_integre": 222,
+  "integres": 1865,
+  "part_5_premieres": 40.2,
+  "agregats": 25,
+  "lignes_places_etoilees": 27
+ },
+ "TB": {
+  "lignes_ecole": 37,
+  "lignes_avec_integre": 36,
+  "integres": 93,
+  "part_5_premieres": 36.6,
+  "agregats": 4,
+  "lignes_places_etoilees": 0
+ },
+ "TPC": {
+  "lignes_ecole": 46,
+  "lignes_avec_integre": 15,
+  "integres": 28,
+  "part_5_premieres": 46.4,
+  "agregats": 3,
+  "lignes_places_etoilees": 27
+ },
+ "TSI": {
+  "lignes_ecole": 224,
+  "lignes_avec_integre": 171,
+  "integres": 728,
+  "part_5_premieres": 21.0,
+  "agregats": 23,
+  "lignes_places_etoilees": 36
+ }
+}

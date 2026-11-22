@@ -629,13 +629,17 @@ class SuitesLP(SuitesCs):
     """Suites d'études. D'une licence : les mentions de master que le ministère juge compatibles avec sa mention (liste
     officielle 2026), et combien de masters de la base portent chacune. D'un autre diplôme (BTS, BUT, DEUST, titre
     professionnel...) : les poursuites d'études que l'Onisep cite après lui, au niveau national, sans garantie
-    d'admission. D'une prépa (MPSI, MP2I, CUPGE) : la 2e année et sa présence dans le lycée, les concours de chaque 2e
-    année et les écoles qui y recrutent, avec leurs sources ; une prépa ne mène directement à aucun métier. D'un PASS ou
-    d'une LAS : pour qui (réforme de la rentrée 2027), les filières de santé où la fiche permet de candidater, les règles
-    (deux candidatures), les places publiées, les taux nationaux, la suite si l'on n'est pas admis, les diplômes au
-    bout. Donne une mention (« Mathématiques », « MPSI », « PASS », « LAS ») OU l'identifiant d'une fiche. Ce n'est pas
-    un relevé de ce que font les diplômés."""
+    d'admission. D'une prépa (voies scientifiques, ECG, ECT, CUPGE) : la 2e année et sa présence dans le lycée, les
+    concours de chaque 2e année et les écoles qui y recrutent, avec leurs places et leurs sources ; une prépa ne mène
+    directement à aucun métier. D'un PASS ou d'une LAS : pour qui (réforme de la rentrée 2027), les filières de santé où
+    la fiche permet de candidater, les règles (deux candidatures), les places publiées, les taux nationaux, la suite si
+    l'on n'est pas admis, les diplômes au bout. Donne une mention (« Mathématiques », « MPSI », « PASS », « LAS ») OU
+    l'identifiant d'une fiche. Ce n'est pas un relevé de ce que font les diplômés."""
     model_config = {**SuitesCs.model_config}
+    # Lot A après prépa (ordre 2026-11-21-1235) : la doc ci-dessus et l'exemple de `concours` nomment les voies et les
+    # banques de commerce ; seul ce schéma (v2w servie) change, les catalogues des versions d'avant restent à l'octet.
+    concours: str | None = Field(None, max_length=80, description="prépa seulement : la banque de concours dont on veut "
+                                 "les écoles, ex. « Mines-Ponts », « BCE »")
 
 
 # M11 (relecture de la prod, contrat de `suites` étendu aux poursuites Onisep par Jarvis le 17/11) : la description de
@@ -1947,13 +1951,19 @@ class Outils:
                 return None
             voie = (f["filiere"] if f["type"] == "cpge" and f["filiere"] in pp.CHAINE["arrete"]["voies"]
                     else "CPGE" if f["type"] == "cpge" else "CUPGE")
-            texte, meta, valeurs = pp.chaine(voie, fid, f, concours)
+            texte, meta, valeurs = pp.chaine(voie, fid, f, concours, commerce=self._commerce_prepa())
         else:
             voie = pp.voie_demandee(mention)
             if not voie:
                 return None
-            texte, meta, valeurs = pp.chaine(voie, concours=concours)
+            texte, meta, valeurs = pp.chaine(voie, concours=concours, commerce=self._commerce_prepa())
         return Resultat(texte=texte, valeurs=valeurs, meta=meta)
+
+    def _commerce_prepa(self) -> dict | None:
+        """Lot A : les nœuds de concours et l'index des places de la couche 1 pour la chaîne de commerce, None sans
+        elle (`ecoles.commerce_prepa`)."""
+        from src.v2 import ecoles as ec
+        return ec.commerce_prepa(self) if hasattr(self, "ecole_val") else None
 
     def _chaine_l4(self, fid: str | None) -> Resultat | None:
         """B220 (train P2) : la chaîne de procédure d'une fiche du lot L4 (src/v2/chaines_l4.py), rendue par `suites` et
@@ -2000,7 +2010,8 @@ class Outils:
         if chaine is not None and chaine.meta["chaine_l4"] != "droit":
             return chaine
         if getattr(p, "concours", None):
-            raise bc.FiltreInvalide("« concours » ne s'emploie que pour une prépa (MPSI, MP2I)")
+            from src.v2 import prepas as pp
+            raise bc.FiltreInvalide(f"« concours » ne s'emploie que pour une prépa ({pp.couvertes()})")
         if bool(p.mention) == bool(p.id):
             raise bc.FiltreInvalide("donne soit « mention » (mention de licence), soit « id » (fiche de licence)")
         con = self.base.con
