@@ -438,10 +438,17 @@ def controler(con) -> dict[str, list]:
     fautes["T-UNIV-NATIONAL"] = q("SELECT id, champ FROM valeur WHERE source_id LIKE 'site:%' "
                                   "AND champ NOT LIKE 'site\\_%' ESCAPE '\\'")
     # Vague 2 : une fiche `univ` de nature sise porte sa clé SISE (contrôlée par T-SISE-FICHE, graphe_fiches_sise).
-    fautes["T-UNIV-CLE"] = q("SELECT f.id FROM formation f WHERE f.espace = 'univ' AND NOT EXISTS (SELECT 1 FROM "
-                             "identifiant i WHERE i.noeud_id = f.id AND ((i.systeme IN ('cle_insersup_site', "
-                             "'cle_mention_site') AND i.source_id LIKE 'site:%') OR (i.systeme = 'cle_sise' AND "
-                             "i.source_id = 'sise_diplomes_2024_25')))")
+    # V3b couche 1 (refus du 18/11, arbitrage de Jarvis) : une fiche neuve d'école (`univ:e…`) porte sa clé
+    # `cle_ecole_v3b` (source Onisep), une et une seule. Toute fiche `univ` porte exactement UN type de clé : mesure du
+    # 18/11 sur la base refusée, 1 395 fiches à une ligne de clé et 4 à deux lignes du même type (cle_mention_site,
+    # univ:d7a9f56733e et 3 autres) ; on compte donc les types, pas les lignes, sauf pour l'école (une ligne).
+    fautes["T-UNIV-CLE"] = q(
+        "SELECT f.id FROM formation f WHERE f.espace = 'univ' AND ((SELECT count(DISTINCT i.systeme) FROM identifiant i "
+        "WHERE i.noeud_id = f.id AND ((i.systeme IN ('cle_insersup_site', 'cle_mention_site') AND i.source_id LIKE "
+        "'site:%') OR (i.systeme = 'cle_sise' AND i.source_id = 'sise_diplomes_2024_25') OR (i.systeme = "
+        "'cle_ecole_v3b' AND i.source_id = 'onisep_ideo_actions_es_20261020' AND f.id LIKE 'univ:e%'))) <> 1 "
+        "OR (f.id LIKE 'univ:e%' AND (SELECT count(*) FROM identifiant i WHERE i.noeud_id = f.id "
+        "AND i.systeme = 'cle_ecole_v3b') <> 1))")
     vues = {r[0] for r in q("SELECT name FROM sqlite_master WHERE type = 'view'")}
     fautes["T-UNIV-ETAPES"] = q("SELECT de, vers FROM etape_lue WHERE de LIKE 'univ:%' OR vers LIKE 'univ:%' "
                                 "OR regle_id LIKE 'site\\_%' ESCAPE '\\'") if "etape_lue" in vues else \

@@ -47,7 +47,7 @@ def test_cpge_litteraire_sans_chaine_scientifique(outils, regle):
     """Témoins tirés de la base (règle 13 iii) : une fiche par règle littéraire de la table A."""
     for fid in _ids_cpge(regle):
         r = outils.executer("metiers", {"id": fid}, EtatConversation())
-        assert r.erreur is None and "pas encore relue" in r.texte
+        assert r.erreur is None and "pas encore le détail" in r.texte   # lot A : phrase de l'élève, générée
         assert not any(x in r.texte for x in ("étoilées", "MP*", "X-ENS", "Mines-Ponts", "banques"))
 
 
@@ -87,7 +87,9 @@ def test_voie_litteraire_falsification(monkeypatch):
 def test_chaine_litteraire_sans_contenu_scientifique():
     from src.v2 import prepas as pp
     texte, meta, valeurs = pp.chaine("LITT")
-    assert meta["prepa"] == "LITT" and valeurs == [] and "pas encore relue" in texte
+    # lot A (21/11) : la phrase des voies hors lot est celle de l'élève, générée (`prepas.hors_lot_eleve`), et non plus
+    # « pas encore relue dans ma base »
+    assert meta["prepa"] == "LITT" and valeurs == [] and "pas encore le détail" in texte
     assert not any(x in texte for x in ("étoilées", "MP*", "X-ENS", "Mines-Ponts", "banques"))
 
 
@@ -169,7 +171,9 @@ def test_compte_de_la_fiche_sur_la_base_servie():
     33 631, + 130 fiches nées du site de Dauphine, comptées normalement (Matteo 13863)."""
     from src.v2 import connaissance as cn
     with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
-        assert cn.compte_base(con) == 34846   # train 1 : fiche validée par Matteo 15626 (34 846)
+        # Train 1 : fiche validée par Matteo 15626 (34 846). Train V3b (base finale 6c6761484548, texte de Matteo 15782) :
+        # 35 000, avec les fiches d'école.
+        assert cn.compte_base(con) == 35000
 
 
 # ── Relecture P1 (Matteo 13687) : phrase fixe sur les écoles spécifiques, à retirer en P2 (B235) ──────────────────

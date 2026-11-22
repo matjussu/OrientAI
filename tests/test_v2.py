@@ -188,7 +188,10 @@ def test_lire_fiche_rend_l_essentiel_par_defaut(outils):
     assert "autres chiffres sur cette fiche (lire_fiche avec detail=true)" in r.texte
     # Lot insertion : 11 + les 3 chiffres nationaux de la mention (BUT informatique), à l'essentiel (D4, D7).
     assert r.meta["valeurs_rendues"] == 14
-    assert sum(notion(v["cle"]).startswith("insertion_nationale_") for v in r.valeurs) == 3
+    # Relecture d'affichage V3b, point 2 (accord de Jarvis du 18/11) : le bloc national déclare ses trois parts et l'effectif
+    # suivi (insertion_nationale.*), plus le taux seul (insertion_nationale_emploi_salarie_fr) ni les deux effectifs.
+    assert sum(notion(v["cle"]).startswith("insertion_nationale.") for v in r.valeurs) == 4
+    assert not any(notion(v["cle"]).startswith("insertion_nationale_") for v in r.valeurs)
 
 
 @base_requise

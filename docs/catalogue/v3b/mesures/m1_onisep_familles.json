@@ -1,0 +1,540 @@
+{
+ "entrees": {
+  "actions": "a0aa9c8070aa",
+  "formations": "355d7dd55f37",
+  "fiches": "d5420eb6bd0f",
+  "rncp_standard": "bbd59cd5f6bd"
+ },
+ "total_actions_onisep": 28499,
+ "familles": {
+  "titre RNCP (école spécialisée)": {
+   "actions": 2821,
+   "formations_distinctes_FOR": 601,
+   "etablissements_distincts_UAI": 805,
+   "lieux_distincts_ENS": 861,
+   "statut": {
+    "privé": 2464,
+    "privé hors contrat": 303,
+    "privé sous contrat": 43,
+    "public": 11
+   },
+   "niveau_de_sortie": {
+    "bac + 5": 1336,
+    "bac + 3": 1314,
+    "bac + 2": 144,
+    "bac + 1": 19,
+    "bac + 4": 8
+   },
+   "duree": {
+    "2 ans": 1317,
+    "1 an": 747,
+    "3 ans": 646,
+    "5 ans": 87,
+    "4 ans": 24
+   },
+   "niveau_d_entree_calcule": {
+    "bac+3": 1206,
+    "après le bac": 807,
+    "bac+2": 674,
+    "bac+1": 57,
+    "bac+4": 33,
+    "incohérent (sortie bac+2, 3 ans)": 25,
+    "incohérent (sortie bac+3, 4 ans)": 18,
+    "incohérent (sortie bac+1, 2 ans)": 1
+   },
+   "domaines_top12": {
+    "commerce, marketing, vente": 957,
+    "gestion des entreprises, comptabilité": 785,
+    "information-communication, audiovisuel": 755,
+    "arts, culture, artisanat": 543,
+    "informatique, Internet": 322,
+    "banque, assurances, immobilier": 294,
+    "matières premières, fabrication, industries": 156,
+    "hôtellerie-restauration, tourisme": 96,
+    "environnement, énergies, propreté": 74,
+    "santé, social, sport": 60,
+    "économie, droit, politique": 56,
+    "logistique, transport": 55
+   },
+   "nature_du_certificat": {
+    "Formation inscrite au RNCP": 2821
+   },
+   "types_FOR": {
+    "formation d'école spécialisée": 2821
+   },
+   "champs": {
+    "coût (texte non vide)": "2792 / 2821 (99 %)",
+    "coût chiffré en euros": "2792 / 2821 (99 %)",
+    "coût annuel écrit (« par an »)": "1200 / 2821 (43 %)",
+    "mention « gratuit » (souvent : en apprentissage)": "2115 / 2821 (75 %)",
+    "durée du cycle": "2821 / 2821 (100 %)",
+    "modalités de scolarité": "2821 / 2821 (100 %)",
+    "apprentissage ou alternance mentionné (modalités ou coût)": "2127 / 2821 (75 %)",
+    "modalités d'accueil": "3 / 2821 (0 %)",
+    "éléments d'enseignement (options)": "11 / 2821 (0 %)",
+    "page web de l'action": "2005 / 2821 (71 %)",
+    "site web de l'établissement": "2821 / 2821 (100 %)",
+    "statut de l'établissement": "2821 / 2821 (100 %)",
+    "code UAI du lieu": "2777 / 2821 (98 %)",
+    "type de reconnaissance (nature du certificat)": "2821 / 2821 (100 %)",
+    "lien vers le référentiel (URL)": "2821 / 2821 (100 %)",
+    "fiche formation Onisep (1d) existante": "743 / 2821 (26 %)",
+    "modalités d'admission (descriptif d'accès, 1d)": "0 / 2821 (0 %)",
+    "attendus (1d)": "0 / 2821 (0 %)",
+    "métiers liés (1d)": "743 / 2821 (26 %)",
+    "poursuites d'études (1d)": "0 / 2821 (0 %)",
+    "code RNCP (URL référentiel ou 1b)": "2821 / 2821 (100 %)",
+    "code RNCP trouvé dans l'export RNCP du 17/11": "2821 / 2821 (100 %)",
+    "fiche RNCP active": "2583 / 2821 (92 %)",
+    "date de fin de reconnaissance (Onisep)": "0 / 2821 (0 %) : aucun champ dans 1a, 1b ni 1d",
+    "date de fin d'enregistrement (RNCP, par le code)": "2821 / 2821 (100 %)"
+   },
+   "cout_annuel_ecrit_euros": {
+    "n": 1200,
+    "min": 402,
+    "q1": 7327.5,
+    "mediane": 8500.0,
+    "q3": 9500.0,
+    "max": 85000
+   }
+  },
+  "diplôme visé (école spécialisée)": {
+   "actions": 76,
+   "formations_distinctes_FOR": 40,
+   "etablissements_distincts_UAI": 55,
+   "lieux_distincts_ENS": 57,
+   "statut": {
+    "privé": 69,
+    "public": 4,
+    "privé hors contrat": 2,
+    "privé sous contrat": 1
+   },
+   "niveau_de_sortie": {
+    "bac + 5": 39,
+    "bac + 3": 33,
+    "bac + 4": 4
+   },
+   "duree": {
+    "3 ans": 34,
+    "2 ans": 25,
+    "5 ans": 13,
+    "4 ans": 4
+   },
+   "niveau_d_entree_calcule": {
+    "après le bac": 50,
+    "bac+3": 25,
+    "bac+2": 1
+   },
+   "domaines_top12": {
+    "arts, culture, artisanat": 39,
+    "information-communication, audiovisuel": 32,
+    "gestion des entreprises, comptabilité": 15,
+    "hôtellerie-restauration, tourisme": 10,
+    "matières premières, fabrication, industries": 5,
+    "commerce, marketing, vente": 5,
+    "banque, assurances, immobilier": 4,
+    "informatique, Internet": 4,
+    "lettres, langues, enseignement": 3,
+    "économie, droit, politique": 3,
+    "histoire-géographie, psychologie, sociologie": 3,
+    "environnement, énergies, propreté": 2
+   },
+   "nature_du_certificat": {
+    "Diplôme d'école revêtu d'un visa officiel": 76
+   },
+   "types_FOR": {
+    "formation d'école spécialisée": 76
+   },
+   "champs": {
+    "coût (texte non vide)": "74 / 76 (97 %)",
+    "coût chiffré en euros": "74 / 76 (97 %)",
+    "coût annuel écrit (« par an »)": "46 / 76 (61 %)",
+    "mention « gratuit » (souvent : en apprentissage)": "19 / 76 (25 %)",
+    "durée du cycle": "76 / 76 (100 %)",
+    "modalités de scolarité": "76 / 76 (100 %)",
+    "apprentissage ou alternance mentionné (modalités ou coût)": "18 / 76 (24 %)",
+    "modalités d'accueil": "0 / 76 (0 %)",
+    "éléments d'enseignement (options)": "7 / 76 (9 %)",
+    "page web de l'action": "57 / 76 (75 %)",
+    "site web de l'établissement": "76 / 76 (100 %)",
+    "statut de l'établissement": "76 / 76 (100 %)",
+    "code UAI du lieu": "74 / 76 (97 %)",
+    "type de reconnaissance (nature du certificat)": "76 / 76 (100 %)",
+    "lien vers le référentiel (URL)": "74 / 76 (97 %)",
+    "fiche formation Onisep (1d) existante": "43 / 76 (57 %)",
+    "modalités d'admission (descriptif d'accès, 1d)": "0 / 76 (0 %)",
+    "attendus (1d)": "1 / 76 (1 %)",
+    "métiers liés (1d)": "43 / 76 (57 %)",
+    "poursuites d'études (1d)": "0 / 76 (0 %)",
+    "code RNCP (URL référentiel ou 1b)": "74 / 76 (97 %)",
+    "code RNCP trouvé dans l'export RNCP du 17/11": "74 / 76 (97 %)",
+    "fiche RNCP active": "72 / 76 (95 %)",
+    "date de fin de reconnaissance (Onisep)": "0 / 76 (0 %) : aucun champ dans 1a, 1b ni 1d",
+    "date de fin d'enregistrement (RNCP, par le code)": "74 / 76 (97 %)"
+   },
+   "cout_annuel_ecrit_euros": {
+    "n": 46,
+    "min": 1000,
+    "q1": 8900.0,
+    "mediane": 9625.0,
+    "q3": 13925.0,
+    "max": 20300
+   }
+  },
+  "grade de licence (école spécialisée)": {
+   "actions": 75,
+   "formations_distinctes_FOR": 35,
+   "etablissements_distincts_UAI": 56,
+   "lieux_distincts_ENS": 59,
+   "statut": {
+    "public": 69,
+    "privé": 5,
+    "privé sous contrat": 1
+   },
+   "niveau_de_sortie": {
+    "bac + 3": 73,
+    "bac + 4": 2
+   },
+   "duree": {
+    "3 ans": 72,
+    "4 ans": 2,
+    "2 ans": 1
+   },
+   "niveau_d_entree_calcule": {
+    "après le bac": 74,
+    "bac+1": 1
+   },
+   "domaines_top12": {
+    "sciences": 54,
+    "économie, droit, politique": 44,
+    "informatique, Internet": 34,
+    "histoire-géographie, psychologie, sociologie": 33,
+    "gestion des entreprises, comptabilité": 9,
+    "lettres, langues, enseignement": 9,
+    "mécanique": 9,
+    "environnement, énergies, propreté": 7,
+    "électricité, électronique, robotique": 7,
+    "commerce, marketing, vente": 3,
+    "logistique, transport": 1,
+    "matières premières, fabrication, industries": 1
+   },
+   "nature_du_certificat": {
+    "Diplôme conférant le grade de licence": 75
+   },
+   "types_FOR": {
+    "formation d'école spécialisée": 75
+   },
+   "champs": {
+    "coût (texte non vide)": "23 / 75 (31 %)",
+    "coût chiffré en euros": "23 / 75 (31 %)",
+    "coût annuel écrit (« par an »)": "17 / 75 (23 %)",
+    "mention « gratuit » (souvent : en apprentissage)": "2 / 75 (3 %)",
+    "durée du cycle": "75 / 75 (100 %)",
+    "modalités de scolarité": "75 / 75 (100 %)",
+    "apprentissage ou alternance mentionné (modalités ou coût)": "3 / 75 (4 %)",
+    "modalités d'accueil": "0 / 75 (0 %)",
+    "éléments d'enseignement (options)": "7 / 75 (9 %)",
+    "page web de l'action": "67 / 75 (89 %)",
+    "site web de l'établissement": "75 / 75 (100 %)",
+    "statut de l'établissement": "75 / 75 (100 %)",
+    "code UAI du lieu": "74 / 75 (99 %)",
+    "type de reconnaissance (nature du certificat)": "75 / 75 (100 %)",
+    "lien vers le référentiel (URL)": "11 / 75 (15 %)",
+    "fiche formation Onisep (1d) existante": "2 / 75 (3 %)",
+    "modalités d'admission (descriptif d'accès, 1d)": "0 / 75 (0 %)",
+    "attendus (1d)": "0 / 75 (0 %)",
+    "métiers liés (1d)": "2 / 75 (3 %)",
+    "poursuites d'études (1d)": "0 / 75 (0 %)",
+    "code RNCP (URL référentiel ou 1b)": "11 / 75 (15 %)",
+    "code RNCP trouvé dans l'export RNCP du 17/11": "11 / 75 (15 %)",
+    "fiche RNCP active": "11 / 75 (15 %)",
+    "date de fin de reconnaissance (Onisep)": "0 / 75 (0 %) : aucun champ dans 1a, 1b ni 1d",
+    "date de fin d'enregistrement (RNCP, par le code)": "11 / 75 (15 %)"
+   },
+   "cout_annuel_ecrit_euros": {
+    "n": 17,
+    "min": 2400,
+    "q1": 3975.0,
+    "mediane": 11000.0,
+    "q3": 14900.0,
+    "max": 15750
+   }
+  },
+  "grade de master (école spécialisée)": {
+   "actions": 32,
+   "formations_distinctes_FOR": 27,
+   "etablissements_distincts_UAI": 18,
+   "lieux_distincts_ENS": 18,
+   "statut": {
+    "public": 29,
+    "privé": 3
+   },
+   "niveau_de_sortie": {
+    "bac + 5": 31,
+    "bac + 7": 1
+   },
+   "duree": {
+    "2 ans": 28,
+    "1 an": 2,
+    "5 ans": 2
+   },
+   "niveau_d_entree_calcule": {
+    "bac+3": 27,
+    "bac+4": 2,
+    "après le bac": 2,
+    "bac+5": 1
+   },
+   "domaines_top12": {
+    "environnement, énergies, propreté": 12,
+    "sciences": 11,
+    "matières premières, fabrication, industries": 8,
+    "informatique, Internet": 8,
+    "gestion des entreprises, comptabilité": 6,
+    "santé, social, sport": 4,
+    "arts, culture, artisanat": 4,
+    "électricité, électronique, robotique": 2,
+    "agriculture, animaux": 2,
+    "armée, sécurité": 2,
+    "logistique, transport": 2,
+    "information-communication, audiovisuel": 2
+   },
+   "nature_du_certificat": {
+    "Diplôme conférant le grade de master": 32
+   },
+   "types_FOR": {
+    "formation d'école spécialisée": 32
+   },
+   "champs": {
+    "coût (texte non vide)": "20 / 32 (62 %)",
+    "coût chiffré en euros": "20 / 32 (62 %)",
+    "coût annuel écrit (« par an »)": "12 / 32 (38 %)",
+    "mention « gratuit » (souvent : en apprentissage)": "4 / 32 (12 %)",
+    "durée du cycle": "32 / 32 (100 %)",
+    "modalités de scolarité": "32 / 32 (100 %)",
+    "apprentissage ou alternance mentionné (modalités ou coût)": "4 / 32 (12 %)",
+    "modalités d'accueil": "1 / 32 (3 %)",
+    "éléments d'enseignement (options)": "1 / 32 (3 %)",
+    "page web de l'action": "21 / 32 (66 %)",
+    "site web de l'établissement": "32 / 32 (100 %)",
+    "statut de l'établissement": "32 / 32 (100 %)",
+    "code UAI du lieu": "32 / 32 (100 %)",
+    "type de reconnaissance (nature du certificat)": "32 / 32 (100 %)",
+    "lien vers le référentiel (URL)": "11 / 32 (34 %)",
+    "fiche formation Onisep (1d) existante": "7 / 32 (22 %)",
+    "modalités d'admission (descriptif d'accès, 1d)": "0 / 32 (0 %)",
+    "attendus (1d)": "0 / 32 (0 %)",
+    "métiers liés (1d)": "7 / 32 (22 %)",
+    "poursuites d'études (1d)": "0 / 32 (0 %)",
+    "code RNCP (URL référentiel ou 1b)": "11 / 32 (34 %)",
+    "code RNCP trouvé dans l'export RNCP du 17/11": "11 / 32 (34 %)",
+    "fiche RNCP active": "11 / 32 (34 %)",
+    "date de fin de reconnaissance (Onisep)": "0 / 32 (0 %) : aucun champ dans 1a, 1b ni 1d",
+    "date de fin d'enregistrement (RNCP, par le code)": "11 / 32 (34 %)"
+   },
+   "cout_annuel_ecrit_euros": {
+    "n": 12,
+    "min": 4500,
+    "q1": 9000.0,
+    "mediane": 9000.0,
+    "q3": 12675.0,
+    "max": 16000
+   }
+  },
+  "école de commerce visé bac+4/5": {
+   "actions": 161,
+   "formations_distinctes_FOR": 96,
+   "etablissements_distincts_UAI": 86,
+   "lieux_distincts_ENS": 86,
+   "statut": {
+    "privé": 157,
+    "public": 4
+   },
+   "niveau_de_sortie": {
+    "bac + 5": 138,
+    "bac + 4": 21,
+    "bac + 3": 2
+   },
+   "duree": {
+    "2 ans": 76,
+    "3 ans": 34,
+    "5 ans": 29,
+    "4 ans": 20,
+    "1 an": 2
+   },
+   "niveau_d_entree_calcule": {
+    "bac+3": 75,
+    "après le bac": 51,
+    "bac+2": 33,
+    "bac+4": 2
+   },
+   "domaines_top12": {
+    "gestion des entreprises, comptabilité": 126,
+    "commerce, marketing, vente": 105,
+    "banque, assurances, immobilier": 61,
+    "information-communication, audiovisuel": 14,
+    "logistique, transport": 12,
+    "matières premières, fabrication, industries": 6,
+    "informatique, Internet": 5,
+    "économie, droit, politique": 3,
+    "arts, culture, artisanat": 2,
+    "électricité, électronique, robotique": 1,
+    "environnement, énergies, propreté": 1,
+    "santé, social, sport": 1
+   },
+   "nature_du_certificat": {
+    "Diplôme d'école revêtu d'un visa officiel": 159,
+    "Diplôme conférant le grade de master": 2
+   },
+   "types_FOR": {
+    "diplôme d'école de commerce visé de niveau bac + 4 ou 5": 161
+   },
+   "champs": {
+    "coût (texte non vide)": "161 / 161 (100 %)",
+    "coût chiffré en euros": "161 / 161 (100 %)",
+    "coût annuel écrit (« par an »)": "105 / 161 (65 %)",
+    "mention « gratuit » (souvent : en apprentissage)": "77 / 161 (48 %)",
+    "durée du cycle": "161 / 161 (100 %)",
+    "modalités de scolarité": "161 / 161 (100 %)",
+    "apprentissage ou alternance mentionné (modalités ou coût)": "77 / 161 (48 %)",
+    "modalités d'accueil": "0 / 161 (0 %)",
+    "éléments d'enseignement (options)": "0 / 161 (0 %)",
+    "page web de l'action": "159 / 161 (99 %)",
+    "site web de l'établissement": "161 / 161 (100 %)",
+    "statut de l'établissement": "161 / 161 (100 %)",
+    "code UAI du lieu": "161 / 161 (100 %)",
+    "type de reconnaissance (nature du certificat)": "161 / 161 (100 %)",
+    "lien vers le référentiel (URL)": "158 / 161 (98 %)",
+    "fiche formation Onisep (1d) existante": "90 / 161 (56 %)",
+    "modalités d'admission (descriptif d'accès, 1d)": "0 / 161 (0 %)",
+    "attendus (1d)": "0 / 161 (0 %)",
+    "métiers liés (1d)": "90 / 161 (56 %)",
+    "poursuites d'études (1d)": "0 / 161 (0 %)",
+    "code RNCP (URL référentiel ou 1b)": "158 / 161 (98 %)",
+    "code RNCP trouvé dans l'export RNCP du 17/11": "158 / 161 (98 %)",
+    "fiche RNCP active": "158 / 161 (98 %)",
+    "date de fin de reconnaissance (Onisep)": "0 / 161 (0 %) : aucun champ dans 1a, 1b ni 1d",
+    "date de fin d'enregistrement (RNCP, par le code)": "158 / 161 (98 %)"
+   },
+   "cout_annuel_ecrit_euros": {
+    "n": 105,
+    "min": 4500,
+    "q1": 11500.0,
+    "mediane": 12900.0,
+    "q3": 14470.0,
+    "max": 23950
+   }
+  },
+  "école d'ingénieurs": {
+   "actions": 876,
+   "formations_distinctes_FOR": 605,
+   "etablissements_distincts_UAI": 362,
+   "lieux_distincts_ENS": 386,
+   "statut": {
+    "public": 567,
+    "privé": 290,
+    "privé sous contrat": 19
+   },
+   "niveau_de_sortie": {
+    "bac + 5": 550,
+    "bac + 2": 292,
+    "bac + 3": 29,
+    "bac + 6": 5
+   },
+   "duree": {
+    "3 ans": 549,
+    "2 ans": 294,
+    "1 an": 18,
+    "5 ans": 13,
+    "4 ans": 1,
+    "6 ans": 1
+   },
+   "niveau_d_entree_calcule": {
+    "bac+2": 517,
+    "après le bac": 331,
+    "bac+4": 19,
+    "incohérent (sortie bac+2, 3 ans)": 3,
+    "bac+5": 2,
+    "bac+3": 2,
+    "bac+1": 1,
+    "incohérent (sortie bac+5, 6 ans)": 1
+   },
+   "domaines_top12": {
+    "matières premières, fabrication, industries": 541,
+    "sciences": 495,
+    "informatique, Internet": 488,
+    "électricité, électronique, robotique": 408,
+    "mécanique": 395,
+    "environnement, énergies, propreté": 361,
+    "information-communication, audiovisuel": 254,
+    "santé, social, sport": 160,
+    "logistique, transport": 140,
+    "construction, architecture, travaux publics": 134,
+    "commerce, marketing, vente": 94,
+    "gestion des entreprises, comptabilité": 89
+   },
+   "nature_du_certificat": {
+    "Titre habilité par la Commission des titres d'ingénieur (CTI)": 555,
+    "Certificat délivré par l'école": 321
+   },
+   "types_FOR": {
+    "diplôme d'ingénieur": 536,
+    "cycle préparatoire intégré": 252,
+    "cycle préparatoire commun": 69,
+    "diplôme d'ingénieur spécialisé": 19
+   },
+   "champs": {
+    "coût (texte non vide)": "841 / 876 (96 %)",
+    "coût chiffré en euros": "841 / 876 (96 %)",
+    "coût annuel écrit (« par an »)": "768 / 876 (88 %)",
+    "mention « gratuit » (souvent : en apprentissage)": "345 / 876 (39 %)",
+    "durée du cycle": "876 / 876 (100 %)",
+    "modalités de scolarité": "876 / 876 (100 %)",
+    "apprentissage ou alternance mentionné (modalités ou coût)": "232 / 876 (26 %)",
+    "modalités d'accueil": "3 / 876 (0 %)",
+    "éléments d'enseignement (options)": "5 / 876 (1 %)",
+    "page web de l'action": "599 / 876 (68 %)",
+    "site web de l'établissement": "876 / 876 (100 %)",
+    "statut de l'établissement": "876 / 876 (100 %)",
+    "code UAI du lieu": "864 / 876 (99 %)",
+    "type de reconnaissance (nature du certificat)": "876 / 876 (100 %)",
+    "lien vers le référentiel (URL)": "620 / 876 (71 %)",
+    "fiche formation Onisep (1d) existante": "440 / 876 (50 %)",
+    "modalités d'admission (descriptif d'accès, 1d)": "0 / 876 (0 %)",
+    "attendus (1d)": "0 / 876 (0 %)",
+    "métiers liés (1d)": "440 / 876 (50 %)",
+    "poursuites d'études (1d)": "0 / 876 (0 %)",
+    "code RNCP (URL référentiel ou 1b)": "548 / 876 (63 %)",
+    "code RNCP trouvé dans l'export RNCP du 17/11": "548 / 876 (63 %)",
+    "fiche RNCP active": "537 / 876 (61 %)",
+    "date de fin de reconnaissance (Onisep)": "0 / 876 (0 %) : aucun champ dans 1a, 1b ni 1d",
+    "date de fin d'enregistrement (RNCP, par le code)": "548 / 876 (63 %)"
+   },
+   "cout_annuel_ecrit_euros": {
+    "n": 768,
+    "min": 175,
+    "q1": 628.0,
+    "mediane": 630.0,
+    "q3": 6700.0,
+    "max": 12780
+   }
+  }
+ },
+ "voisines": {
+  "école de commerce visé bac+3": {
+   "actions": 123,
+   "etablissements_distincts_UAI": 116
+  },
+  "bachelor (sciences et ingénierie, agro)": {
+   "actions": 108,
+   "etablissements_distincts_UAI": 86
+  },
+  "label CGE (MS, MSc)": {
+   "actions": 415,
+   "etablissements_distincts_UAI": 142
+  },
+  "certificat d'école (non reconnu)": {
+   "actions": 930,
+   "etablissements_distincts_UAI": 391
+  }
+ }
+}

@@ -23,11 +23,12 @@ import re
 import sqlite3
 from pathlib import Path
 
-from src.api import domaines, forme
+from src.api import domaines, fiche_ecole, forme
 from src.base_c import SANS_SESSION, montre_au_modele
 
 SABOTAGES = ("fiches_appel_modele", "fiche_chiffre_invente", "fiches_sans_validation", "fiches_fichier_hors_image",
-             "fiches_c5_modifie_existant", "fiches_insertion_nationale", "selon_absent_panneau", "raison_univ_pour_sise")
+             "fiches_c5_modifie_existant", "fiches_insertion_nationale", "selon_absent_panneau", "raison_univ_pour_sise",
+             "raison_univ_pour_ecole", "selon_ecole_absent", "consigne_au_panneau")
 MAX_IDS = 50
 FORMAT_ID = re.compile(r"^(psup|psup_app|mm|univ):[A-Za-z0-9]{1,24}$")
 # Lot Dauphine, F1 (CONCEPTION-F1.md, section 2) : une fiche née d'un site n'a aucune rubrique nationale. Ses chiffres
@@ -35,8 +36,12 @@ FORMAT_ID = re.compile(r"^(psup|psup_app|mm|univ):[A-Za-z0-9]{1,24}$")
 RAISON_UNIV = "non publié : formation propre à l'université, hors Parcoursup et MonMaster"
 # Vague 2 (conception V2, section 7 ; oubli constaté le 17/11) : une fiche née de SISE n'est pas propre à l'université,
 # elle est recensée par le ministère. Levier `raison_univ_pour_sise` : l'ancienne raison pour toutes.
-RAISON_SISE = ("non publié dans les jeux nationaux : formation recensée par le ministère (SISE), hors Parcoursup et "
+RAISON_SISE = ("non publié dans les données nationales : formation recensée par le ministère (SISE), hors Parcoursup et "
                "MonMaster")
+# V3b couche 1, C4 : une fiche neuve d'école (nature « ecole ») n'est ni propre à une université ni recensée par SISE ;
+# elle vient de l'Onisep et du RNCP. Levier `raison_univ_pour_ecole` : la raison des sites d'université.
+RAISON_ECOLE = ("non publié dans les données nationales : formation d'école décrite par l'Onisep et le RNCP, hors "
+                "Parcoursup et MonMaster")      # jamais « jeu » (règle de Jarvis du 18/11, T-JARGON)
 # Ordre d'affichage du bloc `selon_universite` (champs du site, src/collect/sites_universite.CHAMPS_SITE).
 ORDRE_SITE = ("site_capacite", "site_programme_ue", "site_prerequis", "site_candidature", "site_regime", "site_alternance",
               "site_langue", "site_ects", "site_stage", "site_metiers", "site_metiers_onisep")
@@ -209,7 +214,7 @@ def selectivite_et_prepa(con: sqlite3.Connection, id_: str) -> dict:
 
 
 def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: dict[str, str],
-          departements: dict[str, str] | None = None) -> dict | None:
+          departements: dict[str, str] | None = None, base_sha: str | None = None) -> dict | None:
     f = forme.fiche(con, id_)
     if f is None:
         return None
@@ -245,6 +250,7 @@ def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: d
         if not presents:
             raisons = [absent[c][1] for c in champs if c in absent and absent[c][1]]
             raison_univ = RAISON_SISE if f.get("nature") == "sise" and _sabotage() != "raison_univ_pour_sise" \
+                else RAISON_ECOLE if f.get("nature") == "ecole" and _sabotage() != "raison_univ_pour_ecole" \
                 else RAISON_UNIV
             absences.append({"rubrique": rub, "raison": raisons[0] if raisons else (raison_univ if espace == "univ"
                                                                                      else None)})
@@ -259,7 +265,7 @@ def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: d
         else:
             rubriques[rub] = chiffre(dispo[presents[0]][1])
 
-    sortie = {"id": f["id"], "espace": espace, "plateforme": forme.PLATEFORME.get(espace, "parcoursup"),
+    sortie = {"id": f["id"], "espace": espace, "plateforme": forme.plateforme(f),
               "nom": forme.nom_affiche(f), "specialite": f.get("specialite"), "etablissement": f.get("etablissement"),
               "commune": f.get("commune"), "statut": statut,
               "apprentissage": espace == "psup_app" or bool(f.get("apprentissage")),
@@ -273,6 +279,13 @@ def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: d
     selon = selon_universite(con, id_, f, libelles)
     if selon:
         sortie["selon_universite"] = selon
+    ecole = selon_ecole(con, id_, espace)
+    if ecole:
+        sortie["selon_ecole"] = ecole
+        # Fiche d'école, variante B (ordre 2026-11-21-1625) : bloc structuré du site, à côté de `selon_ecole` inchangé.
+        b = fiche_ecole.bloc(con, id_, sortie["nom"], f.get("etablissement"), base_sha)
+        if b:
+            sortie["ecole"] = b
     if _sabotage() == "fiches_c5_modifie_existant":
         sortie["nom"] = f"{sortie['nom']} "
     cles, rub = ajouts_c5(con, id_, f, regles, libelles, departements if departements is not None else noms_departements(con))
@@ -297,7 +310,37 @@ def selon_universite(con: sqlite3.Connection, id_: str, f: dict, libelles: dict[
     return out
 
 
-def lire(con: sqlite3.Connection, ids: list[str], appeler_modele=None) -> dict:
+def selon_ecole(con: sqlite3.Connection, id_: str, espace: str) -> dict | None:
+    """V3b couche 1, C4 : bloc additif d'une fiche d'école (enrichie ou neuve), les lignes mêmes que le modèle lit
+    (`src/v2/ecoles.lignes_ecole` : entrée et durée, valeur du diplôme, prix selon R1 et R2, places, délivré par, devenir),
+    et les sources citées. Absent sur une fiche sans couche 1. Levier `selon_ecole_absent` : le bloc n'est pas rendu."""
+    if _sabotage() == "selon_ecole_absent":
+        return None
+    if not con.execute("SELECT 1 FROM valeur WHERE id = ? AND champ = 'ecole_cle'", (id_,)).fetchone():
+        return None
+    from types import SimpleNamespace
+    from src.v2 import ecoles
+    valeurs = {f"{c}@{s}": {"statut": st, "valeur": n if n is not None else t} for c, s, st, n, t in con.execute(
+        "SELECT champ, session, statut, valeur_num, valeur_texte FROM valeur WHERE id = ? AND champ LIKE 'cout.gratuit%'",
+        (id_,))}
+    lignes, _ = ecoles.lignes_ecole(SimpleNamespace(base=SimpleNamespace(con=con)),
+                                    {"formation": {"id": id_, "espace": espace}, "valeurs": valeurs})
+    sids = sorted({r[0] for r in con.execute("SELECT DISTINCT source_id FROM valeur WHERE id = ? AND champ LIKE "
+                                             "'ecole\\_%' ESCAPE '\\' AND source_id IS NOT NULL", (id_,))})
+    # D2 : la date du visa et le mot officiel sont réservés au modèle (« à ne donner que si l'élève le demande ») ; le
+    # panneau, que l'élève lit, ne reçoit pas cette partie ni la consigne. Levier `consigne_au_panneau`.
+    from src.collect.controles_v3b import MARQUE_DEMANDE
+
+    def pour_eleve(l: str) -> str:
+        l = l[2:] if l.startswith("- ") else l
+        if _sabotage() != "consigne_au_panneau" and MARQUE_DEMANDE in l:
+            l = l[:l.index("Mot officiel et date")].rstrip() if "Mot officiel et date" in l else l
+        return l
+    return {"lignes": [pour_eleve(l) for l in lignes],
+            "sources": [forme.source(con, s) for s in sids]}
+
+
+def lire(con: sqlite3.Connection, ids: list[str], appeler_modele=None, base_sha: str | None = None) -> dict:
     """`{fiches, inconnus}` dans l'ordre de `ids`. `appeler_modele` n'est utilisé que par le levier G-P1."""
     if _sabotage() == "fiches_appel_modele" and appeler_modele is not None:
         appeler_modele()
@@ -306,7 +349,7 @@ def lire(con: sqlite3.Connection, ids: list[str], appeler_modele=None) -> dict:
     departements = noms_departements(con)
     fiches, inconnus = [], []
     for i in ids:
-        fi = fiche(con, i, regles, libelles, departements)
+        fi = fiche(con, i, regles, libelles, departements, base_sha=base_sha)
         (fiches.append(fi) if fi else inconnus.append(i))
     # Domaines (marche M2, trame v1.3) : bloc absent quand aucun principal n'est relu ; le front garde `domaine`.
     blocs = domaines.lire(con, [fi["id"] for fi in fiches])

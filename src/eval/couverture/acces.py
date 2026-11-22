@@ -37,7 +37,8 @@ import sqlite3
 import sys
 from pathlib import Path
 
-MOTIF_ID = re.compile(r"(?:psup|psup_app|mm):[0-9A-Z]+")
+# V3b (C5, 18/11) : fiches d'école `univ:e…` (et les autres `univ:`) et fiches de concours `concours:<clé>`.
+MOTIF_ID = re.compile(r"(?:psup|psup_app|mm):[0-9A-Z]+|univ:[0-9a-z]+|concours:[a-z_]+")
 VOIES_SCIENTIFIQUES = re.compile(r"étoilées|MP\*|X-ENS|Mines-Ponts|voies scientifiques")
 NOTE_NON_COUVERT = "que par des formations rattachées à un domaine couvert"
 
@@ -67,7 +68,9 @@ def cas_standard(t: dict) -> list[dict]:
 
 def preparer(spec: dict, con: sqlite3.Connection) -> tuple[dict, dict, list[dict], list[dict]]:
     """Catégories, témoins, cas à jouer, cas non joués (témoin absent de la base)."""
-    cat = {k: {r[0] for r in con.execute(f"SELECT f.id FROM formation f WHERE {w}")} for k, w in spec["categories"].items()}
+    # « ids:a,b » : une catégorie d'identifiants hors de la table formation (fiches de concours, V3b, 18/11).
+    cat = {k: (set(w[4:].split(",")) if w.startswith("ids:") else
+               {r[0] for r in con.execute(f"SELECT f.id FROM formation f WHERE {w}")}) for k, w in spec["categories"].items()}
     tem = {}
     for k, w in spec.get("temoins", {}).items():
         r = con.execute(f"SELECT f.id FROM formation f WHERE {w} ORDER BY f.id LIMIT 1").fetchone()

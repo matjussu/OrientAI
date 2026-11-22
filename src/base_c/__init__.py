@@ -105,7 +105,7 @@ CREATE TABLE lieu (
     academie TEXT,
     lat REAL,
     lon REAL,
-    precision_geo TEXT NOT NULL CHECK (precision_geo IN ('formation', 'commune', 'non_disponible')),
+    precision_geo TEXT NOT NULL CHECK (precision_geo IN ('formation', 'commune', 'non_disponible', 'a_verifier')),
     source_id TEXT REFERENCES source(source_id),
     PRIMARY KEY (id, rang),
     CHECK ((precision_geo = 'non_disponible') = (lat IS NULL)),

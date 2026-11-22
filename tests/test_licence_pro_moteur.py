@@ -32,8 +32,7 @@ def test_insertion_sans_taux_dit_pourquoi(monkeypatch):
     from src.v2 import outils as ov
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     ch = ov._chiffres_insertion({"effectif_sortants": 12})
-    assert ch[-1] == ("taux non publié par le ministère : effectif trop faible (12 diplômés sortis des études, moins "
-                      "de 20)")
+    assert ch[-1] == "taux non publié par le ministère (12 diplômés sortis des études, moins de 20)"
     assert not any("non publié" in c for c in ov._chiffres_insertion({"effectif_sortants": 26,
                                                                        "taux_emploi_salarie_fr_6m": 96.15}))
     assert ov._chiffres_insertion({"effectif_sortants": 12}, dire_sans_taux=False) == [

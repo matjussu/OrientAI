@@ -1,0 +1,25 @@
+{
+ "version": "v2w",
+ "mesure": "results/multiversion/2026-11-19_v3b_apres/lecture__v2w__v3b_couche1.jsonl",
+ "conversations": 10,
+ "entree_min": 9276,
+ "entree_max_mesuree": 9291,
+ "marge": 150,
+ "entree_max": 9441,
+ "avant_min_max": [
+  9233,
+  9248
+ ],
+ "ecart_par_question": {
+  "V3B-Q01": 43,
+  "V3B-Q02": 43,
+  "V3B-Q03": 43,
+  "V3B-Q04": 43,
+  "V3B-Q05": 43,
+  "V3B-Q06": 43,
+  "V3B-Q07": 43,
+  "V3B-Q08": 43,
+  "V3B-Q09": 43,
+  "V3B-Q10": 43
+ }
+}

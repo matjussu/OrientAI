@@ -1,0 +1,513 @@
+{
+ "MP": {
+  "sha256_12": "7dcb1a52ad6b",
+  "largeurs_lignes_ecole": {
+   "17": 436
+  },
+  "entete_deux_rangees": [
+   [
+    "Ecole - Concours",
+    "Inscrits",
+    "Admissibles",
+    "Classés",
+    "Intégrés",
+    "Nb intégrés interfilières",
+    "Places"
+   ],
+   [
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Rg médian",
+    "Rg moyen"
+   ]
+  ],
+  "tableaux": 17,
+  "banques": 17,
+  "noms_banques": [
+   "Banque ECOLE POLYTECHNIQUE - interENS",
+   "Concours ECOLE POLYTECHNIQUE Etr.",
+   "Banque CENTRALE-SUPELEC",
+   "Concours Commun MINES-PONTS",
+   "Concours Mines - Télécom",
+   "Concours Commun INP",
+   "Banque épreuves CCINP Inter-Filière",
+   "Banque épreuves CCINP",
+   "Groupe INSA",
+   "Concours POLYTECH Inter-Filière",
+   "Puissance Alpha",
+   "Avenir Prépas",
+   "Concours Ingeni’Up",
+   "Autres écoles E3A",
+   "E3A - Inter-Filière",
+   "EPITA - ESME - IPSA",
+   "CESI"
+  ],
+  "lignes_ecole": 407,
+  "libelles_distincts": 407,
+  "agregats_ecartes": 29,
+  "integres": 4735,
+  "places": 6531,
+  "lignes_sans_places": 0,
+  "lignes_sans_integres": 35
+ },
+ "MPI": {
+  "sha256_12": "9fff44d68e66",
+  "largeurs_lignes_ecole": {
+   "17": 267
+  },
+  "entete_deux_rangees": [
+   [
+    "Ecole - Concours",
+    "Inscrits",
+    "Admissibles",
+    "Classés",
+    "Intégrés",
+    "Nb intégrés interfilières",
+    "Places"
+   ],
+   [
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Rg médian",
+    "Rg moyen"
+   ]
+  ],
+  "tableaux": 17,
+  "banques": 17,
+  "noms_banques": [
+   "Banque ECOLE POLYTECHNIQUE - interENS",
+   "Concours ECOLE POLYTECHNIQUE Etr.",
+   "Banque CENTRALE-SUPELEC",
+   "Concours Commun MINES-PONTS",
+   "Concours Mines - Télécom",
+   "Concours Commun INP",
+   "Banque épreuves CCINP Inter-Filière",
+   "Banque épreuves CCINP",
+   "Concours POLYTECH",
+   "Groupe INSA",
+   "Puissance Alpha",
+   "Avenir Prépas",
+   "Concours Ingeni’Up",
+   "Autres écoles E3A",
+   "E3A - Inter-Filière",
+   "EPITA - ESME - IPSA",
+   "CESI"
+  ],
+  "lignes_ecole": 243,
+  "libelles_distincts": 243,
+  "agregats_ecartes": 24,
+  "integres": 858,
+  "places": 1995,
+  "lignes_sans_places": 0,
+  "lignes_sans_integres": 35
+ },
+ "PSI": {
+  "sha256_12": "fe7950287fad",
+  "largeurs_lignes_ecole": {
+   "17": 433
+  },
+  "entete_deux_rangees": [
+   [
+    "Ecole - Concours",
+    "Inscrits",
+    "Admissibles",
+    "Classés",
+    "Intégrés",
+    "Nb intégrés interfilières",
+    "Places"
+   ],
+   [
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Rg médian",
+    "Rg moyen"
+   ]
+  ],
+  "tableaux": 17,
+  "banques": 17,
+  "noms_banques": [
+   "Banque ENS PARIS-SACLAY - ECOLE POLYTECHNIQUE",
+   "Concours ECOLE POLYTECHNIQUE Etr.",
+   "Banque CENTRALE-SUPELEC",
+   "Concours Commun MINES-PONTS",
+   "Concours Mines - Télécom",
+   "Concours Commun INP",
+   "Banque épreuves CCINP Inter-Filière",
+   "Banque épreuves CCINP",
+   "Groupe INSA",
+   "Concours POLYTECH Inter-Filière",
+   "Puissance Alpha",
+   "Avenir Prépas",
+   "Concours Ingeni’Up",
+   "Autres écoles E3A",
+   "E3A - Inter-Filière",
+   "EPITA - ESME - IPSA",
+   "CESI"
+  ],
+  "lignes_ecole": 404,
+  "libelles_distincts": 404,
+  "agregats_ecartes": 29,
+  "integres": 3896,
+  "places": 5785,
+  "lignes_sans_places": 0,
+  "lignes_sans_integres": 35
+ },
+ "PC": {
+  "sha256_12": "b35ac7e80a09",
+  "largeurs_lignes_ecole": {
+   "17": 444
+  },
+  "entete_deux_rangees": [
+   [
+    "Ecole - Concours",
+    "Inscrits",
+    "Admissibles",
+    "Classés",
+    "Intégrés",
+    "Nb intégrés interfilières",
+    "Places"
+   ],
+   [
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Rg médian",
+    "Rg moyen"
+   ]
+  ],
+  "tableaux": 18,
+  "banques": 18,
+  "noms_banques": [
+   "Banque ECOLE POLYTECHNIQUE - ESPCI - interENS",
+   "Concours ECOLE POLYTECHNIQUE Etr.",
+   "Banque CENTRALE-SUPELEC",
+   "Concours Commun MINES-PONTS",
+   "Concours Mines - Télécom",
+   "CCINP : ECOLES RECRUTANT SUR LE CONCOURS PHYSIQUE",
+   "CCINP : ECOLES RECRUTANT SUR LE CONCOURS CHIMIE",
+   "Banque épreuves CCINP Inter-Filière",
+   "Banque épreuves CCINP",
+   "Groupe INSA",
+   "Concours POLYTECH Inter-Filière",
+   "Puissance Alpha",
+   "Avenir Prépas",
+   "Concours Ingeni’Up",
+   "Autres écoles E3A",
+   "E3A - Inter-Filière",
+   "EPITA - ESME - IPSA",
+   "CESI"
+  ],
+  "lignes_ecole": 414,
+  "libelles_distincts": 414,
+  "agregats_ecartes": 30,
+  "integres": 3622,
+  "places": 5555,
+  "lignes_sans_places": 0,
+  "lignes_sans_integres": 35
+ },
+ "PT": {
+  "sha256_12": "afb9eb0aaca2",
+  "largeurs_lignes_ecole": {
+   "17": 288
+  },
+  "entete_deux_rangees": [
+   [
+    "Ecole - Concours",
+    "Inscrits",
+    "Admissibles",
+    "Classés",
+    "Intégrés",
+    "Nb intégrés interfilières",
+    "Places"
+   ],
+   [
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Rg médian",
+    "Rg moyen"
+   ]
+  ],
+  "tableaux": 15,
+  "banques": 15,
+  "noms_banques": [
+   "CENTRALE-SUPELEC",
+   "Concours Commun MINES-PONTS",
+   "Concours Mines - Télécom",
+   "Concours Commun ENSAM",
+   "Concours ECOLE POLYTECHNIQUE",
+   "Concours ENS",
+   "Groupe INSA",
+   "Concours Commun INP",
+   "Concours POLYTECH",
+   "AUTRES ECOLES",
+   "Puissance Alpha",
+   "Avenir Prépas",
+   "Concours Ingeni’Up",
+   "EPITA - ESME - IPSA",
+   "CESI"
+  ],
+  "lignes_ecole": 263,
+  "libelles_distincts": 263,
+  "agregats_ecartes": 25,
+  "integres": 1717,
+  "places": 2290,
+  "lignes_sans_places": 0,
+  "lignes_sans_integres": 26
+ },
+ "TSI": {
+  "sha256_12": "29c7a7c98592",
+  "largeurs_lignes_ecole": {
+   "17": 231
+  },
+  "entete_deux_rangees": [
+   [
+    "Ecole - Concours",
+    "Inscrits",
+    "Admissibles",
+    "Classés",
+    "Intégrés",
+    "Nb intégrés interfilières",
+    "Places"
+   ],
+   [
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Rg médian",
+    "Rg moyen"
+   ]
+  ],
+  "tableaux": 12,
+  "banques": 12,
+  "noms_banques": [
+   "Concours Polytechnique",
+   "Concours CENTRALE-SUPELEC",
+   "Concours ECOLE POLYTECHNIQUE Etr.",
+   "Concours Commun MINES-PONTS",
+   "Concours Mines - Télécom",
+   "Concours Commun INP",
+   "Banque épreuves CCINP",
+   "Réseau Polytech",
+   "Groupe INSA",
+   "Concours Ingeni’Up",
+   "EPITA - ESME - IPSA",
+   "CESI"
+  ],
+  "lignes_ecole": 211,
+  "libelles_distincts": 210,
+  "agregats_ecartes": 20,
+  "integres": 678,
+  "places": 1149,
+  "lignes_sans_places": 0,
+  "lignes_sans_integres": 35
+ },
+ "BCPST": {
+  "sha256_12": "1cdb376297b8",
+  "largeurs_lignes_ecole": {
+   "17": 105
+  },
+  "entete_deux_rangees": [
+   [
+    "Ecole - Concours",
+    "Inscrits",
+    "Admissibles",
+    "Classés",
+    "Intégrés",
+    "Nb intégrés interfilières",
+    "Places"
+   ],
+   [
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Rg médian",
+    "Rg moyen"
+   ]
+  ],
+  "tableaux": 10,
+  "banques": 10,
+  "noms_banques": [
+   "X BIO",
+   "ENS",
+   "CENTRALE-SUPELEC",
+   "CPGE BCPST AGRO",
+   "CPGE BCPST VÉTO",
+   "CPGE PC AGRO",
+   "Concours POLYTECH BCPST",
+   "G2E",
+   "Lorraine INP - ENSTIB",
+   "Groupe INSA"
+  ],
+  "lignes_ecole": 94,
+  "libelles_distincts": 94,
+  "agregats_ecartes": 11,
+  "integres": 1853,
+  "places": 1935,
+  "lignes_sans_places": 0,
+  "lignes_sans_integres": 0
+ },
+ "TB": {
+  "sha256_12": "668295f3e35f",
+  "largeurs_lignes_ecole": {
+   "17": 40
+  },
+  "entete_deux_rangees": [
+   [
+    "Ecole - Concours",
+    "Inscrits",
+    "Admissibles",
+    "Classés",
+    "Intégrés",
+    "Nb intégrés interfilières",
+    "Places"
+   ],
+   [
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Rg médian",
+    "Rg moyen"
+   ]
+  ],
+  "tableaux": 6,
+  "banques": 6,
+  "noms_banques": [
+   "CPGE TB AGRO",
+   "Lorraine INP - ENSTIB",
+   "CPGE TB VÉTO",
+   "Concours POLYTECH TB",
+   "Concours A TB ENS",
+   "Groupe INSA"
+  ],
+  "lignes_ecole": 36,
+  "libelles_distincts": 36,
+  "agregats_ecartes": 4,
+  "integres": 97,
+  "places": 101,
+  "lignes_sans_places": 0,
+  "lignes_sans_integres": 0
+ },
+ "TPC": {
+  "sha256_12": "586176227a9a",
+  "largeurs_lignes_ecole": {
+   "17": 50
+  },
+  "entete_deux_rangees": [
+   [
+    "Ecole - Concours",
+    "Inscrits",
+    "Admissibles",
+    "Classés",
+    "Intégrés",
+    "Nb intégrés interfilières",
+    "Places"
+   ],
+   [
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Nb",
+    "Filles",
+    "5/2",
+    "Rg médian",
+    "Rg moyen"
+   ]
+  ],
+  "tableaux": 3,
+  "banques": 3,
+  "noms_banques": [
+   "Groupe INSA",
+   "Concours Commun INP",
+   "CESI"
+  ],
+  "lignes_ecole": 46,
+  "libelles_distincts": 46,
+  "agregats_ecartes": 4,
+  "integres": 31,
+  "places": 173,
+  "lignes_sans_places": 0,
+  "lignes_sans_integres": 26
+ }
+}

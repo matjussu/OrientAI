@@ -34,6 +34,8 @@ class OutilsSansBase:
     """Drapeaux de la version servie par défaut (v2v : fil, métiers v0.6, lot v2, périmètre, L4) ; validation par le
     vrai `Outils.executer` ; corps des deux outils remplacés par un écho des paramètres validés."""
     executer = ov.Outils.executer
+    # Point 7 de la relecture V3b (18/11) : `executer` normalise les tirets longs puis délègue à `_executer`.
+    _executer = ov.Outils._executer
     conversation = True
 
     def __init__(self, l4: bool = True, perimetre: bool = True):

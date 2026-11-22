@@ -119,7 +119,7 @@ Dossier : `results/demo/2026-11-18-relecture-moteur-prod-temoins/` (lanceur `tem
 
 ## 7. Retour arrière (UN déploiement), NON joué
 
-Hors des minutes :15 à :35. Si un témoin de la section 6 rougit : retour arrière immédiat, puis Jarvis prévenu. Aucune
+Hors des minutes :15 à :35. Si un témoin de la section 6 rougit : retour arrière immédiat, puis Jarvis prévenu. Exception (B473, tranché par Jarvis le 18/11) : l'entrée du 1er appel au-dessus de `ENTREE_MAX` (6.4) seule n'est pas un motif de retour arrière ; c'est un témoin du lanceur, pas un garde du moteur, et elle se rapporte à Jarvis. Aucune
 variable à remettre : la base et la consigne n'ont pas changé.
 
 1. **« Redeploy » de l'ancre 25d78a57** au tableau de bord Railway, par Matteo (même image, variables du moment ; voie

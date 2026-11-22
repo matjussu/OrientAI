@@ -1,0 +1,81 @@
+{
+ "rangees": 252,
+ "reperees": 252,
+ "non_reperees": [],
+ "ecarts": [
+  {
+   "n": 5,
+   "ecole": "EM Normandie Programme grande école (Bac+5)",
+   "statut": "lie",
+   "absents_de_la_table": [
+    1,
+    2
+   ],
+   "absents_du_document": []
+  },
+  {
+   "n": 14,
+   "ecole": "INSEEC Grande Ecole",
+   "statut": "lie",
+   "absents_de_la_table": [
+    1,
+    2
+   ],
+   "absents_du_document": []
+  },
+  {
+   "n": 35,
+   "ecole": "ESCE Programme grande école (Bac+5)",
+   "statut": "lie",
+   "absents_de_la_table": [
+    4
+   ],
+   "absents_du_document": []
+  },
+  {
+   "n": 98,
+   "ecole": "EM Normandie Diplôme d’études spécialisées en management international (DESMI) (",
+   "statut": "lie",
+   "absents_de_la_table": [
+    2
+   ],
+   "absents_du_document": []
+  },
+  {
+   "n": 109,
+   "ecole": "ESDES - Diplôme d'études supérieures en commerce et management opérationel (Bach",
+   "statut": "lie",
+   "absents_de_la_table": [
+    6
+   ],
+   "absents_du_document": []
+  },
+  {
+   "n": 192,
+   "ecole": "Skema Business School et Centrale Lille Institut – ITEEM / Bachelor en managemen",
+   "statut": "lie",
+   "absents_de_la_table": [
+    6
+   ],
+   "absents_du_document": []
+  },
+  {
+   "n": 199,
+   "ecole": "Aivancity Grande Ecole de l’intelligence artificielle et de la data Diplôme d’ét",
+   "statut": "hors_perimetre",
+   "absents_de_la_table": [
+    20
+   ],
+   "absents_du_document": []
+  },
+  {
+   "n": 222,
+   "ecole": "ESTA Belfort Ingénieur d’affaires industrielles (Bac+5)",
+   "statut": "lie",
+   "absents_de_la_table": [
+    12
+   ],
+   "absents_du_document": []
+  }
+ ]
+}

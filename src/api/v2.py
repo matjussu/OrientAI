@@ -274,8 +274,23 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # contre-relecture (relevé sur git archive de ba4f60bc, 18/11) ; puis 1764dbaf231a avec la retouche du contrôle ciblé
 # (en-tête Licence/Master des métiers, type nommé avant la ville ; relevé sur git archive de 59acba7c, 18/11) ; base,
 # prompt et corpus inchangés.
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "1764dbaf231a", "prompt_fichier_sha": "b76f2e49189e",
-               "corpus_sha": "7f55d16cf496", "base_sha256": "0cf2d76283bc60759456450a7cb7134b4e0ec9afe8d7aa4b9639a2054454d03c"}
+# Relecture de la prod, PR B (base, ordre 2026-11-17-2011) : src_v2_sha 22014a4edbe7 relevé sur git archive de 534c9f84
+# (avant 1764dbaf231a) ; base de contrôle construite le 18/11 sur b6edb4a0 (catalogue, A, B1, B2, C ; instrument : A, B1,
+# B2 du code d'avant retombent sur le train 1), fichier 614aab176ff7, canonique 45585a2ac032 (avant 0cf2d76283bc /
+# 03cf2b976d58) ; prompt et corpus inchangés. Base et code ensemble (volume et ORIENTIA_BASE_C_PATH avec le déploiement).
+# V3b couche 1, écoles privées reconnues (ordre 2026-11-16-1340), avec la PR B (#343) et la relecture d'affichage de
+# Claudette 1 fusionnée le 19/11 (d75467e1). C6 du 19/11 (fin d'après-midi) sur la tête 7ff1057d : src_v2_sha d496e341b0b5 (git
+# archive ; le rendu des fiches d'école est dans src/v2 depuis B585) ; base reconstruite au code 7ff1057d (prix d'un
+# cursus d'un an publié tel quel, A4 ; construire.sh, contrôles, canonique, témoins verts), fichier 6c6761484548,
+# canonique 32ea3ed05ef4 ; corpus 1c66a8112920 (fiche à 35 000 formations, Matteo 15782) ; prompt inchangé. Avant :
+# c2429537c99c, 4e7f5b8c6378 / d0430277a98e (19/11 après-midi) ; bf5d8e0da77a / b3502dd143a9 (matin) ; 22014a4edbe7,
+# 614aab176ff7 / 45585a2ac032 (PR B). Base et code ensemble (volume et ORIENTIA_BASE_C_PATH avec le déploiement), sur go
+# de Matteo.
+# Lot A après prépa (ordre 2026-11-21-1235), C6 du 21/11 : src_v2_sha 48e853905c25 relevé sur git archive de 5236f4c6 (retouches
+# après le banc éclaireur ; avant 88c1654a0a71, puis d496e341b0b5 en prod) ; base, prompt et corpus inchangés. À merger seulement sur go de Matteo : merger,
+# c'est mettre le lot en prod (code seul, docs/catalogue/apres-prepa/PROCEDURE-prod-lot-a.md).
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "48e853905c25", "prompt_fichier_sha": "b76f2e49189e",
+               "corpus_sha": "1c66a8112920", "base_sha256": "6c6761484548c60574bb8f69f3f3ef775247f3094534ae86ea89225272bc39d6"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h

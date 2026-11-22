@@ -33,22 +33,24 @@ import re
 import sqlite3
 import sys
 import time
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from src.base_c import (
-    ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, normaliser_departement,
+    ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, haversine_km, normaliser_departement,
 )
 from src.collect import (controles_eco, graphe_annees_ouvertes, graphe_debouches, graphe_domaines, graphe_fiches_sise,
                          graphe_poursuites_onisep,
                          graphe_fil_maths,
                          graphe_insertion_nationale,
                          graphe_metiers, controles_domaine, sites_universite)
+from src.collect import controles_v3b, ecoles_v3b
 from src.collect.communes import ReferentielCommunes, cle_nom
-from src.collect import session_catalogue
+from src.collect import jargon, session_catalogue
 from src.collect.session_catalogue import catalogue_demande, chemin_session, paysage_par_gta
-from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
+from src.collect.sources_officielles import RACINE, SOURCES, charger_verrou, chemin_verifie
 from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
 from src.collect.mentions_decidees import MentionsDecidees
 from src.collect.valeur_sourcee import SOURCES_LUES
@@ -93,6 +95,17 @@ SABOTAGES = {
     "perimetre": "périmètre remplacé par le classement par mots-clés de l'explorateur",
     "absent": "une ligne non disponible supprimée",
     "insee": "normalisation « 0NN » des départements d'apprentissage retirée",
+    "departement_vide": "M20 : le nom du département d'un lieu n'est pas rempli depuis son code",
+    "ancienne_dite_nouvelle": "M13 : une neuve à chiffres 2023 ou 2024 dite « nouvelle au catalogue »",
+    "alternance_catalogue_datee_2025": "M13 : un « oui » d'alternance tiré du catalogue daté de la session 2025",
+    "part_sur_zero": "M8 : une part sur un dénominateur nul gardée à 0 %",
+    "jargon_affiche": "M19 : une raison d'absence remise à « page publique non relevée » avant les contrôles",
+    "cause_affirmee": "point 1 (relecture V3b) : une raison d'absence remise à « effectif trop faible ou lycée hors dispositif »",
+    "jeu_dans_source": "point 6 (relecture V3b) : les libellés de source gardent « jeu fr-esr-... »",
+    "jumelles_gardees": "M15b : les lignes d'insertion vides jumelles d'une ligne pleine sont gardées",
+    "raison_page_chiffre_partout": "M19 : la raison « chiffre publié... » aussi sur un champ texte",
+    "lieu_incoherent_ignore": "M16 : un lieu dont le point est à plus de 30 km de sa commune n'est pas marqué",
+    "repli_open_data_ignore": "M2 : page publique non relevée, l'open data 2025 n'est pas reprise",
     "null_muet": "une valeur NULL sans raison insérée (doit être refusée par les contraintes)",
     "insertion": "un taux d'emploi InserSup à 6 mois modifié (+1) : psup:7596, ligne 1",
     "indicateur_inconnu": "un indicateur d'insertion sans colonne ajouté (doit être refusé à la construction)",
@@ -108,6 +121,9 @@ SABOTAGES = {
     **controles_eco.SABOTAGES,
     # Lot L1 (ordre 2026-10-27-1200) : src.collect.controles_domaine (contrôle par fiche des BTS).
     **controles_domaine.SABOTAGES,
+    # V3b couche 1 (ordre 2026-11-16-1340) : src.collect.ecoles_v3b.
+    **ecoles_v3b.SABOTAGES,
+    **controles_v3b.SABOTAGES_CONTROLE,
 }
 
 # Noms officiels des enveloppes d'insertion du corpus (contrat B v1.2) : InserJeunes (lycée pro, BTS) et
@@ -259,24 +275,119 @@ def _num(x):
 # C4 de la revue d'affichage du 17/11 : le jeu apprentissage de la session 2025 ne dit rien d'une formation qui n'y
 # figure pas (neuve du catalogue, ou chiffres non publiés) ; « pas en alternance » serait affirmé sans source. Un « oui »
 # reste : il cite une formation en apprentissage réelle de la session 2025.
-RAISON_ALTERNANCE_NEUVE = ("formation absente de la session 2025 : le jeu apprentissage de cette session ne dit pas si "
-                           "elle existe en alternance")
+RAISON_ALTERNANCE_NEUVE = ("formation absente de la session 2025 : les données d'apprentissage de cette session ne disent "
+                           "pas si elle existe en alternance")
 
 
 def alternance_non_fondee(neuve: bool, existe_en_apprentissage: bool) -> bool:
     return neuve and not existe_en_apprentissage
 
 
+# M13 (G6-13) de la relecture de la prod : 44 fiches disaient « oui (session 2025) » par un lien vers une formation en
+# apprentissage neuve du catalogue, absente de la session 2025 (psup:53190 -> psup_app:53773). Quand tous les liens sont
+# des neuves, le « oui » vient du catalogue : il en porte la source et l'année. Levier
+# ORIENTIA_SABOTAGE_C=alternance_catalogue_datee_2025.
+def source_alternance_du_catalogue(liens: list[str], neuves: set[str], annee: str | None,
+                                   sabotage: str | None = None) -> tuple[str, str] | None:
+    """(source_id, millesime) du catalogue si chaque lien `psup_app:` est une neuve du catalogue, sinon None."""
+    if not annee or not liens or sabotage == "alternance_catalogue_datee_2025":
+        return None
+    if all(i in neuves for i in liens):
+        return f"cartographie_parcoursup_{annee}", f"catalogue Parcoursup {annee}"
+    return None
+
+
+# M8 de la relecture de la prod (17/11) : l'open data écrit 0 pour une part dont le dénominateur est nul (82 fiches à 0
+# admis en 2025, 176 à 0 néo-bachelier avec des parts de mention toutes à 0, 58 dont les trois parts de terminale font 0 ;
+# base 0cf2d76283bc, `docs/catalogue/revue/relecture-prod/mesures/M8_petits_effectifs.py`). Une part sur zéro n'est pas
+# 0 % : non disponible, avec la raison. Décision de Matteo (15675, avec M2) : dénominateur nul = non disponible ;
+# l'effectif à côté des petites parts est hors lot. Levier ORIENTIA_SABOTAGE_C=part_sur_zero.
+PARTS_PARMI_ADMIS = ("part_admis_debut_pp", "part_femmes", "part_neobacheliers")
+PARTS_PARMI_NEOBACHELIERS = ("part_bac_general_neobacheliers_bilan_final", "part_bac_techno_neobacheliers_bilan_final",
+                             "part_bac_pro_neobacheliers_bilan_final", "part_mention_tbf", "part_mention_tb",
+                             "part_mention_b", "part_mention_ab", "part_mention_sans_mention", "part_boursiers",
+                             "part_meme_academie")
+PARTS_TERMINALE = ("part_acces_general", "part_acces_techno", "part_acces_pro")
+RAISON_SANS_ADMIS = "aucun admis en {s} : cette part n'a pas de dénominateur"
+RAISON_SANS_NEOBACHELIER = "aucun admis néo-bachelier en {s} : cette part n'a pas de dénominateur"
+RAISON_SANS_TERMINALE = ("les trois parts de terminale publiées valent 0 en {s} (elles font 100 quand il y a des "
+                         "candidats) : aucun candidat de terminale en position de recevoir une proposition")
+
+
+def parts_sans_denominateur(lignes: list[dict]) -> int:
+    """Passe en non disponible, dans les lignes d'UNE fiche, chaque part d'une session dont le dénominateur est nul.
+    Rend le nombre de lignes changées."""
+    par_session: dict[str, dict[str, dict]] = {}
+    for li in lignes:
+        par_session.setdefault(li["session"], {})[li["champ"]] = li
+    n = 0
+    for s, champs in par_session.items():
+        def nul(champ: str) -> bool:
+            li = champs.get(champ)
+            return li is not None and li["statut"] == "disponible" and li["valeur_num"] == 0
+        sans_admis = nul("admis_bilan_final")
+        terminale = [champs[c] for c in PARTS_TERMINALE if c in champs and champs[c]["statut"] == "disponible"]
+        cibles = []
+        if sans_admis:
+            cibles += [(c, RAISON_SANS_ADMIS) for c in PARTS_PARMI_ADMIS + PARTS_PARMI_NEOBACHELIERS]
+        elif nul("part_neobacheliers"):
+            cibles += [(c, RAISON_SANS_NEOBACHELIER) for c in PARTS_PARMI_NEOBACHELIERS]
+        if len(terminale) == len(PARTS_TERMINALE) and all(li["valeur_num"] == 0 for li in terminale):
+            cibles += [(c, RAISON_SANS_TERMINALE) for c in PARTS_TERMINALE]
+        for champ, raison in cibles:
+            li = champs.get(champ)
+            if li is not None and li["statut"] == "disponible":
+                li.update(statut="non_disponible", valeur_num=None, raison=raison.format(s=s))
+                n += 1
+    return n
+
+
+# M2 de la relecture de la prod, option A de Matteo (15675) : sans page publique relevée, deux notions dont la
+# concordance avec l'open data 2025 est mesurée (contrat de concordance ; base 0cf2d76283bc, fiches à page relevée :
+# ont postulé = candidats en phase principale 2 739 / 2 800, classés 1 803 / 1 838) prennent le chiffre de l'open data,
+# présenté comme tel (source parcoursup_2025, « données ouvertes 2025 »). Jamais les admis au bilan final (588 / 2 788)
+# ni la répartition par bac (définitions différentes). Levier ORIENTIA_SABOTAGE_C=repli_open_data_ignore.
+REPLI_PAGE_PSUP = {"candidats_ont_postule": ("admission.volumes.voeux_phase_principale", "nb_voe_pp"),
+                   "candidats_classes": ("admission.volumes.classes_phase_principale", "nb_cla_pp")}
+MILLESIME_REPLI_PSUP = "session 2025, données ouvertes 2025"
+
+
 # Revue des 20 fiches du 17/11 (décision de Jarvis) : un chiffre de session 2025 d'une page publique, sur une formation
 # NOUVELLE au catalogue 2026, n'est pas « page non relevée » : il n'existe pas. Une formation « sans chiffres publiés »
 # (déjà au catalogue 2025) garde la raison du relevé. Levier ORIENTIA_SABOTAGE_C=page_neuve_non_relevee.
 RAISON_PAGE_NEUVE = "formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats"
+# M19 de la relecture de la prod : « page publique non relevée » (29 826 fiches sur la base 0cf2d76283bc) disait l'état de
+# notre collecte et se lisait « la formation n'a pas de page ». Le moteur reconnaît cette raison (`src/v2/sante.py`,
+# filieres_absentes) : la changer, c'est changer aussi ce lecteur. Contrôle T-JARGON (`src/collect/jargon.py`).
+RAISON_PAGE_NON_LUE = "chiffre publié sur la page officielle de la formation, pas encore repris ici"
+# Relu par Jarvis le 18/11 sur la base de contrôle : la raison parlait d'un chiffre sur 3 champs texte
+# (fiche_publique_annee_en_cours 29 826 fiches, sante.filieres_candidatables et sante.lien_places_mmopk 25 chacun). Un champ
+# qui n'est pas un nombre reçoit la raison sans « chiffre » ; le moteur la reconnaît pareil (« pas encore repris »).
+# Levier ORIENTIA_SABOTAGE_C=raison_page_chiffre_partout.
+RAISON_PAGE_NON_LUE_TEXTE = "page officielle de la formation pas encore reprise ici"
 
 
-def raison_page(raison_absente: str | None, session: str, neuve: bool, non_publiee: bool) -> str | None:
+def raison_page_pour_champ(raison: str | None, type_valeur: str | None, sabotage: str | None = None) -> str | None:
+    if (raison and raison.startswith(RAISON_PAGE_NON_LUE) and type_valeur != "nombre"
+            and sabotage != "raison_page_chiffre_partout"):
+        return RAISON_PAGE_NON_LUE_TEXTE + raison[len(RAISON_PAGE_NON_LUE):]
+    return raison
+
+
+def raison_page(raison_absente: str | None, session: str, neuve: bool, non_publiee: bool,
+                anterieures: list[str] | None = None) -> str | None:
     if raison_absente and session == "2025" and neuve and not non_publiee:
-        return RAISON_PAGE_NEUVE
+        return raison_absente_presente_avant(session, anterieures) if anterieures else RAISON_PAGE_NEUVE
     return raison_absente
+
+
+# M13 de la relecture de la prod : 26 fiches dites « nouvelle au catalogue 2026 » portaient des chiffres 2023 ou 2024
+# disponibles (base 0cf2d76283bc). Absente du catalogue et du jeu 2025, présente avant : elle n'est pas nouvelle, et sa
+# session 2025 n'a pas de chiffres. Contrôle : T-CATALOGUE-RAISON (session_catalogue.controler_raisons). Levier
+# ORIENTIA_SABOTAGE_C=ancienne_dite_nouvelle.
+def raison_absente_presente_avant(session: str, anterieures: list[str]) -> str:
+    return (f"formation absente des données Parcoursup {session}, présente dans celles de {' et '.join(anterieures)} : pas de "
+            f"chiffres de la session {session}")
 
 
 # C5 de la revue d'affichage du 17/11 (défaut aussi en prod : 243 doubles licences dont la fiche ne portait que la
@@ -284,6 +395,59 @@ def raison_page(raison_absente: str | None, session: str, neuve: bool, non_publi
 # mentions. Le rangement du graphe lit la table, pas ce texte ; une « licence + autre » garde sa spécialité, d'où le graphe
 # tire la mention. Levier ORIENTIA_SABOTAGE_C=double_une_mention.
 DOUBLES = RACINE / "data/reference/domaines/doubles_licences.csv"
+
+
+# M16 de la relecture de la prod (arbitrage de Jarvis du 18/11) : la commune vient de la ville de l'établissement, le point
+# de la géolocalisation de la formation, sans contrôle de cohérence ; « Paris (1,1 km) » pour un point à Valence. Mesure du
+# 18/11 sur 0cf2d76283bc : 25 lieux hors outre-mer à plus de 30 km du centre de leur commune, tous au point « formation ».
+# On ne sait pas lequel des deux est juste : le lieu est marqué, le moteur ne compose plus ville et distance, et la liste
+# va en relecture. SEUIL_LIEU_KM est un seuil CHOISI (M16.md), pas mesuré. Outre-mer (97x, 98x) et étranger (99) exclus.
+# Levier ORIENTIA_SABOTAGE_C=lieu_incoherent_ignore.
+SEUIL_LIEU_KM = 30
+PRECISION_A_VERIFIER = "a_verifier"
+
+
+def lieu_a_verifier(lat, lon, centre: dict | None, dep: str | None) -> bool:
+    if lat is None or not centre or not centre.get("centre") or (dep or "").startswith(("97", "98", "99")):
+        return False
+    clon, clat = centre["centre"]["coordinates"]
+    return haversine_km(lat, lon, clat, clon) > SEUIL_LIEU_KM
+
+
+# M15b de la relecture de la prod (arbitrage de Jarvis du 18/11, option 1) : InserJeunes publie parfois deux lignes au même
+# établissement, diplôme et promotion, sous deux codes que la fiche ne rend pas. Mesure du 18/11 sur 0cf2d76283bc
+# (`M15b_paires.csv`, 154 groupes sur 143 fiches) : 79 où une ligne est entièrement vide et sa jumelle pleine, 6 tous vides,
+# 2 doublons exacts, 67 où les deux portent des chiffres différents. Les trois premiers cas ne gardent qu'une ligne ; les
+# 67 ne sont pas touchés (B543 : ce qui distingue les codes n'est pas établi). Levier ORIENTIA_SABOTAGE_C=jumelles_gardees.
+def _ligne_vide(lg: dict) -> bool:
+    return (lg.get("effectif_sortants") is None and lg.get("effectif_poursuivants") is None
+            and all(v is None for v in (lg.get("indicateurs") or {}).values()))
+
+
+def _chiffres(lg: dict) -> tuple:
+    return (lg.get("effectif_sortants"), lg.get("effectif_poursuivants"), tuple(sorted((lg.get("indicateurs") or {}).items())))
+
+
+def lignes_jumelles_retirees(lignes: list[dict]) -> list[dict]:
+    """Les lignes d'insertion d'une fiche, sans la ligne vide jumelle d'une ligne pleine, sans doublon exact, et une
+    seule ligne d'un groupe tout vide ; un groupe de lignes pleines aux chiffres différents est gardé entier."""
+    groupes: dict[tuple, list[int]] = defaultdict(list)
+    for i, lg in enumerate(lignes):
+        per = lg.get("perimetre") or {}
+        groupes[(per.get("etablissement"), per.get("diplome"), per.get("granularite"))].append(i)
+    retirees: set[int] = set()
+    for idx in groupes.values():
+        if len(idx) < 2:
+            continue
+        vides = [i for i in idx if _ligne_vide(lignes[i])]
+        pleines = [i for i in idx if i not in vides]
+        if pleines:
+            retirees.update(vides)
+            if len({_chiffres(lignes[i]) for i in pleines}) == 1:
+                retirees.update(pleines[1:])
+        else:
+            retirees.update(vides[1:])
+    return [lg for i, lg in enumerate(lignes) if i not in retirees]
 
 
 def charger_doubles(chemin: Path = DOUBLES) -> dict[str, dict]:
@@ -294,6 +458,15 @@ def specialite_double(precision: str | None, ligne: dict | None) -> str | None:
     if not ligne:
         return precision
     return f"mentions {ligne['mention_1']} et {ligne['mention_2']} (double licence)"
+
+
+def sources_montrees(lignes: list[dict]) -> list[dict]:
+    """Toute ligne de la table `source`, d'où qu'elle vienne, passe par `jargon.libelle_source` (point 6 de la relecture
+    V3b). Construction du 19/11 refusée par T-JARGON : `table_sources` le faisait, mais les lignes posées par les modules
+    du graphe (graphe_fil_maths, graphe_annees_ouvertes, graphe_poursuites_onisep, graphe_metiers) gardaient « jeu
+    fr-esr-... » (insersup_salaires_2022, sise_diplomes_2024_25). Levier `jeu_dans_source` : libelle_source rend le texte
+    d'avant, T-JARGON refuse."""
+    return [{**s, "libelle": jargon.libelle_source(s.get("libelle"))} for s in lignes]
 
 
 class Constructeur:
@@ -361,8 +534,7 @@ class Constructeur:
 
     def _raison_page_absente(self, nom: str) -> str:
         e = self.manifeste_pages.get(nom)
-        return ("page publique non relevée" if e is None
-                else f"page publique en échec au relevé (statut {e.get('statut')})")
+        return (RAISON_PAGE_NON_LUE if e is None else f"{RAISON_PAGE_NON_LUE} (page indisponible lors de sa lecture)")
 
     # ── valeurs des pages publiques
     PAGE_PSUP = {  # champ -> clé lue par pages_publiques.lire_psup
@@ -379,7 +551,7 @@ class Constructeur:
     # témoin : 5 pages pleines sur 5 dans la cartographie 2026 (results/concordance/pages_vides.json).
     _EN_TETE_SESSION = re.compile(r"\d+\s+places en 20\d\d")
 
-    def page_postbac(self, id_: str, espace: str, cod: str) -> None:
+    def page_postbac(self, id_: str, espace: str, cod: str, f: dict | None = None) -> None:
         lu, releve_le = self.pages_psup.get(cod, (None, None))
         raison_absente = None if lu is not None else self._raison_page_absente(f"psup/{cod}.html")
         if not hasattr(self, "_neuves_catalogue"):
@@ -390,13 +562,15 @@ class Constructeur:
         neuve, non_publiee = id_ in self._neuves_catalogue, id_ in self._non_publiees_catalogue
         if self.sabotage == "page_neuve_non_relevee":
             neuve = False
+        anterieures = self.sessions_anterieures(f) if f and neuve and not non_publiee else []
         for nom, c in self.champs.items():
             officiel = par_espace(c["nom_officiel"]).get(espace, "")
             if not officiel.startswith(PREFIXE_PAGE) or nom.startswith("sante."):   # santé : sante_page (lot PASS/LAS)
                 continue
             if nom == "fiche_publique_annee_en_cours":
                 if lu is None:
-                    self.l.valeur.append(_v(id_, nom, "2026", statut="non_disponible", raison=raison_absente,
+                    self.l.valeur.append(_v(id_, nom, "2026", statut="non_disponible",
+                                            raison=raison_page_pour_champ(raison_absente, c["type_valeur"], self.sabotage),
                                             source_id="page_publique_parcoursup", identifiant=f"g_ta_cod={cod}"))
                 else:
                     self.l.valeur.append(_v(id_, nom, "2026", texte="présente" if self.presentes.get(cod) else "absente",
@@ -410,8 +584,17 @@ class Constructeur:
                             millesime=f"session {s}, page relevée le {releve_le[:10]}" if releve_le else f"session {s}",
                             identifiant=f"g_ta_cod={cod};libelle={c['libelle_page']}")
                 if v is None:
-                    raison = raison_page(raison_absente, s, neuve, non_publiee) or \
+                    raison = raison_page(raison_absente, s, neuve, non_publiee, anterieures) or \
                         "la page publique n'affiche pas ce chiffre pour cette formation"
+                    repli = (_num(chemin(f, REPLI_PAGE_PSUP[nom][0])) if lu is None and f and s == "2025"
+                             and nom in REPLI_PAGE_PSUP and raison == raison_absente
+                             and self.sabotage != "repli_open_data_ignore" else None)
+                    if repli is not None:
+                        self.l.valeur.append(_v(id_, nom, s, num=repli, unite=c["unite"], source_id="parcoursup_2025",
+                                                millesime=MILLESIME_REPLI_PSUP,
+                                                identifiant=f"cod_aff_form={cod};champ={REPLI_PAGE_PSUP[nom][1]}"))
+                        self.l.compte(f"repli_open_data_page_non_relevee:{nom}")
+                        continue
                     self.l.valeur.append(_v(id_, nom, s, statut="non_disponible", raison=raison, **base))
                     continue
                 if v.get("annee") is not None and str(v["annee"]) != s:
@@ -443,11 +626,24 @@ class Constructeur:
         ident = f"ifc={m['ifc']}"
         if contenu is None:
             raison = self._raison_page_absente(f"mm/{cle}.json")
-            for nom, c in self.champs.items():
-                if par_espace(c["nom_officiel"]).get("mm", "").startswith(PREFIXE_PAGE):
-                    self.l.valeur.append(_v(id_, nom, "2026" if nom in ("capacite_accueil", "fiche_publique_annee_en_cours") else "2025",
-                                            statut="non_disponible", raison=raison, source_id="page_publique_monmaster",
-                                            identifiant=ident))
+            if self.sabotage == "repli_open_data_ignore":
+                for nom, c in self.champs.items():
+                    if par_espace(c["nom_officiel"]).get("mm", "").startswith(PREFIXE_PAGE):
+                        self.l.valeur.append(_v(id_, nom, "2026" if nom in ("capacite_accueil", "fiche_publique_annee_en_cours") else "2025",
+                                                statut="non_disponible",
+                                                raison=raison_page_pour_champ(raison, c["type_valeur"], self.sabotage),
+                                                source_id="page_publique_monmaster",
+                                                identifiant=ident))
+                return
+            # M2, option A de Matteo (15675) : la règle du master absent (open data 2025, règle de la page), étendue au
+            # master dont la page n'a pas été relevée (7 687 masters de la base 0cf2d76283bc). Capacité dite campagne
+            # 2025, jamais 2026.
+            for nom in ("fiche_publique_annee_en_cours", "capacite_accueil"):
+                self.l.valeur.append(_v(id_, nom, "2026", statut="non_disponible",
+                                        raison=raison_page_pour_champ(raison, self.champs[nom]["type_valeur"], self.sabotage),
+                                        source_id="page_publique_monmaster", identifiant=ident))
+            self.l.compte("repli_open_data_page_mm_non_relevee")
+            self._master_depuis_open_data(id_, m, ident, self.MOTIF_MM_OPEN_DATA)
             return
         self.l.valeur.append(_v(id_, "fiche_publique_annee_en_cours", "2026", texte="présente" if present else "absente",
                                 source_id="page_publique_monmaster", millesime=f"relevé du {releve_le[:10]}",
@@ -474,7 +670,12 @@ class Constructeur:
         self.l.valeur.append(_v(id_, "capacite_accueil", "2026", statut="non_disponible", unite="places",
                                 raison="master absent de MonMaster 2026 : capacité de la campagne 2025 (open data) en 2025",
                                 source_id="page_publique_monmaster", identifiant=ident))
-        # Sans fiche 2026 : l'open data 2025, avec la règle de la page (contrat §4), présentée comme telle.
+        self._master_depuis_open_data(id_, m, ident, self.PAGE_MM_DEPUIS_OPEN_DATA)
+
+    MOTIF_MM_OPEN_DATA = "données ouvertes 2025 (campagne 2025 de MonMaster), calculées avec la règle de la page"
+
+    def _master_depuis_open_data(self, id_: str, m: dict, ident: str, motif: str) -> None:
+        """Sans fiche 2026 lue : l'open data 2025, avec la règle de la page (contrat §4), présentée comme telle."""
         n = (m.get("n_can_pp") or 0) + (m.get("n_can_pc") or 0)
         rang = m.get("rang_dernier_appele_pc") if m.get("rang_dernier_appele_pc") is not None else m.get("rang_dernier_appele_pp")
         calc = {"capacite_accueil": m.get("col"), "candidatures_campagne_precedente": n or None, "rang_dernier_appele": rang,
@@ -486,14 +687,16 @@ class Constructeur:
                                                        if m.get("n_clas_total") and m.get("n_prop_total") is not None else None)
         for nom, v in calc.items():
             c = self.champs[nom]
-            base = dict(unite=c["unite"], source_id="monmaster_2025", millesime=f"session 2025 ; {self.PAGE_MM_DEPUIS_OPEN_DATA}",
+            base = dict(unite=c["unite"], source_id="monmaster_2025", millesime=f"session 2025 ; {motif}",
                         identifiant=ident)
             if v is None:
                 hors_alt = nom.startswith(("taux_candidatures", "taux_propositions")) and m.get("alternance") != "1"
                 acces_alt = nom == "taux_acces" and m.get("alternance") == "1"
                 raison = ("taux propre aux masters en alternance" if hors_alt else
                           "taux d'accès non affiché pour un master en alternance (règle de la page)" if acces_alt else
-                          "master absent de MonMaster 2026 et open data 2025 incomplète")
+                          "master absent de MonMaster 2026 et open data 2025 incomplète"
+                          if motif == self.PAGE_MM_DEPUIS_OPEN_DATA else
+                          "données ouvertes 2025 incomplètes pour ce master")
                 self.l.valeur.append(_v(id_, nom, "2025", statut="non_disponible", raison=raison, **base))
             else:
                 self.l.valeur.append(_v(id_, nom, "2025", num=_num(v), **base))
@@ -685,7 +888,7 @@ class Constructeur:
         })
         self.lieu_postbac(f, id_, espace)
         self.admission(f, id_, espace, type_)
-        self.page_postbac(id_, espace, cod)
+        self.page_postbac(id_, espace, cod, f)
         self.enveloppe("cout", f.get("cout"), id_, espace, type_)
         if espace == "psup":
             self.alternance(f, id_)
@@ -725,6 +928,10 @@ class Constructeur:
             self.l.compte("lieux_sans_coordonnees")
         if self.sabotage == "geo" and id_ == "psup:7596" and lat is not None:
             lat += 1.0
+        if precision == "formation" and lieu_a_verifier(lat, lon, centre, dep_norm) \
+                and self.sabotage != "lieu_incoherent_ignore":
+            precision = PRECISION_A_VERIFIER
+            self.l.compte("lieux_point_loin_de_la_commune")
         self.l.lieu.append({
             "id": id_, "rang": 1, "libelle": f.get("etablissement"), "commune": commune, "code_insee": code_insee,
             "arrondissement": arr, "code_departement": dep_norm, "departement": f.get("departement"),
@@ -779,6 +986,8 @@ class Constructeur:
         neuve = id_ in self._neuves_catalogue
         non_publiee = id_ in self._non_publiees_catalogue
         hist = (f.get("admission") or {}).get("historique") or {}
+        anterieures = self.sessions_anterieures(f) if neuve and not non_publiee else []
+        debut = len(self.l.valeur)
         for nom, c in self.champs.items():
             if c["parent"] or c["type_valeur"] in ("groupe", "booleen") or not champ_s_applique(c, espace, type_):
                 continue
@@ -801,12 +1010,13 @@ class Constructeur:
                 if v is None:
                     # Formation absente du jeu de la session : aucune ligne source ne porte ce chiffre,
                     # donc pas d'identifiant (sinon il pointerait vers une ligne qui n'existe pas).
-                    raison = (f"formation absente du jeu Parcoursup {s} : chiffres non publiés par Parcoursup pour "
+                    raison = (f"formation absente des données Parcoursup {s} : chiffres non publiés par Parcoursup pour "
                               "cette formation" if neuve and non_publiee and s == "2025" else
-                              f"formation absente du jeu Parcoursup {s} : nouvelle au catalogue "
+                              raison_absente_presente_avant(s, anterieures) if anterieures and s == "2025" else
+                              f"formation absente des données Parcoursup {s} : nouvelle au catalogue "
                               f"{os.environ.get('ORIENTIA_CATALOGUE')}, les chiffres de sa première session ne sont pas "
                               "encore publiés" if neuve and s == "2025" else
-                              f"formation absente du jeu Parcoursup {s}" if not present
+                              f"formation absente des données Parcoursup {s}" if not present
                               else "la source ne publie pas cette valeur pour cette formation (champ vide)")
                     self.l.valeur.append(_v(id_, nom, s, unite=c["unite"], statut="non_disponible", raison=raison,
                                             source_id=source_s, millesime=f"session {s}",
@@ -817,6 +1027,16 @@ class Constructeur:
                     v = v + 1
                 self.l.valeur.append(_v(id_, nom, s, num=v, unite=c["unite"], source_id=source_s,
                                         millesime=f"session {s}", identifiant=ident))
+        if espace == "psup" and self.sabotage != "part_sur_zero":
+            parts_sans_denominateur(self.l.valeur[debut:])
+
+    def sessions_anterieures(self, f: dict) -> list[str]:
+        """Sessions avant 2025 où la formation a au moins un chiffre publié (historique du corpus). M13."""
+        if self.sabotage == "ancienne_dite_nouvelle":
+            return []
+        hist = (f.get("admission") or {}).get("historique") or {}
+        return sorted(s for s, h in hist.items() if s < "2025" and isinstance(h, dict)
+                      and any(_num(h.get(k)) is not None for k in self.CHEMINS_HISTORIQUE.values()))
 
     def _source_enveloppe(self, env: dict) -> str | None:
         src = env.get("source")
@@ -895,8 +1115,17 @@ class Constructeur:
             self.l.valeur.append(_v(id_, "alternance", SANS_SESSION, statut="non_disponible", raison=RAISON_ALTERNANCE_NEUVE,
                                     source_id=sid, millesime=env.get("millesime")))
             return
+        millesime = env.get("millesime")
+        du_catalogue = source_alternance_du_catalogue(
+            [f"psup_app:{x['cod_aff_form']}" for x in val.get("formations") or []], self._neuves_catalogue,
+            os.environ.get("ORIENTIA_CATALOGUE"), self.sabotage)
+        if du_catalogue:
+            sid, millesime = du_catalogue
+            s = SOURCES[sid]
+            self.l.sources_citees.setdefault(sid, {"id": sid, "libelle": s.producteur, "url": s.url, "licence": s.licence})
+            self.l.compte("alternance_oui_par_le_catalogue")
         self.l.valeur.append(_v(id_, "alternance", SANS_SESSION, num=1 if val.get("existe_en_apprentissage") else 0,
-                                unite="0/1", source_id=sid, millesime=env.get("millesime"),
+                                unite="0/1", source_id=sid, millesime=millesime,
                                 rattachement=env.get("rattachement")))
         for form in val.get("formations") or []:
             self.l.alternance_lien.append({
@@ -919,6 +1148,11 @@ class Constructeur:
             return
         val = env["valeur"]
         lignes = val.get("lignes") or []
+        if self.sabotage != "jumelles_gardees":
+            avant = len(lignes)
+            lignes = lignes_jumelles_retirees(lignes)
+            if len(lignes) < avant:
+                self.l.compte("insertion_lignes_jumelles_retirees", avant - len(lignes))
         self.l.valeur.append(_v(id_, "insertion", SANS_SESSION, num=len(lignes), unite="lignes",
                                 texte=val.get("dispositif"), **commun))
         for rang, lg in enumerate(lignes, 1):
@@ -975,7 +1209,8 @@ class Constructeur:
             raison = ("la fiche Parcoursup n'a pas de bloc « Accès santé »" if releve_le
                       else self._raison_page_absente(f"psup/{cod}.html"))
             for champ in ("sante.filieres_candidatables", "sante.lien_places_mmopk"):
-                self.l.valeur.append(_v(id_, champ, "2026", statut="non_disponible", raison=raison,
+                self.l.valeur.append(_v(id_, champ, "2026", statut="non_disponible",
+                                        raison=raison_page_pour_champ(raison, self.champs[champ]["type_valeur"], self.sabotage),
                                         source_id="page_publique_parcoursup", identifiant=ident))
             return
         mill = f"relevé du {releve_le[:10]}"
@@ -1044,7 +1279,7 @@ class Constructeur:
                 self.l.valeur.append(_v(id_, nom, "2025", num=brut, unite=c["unite"], source_id="monmaster_2025",
                                         millesime="session 2025", identifiant=f"{ident};champ={officiel}"))
             self.page_master(id_, m)
-            for groupe, raison in (("cout", "coût des masters non collecté (l'étape B-1 couvre le post-bac)"),
+            for groupe, raison in (("cout", "coût des masters non renseigné"),
                                    ("insertion", graphe_fil_maths.RAISON_MASTER_B1)):
                 self.l.valeur.append(_v(id_, groupe, SANS_SESSION, statut="non_disponible", raison=raison))
 
@@ -1077,6 +1312,28 @@ class Constructeur:
                                     "precision_geo": "non_disponible", "source_id": None})
         if not vus:
             self.l.compte("masters_sans_lieu")
+
+    @staticmethod
+    def remplir_departements(l: Lignes, sabotage: str | None) -> None:
+        """M20 de la relecture de la prod : un lieu MonMaster ou né d'un site d'université a son code de département
+        mais pas son nom (8 283 fiches de la base 0cf2d76283bc, en-tête « Paris (None) »). Le nom vient des lieux
+        Parcoursup de la même base, par la règle de `src.api.fiches.noms_departements` (le plus fréquent par code, à
+        égalité le premier dans l'ordre alphabétique). Appelée après toutes les étapes qui posent des lieux. Un code
+        qu'aucun lieu ne nomme reste vide, compté."""
+        freq: dict[str, Counter] = defaultdict(Counter)
+        for li in l.lieu:
+            if li.get("code_departement") and li.get("departement"):
+                freq[li["code_departement"]][li["departement"]] += 1
+        noms = {code: max(sorted(f), key=f.get) for code, f in freq.items()}
+        for li in l.lieu:
+            if li.get("departement") or not li.get("code_departement"):
+                continue
+            nom = noms.get(li["code_departement"]) if sabotage != "departement_vide" else None
+            if nom:
+                li["departement"] = nom
+                l.compte("lieux_departement_nomme_par_son_code")
+            else:
+                l.compte("lieux_departement_sans_nom")
 
     def _commune_par_nom(self, nom: str, dep: str | None):
         """Lieu MonMaster qui ne tombe pas du premier coup sur une commune (mesure du 23/09/2026 : 29 lieux).
@@ -1126,22 +1383,22 @@ class Constructeur:
                 continue
             if sid in self.verrou:
                 v = self.verrou[sid]
-                lignes.append({"source_id": sid, "libelle": v["producteur"], "url": v["url"], "licence": v["licence"],
+                lignes.append({"source_id": sid, "libelle": jargon.libelle_source(v["producteur"]), "url": v["url"], "licence": v["licence"],
                                "collecte": v["telecharge_le"], "sha256": v["sha256"], "lignes": v.get("lignes")})
             elif sid in SOURCES_PAGES:
                 libelle, url = SOURCES_PAGES[sid]
                 dates = sorted(e["releve_le"] for n, e in self.manifeste_pages.items()
                                if e.get("sha256") and n.startswith("psup/" if sid.endswith("parcoursup") else "mm/"))
-                lignes.append({"source_id": sid, "libelle": libelle, "url": url, "licence": "etalab-2.0 (mention du site)",
+                lignes.append({"source_id": sid, "libelle": jargon.libelle_source(libelle), "url": url, "licence": "etalab-2.0 (mention du site)",
                                "collecte": f"{dates[0]} / {dates[-1]}" if dates else None,
                                "sha256": self.releve_pages.get("empreinte_cache"), "lignes": len(dates)})
             elif sid in SOURCES_LUES:
                 s = SOURCES_LUES[sid]
-                lignes.append({"source_id": sid, "libelle": s.libelle, "url": s.url, "licence": s.licence,
+                lignes.append({"source_id": sid, "libelle": jargon.libelle_source(s.libelle), "url": s.url, "licence": s.licence,
                                "collecte": s.lue_le, "sha256": None, "lignes": None})
             else:
                 s = self.l.sources_citees.get(sid) or {}
-                lignes.append({"source_id": sid, "libelle": s.get("libelle") or sid, "url": s.get("url"),
+                lignes.append({"source_id": sid, "libelle": jargon.libelle_source(s.get("libelle") or sid), "url": s.get("url"),
                                "licence": s.get("licence"), "collecte": None, "sha256": None, "lignes": None})
         return lignes
 
@@ -1389,11 +1646,10 @@ def main(argv: list[str] | None = None) -> int:
     c = Constructeur(corpus, sabotage=sabotage, inclusion=Inclusion.charger(args.inclusion))
     lignes = c.construire()
     refs = graphe_debouches.References.charger()
-    sources = graphe_debouches.colonnes_source(c.table_sources() + [graphe_fil_maths.source_annexe(),
-                                                                     graphe_fil_maths.source_salaires_2022(c.verrou),
-                                                                     graphe_annees_ouvertes.source_ligne(c.verrou),
-                                                                     graphe_poursuites_onisep.source_ligne(c.verrou)]
-                                               + graphe_metiers.sources_table(), refs)
+    sources = graphe_debouches.colonnes_source(sources_montrees(c.table_sources() + [
+        graphe_fil_maths.source_annexe(), graphe_fil_maths.source_salaires_2022(c.verrou),
+        graphe_annees_ouvertes.source_ligne(c.verrou), graphe_poursuites_onisep.source_ligne(c.verrou)]
+        + graphe_metiers.sources_table()), refs)
     constructeur_graphe = graphe_debouches.ConstructeurGraphe(
         lignes.formation, lignes.valeur, lignes.insertion_ligne, corpus,
         lire_csv(chemin_verifie("insersup")), lire_csv(chemin_verifie("inserjeunes_bts")), refs,
@@ -1442,6 +1698,22 @@ def main(argv: list[str] | None = None) -> int:
                                                 c.affichage_sise, c.inclusion, annees.servies, lignes.valeur,
                                                 lire_csv(chemin_verifie("insersup")))
     fiches_sise.construire()
+    # V3b couche 1 (ordre 2026-11-16-1340, docs/catalogue/v3b/PLAN-construction-couche1.md, C2) : enrichissement des
+    # fiches Parcoursup des écoles, fiches neuves `univ:e…`, fiches des concours, depuis les seules tables relues de
+    # data/reference/v3b_*. AVANT remplir_departements (M20), qui nomme aussi le département de leurs lieux ; la règle
+    # M16 est passée par le module à ses lieux neufs (elle ne vit qu'à la création des lieux Parcoursup).
+    ecoles = ecoles_v3b.EcolesV3b(lignes.formation, lignes.lieu, lignes.valeur, g=constructeur_graphe.g,
+                                  communes=lignes.commune, centres=c.centres)
+    ecoles.construire()
+    # Refus du 18/11 (T-PRINCIPAL, T-ECO-AFFICHAGE) : les fiches neuves sont rangées par le même mécanisme que les autres
+    # (Rangement.ranger, regles_par_type.csv, règles V3B-NSF-*), après le rangement de tout le reste.
+    rangement.ranger(ecoles.nouvelles)
+    for ch in ecoles_v3b.CHAMPS if ecoles.sabotage != "construction_a_blanc" else ():
+        if ch["champ"] in c.champs:
+            raise ValueError(f"V3b : champ {ch['champ']} déjà déclaré dans {TABLE_CHAMPS.name}")
+        c.champs[ch["champ"]] = ch
+    # M20 (relecture de la prod) : après toutes les étapes qui posent un lieu.
+    Constructeur.remplir_departements(lignes, sabotage)
     # Vague 2 : poursuites d'études nationales de l'Onisep, après les licences pro nées de SISE (arrivées dn:lp).
     onisep_brut = graphe_poursuites_onisep.lire_poursuites(chemin_verifie(graphe_poursuites_onisep.SOURCE))
     poursuites = graphe_poursuites_onisep.PoursuitesOnisep(constructeur_graphe, lignes.formation, onisep_brut)
@@ -1451,6 +1723,7 @@ def main(argv: list[str] | None = None) -> int:
     metiers.licences_pro()
     metiers.vague_metiers()
     sources += site.sources(refs.sources[sites_universite.FAMILLE])
+    sources += [] if ecoles.sabotage == "construction_a_blanc" else [dict(s) for s in ecoles_v3b.SOURCES]
     graphe["noeud"] = list(constructeur_graphe.g.noeud.values())
     graphe["identifiant"] = list(constructeur_graphe.g.identifiant.values())
     graphe["fait"] = list(constructeur_graphe.g.fait.values())
@@ -1477,6 +1750,7 @@ def main(argv: list[str] | None = None) -> int:
         "bruts_metiers": {k: c.verrou[k]["sha256"] for k in (graphe_metiers.SOURCE_FICHES, graphe_metiers.SOURCE_ROME,
                                                              graphe_metiers.SOURCE_RNCP)},
         "site_dauphine": {p.relative_to(RACINE).as_posix(): sha256_fichier(p) for p in sites_universite.entrees()},
+        "ecoles_v3b": {p.relative_to(RACINE).as_posix(): sha256_fichier(p) for p in controles_v3b.entrees()},
         "pages_publiques": {"manifeste": str(MANIFESTE_PAGES.relative_to(RACINE)),
                             "sha256": sha256_fichier(MANIFESTE_PAGES),
                             "empreinte_cache": c.releve_pages.get("empreinte_cache")},
@@ -1484,7 +1758,8 @@ def main(argv: list[str] | None = None) -> int:
     meta = {"commande": "python -m src.collect.base_etape_c", "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
             "sabotage": sabotage, "entrees": entrees, "comptes_construction": dict(sorted(lignes.comptes.items())),
             "exclusions": c.inclusion.exclusions_postbac, "fil_maths": fil.meta(),
-            "metiers": metiers.meta(), "insertion_nationale": nationale.meta(), "annees_ouvertes": annees.meta(), "fiches_sise": fiches_sise.meta(), "poursuites_onisep": poursuites.meta(), "site_dauphine": site.meta()}
+            "metiers": metiers.meta(), "insertion_nationale": nationale.meta(), "annees_ouvertes": annees.meta(), "fiches_sise": fiches_sise.meta(), "poursuites_onisep": poursuites.meta(), "site_dauphine": site.meta(),
+            "ecoles_v3b": ecoles.bilan()}
     # Ce que les contrôles lisent de la construction elle-même (et non du fichier) : écrit dans le fichier, relu puis
     # retiré par controler_et_promouvoir, dans ce processus comme dans un autre.
     meta[CLE_ETAT] = {"fautes_lot": {k: v[:5] for k, v in c.fautes_lot.items() if v},   # lot PASS/LAS : B31, bloc santé
@@ -1510,6 +1785,38 @@ CLE_ETAT = "etat_construction"
 def leviers_sabotage() -> dict[str, str]:
     """Les variables ORIENTIA_SABOTAGE_* vues par ce processus : la construction et ses contrôles doivent voir les mêmes."""
     return {k: v for k, v in sorted(os.environ.items()) if k.startswith("ORIENTIA_SABOTAGE_") and v}
+
+
+def controles_globaux(con: sqlite3.Connection, refs, onisep_brut, sabotage: str | None = None,
+                      sabotage_socle: str | None = None) -> tuple[dict, list]:
+    """Les contrôles bloquants qui lisent la base écrite (hors fautes vues à la construction), leviers de la base
+    appliqués d'abord. Sortie de `controler_et_promouvoir` le 18/11 (refus de la base V3b par T-PRINCIPAL, T-UNIV-CLE,
+    T-ECO-PERIMETRE et T-ECO-AFFICHAGE, que les tests de la couche 1 ne jouaient pas) : la construction et
+    `tests/test_v3b_controles_globaux.py` appellent la même liste."""
+    if sabotage_socle:
+        graphe_debouches.saboter(con, sabotage_socle)
+    if sabotage in controles_eco.SABOTAGES:
+        controles_eco.saboter(con, sabotage)
+    if sabotage in controles_domaine.SABOTAGES:
+        controles_domaine.saboter(con, sabotage)
+    if sabotage in controles_v3b.SABOTAGES_CONTROLE:
+        controles_v3b.saboter(con, sabotage)
+    if sabotage == "jargon_affiche":
+        jargon.saboter(con)
+    if sabotage == "cause_affirmee":
+        jargon.saboter_cause(con)
+    fautes, alarmes = graphe_debouches.controler(con, refs)
+    fautes.update(controles_domaine.controler_tous(con))   # un lot par ligne de controles_lots.csv (L0), dont l'éco
+    fautes.update({k: v[:5] for k, v in sites_universite.controler(con).items()})   # lot Dauphine
+    fautes.update({k: v[:5] for k, v in controles_v3b.controler(con).items()})      # V3b couche 1
+    fautes.update(graphe_annees_ouvertes.controler(con))                              # vague 2, années ouvertes
+    fautes.update(graphe_fiches_sise.controler(con))                                  # vague 2, fiches neuves
+    fautes.update(graphe_poursuites_onisep.controler(con, onisep_brut))              # vague 2, poursuites Onisep
+    fautes.update(session_catalogue.controler_raisons(con))                           # B445, raison des chiffres absents
+    fautes.update(jargon.controler(con))                                              # M19, aucun mot de la collecte
+    if not refs.derive:
+        fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]
+    return fautes, alarmes
 
 
 def controler_et_promouvoir(provisoire: Path, base: Path, manifeste: Path, sabotage: str | None, sortie: Path,
@@ -1538,23 +1845,9 @@ def controler_et_promouvoir(provisoire: Path, base: Path, manifeste: Path, sabot
             n = graphe_debouches.ecrire_reference_derive(con, graphe_debouches.REFERENCES / "derive_reference.csv")
             print(f"référence de dérive figée : {n} faits")
             refs = graphe_debouches.References.charger()
-        if sabotage_socle:
-            graphe_debouches.saboter(con, sabotage_socle)
-        if sabotage in controles_eco.SABOTAGES:
-            controles_eco.saboter(con, sabotage)
-        if sabotage in controles_domaine.SABOTAGES:
-            controles_domaine.saboter(con, sabotage)
-        fautes, alarmes = graphe_debouches.controler(con, refs)
-        fautes.update(controles_domaine.controler_tous(con))   # un lot par ligne de controles_lots.csv (L0), dont l'éco
+        fautes, alarmes = controles_globaux(con, refs, onisep_brut, sabotage, sabotage_socle)
         fautes.update(etat["fautes_lot"])                       # lot PASS/LAS : B31, bloc santé, vus à la construction
-        fautes.update({k: v[:5] for k, v in sites_universite.controler(con).items()})   # lot Dauphine
-        fautes.update(graphe_annees_ouvertes.controler(con))                              # vague 2, années ouvertes
-        fautes.update(graphe_fiches_sise.controler(con))                                  # vague 2, fiches neuves
-        fautes.update(graphe_poursuites_onisep.controler(con, onisep_brut))              # vague 2, poursuites Onisep
-        fautes.update(session_catalogue.controler_raisons(con))                           # B445, raison des chiffres absents
         alarmes = etat["alarmes"] + alarmes
-        if not refs.derive:
-            fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]
         meta["controles_socle"] = {"fautes": {k: [list(map(str, x)) for x in v] for k, v in fautes.items()},
                                    "alarmes": alarmes}
         con.execute("INSERT OR REPLACE INTO meta VALUES ('controles_socle', ?)",

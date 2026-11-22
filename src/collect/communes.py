@@ -65,8 +65,17 @@ def nettoyer_libelle(ville: str) -> str:
     return _CEDEX.sub("", re.sub(r"\s+", " ", ville or "").strip())
 
 
+_DEP_TROIS_CARACTERES = re.compile(r"0(\d\d|2[AB])")
+
+
 def _code_departement(dep: str | None) -> str:
     d = (dep or "").strip()
+    # Le jeu Parcoursup apprentissage écrit la métropole et la Corse sur trois caractères (« 078 », « 02A ») :
+    # 11 300 lignes sur 11 536 (mesure du 18/11/2026, data/raw/parcoursup_apprentissage_2025.csv) ; le jeu principal
+    # jamais (0 sur 14 252). Sans ce retrait, aucune de ces lignes n'était rattachée à sa commune (R2 de la
+    # contre-relecture, PR B de l'ordre 2026-11-17-2011). Même règle que base_c.normaliser_departement.
+    if _DEP_TROIS_CARACTERES.fullmatch(d):
+        return d[1:]
     # Le jeu Parcoursup écrit « 1 » pour l'Ain ; le COG écrit « 01 ».
     return d.zfill(2) if d.isdigit() and len(d) < 2 else d
 

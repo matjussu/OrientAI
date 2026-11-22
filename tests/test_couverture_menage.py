@@ -193,7 +193,7 @@ def _valeurs_type(x) -> dict[str, int]:
 
 def test_c5_lister_valeurs_type_v2i(v2i):
     v = _valeurs_type(v2i)
-    assert set(v) == set(get_args(o.TypeFormationCs)) and v["cs"] == 619      # Base P2 (7bcdbbe0b031, 29/10, B246) : CS du lot L4 en plus ; Train 1 (catalogue 2026, base ed20697b9429, mesuré le 17/11 contre la base v2t, écart nommé par session_catalogue_2026.ids.json) : 568 -> 619 (54 sorties, 105 neuves)
+    assert set(v) == set(get_args(o.TypeFormationCs)) and v["cs"] == 1061     # M6c (Matteo 15720, 18/11, mesuré sur 0cf2d76283bc) : 619 -> 1 061, les CS entrent aussi par leur intitulé Parcoursup. Base P2 (7bcdbbe0b031, 29/10, B246) : CS du lot L4 en plus ; Train 1 (catalogue 2026, base ed20697b9429, mesuré le 17/11 contre la base v2t, écart nommé par session_catalogue_2026.ids.json) : 568 -> 619 (54 sorties, 105 neuves)
 
 
 def test_c5_lister_valeurs_type_v2h(v2h):
@@ -216,7 +216,9 @@ def test_c5_levier_types_figes(v2i, levier):
     # fiches sorties du catalogue 2026 + 340 neuves + 1 088 licences professionnelles nées de SISE (espace univ, type
     # stocké « autre », rendues sous le type calculé licence_pro hors levier) ; masters 8 185 -> 8 366 = + 181 M2 nés de
     # SISE (espace univ, inscrits_m2, DERIVE-reference-2026-11-17.md), aucun master perdu.
-    assert v["autre"] == 2779 and v["master"] == 8366
+    # Train V3b (base finale 6c6761484548, 19/11) : « autre » 2 779 -> 2 933 = + 154 fiches neuves d'école (univ:e…, type
+    # stocké « autre ») ; masters inchangés.
+    assert v["autre"] == 2933 and v["master"] == 8366
 
 
 # ── C6 (T2) : chaque fiche d'un diplôme relié est atteignable par un type filtrable ───────
@@ -239,9 +241,10 @@ def test_c6_fiches_reliees_atteignables():
 
 
 def test_c6_temoin_sans_type_calcule():
+    # M6c (Matteo 15720, base de contrôle du 18/11) : 1 088 licences pro + 791 CS reliés (619 + 172 de M6c) + 195 DCG = 2 074.
     # Base du train 1 (17/11, feat/train-1, base refusée par le seul T-DERIVE) : 1 088 licences pro + 619 CS + 195 DCG.
     # Avant : 768 sur la base P2 (7bcdbbe0b031, 29/10, B246) : 568 CS + 200 DCG (282 sur L3 : 82 + 200).
-    assert len(_hors_filtre({}) - EXCEPTIONS_TYPE_RELIE) == 1902
+    assert len(_hors_filtre({}) - EXCEPTIONS_TYPE_RELIE) == 2074
 
 
 # ── C9 (T3) : refus générique de metiers avec les diplômes proches ────────────────────────

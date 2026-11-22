@@ -133,18 +133,21 @@ def _ligne(texte: str, debut: str) -> str:
 
 
 def _temoin_m7(o) -> bool:
-    """ESDES (psup:31184, coût non disponible) et un apprentissage gratuit (psup_app:23708) face à l'EMLV à 8 500 euros
-    (psup:50683) : « sans objet » se lisait « pas de frais »."""
-    t = o.executer("comparer", {"ids": ["psup:31184", "psup:50683", "psup_app:23708"]}).texte
+    """Un coût non disponible (psup:14770, éklore-ed Pau) et un apprentissage gratuit (psup_app:23708) face à SKEMA Lille à
+    11 000 euros par an (psup:31191) : « sans objet » se lisait « pas de frais ». Fiches hors de la couche 1 V3b (fusion
+    du 19/11) : ESDES (psup:31184) et EMLV (psup:50683), témoins d'origine, sont devenues des fiches d'école dont le prix
+    remplace le coût Onisep (R1, Jarvis 18/11), et le témoin rendait faux sans levier."""
+    t = o.executer("comparer", {"ids": ["psup:14770", "psup:31191", "psup_app:23708"]}).texte
     an = _ligne(t, "- Frais de scolarité par an")
-    return ("[psup:31184] non disponible (aucune formation Onisep" in an and "gratuite pour l'apprenti" in an
+    return ("[psup:14770] non disponible (aucune formation Onisep" in an and "gratuite pour l'apprenti" in an
             and "sans objet" not in an)
 
 
 def test_m7_comparer_rend_l_etat_du_cout(o, sabote):
     assert _temoin_m7(o)
     t = o.executer("comparer", {"ids": ["psup:23234", "psup:50683"]}).texte    # IFSI : fourchette, pas de coût du cycle
-    assert "de 1400 euros jusqu'à 4200 euros" in _ligne(t, "- Frais de scolarité du cycle")
+    # Base de contrôle de la PR B (18/11, 614aab176ff7) : M5, un coût sans période n'est plus dit « du cycle » ; la fourchette reste citée, sur sa ligne.
+    assert "de 1400 euros jusqu'à 4200 euros" in _ligne(t, "- Frais de scolarité selon l'Onisep, période non précisée")
 
 
 def test_m7_levier_rend_sans_objet_et_rougit(o, sabote):
@@ -204,7 +207,9 @@ def _temoin_r4(o) -> bool:
     return ("- Coût : [psup_app:24981] la fiche publie : gratuit pour l'apprenti oui" in efts
             and "[psup:31214] la fiche publie : frais de scolarité de 0 à 14900 euros selon l'Onisep" in iep
             and "[psup_app:36546] pas publié sous cette forme ; sa fiche publie : candidats (vœux) 522 candidats" in deust
-            and "[psup:25011] 20747 euros (2026, S6), texte de la source : « 20747 euros en 2026 (pris en charge" in es
+            # M5 (PR B) : le montant sous condition n'est plus un chiffre du champ coût, il est cité avec sa condition.
+            and "[psup:25011] la fiche publie : montant soumis à une condition, voir le texte de la source oui (S6) ; "
+                "texte de la source : « 20747 euros en 2026 (pris en charge" in es
             and not univ.rstrip().endswith("Sources :"))
 
 
@@ -253,7 +258,9 @@ def _temoin_r2(o) -> bool:
     à Poissy (rattachement par commune perdu à la construction, PR B) ; « ni dans sa commune » était faux. psup:9555 :
     « pas dans cet établissement » redisait une absence comme un non. psup:52020, valeur non disponible : l'ancienne
     définition restait servie. « (liste dans le détail) » était écrit dans le détail même."""
-    poissy, infn, neuve = _alternance(o, "psup:10032"), _alternance(o, "psup:9555"), _alternance(o, "psup:52020")
+    # Base de contrôle de la PR B : R2 a rendu à Poissy (psup:10032) son rattachement par commune ; le témoin d'une
+    # alternance à 0 sans aucun lien devient psup:10028 (mesuré le 18/11 sur 614aab176ff7).
+    poissy, infn, neuve = _alternance(o, "psup:10028"), _alternance(o, "psup:9555"), _alternance(o, "psup:52020")
     return ("ni dans sa commune" not in poissy and "pas la preuve qu'elle n'existe pas en alternance" in poissy
             and "pas dans cet établissement" not in infn and "ne prouve pas qu'il n'en propose pas" in infn
             and "(liste plus bas)" in infn and "liste dans le détail" not in infn + poissy + neuve
@@ -267,7 +274,13 @@ def test_r2_alternance_une_definition_et_rien_d_affirme_au_dela_de_la_donnee(o, 
 def test_r2_levier_rend_les_phrases_de_la_pr_a_et_rougit(o, sabote):
     sabote("alternance_phrase_pr_a")
     assert not _temoin_r2(o)
-    assert "ni dans cet établissement ni dans sa commune" in _alternance(o, "psup:10032")
+    assert "ni dans cet établissement ni dans sa commune" in _alternance(o, "psup:10028")
+
+
+def test_r2_base_poissy_retrouve_ses_apprentissages(o):
+    """R2 (PR B) : le département sur trois caractères du jeu apprentissage est résolu ; psup:10032 (Poissy) est rattaché
+    aux BTS en apprentissage de sa commune (3 762 liens par commune de plus sur la base de contrôle du 18/11)."""
+    assert "existe en apprentissage dans d'autres établissements de la commune" in _alternance(o, "psup:10032")
 
 
 # ── M6b, M6e, M6g : ce que la ligne de liste et l'en-tête de comparer disent ─────────────────────────────────────────
@@ -328,8 +341,12 @@ def test_m20_pas_de_none_dans_l_en_tete(o, sabote):
     """8 283 fiches (masters, site d'université) n'ont pas de département : « Paris (None) »."""
     t = o.executer("lire_fiche", {"id": "mm:0900820SV72L"}).texte
     assert "(None)" not in t and "| Paris" in t
+    # Base de contrôle de la PR B : M20 remplit le département de mm:0900820SV72L ; le levier se voit sur un des 31 lieux
+    # restés sans nom de département (code qu'aucun lieu ne nomme), mm:1301043C2B68.
+    t = o.executer("lire_fiche", {"id": "mm:1301043C2B68"}).texte
+    assert "(None)" not in t
     sabote("departement_none")
-    assert "Paris (None)" in o.executer("lire_fiche", {"id": "mm:0900820SV72L"}).texte
+    assert "(None)" in o.executer("lire_fiche", {"id": "mm:1301043C2B68"}).texte
 
 
 def test_m6d_le_type_titre_pro_ne_dit_plus_titres_professionnels():
@@ -363,11 +380,15 @@ def _temoin_m10(o) -> bool:
     """a : psup:26163 (école d'art privée) recevait « le DNSEP confère le grade de master » ; f : un EJE (psup:23430)
     recevait la durée de l'éducateur spécialisé ; e : une LAS (psup:26861) recevait « ne se redouble pas en PASS » ;
     d : une BCPST (psup:10045) recevait les classes étoilées MP*, MPI*, PSI*."""
+    # a : la chaîne des écoles d'art (DN MADE, DNA, DNSEP) n'est pas attachée à psup:26163. Avant la fusion du 19/11, le
+    # témoin cherchait « grade de master » ; la fiche est devenue une école V3b dont le diplôme visé (RNCP39543) confère
+    # réellement ce grade, sourcé : le témoin vise désormais la chaîne elle-même (« DNSEP », absent sans levier, présent
+    # sous chaines_hors_cible, mesure du 19/11).
     art = o.executer("lire_fiche", {"id": "psup:26163"}).texte + o.executer("suites", {"id": "psup:26163"}).texte
     eje = o.executer("suites", {"id": "psup:23430"}).texte
     las = next(l for l in o.executer("suites", {"id": "psup:26861"}).texte.splitlines() if l.startswith("6."))
     bcpst = o.executer("suites", {"id": "psup:10045"}).texte
-    return ("grade de master" not in art and "Éducateur spécialisé : six semestres" not in eje
+    return ("DNSEP" not in art and "Éducateur spécialisé : six semestres" not in eje
             and "après une LAS validée" in las and "ne se redouble pas en PASS" not in las
             and "MP*" not in bcpst and "relue dans ma base" not in bcpst)
 
@@ -443,7 +464,7 @@ def _temoin_m17(o) -> bool:
     suites = o.executer("suites", {"id": "psup:50641"}).texte          # PASS ou LAS neuve, page non relevée
     fiche = o.executer("lire_fiche", {"id": "psup:50641"}).texte
     note = o.executer("trouver_formation", {"texte": "PASS à Lille"}).texte.splitlines()[0]
-    return ("non indiqué sur la fiche" not in suites + fiche and "page Parcoursup de cette formation non relevée" in fiche
+    return ("non indiqué sur la fiche" not in suites + fiche and "page Parcoursup de cette formation pas encore reprise ici" in fiche
             and "dans des conditions fixées par arrêté" in suites and "sauf la kinésithérapie" not in suites
             and "rentrée 2027" in note and "licence portail santé" in note)
 
@@ -476,8 +497,9 @@ def test_m18_levier_rougit(o, sabote):
 
 # ── M19, part moteur ──────────────────────────────────────────────────────────────────────────────────────────────────
 def _temoin_m19(o) -> bool:
-    """psup:31184 : coût non disponible, rendu en détail, absent du compte « autres chiffres » ; psup:25819 : « (autre) »."""
-    t = o.executer("lire_fiche", {"id": "psup:31184"}).texte
+    """psup:14770 : coût non disponible, rendu en détail, absent du compte « autres chiffres » ; psup:25819 : « (autre) ».
+    Avant la fusion du 19/11 : psup:31184 (ESDES), devenue une fiche d'école V3b dont le coût Onisep sort du rendu (R1)."""
+    t = o.executer("lire_fiche", {"id": "psup:14770"}).texte
     autres = next(l for l in t.splitlines() if "autres chiffres sur cette fiche" in l)
     b326 = o.executer("suites", {"id": "psup:25819"}).texte
     return "Coût" in autres and "(autre)" not in b326
@@ -485,11 +507,11 @@ def _temoin_m19(o) -> bool:
 
 def test_m19_compte_et_type_brut(o, sabote):
     assert _temoin_m19(o)
-    detail = o.executer("lire_fiche", {"id": "psup:31184", "detail": True}).texte
+    detail = o.executer("lire_fiche", {"id": "psup:14770", "detail": True}).texte
     n_detail = sum(1 for l in detail.splitlines() if l.startswith("- ") and " : " in l and not l.startswith(
         ("- Existe en apprentissage", "- Insertion (", "- Poursuites", "- Diplôme :")))
     import re
-    t = o.executer("lire_fiche", {"id": "psup:31184"}).texte
+    t = o.executer("lire_fiche", {"id": "psup:14770"}).texte
     n_essentiel = sum(1 for l in t.splitlines() if l.startswith("- ") and "autres chiffres" not in l
                       and not l.startswith(("- Insertion (", "- Poursuites", "- Diplôme :")))
     n_autres = int(re.search(r"- (\d+) autres chiffres", t).group(1))
@@ -513,7 +535,7 @@ def _temoin_r5(o) -> bool:
     montres = [l for l in t.splitlines() if l.startswith("- [")]
     lille = o.executer("chercher_formations", {"types": ["licence"], "communes": ["59350"]}).texte
     return (len(montres) == 10 and all(l.endswith("| Paris (score 1.0)") for l in montres)
-            and "de 178 € [psup:15007] à 6850 € [psup:39089] (114 renseignées)" in lille)
+            and "de 178 € [psup:15007] à 6850 € [psup:39089] (114 renseignées" in lille)   # suite : privées hors compte (19/11)
 
 
 def test_r5_recherches_commune_du_texte_et_cout_annuel(o, sabote):
@@ -559,7 +581,8 @@ def _temoin_r7(o) -> bool:
 
 def test_r7_dauphine_et_prepa_d1(o, sabote):
     assert _temoin_r7(o)
-    assert "banques BCE et Ecricome" in o.executer("suites", {"id": "psup:35996"}).texte    # ECT : gardée
+    # lot A (21/11) : une ECT reçoit la chaîne de commerce (places BCE et Ecricome Prépa), plus la phrase hors lot
+    assert "Places offertes en 2026 aux candidats de prépa par BCE" in o.executer("suites", {"id": "psup:35996"}).texte
 
 
 def test_r7_leviers_rougissent(o, sabote):
@@ -629,3 +652,30 @@ def test_r5_type_nomme_avant_la_ville(o, sabote):
 def test_r5_type_nomme_levier_rougit(o, sabote):
     sabote("type_du_texte_apres_commune")
     assert not _temoin_type_avant_ville(o)
+
+
+# ── M6c (Matteo 15720) : les certificats de spécialisation entrent dans « cs » par leur intitulé Parcoursup ──────────
+# Mesure du 18/11 sur la base du train 1 (0cf2d76283bc) : 1 061 fiches « Certificat de Spécialisation ... », 619 dans le
+# type par leur lien au diplôme, 442 dehors ; Albi : 4 fiches, 0 rendue (M6.md, sonde du relecteur).
+def test_m6c_cs_d_albi(o, sabote, levier=None):
+    sabote(levier)
+    r = o.executer("chercher_formations", {"types": ["cs"], "communes": ["81004"]})
+    assert "4 formation(s) trouvée(s)" in r.texte and len(r.ids) == 4
+
+
+def test_m6c_falsification(o, sabote):
+    with pytest.raises(AssertionError):
+        test_m6c_cs_d_albi(o, sabote, levier="cs_par_lien_seul")
+
+
+def test_m6c_les_442_entrent_aucun_non_cs():
+    from src.v2.outils import CS_PAR_INTITULE
+    from src.base_c.outils import TYPES_CALCULES
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        dans = {i for (i,) in con.execute(
+            f"SELECT f.id FROM formation f WHERE {TYPES_CALCULES['cs']} OR {CS_PAR_INTITULE['cs']}")}
+        cs = {i for (i,) in con.execute("SELECT id FROM formation WHERE intitule LIKE 'Certificat de Spécialisation%'")}
+        lies = {i for (i,) in con.execute(f"SELECT f.id FROM formation f WHERE {TYPES_CALCULES['cs']}")}
+    # Tous les CS, rien d'autre : 1 061 sur les deux bases ; entrés par l'intitulé seul : 442 sur 0cf2d76283bc, 270 sur la
+    # base de contrôle de la PR B (172 reliés par M6c).
+    assert dans == cs and len(cs) == 1061 and len(cs - lies) in (442, 270)

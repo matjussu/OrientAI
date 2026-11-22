@@ -1,0 +1,138 @@
+{
+ "entree": {
+  "fichier": "insersup_vises_2026-11-18.json",
+  "sha256_12": "a235658ca5b0",
+  "lignes": 2864
+ },
+ "couples_etablissement_diplome_avec_sortants_12": 700,
+ "non_publiables": {
+  "taux non publié (effectif sous 20, même cumulé)": 361
+ },
+ "publiables": 339,
+ "avec_salaire_median_12": 7,
+ "taux_non_salarie_publie": "339 / 339 (100 %)",
+ "taux_non_salarie_lignes_promo_2023_et_apres": {
+  "nd": 529,
+  "0.0": 519,
+  "positif": 28
+ },
+ "taux_non_salarie_lignes_promo_avant_2023": {
+  "nd": 940,
+  "positif": 528,
+  "0.0": 320
+ },
+ "salaire_median_12_publie (couples, toutes promotions)": 145,
+ "salaire_median_12_promotion_la_plus_recente": {
+  "2022": 135,
+  "2020": 7,
+  "2021": 3
+ },
+ "part_poursuite": {
+  "n": 339,
+  "min": 0.0,
+  "q1": 7.8,
+  "mediane": 15.4,
+  "q3": 50.8,
+  "max": 96.5
+ },
+ "part_autre_situation": {
+  "n": 339,
+  "min": 0.0,
+  "q1": 19.9,
+  "mediane": 31.9,
+  "q3": 45.0,
+  "max": 84.0
+ },
+ "taux_affiche_moins_part_emploi (points)": {
+  "n": 339,
+  "min": -0.04999999999999716,
+  "q1": 3.9,
+  "mediane": 8.6,
+  "q3": 19.3,
+  "max": 52.3
+ },
+ "poursuite_au_moins_50": "87 / 339 (26 %)",
+ "autre_situation_au_moins_30": "183 / 339 (54 %)",
+ "autre_situation_au_moins_50": "62 / 339 (18 %)",
+ "par_type": {
+  "Diplôme visé niveau bac + 3": {
+   "n": 45,
+   "part_poursuite_mediane": 63.0,
+   "part_autre_mediane": 19.1
+  },
+  "Diplôme visé niveau bac + 3 ou bac + 4 grade licence": {
+   "n": 71,
+   "part_poursuite_mediane": 60.9,
+   "part_autre_mediane": 18.6
+  },
+  "Diplôme visé niveau bac + 4": {
+   "n": 6,
+   "part_poursuite_mediane": 61.6,
+   "part_autre_mediane": 25.950000000000003
+  },
+  "Diplôme visé niveau bac + 5": {
+   "n": 20,
+   "part_poursuite_mediane": 9.6,
+   "part_autre_mediane": 44.35
+  },
+  "Diplôme visé niveau bac + 5 grade master": {
+   "n": 197,
+   "part_poursuite_mediane": 12.5,
+   "part_autre_mediane": 36.8
+  }
+ },
+ "actions_couche1_avec_ligne_plausible (UAI et niveau, approché)": "139 / 342",
+ "exemples": {
+  "M000231": {
+   "etablissement": "0951214D",
+   "diplome": "M000231",
+   "type": "Diplôme visé niveau bac + 3 ou bac + 4 grade licence",
+   "promo": [
+    "2024"
+   ],
+   "libelle": "BACHELOR EN SCIENCES DU MANAGEMENT - DIPLOME D'ETUDES SUPERIEURES DE MANAGEMENT INTERNATIONAL (GLOBAL BBA) DE L'ESSEC",
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "sortants": 214.0,
+   "poursuivants": 382.0,
+   "taux_affiche": 23.36,
+   "part_emploi_sal_fr": 8.4,
+   "part_poursuite": 64.1,
+   "part_autre": 27.5,
+   "taux_non_salarie": 0.0
+  },
+  "M000060": {
+   "etablissement": "0951214D",
+   "diplome": "M000060",
+   "type": "Diplôme visé niveau bac + 5 grade master",
+   "promo": [
+    "2024"
+   ],
+   "libelle": "DIPLOME DE L'ECOLE SUPERIEURE DES SCIENCES ECONOMIQUES ET COMMERCIALES - PGE",
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "sortants": 818.0,
+   "poursuivants": 49.0,
+   "taux_affiche": 59.17,
+   "part_emploi_sal_fr": 55.8,
+   "part_poursuite": 5.7,
+   "part_autre": 38.5,
+   "taux_non_salarie": 0.0
+  },
+  "M000213": {
+   "etablissement": "0101059X",
+   "diplome": "M000213",
+   "type": "Diplôme visé niveau bac + 3",
+   "promo": [
+    "2024"
+   ],
+   "libelle": "DIPLOME EN MANAGEMENT DU TOURISME DE L'ECOLE SUPERIEURE DE TOURISME (GROUPE Y SCHOOL)",
+   "uo_lib": "Y SCHOOLS",
+   "sortants": 24.0,
+   "poursuivants": 13.0,
+   "taux_affiche": 70.83,
+   "part_emploi_sal_fr": 45.9,
+   "part_poursuite": 35.1,
+   "part_autre": 18.9,
+   "taux_non_salarie": 0.0
+  }
+ }
+}

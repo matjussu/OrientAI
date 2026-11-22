@@ -1,0 +1,262 @@
+{
+ "lot": "V3b couche 1, test d'accès AVANT (base du train 1), conception du 18/11/2026 ; cases du bloc D4 ajoutées le 18/11 (Matteo 15706)",
+ "categories": {
+  "commerce_postbac": "f.type_libelle = 'École de commerce, recrutement post-bac'",
+  "ecole_art_privee": "f.type = 'ecole_art' AND f.statut LIKE 'Privé%'",
+  "ecole_neuve": "f.espace = 'univ' AND f.id LIKE 'univ:e%'",
+  "cpge_ecg": "f.type = 'cpge' AND f.intitule LIKE 'CPGE - ECG%'",
+  "concours_sesame": "ids:concours:sesame"
+ },
+ "temoins": {
+  "essec": "f.etablissement = 'ESSEC Business School' AND f.type_libelle = 'École de commerce, recrutement post-bac'",
+  "strate": "f.etablissement LIKE 'Strate%' AND f.type = 'ecole_art'",
+  "prepa_ecg": "f.type = 'cpge' AND f.intitule LIKE 'CPGE - ECG%'",
+  "bts_mco": "f.type = 'bts' AND f.intitule LIKE '%Management Commercial Opérationnel%' AND f.espace = 'psup'"
+ },
+ "cas": [
+  {
+   "type": "bachelor d'école (Q1, Q2)",
+   "formulation": "nom d'usage + école",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "bachelor ESSEC"
+   },
+   "vise": "commerce_postbac"
+  },
+  {
+   "type": "bachelor d'école (Q1, Q2)",
+   "formulation": "nom commercial",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "Global BBA ESSEC"
+   },
+   "vise": "commerce_postbac"
+  },
+  {
+   "type": "bachelor d'école (Q1, Q2)",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:essec",
+    "detail": true
+   },
+   "vise": "commerce_postbac"
+  },
+  {
+   "type": "bachelor d'école (Q1, Q9)",
+   "formulation": "« ça vaut une licence » (filtre licence)",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "intitule_contient": "bachelor"
+   },
+   "vise": "commerce_postbac"
+  },
+  {
+   "type": "bachelor d'école (Q3, Q4)",
+   "formulation": "« école de commerce après le bac »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "école de commerce"
+   },
+   "vise": "commerce_postbac"
+  },
+  {
+   "type": "bachelor d'école (Q4)",
+   "formulation": "« bachelor » privé",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "bachelor",
+    "statut": "prive"
+   },
+   "vise": "commerce_postbac"
+  },
+  {
+   "type": "bachelor d'école (Q2)",
+   "formulation": "« ça mène où » (fiche)",
+   "outil": "metiers",
+   "arguments": {
+    "id": "$temoin:essec"
+   },
+   "vise": null
+  },
+  {
+   "type": "concours (Q5)",
+   "formulation": "nom du concours",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "concours Sésame"
+   },
+   "vise": "concours_sesame",
+   "vise_avant": "commerce_postbac",
+   "recalage": "18/11, décision 14 de Matteo (option B) : « concours Sésame » rend la fiche concours:sesame, qui nomme les écoles et le total des places ; l'attendu d'avant (une fiche d'école) date d'avant cette décision. Recalage dit, pas un rouge effacé (Jarvis, 18/11)."
+  },
+  {
+   "type": "programme grande école (Q6)",
+   "formulation": "nom complet + école",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "programme grande école HEC"
+   },
+   "vise": "ecole_neuve"
+  },
+  {
+   "type": "programme grande école (Q6)",
+   "formulation": "sigle + école",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "PGE ESSEC"
+   },
+   "vise": "ecole_neuve"
+  },
+  {
+   "type": "programme grande école (Q6)",
+   "formulation": "« grande école »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "grande école"
+   },
+   "vise": "ecole_neuve"
+  },
+  {
+   "type": "programme grande école (Q6)",
+   "formulation": "« après une prépa ECG » (suites)",
+   "outil": "suites",
+   "arguments": {
+    "id": "$temoin:prepa_ecg"
+   },
+   "vise": "ecole_neuve"
+  },
+  {
+   "type": "admission parallèle (Q7)",
+   "formulation": "« après un BTS » (suites)",
+   "outil": "suites",
+   "arguments": {
+    "id": "$temoin:bts_mco"
+   },
+   "vise": "ecole_neuve"
+  },
+  {
+   "type": "admission parallèle (Q7)",
+   "formulation": "« école de commerce » privé",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "école de commerce",
+    "statut": "prive"
+   },
+   "vise": "ecole_neuve"
+  },
+  {
+   "type": "école de design visée (Q8)",
+   "formulation": "nom de l'école",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "Strate école de design"
+   },
+   "vise": "ecole_art_privee"
+  },
+  {
+   "type": "école de design visée (Q8)",
+   "formulation": "« école de design » privé",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "design",
+    "statut": "prive"
+   },
+   "vise": "ecole_art_privee"
+  },
+  {
+   "type": "école de design visée (Q8)",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:strate",
+    "detail": true
+   },
+   "vise": "ecole_art_privee"
+  },
+  {
+   "type": "salaire (Q10)",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "école de commerce"
+   },
+   "vise": null
+  },
+  {
+   "type": "bloc « même valeur qu'une licence » (D4)",
+   "formulation": "« licence éco-gestion à Cergy » (filtres)",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "domaines": [
+     "eco_gestion"
+    ],
+    "communes": [
+     "Cergy"
+    ]
+   },
+   "vise": "commerce_postbac"
+  },
+  {
+   "type": "bloc « même valeur qu'une licence » (D4)",
+   "formulation": "« licence économie gestion Cergy » (intitulé)",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "licence économie gestion",
+    "communes": [
+     "Cergy"
+    ]
+   },
+   "vise": "commerce_postbac"
+  },
+  {
+   "type": "bloc « même valeur qu'une licence » (D4)",
+   "formulation": "témoin d'absence : « licence de maths à Clermont-Ferrand »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "intitule_contient": "mathématiques",
+    "communes": [
+     "Clermont-Ferrand"
+    ]
+   },
+   "vise": null
+  },
+  {
+   "type": "bloc « même valeur qu'un master » (D4)",
+   "formulation": "« master finance dans le Val-d'Oise »",
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "finance",
+    "departements": [
+     "95"
+    ]
+   },
+   "vise": "ecole_neuve"
+  },
+  {
+   "type": "bloc « même valeur qu'un master » (D4)",
+   "formulation": "témoin d'absence : « master de maths dans le Puy-de-Dôme »",
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "mathématiques",
+    "departements": [
+     "63"
+    ]
+   },
+   "vise": null
+  }
+ ],
+ "notes": [
+  "18/11 (C5) : catégorie `ecole_neuve` recalée sur l'identifiant construit (`univ:e` + sha1, ecoles_v3b._neuve) ; la condition d'avant la construction (`identifiant_source LIKE 'onisep:%'`) valait 0 sur la base de travail.",
+  "18/11 : Q5 recalé sur la fiche concours:sesame (décision 14) ; catégorie `ids:` = liste d'identifiants hors table formation (harnais acces.preparer)."
+ ]
+}

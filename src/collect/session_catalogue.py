@@ -28,7 +28,8 @@ Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_CATALOGUE`, jamais posé
 - `classement` : un code ambigu est tranché au premier candidat ;
 - `mention_commune` : la règle du groupe le plus fréquent s'applique même quand filière ou mention diffèrent ;
 - `table` : une ligne de classement non relue est appliquée ;
-- `raison` : une neuve déjà au catalogue précédent n'est pas reconnue (sa raison dirait « nouvelle »).
+- `raison` : une neuve déjà au catalogue précédent n'est pas reconnue (sa raison dirait « nouvelle ») ;
+- `selection` : la mention « épreuves de sélection » du catalogue n'est pas lue (la neuve reste sans sélectivité).
 
 Usage :
     python -m src.collect.session_catalogue --annee 2026 [--sortie data/processed]
@@ -63,6 +64,10 @@ RAISON_NEUVE = ("formation nouvelle du catalogue {annee} : les chiffres de sa pr
 # B445 (défaut trouvé le 17/11, décision Jarvis du 16/11) : 106 neuves du catalogue 2026 étaient déjà au catalogue 2025,
 # absentes des chiffres de la session 2025. Elles ne sont pas nouvelles : Parcoursup n'a pas publié leurs chiffres.
 RAISON_NON_PUBLIES = "chiffres non publiés par Parcoursup pour cette formation (session {session})"
+# Valeur « sélective » de `select_form` dans chaque jeu de session, et mention du catalogue qui la porte (sans accents,
+# comparée par `norme`).
+SELECTIVE = {"psup": "formation sélective", "app": "True"}
+EPREUVES_DE_SELECTION = "epreuves de selection"
 
 
 def sabotage() -> str | None:
@@ -162,14 +167,19 @@ def controler_raisons(con) -> dict[str, list]:
     if not fc:
         return {}
     prec = {li["gta"] for li in lire(chemin_verifie(f"cartographie_parcoursup_{SESSION_SOURCE}"))[1] if li.get("gta")}
+    # M13 de la relecture de la prod : une neuve qui a des chiffres publiés avant 2025, lus dans la base elle-même,
+    # n'est pas « nouvelle » ; sa raison dit qu'elle était présente avant.
+    anciennes = {i for (i,) in con.execute("SELECT DISTINCT id FROM valeur WHERE statut = 'disponible' "
+                                           "AND session IN ('2023', '2024')")}
     fautes, vues = [], set()
     for id_, raison in con.execute(
             "SELECT id, raison FROM valeur WHERE statut = 'non_disponible' AND session = ? "
-            "AND raison LIKE 'formation absente du jeu Parcoursup %'", (SESSION_SOURCE,)):
+            "AND raison LIKE 'formation absente des données Parcoursup %'", (SESSION_SOURCE,)):
         if id_ not in fc["neuves"]:
             continue
         vues.add(id_)
-        attendu = "chiffres non publiés" if id_.split(":", 1)[1] in prec else "nouvelle au catalogue"
+        attendu = ("chiffres non publiés" if id_.split(":", 1)[1] in prec else
+                   "présente dans celles de" if id_ in anciennes else "nouvelle au catalogue")
         if attendu not in raison:
             fautes.append((id_, f"raison {raison!r}, attendu « {attendu} »"))
     if fc["neuves"] and not vues:     # une preuve portant sur zéro fiche doit échouer
@@ -183,8 +193,9 @@ def controler_raisons(con) -> dict[str, list]:
         if id_ not in fc["neuves"] or id_.split(":", 1)[1] in prec:
             continue
         vues_page.add(id_)
-        if "pas encore de session" not in (raison or ""):
-            fautes.append((id_, f"page publique : raison {raison!r}, attendu « pas encore de session »"))
+        attendu = "présente dans celles de" if id_ in anciennes else "pas encore de session"
+        if attendu not in (raison or ""):
+            fautes.append((id_, f"page publique : raison {raison!r}, attendu « {attendu} »"))
     if fc["neuves"] and not vues_page:
         fautes.append(("*", "aucune nouvelle en base ne porte de chiffre de page publique absent"))
     return {"T-CATALOGUE-RAISON": fautes[:5] + ([("...", f"{len(fautes)} fautes")] if len(fautes) > 5 else [])} \
@@ -419,6 +430,12 @@ def construire(annee: str, catalogue: Path, sessions: dict[str, Path], precedent
                           "contrat_etab": contrat_du_catalogue(c["tc"])})
             if "etablissement_id_paysage" in ligne:
                 ligne["etablissement_id_paysage"] = c["etablissement_id_paysage"]
+        # M4 de la relecture de la prod : le catalogue ne dit la sélectivité que par « Des épreuves de sélection sont
+        # mises en place » (colonne `aut`, parfois accolée à une autre mention). Mesure du 18/11/2026 sur les gta
+        # présents aux deux années : 3 399 lignes ainsi marquées, toutes « sélective » en 2025 (2 174 Parcoursup,
+        # 1 225 apprentissage), aucune « non sélective ». Sans la mention, rien n'est dit : la colonne reste vide.
+        if "select_form" in ligne and EPREUVES_DE_SELECTION in norme(c.get("aut")) and sabotage() != "selection":
+            ligne["select_form"] = SELECTIVE[espace]
         if sabotage() == "chiffre":
             soeur = next((li for (cc, li) in communes if cc["code_formation"] == c["code_formation"]), None)
             if soeur and "taux_acces_ens" in ligne:

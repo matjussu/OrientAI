@@ -1,0 +1,35 @@
+{
+ "BO n28 2026, arrêté ESRS2617415A (visas, privés et consulaires)": {
+  "INF distincts (motif 77NNNNNX)": 204,
+  "INF retrouvés dans InserSup": "123 / 204",
+  "INF retrouvés avec au moins un salaire médian à 12 mois chiffré (hors « nd »)": 59,
+  "INF 77* présents dans InserSup (toutes écoles)": 633,
+  "lignes citant l'école, par nom (écoles de gestion, puis d'autres secteurs)": {
+   "kedge": 7,
+   "audencia": 6,
+   "\\bHEC\\b": 13,
+   "essec": 12,
+   "edhec": 8,
+   "escp": 8,
+   "gobelins": 0,
+   "rubika": 0,
+   "\\bstrate\\b": 0,
+   "ferrandi": 2
+  }
+ },
+ "BO n10 2026, arrêté ESRS2604539A (grade ou visa, session)": {
+  "lignes portant un niveau « Bac + N » (une par diplôme, compte par motif)": 63,
+  "titres de tableaux": [
+   "Tableau 1 – Diplômes d’écoles d’ingénieurs",
+   "Tableau 2 – École de commerce et de gestion",
+   "Tableau 3 – Diplômes conjoints",
+   "Tableau 4 – Autres écoles techniques supérieures privées"
+  ]
+ },
+ "Arrêté CTI du 11/12/2025 ESRS2529305A (situation au 01/09/2025)": {
+  "occurrences « Ingénieur diplômé de » (tableau 1, une par titre et partenariat)": 574,
+  "voies « statut d'étudiant »": 482,
+  "voies « statut d'apprenti »": 396,
+  "voies « Formation continue »": 422
+ }
+}

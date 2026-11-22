@@ -1,0 +1,56 @@
+{
+ "lignes": 60,
+ "portes_relecteur": 261,
+ "portes_table": 259,
+ "ecarts": [
+  {
+   "P": "P-38",
+   "n": 222,
+   "sens": "relecteur_seul",
+   "colonnes": [
+    "principale"
+   ],
+   "nombre": "12",
+   "campus": "",
+   "libelle": "dont entrée décalée",
+   "remarque": "« dont » : compris dans les 60, ne se compte pas en plus"
+  },
+  {
+   "P": "P-42",
+   "n": 13,
+   "sens": "relecteur_seul",
+   "colonnes": [
+    "ast_1re_annee",
+    "ast_2e_annee"
+   ],
+   "nombre": "3",
+   "campus": "",
+   "libelle": "Institut de l'Engagement",
+   "remarque": "le libellé s'étend de la colonne Banque 1ère année à la colonne Banque 2ème année : l'année d'entrée n'est pas déterminable par la seule position (voir Doutes)"
+  },
+  {
+   "P": "P-42",
+   "n": 13,
+   "sens": "table_seule",
+   "colonnes": [
+    "ast"
+   ],
+   "nombre": "3",
+   "campus": "",
+   "libelle": "Institut de l'Engagement"
+  },
+  {
+   "P": "P-60",
+   "n": 199,
+   "sens": "relecteur_seul",
+   "colonnes": [
+    "principale"
+   ],
+   "nombre": "20",
+   "campus": "",
+   "libelle": "dont en entrée décalée",
+   "remarque": "« dont » : compris dans les 90, ne se compte pas en plus"
+  }
+ ],
+ "temoin": "trois défauts injectés, trois sortis"
+}

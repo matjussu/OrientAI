@@ -1186,11 +1186,18 @@ def _insertion_a_paire(par_notion: dict) -> str | None:
     paire, avec une portée (prédécesseur, national) ou sans libellé : le secours d'avant."""
     from src.v2.outils import _chiffres_insertion
     ins = {n: v for n, (_, v) in par_notion.items() if n.startswith("insertion.")}
-    if not {"insertion.effectif_sortants", "insertion.effectif_poursuivants"} <= set(ins):
+    # Relecture d'affichage V3b, point 2 (option A, Matteo 15782) : lire_fiche déclare les trois parts et l'effectif suivi
+    # au lieu du taux à 12 mois et des poursuivants ; le secours les écrit par la même fonction.
+    parts = {f"insertion.part_{k}" for k in ("emploi_salarie_fr", "poursuite", "autre")} | {"insertion.diplomes_suivis"}
+    if parts <= set(ins):
+        cle_libelle = "insertion.diplomes_suivis"
+    elif {"insertion.effectif_sortants", "insertion.effectif_poursuivants"} <= set(ins):
+        cle_libelle = "insertion.effectif_sortants"
+    else:
         return None
     if any(v.get("portee") not in (None, "formation") for v in ins.values()):
         return None
-    libelle = ins["insertion.effectif_sortants"].get("libelle") or ""
+    libelle = ins[cle_libelle].get("libelle") or ""
     if " (" not in libelle or not libelle.endswith(")"):
         return None
     lg = {n.split(".", 1)[1]: v["valeur"] for n, v in ins.items()}

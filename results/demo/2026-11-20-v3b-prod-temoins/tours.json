@@ -1,0 +1,1229 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-11-20T20:50:21Z",
+ "plafond_usd": 0.4,
+ "tours": [
+  {
+   "nom": "prix_ecole",
+   "question": "Le bachelor de l'ESSEC, ça coûte combien par an ?",
+   "conversation": "fc7d4697",
+   "statut": 200,
+   "latence_s": 7.82,
+   "cout_usd": 0.073906,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.64,
+     "entree": 9280,
+     "cache": null,
+     "sortie": 295,
+     "raisonnement": 278,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.829,
+     "silence_max_s": 0.829
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 0.86,
+     "entree": 9870,
+     "cache": null,
+     "sortie": 81,
+     "raisonnement": 46,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.64,
+     "silence_max_s": 0.64
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 4.05,
+     "entree": 14226,
+     "cache": null,
+     "sortie": 620,
+     "raisonnement": 409,
+     "fin": "stop",
+     "premier_octet_s": 0.489,
+     "silence_max_s": 0.528
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Compte environ **18 000 € par an en moyenne** : le bachelor de l'ESSEC (4 ans, bac+4, école privée à Cergy) coûte **72 253 € pour l'ensemble des 4 ans**, d'après le tarif 2026 de l'Onisep. Le même prix figure sur les deux fiches du programme.\n\n- C'est une moyenne (le total divisé par 4) : la répartition exacte année par année peut varier, l'ESSEC la publie sur son site.\n- Le diplôme est visé par l'État et confère le grade de licence : il permet de candidater en master ensuite.\n- À titre de repère, 4 % des admis néo-bacheliers étaient boursiers en 2025.\n\nTu veux que je compare ce coût avec d'autres écoles de commerce accessibles après le bac ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « ESSEC bachelor »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "onisep_ideo_actions_es_20261020",
+       "id": "psup:26156",
+       "nom": "Formation des écoles de commerce et de management",
+       "etablissement": "ESSEC Business School",
+       "ville": "Cergy",
+       "sources_ids": [
+        "onisep_ideo_actions_es_20261020",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "onisep_ideo_actions_es_20261020",
+       "id": "psup:26157",
+       "nom": "Formation des écoles de commerce et de management",
+       "etablissement": "ESSEC Business School",
+       "ville": "Cergy",
+       "sources_ids": [
+        "onisep_ideo_actions_es_20261020",
+        "parcoursup_2024"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:26156",
+         "espace": "psup",
+         "nom": "Formation des écoles de commerce et de management",
+         "specialite": null,
+         "etablissement": "ESSEC Business School",
+         "commune": "Cergy",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26156&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "École de commerce, recrutement post-bac",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 12,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 290,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 8666,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:26157",
+         "espace": "psup",
+         "nom": "Formation des écoles de commerce et de management",
+         "specialite": null,
+         "etablissement": "ESSEC Business School",
+         "commune": "Cergy",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26157&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "École de commerce, recrutement post-bac",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 7,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 180,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 6454,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Compte environ **18 000 € par an en moyenne** : le bachelor de l'ESSEC (4 ans, bac+4, école privée à Cergy) coûte **72 253 € pour l'ensemble des 4 ans**, d'après le tarif 2026 de l'Onisep. Le même prix figure sur les deux fiches du programme.\n\n- C'est une moyenne (le total divisé par 4) : la répartition exacte année par année peut varier, l'ESSEC la publie sur son site.\n- Le diplôme est visé par l'État et confère le grade de licence : il permet de candidater en master ensuite.\n- À titre de repère, 4 % des admis néo-bacheliers étaient boursiers en 2025.\n\nTu veux que je compare ce coût avec d'autres écoles de commerce accessibles après le bac ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 8493.9,
+     "conversation_id": "prod-v3b-prix_ecole-463fb6a8",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « ESSEC bachelor »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 3,
+      "fiches": 2,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:26156",
+        "etablissement": "ESSEC Business School",
+        "formation": "Formation des écoles de commerce et de management",
+        "commune": "Cergy",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:26157",
+        "etablissement": "ESSEC Business School",
+        "formation": "Formation des écoles de commerce et de management",
+        "commune": "Cergy",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-4ea27e7513094e62b2dc79fc",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.073906,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.64,
+       "entree": 9280,
+       "cache": null,
+       "sortie": 295,
+       "raisonnement": 278,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.829,
+       "silence_max_s": 0.829
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 0.86,
+       "entree": 9870,
+       "cache": null,
+       "sortie": 81,
+       "raisonnement": 46,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.64,
+       "silence_max_s": 0.64
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 4.05,
+       "entree": 14226,
+       "cache": null,
+       "sortie": 620,
+       "raisonnement": 409,
+       "fin": "stop",
+       "premier_octet_s": 0.489,
+       "silence_max_s": 0.528
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "ESSEC bachelor"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "ids": [
+          "psup:26156",
+          "psup:26157"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "delivre_par",
+   "question": "Le bachelor de Sports Management School, c'est quel diplôme et qui le délivre ?",
+   "conversation": "6ff74384",
+   "statut": 200,
+   "latence_s": 4.26,
+   "cout_usd": 0.063268,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 0.91,
+     "entree": 9283,
+     "cache": null,
+     "sortie": 71,
+     "raisonnement": 54,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.73,
+     "silence_max_s": 0.73
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 0.65,
+     "entree": 9850,
+     "cache": null,
+     "sortie": 71,
+     "raisonnement": 42,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.518,
+     "silence_max_s": 0.518
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 2.07,
+     "entree": 10140,
+     "cache": null,
+     "sortie": 474,
+     "raisonnement": 234,
+     "fin": "stop",
+     "premier_octet_s": 0.536,
+     "silence_max_s": 0.536
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "C'est un bachelor en management visé par l'État : il confère le grade de licence, et il est délivré par EDC Paris Business School, la formation se déroulant à Sports Management School, à Paris.\n\nQuelques précisions :\n- Durée : 3 ans après le bac, on en sort à bac+3.\n- Valeur : diplôme contrôlé par l'État, de même valeur qu'une licence (RNCP39442) ; avec lui, on peut candidater en master, à l'université comme en école.\n- Établissement privé ; le prix affiché est de 29 700 euros pour les 3 ans, soit environ 9 900 euros par an (tarif 2026 selon l'Onisep).\n\nTu veux que je regarde ce qu'on peut faire après ce bachelor, ou que je le compare avec une autre formation ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « Sports Management School »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche Sports Management School : bachelor en management (EDC), entrée après le bac, Sports Management School",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "onisep_ideo_actions_es_20261020",
+       "id": "univ:eb64b8ab2bc",
+       "nom": "Sports Management School : bachelor en management (EDC), entrée après le bac",
+       "etablissement": "Sports Management School",
+       "ville": "Paris",
+       "sources_ids": [
+        "onisep_ideo_actions_es_20261020"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "ecole",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "univ:eb64b8ab2bc",
+         "espace": "univ",
+         "nom": "Sports Management School : bachelor en management (EDC), entrée après le bac",
+         "specialite": null,
+         "etablissement": "Sports Management School",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10404",
+         "type": "autre",
+         "type_libelle": "École de commerce, admission après le bac",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "ecole_prix",
+           "libelle": "Prix (selon l'Onisep)",
+           "session": null,
+           "valeur": 9900,
+           "unite": "eur",
+           "source": {
+            "id": "onisep_ideo_actions_es_20261020",
+            "libelle": "Onisep, Idéo-Actions de formation initiale, enseignement supérieur (version du 20/10/2026)",
+            "url": "https://www.onisep.fr"
+           }
+          },
+          {
+           "champ": "ecole_prix_total",
+           "libelle": "Prix du cursus (selon l'Onisep)",
+           "session": null,
+           "valeur": 29700,
+           "unite": "eur",
+           "source": {
+            "id": "onisep_ideo_actions_es_20261020",
+            "libelle": "Onisep, Idéo-Actions de formation initiale, enseignement supérieur (version du 20/10/2026)",
+            "url": "https://www.onisep.fr"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "C'est un bachelor en management visé par l'État : il confère le grade de licence, et il est délivré par EDC Paris Business School, la formation se déroulant à Sports Management School, à Paris.\n\nQuelques précisions :\n- Durée : 3 ans après le bac, on en sort à bac+3.\n- Valeur : diplôme contrôlé par l'État, de même valeur qu'une licence (RNCP39442) ; avec lui, on peut candidater en master, à l'université comme en école.\n- Établissement privé ; le prix affiché est de 29 700 euros pour les 3 ans, soit environ 9 900 euros par an (tarif 2026 selon l'Onisep).\n\nTu veux que je regarde ce qu'on peut faire après ce bachelor, ou que je le compare avec une autre formation ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 4617.6,
+     "conversation_id": "prod-v3b-delivre_par-8fbbc804",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « Sports Management School »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche Sports Management School : bachelor en management (EDC), entrée après le bac, Sports Management School",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 2,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "univ:eb64b8ab2bc",
+        "etablissement": "Sports Management School",
+        "formation": "Sports Management School : bachelor en management (EDC), entrée après le bac",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-9d763bbe661e46c7bba5d226",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.063268,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 0.91,
+       "entree": 9283,
+       "cache": null,
+       "sortie": 71,
+       "raisonnement": 54,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.73,
+       "silence_max_s": 0.73
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 0.65,
+       "entree": 9850,
+       "cache": null,
+       "sortie": 71,
+       "raisonnement": 42,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.518,
+       "silence_max_s": 0.518
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 2.07,
+       "entree": 10140,
+       "cache": null,
+       "sortie": 474,
+       "raisonnement": 234,
+       "fin": "stop",
+       "premier_octet_s": 0.536,
+       "silence_max_s": 0.536
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "Sports Management School"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "univ:eb64b8ab2bc"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "emploi_pge",
+   "question": "Le programme grande école de l'ESSEC après une prépa, les diplômés trouvent du travail ?",
+   "conversation": "ba463236",
+   "statut": 200,
+   "latence_s": 13.43,
+   "cout_usd": 0.083818,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 9.43,
+     "entree": 9288,
+     "cache": null,
+     "sortie": 2376,
+     "raisonnement": 2320,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.248,
+     "silence_max_s": 0.512
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 0.64,
+     "entree": 10435,
+     "cache": null,
+     "sortie": 89,
+     "raisonnement": 61,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.452,
+     "silence_max_s": 0.452
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 3.3,
+     "entree": 10940,
+     "cache": null,
+     "sortie": 1024,
+     "raisonnement": 655,
+     "fin": "stop",
+     "premier_octet_s": 0.42,
+     "silence_max_s": 0.42
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Oui, dans l'ensemble : 12 mois après le diplôme, 56 % des diplômés ont un emploi salarié en France, et 6 % poursuivent leurs études en France — mais 38 % sont dans une situation que ma source ne détaille pas.\n\n**Ce que deviennent les diplômés** (programme grande école de l'ESSEC, 867 diplômés suivis, promotion 2024, chiffres de l'école tous campus confondus, 12 mois après) :\n- 56 % en emploi salarié en France\n- 6 % en poursuite d'études en France\n- 38 % dans une autre situation que la source ne précise pas (elle ne dit pas s'il s'agit d'emplois à l'étranger, de création d'entreprise, etc.)\n\nSalaire net mensuel médian des salariés en France : 3 450 euros (promotion 2022, la plus récente publiée).\n\n**Pour y entrer après une prépa** : c'est le concours BCE, avec 445 places offertes en 2026. Le diplôme est visé par l'État et confère le grade de master ; la scolarité coûte 66 940 euros pour les 3 ans (tarif 2026 selon l'Onisep).\n\nJe n'ai pas le détail de ce que deviennent les 38 % restants : l'école publie son propre rapport d'insertion, qui distingue notamment les diplômés partis à l'étranger.\n\nTu veux que je compare ces chiffres avec ceux d'une autre grande école de commerce ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « ESSEC »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence ECG",
+     "n": 2,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "suite déclarée par l'établissement"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : « Insertion professionnelle des diplômés des grandes écoles… »",
+     "n": 3,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "aucune page officielle ne couvre la question"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche ESSEC Business School : diplôme du programme grande école de l'ESSEC, entrée après une prépa ou un bac+2, ESSEC Business School",
+     "n": 4,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "insersup_vises_2026_11_18",
+       "id": "univ:e503246ef39",
+       "nom": "ESSEC Business School : diplôme du programme grande école de l'ESSEC, entrée après une prépa ou un bac+2",
+       "etablissement": "ESSEC Business School",
+       "ville": "Cergy",
+       "sources_ids": [
+        "insersup_vises_2026_11_18",
+        "mesr_places_concours_2026",
+        "onisep_ideo_actions_es_20261020"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "ecole",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "univ:e503246ef39",
+         "espace": "univ",
+         "nom": "ESSEC Business School : diplôme du programme grande école de l'ESSEC, entrée après une prépa ou un bac+2",
+         "specialite": null,
+         "etablissement": "ESSEC Business School",
+         "commune": "Cergy",
+         "apprentissage": false,
+         "lien": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11731",
+         "type": "autre",
+         "type_libelle": "École de commerce, admission après une prépa ou un bac+2",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "insertion.ecole_diplomes_suivis",
+           "libelle": "Insertion, diplômés suivis à 12 mois (InserSup, promotion 2024, chiffres de l'école)",
+           "session": null,
+           "valeur": 867,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup_vises_2026_11_18",
+            "libelle": "Ministère de l'Enseignement supérieur, InserSup, diplômes visés et à grade des écoles (export du 18/11/2026)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr"
+           }
+          },
+          {
+           "champ": "insertion.ecole_part_autre",
+           "libelle": "Insertion, diplômés suivis à 12 mois, dans une autre situation (InserSup, promotion 2024, chiffres de l'école)",
+           "session": null,
+           "valeur": 38,
+           "unite": "pct",
+           "source": {
+            "id": "insersup_vises_2026_11_18",
+            "libelle": "Ministère de l'Enseignement supérieur, InserSup, diplômes visés et à grade des écoles (export du 18/11/2026)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr"
+           }
+          },
+          {
+           "champ": "insertion.ecole_part_emploi_salarie_fr",
+           "libelle": "Insertion, diplômés suivis à 12 mois, en emploi salarié en France (InserSup, promotion 2024, chiffres de l'école)",
+           "session": null,
+           "valeur": 56,
+           "unite": "pct",
+           "source": {
+            "id": "insersup_vises_2026_11_18",
+            "libelle": "Ministère de l'Enseignement supérieur, InserSup, diplômes visés et à grade des écoles (export du 18/11/2026)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr"
+           }
+          },
+          {
+           "champ": "insertion.ecole_part_poursuite",
+           "libelle": "Insertion, diplômés suivis à 12 mois, poursuivent leurs études (InserSup, promotion 2024, chiffres de l'école)",
+           "session": null,
+           "valeur": 6,
+           "unite": "pct",
+           "source": {
+            "id": "insersup_vises_2026_11_18",
+            "libelle": "Ministère de l'Enseignement supérieur, InserSup, diplômes visés et à grade des écoles (export du 18/11/2026)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr"
+           }
+          },
+          {
+           "champ": "ecole_places_2026",
+           "libelle": "Places 2026, BCE",
+           "session": null,
+           "valeur": 445,
+           "unite": "places",
+           "source": {
+            "id": "mesr_places_concours_2026",
+            "libelle": "Ministère de l'Enseignement supérieur, nombre de places offertes au titre de la session de concours 2026 par les établissements techniques privés et consulaires (PDF du 20/02/2026)",
+            "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-02/nombre-de-places-aux-concours-2026-offertes-par-les-tablissements-d-enseignement-sup-rieures-techniques-priv-es-et-consulaires-2026--39467.pdf"
+           }
+          },
+          {
+           "champ": "ecole_prix",
+           "libelle": "Prix (selon l'Onisep)",
+           "session": null,
+           "valeur": 22000,
+           "unite": "eur",
+           "source": {
+            "id": "onisep_ideo_actions_es_20261020",
+            "libelle": "Onisep, Idéo-Actions de formation initiale, enseignement supérieur (version du 20/10/2026)",
+            "url": "https://www.onisep.fr"
+           }
+          },
+          {
+           "champ": "ecole_prix_total",
+           "libelle": "Prix du cursus (selon l'Onisep)",
+           "session": null,
+           "valeur": 66940,
+           "unite": "eur",
+           "source": {
+            "id": "onisep_ideo_actions_es_20261020",
+            "libelle": "Onisep, Idéo-Actions de formation initiale, enseignement supérieur (version du 20/10/2026)",
+            "url": "https://www.onisep.fr"
+           }
+          },
+          {
+           "champ": "insertion.ecole_salaire_median_net_12m_eur",
+           "libelle": "Salaire net mensuel médian des salariés en France, 12 mois après (InserSup, promotion 2022, chiffres de l'école)",
+           "session": null,
+           "valeur": 3450,
+           "unite": "eur",
+           "source": {
+            "id": "insersup_vises_2026_11_18",
+            "libelle": "Ministère de l'Enseignement supérieur, InserSup, diplômes visés et à grade des écoles (export du 18/11/2026)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Oui, dans l'ensemble : 12 mois après le diplôme, 56 % des diplômés ont un emploi salarié en France, et 6 % poursuivent leurs études en France — mais 38 % sont dans une situation que ma source ne détaille pas.\n\n**Ce que deviennent les diplômés** (programme grande école de l'ESSEC, 867 diplômés suivis, promotion 2024, chiffres de l'école tous campus confondus, 12 mois après) :\n- 56 % en emploi salarié en France\n- 6 % en poursuite d'études en France\n- 38 % dans une autre situation que la source ne précise pas (elle ne dit pas s'il s'agit d'emplois à l'étranger, de création d'entreprise, etc.)\n\nSalaire net mensuel médian des salariés en France : 3 450 euros (promotion 2022, la plus récente publiée).\n\n**Pour y entrer après une prépa** : c'est le concours BCE, avec 445 places offertes en 2026. Le diplôme est visé par l'État et confère le grade de master ; la scolarité coûte 66 940 euros pour les 3 ans (tarif 2026 selon l'Onisep).\n\nJe n'ai pas le détail de ce que deviennent les 38 % restants : l'école publie son propre rapport d'insertion, qui distingue notamment les diplômés partis à l'étranger.\n\nTu veux que je compare ces chiffres avec ceux d'une autre grande école de commerce ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 14574.7,
+     "conversation_id": "prod-v3b-emploi_pge-0248bb26",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « ESSEC »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence ECG",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "suite déclarée par l'établissement"
+       },
+       {
+        "n": 3,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : « Insertion professionnelle des diplômés des grandes écoles… »",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "aucune page officielle ne couvre la question"
+       },
+       {
+        "n": 4,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche ESSEC Business School : diplôme du programme grande école de l'ESSEC, entrée après une prépa ou un bac+2, ESSEC Business School",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 11,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "univ:e503246ef39",
+        "etablissement": "ESSEC Business School",
+        "formation": "ESSEC Business School : diplôme du programme grande école de l'ESSEC, entrée après une prépa ou un bac+2",
+        "commune": "Cergy",
+        "session": "Parcoursup"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-a98e6f3e57684d34a57e58ec",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.083818,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 9.43,
+       "entree": 9288,
+       "cache": null,
+       "sortie": 2376,
+       "raisonnement": 2320,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.248,
+       "silence_max_s": 0.512
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 0.64,
+       "entree": 10435,
+       "cache": null,
+       "sortie": 89,
+       "raisonnement": 61,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.452,
+       "silence_max_s": 0.452
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 3.3,
+       "entree": 10940,
+       "cache": null,
+       "sortie": 1024,
+       "raisonnement": 655,
+       "fin": "stop",
+       "premier_octet_s": 0.42,
+       "silence_max_s": 0.42
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "ESSEC"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "ECG"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "Insertion professionnelle des diplômés des grandes écoles de commerce comme l'ESSEC"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "id": "univ:e503246ef39",
+         "detail": true
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_apres": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "d496e341b0b5",
+  "base_sha_fichier": "6c6761484548",
+  "corpus_sha": "1c66a8112920",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "32ea3ed05ef4",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 3,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "scaleway",
+   "modele": "glm-5.3",
+   "serveur": "https://api.scaleway.ai",
+   "secours": {
+    "fournisseur": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai"
+   },
+   "silence_s": 15.0,
+   "demande": "scaleway",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "memoire_apres": {
+  "etat": "on",
+  "effectif": true,
+  "anomalie": null,
+  "secret": true
+ },
+ "total_usd": 0.220992,
+ "verdict": "VERT",
+ "fin": "2026-11-20T20:50:50Z"
+}

@@ -89,7 +89,11 @@ def test_alias_mido_rougit_sans_l_alias(monkeypatch):
 
 def test_fiches_du_site_hors_rangement_lu():
     with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
-        assert con.execute("SELECT count(*) FROM rangement_lu WHERE id LIKE 'univ:%'").fetchone()[0] == 0
+        # Train V3b (19/11) : seules les fiches neuves d'école (univ:e…) entrent dans rangement_lu, par les règles V3B-NSF
+        # validées par Matteo (15782) : 146 lignes, 144 principales et 2 secondaires (base finale 6c6761484548). Les
+        # fiches nées du site d'une université en restent dehors.
+        assert con.execute("SELECT count(*) FROM rangement_lu WHERE id LIKE 'univ:%' AND id NOT LIKE 'univ:e%'").fetchone()[0] == 0
+        assert con.execute("SELECT count(*) FROM rangement_lu WHERE id LIKE 'univ:e%'").fetchone()[0] == 146
 
 
 # ── F1, recherche (B329) : les fiches du site dans la même sortie, désignables, écartées par un filtre sur un chiffre
