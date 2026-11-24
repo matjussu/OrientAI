@@ -130,9 +130,14 @@ def test_levier_prix_double_fait_rougir(outils, monkeypatch):
     from src.v2 import sorties_v3b as S
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_double")
     fiches = _fiches_deux_prix(outils)
-    rouges = [i for i, (e, g) in fiches.items()
-              if S.prix(jouer(outils, "lire_fiche", {"ids": [i], "detail": True}).texte, e, g)]
-    assert len(rouges) == len(fiches)
+    # B699 (ordre 2026-11-24-0720) : un coût de base porté par une ligne Onisep partagée entre fiches indiscernables n'est
+    # jamais rendu, levier ou pas ; mesure du 24/11 : 5 fiches d'école sur 52 (psup:39636, 39646, 47377 à 47379).
+    partages = {i for i in fiches if i in outils._indiscernables()}
+    assert len(partages) == 5
+    rouges = [i for i, (e, g) in fiches.items() if i not in partages
+              and S.prix(jouer(outils, "lire_fiche", {"ids": [i], "detail": True}).texte, e, g)]
+    assert len(rouges) == len(fiches) - len(partages)
+    assert not any(S.prix(jouer(outils, "lire_fiche", {"ids": [i], "detail": True}).texte, *fiches[i]) for i in partages)
     app = [i for i, (e, g) in fiches.items() if e == "psup_app" and g]
     assert all("gratuit pour l'apprenti" not in jouer(outils, "lire_fiche", {"ids": [i]}).texte for i in app)
 

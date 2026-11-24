@@ -1,4 +1,11 @@
-# Contrat site-moteur : bloc `ecole` de `GET /v2/fiches` (fiche d'école, variante B), version 2 (bloc) et 3 (affichage)
+# Contrat site-moteur : bloc `ecole` de `GET /v2/fiches` (fiche d'école, variante B), version 3 (bloc) et 4 (affichage)
+
+Version 3 du bloc, 4 de l'affichage (ordre 2026-11-24-0720, B571, CONTRACT écrit avant le code des deux côtés à la
+demande de Jarvis) : une fiche qui prépare le diplôme d'une AUTRE école le dit dans son titre et sous son titre. Défaut
+relu le 19/11 (contre-relecture S-32) : « École des Hautes Études Commerciales de Paris : Master of Science and
+Technology », diplôme délivré par l'École polytechnique ; mesure du 24/11 sur la base 6c6761484548 : 8 fiches portent
+`ecole_delivre_par`, et le bloc v2 n'en disait rien (0 sur 8 à l'écran). Champ ajouté : `delivre_par`. Règle changée :
+`titre.libelle` de ces 8 fiches. Les 371 autres fiches rendent le même bloc qu'en version 2, `delivre_par` à null.
 
 Affichage version 3 (contre-relecture du 21/11 au soir) : le moment d'entrée suit la colonne de la porte (« après une
 prépa ») ; la tuile des places ne somme jamais ; étiquettes de deux lignes, portée et effectif du devenir dans la
@@ -26,11 +33,12 @@ Conception : `../CONCEPTION-fiche-ecole-b.md`. Les deux côtés valident les mê
 
 | Champ | Type | Unité ou valeurs | Absent |
 |---|---|---|---|
-| `version` | chaîne | « 2 » | jamais |
+| `version` | chaîne | « 3 » | jamais |
 | `mode` | chaîne | `reference` : entrée du fichier `src/api/fiche_ecole_ref.json` lue ; `base_seule` : fichier absent, tiré d'une autre base, ou sans entrée pour cette fiche | jamais |
-| `titre.type` | chaîne ou null | Bachelor, BBA, Programme grande école, MSc, MBA, Master, Diplôme d'ingénieur | null : repli |
+| `titre.type` | chaîne ou null | Bachelor, BBA, Programme grande école, MSc (version 3 : aussi « Master of Science », 1 fiche), MBA, Master, Diplôme d'ingénieur | null : repli |
 | `titre.type_source` | chaîne ou null | onisep, parcoursup, rncp | null avec `type` |
-| `titre.libelle` | chaîne | « type, établissement » ; repli « Diplôme d'école visé par l'État, établissement » | jamais |
+| `titre.libelle` | chaîne | « type, établissement » ; repli « Diplôme d'école visé par l'État, établissement ». Version 3 : si `delivre_par` n'est pas null, « type, délivré par <delivre_par.nom> » ; sans type, « Diplôme délivré par <delivre_par.nom> » (forme sans élision, relecture R2 du 24/11) | jamais |
+| `delivre_par` | objet ou null | version 3 : `nom`, l'école qui délivre le diplôme, article initial en minuscule (« l'École polytechnique », « l'École de design Nantes Atlantique ») ; `lieu`, l'établissement où la formation a lieu (= `etablissement` de la fiche) | null : la fiche prépare le diplôme de son propre établissement, ou le lien n'est pas établi (verdict `non_etabli`, IDRAC et ESCI) |
 | `titre.precision` | chaîne ou null | parcours ou option lu dans le nom Parcoursup (« Parcours Sport-Etudes (Football) ») ; 18 fiches | null |
 | `titre.intitule` | chaîne ou null | intitulé de l'Onisep, sans l'école entre parenthèses, majuscule initiale | null en mode `base_seule` |
 | `reconnaissance.vise` | booléen | visé par l'État ou conférant un grade | jamais |
@@ -74,6 +82,9 @@ d'admission sur titres (133 lignes sur 133, mesure du 21/11), le rôle fait foi.
 
 ## 4. Bandeau (site)
 
+Version 4 : sous le titre, quand `delivre_par` n'est pas null, une ligne « Lieu de la formation : <delivre_par.lieu> »
+(champ `lieu` des vecteurs ; null sinon, aucune ligne). Le titre vient de `titre.libelle`, déjà juste côté moteur.
+
 Règles écrites dans `extraire_vecteurs.affichage` (version 2) et à reproduire à l'identique :
 - niveau : « Bac+N », « en D ans, après le bac », « après un bac+N », « après une prépa » (portes de cette entrée toutes de
   prépa) ou « après une prépa ou un bac+2 » (les deux) ; étiquette de reconnaissance sous le titre
@@ -100,6 +111,15 @@ Règles écrites dans `extraire_vecteurs.affichage` (version 2) et à reproduire
 | univ:ef185526a77 | Clermont School of Business, porte BCE au campus de Clermont (40), Marrakech hors fiche (B597) |
 | univ:ed51e2fcf34 | ESSEC et CentraleSupélec, prix en fourchette, admission sur dossier, « autre » au-dessus de 50 % |
 | univ:ea785331ae9, psup:51917, univ:eb39fbd029e, psup:26268, univ:e4293d13080, psup_app:48138, psup:12047 | version 2 : porte de l'entrée (TBS), parcours (ISC), prix partiel (GEM), gratuité (EM Strasbourg), autre entre 40 et 50 % (IFM), gratuit pour l'apprenti, 1re année seule |
+
+| univ:ebb1200083c, psup:43298, univ:e3bd9db5c24 | version 3 (B571) : diplôme délivré par une autre école (HEC et Polytechnique ; une fiche Parcoursup, UTC et EDHEC ; article « L' » en tête du nom, Besign et l'École de design Nantes Atlantique) |
+
+**Deux sources indépendantes pour `delivre_par`** : l'oracle (`extraire_vecteurs.py`) lit la table relue
+`data/reference/v3b_tiers.csv` (verdict `autre_ecole`, colonne `delivre_par`), par la clé d'école de la fiche ; le moteur
+lit la phrase de la base (`ecole_delivre_par`, « Le diplôme est délivré par X ; la formation a lieu à Y », gabarit unique
+de `src/collect/ecoles_v3b.py`). Les 11 verdicts `autre_ecole` de la table donnent 8 fiches : les 3 autres visent le
+lieu partenaire d'une action à deux lieux (ESRA à l'EUR de Cannes, deux fois ; NEOMA à l'École Fauchon), dont la fiche
+est celle de l'école elle-même (mesure du 24/11).
 
 À l'étape 2, une fiche est ajoutée aux vecteurs si la construction en révèle une qui n'est pas couverte, par exemple une
 porte « non communiqué » (psup:48261).

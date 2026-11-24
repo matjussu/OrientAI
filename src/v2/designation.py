@@ -119,7 +119,8 @@ def nom_carte(f: dict) -> str:
     """Le nom de la carte du front (`src/api/forme.nom_affiche` : intitulé officiel, MonMaster en casse de phrase), et
     l'option ou la spécialité quand l'intitulé ne la porte pas déjà (D1 b : « PASS (option Droit) », mais pas la
     spécialité d'un BTS CIEL recopiée en entier après un intitulé qui la contient)."""
-    t = re.sub(r"\s*-\s*$", "", (f.get("intitule") or "").strip())
+    from src.v2.rendu_v3b import intitule_lisible        # B572 : la règle de titre du lot (FJ-04, 24/11)
+    t = re.sub(r"\s*-\s*$", "", intitule_lisible(f).strip())
     if f.get("espace") == "mm" and t.isupper():
         t = t[:1] + t[1:].lower()
     spec = (f.get("specialite") or "").strip()

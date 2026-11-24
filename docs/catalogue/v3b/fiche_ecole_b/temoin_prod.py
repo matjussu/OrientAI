@@ -40,7 +40,7 @@ def verifier(fiches: dict, health: dict, ref_sha: str | None) -> list[tuple[bool
     chemins = [c for k, c in cles(essec) if k == "ecole"]
     out.append((chemins == [".ecole"], f"psup:26156 : une seule clé `ecole`, à la racine de la fiche ({chemins or 'aucune'})"))
     e, o = essec.get("ecole") or {}, VECTEURS["psup:26156"]["ecole"]
-    out.append((e.get("version") == "2" and e.get("mode") == "reference", f"psup:26156 : version {e.get('version')}, mode {e.get('mode')}"))
+    out.append((e.get("version") == "3" and e.get("mode") == "reference", f"psup:26156 : version {e.get('version')}, mode {e.get('mode')}"))
     for k in ("titre", "reconnaissance", "niveau", "devenir"):
         out.append((e.get(k) == o[k], f"psup:26156 : `{k}` identique à l'oracle"))
     out.append((bool(publique) and not any(k == "ecole" for k, _ in cles(publique)), "psup:25821 : présente, et aucune clé `ecole`"))

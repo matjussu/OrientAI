@@ -48,6 +48,44 @@ def _sab() -> str | None:
     return os.environ.get("ORIENTIA_SABOTAGE_V2")
 
 
+GABARIT_VIDE = re.compile(r"^Formation (d'ingénieur )?Bac \+ ?\d$")
+
+
+def intitule_lisible(form: dict) -> str:
+    """B572 (ordre 2026-11-24-0720) : l'intitulé Parcoursup « Formation Bac + 3 » ou « Formation d'ingénieur Bac + 5 »
+    ne dit ni le type ni l'école ; le titre de `lire_fiche` prend alors le libellé du type, qui porte la même durée
+    (« Bachelor d'une école d'ingénieurs, recrutement post-bac (bac + 3) »). Contre-relecture du 19/11, N-04 (ISEN
+    Toulon, psup:30821). Mesure du 24/11 sur la base servie : 52 fiches au gabarit vide (27 bachelors, 25 cycles
+    d'ingénieur), toutes avec un libellé de type à la même durée ; un intitulé plus précis n'est jamais remplacé.
+    Contre-relecture du banc ciblé (24/11, FJ-04) : la même règle vaut pour le nom de carte (`designation.nom_carte`, qui
+    remplace les [[id]] de la réponse) et pour le nom affiché du site (`src/api/forme.nom_affiche`) ; sans elle, la
+    réponse écrivait « Formation Bac + 3 et Formation Bac + 3 ». Levier `intitule_gabarit_vide`."""
+    intitule = form.get("intitule") or ""
+    lib = form.get("type_libelle")
+    if lib and GABARIT_VIDE.match(intitule) and _sab() != "intitule_gabarit_vide":
+        # Relecture R2 du 24/11 : « recrutement post-bac (bac + 3) » se lisait « on entre à bac+3 ». Le titre seul est
+        # reformulé ; le libellé du type reste tel quel ailleurs (base, trame du site, 976 fiches), à reprendre au train.
+        return re.sub(r"recrutement post-bac \(bac \+ (\d)\)", r"entrée après le bac, diplôme de niveau bac + \1", lib)
+    return intitule
+
+
+# B571 (ordre 2026-11-24-0720, contrat de la fiche d'école version 3) : la phrase que la collecte écrit pour un verdict
+# relu `autre_ecole` (`src/collect/ecoles_v3b.py`, gabarit unique) ; 8 fiches sur la base 6c6761484548, toutes de cette
+# forme (tests/test_fiches_justes.py, test sur la base). Lue ici pour le titre de Claire et pour le bloc du site.
+DELIVRE = re.compile(r"^Le diplôme est délivré par (.+?) ; la formation a lieu à (.+)\.$")
+
+
+def article_minuscule(nom: str) -> str:
+    """« L'École de design » devient « l'École de design » au milieu d'une phrase."""
+    return re.sub(r"^(L'|Le |La |Les )", lambda m: m.group(1).lower(), nom.strip())
+
+
+def delivreur(texte: str | None) -> tuple[str, str] | None:
+    """(école qui délivre le diplôme, lieu de la formation), ou None si la phrase n'est pas celle du gabarit."""
+    m = DELIVRE.match(texte or "")
+    return (article_minuscule(m.group(1)), m.group(2).strip()) if m else None
+
+
 def euros(n) -> str:
     return f"{int(round(n)):,}".replace(",", " ")
 

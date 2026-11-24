@@ -106,8 +106,11 @@ def lien(f: dict) -> str | None:
 
 
 def nom_affiche(f: dict) -> str:
-    """Intitulé officiel ; les intitulés MonMaster sont en capitales dans la base, mis en casse de phrase."""
-    t = re.sub(r"\s*-\s*$", "", (f["intitule"] or "").strip())
+    """Intitulé officiel ; les intitulés MonMaster sont en capitales dans la base, mis en casse de phrase. Lot fiches
+    justes (24/11, FJ-04) : le gabarit vide « Formation Bac + N » prend la règle de titre de `rendu_v3b.intitule_lisible`,
+    comme le texte de Claire (`designation.nom_carte`) ; 52 fiches."""
+    from src.v2.rendu_v3b import intitule_lisible
+    t = re.sub(r"\s*-\s*$", "", intitule_lisible(f).strip())
     return t[:1] + t[1:].lower() if f["espace"] == "mm" and t.isupper() else t
 
 

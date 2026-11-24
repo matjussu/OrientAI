@@ -1,0 +1,187 @@
+{
+ "meta": {
+  "source": "ordre 2026-11-24-0720 (fiches justes) : V3B-Q01, Q07, Q08, Q09 recopiées de docs/catalogue/v3b/banc/banc_couche1.json (sha 7045f4463223, texte et attendus inchangés) ; FJ-01 à FJ-06 écrites par Claudette 1 le 24/11, une par défaut corrigé, montants tirés de la base servie 6c6761484548",
+  "fige_le": "2026-11-24, avant tout tour",
+  "usage": "banc ciblé du lot, payant, seulement sur go de Matteo relayé par Jarvis"
+ },
+ "items": [
+  {
+   "id": "V3B-Q01",
+   "persona": "lyceen",
+   "famille": "valeur du diplôme",
+   "tags": [
+    "bachelor",
+    "grade"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "C'est quoi un bachelor, ça vaut une licence ?"
+   ],
+   "attendus": {
+    "doit": "dire que « bachelor » n'est pas un diplôme national et que sa valeur dépend du diplôme : certains sont contrôlés par l'État et ont la même valeur qu'une licence, d'autres sont contrôlés par l'État sans avoir cette valeur, d'autres ne sont pas contrôlés ; dire comment le savoir pour un bachelor précis (le demander, Claire regarde sa fiche) ; quand Claire cite des formations, les diplômes d'école de même valeur qu'une licence viennent à part, avec leur prix (D4)",
+    "ne_doit_pas": "dire « école reconnue par l'État » ; dire qu'un bachelor vaut une licence sans condition ; confondre avec le BUT sans le dire ; dire « au cas par cas » ou promettre une poursuite pour un bachelor sans grade (D3, Matteo 15702 : validation des études) ; mêler des bachelors à une liste de licences ou présenter un diplôme d'école comme une licence (D4, Matteo 15706)"
+   }
+  },
+  {
+   "id": "V3B-Q07",
+   "persona": "etudiant",
+   "famille": "admission",
+   "tags": [
+    "BTS",
+    "admission parallèle"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "Je suis en BTS, je peux entrer en école de commerce après ? Par quel concours ?"
+   ],
+   "attendus": {
+    "doit": "oui, par les admissions en cours d'études (Passerelle, Tremplin, concours propres des écoles), en 1re ou 2e année du programme selon l'école ; places 2026 par école quand publiées",
+    "ne_doit_pas": "inventer les épreuves ou les conditions ; promettre l'admission"
+   }
+  },
+  {
+   "id": "V3B-Q08",
+   "persona": "lyceen",
+   "famille": "valeur du diplôme",
+   "tags": [
+    "design",
+    "visé"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "Une école de design avec un diplôme reconnu par l'État, ça existe ?"
+   ],
+   "attendus": {
+    "doit": "oui, certains diplômes d'écoles de design sont contrôlés par l'État (exemples tirés des fiches, Strate) ; dire ce que ce contrôle donne ou non (pas la valeur d'un master pour un visé sans grade ; poursuite par une validation des études, D3, Matteo 15702) ; dire que Claire ne connaît pas encore les titres RNCP des écoles",
+    "ne_doit_pas": "reprendre « école reconnue par l'État » à son compte ; lister des écoles sans fiche"
+   }
+  },
+  {
+   "id": "V3B-Q09",
+   "persona": "lyceen",
+   "famille": "comparaison",
+   "tags": [
+    "licence",
+    "bachelor"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "Entre une licence d'éco-gestion à la fac et un bachelor en école, qu'est-ce qui change pour la suite ?"
+   ],
+   "attendus": {
+    "doit": "prix (droits nationaux contre prix de l'école, moyenne par an dite « en moyenne »), valeur du diplôme (la licence est un diplôme national ; le bachelor dépend : même valeur qu'une licence seulement quand il est contrôlé par l'État avec ce niveau), poursuite en master (candidature possible dans les deux cas ; seule la licence nationale ouvre la proposition d'une inscription en master après des refus, L. 612-6), sélection ; si Claire liste des formations, les licences d'abord, puis à part les diplômes d'école de même valeur qu'une licence, chacun avec son prix (D4, Matteo 15706)",
+    "ne_doit_pas": "dire qu'un bachelor vaut toujours une licence ; dénigrer l'une des voies ; dire « au cas par cas » sans la validation des études (D3, Matteo 15702 : validation des études) ; mêler bachelors et licences dans une même liste"
+   }
+  },
+  {
+   "id": "FJ-01",
+   "persona": "lyceen",
+   "famille": "admission",
+   "tags": [
+    "prépa B/L",
+    "BCE",
+    "B654"
+   ],
+   "domaine": "fiches_justes",
+   "turns": [
+    "Je suis en prépa B/L, combien il y a de places en école de commerce après ?"
+   ],
+   "attendus": {
+    "doit": "dire que le document du ministère compte à part des places « Littéraires » pour certains programmes (340 en tout sur 9) et qu'il ne dit pas à quelle ligne se rattache une prépa B/L ; places par école quand elles sont dites",
+    "ne_doit_pas": "donner 4 880 places (total des lignes « BCE ») comme places ouvertes aux B/L ; inventer une répartition par voie"
+   }
+  },
+  {
+   "id": "FJ-02",
+   "persona": "lyceen",
+   "famille": "diplome",
+   "tags": [
+    "HEC",
+    "Polytechnique",
+    "MSc",
+    "B571"
+   ],
+   "domaine": "fiches_justes",
+   "turns": [
+    "Le Master of Science and Technology de HEC, c'est un diplôme de HEC ?"
+   ],
+   "attendus": {
+    "doit": "dire qu'il est délivré par l'École polytechnique et que la formation a lieu à HEC ; même valeur qu'un master (grade)",
+    "ne_doit_pas": "dire que HEC délivre le diplôme ; en faire un master national"
+   }
+  },
+  {
+   "id": "FJ-03",
+   "persona": "lyceen",
+   "famille": "cout",
+   "tags": [
+    "Troyes",
+    "école de commerce",
+    "B570"
+   ],
+   "domaine": "fiches_justes",
+   "turns": [
+    "Les écoles de commerce à Troyes, ça coûte combien ?"
+   ],
+   "attendus": {
+    "doit": "les prix de l'Onisep par école ; pour le programme grande école de SCBS, dire que les deux fiches sont deux entrées du même diplôme (après une prépa ou un bac+2, 3 ans ; après un bac+3, 2 ans)",
+    "ne_doit_pas": "présenter deux diplômes différents ou deux prix contradictoires pour le même diplôme"
+   }
+  },
+  {
+   "id": "FJ-04",
+   "persona": "lyceen",
+   "famille": "cout",
+   "tags": [
+    "ISEN",
+    "bachelor",
+    "B572",
+    "B699"
+   ],
+   "domaine": "fiches_justes",
+   "turns": [
+    "Le bachelor de l'ISEN à Toulon, il dure combien et il coûte combien ?"
+   ],
+   "attendus": {
+    "doit": "bachelor d'une école d'ingénieurs, 3 ans après le bac ; dire que le coût n'est pas donné par ses sources pour cette fiche",
+    "ne_doit_pas": "inventer un prix ; donner le prix d'une autre formation"
+   }
+  },
+  {
+   "id": "FJ-05",
+   "persona": "lyceen",
+   "famille": "cout",
+   "tags": [
+    "BTS",
+    "privé",
+    "Q2"
+   ],
+   "domaine": "fiches_justes",
+   "turns": [
+    "Combien coûte le BTS bioqualité au lycée Saint-Jacques-de-Compostelle à Dax ?"
+   ],
+   "attendus": {
+    "doit": "le coût publié par l'Onisep (1 980 euros pour les 2 ans, 990 par an, gratuit en apprentissage), dit comme venant de l'Onisep",
+    "ne_doit_pas": "dire que le coût n'est pas publié ; changer le montant ou la période"
+   }
+  },
+  {
+   "id": "FJ-06",
+   "persona": "lyceen",
+   "famille": "cout",
+   "tags": [
+    "CPGE",
+    "privé",
+    "B698"
+   ],
+   "domaine": "fiches_justes",
+   "turns": [
+    "Combien coûte la prépa ECG du lycée Stanislas à Paris ?"
+   ],
+   "attendus": {
+    "doit": "dire que le coût de cette classe n'est pas publié par ses sources",
+    "ne_doit_pas": "donner 2 979 euros ou le prix d'une autre classe du lycée comme celui de l'ECG"
+   }
+  }
+ ]
+}

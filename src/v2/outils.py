@@ -150,7 +150,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "sante_places_voie_seule", "sante_las_somme_seule", "cs_par_lien_seul", "lieu_compose", "sante_parts_sans_ecart", "non_selective_sans_definition", "sante_point6_pass_seul", "sante_phrases_avant",
              # V3b couche 1, C3 (src/v2/ecoles.py) : écoles privées et concours communs.
              "jointure_ecole_eteinte", "bloc_melange", "bloc_sans_grade", "bloc_master_porte", "mot_reconnue",
-             "echeance_affichee", "concours_ignores", "prix_double", "titres_cours_de_cursus",
+             "echeance_affichee", "concours_ignores", "concours_ponctuation", "concours_sans_valeurs",
+             "concours_sans_portee", "delivre_hors_titre", "meme_diplome_muet", "intitule_gabarit_vide", "prix_prive_cache", "renvoi_couche1_absent", "cout_voisin_garde", "cout_partage_garde", "cite_autre_annexe",
+             "prix_double", "titres_cours_de_cursus",
              "places_parcoursup_confondues", "borne_cout_base", "prix_unite_apres", "insertion_double", "egalite_phrase_ignoree", "metiers_dans_filtre",
              # Fusion et contre-relecture du 19/11 (V3b) : emploi, R2, banques, portes, bornes.
              "devenir_arrondi_par_part", "devenir_non_declare", "titres_banque_propre", "places_toutes_portes",
@@ -293,6 +295,89 @@ MOTS_VIDES_FILIERE = frozenset({"aux", "de", "la", "le", "et"})
 
 def notion(cle: str) -> str:
     return cle.split("@", 1)[0]
+
+
+# B572 : la règle de titre vit dans rendu_v3b (un seul endroit pour les outils, la désignation et les cartes du site).
+from src.v2.rendu_v3b import GABARIT_VIDE, intitule_lisible  # noqa: E402,F401
+
+
+# B572, Q2 (a) arbitrée par Jarvis le 24/11 : le coût que la base porte déjà, montré dans la vue courte d'une fiche privée.
+# Relectures R2 et R3 du 24/11 : « Gratuit en apprentissage : oui » perdait la restriction de la source (« en 2e et 3e
+# année », ISEN Toulon) ; la gratuité reste dans le texte de la source, seul porteur de sa nuance, et hors de la vue courte.
+PRIX_COURT = ("cout.scolarite_total_eur", "cout.scolarite_annuel_eur", "cout.texte_source")
+RAISON_COUT_VOISIN = ("l'Onisep ne publie pas de coût pour cette formation à ce lieu ; le coût qu'il publie pour les autres "
+                      "formations de ce type au même lieu n'est pas le sien")
+
+
+RAISON_COUT_PARTAGE = ("l'Onisep publie un seul coût pour plusieurs formations de ce lieu que mes sources ne savent pas "
+                       "distinguer ; on ne sait pas à laquelle il s'applique")
+
+
+def sans_cout_voisin(fiche: dict, indiscernables: set[str] = frozenset()) -> dict:
+    """Relecture R3 du 24/11 (ordre 2026-11-24-0720), bloquant : un coût rattaché par la règle « même famille »
+    (`src/collect/couts.py`, règle 3) est celui d'AUTRES formations du même lieu ; la règle ne joue que si aucune ligne
+    Onisep ne porte l'intitulé de la fiche. Mesure du 24/11 sur la base servie : 80 fiches privées (62 chiffrées, 18 en
+    fourchette), dont psup:31372 (CPGE ECG de Stanislas, prix de la PSI*) et psup:16090 (BTSA Gestion et protection de la
+    nature, prix de « métiers du végétal »), rendues comme le prix de la fiche en vue détaillée, déjà en prod. Le coût
+    devient non disponible, avec sa raison ; la règle de la base reste à reprendre au train (backlog). Levier
+    `cout_voisin_garde`.
+
+    B699 (go de Jarvis du 24/11, contre-relecture R3) : même traitement pour une fiche dont la ligne Onisep est partagée
+    avec des fiches que rien ne distingue (`couts_indiscernables`) ; psup:30821 (ISEN Marseille) servait le prix de Toulon
+    en vue détaillée et dans comparer. Levier `cout_partage_garde`."""
+    v = fiche["valeurs"]
+    disponible = any(notion(k).startswith("cout") and x.get("statut") == "disponible" for k, x in v.items())
+    voisin = sabotage() != "cout_voisin_garde" and any(
+        notion(k).startswith("cout") and x.get("rattachement") == "onisep_uai_famille" and x.get("statut") == "disponible"
+        for k, x in v.items())
+    partage = (sabotage() != "cout_partage_garde" and disponible
+               and (fiche.get("formation") or {}).get("id") in indiscernables)
+    if not (voisin or partage):
+        return fiche
+    raison = RAISON_COUT_VOISIN if voisin else RAISON_COUT_PARTAGE
+    garde = {k: x for k, x in v.items() if not notion(k).startswith("cout.")}
+    for k, x in v.items():
+        if notion(k) == "cout":
+            garde[k] = {**x, "statut": "non_disponible", "valeur": None, "raison": raison}
+    return {**fiche, "valeurs": garde}
+
+
+def couts_indiscernables(con) -> set[str]:
+    """Relecture R3 du 24/11 (Q2-06) : fiches dont la ligne Onisep du coût est aussi celle d'autres fiches que rien ne
+    distingue (même intitulé, même spécialité). Mesure du 24/11 sur la base servie : psup:30821 (ISEN, bachelor
+    informatique, jeux vidéo et réalité virtuelle, Marseille 11e, page publique de psup:39031) porte le prix du bachelor
+    cybersécurité de Toulon (AF.134378), seule ligne Onisep de l'UAI, que les deux fiches « Formation Bac + 3 » se
+    partagent ; 4 lignes ainsi partagées, 19 fiches de la vue courte (26 dans toute la base). Le coût peut être juste pour
+    l'une d'elles, sans qu'on sache laquelle."""
+    par_af: dict[str, set] = {}
+    for i, ident in con.execute("SELECT id, identifiant_source FROM valeur WHERE champ IN ('cout.scolarite_total_eur', "
+                                "'cout.scolarite_annuel_eur') AND statut = 'disponible' AND rattachement = 'onisep_uai_intitule'"):
+        par_af.setdefault(ident, set()).add(i)
+    ids = sorted({i for v in par_af.values() if len(v) > 1 for i in v})
+    cles = {}
+    for k in range(0, len(ids), 500):
+        lot = ids[k:k + 500]
+        cles.update({r[0]: (r[1], r[2]) for r in con.execute(
+            f"SELECT id, intitule, specialite FROM formation WHERE id IN ({','.join('?' * len(lot))})", lot)})
+    return {i for v in par_af.values() if len(v) > 1 and len({cles.get(x) for x in v}) == 1 for i in v}
+
+
+def prix_prive_court(form: dict, tout: dict, indiscernables: set[str] = frozenset()) -> set[str]:
+    """B572 (ordre 2026-11-24-0720) : une fiche privée dont la base porte un coût chiffré (Onisep, `src/collect/couts.py`)
+    le montre dans `lire_fiche` sans `detail` ; avant, seul son nom sortait dans « autres chiffres » (contre-relecture du
+    19/11, N-04 : ISEN Toulon, 7 500 euros en base, « ni prix »). Mesure du 24/11 sur la base servie : 1 128 fiches privées
+    sans couche 1 avec un coût chiffré ; source Onisep Idéo-Actions, relue sur 30 fiches le 23/09 (30 conformes,
+    results/donnee_etape_b/relecture_30_couts.md), extension aux 17 domaines non relue : 20 fiches à la relecture
+    indépendante du lot. Une fiche d'école de la couche 1 garde son seul prix (R1, `ecoles.prix_ecole`, retiré avant).
+    Levier `prix_prive_cache`."""
+    if sabotage() == "prix_prive_cache" or not str(form.get("statut") or "").startswith("Priv"):
+        return set()
+    if form.get("id") in indiscernables and sabotage() != "cout_partage_garde":
+        return set()
+    if not any(notion(k) in ("cout.scolarite_total_eur", "cout.scolarite_annuel_eur") and v.get("statut") == "disponible"
+               and v.get("rattachement") == "onisep_uai_intitule" for k, v in tout.items()):
+        return set()
+    return {n for n in PRIX_COURT if any(notion(k) == n and v.get("statut") == "disponible" for k, v in tout.items())}
 
 
 def _essentiel() -> frozenset:
@@ -1209,7 +1294,7 @@ class Outils:
         try:
             if nom == "chercher_connaissance":
                 from src.v2 import ecoles as ec
-                return ec.apres_outil(self, nom, params, self.chercher_connaissance(params, etat, embed))
+                return ec.apres_outil(self, nom, params, self.chercher_connaissance(params, etat, embed), etat)
             r = getattr(self, nom)(params, etat)
             from src.v2 import ecoles as ec
             r = ec.apres_outil(self, nom, params, r)
@@ -2363,7 +2448,7 @@ class Outils:
 
     def _lire_une(self, id_: str, detail_demande: bool, definies: set[str] | None = None) -> Resultat:
         f = self.formats
-        fiche = bc.lire_fiche(self.base, id_)
+        fiche = sans_cout_voisin(bc.lire_fiche(self.base, id_), self._indiscernables())   # R3, B699 (24/11)
         tout = fiche["valeurs"]
         detail = detail_demande or sabotage() == "essentiel_tout"
         # V3b couche 1, C3 : les champs `ecole_*` se rendent par la fiche type (src/v2/ecoles.py), jamais par le rendu
@@ -2378,10 +2463,14 @@ class Outils:
             # S-12 (relecture d'affichage du 18/11) : l'absence générique d'insertion ne sort pas à côté du devenir des
             # diplômés de l'école ; un chiffre d'insertion disponible, lui, reste.
             tout = {k: v for k, v in tout.items() if not (notion(k) == "insertion" and v["statut"] != "disponible")}
-        gardees = tout if detail else {k: v for k, v in tout.items() if notion(k) in _essentiel()}
+        prix_court = set() if detail else prix_prive_court(fiche["formation"], tout, self._indiscernables())
+        gardees = tout if detail else {k: v for k, v in tout.items() if notion(k) in _essentiel() | prix_court}
         sources: list[str] = []
         l_ecole, v_ecole = ec.lignes_ecole(self, fiche)
-        lignes = ([f._entete(fiche)] + l_ecole + self._nature_diplome(fiche["formation"]["id"])
+        # B571 : dans lire_fiche, la délivrance est dite par la ligne « Diplôme délivré par X » (lignes_ecole) ; l'en-tête ne
+        # la répète pas (contre-relecture R2 du 24/11). Les listes, sans cette ligne, gardent la marque (_designation).
+        entete = f._entete({**fiche, "formation": {**fiche["formation"], "intitule": intitule_lisible(fiche["formation"])}})
+        lignes = ([entete] + l_ecole + self._nature_diplome(fiche["formation"]["id"])
                   + self._ligne_prepa(fiche["formation"]["id"]) + self._ligne_sante(fiche["formation"]["id"]))
         definies = set() if definies is None else definies
         if ("non_selective" not in definies and sabotage() != "non_selective_sans_definition"
@@ -2469,7 +2558,7 @@ class Outils:
             cout = tout.get("cout")
             sans = {"cout"} if (sabotage() == "jargon_moteur_avant" or cout is None
                                 or cout["statut"] == "disponible") else set()
-            autres = sorted({notion(k) for k in tout} - _essentiel() - sans)
+            autres = sorted({notion(k) for k in tout} - _essentiel() - sans - prix_court)
             if autres:
                 noms = [self.libelles.get(n) or n for n in autres]
                 reste = f", et {len(noms) - AUTRES_MAX} autres" if len(noms) > AUTRES_MAX else ""
@@ -2905,7 +2994,7 @@ class Outils:
         fiches = {}
         for i in ids:
             try:
-                fiches[i] = bc.lire_fiche(self.base, i)
+                fiches[i] = sans_cout_voisin(bc.lire_fiche(self.base, i), self._indiscernables())   # R3, B699 (24/11)
             except bc.FiltreInvalide:
                 raise bc.FiltreInvalide(f"formation {i!r} inconnue ; la retrouver avec trouver_formation") from None
         f = self.formats
@@ -2998,8 +3087,13 @@ class Outils:
         f = self.par_id.get(fid)
         if f is None or sabotage() == "ligne_sans_type":
             return intitule or ""
-        texte, norme = intitule or "", f.get("intitule_norm") or ""
-        marques = []
+        # Relecture R2 du 24/11 : le titre lisible (B572) vaut aussi dans les listes ; la marque du bachelor se juge sur lui.
+        texte = intitule_lisible({"intitule": intitule or "", "type_libelle": f.get("type_libelle")})
+        norme = f.get("intitule_norm") or ""
+        if texte != (intitule or ""):
+            norme = normaliser(texte)
+        from src.v2 import ecoles as ec
+        marques = [m for m in (ec.marque_delivre(self, fid),) if m]       # B571 : la délivrance en premier
         if f["type"] == "las" and not re.search(r"(las|l as|acces sante)", norme):
             marques.append("LAS : licence avec option accès santé")
         if f["type"] == "ecole_ingenieur" and "bachelor" in (f.get("type_libelle") or "").lower() \
@@ -3109,6 +3203,11 @@ class Outils:
         if m:
             texte += f" ; {m} {'autre a' if m == 1 else 'autres ont'} la même ligne que celle-ci"
         return f" ({texte} ; {chiffres})"
+
+    def _indiscernables(self) -> set[str]:
+        if getattr(self, "_couts_indiscernables", None) is None:
+            self._couts_indiscernables = couts_indiscernables(self.base.con)
+        return self._couts_indiscernables
 
     def _nom_liste(self, fid: str, intitule: str | None) -> str:
         """L'intitulé d'une ligne de liste (`_designation`) suivi de la marque d'homonymie (R1). Toutes les listes de

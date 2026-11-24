@@ -1,7 +1,7 @@
 {
  "_origine": {
   "base_sha_fichier": "6c6761484548",
-  "ecrit_par": "docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py (version 3)"
+  "ecrit_par": "docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py (version 4)"
  },
  "seuils": {
   "autre_pct": 50,
@@ -13,7 +13,7 @@
    "id": "psup:26156",
    "pourquoi": "ESSEC, bachelor, Parcoursup, devenir, grade de licence",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": "Bachelor",
      "type_source": "onisep",
@@ -94,7 +94,8 @@
      "promotion": "2024",
      "salaire_median_net_eur": null,
      "salaire_promotion": null
-    }
+    },
+    "delivre_par": null
    },
    "places_parcoursup": {
     "champ": "places",
@@ -112,6 +113,7 @@
    "affichage": {
     "titre": "Bachelor, ESSEC Business School",
     "sous_titre": "Bachelor en sciences du management - diplôme d'études supérieures de management international",
+    "lieu": null,
     "etiquette": "Grade de licence",
     "bandeau": [
      {
@@ -137,7 +139,7 @@
    "id": "psup:26129",
    "pourquoi": "PSB, titrée « Formation des écoles de commerce et de management », programme grande école, salaire, 62 500 € sur 5 ans (C11)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": "Programme grande école",
      "type_source": "onisep",
@@ -268,7 +270,8 @@
      "promotion": "2024",
      "salaire_median_net_eur": 2690,
      "salaire_promotion": "2022"
-    }
+    },
+    "delivre_par": null
    },
    "places_parcoursup": {
     "champ": "places",
@@ -286,6 +289,7 @@
    "affichage": {
     "titre": "Programme grande école, PSB Paris School of Business",
     "sous_titre": "Diplôme du programme grande école de PSB",
+    "lieu": null,
     "etiquette": "Grade de master",
     "bandeau": [
      {
@@ -311,7 +315,7 @@
    "id": "psup:12043",
    "pourquoi": "EGC Chalon, sans devenir, visé sans grade (repli du titre), parts sans campus d'une porte (egalite_partie)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": null,
      "type_source": null,
@@ -391,7 +395,8 @@
       }
      ]
     },
-    "devenir": null
+    "devenir": null,
+    "delivre_par": null
    },
    "places_parcoursup": {
     "champ": "places",
@@ -409,6 +414,7 @@
    "affichage": {
     "titre": "Diplôme d'école visé par l'État, EGC de Chalon-sur-Saône",
     "sous_titre": "Diplôme supérieur en marketing, commerce et gestion",
+    "lieu": null,
     "etiquette": "Visé, sans valeur de licence",
     "bandeau": [
      {
@@ -434,7 +440,7 @@
    "id": "univ:e503246ef39",
    "pourquoi": "ESSEC, programme grande école, fiche `univ:` d'école, entrée après une prépa",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": "Programme grande école",
      "type_source": "onisep",
@@ -525,13 +531,15 @@
      "promotion": "2024",
      "salaire_median_net_eur": 3450,
      "salaire_promotion": "2022"
-    }
+    },
+    "delivre_par": null
    },
    "places_parcoursup": null,
    "etablissement": "ESSEC Business School",
    "affichage": {
     "titre": "Programme grande école, ESSEC Business School",
     "sous_titre": "Diplôme du programme grande école de l'ESSEC",
+    "lieu": null,
     "etiquette": "Grade de master",
     "bandeau": [
      {
@@ -557,7 +565,7 @@
    "id": "psup:26125",
    "pourquoi": "NEOMA Reims, école à plusieurs campus, devenir « tous campus confondus »",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": "Bachelor",
      "type_source": "onisep",
@@ -648,7 +656,8 @@
      "promotion": "2024",
      "salaire_median_net_eur": null,
      "salaire_promotion": null
-    }
+    },
+    "delivre_par": null
    },
    "places_parcoursup": {
     "champ": "places",
@@ -666,6 +675,7 @@
    "affichage": {
     "titre": "Bachelor, NEOMA Business School - Campus de Reims",
     "sous_titre": "Bachelor en sciences du management - diplôme d'études supérieures en développement international et entrepreneuriat",
+    "lieu": null,
     "etiquette": "Grade de licence",
     "bandeau": [
      {
@@ -691,7 +701,7 @@
    "id": "univ:ef185526a77",
    "pourquoi": "Clermont School of Business, porte BCE au campus de Clermont (40), Marrakech hors fiche (B597)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": "Programme grande école",
      "type_source": "onisep",
@@ -792,13 +802,15 @@
      "promotion": "2024",
      "salaire_median_net_eur": 2450,
      "salaire_promotion": "2022"
-    }
+    },
+    "delivre_par": null
    },
    "places_parcoursup": null,
    "etablissement": "Clermont School of Business (ESC Clermont)",
    "affichage": {
     "titre": "Programme grande école, Clermont School of Business (ESC Clermont)",
     "sous_titre": "Diplôme du programme grande école de Clermont School of Business",
+    "lieu": null,
     "etiquette": "Grade de master",
     "bandeau": [
      {
@@ -824,7 +836,7 @@
    "id": "univ:ed51e2fcf34",
    "pourquoi": "ESSEC et CentraleSupélec, prix en fourchette, admission sur dossier, autre > 50 % (B5, C2, C5)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": null,
      "type_source": null,
@@ -885,13 +897,15 @@
      "promotion": "2024",
      "salaire_median_net_eur": 3210,
      "salaire_promotion": "2022"
-    }
+    },
+    "delivre_par": null
    },
    "places_parcoursup": null,
    "etablissement": "ESSEC Business School",
    "affichage": {
     "titre": "Diplôme d'école visé par l'État, ESSEC Business School",
     "sous_titre": "Diplôme sciences des données et techniques analytiques pour la gestion",
+    "lieu": null,
     "etiquette": "Grade de master",
     "bandeau": [
      {
@@ -917,7 +931,7 @@
    "id": "univ:ea785331ae9",
    "pourquoi": "TBS, entrée après un bac+3 : la tuile garde la seule porte AST2 (B1)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": "Programme grande école",
      "type_source": "onisep",
@@ -1018,13 +1032,15 @@
      "promotion": "2024",
      "salaire_median_net_eur": 2680,
      "salaire_promotion": "2022"
-    }
+    },
+    "delivre_par": null
    },
    "places_parcoursup": null,
    "etablissement": "TBS Education",
    "affichage": {
     "titre": "Programme grande école, TBS Education",
     "sous_titre": "Diplôme du programme grande école de TBS Education",
+    "lieu": null,
     "etiquette": "Grade de master",
     "bandeau": [
      {
@@ -1050,7 +1066,7 @@
    "id": "psup:51917",
    "pourquoi": "ISC Paris, parcours Sport-Études : titre avec le parcours, pas de tuile de places du programme (B4) ; dont 200 à Paris (C9)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": "Bachelor",
      "type_source": "onisep",
@@ -1181,13 +1197,15 @@
      "promotion": "2024",
      "salaire_median_net_eur": null,
      "salaire_promotion": null
-    }
+    },
+    "delivre_par": null
    },
    "places_parcoursup": null,
    "etablissement": "Institut Supérieur de Commerce de Paris",
    "affichage": {
     "titre": "Bachelor, Institut Supérieur de Commerce de Paris",
     "sous_titre": "Parcours Sport-Etudes (Football), Bachelor en sciences du management - diplôme d'études supérieures en management",
+    "lieu": null,
     "etiquette": "Grade de licence",
     "bandeau": [
      {
@@ -1213,7 +1231,7 @@
    "id": "univ:eb39fbd029e",
    "pourquoi": "GEM, prix publié pour 2 années sur 3 (C1), porte de la fiche en admission sur titres de 1re année (C3)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": "Bachelor",
      "type_source": "onisep",
@@ -1283,13 +1301,15 @@
       }
      ]
     },
-    "devenir": null
+    "devenir": null,
+    "delivre_par": null
    },
    "places_parcoursup": null,
    "etablissement": "GEM Alpine Business School",
    "affichage": {
     "titre": "Bachelor, GEM Alpine Business School",
     "sous_titre": "Bachelor en sciences du management - diplôme supérieur en développement digital et commercial",
+    "lieu": null,
     "etiquette": "Grade de licence",
     "bandeau": [
      {
@@ -1315,7 +1335,7 @@
    "id": "psup:26268",
    "pourquoi": "EM Strasbourg, gratuit en apprentissage (C6)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": "Bachelor",
      "type_source": "onisep",
@@ -1405,7 +1425,8 @@
       }
      ]
     },
-    "devenir": null
+    "devenir": null,
+    "delivre_par": null
    },
    "places_parcoursup": {
     "champ": "places",
@@ -1423,6 +1444,7 @@
    "affichage": {
     "titre": "Bachelor, Ecole management Strasbourg",
     "sous_titre": "Bachelor en sciences du management - diplôme d'affaires internationales",
+    "lieu": null,
     "etiquette": "Grade de licence",
     "bandeau": [
      {
@@ -1448,7 +1470,7 @@
    "id": "univ:e4293d13080",
    "pourquoi": "autre situation entre 40 et 50 % : le chiffre reste, la part non détaillée est dite (B2)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": null,
      "type_source": null,
@@ -1519,13 +1541,15 @@
      "promotion": "2024",
      "salaire_median_net_eur": 2800,
      "salaire_promotion": "2021"
-    }
+    },
+    "delivre_par": null
    },
    "places_parcoursup": null,
    "etablissement": "Institut Français de la Mode",
    "affichage": {
     "titre": "Diplôme d'école visé par l'État, Institut Français de la Mode",
     "sous_titre": "Créateur-concepteur de mode",
+    "lieu": null,
     "etiquette": "Grade de master",
     "bandeau": [
      {
@@ -1551,7 +1575,7 @@
    "id": "psup_app:48138",
    "pourquoi": "ASCENCIA en apprentissage : gratuit pour l'apprenti (R2)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": "Bachelor",
      "type_source": "onisep",
@@ -1621,7 +1645,8 @@
       }
      ]
     },
-    "devenir": null
+    "devenir": null,
+    "delivre_par": null
    },
    "places_parcoursup": {
     "champ": "places",
@@ -1639,6 +1664,7 @@
    "affichage": {
     "titre": "Bachelor, ASCENCIA Business School - Evry",
     "sous_titre": "Bachelor gestion et développement commercial",
+    "lieu": null,
     "etiquette": "Visé, sans valeur de licence",
     "bandeau": [
      {
@@ -1664,7 +1690,7 @@
    "id": "psup:12047",
    "pourquoi": "EGC, prix de la 1re année seulement, suite du cursus",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": null,
      "type_source": null,
@@ -1744,7 +1770,8 @@
       }
      ]
     },
-    "devenir": null
+    "devenir": null,
+    "delivre_par": null
    },
    "places_parcoursup": {
     "champ": "places",
@@ -1762,6 +1789,7 @@
    "affichage": {
     "titre": "Diplôme d'école visé par l'État, EGC Guyane",
     "sous_titre": "Diplôme supérieur en marketing, commerce et gestion",
+    "lieu": null,
     "etiquette": "Visé, sans valeur de licence",
     "bandeau": [
      {
@@ -1787,7 +1815,7 @@
    "id": "univ:e622e70ead2",
    "pourquoi": "Rennes, porte egalite dont une part entre à bac+4 : « Plusieurs voies » (C1 v3)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": null,
      "type_source": null,
@@ -1868,13 +1896,15 @@
      "promotion": "2024",
      "salaire_median_net_eur": null,
      "salaire_promotion": null
-    }
+    },
+    "delivre_par": null
    },
    "places_parcoursup": null,
    "etablissement": "Rennes School of Business",
    "affichage": {
     "titre": "Diplôme d'école visé par l'État, Rennes School of Business",
     "sous_titre": "Diplôme supérieur en finance internationale",
+    "lieu": null,
     "etiquette": "Grade de master",
     "bandeau": [
      {
@@ -1900,7 +1930,7 @@
    "id": "univ:e264d66baf4",
    "pourquoi": "ISC, deux portes de même nombre à l'entrée : jamais additionnées (C1 v3)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": null,
      "type_source": null,
@@ -1990,13 +2020,15 @@
       }
      ]
     },
-    "devenir": null
+    "devenir": null,
+    "delivre_par": null
    },
    "places_parcoursup": null,
    "etablissement": "Institut Supérieur de Commerce",
    "affichage": {
     "titre": "Diplôme d'école visé par l'État, Institut Supérieur de Commerce",
     "sous_titre": "Diplôme d'études avancées en management international des entreprises",
+    "lieu": null,
     "etiquette": "Visé, sans valeur de master",
     "bandeau": [
      {
@@ -2022,7 +2054,7 @@
    "id": "psup:50683",
    "pourquoi": "European track : précision du parcours (C3 v3)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": "Bachelor",
      "type_source": "onisep",
@@ -2082,13 +2114,15 @@
       }
      ]
     },
-    "devenir": null
+    "devenir": null,
+    "delivre_par": null
    },
    "places_parcoursup": null,
    "etablissement": "EMLV - École de Management Léonard De Vinci",
    "affichage": {
     "titre": "Bachelor, EMLV - École de Management Léonard De Vinci",
     "sous_titre": "European track, Bachelor en sciences du management - affaires et relations internationales",
+    "lieu": null,
     "etiquette": "Grade de licence",
     "bandeau": [
      {
@@ -2114,7 +2148,7 @@
    "id": "psup:26443",
    "pourquoi": "ESRA, 28 diplômés et 47 % non détaillés : la part et l'effectif dans la tuile (B2, arbitrage du 21/11 au soir)",
    "ecole": {
-    "version": "2",
+    "version": "3",
     "titre": {
      "type": null,
      "type_source": null,
@@ -2205,7 +2239,8 @@
      "promotion": "2024",
      "salaire_median_net_eur": null,
      "salaire_promotion": null
-    }
+    },
+    "delivre_par": null
    },
    "places_parcoursup": {
     "champ": "places",
@@ -2223,6 +2258,7 @@
    "affichage": {
     "titre": "Diplôme d'école visé par l'État, ESRA - Paris",
     "sous_titre": "Diplôme d'études supérieures du film d'animation",
+    "lieu": null,
     "etiquette": "Visé, sans valeur de licence",
     "bandeau": [
      {
@@ -2240,6 +2276,230 @@
      {
       "valeur": "39 %",
       "libelle": "en emploi salarié en France, 47 % non détaillés, sur 28 diplômés"
+     }
+    ]
+   }
+  },
+  {
+   "id": "univ:ebb1200083c",
+   "pourquoi": "HEC, diplôme délivré par l'École polytechnique : titre et lieu de la formation (B571, version 3)",
+   "ecole": {
+    "version": "3",
+    "titre": {
+     "type": "MSc",
+     "type_source": "onisep",
+     "libelle": "MSc, délivré par l'École polytechnique",
+     "intitule": "Master of Science and Technology",
+     "precision": null
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "master",
+     "rncp": "RNCP42015",
+     "rncp_fin": "31/08/2030"
+    },
+    "niveau": {
+     "entree_bac_plus": 3,
+     "sortie_bac_plus": 5,
+     "duree_ans": 2
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'un master.",
+    "valeur_reference": null,
+    "prix": {
+     "statut": "fourchette",
+     "total_eur": null,
+     "annees": null,
+     "par_an_eur": null,
+     "min_eur": 26000,
+     "max_eur": 38400,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "suite": null,
+     "gratuit_apprentissage": null
+    },
+    "places": null,
+    "devenir": null,
+    "delivre_par": {
+     "nom": "l'École polytechnique",
+     "lieu": "École des Hautes Études Commerciales de Paris"
+    }
+   },
+   "places_parcoursup": null,
+   "etablissement": "École des Hautes Études Commerciales de Paris",
+   "affichage": {
+    "titre": "MSc, délivré par l'École polytechnique",
+    "sous_titre": "Master of Science and Technology",
+    "lieu": "Lieu de la formation : École des Hautes Études Commerciales de Paris",
+    "etiquette": "Grade de master",
+    "bandeau": [
+     {
+      "valeur": "Bac+5",
+      "libelle": "en 2 ans, après un bac+3"
+     },
+     {
+      "valeur": "26 000 à 38 400 €",
+      "libelle": "le cursus, selon le parcours"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "places"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "devenir des diplômés"
+     }
+    ]
+   }
+  },
+  {
+   "id": "psup:43298",
+   "pourquoi": "UTC, fiche Parcoursup, diplôme délivré par EDHEC Business School (B571)",
+   "ecole": {
+    "version": "3",
+    "titre": {
+     "type": "Bachelor",
+     "type_source": "onisep",
+     "libelle": "Bachelor, délivré par EDHEC Business School",
+     "intitule": "Bachelor en sciences du management - diplôme supérieur de management international de l'entreprise",
+     "precision": null
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "licence",
+     "rncp": "RNCP40715",
+     "rncp_fin": "31/08/2030"
+    },
+    "niveau": {
+     "entree_bac_plus": 0,
+     "sortie_bac_plus": 4,
+     "duree_ans": 4
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'une licence. Avec lui, on peut candidater en master, à l'université comme en école.",
+    "valeur_reference": null,
+    "prix": {
+     "statut": "total",
+     "total_eur": 64800,
+     "annees": 4,
+     "par_an_eur": 16200,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2027",
+     "suite": null,
+     "gratuit_apprentissage": null
+    },
+    "places": null,
+    "devenir": null,
+    "delivre_par": {
+     "nom": "EDHEC Business School",
+     "lieu": "UTC Université de Technologie de Compiègne"
+    }
+   },
+   "places_parcoursup": {
+    "champ": "places",
+    "libelle": "Places",
+    "session": "2025",
+    "valeur": 30,
+    "unite": "places",
+    "source": {
+     "id": "parcoursup_2025",
+     "libelle": "Parcoursup 2025 (MESR)",
+     "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+    }
+   },
+   "etablissement": "UTC Université de Technologie de Compiègne",
+   "affichage": {
+    "titre": "Bachelor, délivré par EDHEC Business School",
+    "sous_titre": "Bachelor en sciences du management - diplôme supérieur de management international de l'entreprise",
+    "lieu": "Lieu de la formation : UTC Université de Technologie de Compiègne",
+    "etiquette": "Grade de licence",
+    "bandeau": [
+     {
+      "valeur": "Bac+4",
+      "libelle": "en 4 ans, après le bac"
+     },
+     {
+      "valeur": "16 200 €",
+      "libelle": "par an en moyenne"
+     },
+     {
+      "valeur": "30",
+      "libelle": "places sur Parcoursup en 2025"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "devenir des diplômés"
+     }
+    ]
+   }
+  },
+  {
+   "id": "univ:e3bd9db5c24",
+   "pourquoi": "Besign, diplôme de « L'École de design Nantes Atlantique » : article en minuscule (B571)",
+   "ecole": {
+    "version": "3",
+    "titre": {
+     "type": null,
+     "type_source": null,
+     "libelle": "Diplôme délivré par l'École de design Nantes Atlantique",
+     "intitule": "Designer",
+     "precision": null
+    },
+    "reconnaissance": {
+     "vise": true,
+     "grade": "master",
+     "rncp": "RNCP41956",
+     "rncp_fin": "31/08/2027"
+    },
+    "niveau": {
+     "entree_bac_plus": 0,
+     "sortie_bac_plus": 5,
+     "duree_ans": 5
+    },
+    "valeur": "Il est contrôlé par l'État et il a la même valeur qu'un master.",
+    "valeur_reference": null,
+    "prix": {
+     "statut": "total",
+     "total_eur": 48100,
+     "annees": 5,
+     "par_an_eur": 9600,
+     "min_eur": null,
+     "max_eur": null,
+     "premiere_annee_eur": null,
+     "annee_tarif": "2026",
+     "suite": null,
+     "gratuit_apprentissage": null
+    },
+    "places": null,
+    "devenir": null,
+    "delivre_par": {
+     "nom": "l'École de design Nantes Atlantique",
+     "lieu": "Besign - The Sustainable Design School"
+    }
+   },
+   "places_parcoursup": null,
+   "etablissement": "Besign - The Sustainable Design School",
+   "affichage": {
+    "titre": "Diplôme délivré par l'École de design Nantes Atlantique",
+    "sous_titre": "Designer",
+    "lieu": "Lieu de la formation : Besign - The Sustainable Design School",
+    "etiquette": "Grade de master",
+    "bandeau": [
+     {
+      "valeur": "Bac+5",
+      "libelle": "en 5 ans, après le bac"
+     },
+     {
+      "valeur": "9 600 €",
+      "libelle": "par an en moyenne"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "places"
+     },
+     {
+      "valeur": "Non publié",
+      "libelle": "devenir des diplômés"
      }
     ]
    }

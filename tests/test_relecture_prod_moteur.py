@@ -286,11 +286,12 @@ def test_r2_base_poissy_retrouve_ses_apprentissages(o):
 # ── M6b, M6e, M6g : ce que la ligne de liste et l'en-tête de comparer disent ─────────────────────────────────────────
 def _temoin_m6(o) -> bool:
     """Le Mans : la LAS psup:26861 (15 places) portait le nom exact de la licence psup:8736 (220 places) ; psup:39312,
-    bachelor d'UniLaSalle, s'affichait « Formation Bac + 3 »."""
+    bachelor d'UniLaSalle, s'affichait « Formation Bac + 3 ». Lot fiches justes (24/11, relecture R2) : le titre lisible
+    du gabarit vide vaut aussi dans les listes (`intitule_lisible`), il dit le bachelor et sa durée sans la marque."""
     t = o.executer("comparer", {"ids": ["psup:26861", "psup:8736", "psup:39312"]}).texte
     return ("[psup:26861] Licence - Portail Droit - Parcours Droit Général (LAS : licence avec option accès santé) |" in t
             and "[psup:8736] Licence - Portail Droit - Parcours Droit Général | Le Mans" in t
-            and "[psup:39312] Formation Bac + 3 (bachelor d'école d'ingénieurs, bac + 3) |" in t)
+            and "[psup:39312] Bachelor d'une école d'ingénieurs, entrée après le bac, diplôme de niveau bac + 3 |" in t)
 
 
 def test_m6_la_ligne_dit_ce_qui_distingue(o, sabote):
