@@ -1,0 +1,229 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-11-24T11:12:01Z",
+ "plafond_usd": 0.3,
+ "tours": [
+  {
+   "nom": "sans_recherche",
+   "question": "Comment tu fonctionnes, d'où viennent tes chiffres ?",
+   "conversation": "19a93e64",
+   "statut": 200,
+   "latence_s": 6.6,
+   "cout_usd": 0.03048,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "mistral",
+     "secondes": 0.92,
+     "entree": 9288,
+     "cache": 9152,
+     "sortie": 78,
+     "raisonnement": 43,
+     "fin": "tool_calls"
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 4.86,
+     "entree": 10032,
+     "cache": 9216,
+     "sortie": 629,
+     "raisonnement": 158,
+     "fin": "stop"
+    }
+   ],
+   "reponse": "Je suis Claire, une intelligence artificielle — pas une personne — qui aide à s'orienter après le bac sur la plateforme Clairière : licences, BUT, BTS, prépas, masters et formations de santé. Je ne remplace pas un conseiller d'orientation, et le choix reste le tien (Clairière).\n\n**D'où viennent mes chiffres**\n- Je connais 35 000 formations, tirées de Parcoursup, de MonMaster, des sites d'universités, des données d'inscription du ministère de l'Enseignement supérieur et, pour des écoles privées hors Parcoursup, de l'Onisep et du RNCP, avec leurs chiffres publics : places, taux d'accès, insertion des diplômés (Clairière).\n- Les chiffres d'insertion viennent du ministère (InserSup pour les licences, masters, BUT et écoles d'ingénieurs ; InserJeunes pour les BTS), les métiers des fiches de l'Onisep, et les règles d'accès (PASS, LAS...) des textes officiels (Clairière).\n- Ce sont surtout des chiffres de 2023 à 2025, et des salaires des diplômés 2022. Je cite mes sources, et quand une donnée me manque, je le dis plutôt que de l'inventer (Clairière).\n\n**Tes données et mes limites**\n- Tes conversations et ce que je retiens de toi sont chiffrés sur ton compte et hébergés en Europe ; personne de l'équipe ne les lit, sauf les conversations que tu choisis de partager pour aider à m'améliorer (Clairière).\n- Je peux me tromper ou généraliser sans appui : avant de décider, vérifie les chiffres importants sur la fiche Parcoursup ou MonMaster de la formation, que je cite (Clairière).\n\nTu veux que je te montre comment je cherche, par exemple sur une formation qui t'intéresse ?\n\nSources :\n- Clairière : « Comment je fonctionne » (relu le 2026-11-14)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : « Comment Claire fonctionne, d'où viennent ses chiffres, ses… »",
+     "n": 1,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 4,
+     "erreur": null,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "clairiere-fonctionnement",
+       "nom": "Clairière",
+       "titre": "Comment je fonctionne"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Je suis Claire, une intelligence artificielle — pas une personne — qui aide à s'orienter après le bac sur la plateforme Clairière : licences, BUT, BTS, prépas, masters et formations de santé. Je ne remplace pas un conseiller d'orientation, et le choix reste le tien (Clairière).\n\n**D'où viennent mes chiffres**\n- Je connais 35 000 formations, tirées de Parcoursup, de MonMaster, des sites d'universités, des données d'inscription du ministère de l'Enseignement supérieur et, pour des écoles privées hors Parcoursup, de l'Onisep et du RNCP, avec leurs chiffres publics : places, taux d'accès, insertion des diplômés (Clairière).\n- Les chiffres d'insertion viennent du ministère (InserSup pour les licences, masters, BUT et écoles d'ingénieurs ; InserJeunes pour les BTS), les métiers des fiches de l'Onisep, et les règles d'accès (PASS, LAS...) des textes officiels (Clairière).\n- Ce sont surtout des chiffres de 2023 à 2025, et des salaires des diplômés 2022. Je cite mes sources, et quand une donnée me manque, je le dis plutôt que de l'inventer (Clairière).\n\n**Tes données et mes limites**\n- Tes conversations et ce que je retiens de toi sont chiffrés sur ton compte et hébergés en Europe ; personne de l'équipe ne les lit, sauf les conversations que tu choisis de partager pour aider à m'améliorer (Clairière).\n- Je peux me tromper ou généraliser sans appui : avant de décider, vérifie les chiffres importants sur la fiche Parcoursup ou MonMaster de la formation, que je cite (Clairière).\n\nTu veux que je te montre comment je cherche, par exemple sur une formation qui t'intéresse ?\n\nSources :\n- Clairière : « Comment je fonctionne » (relu le 2026-11-14)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 6936.1,
+     "conversation_id": "prod-cerveau-mistral-sans_recherche-06338723",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : « Comment Claire fonctionne, d'où viennent ses chiffres, ses… »",
+        "trouve": 4,
+        "erreur": null,
+        "texte_fin": "4 extraits trouvés dans les pages officielles"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 1,
+      "ouvrir": false,
+      "fiches_lues": [],
+      "pages": [
+       {
+        "provenance": "Clairière",
+        "titre": "Comment je fonctionne",
+        "lien": null
+       }
+      ],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-568fc8595e904ff0b8e58842",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.03048,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "mistral",
+       "secondes": 0.92,
+       "entree": 9288,
+       "cache": 9152,
+       "sortie": 78,
+       "raisonnement": 43,
+       "fin": "tool_calls"
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 4.86,
+       "entree": 10032,
+       "cache": 9216,
+       "sortie": 629,
+       "raisonnement": 158,
+       "fin": "stop"
+      }
+     ],
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "Comment Claire fonctionne, d'où viennent ses chiffres, ses sources",
+         "theme": "T0"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "deja_usd": 0.068601,
+ "health_apres": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "48e853905c25",
+  "base_sha_fichier": "6c6761484548",
+  "corpus_sha": "1c66a8112920",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "32ea3ed05ef4",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 3,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "mistral",
+   "modele": "zai-glm-5-3",
+   "serveur": "https://api.eu.mistral.ai",
+   "secours": {
+    "fournisseur": "scaleway",
+    "modele": "glm-5.3",
+    "serveur": "https://api.scaleway.ai",
+    "silence_s": 15.0
+   },
+   "silence_s": null,
+   "demande": "mistral",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "total_usd": 0.099081,
+ "verdict": "VERT",
+ "ecarts_apres": []
+}

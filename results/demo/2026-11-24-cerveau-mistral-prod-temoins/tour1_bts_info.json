@@ -1,0 +1,276 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-11-24T11:05:51Z",
+ "plafond_usd": 0.3,
+ "tours": [
+  {
+   "nom": "bts_info",
+   "question": "Je suis en terminale STI2D, c'est quoi la différence entre un BTS SIO et un BUT informatique ?",
+   "conversation": "51ff9c16",
+   "statut": 200,
+   "latence_s": 199.67,
+   "cout_usd": 0.019879,
+   "verdict": "ROUGE",
+   "motifs": [
+    "secours de l'échéance : vide"
+   ],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "mistral",
+     "secondes": 171.03,
+     "entree": 9300,
+     "cache": 0,
+     "sortie": 1486,
+     "raisonnement": 1380,
+     "fin": "tool_calls"
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 36.77,
+     "echec": "ReadTimeout"
+    }
+   ],
+   "reponse": "Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 1,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les formations BTS Services informatiques aux organisations",
+     "n": 2,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 409,
+     "erreur": null,
+     "texte": "409 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les formations BUT Informatique",
+     "n": 3,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 50,
+     "erreur": null,
+     "texte": "50 formations trouvées"
+    },
+    {
+     "type": "sources",
+     "sources": []
+    },
+    {
+     "type": "token",
+     "content": "Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+    },
+    {
+     "type": "done",
+     "latency_ms": 211143.6,
+     "conversation_id": "prod-cerveau-mistral-bts_info-db36f1c4",
+     "version": "v2w",
+     "secours": "vide",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       },
+       {
+        "n": 2,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations BTS Services informatiques aux organisations",
+        "trouve": 409,
+        "erreur": null,
+        "texte_fin": "409 formations trouvées"
+       },
+       {
+        "n": 3,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations BUT Informatique",
+        "trouve": 50,
+        "erreur": null,
+        "texte_fin": "50 formations trouvées"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-51a8da61db87423598e76aa5",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": true,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.019879,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "mistral",
+       "secondes": 171.03,
+       "entree": 9300,
+       "cache": 0,
+       "sortie": 1486,
+       "raisonnement": 1380,
+       "fin": "tool_calls"
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 36.77,
+       "echec": "ReadTimeout"
+      }
+     ],
+     "profil_champs": [
+      "niveau_actuel",
+      "statut",
+      "voie_bac"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": null,
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "niveau_actuel": "terminale",
+         "statut": "lyceen",
+         "voie_bac": "sti2d"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "filieres": [
+          "Services informatiques aux organisations"
+         ],
+         "limite": 5,
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "filieres": [
+          "Informatique"
+         ],
+         "limite": 5,
+         "types": [
+          "but"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "arret": "arrêt au premier rouge, après « bts_info »",
+ "health_apres": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "48e853905c25",
+  "base_sha_fichier": "6c6761484548",
+  "corpus_sha": "1c66a8112920",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "32ea3ed05ef4",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 1,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "mistral",
+   "modele": "zai-glm-5-3",
+   "serveur": "https://api.eu.mistral.ai",
+   "secours": {
+    "fournisseur": "scaleway",
+    "modele": "glm-5.3",
+    "serveur": "https://api.scaleway.ai",
+    "silence_s": 15.0
+   },
+   "silence_s": null,
+   "demande": "mistral",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "total_usd": 0.019879,
+ "verdict": "ROUGE",
+ "ecarts_apres": []
+}
