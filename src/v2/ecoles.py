@@ -13,8 +13,11 @@ Règles (CONCEPTION-couche-1.md ; C3-fonctions-touchees.md) :
   leur propre bloc, « Formations d'écoles hors Parcoursup (selon l'Onisep et le RNCP) », sous les filtres de la recherche,
   statut `prive` compris ; un filtre sur un chiffre national (taux d'accès, places…) les écarte et le dit ;
 - D4 : sous une recherche de licences, un bloc à part « Formations d'écoles de même valeur qu'une licence » (grades de
-  licence seuls) ; sous une recherche de masters, « … qu'un master » (grades de master, portes M1 et M2 seules) ; la
-  liste nationale n'est jamais changée ;
+  licence seuls) ; sous une recherche de masters, « … qu'un master » (grades de master, portes M1 et M2 seules). Les
+  blocs viennent après la liste nationale, jamais mêlés à elle : D4 (Matteo 15706) exige seulement de ne jamais mêler
+  les écoles aux licences ou aux masters (correction du 24/11, B589 : ce commentaire disait « la liste nationale n'est
+  jamais changée », ce que D4 ne dit pas ; et `bloc_ecoles` complète la phrase « 0 formation(s) trouvée(s) » quand la
+  liste est vide) ;
 - chaque ligne de bloc porte un prix ou « prix : à lire sur la fiche » ;
 - concours : un nom de banque dans `trouver_formation` ou `chercher_connaissance` rend sa fiche (`concours:<clé>`).
 Leviers (règle 9), `ORIENTIA_SABOTAGE_V2` : `jointure_ecole_eteinte`, `bloc_melange`, `bloc_sans_grade`,
@@ -707,8 +710,9 @@ def classer_par_texte(o, ids: list[str], texte: str) -> list[str]:
     """Point 4 de la relecture de Jarvis (24/11) : la part réservée prenait les 5 premières par id (Q08 : Strate restait
     dans « … et 26 autre(s) »). Elle est rangée par le BM25 des termes discriminants du texte (le message de l'élève et
     le filtre d'intitulé de la recherche), puis par id. Sans message ni terme discriminant, c'est l'ordre des ids
-    (comportement connu, mesuré le 24/11, `sondes/vide.py`). La liste principale n'est pas touchée (D4). Levier
-    `ecoles_liste_par_id`."""
+    (comportement connu, mesuré le 24/11, `sondes/vide.py`). Seule la part réservée est rangée : la liste principale
+    est inchangée, vérifié par préfixe (`test_liste_tronquee_montre_les_ecoles_a_part`, RENDUS-3.md) ; D4 (Matteo
+    15706) exige seulement de ne jamais mêler les écoles aux licences ou aux masters. Levier `ecoles_liste_par_id`."""
     if _sab() == "ecoles_liste_par_id":
         return list(ids)
     rang = {i: k for k, i in enumerate(_rang_bm25(o, _termes_discriminants(o, texte)))}
@@ -719,9 +723,10 @@ def bloc_ecoles_de_la_liste(o, r, ids_tous: list[str], texte: str = "", limite: 
     """Arbitrage (c) de Jarvis (24/11) : la liste nationale d'une recherche est rangée par id et tronquée ; une fiche
     d'école de la recherche peut ne jamais être vue (Q08 du banc du 24/11 : Strate, psup:26224, dans les 430 résultats,
     pas dans les 10 listés). Les fiches d'école de la recherche que la liste ne montre pas viennent dans un bloc à part,
-    avec leur valeur et leur prix, rangées par `classer_par_texte`. La liste nationale n'est pas changée (D4, Matteo
-    15706). Les ids rejoignent `r.ids` sans valeurs, comme `bloc_ecoles` : une fiche citée et jamais lue est lue d'office
-    (M5). Levier `ecoles_liste_absentes`."""
+    avec leur valeur et leur prix, rangées par `classer_par_texte`. La liste principale est inchangée, vérifié par
+    préfixe (`test_liste_tronquee_montre_les_ecoles_a_part`, RENDUS-3.md) ; D4 (Matteo 15706) exige seulement de ne
+    jamais mêler les écoles aux licences ou aux masters. Les ids rejoignent `r.ids` sans valeurs, comme `bloc_ecoles` :
+    une fiche citée et jamais lue est lue d'office (M5). Levier `ecoles_liste_absentes`."""
     if _sab() == "ecoles_liste_absentes" or not getattr(o, "ecole_val", None):
         return r
     meta = r.meta or {}

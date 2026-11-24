@@ -1,7 +1,8 @@
 """B589, part réservée sous une liste tronquée (ordre 2026-11-24-1805, option A) : docs/couverture/fiches_recherche/.
 
 Sous `chercher_formations` tronquée, les fiches d'école de la recherche que la liste ne montre pas viennent à part, avec
-leur valeur et leur prix, rangées par les mots du message de l'élève ; la liste nationale n'est pas changée (D4).
+leur valeur et leur prix, rangées par les mots du message de l'élève ; la liste principale est inchangée, vérifié par
+préfixe ; D4 (Matteo 15706) exige seulement de ne jamais mêler les écoles aux licences ou aux masters.
 Sur la base servie (`V3B_BASE_TRAVAIL`, sautés sans elle, comme `test_ecoles_moteur.py`). Chaque levier doit faire
 rougir le test qui le garde (règle 9). Arguments réels du banc du 24/11 (results/multiversion/2026-11-24_fiches_justes)."""
 import json
@@ -57,7 +58,8 @@ def test_liste_tronquee_montre_les_ecoles_a_part(outils, monkeypatch):
     bloc = r.texte.split(ec.TETE_FICHES_LISTE, 1)[1]
     assert bloc.count("| diplôme ") == ec.MAX_FICHES_RECHERCHE and "... et 26 autre(s)." in bloc
     assert set(montres(r)) <= set(r.ids)       # rendues, donc lues d'office si le brouillon les cite (M5)
-    # La liste nationale n'est pas changée (D4) : le texte d'avant le bloc est celui du levier qui l'éteint.
+    # La liste principale est inchangée : le texte d'avant le bloc est celui du levier qui l'éteint
+    # (D4 exige seulement de ne jamais mêler les écoles aux licences ou aux masters).
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "ecoles_liste_absentes")
     avant = jouer(outils, "chercher_formations", Q08_RECHERCHE, Q08_ELEVE)
     assert ec.TETE_FICHES_LISTE not in avant.texte
