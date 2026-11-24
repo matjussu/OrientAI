@@ -1,0 +1,78 @@
+{
+ "plafonds_usd": {
+  "openai": 9.5,
+  "mistral": 0.15
+ },
+ "depense_usd": {
+  "mistral": 0.084628
+ },
+ "max_conversation_usd": {
+  "mistral": 0.046758
+ },
+ "non_mesures": 0,
+ "runs": [
+  {
+   "at": "2026-11-24T20:44:03+01:00",
+   "version": "v2w",
+   "banc": "fiches_justes",
+   "banc_sha256": "eea215cd500d35939ef8888f1112e6a0f5ead6e24a8fdd1ffd2b4d4bec40a252",
+   "git_commit": "10c492d03b976c86381451ae45f149f6d6f79929",
+   "git_dirty": false,
+   "empreinte": {
+    "version": "v2w",
+    "modele": "zai-glm-5-3",
+    "modele_filtre": "mistral-small-2603",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt": "v11",
+    "prompt_fichier_sha": "b76f2e49189e",
+    "src_v2_sha": "ce6cfdaf490a",
+    "base_sha_fichier": "6c6761484548",
+    "corpus_sha": "1c66a8112920",
+    "config_index": "page",
+    "seuil_cosinus": 0.82,
+    "base_empreinte": "32ea3ed05ef4"
+   },
+   "tours_joues": 1,
+   "erreurs": 0,
+   "cout_usd": 0.0495,
+   "secondes": 15,
+   "cout_facture_usd": 0.03787,
+   "garde": "facture",
+   "arret": null,
+   "restantes": 0,
+   "fichier": "v2w__fiches_justes.jsonl"
+  },
+  {
+   "at": "2026-11-24T21:18:14+01:00",
+   "version": "v2w",
+   "banc": "fiches_justes",
+   "banc_sha256": "eea215cd500d35939ef8888f1112e6a0f5ead6e24a8fdd1ffd2b4d4bec40a252",
+   "git_commit": "10c492d03b976c86381451ae45f149f6d6f79929",
+   "git_dirty": false,
+   "empreinte": {
+    "version": "v2w",
+    "modele": "zai-glm-5-3",
+    "modele_filtre": "mistral-small-2603",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt": "v11",
+    "prompt_fichier_sha": "b76f2e49189e",
+    "src_v2_sha": "ce6cfdaf490a",
+    "base_sha_fichier": "6c6761484548",
+    "corpus_sha": "1c66a8112920",
+    "config_index": "page",
+    "seuil_cosinus": 0.82,
+    "base_empreinte": "32ea3ed05ef4"
+   },
+   "tours_joues": 1,
+   "erreurs": 0,
+   "cout_usd": 0.0584,
+   "secondes": 33,
+   "cout_facture_usd": 0.046758,
+   "garde": "facture",
+   "arret": null,
+   "restantes": 0,
+   "fichier": "v2w__fiches_justes.jsonl"
+  }
+ ],
+ "estimations": []
+}
