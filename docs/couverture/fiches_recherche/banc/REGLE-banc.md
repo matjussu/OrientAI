@@ -23,14 +23,15 @@ V3B-Q08, 2 passages, environ 0,08 USD, plafond 0,15 USD.
 
 ## 2. Version jouée : celle qui partira en prod
 
-- `v2w`, tête **826afa7d** de `feat/b589-fiches-recherche` pour le code (écrite par le lanceur dans `budget.json` : ce
-  sera la tête du worktree au lancement, docs seules en plus), `src_v2_sha` **5f8f322f4f4c** (C6 de l'option A, sur git
-  archive de 77fbf619), base servie `~/projets/_orientai-ref/v3b-construction-2026-11-19d/base_etape_c.sqlite` (fichier
+- `v2w`, tête de `feat/b589-fiches-recherche` qui porte **41614cb4** (écrite par le lanceur dans `budget.json`),
+  `src_v2_sha` **ce6cfdaf490a** (C6 sur git archive de 41614cb4 : commentaires corrigés, AST sans docstrings identique à
+  826afa7d, `SUITE.md` du lot ; décision de Jarvis du 24/11 : le banc et la prod partent sur cette tête), base servie `~/projets/_orientai-ref/v3b-construction-2026-11-19d/base_etape_c.sqlite` (fichier
   6c6761484548), corpus 1c66a8112920, prompt b76f2e49189e.
 - Conditions du banc du 24/11 : `ORIENTIA_MEMOIRE=on`, `ORIENTIA_RELECTURE=comptage`, `ORIENTIA_VERIFICATEUR=observation`,
   `ORIENTIA_ECHEANCE_S=210`, `ORIENTIA_DATE_FIGEE=2026-11-18`, aucune mémoire passée.
 - Joué depuis le worktree complet `~/projets/OrientIA-wt-cerveau` (décor `data/`, `.env`), **après la suite complète
-  verte** sur 826afa7d (`~/projets/_orientai-ref/suite-b589-2026-11-24/`), jamais pendant.
+  verte** sur 826afa7d (`~/projets/_orientai-ref/suite-b589-2026-11-24/`), jamais pendant ; la suite vaut pour la tête
+  du banc par la preuve d'équivalence de `SUITE.md` (Jarvis, 24/11).
 
 ## 3. Garde
 
