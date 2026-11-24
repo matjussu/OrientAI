@@ -151,7 +151,8 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # V3b couche 1, C3 (src/v2/ecoles.py) : écoles privées et concours communs.
              "jointure_ecole_eteinte", "bloc_melange", "bloc_sans_grade", "bloc_master_porte", "mot_reconnue",
              "echeance_affichee", "concours_ignores", "concours_ponctuation", "concours_sans_valeurs",
-             "concours_sans_portee", "delivre_hors_titre", "prix_double", "titres_cours_de_cursus",
+             "concours_sans_portee", "delivre_hors_titre", "meme_diplome_muet", "intitule_gabarit_vide", "prix_prive_cache",
+             "prix_double", "titres_cours_de_cursus",
              "places_parcoursup_confondues", "borne_cout_base", "prix_unite_apres", "insertion_double", "egalite_phrase_ignoree", "metiers_dans_filtre",
              # Fusion et contre-relecture du 19/11 (V3b) : emploi, R2, banques, portes, bornes.
              "devenir_arrondi_par_part", "devenir_non_declare", "titres_banque_propre", "places_toutes_portes",
@@ -294,6 +295,44 @@ MOTS_VIDES_FILIERE = frozenset({"aux", "de", "la", "le", "et"})
 
 def notion(cle: str) -> str:
     return cle.split("@", 1)[0]
+
+
+GABARIT_VIDE = re.compile(r"^Formation (d'ingénieur )?Bac \+ ?\d$")
+
+
+def intitule_lisible(form: dict) -> str:
+    """B572 (ordre 2026-11-24-0720) : l'intitulé Parcoursup « Formation Bac + 3 » ou « Formation d'ingénieur Bac + 5 »
+    ne dit ni le type ni l'école ; le titre de `lire_fiche` prend alors le libellé du type, qui porte la même durée
+    (« Bachelor d'une école d'ingénieurs, recrutement post-bac (bac + 3) »). Contre-relecture du 19/11, N-04 (ISEN
+    Toulon, psup:30821). Mesure du 24/11 sur la base servie : 52 fiches au gabarit vide (27 bachelors, 25 cycles
+    d'ingénieur), toutes avec un libellé de type à la même durée ; un intitulé plus précis n'est jamais remplacé.
+    Levier `intitule_gabarit_vide`."""
+    intitule = form.get("intitule") or ""
+    lib = form.get("type_libelle")
+    if lib and GABARIT_VIDE.match(intitule) and sabotage() != "intitule_gabarit_vide":
+        return lib
+    return intitule
+
+
+# B572, Q2 (a) arbitrée par Jarvis le 24/11 : le coût que la base porte déjà, montré dans la vue courte d'une fiche privée.
+PRIX_COURT = ("cout.scolarite_total_eur", "cout.scolarite_annuel_eur", "cout.texte_source", "cout.gratuit_en_apprentissage",
+              "cout.gratuit_pour_l_apprenti")
+
+
+def prix_prive_court(form: dict, tout: dict) -> set[str]:
+    """B572 (ordre 2026-11-24-0720) : une fiche privée dont la base porte un coût chiffré (Onisep, `src/collect/couts.py`)
+    le montre dans `lire_fiche` sans `detail` ; avant, seul son nom sortait dans « autres chiffres » (contre-relecture du
+    19/11, N-04 : ISEN Toulon, 7 500 euros en base, « ni prix »). Mesure du 24/11 sur la base servie : 1 128 fiches privées
+    sans couche 1 avec un coût chiffré ; source Onisep Idéo-Actions, relue sur 30 fiches le 23/09 (30 conformes,
+    results/donnee_etape_b/relecture_30_couts.md), extension aux 17 domaines non relue : 20 fiches à la relecture
+    indépendante du lot. Une fiche d'école de la couche 1 garde son seul prix (R1, `ecoles.prix_ecole`, retiré avant).
+    Levier `prix_prive_cache`."""
+    if sabotage() == "prix_prive_cache" or not str(form.get("statut") or "").startswith("Priv"):
+        return set()
+    if not any(notion(k) in ("cout.scolarite_total_eur", "cout.scolarite_annuel_eur") and v.get("statut") == "disponible"
+               for k, v in tout.items()):
+        return set()
+    return {n for n in PRIX_COURT if any(notion(k) == n and v.get("statut") == "disponible" for k, v in tout.items())}
 
 
 def _essentiel() -> frozenset:
@@ -2379,12 +2418,13 @@ class Outils:
             # S-12 (relecture d'affichage du 18/11) : l'absence générique d'insertion ne sort pas à côté du devenir des
             # diplômés de l'école ; un chiffre d'insertion disponible, lui, reste.
             tout = {k: v for k, v in tout.items() if not (notion(k) == "insertion" and v["statut"] != "disponible")}
-        gardees = tout if detail else {k: v for k, v in tout.items() if notion(k) in _essentiel()}
+        prix_court = set() if detail else prix_prive_court(fiche["formation"], tout)
+        gardees = tout if detail else {k: v for k, v in tout.items() if notion(k) in _essentiel() | prix_court}
         sources: list[str] = []
         l_ecole, v_ecole = ec.lignes_ecole(self, fiche)
         m_delivre = ec.marque_delivre(self, fiche["formation"]["id"])     # B571 : le titre dit qui délivre le diplôme
-        entete = f._entete({**fiche, "formation": {**fiche["formation"], "intitule": f"{fiche['formation']['intitule']} "
-                                                                                     f"({m_delivre})"}} if m_delivre else fiche)
+        titre = intitule_lisible(fiche["formation"]) + (f" ({m_delivre})" if m_delivre else "")
+        entete = f._entete({**fiche, "formation": {**fiche["formation"], "intitule": titre}})
         lignes = ([entete] + l_ecole + self._nature_diplome(fiche["formation"]["id"])
                   + self._ligne_prepa(fiche["formation"]["id"]) + self._ligne_sante(fiche["formation"]["id"]))
         definies = set() if definies is None else definies
@@ -2473,7 +2513,7 @@ class Outils:
             cout = tout.get("cout")
             sans = {"cout"} if (sabotage() == "jargon_moteur_avant" or cout is None
                                 or cout["statut"] == "disponible") else set()
-            autres = sorted({notion(k) for k in tout} - _essentiel() - sans)
+            autres = sorted({notion(k) for k in tout} - _essentiel() - sans - prix_court)
             if autres:
                 noms = [self.libelles.get(n) or n for n in autres]
                 reste = f", et {len(noms) - AUTRES_MAX} autres" if len(noms) > AUTRES_MAX else ""

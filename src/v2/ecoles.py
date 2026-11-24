@@ -20,7 +20,7 @@ Règles (CONCEPTION-couche-1.md ; C3-fonctions-touchees.md) :
 Leviers (règle 9), `ORIENTIA_SABOTAGE_V2` : `jointure_ecole_eteinte`, `bloc_melange`, `bloc_sans_grade`,
 `bloc_master_porte`, `mot_reconnue`, `echeance_affichee`, `concours_ignores`, `devenir_non_declare` ;
 fiches justes (ordre 2026-11-24-0720) : `concours_ponctuation`, `concours_sans_valeurs`, `concours_sans_portee`,
-`delivre_hors_titre`.
+`delivre_hors_titre`, `meme_diplome_muet`.
 """
 from __future__ import annotations
 
@@ -62,7 +62,7 @@ def charger(o, con) -> None:
     o.ecole_val = {}
     for fid, champ, num, txt in con.execute(
             "SELECT id, champ, valeur_num, valeur_texte FROM valeur WHERE champ IN ('ecole_cle', 'ecole_rncp_type', "
-            "'ecole_prix', 'ecole_prix_total', 'ecole_porte', 'ecole_places_2026', 'ecole_entree', 'ecole_delivre_par')"):
+            "'ecole_prix', 'ecole_prix_total', 'ecole_porte', 'ecole_places_2026', 'ecole_entree', 'ecole_delivre_par', 'ecole_rncp')"):
         o.ecole_val.setdefault(fid, {})[champ] = (num, txt)
     # R2 dans les listes et les comparaisons (19/11, F-13 du dossier de contre-relecture 2) : mêmes fiches que
     # lignes_ecole (espace psup_app, gratuit pour l'apprenti ou en apprentissage, valeur 1 disponible).
@@ -582,4 +582,45 @@ def apres_outil(o, nom: str, params, r):
                         (v.get("ecole_porte") or (None, None))[1], (v.get("ecole_entree") or (None, None))[1])) if pl else
                                                                "places : non publiées par le document du ministère"))
             r.texte += "\n" + "\n".join(lignes)
+    if nom in ("chercher_formations", "comparer", "trouver_formation") and not getattr(r, "erreur", None):
+        note = note_meme_diplome(o, list(getattr(r, "ids", None) or []))
+        if note:
+            r.texte += "\n" + note
     return r
+
+
+def _entree_courte(o, fid: str) -> str | None:
+    t = (o.ecole_val.get(fid, {}).get("ecole_entree") or (None, None))[1] or ""
+    m = re.match(r"On y entre (après .+?), pour (\d+) ans?\b", t)
+    return f"entrée {m.group(1)}, {m.group(2)} an{'s' if m.group(2) != '1' else ''}" if m else None
+
+
+def note_meme_diplome(o, ids: list[str]) -> str | None:
+    """B570 (ordre 2026-11-24-0720) : deux fiches d'une même liste qui préparent le même diplôme (même code RNCP de la
+    couche 1) le disent, avec ce qui les distingue (entrée et durée, école). Contre-relecture du 19/11, S-07 : à Troyes,
+    « diplôme du programme grande école de SCBS » à SCBS (après une prépa ou un bac+2, 3 ans, environ 11 000 euros par an)
+    et à l'École supérieure de tourisme (après un bac+3, 2 ans, environ 12 000), lus comme deux prix pour un diplôme.
+    Mesure du 24/11 sur la base servie : 96 codes RNCP portés par plusieurs fiches d'école ; un seul cas dans une même
+    commune avec deux prix (S-07). Rien quand les fiches ne diffèrent ni par l'entrée ni par l'école (rien à expliquer).
+    Levier `meme_diplome_muet`."""
+    if _sab() == "meme_diplome_muet":
+        return None
+    val = getattr(o, "ecole_val", {})
+    groupes: dict[str, list[str]] = {}
+    for i in dict.fromkeys(ids):
+        rncp = (val.get(i, {}).get("ecole_rncp") or (None, None))[1]
+        if rncp:
+            groupes.setdefault(rncp, []).append(i)
+    phrases = []
+    for membres in groupes.values():
+        if len(membres) < 2:
+            continue
+        entrees = {i: _entree_courte(o, i) for i in membres}
+        ecoles = {i: (o.par_id.get(i) or {}).get("etablissement") for i in membres}
+        if len(set(entrees.values())) < 2 and len(set(ecoles.values())) < 2:
+            continue
+        phrases.append("Même diplôme, plusieurs fiches de cette liste : " + " ; ".join(
+            f"[{i}] " + ", ".join(x for x in (entrees[i], f"à {ecoles[i]}" if len(set(ecoles.values())) > 1 else None)
+                                   if x) for i in membres)
+            + ". Ce sont des entrées ou des lieux d'un même diplôme, pas des diplômes différents.")
+    return "\n".join(phrases) or None

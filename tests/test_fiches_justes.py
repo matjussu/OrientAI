@@ -180,3 +180,68 @@ def test_marque_delivre_dans_les_listes_de_claire(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "delivre_hors_titre")
     assert E.marque_delivre(o, "univ:ebb1200083c") is None
     assert "délivré" not in E._ligne(o, "univ:ebb1200083c")
+
+
+# ─────────────────────────── B570 : même diplôme, plusieurs fiches ───────────────────────────
+# Valeurs recopiées de la base servie 6c6761484548 (S-07, Troyes ; relevé du 24/11).
+def _o_troyes():
+    return SimpleNamespace(
+        ecole_val={"univ:e15ab80c1f1": {"ecole_rncp": (None, "RNCP36682"), "ecole_entree": (
+                       None, "On y entre après une prépa ou un bac+2, pour 3 ans ; on en sort à bac+5.")},
+                   "univ:ed326d6f471": {"ecole_rncp": (None, "RNCP36682"), "ecole_entree": (
+                       None, "On y entre après un bac+3, pour 2 ans ; on en sort à bac+5.")},
+                   "psup:18079": {"ecole_rncp": (None, "RNCP40727"), "ecole_entree": (
+                       None, "On y entre après le bac, pour 3 ans ; on en sort à bac+3.")},
+                   "psup_app:52974": {"ecole_rncp": (None, "RNCP40727"), "ecole_entree": (
+                       None, "On y entre après le bac, pour 3 ans ; on en sort à bac+3.")}},
+        par_id={"univ:e15ab80c1f1": {"etablissement": "South Champagne Business School - Y SCHOOLS TROYES"},
+                "univ:ed326d6f471": {"etablissement": "École Supérieure de Tourisme - Y SCHOOLS TROYES"},
+                "psup:18079": {"etablissement": "Brest Business School"},
+                "psup_app:52974": {"etablissement": "Brest Business School"}})
+
+
+def test_s07_meme_diplome_dit_avec_entree_et_ecole(monkeypatch):
+    note = E.note_meme_diplome(_o_troyes(), ["univ:e15ab80c1f1", "psup:13420", "univ:ed326d6f471"])
+    assert note == ("Même diplôme, plusieurs fiches de cette liste : [univ:e15ab80c1f1] entrée après une prépa ou un "
+                    "bac+2, 3 ans, à South Champagne Business School - Y SCHOOLS TROYES ; [univ:ed326d6f471] entrée après "
+                    "un bac+3, 2 ans, à École Supérieure de Tourisme - Y SCHOOLS TROYES. Ce sont des entrées ou des lieux "
+                    "d'un même diplôme, pas des diplômes différents.")
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "meme_diplome_muet")
+    assert E.note_meme_diplome(_o_troyes(), ["univ:e15ab80c1f1", "univ:ed326d6f471"]) is None
+
+
+def test_rien_quand_rien_ne_distingue_ou_une_seule_fiche():
+    o = _o_troyes()
+    assert E.note_meme_diplome(o, ["psup:18079", "psup_app:52974"]) is None      # Brest : même entrée, même école
+    assert E.note_meme_diplome(o, ["univ:e15ab80c1f1"]) is None
+
+
+# ─────────────────────────── B572a : titre du gabarit vide de Parcoursup ───────────────────────────
+def test_formation_bac_plus_3_prend_le_libelle_du_type(monkeypatch):
+    from src.v2.outils import intitule_lisible
+    isen = {"intitule": "Formation Bac + 3", "type_libelle": "Bachelor d'une école d'ingénieurs, recrutement post-bac (bac + 3)"}
+    assert intitule_lisible(isen) == "Bachelor d'une école d'ingénieurs, recrutement post-bac (bac + 3)"
+    precis = {"intitule": "Formation des écoles de commerce et de management Bac + 4 - International",
+              "type_libelle": "École de commerce, recrutement post-bac"}
+    assert intitule_lisible(precis) == precis["intitule"]                  # un intitulé plus précis reste
+    assert intitule_lisible({"intitule": "Formation Bac + 3", "type_libelle": None}) == "Formation Bac + 3"
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "intitule_gabarit_vide")
+    assert intitule_lisible(isen) == "Formation Bac + 3"
+
+
+# ─────────────────────────── B572, Q2 (a) : le coût de la base dans la vue courte ───────────────────────────
+def _v(statut="disponible"):
+    return {"statut": statut}
+
+
+def test_prix_prive_court(monkeypatch):
+    from src.v2.outils import prix_prive_court
+    # psup:30821 (ISEN Toulon), champs relevés sur la base servie le 24/11.
+    isen = {"cout": _v(), "cout.scolarite_total_eur": _v(), "cout.texte_source": _v(), "cout.gratuit_en_apprentissage": _v(),
+            "taux_acces@2025": _v()}
+    assert prix_prive_court({"statut": "Privé"}, isen) == {"cout.scolarite_total_eur", "cout.texte_source",
+                                                           "cout.gratuit_en_apprentissage"}
+    assert prix_prive_court({"statut": "Public"}, isen) == set()                     # Q2 (a) : fiches privées seulement
+    assert prix_prive_court({"statut": "Privé"}, {"cout.texte_source": _v()}) == set()   # aucun montant chiffré
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_prive_cache")
+    assert prix_prive_court({"statut": "Privé"}, isen) == set()
