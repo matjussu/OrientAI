@@ -22,7 +22,7 @@ Leviers (règle 9), `ORIENTIA_SABOTAGE_V2` : `jointure_ecole_eteinte`, `bloc_mel
 fiches justes (ordre 2026-11-24-0720) : `concours_ponctuation`, `concours_sans_valeurs`, `concours_sans_portee`,
 `delivre_hors_titre`, `meme_diplome_muet`, `renvoi_couche1_absent`, `cite_autre_annexe` ; B589 option B (ordre
 2026-11-24-1805) : `fiches_recherche_absentes`, `fiches_recherche_sans_seuil`, `fiches_recherche_un_terme`,
-`ecoles_liste_absentes`.
+`fiches_recherche_par_etablissement`, `ecoles_liste_absentes`, `ecoles_liste_par_id`.
 """
 from __future__ import annotations
 
@@ -651,9 +651,21 @@ MAX_FICHES_RECHERCHE = 5
 # relevé. Ce n'est PAS un réglage sur le banc : aucune sortie de banc n'a été lue pour le choisir (arbitrage (b) de
 # Jarvis, 24/11). Levier `fiches_recherche_sans_seuil`.
 PART_DISCRIMINANTE = 0.5
-TETE_FICHES_RECHERCHE = "Fiches d'écoles et de concours qui correspondent à la question (à lire avec lire_fiche) :"
 TETE_FICHES_LISTE = ("Formations d'école de cette recherche, avec la valeur de leur diplôme et leur prix "
                      "(à lire avec lire_fiche)")
+
+
+MARQUE_FICHES_QUESTION = "Fiches d'écoles et de concours trouvées par les mots de la question"
+
+
+def tete_fiches_question(n: int, k: int) -> str:
+    """En-tête du bloc sous `chercher_connaissance`. Point 2 de la relecture de Jarvis (24/11) : il disait « qui
+    correspondent à la question » et passait pour une liste complète (Q08, phrase de l'élève : 2 écoles montrées, 14
+    fiches de design dans la base). Il dit désormais que c'est une recherche par les mots, et par quel outil avoir la
+    liste entière."""
+    compte = f"{n} trouvée(s), en voici {k}" if n > k else f"{n} trouvée(s)"
+    return (f"{MARQUE_FICHES_QUESTION} : {compte} (une recherche par mots, pas la liste complète : chercher_formations "
+            "pour la liste entière, lire_fiche pour une fiche) :")
 
 
 def valeur_courte(o, fid: str) -> str | None:
@@ -666,17 +678,26 @@ def valeur_courte(o, fid: str) -> str | None:
     return "visé par l'État sans grade" if t.startswith("diplôme visé") else None
 
 
+def _sans_etablissement(intitule: str, etab: str | None) -> str:
+    """L'intitulé d'une fiche `univ:e` est « <établissement> : <programme> » (mesure du 24/11 sur la base servie : 154
+    fiches `univ:e` sur 154, aucune des 225 autres) ; le programme seul en est le titre."""
+    pre = f"{etab} : " if etab else None
+    return intitule[len(pre):] if pre and intitule.startswith(pre) else intitule
+
+
 def indexer_fiches(o, con) -> None:
     """Index lexical des fiches d'école (`ecole_cle`) et des concours (`o.concours`), construit à l'ouverture depuis la
     base servie : rien à déployer d'autre que le code. Texte : l'IDENTITÉ seule (intitulé, établissement, libellé de
     type ; pour un concours, son nom et ses écoles). Mêmes normalisation et racines que le corpus de procédures.
     La valeur du diplôme n'est pas indexée. Sonde du 24/11 (`docs/couverture/fiches_recherche/MESURES.md`, V3) :
     indexée, elle fait de « licence » un terme de 25 % des fiches, et « césure en licence » ou « droits
-    d'inscription pour une licence » rendaient des écoles."""
+    d'inscription pour une licence » rendaient des écoles.
+    `o.fiches_titre` : ce que la formation EST (programme et libellé de type ; pour un concours, son nom), sans le nom
+    de l'établissement, qui sert au BM25 mais ne suffit jamais à garder une fiche (`fiches_de_la_question`)."""
     import sqlite3
     from src.v2.connaissance import normaliser
     docs: dict[str, str] = {}
-    o.fiches_cle = {}
+    o.fiches_cle, o.fiches_titre = {}, {}
     try:
         lignes = con.execute("SELECT f.id, f.intitule, f.etablissement, f.type_libelle FROM formation f WHERE f.id IN "
                              "(SELECT id FROM valeur WHERE champ = 'ecole_cle')").fetchall()
@@ -685,39 +706,60 @@ def indexer_fiches(o, con) -> None:
     for fid, intitule, etab, tlib in lignes:
         docs[fid] = " ".join(x for x in (intitule, etab, tlib) if x)
         o.fiches_cle[fid] = (intitule, etab)
+        o.fiches_titre[fid] = normaliser(" ".join(x for x in (_sans_etablissement(intitule, etab), tlib) if x))
     for cid, x in getattr(o, "concours", {}).items():
         docs[cid] = " ".join([x["nom"], "concours commun"]
                              + [e.get("ecole_programme") or "" for e in x.get("ecoles", [])])
         o.fiches_cle[cid] = (cid, None)
+        o.fiches_titre[cid] = normaliser(x["nom"] + " concours commun")
     o.fiches_norm = {k: normaliser(v) for k, v in docs.items()}
     o.fiches_fts = sqlite3.connect(":memory:", check_same_thread=False)
     o.fiches_fts.execute("CREATE VIRTUAL TABLE d USING fts5(id UNINDEXED, t)")
     o.fiches_fts.executemany("INSERT INTO d VALUES (?, ?)", list(o.fiches_norm.items()))
 
 
+def _termes_discriminants(o, texte: str) -> list[str]:
+    from src.v2.connaissance import _contient, termes_requete
+    norm = getattr(o, "fiches_norm", None) or {}
+    ts = termes_requete(texte or "")
+    if _sab() != "fiches_recherche_sans_seuil":
+        ts = [t for t in ts if sum(_contient(v, t) for v in norm.values()) <= PART_DISCRIMINANTE * len(norm)]
+    return ts
+
+
+def _rang_bm25(o, ts: list[str]) -> list[str]:
+    if not ts:
+        return []
+    requete = " OR ".join(f'"{t}"*' for t in ts)
+    return [r[0] for r in o.fiches_fts.execute("SELECT id FROM d WHERE d MATCH ? ORDER BY bm25(d), id", (requete,))]
+
+
 def fiches_de_la_question(o, question: str, exclure=()) -> list[str]:
     """Ids des fiches qui contiennent au moins min(2, n) des n termes discriminants de la question (la règle « rien
-    trouvé » du lexical du corpus, `connaissance.Corpus.chercher`, reprise telle quelle), rangées par BM25 puis par id,
-    une seule par couple (intitulé, établissement). Sonde du 24/11 (MESURES.md) : avec un seul terme, 5 questions de
-    procédure sur 7 rendaient des écoles (« admission en master » 82, « MonMaster » 122). Leviers
-    `fiches_recherche_sans_seuil` (règle de fréquence ignorée) et `fiches_recherche_un_terme` (un terme suffit)."""
-    from src.v2.connaissance import _contient, termes_requete
+    trouvé » du lexical du corpus, `connaissance.Corpus.chercher`, reprise telle quelle), comptés dans ce que la
+    formation EST (`o.fiches_titre`, sans le nom de l'établissement, qui ne sert qu'au BM25), rangées par BM25 puis par
+    id, une seule par couple (intitulé, établissement).
+    Sonde du 24/11 (MESURES.md) : avec un seul terme, 5 questions de procédure sur 7 rendaient des écoles. Relecture de
+    Jarvis (24/11, bloquant 1) : sans la condition du titre, « Bachelor d'école de commerce : valeur du diplôme… »
+    rendait 3 masters de HEC, gardés par « études » (« Hautes Études Commerciales »), un mot du nom de l'école ; la
+    forme « au moins un terme dans le titre » ne suffisait pas (« diplôme » est dans leur titre et leur type, mesure du
+    24/11) : le compte entier se fait sur le titre.
+    Leviers `fiches_recherche_sans_seuil` (règle de fréquence ignorée), `fiches_recherche_un_terme` (un terme suffit),
+    `fiches_recherche_par_etablissement` (le nom de l'établissement suffit)."""
+    from src.v2.connaissance import _contient
     norm = getattr(o, "fiches_norm", None)
     if not norm:
         return []
-    ts = termes_requete(question)
-    if _sab() != "fiches_recherche_sans_seuil":
-        ts = [t for t in ts if sum(_contient(v, t) for v in norm.values()) <= PART_DISCRIMINANTE * len(norm)]
+    ts = _termes_discriminants(o, question)
     if not ts:
         return []
     requis = 1 if _sab() == "fiches_recherche_un_terme" else min(2, len(ts))
-    requete = " OR ".join(f'"{t}"*' for t in ts)
-    ids = [r[0] for r in o.fiches_fts.execute("SELECT id FROM d WHERE d MATCH ? ORDER BY bm25(d), id", (requete,))]
+    par_etab = _sab() == "fiches_recherche_par_etablissement"
     # Le MATCH de FTS5 coupe aux frontières de jetons ; `_contient` est la règle du corpus (début de mot) : le compte
     # se fait par elle, pour qu'aucune fiche ne sorte sur un terme que la règle de fréquence n'a pas compté.
     out, vus = [], set()
-    for i in ids:
-        if i in exclure or sum(_contient(norm[i], t) for t in ts) < requis:
+    for i in _rang_bm25(o, ts):
+        if i in exclure or sum(_contient(norm[i] if par_etab else o.fiches_titre.get(i, ""), t) for t in ts) < requis:
             continue
         cle = o.fiches_cle.get(i, (i, None))
         if cle not in vus:      # homonymes (sonde du 24/11 : 3 « Designer Industriel » de RUBIKA en tête de Q08)
@@ -739,26 +781,38 @@ def bloc_fiches_question(o, r, question: str):
     """Le bloc de B589 sous un `chercher_connaissance`. Levier `fiches_recherche_absentes` : aucun bloc."""
     if _sab() == "fiches_recherche_absentes":
         return r
-    ids = fiches_de_la_question(o, question, exclure=set(r.ids))[:MAX_FICHES_RECHERCHE]
+    tous = fiches_de_la_question(o, question, exclure=set(r.ids))
+    ids = tous[:MAX_FICHES_RECHERCHE]
     if not ids:
         return r
-    r.texte += "\n\n" + TETE_FICHES_RECHERCHE + "\n" + "\n".join(ligne_fiche(o, i) for i in ids)
+    r.texte += "\n\n" + tete_fiches_question(len(tous), len(ids)) + "\n" + "\n".join(ligne_fiche(o, i) for i in ids)
     r.ids = list(r.ids) + ids
-    r.meta = {**(r.meta or {}), "fiches_question": ids}
+    r.meta = {**(r.meta or {}), "fiches_question": ids, "fiches_question_total": len(tous)}
     return r
 
 
-def bloc_ecoles_de_la_liste(o, r, ids_tous: list[str], limite: int = MAX_FICHES_RECHERCHE):
+def classer_par_texte(o, ids: list[str], texte: str) -> list[str]:
+    """Point 4 de la relecture de Jarvis (24/11) : la part réservée prenait les 5 premières par id (Q08 : Strate restait
+    dans « … et 26 autre(s) »). Elle est rangée par le BM25 des termes discriminants du texte (le message de l'élève et
+    le filtre d'intitulé de la recherche), puis par id ; sans terme, par id. La liste principale n'est pas touchée (D4).
+    Levier `ecoles_liste_par_id`."""
+    if _sab() == "ecoles_liste_par_id":
+        return list(ids)
+    rang = {i: k for k, i in enumerate(_rang_bm25(o, _termes_discriminants(o, texte)))}
+    return sorted(ids, key=lambda i: (rang.get(i, len(rang)), i))
+
+
+def bloc_ecoles_de_la_liste(o, r, ids_tous: list[str], texte: str = "", limite: int = MAX_FICHES_RECHERCHE):
     """Arbitrage (c) de Jarvis (24/11) : la liste nationale d'une recherche est rangée par id et tronquée ; une fiche
     d'école de la recherche peut ne jamais être vue (Q08 du banc du 24/11 : Strate, psup:26224, dans les 430 résultats,
     pas dans les 10 listés). Les fiches d'école de la recherche que la liste ne montre pas viennent dans un bloc à part,
-    avec leur valeur et leur prix. La liste nationale n'est pas changée (D4, Matteo 15706). Levier
-    `ecoles_liste_absentes`."""
+    avec leur valeur et leur prix, rangées par `classer_par_texte`. La liste nationale n'est pas changée (D4, Matteo
+    15706). Levier `ecoles_liste_absentes`."""
     if _sab() == "ecoles_liste_absentes" or not getattr(o, "ecole_val", None):
         return r
     meta = r.meta or {}
     vus = set(r.ids) | set(meta.get("bloc_licence") or []) | set(meta.get("ecoles") or [])   # déjà listées (D4, C3)
-    gardes = [i for i in ids_tous if i in o.ecole_val and i not in vus]
+    gardes = classer_par_texte(o, [i for i in ids_tous if i in o.ecole_val and i not in vus], texte)
     if not gardes:
         return r
     lignes = [ligne_fiche(o, i) for i in gardes[:limite]]

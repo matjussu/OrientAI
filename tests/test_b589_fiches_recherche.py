@@ -63,23 +63,55 @@ def test_q08_nomme_des_ecoles_de_design_avec_leur_valeur(outils, question):
     from src.v2 import ecoles as ec
     r = connaissance(outils, question)
     ids = r.meta.get("fiches_question") or []
-    assert ec.TETE_FICHES_RECHERCHE in r.texte and {"univ:e3bd9db5c24", "psup:26291"} <= set(ids)
-    bloc = r.texte.split(ec.TETE_FICHES_RECHERCHE, 1)[1]
+    assert ec.MARQUE_FICHES_QUESTION in r.texte and {"univ:e3bd9db5c24", "psup:26291"} <= set(ids)
+    bloc = r.texte.split(ec.MARQUE_FICHES_QUESTION, 1)[1]
     assert bloc.count("| diplôme ") == len(ids) and "design" in bloc.lower()
     assert set(ids) <= set(r.ids)       # rendues, donc lues d'office si le brouillon les cite (M5)
 
 
 @avec_base
+def test_bachelor_ne_rend_pas_un_master_par_le_nom_de_l_ecole(outils):
+    """Bloquant 1 de la relecture de Jarvis (24/11) : 3 masters de HEC gardés par « études », un mot du nom de l'école."""
+    q = "Bachelor d'école de commerce : valeur du diplôme, reconnaissance nationale, poursuites d'études possibles"
+    ids = connaissance(outils, q).meta.get("fiches_question") or []
+    assert ids and not [i for i in ids if "Hautes Études" in outils.par_id[i]["etablissement"]]
+
+
+@avec_base
+def test_nom_de_l_ecole_ne_compte_pas(outils):
+    """Point 3 de la relecture : RUBIKA sortait sur « privé », tiré du nom de son établissement (« … technique privé RUBIKA »)."""
+    ids = connaissance(outils, Q08_MODELE).meta.get("fiches_question") or []
+    assert not [i for i in ids if "RUBIKA" in outils.par_id[i]["etablissement"]]
+
+
+@avec_base
+def test_levier_par_etablissement_fait_rougir(outils, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "fiches_recherche_par_etablissement")
+    q = "Bachelor d'école de commerce : valeur du diplôme, reconnaissance nationale, poursuites d'études possibles"
+    ids = connaissance(outils, q).meta.get("fiches_question") or []
+    assert [i for i in ids if "Hautes Études" in outils.par_id[i]["etablissement"]]
+
+
+@avec_base
+def test_en_tete_donne_le_total_et_dit_la_recherche_par_mots(outils):
+    from src.v2 import ecoles as ec
+    r = connaissance(outils, Q08_MODELE)
+    n, k = r.meta["fiches_question_total"], len(r.meta["fiches_question"])
+    assert ec.tete_fiches_question(n, k) in r.texte and "pas la liste complète" in r.texte and k <= ec.MAX_FICHES_RECHERCHE
+
+
+@avec_base
 def test_homonymes_une_seule_ligne(outils):
-    ids = connaissance(outils, Q08_MODELE).meta["fiches_question"]
-    assert "psup:47377" in ids and not {"psup:47378", "psup:47379"} & set(ids)
+    """psup:47377, 47378, 47379 : trois fiches « Designer Industriel » de RUBIKA (même intitulé, même établissement)."""
+    ids = connaissance(outils, "Une école de designer industriel, ça existe ?").meta["fiches_question"]
+    assert len({"psup:47377", "psup:47378", "psup:47379"} & set(ids)) == 1
 
 
 @avec_base
 @pytest.mark.parametrize("question,theme", HORS_SUJET)
 def test_question_de_procedure_aucun_bloc(outils, question, theme):
     from src.v2 import ecoles as ec
-    assert ec.TETE_FICHES_RECHERCHE not in connaissance(outils, question, theme).texte
+    assert ec.MARQUE_FICHES_QUESTION not in connaissance(outils, question, theme).texte
 
 
 @avec_base
@@ -87,7 +119,7 @@ def test_levier_un_terme_fait_rougir(outils, monkeypatch):
     """La règle des deux termes est ce qui garde les questions de procédure (sonde du 24/11 : MonMaster, 122 fiches)."""
     from src.v2 import ecoles as ec
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "fiches_recherche_un_terme")
-    assert ec.TETE_FICHES_RECHERCHE in connaissance(outils, *HORS_SUJET[2]).texte
+    assert ec.MARQUE_FICHES_QUESTION in connaissance(outils, *HORS_SUJET[2]).texte
 
 
 @avec_base
@@ -95,23 +127,23 @@ def test_levier_sans_seuil_fait_rougir(outils, monkeypatch):
     """« école » et « commerce » sont dans plus de la moitié des fiches : sans la règle de fréquence, ils suffisent."""
     from src.v2 import ecoles as ec
     q = "Peut-on entrer dans une école de commerce après un BTS ?"
-    assert ec.TETE_FICHES_RECHERCHE not in connaissance(outils, q, "T3").texte
+    assert ec.MARQUE_FICHES_QUESTION not in connaissance(outils, q, "T3").texte
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "fiches_recherche_sans_seuil")
-    assert ec.TETE_FICHES_RECHERCHE in connaissance(outils, q, "T3").texte
+    assert ec.MARQUE_FICHES_QUESTION in connaissance(outils, q, "T3").texte
 
 
 @avec_base
 def test_levier_absentes_fait_rougir(outils, monkeypatch):
     from src.v2 import ecoles as ec
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "fiches_recherche_absentes")
-    assert ec.TETE_FICHES_RECHERCHE not in connaissance(outils, Q08_ELEVE).texte
+    assert ec.MARQUE_FICHES_QUESTION not in connaissance(outils, Q08_ELEVE).texte
 
 
 @avec_base
 @pytest.mark.parametrize("theme", ["T1", "T2", "T4", "T7"])
 def test_autres_themes_aucun_bloc(outils, theme):
     from src.v2 import ecoles as ec
-    assert ec.TETE_FICHES_RECHERCHE not in connaissance(outils, Q08_ELEVE, theme).texte
+    assert ec.MARQUE_FICHES_QUESTION not in connaissance(outils, Q08_ELEVE, theme).texte
 
 
 @avec_base
@@ -133,6 +165,28 @@ def test_liste_tronquee_montre_les_ecoles_a_part(outils, monkeypatch):
     avant = jouer(outils, "chercher_formations", Q08_RECHERCHE)
     assert ec.TETE_FICHES_LISTE not in avant.texte
     assert r.texte.startswith(avant.texte.split("\nMême diplôme")[0].rstrip("\n"))
+
+
+def jouer_avec_message(o, nom, args, message):
+    from src.v2.pipeline import EtatConversation
+    e = EtatConversation()
+    e.messages_eleve.append(message)
+    return o.executer(nom, json.dumps(args, ensure_ascii=False), e)
+
+
+@avec_base
+def test_part_reservee_rangee_par_le_message(outils):
+    """Point 4 de la relecture : rangée par le message de l'élève, Strate (psup:26224) est montrée."""
+    r = jouer_avec_message(outils, "chercher_formations", Q08_RECHERCHE, Q08_ELEVE)
+    montres = [i for i in r.meta["ecoles_liste"] if f"[{i}]" in r.texte]
+    assert "psup:26224" in montres
+
+
+@avec_base
+def test_levier_par_id_fait_rougir(outils, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "ecoles_liste_par_id")
+    r = jouer_avec_message(outils, "chercher_formations", Q08_RECHERCHE, Q08_ELEVE)
+    assert "[psup:26224]" not in r.texte
 
 
 @avec_base

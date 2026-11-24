@@ -1625,8 +1625,11 @@ class Outils:
                                                   and re.search(r"(?i)\blicences?\b", p.intitule_contient)):
             r = ec.bloc_d4(self, r, p, commun, "licence")
         if ids_tous and res["tronque"]:
-            # B589, arbitrage (c) : les fiches d'école de la recherche que la liste tronquée ne montre pas.
-            r = ec.bloc_ecoles_de_la_liste(self, r, ids_tous)
+            # B589, arbitrage (c) : les fiches d'école de la recherche que la liste tronquée ne montre pas, rangées par
+            # les mots du message de l'élève (ajouté à `messages_eleve` avant les outils, pipeline._repondre) et du
+            # filtre d'intitulé.
+            dernier = (getattr(etat, "messages_eleve", None) or [""])[-1] if etat is not None else ""
+            r = ec.bloc_ecoles_de_la_liste(self, r, ids_tous, f"{dernier} {p.intitule_contient or ''}")
         return r
 
     # Lot Dauphine, F1 (CONCEPTION-F1.md, B329, décision de Jarvis du 30/10) : les fiches d'un site d'université qui
