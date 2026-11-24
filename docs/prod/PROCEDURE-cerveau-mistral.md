@@ -83,6 +83,11 @@ un p90 ne se lit pas, d'où des déclencheurs absolus, relus chaque jour dans le
 
 Ces seuils sont prudents, pas mesurés : banc et prod n'ont pas les mêmes questions (BACKLOG B688).
 
+**État de départ (mise en prod du 24/11, `results/demo/2026-11-24-cerveau-mistral-prod-temoins/RAPPORT.md`) : 1 échéance
+sur 3 tours** (témoin bts_info, 199,7 s, 171 s sur un seul appel à Mistral), un tour lent (71,2 s) et un rapide (6,6 s).
+Surveillance ouverte le 24/11 par décision de Jarvis ; 4e témoin lourd prévu vers 15h, sur un oui de Matteo. Le seuil (a)
+compte ce tour : une 2e échéance parmi les 20 derniers déclenche le retour.
+
 ## 7. Ce qui change pour les lecteurs
 
 - `/health` : bloc `cerveau` ci-dessus. UptimeRobot ne lit que `"v2":{"ok":true,` et `mistral_cle` : inchangé.

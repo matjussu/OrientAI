@@ -5,7 +5,18 @@ FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3)
 20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (02/11/2026, 19h39)
+## 1. Statut (24/11/2026, 12h05)
+
+- **Cerveau chez Mistral, Scaleway en secours appel par appel, depuis le 24/11 à 12h05 Paris** (`docs/prod/PROCEDURE-cerveau-mistral.md`,
+  ordre 2026-11-24-0720, go de Matteo 15952, 15963 et phrase du 24/11 ; fusions de #350 `0289e080` et #351 `1b9f37f4`,
+  déploiement Railway `68cdc6c8` par `railway up`, `src_v2_sha` 48e853905c25 inchangé ; `ORIENTIA_CERVEAU=mistral`,
+  `ORIENTIA_CERVEAU_SECOURS=scaleway`). Pourquoi : 0,042 USD par question contre 0,106 chez Scaleway, aux mêmes jetons
+  (B683). Témoins : /health et canary verts, 3 tours dont **1 à l'échéance** (Mistral lent à midi, 171 s sur un appel)
+  (`results/demo/2026-11-24-cerveau-mistral-prod-temoins/RAPPORT.md`) ; **surveillance de la semaine ouverte**, seuils (a) à
+  (d) de la procédure, section 6. Un Mistral lent ou muet ne bascule pas (P1, B685). Retour arrière sans code : section 5.
+  Site : Confidentialité « Mistral rédige, Scaleway en secours » (OrientAI_Platform #195, `5045ae81`).
+
+Ce qui suit est l'état du 02/11, gardé pour la trace.
 
 - **Prod : v2v (vérificateur en observation, tour de 210 s) depuis le 02/11 à 19h39 Paris** (`docs/verificateur/PROCEDURE-prod-v2v.md`,
   ordres 2026-11-02-1515, 1710 et 1820, go de Matteo 14073 ; merge de #307 `26e15aad`, déploiement Railway `8a7a980f`, `src_v2_sha
