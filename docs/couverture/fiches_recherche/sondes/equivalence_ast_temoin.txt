@@ -1,0 +1,7 @@
+têtes fbd1a0d9 -> 826afa7d ; .py modifiés : 6
+- docs/couverture/fiches_recherche/sondes/rare.py : ajouté entre les deux têtes (compté comme une différence)
+- docs/couverture/fiches_recherche/sondes/rendus.py : AST brut identique False ; AST sans docstrings identique False ; docstrings changées []
+- docs/couverture/fiches_recherche/sondes/vide.py : ajouté entre les deux têtes (compté comme une différence)
+- src/api/v2.py : AST brut identique False ; AST sans docstrings identique False ; docstrings changées []
+- src/v2/ecoles.py : AST brut identique False ; AST sans docstrings identique False ; docstrings changées ['<module>', '_sans_etablissement', 'bloc_ecoles_de_la_liste', 'bloc_fiches_question', 'classer_par_texte', 'fiches_de_la_question', 'indexer_fiches', 'ligne_fiche', 'tete_fiches_question']
+- tests/test_b589_fiches_recherche.py : AST brut identique False ; AST sans docstrings identique False ; docstrings changées ['<module>', 'test_bachelor_ne_rend_pas_un_master_par_le_nom_de_l_ecole', 'test_chercher_connaissance_sans_bloc_d_ecole', 'test_homonymes_une_seule_ligne', 'test_levier_sans_seuil_fait_rougir', 'test_levier_un_terme_fait_rougir', 'test_nom_de_l_ecole_ne_compte_pas', 'test_part_reservee_rangee_par_le_message', 'test_sans_mot_discriminant_l_ordre_des_ids', 'test_temoin_par_le_comportement']

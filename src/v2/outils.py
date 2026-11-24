@@ -1601,6 +1601,7 @@ class Outils:
         if secondaires:
             r.texte = r.texte.replace(self.perimetre_vide, secondaires + "\n" + self.perimetre_vide, 1) \
                 if self.perimetre_vide in r.texte else r.texte + "\n" + secondaires
+        ids_tous = None
         if res["nb_resultats"] > 1 and self.l4:
             ids = res.get("ids_tous")
             if ids is None:
@@ -1608,6 +1609,7 @@ class Outils:
                     self.base, intitule_contient=p.intitule_contient, limite=None, **kw)["resultats"]]
                        if res["tronque"] else [x["id"] for x in res["resultats"]])
             self._bornes_ensemble(r, ids, res["filtres_appliques"])
+            ids_tous = ids
         r = self._avec_fiches_site(r, ("L2", "L3"), types=p.types, filieres=p.filieres, intitule=p.intitule_contient,
                                    apprentissage=p.apprentissage, statut=p.statut, communes=kw["communes"],
                                    departements=p.departements, regions=p.regions, pres_de=kw["pres_de"],
@@ -1622,6 +1624,12 @@ class Outils:
         if (p.types and "licence" in p.types) or (not p.types and p.intitule_contient
                                                   and re.search(r"(?i)\blicences?\b", p.intitule_contient)):
             r = ec.bloc_d4(self, r, p, commun, "licence")
+        if ids_tous and res["tronque"]:
+            # B589, arbitrage (c) : les fiches d'école de la recherche que la liste tronquée ne montre pas, rangées par
+            # les mots du message de l'élève (ajouté à `messages_eleve` avant les outils, pipeline._repondre) et du
+            # filtre d'intitulé.
+            dernier = (getattr(etat, "messages_eleve", None) or [""])[-1] if etat is not None else ""
+            r = ec.bloc_ecoles_de_la_liste(self, r, ids_tous, f"{dernier} {p.intitule_contient or ''}")
         return r
 
     # Lot Dauphine, F1 (CONCEPTION-F1.md, B329, décision de Jarvis du 30/10) : les fiches d'un site d'université qui
