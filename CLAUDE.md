@@ -11,7 +11,7 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
   ordre 2026-11-24-0720, go de Matteo 15952, 15963 et phrase du 24/11 ; fusions de #350 `0289e080` et #351 `1b9f37f4`,
   déploiement Railway `68cdc6c8` par `railway up`, `src_v2_sha` 48e853905c25 inchangé ; `ORIENTIA_CERVEAU=mistral`,
   `ORIENTIA_CERVEAU_SECOURS=scaleway`). Pourquoi : 0,042 USD par question contre 0,106 chez Scaleway, aux mêmes jetons
-  (B683). Témoins : /health et canary verts, 3 tours dont **1 à l'échéance** (Mistral lent à midi, 171 s sur un appel)
+  (B683). Témoins : /health et canary verts, 4 tours dont **1 à l'échéance** (Mistral lent à midi, 171 s sur un appel) ; Mistral gardé par Matteo (15986) après un 4e tour de 132,6 s (raisonnement de 23 000 jetons) ; prix réaliste à trafic clairsemé 0,074 USD par question, cache froid (B683)
   (`results/demo/2026-11-24-cerveau-mistral-prod-temoins/RAPPORT.md`) ; **surveillance de la semaine ouverte**, seuils (a) à
   (d) de la procédure, section 6. Un Mistral lent ou muet ne bascule pas (P1, B685). Retour arrière sans code : section 5.
   Site : Confidentialité « Mistral rédige, Scaleway en secours » (OrientAI_Platform #195, `5045ae81`).

@@ -67,15 +67,15 @@ Retour arrière du moteur (section 5) : revert de #195 le même jour.
   mistral : la retirer ou la poser à vide).
 - **Retour du code** : « Redeploy » de l'ancre notée en 2.3, après avoir remis `ORIENTIA_CERVEAU=scaleway`.
 
-## 5 bis. ÉTAT DES VARIABLES DEPUIS LE 24/11 À 12H44 : ELLES NE DISENT PAS CE QUI EST SERVI
+## 5 bis. Variables : divergence du 24/11, close à 12h58
 
-Après le 4e témoin (132,6 s, règle de 120 s alors en vigueur), le retour a été préparé SANS redéploiement :
-`ORIENTIA_CERVEAU=scaleway` et `ORIENTIA_CERVEAU_SECOURS=` (vide), toutes deux en `--skip-deploys`. Jarvis a ensuite
-suspendu le retour (seuil de 120 s sur un seul tour mal calibré : la prod Scaleway avait un p90 de 130,4 s) et posé la
-décision à Matteo. **Tant qu'elle n'est pas prise, le déploiement actif 68cdc6c8 sert Mistral, et les variables disent
-Scaleway : le prochain redéploiement, quel qu'il soit (une autre mise en prod, un Redeploy), basculerait le cerveau
-chez Scaleway sans qu'on le veuille.** Si Matteo garde Mistral : remettre `ORIENTIA_CERVEAU=mistral` et
-`ORIENTIA_CERVEAU_SECOURS=scaleway` en `--skip-deploys` AVANT tout redéploiement, et relire `railway variables`.
+Après le 4e témoin (132,6 s), le retour à Scaleway a été préparé sans redéploiement à 12h44 (`ORIENTIA_CERVEAU=scaleway`,
+`ORIENTIA_CERVEAU_SECOURS` vide) puis suspendu par Jarvis ; pendant 14 minutes, les variables disaient Scaleway alors que
+68cdc6c8 servait Mistral, et un redéploiement aurait basculé le cerveau sans qu'on le veuille. **Décision de Matteo
+(15986) : on reste sur Mistral** ; variables remises à 12h58 (`ORIENTIA_CERVEAU=mistral`, `ORIENTIA_CERVEAU_SECOURS=scaleway`,
+`--skip-deploys`), relues, /health inchangé (actif mistral, secours scaleway, anomalie nulle), canary VERT.
+**Règle pour la suite : un retour préparé sans redéploiement se défait aussitôt que la décision tombe, et `railway
+variables` se relit avant tout redéploiement.**
 
 ## 6. Surveillance de la première semaine (seuils acceptés par Jarvis le 24/11)
 
@@ -94,9 +94,11 @@ un p90 ne se lit pas, d'où des déclencheurs absolus, relus chaque jour dans le
 Ces seuils sont prudents, pas mesurés : banc et prod n'ont pas les mêmes questions (BACKLOG B688).
 
 **État de départ (mise en prod du 24/11, `results/demo/2026-11-24-cerveau-mistral-prod-temoins/RAPPORT.md`) : 1 échéance
-sur 3 tours** (témoin bts_info, 199,7 s, 171 s sur un seul appel à Mistral), un tour lent (71,2 s) et un rapide (6,6 s).
-Surveillance ouverte le 24/11 par décision de Jarvis ; 4e témoin lourd prévu vers 15h, sur un oui de Matteo. Le seuil (a)
-compte ce tour : une 2e échéance parmi les 20 derniers déclenche le retour.
+sur 4 tours** (décision de Matteo 15986 après le 4e témoin) (témoin bts_info, 199,7 s, 171 s sur un seul appel à Mistral), un tour lent (71,2 s) et un rapide (6,6 s).
+Surveillance ouverte le 24/11. Le 4e témoin (132,6 s, sans échéance) sort de la règle : le seuil de 120 s sur un seul
+tour, posé par Jarvis pour les témoins, était mal calibré (p90 de la prod Scaleway : 130,4 s), et la décision est revenue
+à Matteo. Le seuil (a) compte l'échéance du tour 1 : une 2e parmi les 20 derniers déclenche le retour. **Suivi du coût
+réel par tour** en plus : `cout_facture_usd` et `appels[].cache` des lignes de journal (B683).
 
 ## 7. Ce qui change pour les lecteurs
 

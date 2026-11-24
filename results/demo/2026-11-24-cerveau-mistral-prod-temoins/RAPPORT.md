@@ -1,4 +1,4 @@
-# Inversion du cerveau en prod (décision de Matteo en attente après le 4e témoin, voir la fin) : Mistral principal, Scaleway en secours (24/11/2026)
+# Inversion du cerveau en prod : Mistral gardé (décision de Matteo 15986) : Mistral principal, Scaleway en secours (24/11/2026)
 
 Ordre 2026-11-24-0720 (avenant de Jarvis) ; phrase de Matteo dans la session de Claudette 2, 24/11 à 12h01 Paris ;
 procédure `docs/prod/PROCEDURE-cerveau-mistral.md`. Mise en prod depuis le terminal de Claudette 2.
@@ -53,3 +53,10 @@ lève une anomalie), puis « Redeploy » de 68cdc6c8 par Matteo ; revert de #195
 - Cache : le 1er appel d'un tour n'a son cache que si le tour précédent date de quelques minutes (B683) ; prix réaliste
   avec un trafic clairsemé, 0,074 USD par question. Défauts de fond relevés par Jarvis dans la réponse du tour 4 : B703
   (source fidèle, « grade de licence » perdu) et B704 (l'outil oublie 35 BTS SIO publics sans coût).
+
+## Décision (12h58)
+
+**Matteo (15986) : on reste sur Mistral.** Aucun Redeploy. Variables remises à l'état servi à 12h58 (`ORIENTIA_CERVEAU=mistral`,
+`ORIENTIA_CERVEAU_SECOURS=scaleway`, `--skip-deploys`), relues ; /health : actif mistral, secours scaleway, anomalie nulle,
+48e853905c25 ; canary VERT. Le 4e témoin sort de la règle : le seuil de 120 s sur un seul tour était mal calibré (Jarvis),
+la décision est revenue à Matteo. Surveillance de la semaine : **1 échéance sur 4**, plus le coût réel par tour (cache).
