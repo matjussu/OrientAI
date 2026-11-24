@@ -1,0 +1,140 @@
+"""Fiches justes (ordre 2026-11-24-0720), sans base : B654 (fiche de concours avec ses valeurs et sa portée, fiche comptée
+dans l'étape) et B589a (jointure insensible à la ponctuation). Chaque garantie a son levier (`ORIENTIA_SABOTAGE_V2`).
+
+Les lignes de places sont recopiées de la base servie 6c6761484548 (relevé du 24/11, valeurs `ecole_places_2026`,
+programmes n = 1, 2, 6 de `concours:bce` et n = 20 de `concours:ecricome_prepa`) : la forme est celle de la base, pas une
+forme imaginée. Les tests sur la base entière sont dans `tests/test_ecoles_moteur.py` (sautés sans `V3B_BASE_TRAVAIL`).
+"""
+from __future__ import annotations
+
+import json
+from types import SimpleNamespace
+
+import pytest
+
+from src.v2 import ecoles as E
+from src.v2 import pipeline as P
+
+
+def _lignes(*xs):
+    return json.dumps([{"n": n, "page": 5, "colonne": "prepa", "libelle": lib, "nombre": nb, "annexe": 2,
+                        "debut_programme": 3, "sortie_programme": 5} for n, lib, nb in xs], ensure_ascii=False)
+
+
+BCE = {"nom": "BCE", "nature": "concours_commun", "places": 1070, "portes": 3, "non_comptees": [],
+       "phrase": "Les candidats sont invités à se reporter aux communications des banques d'épreuves.",
+       "source": "document du ministère des places 2026",
+       "ecoles": [{"ecole_programme": "Audencia Business School Nantes (programme grande école)", "n": 1, "places": 525},
+                  {"ecole_programme": "Brest Business School (BBS) (programme grande école)", "n": 2, "places": 20},
+                  {"ecole_programme": "emlyon Business School (programme grande école)", "n": 6, "places": 525}]}
+ECRICOME = {"nom": "Ecricome Prépa", "nature": "concours_commun", "places": 120, "portes": 1, "non_comptees": [],
+            "phrase": "Voir les banques.", "source": "document",
+            "ecoles": [{"ecole_programme": "EM Strasbourg (programme grande école)", "n": 20, "places": 120}]}
+SESAME = {"nom": "Sésame", "nature": "concours_commun", "places": 290, "portes": 1, "non_comptees": [],
+          "phrase": "Voir les banques.", "source": "document",
+          "ecoles": [{"ecole_programme": "ESSEC (bachelor)", "n": 40, "places": 290}]}
+
+
+def outils():
+    val = {
+        "univ:audencia1": {"ecole_places_2026": (None, _lignes((1, "BCE", 525), (1, "Littéraires", 90)))},
+        "univ:audencia2": {"ecole_places_2026": (None, _lignes((1, "BCE", 525), (1, "Littéraires", 90)))},  # même ligne
+        "univ:brest": {"ecole_places_2026": (None, _lignes((2, "BCE", 20)))},
+        "univ:emlyon": {"ecole_places_2026": (None, _lignes((6, "BCE, ECG+ECT", 525), (6, "Littéraires", 40)))},
+        "univ:strasbourg": {"ecole_places_2026": (None, _lignes((20, "ECRICOME PREPA", 120),
+                                                                (20, "ECRICOME Littéraires", 15)))},
+    }
+    return SimpleNamespace(ecole_val=val, concours={"concours:bce": BCE, "concours:ecricome_prepa": ECRICOME,
+                                                    "concours:sesame": SESAME},
+                           concours_alias={"concours:bce": ["bce", "concours bce"],
+                                           "concours:ecricome_tremplin": ["tremplin", "concours tremplin"]},
+                           places_source={"id": "mesr_places_concours_2026"})
+
+
+@pytest.fixture(autouse=True)
+def sans_levier(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+
+
+# ─────────────────────────── B654 : portée et valeurs ───────────────────────────
+
+def test_portee_bce_dit_les_litteraires_et_la_ligne_precisee():
+    r = E.lire_concours(outils(), "concours:bce")
+    lignes = r.texte.split("\n")
+    portee = lignes[3]          # [fiche], nom, places, PUIS la portée
+    assert portee.startswith("Ce total compte les lignes « BCE » du document.")
+    assert ("Pour 2 de ces programmes, le document donne à part des places « Littéraires » : 130 en tout "
+            "(Audencia Business School Nantes (programme grande école) : 90 ; emlyon Business School (programme grande "
+            "école) : 40), non comprises dans ce total.") in portee
+    assert "Pour emlyon Business School (programme grande école), la ligne comptée dit « BCE, ECG+ECT »." in portee
+    assert portee.endswith("Pour les autres, il ne dit pas combien de places s'ouvrent à chaque voie de prépa.")
+    assert "toutes voies" not in r.texte
+
+
+def test_ligne_portee_par_deux_fiches_comptee_une_fois():
+    r = E.lire_concours(outils(), "concours:bce")
+    assert "130 en tout" in r.texte and "220 en tout" not in r.texte
+
+
+def test_portee_ecricome_et_concours_sans_prepa():
+    o = outils()
+    assert "« Littéraires » : 15 en tout" in E.lire_concours(o, "concours:ecricome_prepa").texte
+    assert "lignes « ECRICOME PREPA »" in E.lire_concours(o, "concours:ecricome_prepa").texte
+    sesame = E.lire_concours(o, "concours:sesame")
+    assert "Ce total compte" not in sesame.texte and "voie de prépa" not in sesame.texte
+
+
+def test_chaque_nombre_ecrit_est_declare():
+    r = E.lire_concours(outils(), "concours:bce")
+    declares = {v["valeur"] for v in r.valeurs}
+    assert {1070.0, 525.0, 20.0, 130.0, 90.0, 40.0} <= declares
+    assert all(v["unite"] == "places" and v["id"] == "concours:bce" and v["source_id"] == "mesr_places_concours_2026"
+               and v["libelle"] for v in r.valeurs)
+
+
+@pytest.mark.parametrize("levier,temoin", [
+    ("concours_sans_valeurs", lambda r: r.valeurs != []),
+    ("concours_sans_portee", lambda r: "Ce total compte les lignes" in r.texte),
+])
+def test_falsification_b654(monkeypatch, levier, temoin):
+    assert temoin(E.lire_concours(outils(), "concours:bce"))
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", levier)
+    assert not temoin(E.lire_concours(outils(), "concours:bce"))
+
+
+def test_chercher_connaissance_recoit_valeurs_et_compte():
+    r = P_resultat()
+    r = E.apres_outil(outils(), "chercher_connaissance", SimpleNamespace(question="places en école après une B/L, BCE"), r)
+    assert "[fiche concours:bce]" in r.texte and r.meta["concours_joints"] == ["concours:bce"]
+    assert any(v["id"] == "concours:bce" for v in r.valeurs) and r.valeurs[0]["id"] == "corpus"
+
+
+def P_resultat():
+    from src.v2.outils import Resultat
+    return Resultat(texte="Aucune section du corpus de procédures ne répond.", valeurs=[{"id": "corpus", "valeur": 1.0}],
+                    meta={"sections": []})
+
+
+def test_etape_dit_la_fiche_de_concours(monkeypatch):
+    r = E.apres_outil(outils(), "chercher_connaissance", SimpleNamespace(question="la BCE"), P_resultat())
+    assert P.phrase_resultat("chercher_connaissance", r, 0) == "1 fiche de concours trouvée"
+    assert P.phrase_resultat("chercher_connaissance", r, 2) == ("2 extraits trouvés dans les pages officielles, et 1 "
+                                                               "fiche de concours")
+    sans = P_resultat()
+    assert P.phrase_resultat("chercher_connaissance", sans, 0) == "aucune page officielle ne couvre la question"
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "concours_non_compte")
+    assert P.phrase_resultat("chercher_connaissance", r, 0) == "aucune page officielle ne couvre la question"
+
+
+# ─────────────────────────── B589a : ponctuation ───────────────────────────
+
+def test_q07_tremplin_suivi_d_une_virgule(monkeypatch):
+    q = "Admissions parallèles en école de commerce : concours AST, Tremplin, Passerelle, après BTS ou BUT"
+    assert E.concours_nommes(outils(), q) == ["concours:ecricome_tremplin"]
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "concours_ponctuation")
+    assert E.concours_nommes(outils(), q) == []
+
+
+def test_pas_de_jointure_sur_un_bout_de_mot():
+    assert E.concours_nommes(outils(), "les abces du tremplinage") == []
+    assert E.concours_nommes(outils(), "c'est quoi la BCE ?") == ["concours:bce"]

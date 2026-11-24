@@ -18,7 +18,8 @@ Règles (CONCEPTION-couche-1.md ; C3-fonctions-touchees.md) :
 - chaque ligne de bloc porte un prix ou « prix : à lire sur la fiche » ;
 - concours : un nom de banque dans `trouver_formation` ou `chercher_connaissance` rend sa fiche (`concours:<clé>`).
 Leviers (règle 9), `ORIENTIA_SABOTAGE_V2` : `jointure_ecole_eteinte`, `bloc_melange`, `bloc_sans_grade`,
-`bloc_master_porte`, `mot_reconnue`, `echeance_affichee`, `concours_ignores`, `devenir_non_declare`.
+`bloc_master_porte`, `mot_reconnue`, `echeance_affichee`, `concours_ignores`, `devenir_non_declare` ;
+fiches justes (ordre 2026-11-24-0720) : `concours_ponctuation`, `concours_sans_valeurs`, `concours_sans_portee`.
 """
 from __future__ import annotations
 
@@ -431,11 +432,95 @@ def valeurs_devenir(dev: dict, fid: str, source_id: str | None) -> list[dict]:
 
 
 # ── Concours ──────────────────────────────────────────────────────────────────────────────────
+def _mots(s: str) -> str:
+    """B589a (ordre 2026-11-24-0720) : la question vue comme une suite de mots, ponctuation retirée. Banc du 19/11, Q07 :
+    « concours AST, Tremplin, Passerelle » ne joignait pas `concours:ecricome_tremplin`, la virgule collée au mot (1
+    jointure perdue sur 171 questions `chercher_connaissance` des bancs du 15 au 23/11). Levier `concours_ponctuation` :
+    la comparaison d'avant, ponctuation gardée."""
+    return _plat(s) if _sab() == "concours_ponctuation" else re.sub(r"[^a-z0-9]+", " ", _plat(s)).strip()
+
+
 def concours_nommes(o, texte: str) -> list[str]:
     if _sab() == "concours_ignores" or not getattr(o, "concours_alias", None):
         return []
-    t = f" {_plat(texte)} "
-    return sorted(i for i, noms in o.concours_alias.items() if any(f" {n} " in t for n in noms))
+    t = f" {_mots(texte)} "
+    return sorted(i for i, noms in o.concours_alias.items() if any(f" {_mots(n)} " in t for n in noms))
+
+
+def _lignes_prepa(o) -> dict[int, list[dict]]:
+    """Lignes « prépa » du document des places 2026, par numéro de ligne du document (`n`), lues dans les valeurs
+    `ecole_places_2026` des fiches, une fois chacune (une ligne portée par deux fiches n'est comptée qu'une fois)."""
+    if getattr(o, "_cache_lignes_prepa", None) is None:
+        vues, par_n = set(), {}
+        for fid in sorted(getattr(o, "ecole_val", {})):
+            txt = (o.ecole_val[fid].get("ecole_places_2026") or (None, None))[1]
+            for x in (json.loads(txt) if txt else []):
+                cle = (x.get("n"), x.get("libelle"), x.get("nombre"))
+                if x.get("colonne") == "prepa" and x.get("nombre") is not None and cle not in vues:
+                    vues.add(cle)
+                    par_n.setdefault(x["n"], []).append(x)
+        o._cache_lignes_prepa = par_n
+    return o._cache_lignes_prepa
+
+
+def _litteraire(libelle: str | None) -> bool:
+    return "litteraires" in _plat(libelle or "")
+
+
+def portee_concours(o, cid: str, x: dict) -> tuple[str | None, list[dict]]:
+    """B654 (ordre 2026-11-24-0720, phrase approuvée par Jarvis le 24/11) : ce que couvre le total d'un concours de prépa.
+    Mesure du 24/11 sur la base servie 6c6761484548 : le total de `concours:bce` (4 880) additionne les seules lignes
+    « BCE » du document ; 9 de ses programmes ont à part une ligne « Littéraires » (340 places), 5 de `ecricome_prepa`
+    une ligne « ECRICOME Littéraires » (195), absentes du nœud. Témoin de prod du 22/11 : « 4 880 places dans 18 écoles »
+    donné à une prépa B/L sans cette portée. Jointure par `n` (clé du nœud et des valeurs), aucun nom de programme en dur.
+    Rien pour un concours sans ligne « prépa » (post-bac, admissions parallèles). Levier `concours_sans_portee`."""
+    lignes = _lignes_prepa(o)
+    ecoles = [e for e in x.get("ecoles", []) if e.get("n") in lignes]
+    if not ecoles or _sab() == "concours_sans_portee":
+        return None, []
+    from src.v2 import rendu_v3b as R
+    comptees = [y for e in ecoles for y in lignes[e["n"]] if not _litteraire(y.get("libelle"))]
+    nom_lignes = max(sorted({y["libelle"] for y in comptees}), key=lambda lib: sum(y["libelle"] == lib for y in comptees),
+                     default=x["nom"])
+    litt = [(e, y) for e in ecoles for y in lignes[e["n"]] if _litteraire(y.get("libelle"))]
+    precises = [(e, y) for e in ecoles for y in lignes[e["n"]] if not _litteraire(y.get("libelle"))
+                and "," in (y.get("libelle") or "")]
+    src = (getattr(o, "places_source", None) or {}).get("id")
+    phrases, valeurs = [f"Ce total compte les lignes « {nom_lignes} » du document."], []
+    if litt:
+        total = sum(int(y["nombre"]) for _, y in litt)
+        phrases.append(f"Pour {len(litt)} de ces programmes, le document donne à part des places « Littéraires » : "
+                       f"{R.euros(total)} en tout (" + " ; ".join(f"{e['ecole_programme']} : {y['nombre']}" for e, y in litt)
+                       + "), non comprises dans ce total.")
+        valeurs.append({"valeur": float(total), "unite": "places", "id": cid, "cle": "concours.places_litteraires",
+                        "source_id": src, "libelle": f"Places 2026, {x['nom']}, lignes « Littéraires » du document"})
+        valeurs += [{"valeur": float(y["nombre"]), "unite": "places", "id": cid, "cle": "concours.places_litteraires",
+                     "source_id": src, "libelle": f"Places 2026, {e['ecole_programme']}, ligne « {y['libelle']} »"}
+                    for e, y in litt]
+    for e, y in precises:
+        phrases.append(f"Pour {e['ecole_programme']}, la ligne comptée dit « {y['libelle']} ».")
+    phrases.append(("Pour les autres, il" if litt or precises else "Il")
+                   + " ne dit pas combien de places s'ouvrent à chaque voie de prépa.")
+    return " ".join(phrases), valeurs
+
+
+def valeurs_concours(o, cid: str, x: dict, max_ecoles: int = 8) -> list[dict]:
+    """B654 : les nombres écrits par `rendu_v3b.fiche_concours` (total, programmes montrés, lignes citées sans être
+    comptées), déclarés au vérificateur. Mesure du 24/11 : 0 valeur rendue avec une fiche de concours, d'où
+    « chiffres_non_adosses » sur des chiffres servis par l'outil. Seuls les nombres écrits sont déclarés. Levier
+    `concours_sans_valeurs`."""
+    if _sab() == "concours_sans_valeurs":
+        return []
+    src = (getattr(o, "places_source", None) or {}).get("id")
+    v = [{"valeur": float(x["places"]), "unite": "places", "id": cid, "cle": "concours.places", "source_id": src,
+          "libelle": f"Places 2026, {x['nom']}, total des programmes du document"}]
+    v += [{"valeur": float(e["places"]), "unite": "places", "id": cid, "cle": "concours.places", "source_id": src,
+           "libelle": f"Places 2026, {x['nom']}, {e['ecole_programme']}"}
+          for e in sorted(x["ecoles"], key=lambda e: -e["places"])[:max_ecoles]]
+    v += [{"valeur": float(n["nombre"]), "unite": "places", "id": cid, "cle": "concours.places", "source_id": src,
+           "libelle": f"Places 2026, {x['nom']}, « {n['libelle']} » (non comptées)"}
+          for n in x.get("non_comptees") or [] if n.get("nombre") is not None]
+    return v
 
 
 def lire_concours(o, cid: str):
@@ -445,7 +530,13 @@ def lire_concours(o, cid: str):
     if x is None:
         from src.base_c import outils as bc
         raise bc.FiltreInvalide(f"concours {cid!r} inconnu")
-    return Resultat(texte=f"[fiche {cid}]\n" + R.fiche_concours(x), ids=[cid], meta={"concours": cid})
+    portee, v_portee = portee_concours(o, cid, x)
+    texte = R.fiche_concours(x)
+    if portee:      # juste après la phrase des places (2e ligne), avant les lignes non comptées et les épreuves
+        lignes = texte.split("\n")
+        texte = "\n".join(lignes[:2] + [portee] + lignes[2:])
+    valeurs = [] if _sab() == "concours_sans_valeurs" else valeurs_concours(o, cid, x) + v_portee
+    return Resultat(texte=f"[fiche {cid}]\n" + texte, valeurs=valeurs, ids=[cid], meta={"concours": cid})
 
 
 def apres_outil(o, nom: str, params, r):
@@ -458,7 +549,12 @@ def apres_outil(o, nom: str, params, r):
                 r.texte = ("Concours communs qui correspondent (à lire avec lire_fiche) :\n" + "\n".join(
                     f"- [{i}] {o.concours[i]['nom']} : concours commun à plusieurs écoles" for i in ids) + "\n" + r.texte)
             else:
-                r.texte += "\n\n" + "\n\n".join(lire_concours(o, i).texte for i in ids)
+                # B654 : les nombres de la fiche jointe rejoignent les valeurs de l'outil (vérificateur), et le pipeline
+                # compte la fiche dans son étape (`pipeline.phrase_resultat`, meta `concours_joints`).
+                fiches = [lire_concours(o, i) for i in ids]
+                r.texte += "\n\n" + "\n\n".join(f.texte for f in fiches)
+                r.valeurs = list(r.valeurs) + [v for f in fiches for v in f.valeurs]
+                r.meta = {**(r.meta or {}), "concours_joints": ids}
             r.ids = list(r.ids) + ids
     if nom == "comparer":
         ecoles = [i for i in getattr(params, "ids", []) if i in getattr(o, "ecole_val", {})]

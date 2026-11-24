@@ -90,7 +90,8 @@ SECOURS_TETE = "Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai 
 SECOURS_RIEN = "Je n'ai pas pu terminer ma réponse à temps."
 SECOURS_FIN = "Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
 SECOURS_MAX_FORMATIONS = 8
-SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "etiquette_compte", "sources_doublees",
+SABOTAGES = ("concours_non_compte",   # B654, ordre 2026-11-24-0720 : fiche de concours jointe non comptée
+             "fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "etiquette_compte", "sources_doublees",
              "plafond_compte_tout", "lecture_office_absente", "sans_date",
              # Lot vitesse, L3 (ordre 2026-10-26-1425) : l'appel coupé par le plafond est rendu tel quel, sans repli ;
              # la coupure n'est vue qu'à la raison de fin « length » (pas à la sortie égale au plafond).
@@ -365,8 +366,14 @@ def phrase_resultat(nom: str, res, n: int | None) -> str:
     if nom in ("lire_fiche", "comparer"):
         return _pluriel(n, "fiche", "lue")
     if nom == "chercher_connaissance":
-        return ("aucune page officielle ne couvre la question" if n == 0
-                else _pluriel(n, "extrait", "trouvé") + " dans les pages officielles")
+        # B654 (ordre 2026-11-24-0720) : une fiche de concours jointe est dite. Témoin de prod du 22/11 : « aucune page
+        # officielle ne couvre la question » à l'écran pendant que la réponse citait la fiche BCE jointe. Levier
+        # `concours_non_compte`.
+        k = 0 if _sabotage() == "concours_non_compte" else len((res.meta or {}).get("concours_joints") or [])
+        fiches = f"{k} fiche{'s' if k > 1 else ''} de concours"
+        if n == 0:
+            return f"{fiches} trouvée{'s' if k > 1 else ''}" if k else "aucune page officielle ne couvre la question"
+        return _pluriel(n, "extrait", "trouvé") + " dans les pages officielles" + (f", et {fiches}" if k else "")
     if nom == "suites":
         if n == 0 and _chaine_servie(res, "prepa"):
             return "suite déclarée par l'établissement"
