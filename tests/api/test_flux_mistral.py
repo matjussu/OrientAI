@@ -1,0 +1,327 @@
+"""B685 (ordre 2026-11-24-1805) : le cerveau chez Mistral en flux, un Mistral muet ou lent bascule chez Scaleway, une
+longue réflexion n'est pas coupée (`src/api/flux_mistral.py`, `src/api/cerveau.py`).
+
+Garanties, avec leur levier (`ORIENTIA_SABOTAGE_CERVEAU`, règle 9) :
+- M1 : le SDK lit, depuis le flux de Mistral rassemblé, la même forme qu'un appel sans flux (corps réels de la sonde du
+  24/11, `tests/fixtures/b685_sonde_mistral/`). Témoin de discrimination : le rassemblement de Scaleway, qui ne lit pas
+  les listes de Mistral, donne une autre forme ;
+- M2 : seul le cerveau passe en flux, sans `stream_options` ; le filtre et l'embedding passent tels quels. Structurelle
+  (choix par le nom du modèle), vérifiée par les requêtes relevées ;
+- M3 : aucun octet de Mistral pendant le délai de silence lève `FournisseurMuet` (levier `silence_mistral_ignore`) ;
+- M4 : un flux sous le débit minimal sur une fenêtre entière lève `FournisseurLent`, qui bascule (levier
+  `lenteur_ignoree`) ; témoin de la marge (demande de Jarvis) : un flux à 25 jetons par seconde, juste au-dessus du
+  seuil de 20, n'est PAS coupé ; et un flux rapide jusqu'à l'échéance reste un dépassement de temps, sans bascule (P1) ;
+- M5 : bascule collante, les appels suivants du même tour vont directement chez Scaleway, le tour suivant repart chez
+  Mistral, et un 429 ne colle pas (levier `bascule_non_collante`) ;
+- M6 : le journal porte le premier octet, le silence et la plus petite fenêtre de l'appel à Mistral ;
+- M7 : la fabrique pose le transport sous le SDK de Mistral seulement sous Mistral principal avec Scaleway en secours.
+Horloge factice pour le débit (aucune attente réelle), vrai serveur local pour le silence. Aucun appel d'API.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import time
+from types import SimpleNamespace
+
+import httpx
+import pytest
+from mistralai.client import Mistral
+
+from src.api import cerveau
+from src.api.flux_mistral import (CARACTERES_MIN, FENETRE_S, FournisseurLent, TransportFluxMistral, caracteres,
+                                  rassembler_mistral)
+from src.api.flux_scaleway import FournisseurMuet, _rassembler
+from src.v2.pipeline import MODELE, SERVEUR
+from tests.api.test_cerveau import MESSAGES, SdkFaux, http, reponse
+from tests.api.test_flux_scaleway import Faux, Horloge, serveur, silencieux  # noqa: F401 (fixture `serveur`)
+
+SONDE = pathlib.Path(__file__).resolve().parents[1] / "fixtures" / "b685_sonde_mistral"
+USAGE = {"prompt_tokens": 9300, "completion_tokens": 1486, "total_tokens": 10786,
+         "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens_details": {"reasoning_tokens": 1300}}
+
+
+@pytest.fixture(autouse=True)
+def propre(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_CERVEAU", raising=False)
+
+
+def morceaux_sse(texte: str) -> list[dict]:
+    return [json.loads(ligne[5:]) for ligne in texte.splitlines()
+            if ligne.startswith("data:") and ligne[5:].strip() != "[DONE]"]
+
+
+def forme(o):
+    if isinstance(o, dict):
+        return {k: forme(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [forme(x) for x in o]
+    return type(o).__name__
+
+
+def par_sdk(corps: dict | bytes):
+    contenu = corps if isinstance(corps, bytes) else json.dumps(corps).encode()
+    t = httpx.MockTransport(lambda req: httpx.Response(200, headers={"content-type": "application/json"},
+                                                       content=contenu))
+    return Mistral(api_key="cle-factice", server_url=SERVEUR, client=httpx.Client(transport=t)).chat.complete(
+        model=MODELE, messages=MESSAGES)
+
+
+def sdk_mistral(transport, timeout_ms=210_000):
+    return Mistral(api_key="cle-factice", server_url=SERVEUR, timeout_ms=timeout_ms,
+                   client=httpx.Client(follow_redirects=True, transport=transport))
+
+
+class HorlogeFlux:
+    """Horloge factice que le flux factice fait avancer, morceau par morceau."""
+
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        return self.t
+
+
+def morceau_mistral(texte: str = "", pense: str = "", fin=None, usage=None) -> dict:
+    delta = {"index": 0, "content": [{"type": "thinking", "thinking": [{"type": "text", "text": pense}],
+                                      "closed": True}] if pense else texte}
+    m = {"id": "x", "object": "chat.completion.chunk", "created": 1, "model": MODELE,
+         "choices": [{"index": 0, "delta": delta, "finish_reason": fin}]}
+    if usage is not None:
+        m["usage"] = usage
+    return m
+
+
+def flux_cadence(horloge: HorlogeFlux, jetons_s: float, duree_s: float, pas_s: float = 0.5):
+    """Flux de raisonnement à débit constant (3,87 caractères par jeton, `flux_mistral.CARACTERES_PAR_JETON`) pendant
+    `duree_s`, puis la fin et l'usage. Chaque morceau fait avancer l'horloge de `pas_s`."""
+    car = round(jetons_s * pas_s * 3.87)
+
+    def gen():
+        for _ in range(int(duree_s / pas_s)):
+            horloge.t += pas_s
+            yield f"data: {json.dumps(morceau_mistral(pense='a' * car))}\n\n".encode()
+        horloge.t += pas_s
+        yield f"data: {json.dumps(morceau_mistral(texte='Fin.', fin='stop', usage=USAGE))}\n\ndata: [DONE]\n\n".encode()
+    return gen()
+
+
+# ─────────────────────────── M1 : même forme lue par le SDK, sur les corps réels de la sonde ───────────────────────────
+
+@pytest.mark.parametrize("cas", ["outil", "texte"])
+def test_m1_flux_rassemble_meme_forme_que_sans_flux(cas):
+    sans = par_sdk((SONDE / f"{cas}_sans_flux.json").read_bytes())
+    morceaux = morceaux_sse((SONDE / f"{cas}_flux.sse").read_text())
+    avec = par_sdk(rassembler_mistral(morceaux))
+    assert forme(avec.model_dump()) == forme(sans.model_dump())
+    assert [type(p).__name__ for p in avec.choices[0].message.content] == \
+        [type(p).__name__ for p in sans.choices[0].message.content] == \
+        (["ThinkChunk"] if cas == "outil" else ["ThinkChunk", "TextChunk"])
+    assert avec.choices[0].finish_reason == sans.choices[0].finish_reason
+    from src.eval.multiversion.comptage import detail_appel
+    da, dv = detail_appel(sans), detail_appel(avec)
+    assert da.keys() == dv.keys() and all(v is not None for v in dv.values())
+    if cas == "outil":
+        assert [(t.function.name, t.function.arguments) for t in avec.choices[0].message.tool_calls] == \
+            [(t.function.name, t.function.arguments) for t in sans.choices[0].message.tool_calls] == \
+            [("multiplier", '{"a": 17, "b": 23}')]
+
+
+@pytest.mark.parametrize("cas", ["outil", "texte"])
+def test_m1_temoin_le_rassemblement_de_scaleway_donne_une_autre_forme(cas):
+    """Le test M1 sait rougir : le rassemblement de Scaleway (B172) ne lit pas les listes de Mistral."""
+    sans = par_sdk((SONDE / f"{cas}_sans_flux.json").read_bytes())
+    faux = par_sdk(_rassembler(morceaux_sse((SONDE / f"{cas}_flux.sse").read_text())))
+    assert forme(faux.model_dump()) != forme(sans.model_dump())
+
+
+def test_m1_caracteres_comptent_raisonnement_texte_et_arguments():
+    morceaux = morceaux_sse((SONDE / "outil_flux.sse").read_text())
+    r = rassembler_mistral(morceaux)
+    m = r["choices"][0]["message"]
+    attendu = len(m["content"][0]["thinking"][0]["text"]) + len(m["tool_calls"][0]["function"]["arguments"])
+    assert sum(caracteres(x) for x in morceaux) == attendu > 0
+
+
+# ─────────────────────────── M2 : seul le cerveau passe en flux, sans stream_options ───────────────────────────
+
+def test_m2_cerveau_en_flux_sans_stream_options():
+    faux = Faux((SONDE / "texte_flux.sse").read_bytes())
+    r = sdk_mistral(TransportFluxMistral(faux)).chat.complete(model=MODELE, messages=MESSAGES, temperature=0.3)
+    corps = json.loads(faux.recues[0].content)
+    assert corps["stream"] is True and "stream_options" not in corps and corps["model"] == MODELE
+    assert faux.recues[0].headers["accept"] == "text/event-stream"
+    assert r.choices[0].finish_reason == "stop" and r.usage.completion_tokens == 430
+
+
+def test_m2_filtre_et_embedding_passent_tels_quels():
+    faux = Faux(httpx.Response(200, json=json.loads((SONDE / "texte_sans_flux.json").read_text())),
+                httpx.Response(200, json={"data": []}))
+    t = TransportFluxMistral(faux)
+    sdk_mistral(t).chat.complete(model="mistral-small-2603", messages=MESSAGES)
+    httpx.Client(transport=t).post(f"{SERVEUR}/v1/embeddings", json={"model": "mistral-embed", "input": ["x"]})
+    assert "stream" not in json.loads(faux.recues[0].content) or json.loads(faux.recues[0].content)["stream"] is False
+    assert faux.recues[1].url.path == "/v1/embeddings" and t.mesure is None
+
+
+# ─────────────────────────── M3 : Mistral muet ───────────────────────────
+
+def test_m3_aucun_octet_est_un_fournisseur_muet():
+    t = TransportFluxMistral(Faux(httpx.ReadTimeout("rien")), horloge=Horloge(0.0, 15.0))
+    with pytest.raises(FournisseurMuet, match="Mistral") as e:
+        sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+    assert cerveau.doit_basculer(e.value) and cerveau.collante(e.value)
+
+
+@pytest.mark.parametrize("levier", [None, "silence_mistral_ignore"])
+def test_m3_serveur_muet_bascule_vite(serveur, monkeypatch, levier):  # noqa: F811
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_CERVEAU", levier)
+    chat = Mistral(api_key="cle-factice", server_url=serveur(silencieux), timeout_ms=2_000,
+                   client=httpx.Client(transport=TransportFluxMistral(silence_s=0.5))).chat
+    t0 = time.monotonic()
+    with pytest.raises(httpx.TimeoutException if levier else FournisseurMuet) as e:
+        chat.complete(model=MODELE, messages=MESSAGES)
+    ecoule = time.monotonic() - t0
+    if levier is None:
+        assert ecoule < 1.5 and cerveau.doit_basculer(e.value)
+    else:
+        # Le levier posé, le défaut du 24/11 revient : l'appel attend son échéance, et rien ne bascule.
+        assert ecoule >= 1.9 and not cerveau.doit_basculer(e.value)
+
+
+# ─────────────────────────── M4 : Mistral lent, et la marge ───────────────────────────
+
+def test_m4_flux_a_8_7_jetons_par_seconde_bascule_apres_une_fenetre():
+    """Le témoin de midi du 24/11 : 8,7 jetons par seconde. Coupé une fenêtre après le premier octet, pas à 171 s."""
+    h = HorlogeFlux()
+    t = TransportFluxMistral(Faux(flux_cadence(h, 8.7, 171.0)), horloge=h)
+    with pytest.raises(FournisseurLent) as e:
+        sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+    assert FENETRE_S <= h.t <= FENETRE_S + 1.0
+    assert cerveau.doit_basculer(e.value) and cerveau.collante(e.value)
+    assert t.mesure["fenetre_min_car"] < CARACTERES_MIN and t.mesure["premier_octet_s"] == 0.5
+
+
+def test_m4_levier_lenteur_ignoree_attend_jusqu_au_bout(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_CERVEAU", "lenteur_ignoree")
+    h = HorlogeFlux()
+    r = sdk_mistral(TransportFluxMistral(Faux(flux_cadence(h, 8.7, 171.0)), horloge=h)).chat.complete(
+        model=MODELE, messages=MESSAGES)
+    assert h.t > 171.0 and r.choices[0].finish_reason == "stop"
+
+
+def test_m4_temoin_de_marge_25_jetons_par_seconde_n_est_pas_coupe():
+    """Demande de Jarvis : un faux flux lent à 25 jetons par seconde, juste au-dessus du seuil de 20, ne bascule pas,
+    même sur une réflexion de 150 s."""
+    h = HorlogeFlux()
+    t = TransportFluxMistral(Faux(flux_cadence(h, 25.0, 150.0)), horloge=h)
+    r = sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+    assert h.t > 150.0 and r.choices[0].finish_reason == "stop"
+    assert CARACTERES_MIN <= t.mesure["fenetre_min_car"]
+
+
+def test_m4_longue_reflexion_rapide_jusqu_a_l_echeance_reste_un_depassement():
+    """P1 : un flux à 190 jetons par seconde (4e témoin du 24/11) qui écrit encore à l'échéance n'est ni lent ni muet :
+    dépassement de temps, sans bascule."""
+    h = HorlogeFlux()
+    t = TransportFluxMistral(Faux(flux_cadence(h, 190.0, 300.0)), horloge=h)
+    with pytest.raises(httpx.ReadTimeout) as e:
+        sdk_mistral(t, timeout_ms=210_000).chat.complete(model=MODELE, messages=MESSAGES)
+    assert not cerveau.doit_basculer(e.value) and 210.0 < h.t <= 211.0
+
+
+def test_m4_lenteur_au_milieu_d_un_appel_rapide_bascule():
+    """Fenêtre glissante : 30 s à 190 jetons par seconde, puis 8,7 ; coupé une fenêtre après le ralentissement."""
+    h = HorlogeFlux()
+    rapide, lent = flux_cadence(h, 190.0, 30.0), flux_cadence(h, 8.7, 100.0)
+
+    def gen():
+        for i, o in enumerate(rapide):
+            if b"[DONE]" not in o:
+                yield o
+        yield from lent
+    with pytest.raises(FournisseurLent):
+        sdk_mistral(TransportFluxMistral(Faux(gen()), horloge=h)).chat.complete(model=MODELE, messages=MESSAGES)
+    assert 30.0 + FENETRE_S * 0.5 < h.t <= 30.0 + FENETRE_S + 1.5
+
+
+# ─────────────────────────── M5 : bascule collante dans le tour ───────────────────────────
+
+def client_inverse(issues_mistral, issues_scaleway, horloge):
+    t = TransportFluxMistral(Faux(*issues_mistral), horloge=horloge)
+    scw = SdkFaux(*issues_scaleway)
+    c = cerveau.ClientCerveau(sdk_mistral(t), scw, horloge=horloge, principal="mistral", flux_mistral=t)
+    return c, t, scw
+
+
+def test_m5_lent_bascule_avec_le_reste_du_delai_puis_colle():
+    h = HorlogeFlux()
+    rapide = (SONDE / "texte_flux.sse").read_bytes()
+    c, t, scw = client_inverse([flux_cadence(h, 8.7, 171.0), rapide],
+                               [reponse("glm-5.3"), reponse("glm-5.3")], h)
+    r = c.chat.complete(model=MODELE, messages=MESSAGES, timeout_ms=210_000)
+    assert r.model == MODELE and len(t._interne.recues) == 1
+    assert 185_000 <= scw.recus[0]["timeout_ms"] <= 190_000           # 210 s moins la fenêtre et son premier octet
+    c.chat.complete(model=MODELE, messages=MESSAGES, timeout_ms=150_000)
+    assert len(t._interne.recues) == 1 and len(scw.recus) == 2       # le 2e appel n'a pas réessayé Mistral
+    assert scw.recus[1]["timeout_ms"] == 150_000
+    lent, sec1, sec2 = c.releve.fournisseurs
+    assert lent["fournisseur"] == "mistral" and lent["echec"] == "FournisseurLent"
+    assert lent["fenetre_min_car"] < CARACTERES_MIN and lent["premier_octet_s"] == 0.5
+    assert sec1["fournisseur"] == "scaleway" and sec1["motif"] == "FournisseurLent"
+    assert sec2["fournisseur"] == "scaleway" and sec2["motif"] == "collant : FournisseurLent"
+    c.nouveau_releve()                                               # tour suivant : Mistral à nouveau
+    c.chat.complete(model=MODELE, messages=MESSAGES, timeout_ms=210_000)
+    assert len(t._interne.recues) == 2 and c.releve.fournisseurs[0]["fournisseur"] == "mistral"
+
+
+def test_m5_levier_bascule_non_collante_reessaie_mistral(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_CERVEAU", "bascule_non_collante")
+    h = HorlogeFlux()
+    c, t, scw = client_inverse([flux_cadence(h, 8.7, 171.0), (SONDE / "texte_flux.sse").read_bytes()],
+                               [reponse("glm-5.3")], h)
+    c.chat.complete(model=MODELE, messages=MESSAGES, timeout_ms=210_000)
+    c.chat.complete(model=MODELE, messages=MESSAGES, timeout_ms=150_000)
+    assert len(t._interne.recues) == 2 and len(scw.recus) == 1
+
+
+def test_m5_un_429_bascule_sans_coller():
+    mis = SdkFaux(http(429), reponse(MODELE))
+    scw = SdkFaux(reponse("glm-5.3"))
+    c = cerveau.ClientCerveau(mis, scw, principal="mistral")
+    c.chat.complete(model=MODELE, messages=MESSAGES, timeout_ms=210_000)
+    c.chat.complete(model=MODELE, messages=MESSAGES, timeout_ms=210_000)
+    assert len(mis.recus) == 2 and len(scw.recus) == 1 and c.collant is None
+
+
+# ─────────────────────────── M6 : journal de l'appel abouti ───────────────────────────
+
+def test_m6_appel_abouti_chez_mistral_porte_sa_mesure_de_flux():
+    h = HorlogeFlux()
+    c, t, _ = client_inverse([flux_cadence(h, 190.0, 30.0)], [], h)
+    c.chat.complete(model=MODELE, messages=MESSAGES, timeout_ms=210_000)
+    e = c.releve.fournisseurs[0]
+    assert e["fournisseur"] == "mistral" and "echec" not in e and e["sortie"] == 1486
+    assert e["premier_octet_s"] == 0.5 and e["silence_max_s"] == 0.5 and e["fenetre_min_car"] >= CARACTERES_MIN
+    assert t.mesure is None
+
+
+# ─────────────────────────── M7 : la fabrique ───────────────────────────
+
+@pytest.mark.parametrize("choix,attendu", [
+    ({"demande": "mistral", "actif": "mistral", "secours": "scaleway", "anomalie": None}, True),
+    ({"demande": "scaleway", "actif": "scaleway", "secours": "mistral", "anomalie": None}, False),
+])
+def test_m7_fabrique_pose_le_transport_sous_mistral_principal_seulement(monkeypatch, choix, attendu):
+    from src.api import v2 as sv2
+    from src.v2 import pipeline
+    monkeypatch.setattr(pipeline, "Pipeline", lambda client, **kw: None)
+    monkeypatch.setenv("MISTRAL_API_KEY", "cle-factice")
+    monkeypatch.setenv("SCALEWAY_API_KEY", "cle-factice")
+    client, _ = sv2.fabrique_mistral(SimpleNamespace(), choix)()
+    transport = client.mistral._client.sdk_configuration.client._transport
+    if attendu:
+        assert isinstance(client.flux_mistral, TransportFluxMistral) and transport is client.flux_mistral
+    else:
+        assert client.flux_mistral is None and not isinstance(transport, TransportFluxMistral)

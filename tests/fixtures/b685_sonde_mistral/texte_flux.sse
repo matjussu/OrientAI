@@ -1,0 +1,250 @@
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"role":"assistant","index":0,"content":""},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"The"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" user is asking in French:"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" \"In"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" one sentence: what is a"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" BTS?\"\n\nB"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"TS in"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" the"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" French educational"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" context stands"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" for \"Brevet de"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" Technicien Sup"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"érieur\" - it"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"'s a French"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" post"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"-secondary vocational"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" qualification"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" ("}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"di"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"plôme"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" de niveau bac"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"+2"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":", i.e., two"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" years after"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" the"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" baccalaur"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"éat"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"). It's a national"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" diploma prepared"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" in"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" two"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" years,"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" typically in a"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" lycée with"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" a post"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"-bac"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" section (section"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" de techn"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"icien supérieur"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":") or through"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" apprentices"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"hip or"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" continuing"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" education.\n\nThe user"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" asked"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" for one sentence, so I"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" should be concise and"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" answer"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" in French since"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" they asked in French.\n\nOne"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" sentence answer"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":": \""}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"Un BTS (Brevet"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" de Technicien Supérieur"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":") est un diplôme français"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" de niveau"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" bac+2 (Bac"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"+2),"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" prépar"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"é en deux ans"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" après le baccalaur"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"éat, qui"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" forme des"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" techniciens sup"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"érieurs dans des"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" domaines professionnels"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" variés (commerce"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":", informat"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"ique, communication"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":", etc"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":".).\"\n\nThat"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"'s a bit"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" long but it's one sentence"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":". Let me make"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" it tighter:\n\n\"Un BTS"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" (Brevet de Techn"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"icien Supérieur) est"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" un diplôme français professionnel"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" de niveau bac+3"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"..."}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" no"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" wait, it"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"'s bac"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"+2. It"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"'s a level 5 diploma"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" in"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" the European framework (n"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"iveau"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" 5 du cadre"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" européen).\n\n\""}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"Un BTS (Brevet"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" de Technicien Supérieur"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":") est un diplôme français"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" d"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"'"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"enseignement sup"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"érieur de"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" niveau bac+2, prépar"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"é en deux ans après le"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" baccalaur"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"éat, vis"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"ant à former"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" des techniciens qual"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"ifiés dans un domaine professionnel"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" précis.\"\n\nThat works"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" as"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" one sentence. Keep it simple"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" and direct"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" since"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" they asked for one sentence."}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":"Un BTS (Brev"},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":"et de Technicien Sup"},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":"érieur) est un diplôme"},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":" français de niveau bac+2"},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":", préparé en deux ans"},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":" après le baccalaur"},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":"éat, qui forme des"},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":" techniciens supérieurs"},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":" dans un domaine professionnel précis"},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":" (commerce, informatique,"},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":" communication, h"},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":"ôtellerie"},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"5ebe0e91d1744eeaa0de98495fef56db","object":"chat.completion.chunk","created":1795540132,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":", etc.)."},"finish_reason":"stop","logprobs":null,"response_error":{"format_error":null,"content_validation":["valid_think_chunk","valid_text_chunk"],"tool_calls_validation":[],"extra_tags":[]}}],"usage":{"prompt_tokens":23,"total_tokens":453,"completion_tokens":430,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":360}}}
+
+data: [DONE]
+

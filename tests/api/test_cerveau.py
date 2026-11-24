@@ -566,7 +566,10 @@ def test_inv_b5_sante_dit_le_secours_scaleway():
     assert s["cerveau"] == {"actif": "mistral", "modele": MODELE, "serveur": SERVEUR,
                             "secours": {"fournisseur": "scaleway", "modele": "glm-5.3",
                                         "serveur": cerveau.SERVEUR_SCALEWAY, "silence_s": 15.0},
-                            "silence_s": None, "demande": "mistral", "anomalie": None, "sabotage": None}
+                            # B685 : l'actif porte le silence et le débit minimal de son transport en flux.
+                            "silence_s": 15.0,
+                            "debit": {"jetons_s": 20.0, "fenetre_s": 20.0, "caracteres_min": 1548},
+                            "demande": "mistral", "anomalie": None, "sabotage": None}
     # Sans secours, la forme d'avant, à l'octet (B4).
     assert _service({"demande": "mistral", "actif": "mistral", "anomalie": None}).sante()["cerveau"] == {
         "actif": "mistral", "modele": MODELE, "serveur": SERVEUR, "secours": None, "demande": "mistral",
