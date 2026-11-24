@@ -351,3 +351,24 @@ def test_b699_cout_partage_retire_en_detail(monkeypatch):
     assert sans_cout_voisin(fiche) is fiche
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cout_partage_garde")
     assert sans_cout_voisin(fiche, {"psup:30821"}) is fiche
+
+
+# ─────────────────────────── FJ-04 du banc ciblé : la règle de titre partout ───────────────────────────
+def test_fj04_designation_et_nom_affiche_suivent_la_regle_de_titre(monkeypatch):
+    """Banc ciblé du 24/11, FJ-04 : la réponse écrivait « Formation Bac + 3 et Formation Bac + 3 », la désignation
+    (designation.nom_carte) et le nom du site (forme.nom_affiche) gardant l'intitulé brut. Lignes de la base servie."""
+    from src.api import forme
+    from src.v2 import designation as des
+    isen = [{"id": i, "intitule": "Formation Bac + 3", "espace": "psup", "specialite": None,
+             "type_libelle": "Bachelor d'une école d'ingénieurs, recrutement post-bac (bac + 3)"}
+            for i in ("psup:30821", "psup:39031")]
+    attendu = "Bachelor d'une école d'ingénieurs, entrée après le bac, diplôme de niveau bac + 3"
+    t = des.retirer("Deux fiches : [[psup:30821]] et [[psup:39031]].", {f["id"]: des.nom_carte(f) for f in isen})
+    assert t == f"Deux fiches : {attendu} et {attendu}."
+    assert all(forme.nom_affiche(f) == des.nom_carte(f) == attendu for f in isen)
+    autre = {"intitule": "BTS - Services - Tourisme", "espace": "psup", "specialite": None, "type_libelle": "BTS"}
+    assert forme.nom_affiche(autre) == des.nom_carte(autre) == "BTS - Services - Tourisme"
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "intitule_gabarit_vide")
+    assert "Formation Bac + 3 et Formation Bac + 3" in des.retirer(
+        "Deux fiches : [[psup:30821]] et [[psup:39031]].", {f["id"]: des.nom_carte(f) for f in isen})
+    assert forme.nom_affiche(isen[0]) == "Formation Bac + 3"

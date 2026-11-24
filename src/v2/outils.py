@@ -297,23 +297,8 @@ def notion(cle: str) -> str:
     return cle.split("@", 1)[0]
 
 
-GABARIT_VIDE = re.compile(r"^Formation (d'ingénieur )?Bac \+ ?\d$")
-
-
-def intitule_lisible(form: dict) -> str:
-    """B572 (ordre 2026-11-24-0720) : l'intitulé Parcoursup « Formation Bac + 3 » ou « Formation d'ingénieur Bac + 5 »
-    ne dit ni le type ni l'école ; le titre de `lire_fiche` prend alors le libellé du type, qui porte la même durée
-    (« Bachelor d'une école d'ingénieurs, recrutement post-bac (bac + 3) »). Contre-relecture du 19/11, N-04 (ISEN
-    Toulon, psup:30821). Mesure du 24/11 sur la base servie : 52 fiches au gabarit vide (27 bachelors, 25 cycles
-    d'ingénieur), toutes avec un libellé de type à la même durée ; un intitulé plus précis n'est jamais remplacé.
-    Levier `intitule_gabarit_vide`."""
-    intitule = form.get("intitule") or ""
-    lib = form.get("type_libelle")
-    if lib and GABARIT_VIDE.match(intitule) and sabotage() != "intitule_gabarit_vide":
-        # Relecture R2 du 24/11 : « recrutement post-bac (bac + 3) » se lisait « on entre à bac+3 ». Le titre seul est
-        # reformulé ; le libellé du type reste tel quel ailleurs (base, trame du site, 976 fiches), à reprendre au train.
-        return re.sub(r"recrutement post-bac \(bac \+ (\d)\)", r"entrée après le bac, diplôme de niveau bac + \1", lib)
-    return intitule
+# B572 : la règle de titre vit dans rendu_v3b (un seul endroit pour les outils, la désignation et les cartes du site).
+from src.v2.rendu_v3b import GABARIT_VIDE, intitule_lisible  # noqa: E402,F401
 
 
 # B572, Q2 (a) arbitrée par Jarvis le 24/11 : le coût que la base porte déjà, montré dans la vue courte d'une fiche privée.
