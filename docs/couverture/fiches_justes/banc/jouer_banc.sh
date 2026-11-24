@@ -14,6 +14,14 @@ export ORIENTIA_V2_VERSION=v2w ORIENTIA_MEMOIRE=on ORIENTIA_RELECTURE=comptage \
   ORIENTIA_VERIFICATEUR=observation ORIENTIA_ECHEANCE_S=210 ORIENTIA_DATE_FIGEE=2026-11-18 \
   ORIENTIA_BASE_C_PATH="$BASE"
 unset ORIENTIA_CERVEAU ORIENTIA_SABOTAGE_C ORIENTIA_SABOTAGE_V2
+# demarrer() (src/api/v2.py) lit MISTRAL_API_KEY dans l'environnement seulement : on l'y pose, SEULE, lue dans .env par
+# dotenv ; jamais `source .env`, jamais la valeur affichée (recette de docs/catalogue/apres-prepa/banc/jouer_banc_lot_a.sh ;
+# oubli constaté au 1er lancement du 24/11, arrêt au démarrage, avant tout appel).
+if [ -z "${MISTRAL_API_KEY:-}" ]; then
+  MISTRAL_API_KEY="$(.venv/bin/python -c 'from dotenv import dotenv_values; print(dotenv_values(".env").get("MISTRAL_API_KEY") or "")')"
+  export MISTRAL_API_KEY
+fi
+[ -n "$MISTRAL_API_KEY" ] || { echo "MISTRAL_API_KEY absente de l'environnement et du .env"; exit 2; }
 exec flock -n /tmp/clairiere-lourd.lock timeout -s KILL 560 .venv/bin/python -m src.eval.multiversion run \
   --version v2w --banc fiches_justes --tag "$TAG" --limite "$IDS" \
   --plafond-mistral 1.20 --reserve-mistral 0.35
