@@ -1,0 +1,11 @@
+OK    univ:ebb1200083c : bloc ecole version 3
+OK    univ:ebb1200083c : delivre_par.nom "l'École polytechnique"
+OK    univ:ebb1200083c : titre "MSc, délivré par l'École polytechnique"
+OK    psup:43298 : bloc ecole version 3
+OK    psup:43298 : delivre_par.nom 'EDHEC Business School'
+OK    psup:43298 : titre 'Bachelor, délivré par EDHEC Business School'
+OK    psup:26156 : delivre_par null et titre de l'oracle (ce qui ne doit pas changer)
+OK    /health : src_v2_sha 6a1d911a1be7
+OK    /health : base 6c6761484548
+OK    /health : `v2` avant `mistral_cle`
+VERT
