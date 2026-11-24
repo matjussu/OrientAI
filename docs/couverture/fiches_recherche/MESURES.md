@@ -55,10 +55,19 @@ avec les 19 autres et avec `test_ecoles_moteur.py` : 42 verts, catalogue identiq
 
 ## 6. Adossement des prix
 
-Le vérificateur ne lit que les valeurs structurées (`verificateur.verifier`). Les blocs ajoutent leurs ids à `r.ids`
-sans valeurs, comme `bloc_ecoles` : une fiche citée par le brouillon et jamais lue est lue d'office (M5,
-`pipeline._a_lire_d_office`), et ses prix sont alors adossés. Ce lot ne crée aucun chemin nouveau. **Non mesuré ici
-sur un tour complet** : ce sera visible au banc ciblé (« chiffres_non_adosses » dans la trace).
+Le vérificateur ne lit que les valeurs structurées (`verificateur.verifier`). La part réservée ajoute ses ids à
+`r.ids` sans valeurs, comme `bloc_ecoles`.
+
+**Hypothèse DÉMENTIE par le banc du 24/11** (passage 1 de Q08, `results/multiversion/2026-11-24_b589_q08_p1`, trace
+`verificateur` et `verifications`). J'avais écrit ici, sans l'avoir mesuré, qu'une fiche citée et jamais lue serait lue
+d'office (M5, `pipeline._a_lire_d_office`) et que ses prix seraient alors adossés. Mesure : la réponse cite les prix de
+3 fiches du bloc (8 600, 11 000, 11 000 euros), et **0 sur 3 sont adossés**. En mode `observation`, celui de la prod, le
+vérificateur NOTE la lecture d'office (`lecture_office` : psup:26163, psup:26224) sans l'exécuter, et le premier
+brouillon est servi ; psup:26291 n'y figurait même pas, parce qu'il porte déjà un chiffre (son taux d'accès dans les
+bornes de la recherche, condition `i not in chiffres` de `_a_lire_d_office`). Les prix cités sont justes, mais aucun
+n'est adossé. Le même défaut existe dans `bloc_ecoles` et `bloc_d4`, antérieurs au lot : aucun des trois blocs ne déclare
+de valeurs (lecture du code du 24/11, non mesuré sur un tour). Décision de Jarvis (24/11) : livré tel quel, la prod
+étant en observation ; correctif au backlog, B725, PRÉALABLE au passage du vérificateur en mode actif.
 
 ## 7. Après la relecture indépendante de Jarvis (24/11), `RENDUS-2.md`
 
