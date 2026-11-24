@@ -1,0 +1,13 @@
+p03_b15 code 0 : 11 passed in 11.99s
+p01_api code 0 : 633 passed, 13 skipped in 54.49s
+p02_memoire code 0 : 520 passed, 1 skipped in 1.79s
+p04_autres_dossiers code 0 : 465 passed, 1 skipped, 3 warnings in 182.38s (0:03:02)
+p05_racine_1 code 0 : 1290 passed, 15 skipped, 5 warnings in 141.05s (0:02:21)
+p06_racine_2 code 0 : 1293 passed, 10 skipped, 1 xfailed, 3 warnings in 372.30s (0:06:12)
+p01 à p06 VERTS
+p07_racine_3 : 91 unités vertes ou vides (code 5) sur 91
+p08_racine_4 : 63 unités vertes ou vides (code 5) sur 63
+p09_eco : 20 unités vertes ou vides (code 5) sur 20
+p10_lotC : 1 unités vertes ou vides (code 5) sur 1
+FIN : TOUT VERT
+fin de la suite, code 0, 20:42:20

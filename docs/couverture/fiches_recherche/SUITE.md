@@ -18,7 +18,27 @@ des collectes par paquet 6 896 ; union 6 896 ; 0 doublon ; `diff_couverture.txt`
 de p07 par `$(cat …)` rendait 0, des ids paramétrés de `test_domaines` contenant des espaces ; le lanceur lit p07 ligne à
 ligne et passe chaque unité entre guillemets ; les listes p01 à p06 n'ont aucune ligne avec espace (vérifié).
 
-**Résultat : (à remplir à la fin de la suite)**
+**Résultat : VERTE, 6 813 verts, 0 échec, sur 826afa7d** (`tete.txt` et `tete_fin.txt` : 826afa7d, 0 fichier suivi
+modifié au début et à la fin). Verrou pris à 19:22:38, suite finie à 20:42:20 ; C: de 16 767 Mo au départ, minimum vu
+15 956 Mo (`disque.tsv`).
+
+| Paquet | Mode | Résultat |
+|---|---|---|
+| p03_b15 | un processus | 11 passed in 11.99s |
+| p01_api | un processus | 633 passed, 13 skipped in 54.49s |
+| p02_memoire | un processus | 520 passed, 1 skipped in 1.79s |
+| p04_autres_dossiers | un processus | 465 passed, 1 skipped, 3 warnings in 182.38s |
+| p05_racine_1 | un processus | 1290 passed, 15 skipped, 5 warnings in 141.05s |
+| p06_racine_2 | un processus | 1293 passed, 10 skipped, 1 xfailed, 3 warnings in 372.30s |
+| p07_racine_3 | unité par unité (test_domaines test par test) | 91 unités sur 91 vertes |
+| p08_racine_4 | fichier par fichier | 63 unités sur 63 vertes ou vides (code 5) |
+| p09_eco | test par test, 300 Mo | 20 unités sur 20 vertes |
+| p10_lotC | seul, délai 5 400 s | 1 unité sur 1 verte |
+
+Somme : 6 813 passed, 83 skipped, 1 xfailed, 0 failed, soit 6 897 résultats pour 6 896 ids collectés. L'écart d'un vient
+de `tests/test_observability_usage_combine.py` : lancé seul (p08), il rend « 1 skipped », code 5 (module sauté à
+l'import, `langchain_mistralai` absent, B718), accepté comme dans `suite_locale.sh` ; la collecte d'un bloc ne lui compte
+aucun id.
 
 ## 2. Correction des commentaires (41614cb4)
 
