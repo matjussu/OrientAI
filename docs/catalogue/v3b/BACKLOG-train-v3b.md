@@ -11,9 +11,9 @@ B547 sont ceux de Claudette 1 (PR B).
 | # | Sujet | D'où |
 |---|---|---|
 | B589 | La couche 1 n'est pas mobilisée par une question générale : `chercher_connaissance` ne renvoie pas vers les fiches d'école et de concours (Q01, Q07, Q08, Q09 du banc « après » ; Q07 : « je n'ai pas de fiche vérifiée sur Passerelle, Tremplin » alors qu'elles existent) | banc « après » |
-| B570 | Même diplôme, deux écoles, deux prix (11 000 et 12 000) | contre-relecture, S-07 |
-| B571 | Fiche titrée HEC, diplôme délivré par Polytechnique | contre-relecture, S-32 |
-| B572 | Bachelor d'école privée sans prix, ni durée, ni valeur (« Formation Bac + 3 ») | contre-relecture, N-04 |
+| B570 | Même diplôme, deux écoles, deux prix (11 000 et 12 000) | contre-relecture, S-07 ; **corrigé sur feat/fiches-justes** (bda73d24) : note « même diplôme » dans les listes ; D7 inchangé ; reste B692 |
+| B571 | Fiche titrée HEC, diplôme délivré par Polytechnique | contre-relecture, S-32 ; **corrigé sur feat/fiches-justes** (3848c0b9) : marque « diplôme délivré par » (Claire) et bloc v3 du site ; reste B697 |
+| B572 | Bachelor d'école privée sans prix, ni durée, ni valeur (« Formation Bac + 3 ») | contre-relecture, N-04 ; **corrigé en partie** (bda73d24) : titre lisible (52 fiches) et prix de la base en vue courte (1 128) ; valeur du diplôme au train, B693 |
 | B573 | Fiche de concours : liste coupée, « (1072 places, total écrit de la ligne…) » sans dire que c'est emlyon ; « 5 994 places au total » (somme de la fiche, pas un total publié) | contre-relecture F-27, banc Q05 |
 | B588 | Modules hors de `src/v2` qui décident de ce que l'élève lit, hors de l'empreinte (`format_d`, `base_c.outils`, `URGENT_RESPONSE`, `graphe_metiers`, `graphe_debouches`, `grille_d`, `battery.numbers`) ; en prod depuis toujours | mesure du 19/11, avec Claudette 1 après le train |
 | B510 | « par an » restreint à certaines années rendu comme coût annuel : 4 fiches hors couche 1 (SKEMA x3, ESIEA) | mesure du 19/11 |
