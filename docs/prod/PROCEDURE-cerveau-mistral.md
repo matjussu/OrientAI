@@ -90,6 +90,11 @@ Ces seuils sont prudents, pas mesurés : banc et prod n'ont pas les mêmes quest
 - Coût : le budget du jour (`src/api/budget.py`) et les avis comptent `cout_facture`, cache remisé : environ 2,5 fois
   plus de tours pour les mêmes 30 USD.
 - Un Mistral principal muet n'est pas détecté : il attend l'échéance de 210 s (B685).
+- Un refus de Mistral (401, 402, 403) sur un appel au cerveau s'inscrit au registre des refus réels
+  (`comptage.REFUS`) : le bloc `mistral_cle` de `/health` passe au rouge, et le canary avec, même quand Scaleway a servi
+  le tour en secours. Voulu : c'est le compte Mistral qui est en cause, et le filtre comme l'embedding en dépendent (B700).
+  Constaté par la suite de #351 le 24/11, où ces refus de test rougissaient `test_controle_cle.py` avant l'isolement du
+  registre dans `tests/api/test_cerveau.py`.
 - Mistral reçoit désormais la conversation entière à chaque tour, plus seulement la question (filtre, embedding,
   résumés). Mode sans conservation demandé par Matteo, sans réponse : la page dit « jusqu'à 30 jours » (B687).
 

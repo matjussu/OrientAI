@@ -34,6 +34,11 @@ from tests.test_v2 import FiltreFaux, OutilsFaux
 def propre(monkeypatch):
     for k in ("ORIENTIA_CERVEAU", "ORIENTIA_CERVEAU_SECOURS", "SCALEWAY_API_KEY", "ORIENTIA_SABOTAGE_CERVEAU"):
         monkeypatch.delenv(k, raising=False)
+    # Registre des refus réels, partagé par tout le processus (`comptage.REFUS`, lu par le contrôle de la clé Mistral) :
+    # sous Mistral principal, les tests de bascule font refuser Mistral en 401, 402, 403 ; sans registre neuf, ces refus
+    # rougissaient `tests/api/test_controle_cle.py` joué après ce fichier (suite de #351, 24/11, 3 échecs).
+    from src.eval.multiversion import comptage
+    monkeypatch.setattr(comptage, "REFUS", comptage.RegistreRefus())
 
 
 def reponse(modele, texte="Réponse.", entree=100, sortie=20):
