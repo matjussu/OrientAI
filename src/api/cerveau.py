@@ -50,7 +50,9 @@ canary rougit) :
 - `silence_ignoree` : le silence de Scaleway n'est plus surveillé, l'appel attend l'échéance sans basculer (B172) ;
 - `silence_mistral_ignore` : le silence de Mistral principal n'est plus surveillé (B685) ;
 - `lenteur_ignoree` : le débit de Mistral principal n'est plus contrôlé, l'appel lent attend l'échéance (B685) ;
-- `bascule_non_collante` : après une bascule pour silence ou lenteur, l'appel suivant du tour réessaie le principal.
+- `bascule_non_collante` : après une bascule pour silence ou lenteur, l'appel suivant du tour réessaie le principal ;
+- `pause_comptee`, `controle_apres_fin` : voir `src/api/flux_mistral.py` ;
+- `collant_garde_apres_echec` : un secours qui échoue garde quand même le reste du tour (relecture du 24/11, point 3).
 
 Journal par appel (ordre 2026-10-26-1100, go de Matteo 13470) : chaque entrée de `Releve.fournisseurs` porte aussi les
 jetons de la réponse (`comptage.detail_appel` : entree, cache, sortie, raisonnement, fin, et cache_cree chez Scaleway).
@@ -79,7 +81,8 @@ FOURNISSEURS = ("mistral", "scaleway")
 STATUTS_BASCULE = frozenset({401, 402, 403, 404, 410, 423, 429})
 SABOTAGES = ("scaleway_en_panne", "mistral_en_panne", "bascule_absente", "depassement_rejoue",
              "modele_secours_non_controle", "appel_sans_cache", "appel_non_journalise", "silence_ignoree",
-             "silence_mistral_ignore", "lenteur_ignoree", "bascule_non_collante")
+             "silence_mistral_ignore", "lenteur_ignoree", "bascule_non_collante", "pause_comptee",
+             "controle_apres_fin", "collant_garde_apres_echec")
 # Secours permis sous un cerveau Mistral (ordre 2026-11-24-0720). Sous Scaleway, le secours est toujours Mistral.
 SECOURS_PERMIS = ("scaleway",)
 
@@ -244,6 +247,10 @@ class _ChatCerveau:
         except Exception as e2:  # noqa: BLE001 - les deux ont échoué : le pipeline décide (nouvel essai, échéance)
             c.releve.fournisseurs.append(entree_appel(secours, c.horloge() - t1, echec=_motif(e2), secours=True,
                                                       **c.mesure_flux(secours)))
+            # Relecture du 24/11, point 3 : un secours qui échoue ne garde pas le tour. Le nouvel essai du pipeline
+            # retente le principal (lent peut-être, mais vivant), au lieu de rester chez un secours en panne.
+            if _sabotage() != "collant_garde_apres_echec":
+                c.collant = None
             raise e2 from erreur
         c.releve.fournisseurs.append(entree_appel(secours, c.horloge() - t1, r, secours=True, motif=motif,
                                                   **c.mesure_flux(secours)))

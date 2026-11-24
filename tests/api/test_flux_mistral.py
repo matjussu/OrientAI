@@ -325,3 +325,168 @@ def test_m7_fabrique_pose_le_transport_sous_mistral_principal_seulement(monkeypa
         assert isinstance(client.flux_mistral, TransportFluxMistral) and transport is client.flux_mistral
     else:
         assert client.flux_mistral is None and not isinstance(transport, TransportFluxMistral)
+
+
+# ─────────────── Relecture indépendante du 24/11 (Jarvis), points 1 à 4 et tests manquants ───────────────
+
+def flux_avec_pause(horloge: HorlogeFlux, jetons_s: float, avant_s: float, pause_s: float, apres_s: float):
+    """Raisonnement à `jetons_s` pendant `avant_s`, une pause de `pause_s` (fin du raisonnement, puis appel d'outil),
+    puis la reprise au même débit pendant `apres_s`, puis la fin."""
+    avant, apres = flux_cadence(horloge, jetons_s, avant_s), flux_cadence(horloge, jetons_s, apres_s)
+
+    def gen():
+        for o in avant:
+            if b"[DONE]" in o:
+                break
+            yield o
+        horloge.t += pause_s
+        yield from apres
+    return gen()
+
+
+@pytest.mark.parametrize("levier", [None, "pause_comptee"])
+def test_r1_pause_de_12_s_au_debit_normal_le_plus_bas_ne_bascule_pas(monkeypatch, levier):
+    """Point 1 : 25 s à 38,2 jetons par seconde, 12 s de pause, puis la reprise. Un trou relève du silence (15 s) ; le
+    débit ne juge que le temps actif. Levier `pause_comptee` : la pause compte entière, et l'appel bascule à tort (le
+    défaut relevé par la relecture, environ 1 264 caractères sur 20 s)."""
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_CERVEAU", levier)
+    h = HorlogeFlux()
+    t = TransportFluxMistral(Faux(flux_avec_pause(h, 38.2, 25.0, 12.0, 30.0)), horloge=h)
+    if levier:
+        with pytest.raises(FournisseurLent):
+            sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+        assert 37.0 <= h.t <= 38.0                                  # au premier paquet après la pause
+    else:
+        r = sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+        assert r.choices[0].finish_reason == "stop" and t.mesure["fenetre_min_car"] >= CARACTERES_MIN
+
+
+def test_r1_un_flux_lent_par_paquets_espaces_reste_vu():
+    """La borne basse du trou : un paquet de 40 caractères toutes les 3 s (environ 3,4 jetons par seconde) compte 40
+    caractères pour 2 s actives, toujours sous le seuil : bascule."""
+    h = HorlogeFlux()
+
+    def gen():
+        for _ in range(40):
+            h.t += 3.0
+            yield f"data: {json.dumps(morceau_mistral(pense='a' * 40))}\n\n".encode()
+    with pytest.raises(FournisseurLent):
+        sdk_mistral(TransportFluxMistral(Faux(gen()), horloge=h)).chat.complete(model=MODELE, messages=MESSAGES)
+
+
+@pytest.mark.parametrize("levier", [None, "controle_apres_fin"])
+def test_r2_la_raison_de_fin_arrete_le_controle(monkeypatch, levier):
+    """Point 2 : le dernier morceau (raison de fin) arrive après une pause ; la réponse est finie, rien ne la juge plus.
+    Fenêtre de 1 s et seuil inatteignable pour isoler la règle. Levier `controle_apres_fin` : la réponse finie est jetée
+    (et serait payée deux fois)."""
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_CERVEAU", levier)
+    h = HorlogeFlux()
+
+    def gen():
+        h.t += 0.5
+        yield f"data: {json.dumps(morceau_mistral(pense='Je réfléchis.'))}\n\n".encode()
+        h.t += 2.5
+        yield f"data: {json.dumps(morceau_mistral(texte='Fin.', fin='stop', usage=USAGE))}\n\n".encode()
+        h.t += 0.1
+        yield b"data: [DONE]\n\n"           # paquet à part : la fin a été lue avant lui
+    t = TransportFluxMistral(Faux(gen()), horloge=h, fenetre_s=1.0, caracteres_min=10 ** 6)
+    if levier:
+        with pytest.raises(FournisseurLent):
+            sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+    else:
+        assert sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES).choices[0].finish_reason == "stop"
+
+
+def test_r2_scaleway_usage_apres_la_fin_n_est_pas_juge():
+    """Même règle sous le transport de Scaleway, dont l'usage arrive dans un morceau à part après la fin."""
+    from tests.api.test_flux_scaleway import FLUX_TEXTE, sdk as sdk_scaleway
+    from src.api.flux_scaleway import TransportFlux
+
+    class Compte(TransportFlux):
+        controles = 0
+
+        def _controle(self, maintenant, nouveaux, mesure):
+            Compte.controles += 1
+    sdk_scaleway(Compte(Faux([o + b"\n" for o in FLUX_TEXTE.split(b"\n") if o]))).chat.complete(
+        model="glm-5.3", messages=MESSAGES)
+    assert Compte.controles == 3          # les 3 morceaux avant `finish_reason`, aucun après
+
+
+@pytest.mark.parametrize("fournisseur", ["mistral", "scaleway"])
+def test_r4_battement_vide_ignore(fournisseur):
+    """Point 4, choix : une ligne `data:` vide est un battement (SSE le permet), ignoré ; des octets arrivent, rien à
+    lire."""
+    from src.api.flux_scaleway import TransportFlux
+    from tests.api.test_flux_scaleway import FLUX_TEXTE, sdk as sdk_scaleway
+    if fournisseur == "mistral":
+        corps = (SONDE / "texte_flux.sse").read_bytes().replace(b"\n\n", b"\n\ndata:\n\n", 5)
+        r = sdk_mistral(TransportFluxMistral(Faux(corps))).chat.complete(model=MODELE, messages=MESSAGES)
+    else:
+        r = sdk_scaleway(TransportFlux(Faux(b"data:\n\n" + FLUX_TEXTE))).chat.complete(model="glm-5.3",
+                                                                                    messages=MESSAGES)
+    assert r.choices[0].finish_reason == "stop"
+
+
+@pytest.mark.parametrize("ligne", [b"data: {pas du json\n\n", b"data: 42\n\n", b'data: ["liste"]\n\n'])
+@pytest.mark.parametrize("fournisseur", ["mistral", "scaleway"])
+def test_r4_morceau_illisible_est_une_panne_du_transport_qui_bascule(ligne, fournisseur):
+    """Point 4, choix : un morceau qui n'est pas un objet JSON lève `RemoteProtocolError` (erreur de transport), qui
+    bascule ; avant, `ValueError` ou `AttributeError` remontaient et coupaient le tour sans bascule."""
+    from src.api.flux_scaleway import TransportFlux
+    from tests.api.test_flux_scaleway import sdk as sdk_scaleway
+    debut = f"data: {json.dumps(morceau_mistral(pense='x'))}\n\n".encode()
+    with pytest.raises(httpx.RemoteProtocolError) as e:
+        if fournisseur == "mistral":
+            sdk_mistral(TransportFluxMistral(Faux(debut + ligne))).chat.complete(model=MODELE, messages=MESSAGES)
+        else:
+            sdk_scaleway(TransportFlux(Faux(debut + ligne))).chat.complete(model="glm-5.3", messages=MESSAGES)
+    assert cerveau.doit_basculer(e.value) and not cerveau.collante(e.value)
+
+
+@pytest.mark.parametrize("levier", [None, "collant_garde_apres_echec"])
+def test_r3_un_secours_qui_echoue_rend_le_tour_au_principal(monkeypatch, levier):
+    """Point 3 : Mistral lent une fois, puis Scaleway en 503 : l'appel échoue, et le nouvel essai du pipeline retente
+    Mistral au lieu de rester chez un secours en panne. Levier `collant_garde_apres_echec` : il reste chez Scaleway."""
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_CERVEAU", levier)
+    h = HorlogeFlux()
+    c, t, scw = client_inverse([flux_cadence(h, 8.7, 171.0), (SONDE / "texte_flux.sse").read_bytes()],
+                               [http(503), reponse("glm-5.3")], h)
+    with pytest.raises(Exception) as e:
+        c.chat.complete(model=MODELE, messages=MESSAGES, timeout_ms=210_000)
+    assert getattr(e.value, "status_code", None) == 503
+    c.chat.complete(model=MODELE, messages=MESSAGES, timeout_ms=150_000)        # le nouvel essai du pipeline
+    if levier:
+        assert len(t._interne.recues) == 1 and len(scw.recus) == 2
+    else:
+        assert c.collant is None and len(t._interne.recues) == 2 and len(scw.recus) == 1
+
+
+def ferme_en_cours(conn):
+    """Serveur qui envoie deux morceaux puis ferme la connexion, sans fin de flux."""
+    conn.sendall(b"HTTP/1.1 200 OK\r\ncontent-type: text/event-stream\r\ntransfer-encoding: chunked\r\n\r\n")
+    for _ in range(2):
+        d = f"data: {json.dumps(morceau_mistral(pense='a'))}\n\n".encode()
+        conn.sendall(f"{len(d):x}\r\n".encode() + d + b"\r\n")
+
+
+def test_connexion_fermee_en_cours_de_flux_bascule(serveur):  # noqa: F811
+    chat = Mistral(api_key="cle-factice", server_url=serveur(ferme_en_cours), timeout_ms=5_000,
+                   client=httpx.Client(transport=TransportFluxMistral(silence_s=2.0))).chat
+    with pytest.raises(httpx.TransportError) as e:
+        chat.complete(model=MODELE, messages=MESSAGES)
+    assert cerveau.doit_basculer(e.value) and not isinstance(e.value, httpx.TimeoutException)
+
+
+def test_m7_sans_variable_de_secours_client_d_avant(monkeypatch):
+    from src.api import v2 as sv2
+    from src.eval.multiversion.comptage import ClientCompte
+    from src.v2 import pipeline
+    monkeypatch.setattr(pipeline, "Pipeline", lambda client, **kw: None)
+    monkeypatch.setenv("MISTRAL_API_KEY", "cle-factice")
+    client, _ = sv2.fabrique_mistral(SimpleNamespace(), {"demande": "mistral", "actif": "mistral", "secours": None,
+                                                        "anomalie": None})()
+    assert type(client) is ClientCompte
+    assert not isinstance(client._client.sdk_configuration.client._transport, TransportFluxMistral)

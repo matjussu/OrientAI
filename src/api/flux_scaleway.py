@@ -158,7 +158,7 @@ class TransportFlux(httpx.BaseTransport):
             return httpx.Response(reponse.status_code, headers=[(k, v) for k, v in reponse.headers.multi_items()
                                                                 if k.lower() not in ("content-length", "transfer-encoding")],
                                   content=contenu, request=request)
-        morceaux, tampon, dernier, fini = [], b"", t0, False
+        morceaux, tampon, dernier, fini, fin_vue = [], b"", t0, False, False
         try:
             for octets in reponse.stream:
                 maintenant = self.horloge()
@@ -176,19 +176,33 @@ class TransportFlux(httpx.BaseTransport):
                     if not ligne.startswith(b"data:"):
                         continue
                     donnee = ligne[5:].strip()
+                    if not donnee:
+                        continue          # battement vide (`data:` seul) : des octets arrivent, rien à lire (B685)
                     if donnee == b"[DONE]":
                         fini = True
                         break
-                    m = json.loads(donnee)
+                    try:
+                        m = json.loads(donnee)
+                    except ValueError:
+                        m = None
+                    if not isinstance(m, dict):
+                        # B685 : un morceau illisible est une panne du transport, qui bascule ; rien n'est écrit à
+                        # l'élève, et la demande se rejoue entière chez l'autre fournisseur.
+                        raise httpx.RemoteProtocolError(f"flux de {self.nom} illisible : {donnee[:80]!r}")
                     if m.get("error"):
                         statut = m["error"].get("code") if isinstance(m["error"], dict) else None
                         return httpx.Response(statut if isinstance(statut, int) and statut >= 400 else 502,
                                               json=m, request=request)
                     morceaux.append(m)
                     nouveaux.append(m)
+                    fin_vue = fin_vue or any(isinstance(ch, dict) and ch.get("finish_reason")
+                                             for ch in m.get("choices") or [])
                 if fini:
                     break
-                self._controle(maintenant, nouveaux, mesure)
+                # B685 : après la raison de fin, la réponse est écrite ; plus rien ne la juge (le dernier morceau peut
+                # arriver après une pause, l'usage aussi). Levier `controle_apres_fin` : le contrôle continue.
+                if not fin_vue or _sabotage() == "controle_apres_fin":
+                    self._controle(maintenant, nouveaux, mesure)
         except httpx.TimeoutException as e:
             raise muet(e) from e
         finally:

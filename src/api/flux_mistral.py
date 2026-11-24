@@ -19,14 +19,21 @@ n'en change que les points d'accroche :
   forme lue par le SDK qu'un appel sans flux (sonde du 24/11, comparateur rouge sur le rassemblement de Scaleway).
 - **Silence** : `flux_scaleway.SILENCE_S` (15 s), au-dessus du plus long premier octet de GLM chez Mistral en flux,
   12,0 s sur 75 appels du rejeu du 20/10 (`docs/fiabilite/b172/MESURE.md`, section 2).
-- **Débit** : à partir de `FENETRE_S` après le premier octet, à chaque paquet reçu, moins de `CARACTERES_MIN` caractères
-  (texte, raisonnement, arguments d'outils) sur les `FENETRE_S` dernières secondes lève `FournisseurLent`, une erreur
-  réseau qui n'est pas un dépassement de temps : `cerveau.doit_basculer` la rejoue chez Scaleway. Un flux qui écrit au
-  moins à ce débit jusqu'à l'échéance reste un dépassement de temps, sans bascule (P1 : emballement).
+- **Débit** : à partir de `FENETRE_S` de temps actif après le premier octet, à chaque paquet reçu, moins de
+  `CARACTERES_MIN` caractères (texte, raisonnement, arguments d'outils) sur les `FENETRE_S` dernières secondes de temps
+  actif lève `FournisseurLent`, une erreur réseau qui n'est pas un dépassement de temps : `cerveau.doit_basculer` la
+  rejoue chez Scaleway. Un flux qui écrit au moins à ce débit jusqu'à l'échéance reste un dépassement de temps, sans
+  bascule (P1 : emballement).
+- **Temps actif** : un trou entre deux paquets n'y compte que pour `TROU_S` au plus. Un trou relève du silence, déjà
+  surveillé à 15 s : le débit ne juge que le temps où les octets arrivent (relecture indépendante du 24/11 : sans cela,
+  une pause normale de plus de 9,5 s au débit normal le plus bas faisait basculer à tort).
+- Après la raison de fin, plus aucun contrôle (`flux_scaleway.TransportFlux`) : une réponse finie n'est jamais jetée.
 
 Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_CERVEAU`, jamais posés en prod :
 - `silence_mistral_ignore` : le silence n'est plus surveillé chez Mistral ;
-- `lenteur_ignoree` : le débit n'est plus contrôlé (le défaut du 24/11 revient).
+- `lenteur_ignoree` : le débit n'est plus contrôlé (le défaut du 24/11 revient) ;
+- `pause_comptee` : un trou compte pour sa durée entière dans la fenêtre (le défaut de la relecture revient) ;
+- `controle_apres_fin` (dans `flux_scaleway`) : le contrôle continue après la raison de fin.
 """
 from __future__ import annotations
 
@@ -49,6 +56,15 @@ FENETRE_S = 20.0
 # caractères en 20 s (2,88 par jeton) ; un appel à 14,4 en rend au plus 1 290 (4,48 par jeton).
 CARACTERES_PAR_JETON = 3.87
 CARACTERES_MIN = round(DEBIT_MIN_JETONS_S * FENETRE_S * CARACTERES_PAR_JETON)
+# Trou compté au plus 2 s dans le temps actif. Borne haute : au débit normal le plus bas (38,2 jetons par seconde, environ
+# 148 caractères par seconde), une pause de durée quelconque laisse au moins 148 x (20 - 2) = 2 664 caractères sur la
+# fenêtre, au-dessus de 1 548 ; il faudrait cinq trous de plus de 2 s dans 20 s de temps actif pour basculer. Borne basse :
+# un flux lent reste vu, car le débit en temps actif n'est jamais inférieur au débit réel. Un trou plus long que TROU_S
+# l'augmente (n caractères comptés sur TROU_S au lieu de la durée du trou) : un flux à 8,7 jetons par seconde (témoin de
+# midi du 24/11) reste sous le seuil tant que ses paquets font moins de 155 caractères (environ 40 jetons). Paquets
+# mesurés à la sonde du 24/11 : 3,3 et 3,5 jetons en moyenne (36 jetons en 11 morceaux, 430 en 124), un paquet toutes
+# les 0,4 s à 8,7 jetons par seconde, sous TROU_S.
+TROU_S = 2.0
 
 
 class FournisseurLent(httpx.TransportError):
@@ -131,7 +147,7 @@ class TransportFluxMistral(TransportFlux):
 
     def __init__(self, interne: httpx.BaseTransport | None = None, silence_s: float = SILENCE_S, horloge=None,
                  modeles: tuple[str, ...] | None = None, fenetre_s: float = FENETRE_S,
-                 caracteres_min: int = CARACTERES_MIN):
+                 caracteres_min: int = CARACTERES_MIN, trou_s: float = TROU_S):
         kw = {} if horloge is None else {"horloge": horloge}
         super().__init__(interne, silence_s=silence_s, **kw)
         if modeles is None:
@@ -140,8 +156,10 @@ class TransportFluxMistral(TransportFlux):
         self.modeles = tuple(modeles)
         self.fenetre_s = fenetre_s
         self.caracteres_min = caracteres_min
-        self._fenetre: deque = deque()
-        self._premier: float | None = None
+        self.trou_s = trou_s
+        self._fenetre: deque = deque()     # (temps actif, caractères reçus) par paquet
+        self._dernier: float | None = None
+        self._actif = 0.0
 
     def _en_flux(self, corps: dict) -> bool:
         return not corps.get("stream") and corps.get("model") in self.modeles
@@ -156,19 +174,21 @@ class TransportFluxMistral(TransportFlux):
         return _sabotage() == "silence_mistral_ignore"
 
     def _debut(self, mesure: dict) -> None:
-        self._fenetre, self._premier = deque(), None
+        self._fenetre, self._dernier, self._actif = deque(), None, 0.0
         mesure["fenetre_min_car"] = None
 
     def _controle(self, maintenant: float, nouveaux: list[dict], mesure: dict) -> None:
-        if self._premier is None:
-            self._premier = maintenant
-        self._fenetre.append((maintenant, sum(caracteres(m) for m in nouveaux)))
-        while self._fenetre and self._fenetre[0][0] < maintenant - self.fenetre_s:
+        if self._dernier is not None:
+            trou = maintenant - self._dernier
+            self._actif += trou if _sabotage() == "pause_comptee" else min(trou, self.trou_s)
+        self._dernier = maintenant
+        self._fenetre.append((self._actif, sum(caracteres(m) for m in nouveaux)))
+        while self._fenetre and self._fenetre[0][0] < self._actif - self.fenetre_s:
             self._fenetre.popleft()
-        if maintenant - self._premier < self.fenetre_s:
+        if self._actif < self.fenetre_s:
             return
         recus = sum(n for _, n in self._fenetre)
         mesure["fenetre_min_car"] = recus if mesure["fenetre_min_car"] is None else min(mesure["fenetre_min_car"], recus)
         if recus < self.caracteres_min and _sabotage() != "lenteur_ignoree":
-            raise FournisseurLent(f"Mistral : {recus} caractères en {self.fenetre_s:g} s, sous {self.caracteres_min} "
-                                  f"({maintenant - self._premier:.1f} s après le premier octet)")
+            raise FournisseurLent(f"Mistral : {recus} caractères en {self.fenetre_s:g} s de temps actif, sous "
+                                  f"{self.caracteres_min} ({self._actif:.1f} s actives après le premier octet)")
