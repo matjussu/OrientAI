@@ -40,6 +40,7 @@ cas d'échec du `railway up`, remettre `ORIENTIA_CERVEAU=scaleway --skip-deploys
 
 1. `/health` : `cerveau.actif` mistral, `modele` zai-glm-5-3, `secours.fournisseur` scaleway, `secours.silence_s` 15,
    `silence_s` null, `demande` mistral, `anomalie` et `sabotage` nuls ; `src_v2_sha` 48e853905c25 ; `mistral_cle` ok.
+   Après B685 (`docs/fiabilite/b685/PROCEDURE-prod.md`) : `silence_s` 15 et un bloc `debit` sous l'actif.
 2. Canary local : `python scripts/prod/canary_health.py` VERT (il exige désormais un secours : `exige_secours`).
 3. **3 tours réels** par le site : chaque ligne de journal porte `cerveau` = liste d'appels `mistral` sans `echec`,
    `appels[].fournisseur` = mistral, et un `cout_facture_usd` vers 0,03 à 0,05 USD. Le texte s'affiche dans le site.
@@ -93,6 +94,13 @@ un p90 ne se lit pas, d'où des déclencheurs absolus, relus chaque jour dans le
 
 Ces seuils sont prudents, pas mesurés : banc et prod n'ont pas les mêmes questions (BACKLOG B688).
 
+**Après B685, compter à part les bascules pour lenteur et pour silence** (demande de Jarvis du 24/11, B706) : lignes de
+journal dont `appels[]` porte une entrée `mistral` avec `echec` = `FournisseurLent` ou `FournisseurMuet`, avec leur
+`fenetre_min_car`, `premier_octet_s` et la durée du tour. La variabilité à l'intérieur d'un appel Mistral normal n'est
+pas mesurée (`docs/fiabilite/b685/MESURE.md`, section 7) : une bascule pour lenteur sur un tour dont Mistral écrivait
+ailleurs à son débit normal est une bascule à tort possible, à rapporter à Jarvis avec sa ligne de journal. Ces
+bascules entrent aussi dans le seuil (d).
+
 **État de départ (mise en prod du 24/11, `results/demo/2026-11-24-cerveau-mistral-prod-temoins/RAPPORT.md`) : 1 échéance
 sur 4 tours** (décision de Matteo 15986 après le 4e témoin) (témoin bts_info, 199,7 s, 171 s sur un seul appel à Mistral), un tour lent (71,2 s) et un rapide (6,6 s).
 Surveillance ouverte le 24/11. Le 4e témoin (132,6 s, sans échéance) sort de la règle : le seuil de 120 s sur un seul
@@ -106,7 +114,9 @@ réel par tour** en plus : `cout_facture_usd` et `appels[].cache` des lignes de 
 - Journal : `cerveau` redevient une liste (Mistral principal, secours Scaleway), comme sous Scaleway.
 - Coût : le budget du jour (`src/api/budget.py`) et les avis comptent `cout_facture`, cache remisé : environ 2,5 fois
   plus de tours pour les mêmes 30 USD.
-- Un Mistral principal muet n'est pas détecté : il attend l'échéance de 210 s (B685).
+- Un Mistral principal muet n'est pas détecté : il attend l'échéance de 210 s (B685). **Après B685** : muet 15 s ou sous
+  1 548 caractères sur 20 s, il bascule chez Scaleway, et le reste du tour y va directement (bascule collante) ; le
+  journal porte `premier_octet_s`, `silence_max_s` et `fenetre_min_car` pour chaque appel à Mistral.
 - Un refus de Mistral (401, 402, 403) sur un appel au cerveau s'inscrit au registre des refus réels
   (`comptage.REFUS`) : le bloc `mistral_cle` de `/health` passe au rouge, et le canary avec, même quand Scaleway a servi
   le tour en secours. Voulu : c'est le compte Mistral qui est en cause, et le filtre comme l'embedding en dépendent (B700).
@@ -116,6 +126,14 @@ réel par tour** en plus : `cout_facture_usd` et `appels[].cache` des lignes de 
   résumés). Mode sans conservation demandé par Matteo, sans réponse : la page dit « jusqu'à 30 jours » (B687).
 
 ## 8. Limites (relecture indépendante du 24/11 sur 5dc288c7, relayée par Jarvis)
+
+- **B685, variabilité non mesurée** : le débit minimal repose sur des débits moyens par appel (75 appels en flux du
+  20/10, plus bas 38,2 jetons par seconde) ; une pause longue à l'intérieur d'un appel Mistral normal n'est pas exclue.
+  Surveillance à part des bascules pour lenteur, section 6. Que Mistral facture un flux coupé n'est pas établi : borne
+  haute, l'entrée entière de l'appel coupé, une fois par tour (`docs/fiabilite/b685/MESURE.md`, section 6).
+- **B685, bascule collante** : après un silence ou une lenteur de Mistral, le reste du tour va chez Scaleway ; si Scaleway
+  échoue à son tour, le collant est levé et le nouvel essai du pipeline retente Mistral (relecture du 24/11, point 3).
+  Sous Scaleway principal (non servi), un Scaleway muet colle aussi (B709).
 
 - **Le canary vérifie que le secours est déclaré, pas qu'il répond.** Un compte Scaleway mort (clé refusée, compte
   supprimé) laisse le canary VERT, alors que chaque bascule échouerait en 401, 404 ou 410 : on ne le verrait qu'au

@@ -1,0 +1,70 @@
+17 fichiers 652 appels GLM lus, 512 apres dedoublonnage
+   OrientIA-wt-fiches/results/multiversion/2026-11-24_fiches_justes/v2w__fiches_justes.jsonl
+   OrientIA-wt-fiches/results/multiversion/2026-11-24_fiches_justes_rejeu/v2w__fiches_justes.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-17_train1/v2w__vertical.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-17_train1_rejeu/v2w__superieur_avant.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-17_train1_rejeu/v2w__vertical.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-17_train1_rejeu/v2w_servie__superieur_avant.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-18_v3b_avant/v2w__v3b_couche1.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-19_v3b_apres/v2w__v3b_couche1.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-19_v3b_apres_rejeu_Q03/v2w__v3b_couche1.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-21_apres_prepa_lot_a/v2w__apres_prepa_lot_a.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-21_apres_prepa_lot_a_rejeu/v2w__apres_prepa_lot_a.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-24_fiches_justes/v2w__fiches_justes.jsonl
+   OrientIA-wt-vitesse2/results/multiversion/2026-11-24_fiches_justes_rejeu/v2w__fiches_justes.jsonl
+debit sortie/secondes : n 512 min 4.2 p1 6.5 p5 35.3 p10 64.9 med 159.3
+secondes : med 7.0 p90 31.2 p99 111.7 max 207.1
+-- 25 appels les plus lents en débit
+     4.2 j/s   102.5 s  sortie   426 rais   279 fin tool_calls 2026-11-16_superieur_avant/v2w__superieur_ava Q09
+     4.2 j/s   122.5 s  sortie   510 rais   320 fin stop       2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-05
+     5.6 j/s   111.7 s  sortie   627 rais   559 fin tool_calls 2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-03
+     5.9 j/s    21.6 s  sortie   127 rais    89 fin tool_calls 2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-06
+     6.2 j/s    98.8 s  sortie   611 rais   598 fin tool_calls 2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-01
+     6.5 j/s    55.5 s  sortie   362 rais   324 fin tool_calls 2026-11-24_fiches_justes/v2w__fiches_justes.j V3B-Q07
+    11.7 j/s    27.2 s  sortie   318 rais   295 fin tool_calls 2026-11-21_apres_prepa_lot_a/v2w__apres_prepa APL-Q02
+    12.0 j/s    12.5 s  sortie   150 rais   130 fin tool_calls 2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-04
+    12.9 j/s     1.6 s  sortie    21 rais     0 fin tool_calls 2026-11-21_apres_prepa_lot_a/v2w__apres_prepa APL-H1
+    13.2 j/s    79.3 s  sortie  1046 rais   766 fin stop       2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-04
+    14.4 j/s   207.1 s  sortie  2992 rais  2892 fin tool_calls 2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-02
+    16.2 j/s    27.3 s  sortie   443 rais   382 fin tool_calls 2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-03
+    20.4 j/s    50.2 s  sortie  1025 rais   637 fin stop       2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-03
+    24.2 j/s    23.4 s  sortie   568 rais   311 fin stop       2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-06
+    24.8 j/s   120.0 s  sortie  2978 rais  2542 fin stop       2026-11-24_fiches_justes/v2w__fiches_justes.j V3B-Q08
+    26.4 j/s    32.0 s  sortie   843 rais   789 fin tool_calls 2026-11-21_apres_prepa_lot_a/v2w__apres_prepa APL-Q10
+    26.6 j/s    27.0 s  sortie   719 rais   687 fin tool_calls 2026-11-16_superieur_avant/v2w__superieur_ava Q07
+    26.9 j/s     9.2 s  sortie   248 rais   163 fin tool_calls 2026-11-16_superieur_avant/v2w__superieur_ava Q08
+    27.7 j/s     4.1 s  sortie   114 rais    86 fin tool_calls 2026-11-16_superieur_avant/v2w__superieur_ava Q26
+    28.1 j/s    27.5 s  sortie   774 rais   668 fin tool_calls 2026-11-17_train1/v2w__superieur_avant.jsonl Q03
+    29.7 j/s    12.2 s  sortie   363 rais   316 fin tool_calls 2026-11-17_train1/v2w__superieur_avant.jsonl Q21
+    30.6 j/s     0.5 s  sortie    15 rais     0 fin tool_calls 2026-11-17_train1/v2w__vertical.jsonl V-SAN-19
+    30.7 j/s    49.5 s  sortie  1522 rais   915 fin stop       2026-11-17_train1/v2w__superieur_avant.jsonl Q24
+    33.7 j/s     7.5 s  sortie   254 rais   237 fin tool_calls 2026-11-16_superieur_avant/v2w__superieur_ava Q23
+    34.3 j/s     2.3 s  sortie    79 rais    43 fin tool_calls 2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-05
+-- appels >= 100 s
+   207.1 s sortie 2992 rais 2892 fin tool_calls debit 14.4 2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-02
+   145.2 s sortie 15639 rais 15576 fin tool_calls debit 107.7 2026-11-17_train1/v2w__vertical.jsonl V-INF-14
+   129.8 s sortie 5252 rais 4797 fin stop debit 40.5 2026-11-16_superieur_avant/v2w__superieur_ava Q15
+   122.5 s sortie 510 rais 320 fin stop debit 4.2 2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-05
+   120.0 s sortie 2978 rais 2542 fin stop debit 24.8 2026-11-24_fiches_justes/v2w__fiches_justes.j V3B-Q08
+   111.8 s sortie 22737 rais 21626 fin stop debit 203.3 2026-11-17_train1_rejeu/v2w__superieur_avant. Q01
+   111.7 s sortie 627 rais 559 fin tool_calls debit 5.6 2026-11-24_fiches_justes/v2w__fiches_justes.j FJ-03
+   102.5 s sortie 426 rais 279 fin tool_calls debit 4.2 2026-11-16_superieur_avant/v2w__superieur_ava Q09
+-- appels sans sortie
+== options (proxy sur moyennes sans flux, premier octet compris)
+entree max 28960 entree med 10323
+plafond 45 s : coupes 30 dont debit>=38 (reflexion normale, a tort) 19, lents<20 7
+plafond 60 s : coupes 20 dont debit>=38 (reflexion normale, a tort) 13, lents<20 6
+plafond 90 s : coupes 10 dont debit>=38 (reflexion normale, a tort) 4, lents<20 5
+plafond 120 s : coupes 4 dont debit>=38 (reflexion normale, a tort) 2, lents<20 2
+debit<15 sur 20 s : appels attrapes (si lent uniforme) 9 ; jours ['2026-11-16', '2026-11-21', '2026-11-24']
+debit<15 sur 30 s : appels attrapes (si lent uniforme) 7 ; jours ['2026-11-16', '2026-11-24']
+debit<20 sur 20 s : appels attrapes (si lent uniforme) 10 ; jours ['2026-11-16', '2026-11-21', '2026-11-24']
+debit<20 sur 30 s : appels attrapes (si lent uniforme) 7 ; jours ['2026-11-16', '2026-11-24']
+debit<25 sur 20 s : appels attrapes (si lent uniforme) 13 ; jours ['2026-11-16', '2026-11-21', '2026-11-24']
+debit<25 sur 30 s : appels attrapes (si lent uniforme) 9 ; jours ['2026-11-16', '2026-11-24']
+debit<30 sur 20 s : appels attrapes (si lent uniforme) 16 ; jours ['2026-11-16', '2026-11-17', '2026-11-21', '2026-11-24']
+debit<30 sur 30 s : appels attrapes (si lent uniforme) 10 ; jours ['2026-11-16', '2026-11-21', '2026-11-24']
