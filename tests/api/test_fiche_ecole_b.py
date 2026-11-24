@@ -255,4 +255,4 @@ def test_delivre_par_v3_chaque_phrase_de_la_base_suit_le_gabarit(con):
     assert [i for i, t in phrases if R.delivreur(t) is None] == []
     for i, _ in phrases:
         b = _ecole(con, i)
-        assert b["delivre_par"] and b["titre"]["libelle"].lower().endswith(f"diplôme de {b['delivre_par']['nom']}".lower()), i
+        assert b["delivre_par"] and b["titre"]["libelle"].lower().endswith(f"délivré par {b['delivre_par']['nom']}".lower()), i

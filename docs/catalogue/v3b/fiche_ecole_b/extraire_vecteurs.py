@@ -48,7 +48,7 @@ VECTEURS = {
     "univ:e3bd9db5c24": "Besign, diplôme de « L'École de design Nantes Atlantique » : article en minuscule (B571)",
 }
 TYPES = [("Bachelor", r"\bbachelor\b"), ("BBA", r"\bbba\b"), ("Programme grande école", r"programme grande [ée]cole"),
-         ("MSc", r"\bmsc\b"), ("MBA", r"\bmba\b"), ("Master", r"\bmaster\b"), ("Diplôme d'ingénieur", r"ing[ée]nieur")]
+         ("MSc", r"\bmsc\b|master of science"), ("MBA", r"\bmba\b"), ("Master", r"\bmaster\b"), ("Diplôme d'ingénieur", r"ing[ée]nieur")]
 REPLI = "Diplôme d'école visé par l'État"
 # B571 (version 3) : délivrance par une autre école, lue dans la table RELUE (verdict `autre_ecole`), jamais dans la base.
 TIERS = Path("data/reference/v3b_tiers.csv")
@@ -138,7 +138,7 @@ def bloc(con, f: dict, act: dict, tiers: dict[str, str] | None = None) -> dict:
                    "salaire_promotion": sal["promo"] if sal else None}
     nom_d = (tiers or {}).get(v["ecole_cle"][1])
     delivre = {"nom": article_minuscule(nom_d), "lieu": f["etablissement"]} if nom_d else None
-    libelle = (f"{typ}, diplôme de {delivre['nom']}" if typ else f"Diplôme de {delivre['nom']}") if delivre else \
+    libelle = (f"{typ}, délivré par {delivre['nom']}" if typ else f"Diplôme délivré par {delivre['nom']}") if delivre else \
         f"{typ or REPLI}, {f['etablissement']}"
     return {"version": "3",
             "titre": {"type": typ, "type_source": src, "libelle": libelle,

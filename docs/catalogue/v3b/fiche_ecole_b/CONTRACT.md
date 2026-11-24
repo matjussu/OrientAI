@@ -35,9 +35,9 @@ Conception : `../CONCEPTION-fiche-ecole-b.md`. Les deux côtés valident les mê
 |---|---|---|---|
 | `version` | chaîne | « 3 » | jamais |
 | `mode` | chaîne | `reference` : entrée du fichier `src/api/fiche_ecole_ref.json` lue ; `base_seule` : fichier absent, tiré d'une autre base, ou sans entrée pour cette fiche | jamais |
-| `titre.type` | chaîne ou null | Bachelor, BBA, Programme grande école, MSc, MBA, Master, Diplôme d'ingénieur | null : repli |
+| `titre.type` | chaîne ou null | Bachelor, BBA, Programme grande école, MSc (version 3 : aussi « Master of Science », 1 fiche), MBA, Master, Diplôme d'ingénieur | null : repli |
 | `titre.type_source` | chaîne ou null | onisep, parcoursup, rncp | null avec `type` |
-| `titre.libelle` | chaîne | « type, établissement » ; repli « Diplôme d'école visé par l'État, établissement ». Version 3 : si `delivre_par` n'est pas null, « type, diplôme de <delivre_par.nom> » ; sans type, « Diplôme de <delivre_par.nom> » | jamais |
+| `titre.libelle` | chaîne | « type, établissement » ; repli « Diplôme d'école visé par l'État, établissement ». Version 3 : si `delivre_par` n'est pas null, « type, délivré par <delivre_par.nom> » ; sans type, « Diplôme délivré par <delivre_par.nom> » (forme sans élision, relecture R2 du 24/11) | jamais |
 | `delivre_par` | objet ou null | version 3 : `nom`, l'école qui délivre le diplôme, article initial en minuscule (« l'École polytechnique », « l'École de design Nantes Atlantique ») ; `lieu`, l'établissement où la formation a lieu (= `etablissement` de la fiche) | null : la fiche prépare le diplôme de son propre établissement, ou le lien n'est pas établi (verdict `non_etabli`, IDRAC et ESCI) |
 | `titre.precision` | chaîne ou null | parcours ou option lu dans le nom Parcoursup (« Parcours Sport-Etudes (Football) ») ; 18 fiches | null |
 | `titre.intitule` | chaîne ou null | intitulé de l'Onisep, sans l'école entre parenthèses, majuscule initiale | null en mode `base_seule` |

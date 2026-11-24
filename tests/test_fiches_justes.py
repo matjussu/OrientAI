@@ -17,8 +17,8 @@ from src.v2 import pipeline as P
 
 
 def _lignes(*xs):
-    return json.dumps([{"n": n, "page": 5, "colonne": "prepa", "libelle": lib, "nombre": nb, "annexe": 2,
-                        "debut_programme": 3, "sortie_programme": 5} for n, lib, nb in xs], ensure_ascii=False)
+    return json.dumps([{"n": x[0], "page": 5, "colonne": x[3] if len(x) > 3 else "prepa", "libelle": x[1], "nombre": x[2],
+                        "annexe": 2, "debut_programme": 3, "sortie_programme": 5} for x in xs], ensure_ascii=False)
 
 
 BCE = {"nom": "BCE", "nature": "concours_commun", "places": 1070, "portes": 3, "non_comptees": [],
@@ -27,9 +27,16 @@ BCE = {"nom": "BCE", "nature": "concours_commun", "places": 1070, "portes": 3, "
        "ecoles": [{"ecole_programme": "Audencia Business School Nantes (programme grande école)", "n": 1, "places": 525},
                   {"ecole_programme": "Brest Business School (BBS) (programme grande école)", "n": 2, "places": 20},
                   {"ecole_programme": "emlyon Business School (programme grande école)", "n": 6, "places": 525}]}
-ECRICOME = {"nom": "Ecricome Prépa", "nature": "concours_commun", "places": 120, "portes": 1, "non_comptees": [],
+ECRICOME = {"nom": "Ecricome Prépa", "nature": "concours_commun", "places": 120, "portes": 1,
+            "non_comptees": [{"libelle": "ECRICOME Littéraires", "n": 20, "nombre": 15, "raison": "libellé"},
+                             {"libelle": "Concours Ecricome", "n": 181, "nombre": 320, "raison": "libellé"}],
             "phrase": "Voir les banques.", "source": "document",
             "ecoles": [{"ecole_programme": "EM Strasbourg (programme grande école)", "n": 20, "places": 120}]}
+# Tremplin partage ses numéros de ligne avec Ecricome Prépa (base servie, n = 20 à 24) ; son total est fait des lignes
+# d'admission sur titres (180 pour EM Strasbourg). Relecture R1 du 24/11, bloquant.
+TREMPLIN = {"nom": "Ecricome Tremplin Bac+2 et Tremplin Bac+3", "nature": "concours_commun", "places": 180, "portes": 1,
+            "non_comptees": [], "phrase": "Voir les banques.", "source": "document",
+            "ecoles": [{"ecole_programme": "EM Strasbourg (programme grande école)", "n": 20, "places": 180}]}
 SESAME = {"nom": "Sésame", "nature": "concours_commun", "places": 290, "portes": 1, "non_comptees": [],
           "phrase": "Voir les banques.", "source": "document",
           "ecoles": [{"ecole_programme": "ESSEC (bachelor)", "n": 40, "places": 290}]}
@@ -42,10 +49,11 @@ def outils():
         "univ:brest": {"ecole_places_2026": (None, _lignes((2, "BCE", 20)))},
         "univ:emlyon": {"ecole_places_2026": (None, _lignes((6, "BCE, ECG+ECT", 525), (6, "Littéraires", 40)))},
         "univ:strasbourg": {"ecole_places_2026": (None, _lignes((20, "ECRICOME PREPA", 120),
-                                                                (20, "ECRICOME Littéraires", 15)))},
+                                                                (20, "ECRICOME Littéraires", 15),
+                                                                (20, "ECRICOME TREMPLIN", 180, "ast_2e_annee")))},
     }
     return SimpleNamespace(ecole_val=val, concours={"concours:bce": BCE, "concours:ecricome_prepa": ECRICOME,
-                                                    "concours:sesame": SESAME},
+                                                    "concours:sesame": SESAME, "concours:ecricome_tremplin": TREMPLIN},
                            concours_alias={"concours:bce": ["bce", "concours bce"],
                                            "concours:ecricome_tremplin": ["tremplin", "concours tremplin"]},
                            places_source={"id": "mesr_places_concours_2026"})
@@ -62,12 +70,14 @@ def test_portee_bce_dit_les_litteraires_et_la_ligne_precisee():
     r = E.lire_concours(outils(), "concours:bce")
     lignes = r.texte.split("\n")
     portee = lignes[3]          # [fiche], nom, places, PUIS la portée
-    assert portee.startswith("Ce total compte les lignes « BCE » du document.")
-    assert ("Pour 2 de ces programmes, le document donne à part des places « Littéraires » : 130 en tout "
+    assert portee.startswith("Ce total compte les lignes « BCE » du document des places 2026.")
+    assert ("Pour 2 de ces programmes, le même document donne à part des places « Littéraires » : 130 en tout "
             "(Audencia Business School Nantes (programme grande école) : 90 ; emlyon Business School (programme grande "
-            "école) : 40), non comprises dans ce total.") in portee
+            "école) : 40), non comprises dans ce total. Le document ne dit pas à quelle ligne, « BCE » ou « Littéraires », "
+            "se rattache une prépa B/L.") in portee
     assert "Pour emlyon Business School (programme grande école), la ligne comptée dit « BCE, ECG+ECT »." in portee
-    assert portee.endswith("Pour les autres, il ne dit pas combien de places s'ouvrent à chaque voie de prépa.")
+    assert portee.endswith("Pour aucun programme, le document ne dit combien de places de la ligne comptée vont à chaque "
+                           "voie de prépa (ECG, ECT, B/L...).")
     assert "toutes voies" not in r.texte
 
 
@@ -205,7 +215,8 @@ def test_s07_meme_diplome_dit_avec_entree_et_ecole(monkeypatch):
     assert note == ("Même diplôme, plusieurs fiches de cette liste : [univ:e15ab80c1f1] entrée après une prépa ou un "
                     "bac+2, 3 ans, à South Champagne Business School - Y SCHOOLS TROYES ; [univ:ed326d6f471] entrée après "
                     "un bac+3, 2 ans, à École Supérieure de Tourisme - Y SCHOOLS TROYES. Ce sont des entrées ou des lieux "
-                    "d'un même diplôme, pas des diplômes différents.")
+                    "d'un même diplôme, pas des diplômes différents ; le prix publié peut différer d'une entrée ou d'un lieu à "
+                    "l'autre.")
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "meme_diplome_muet")
     assert E.note_meme_diplome(_o_troyes(), ["univ:e15ab80c1f1", "univ:ed326d6f471"]) is None
 
@@ -220,7 +231,7 @@ def test_rien_quand_rien_ne_distingue_ou_une_seule_fiche():
 def test_formation_bac_plus_3_prend_le_libelle_du_type(monkeypatch):
     from src.v2.outils import intitule_lisible
     isen = {"intitule": "Formation Bac + 3", "type_libelle": "Bachelor d'une école d'ingénieurs, recrutement post-bac (bac + 3)"}
-    assert intitule_lisible(isen) == "Bachelor d'une école d'ingénieurs, recrutement post-bac (bac + 3)"
+    assert intitule_lisible(isen) == "Bachelor d'une école d'ingénieurs, entrée après le bac, diplôme de niveau bac + 3"
     precis = {"intitule": "Formation des écoles de commerce et de management Bac + 4 - International",
               "type_libelle": "École de commerce, recrutement post-bac"}
     assert intitule_lisible(precis) == precis["intitule"]                  # un intitulé plus précis reste
@@ -230,8 +241,8 @@ def test_formation_bac_plus_3_prend_le_libelle_du_type(monkeypatch):
 
 
 # ─────────────────────────── B572, Q2 (a) : le coût de la base dans la vue courte ───────────────────────────
-def _v(statut="disponible"):
-    return {"statut": statut}
+def _v(statut="disponible", rattachement="onisep_uai_intitule"):
+    return {"statut": statut, "rattachement": rattachement}
 
 
 def test_prix_prive_court(monkeypatch):
@@ -239,8 +250,9 @@ def test_prix_prive_court(monkeypatch):
     # psup:30821 (ISEN Toulon), champs relevés sur la base servie le 24/11.
     isen = {"cout": _v(), "cout.scolarite_total_eur": _v(), "cout.texte_source": _v(), "cout.gratuit_en_apprentissage": _v(),
             "taux_acces@2025": _v()}
-    assert prix_prive_court({"statut": "Privé"}, isen) == {"cout.scolarite_total_eur", "cout.texte_source",
-                                                           "cout.gratuit_en_apprentissage"}
+    assert prix_prive_court({"statut": "Privé"}, isen) == {"cout.scolarite_total_eur", "cout.texte_source"}
+    voisin = {k: _v(rattachement="onisep_uai_famille") for k in isen}
+    assert prix_prive_court({"statut": "Privé"}, voisin) == set()        # R3 : jamais le coût d'une autre formation
     assert prix_prive_court({"statut": "Public"}, isen) == set()                     # Q2 (a) : fiches privées seulement
     assert prix_prive_court({"statut": "Privé"}, {"cout.texte_source": _v()}) == set()   # aucun montant chiffré
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_prive_cache")
@@ -278,3 +290,40 @@ def test_renvoi_une_fois_par_tour_en_t3_ou_t5(monkeypatch):
     r5 = E.apres_outil(o, "chercher_connaissance", SimpleNamespace(question="bachelor", theme="T5"), P_resultat(),
                        EtatConversation())
     assert "Aussi en fiches" not in r5.texte
+
+
+def test_tremplin_sans_portee_de_prepa(monkeypatch):
+    """Relecture R1 du 24/11, bloquant : la portée suit les lignes réellement comptées, pas le numéro de ligne partagé."""
+    t = E.lire_concours(outils(), "concours:ecricome_tremplin").texte
+    assert "Ce total compte" not in t and "Littéraires" not in t and "voie de prépa" not in t
+
+
+def test_litteraires_pas_repetees_dans_cite_aussi():
+    t = E.lire_concours(outils(), "concours:ecricome_prepa").texte
+    assert t.count("« ECRICOME Littéraires »") == 0 and "« Littéraires » : 15 en tout" in t
+    assert "« Concours Ecricome » (320 places" in t                    # une ligne non portée par la portée reste
+
+
+def test_cout_voisin_retire(monkeypatch):
+    from src.v2.outils import RAISON_COUT_VOISIN, sans_cout_voisin
+    v = lambda **k: {"statut": "disponible", "rattachement": "onisep_uai_famille", "valeur": 1, **k}   # noqa: E731
+    fiche = {"formation": {"id": "psup:31372"}, "valeurs": {"cout": v(valeur=3), "cout.scolarite_total_eur": v(valeur=2979),
+                                                           "cout.texte_source": v(valeur="2979 euros en 2025"),
+                                                           "taux_acces@2025": {"statut": "disponible", "valeur": 20}}}
+    f = sans_cout_voisin(fiche)
+    assert set(f["valeurs"]) == {"cout", "taux_acces@2025"}
+    assert f["valeurs"]["cout"]["statut"] == "non_disponible" and f["valeurs"]["cout"]["raison"] == RAISON_COUT_VOISIN
+    propre = {"formation": {"id": "x"}, "valeurs": {"cout.scolarite_total_eur": {**v(), "rattachement": "onisep_uai_intitule"}}}
+    assert sans_cout_voisin(propre) is propre
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cout_voisin_garde")
+    assert sans_cout_voisin(fiche) is fiche
+
+
+def test_cout_partage_par_des_fiches_indiscernables(monkeypatch):
+    """R3 du 24/11 (Q2-06) : ISEN Marseille (psup:30821) et Toulon (psup:39031) partagent la seule ligne Onisep de l'UAI."""
+    from src.v2.outils import prix_prive_court
+    isen = {"cout.scolarite_total_eur": _v(), "cout.texte_source": _v()}
+    assert prix_prive_court({"id": "psup:30821", "statut": "Privé"}, isen, {"psup:30821", "psup:39031"}) == set()
+    assert prix_prive_court({"id": "psup:30821", "statut": "Privé"}, isen) != set()
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cout_partage_garde")
+    assert prix_prive_court({"id": "psup:30821", "statut": "Privé"}, isen, {"psup:30821"}) != set()

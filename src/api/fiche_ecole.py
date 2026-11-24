@@ -35,7 +35,7 @@ SABOTAGES = ("fiche_ecole_sans_garde", "fiche_ecole_cle_ignoree", "fiche_ecole_a
 # Mots de diplôme cherchés, dans cet ordre (conception, section 3). « BBA » n'est écrit dans aucun champ de la base du
 # 20/11 (mesure du 21/11) : il n'est jamais affiché, faute de source.
 TYPES = (("Bachelor", r"\bbachelor\b"), ("BBA", r"\bbba\b"), ("Programme grande école", r"programme grande [ée]cole"),
-         ("MSc", r"\bmsc\b"), ("MBA", r"\bmba\b"), ("Master", r"\bmaster\b"), ("Diplôme d'ingénieur", r"ing[ée]nieur"))
+         ("MSc", r"\bmsc\b|master of science"), ("MBA", r"\bmba\b"), ("Master", r"\bmaster\b"), ("Diplôme d'ingénieur", r"ing[ée]nieur"))
 # Relecture E2, C3, et arbitrage de Jarvis (C10, 21/11) : « Diplôme visé par l'État » se lisait « diplôme d'État ».
 REPLI_TITRE = "Diplôme d'école visé par l'État"
 PORTES_PRINCIPALES = ("principale", "prepa")
@@ -199,7 +199,8 @@ def bloc(con: sqlite3.Connection, id_: str, nom: str, etablissement: str | None,
                    "salaire_promotion": sal["promo"] if sal else None}
     delivre = delivre_par(txt("ecole_delivre_par"), etablissement)
     if delivre:
-        libelle = f"{typ}, diplôme de {delivre['nom']}" if typ else f"Diplôme de {delivre['nom']}"
+        # Relecture R2 du 24/11 : « délivré par X » ne dépend pas de l'article (« diplôme de EDHEC » était fautif).
+        libelle = f"{typ}, délivré par {delivre['nom']}" if typ else f"Diplôme délivré par {delivre['nom']}"
     else:
         libelle = f"{typ or REPLI_TITRE}, {etablissement}" if etablissement else (typ or REPLI_TITRE)
     return {"version": "3", "mode": "reference" if e else "base_seule",

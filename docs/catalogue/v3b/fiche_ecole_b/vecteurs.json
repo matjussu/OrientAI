@@ -2286,9 +2286,9 @@
    "ecole": {
     "version": "3",
     "titre": {
-     "type": "Master",
+     "type": "MSc",
      "type_source": "onisep",
-     "libelle": "Master, diplôme de l'École polytechnique",
+     "libelle": "MSc, délivré par l'École polytechnique",
      "intitule": "Master of Science and Technology",
      "precision": null
     },
@@ -2327,7 +2327,7 @@
    "places_parcoursup": null,
    "etablissement": "École des Hautes Études Commerciales de Paris",
    "affichage": {
-    "titre": "Master, diplôme de l'École polytechnique",
+    "titre": "MSc, délivré par l'École polytechnique",
     "sous_titre": "Master of Science and Technology",
     "lieu": "Lieu de la formation : École des Hautes Études Commerciales de Paris",
     "etiquette": "Grade de master",
@@ -2359,7 +2359,7 @@
     "titre": {
      "type": "Bachelor",
      "type_source": "onisep",
-     "libelle": "Bachelor, diplôme de EDHEC Business School",
+     "libelle": "Bachelor, délivré par EDHEC Business School",
      "intitule": "Bachelor en sciences du management - diplôme supérieur de management international de l'entreprise",
      "precision": null
     },
@@ -2409,7 +2409,7 @@
    },
    "etablissement": "UTC Université de Technologie de Compiègne",
    "affichage": {
-    "titre": "Bachelor, diplôme de EDHEC Business School",
+    "titre": "Bachelor, délivré par EDHEC Business School",
     "sous_titre": "Bachelor en sciences du management - diplôme supérieur de management international de l'entreprise",
     "lieu": "Lieu de la formation : UTC Université de Technologie de Compiègne",
     "etiquette": "Grade de licence",
@@ -2441,7 +2441,7 @@
     "titre": {
      "type": null,
      "type_source": null,
-     "libelle": "Diplôme de l'École de design Nantes Atlantique",
+     "libelle": "Diplôme délivré par l'École de design Nantes Atlantique",
      "intitule": "Designer",
      "precision": null
     },
@@ -2480,7 +2480,7 @@
    "places_parcoursup": null,
    "etablissement": "Besign - The Sustainable Design School",
    "affichage": {
-    "titre": "Diplôme de l'École de design Nantes Atlantique",
+    "titre": "Diplôme délivré par l'École de design Nantes Atlantique",
     "sous_titre": "Designer",
     "lieu": "Lieu de la formation : Besign - The Sustainable Design School",
     "etiquette": "Grade de master",

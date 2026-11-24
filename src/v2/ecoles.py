@@ -412,7 +412,11 @@ def lignes_ecole(o, fiche: dict) -> tuple[list[str], list[dict]]:
                          "libelle": f"Places 2026, {x.get('libelle') or x.get('colonne')}"}
                         for x in pl if x.get("nombre") is not None]
     if txt("ecole_delivre_par"):
-        lignes.append("- " + txt("ecole_delivre_par"))
+        # Relecture R2 du 24/11 : « la formation a lieu à École des Hautes Études… » était fautif (article) ; la forme du
+        # site, « Lieu de la formation : X », qui ne dépend pas de l'article. Phrase de la base gardée si hors gabarit.
+        d = R.delivreur(txt("ecole_delivre_par"))
+        lignes.append("- " + (f"Diplôme délivré par {d[0]}. Lieu de la formation : {d[1]}." if d
+                              else txt("ecole_delivre_par")))
     if txt("ecole_devenir_12m"):
         dev = json.loads(txt("ecole_devenir_12m"))
         lignes.append("- " + R.ligne_devenir(dev))
@@ -459,51 +463,75 @@ def concours_nommes(o, texte: str) -> list[str]:
     return sorted(i for i, noms in o.concours_alias.items() if any(f" {_mots(n)} " in t for n in noms))
 
 
-def _lignes_prepa(o) -> dict[int, list[dict]]:
-    """Lignes « prépa » du document des places 2026, par numéro de ligne du document (`n`), lues dans les valeurs
+def _lignes_par_n(o) -> dict[int, list[dict]]:
+    """Lignes du document des places 2026, par numéro de ligne du document (`n`), toutes colonnes, lues dans les valeurs
     `ecole_places_2026` des fiches, une fois chacune (une ligne portée par deux fiches n'est comptée qu'une fois)."""
-    if getattr(o, "_cache_lignes_prepa", None) is None:
+    if getattr(o, "_cache_lignes_n", None) is None:
         vues, par_n = set(), {}
         for fid in sorted(getattr(o, "ecole_val", {})):
             txt = (o.ecole_val[fid].get("ecole_places_2026") or (None, None))[1]
             for x in (json.loads(txt) if txt else []):
-                cle = (x.get("n"), x.get("libelle"), x.get("nombre"))
-                if x.get("colonne") == "prepa" and x.get("nombre") is not None and cle not in vues:
+                cle = (x.get("n"), x.get("colonne"), x.get("libelle"), x.get("nombre"))
+                if x.get("nombre") is not None and cle not in vues:
                     vues.add(cle)
                     par_n.setdefault(x["n"], []).append(x)
-        o._cache_lignes_prepa = par_n
-    return o._cache_lignes_prepa
+        o._cache_lignes_n = par_n
+    return o._cache_lignes_n
 
 
 def _litteraire(libelle: str | None) -> bool:
     return "litteraires" in _plat(libelle or "")
 
 
-def portee_concours(o, cid: str, x: dict) -> tuple[str | None, list[dict]]:
-    """B654 (ordre 2026-11-24-0720, phrase approuvée par Jarvis le 24/11) : ce que couvre le total d'un concours de prépa.
-    Mesure du 24/11 sur la base servie 6c6761484548 : le total de `concours:bce` (4 880) additionne les seules lignes
-    « BCE » du document ; 9 de ses programmes ont à part une ligne « Littéraires » (340 places), 5 de `ecricome_prepa`
-    une ligne « ECRICOME Littéraires » (195), absentes du nœud. Témoin de prod du 22/11 : « 4 880 places dans 18 écoles »
-    donné à une prépa B/L sans cette portée. Jointure par `n` (clé du nœud et des valeurs), aucun nom de programme en dur.
-    Rien pour un concours sans ligne « prépa » (post-bac, admissions parallèles). Levier `concours_sans_portee`."""
-    lignes = _lignes_prepa(o)
-    ecoles = [e for e in x.get("ecoles", []) if e.get("n") in lignes]
-    if not ecoles or _sab() == "concours_sans_portee":
-        return None, []
+def _portee_lignes(o, x: dict) -> tuple[list, list, list] | None:
+    """Pour chaque programme du nœud, la ligne que le nœud compte : celle dont le nombre est celui du programme (hors
+    lignes « Littéraires »). Contre-relecture R1 du 24/11 : `concours:ecricome_tremplin` partage ses numéros de ligne avec
+    Ecricome Prépa ; lire toutes les lignes « prépa » du programme lui prêtait la portée d'une autre banque (« lignes
+    ECRICOME PREPA », 195 places Littéraires) alors que son total (2 080) est fait de lignes d'admission sur titres.
+    Rend (programmes et lignes comptées « prépa », lignes « Littéraires » de ces programmes, lignes comptées précisées),
+    ou None si aucune ligne comptée n'est une ligne « prépa »."""
+    lignes, prepa, autres = _lignes_par_n(o), [], 0
+    for e in x.get("ecoles", []):
+        cands = [y for y in lignes.get(e.get("n"), []) if not _litteraire(y.get("libelle"))
+                 and int(y["nombre"]) == int(e["places"])]
+        if not cands:
+            continue                                     # nombre sommé ou absent (B597) : ni preuve ni contre-preuve
+        if any(y.get("colonne") == "prepa" for y in cands):
+            prepa.append((e, next(y for y in cands if y.get("colonne") == "prepa")))
+        else:
+            autres += 1
+    if not prepa or autres:
+        return None
+    litt = [(e, y) for e, _ in prepa for y in lignes.get(e["n"], [])
+            if y.get("colonne") == "prepa" and _litteraire(y.get("libelle"))]
+    precises = [(e, y) for e, y in prepa if "," in (y.get("libelle") or "")]
+    return prepa, litt, precises
+
+
+def portee_concours(o, cid: str, x: dict) -> tuple[str | None, list[dict], set]:
+    """B654 (ordre 2026-11-24-0720, phrase approuvée par Jarvis le 24/11, reprise après la relecture R1) : ce que couvre
+    le total d'un concours de prépa. Mesure du 24/11 sur la base servie 6c6761484548 : le total de `concours:bce` (4 880)
+    additionne les seules lignes « BCE » du document ; 9 de ses programmes ont à part une ligne « Littéraires » (340
+    places), 5 de `ecricome_prepa` une ligne « ECRICOME Littéraires » (195). Témoin de prod du 22/11 : « 4 880 places dans
+    18 écoles » donné à une prépa B/L sans cette portée. Lignes rapprochées par `n` et par le nombre compté
+    (`_portee_lignes`), aucun nom de programme en dur. Rien pour un concours dont les lignes comptées ne sont pas des
+    lignes « prépa » (post-bac, admissions sur titres). Rend aussi les (n, nombre) des lignes « Littéraires » dites ici,
+    pour ne pas les répéter dans « cite aussi ». Levier `concours_sans_portee`."""
+    r = None if _sab() == "concours_sans_portee" else _portee_lignes(o, x)
+    if r is None:
+        return None, [], set()
     from src.v2 import rendu_v3b as R
-    comptees = [y for e in ecoles for y in lignes[e["n"]] if not _litteraire(y.get("libelle"))]
-    nom_lignes = max(sorted({y["libelle"] for y in comptees}), key=lambda lib: sum(y["libelle"] == lib for y in comptees),
-                     default=x["nom"])
-    litt = [(e, y) for e in ecoles for y in lignes[e["n"]] if _litteraire(y.get("libelle"))]
-    precises = [(e, y) for e in ecoles for y in lignes[e["n"]] if not _litteraire(y.get("libelle"))
-                and "," in (y.get("libelle") or "")]
+    prepa, litt, precises = r
+    libs = [y["libelle"] for _, y in prepa]
+    nom_lignes = max(sorted(set(libs)), key=libs.count)
     src = (getattr(o, "places_source", None) or {}).get("id")
-    phrases, valeurs = [f"Ce total compte les lignes « {nom_lignes} » du document."], []
+    phrases, valeurs = [f"Ce total compte les lignes « {nom_lignes} » du document des places 2026."], []
     if litt:
         total = sum(int(y["nombre"]) for _, y in litt)
-        phrases.append(f"Pour {len(litt)} de ces programmes, le document donne à part des places « Littéraires » : "
+        phrases.append(f"Pour {len(litt)} de ces programmes, le même document donne à part des places « Littéraires » : "
                        f"{R.euros(total)} en tout (" + " ; ".join(f"{e['ecole_programme']} : {y['nombre']}" for e, y in litt)
-                       + "), non comprises dans ce total.")
+                       + f"), non comprises dans ce total. Le document ne dit pas à quelle ligne, « {nom_lignes} » ou "
+                         "« Littéraires », se rattache une prépa B/L.")
         valeurs.append({"valeur": float(total), "unite": "places", "id": cid, "cle": "concours.places_litteraires",
                         "source_id": src, "libelle": f"Places 2026, {x['nom']}, lignes « Littéraires » du document"})
         valeurs += [{"valeur": float(y["nombre"]), "unite": "places", "id": cid, "cle": "concours.places_litteraires",
@@ -511,9 +539,9 @@ def portee_concours(o, cid: str, x: dict) -> tuple[str | None, list[dict]]:
                     for e, y in litt]
     for e, y in precises:
         phrases.append(f"Pour {e['ecole_programme']}, la ligne comptée dit « {y['libelle']} ».")
-    phrases.append(("Pour les autres, il" if litt or precises else "Il")
-                   + " ne dit pas combien de places s'ouvrent à chaque voie de prépa.")
-    return " ".join(phrases), valeurs
+    phrases.append("Pour aucun programme, le document ne dit combien de places de la ligne comptée vont à chaque voie de "
+                   "prépa (ECG, ECT, B/L...).")
+    return " ".join(phrases), valeurs, {(e["n"], int(y["nombre"])) for e, y in litt}
 
 
 def valeurs_concours(o, cid: str, x: dict, max_ecoles: int = 8) -> list[dict]:
@@ -542,7 +570,10 @@ def lire_concours(o, cid: str):
     if x is None:
         from src.base_c import outils as bc
         raise bc.FiltreInvalide(f"concours {cid!r} inconnu")
-    portee, v_portee = portee_concours(o, cid, x)
+    portee, v_portee, dites = portee_concours(o, cid, x)
+    if dites:       # relecture R1 du 24/11 : une ligne « Littéraires » dite dans la portée n'est pas répétée dans « cite aussi »
+        x = {**x, "non_comptees": [n for n in x.get("non_comptees") or []
+                                   if (n.get("n"), int(n.get("nombre") or -1)) not in dites]}
     texte = R.fiche_concours(x)
     if portee:      # juste après la phrase des places (2e ligne), avant les lignes non comptées et les épreuves
         lignes = texte.split("\n")
@@ -667,5 +698,6 @@ def note_meme_diplome(o, ids: list[str]) -> str | None:
         phrases.append("Même diplôme, plusieurs fiches de cette liste : " + " ; ".join(
             f"[{i}] " + ", ".join(x for x in (entrees[i], f"à {ecoles[i]}" if len(set(ecoles.values())) > 1 else None)
                                    if x) for i in membres)
-            + ". Ce sont des entrées ou des lieux d'un même diplôme, pas des diplômes différents.")
+            + ". Ce sont des entrées ou des lieux d'un même diplôme, pas des diplômes différents ; le prix publié peut "
+              "différer d'une entrée ou d'un lieu à l'autre.")
     return "\n".join(phrases) or None
