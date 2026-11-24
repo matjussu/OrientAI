@@ -75,9 +75,9 @@ def test_portee_bce_dit_les_litteraires_et_la_ligne_precisee():
             "(Audencia Business School Nantes (programme grande école) : 90 ; emlyon Business School (programme grande "
             "école) : 40), non comprises dans ce total. Le document ne dit pas à quelle ligne, « BCE » ou « Littéraires », "
             "se rattache une prépa B/L.") in portee
-    assert "Pour emlyon Business School (programme grande école), la ligne comptée dit « BCE, ECG+ECT »." in portee
-    assert portee.endswith("Pour aucun programme, le document ne dit combien de places de la ligne comptée vont à chaque "
-                           "voie de prépa (ECG, ECT, B/L...).")
+    assert portee.endswith("Le document ne répartit les places d'aucune ligne comptée entre les voies de prépa (ECG, ECT, "
+                           "B/L...) ; une seule ligne comptée dit à quelles voies elle s'adresse : emlyon Business School "
+                           "(programme grande école), « BCE, ECG+ECT ».")
     assert "toutes voies" not in r.texte
 
 
@@ -213,8 +213,9 @@ def _o_troyes():
 def test_s07_meme_diplome_dit_avec_entree_et_ecole(monkeypatch):
     note = E.note_meme_diplome(_o_troyes(), ["univ:e15ab80c1f1", "psup:13420", "univ:ed326d6f471"])
     assert note == ("Même diplôme, plusieurs fiches de cette liste : [univ:e15ab80c1f1] entrée après une prépa ou un "
-                    "bac+2, 3 ans, à South Champagne Business School - Y SCHOOLS TROYES ; [univ:ed326d6f471] entrée après "
-                    "un bac+3, 2 ans, à École Supérieure de Tourisme - Y SCHOOLS TROYES. Ce sont des entrées ou des lieux "
+                    "bac+2, 3 ans, lieu de la formation : South Champagne Business School - Y SCHOOLS TROYES ; "
+                    "[univ:ed326d6f471] entrée après un bac+3, 2 ans, lieu de la formation : École Supérieure de Tourisme - "
+                    "Y SCHOOLS TROYES. Ce sont des entrées ou des lieux "
                     "d'un même diplôme, pas des diplômes différents ; le prix publié peut différer d'une entrée ou d'un lieu à "
                     "l'autre.")
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "meme_diplome_muet")
@@ -327,3 +328,26 @@ def test_cout_partage_par_des_fiches_indiscernables(monkeypatch):
     assert prix_prive_court({"id": "psup:30821", "statut": "Privé"}, isen) != set()
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cout_partage_garde")
     assert prix_prive_court({"id": "psup:30821", "statut": "Privé"}, isen, {"psup:30821"}) != set()
+
+
+def test_cite_aussi_sans_ligne_d_une_autre_annexe(monkeypatch):
+    """Contre-relecture R1 du 24/11 : « Concours Ecricome » (Rennes, annexe 3) hors de la fiche Ecricome Prépa (annexe 2)."""
+    o = outils()
+    o.ecole_val["univ:rennes"] = {"ecole_places_2026": (None, json.dumps([{"n": 181, "colonne": "principale", "libelle":
+                                  "Concours Ecricome", "nombre": 320, "annexe": 3}]))}
+    assert "Concours Ecricome" not in E.lire_concours(o, "concours:ecricome_prepa").texte
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cite_autre_annexe")
+    o2 = outils()
+    o2.ecole_val["univ:rennes"] = o.ecole_val["univ:rennes"]
+    assert "Concours Ecricome" in E.lire_concours(o2, "concours:ecricome_prepa").texte
+
+
+def test_b699_cout_partage_retire_en_detail(monkeypatch):
+    from src.v2.outils import RAISON_COUT_PARTAGE, sans_cout_voisin
+    v = {"statut": "disponible", "rattachement": "onisep_uai_intitule", "valeur": 7500}
+    fiche = {"formation": {"id": "psup:30821"}, "valeurs": {"cout": {**v, "valeur": 3}, "cout.scolarite_total_eur": v}}
+    f = sans_cout_voisin(fiche, {"psup:30821", "psup:39031"})
+    assert set(f["valeurs"]) == {"cout"} and f["valeurs"]["cout"]["raison"] == RAISON_COUT_PARTAGE
+    assert sans_cout_voisin(fiche) is fiche
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cout_partage_garde")
+    assert sans_cout_voisin(fiche, {"psup:30821"}) is fiche

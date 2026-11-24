@@ -20,7 +20,7 @@ Règles (CONCEPTION-couche-1.md ; C3-fonctions-touchees.md) :
 Leviers (règle 9), `ORIENTIA_SABOTAGE_V2` : `jointure_ecole_eteinte`, `bloc_melange`, `bloc_sans_grade`,
 `bloc_master_porte`, `mot_reconnue`, `echeance_affichee`, `concours_ignores`, `devenir_non_declare` ;
 fiches justes (ordre 2026-11-24-0720) : `concours_ponctuation`, `concours_sans_valeurs`, `concours_sans_portee`,
-`delivre_hors_titre`, `meme_diplome_muet`, `renvoi_couche1_absent`.
+`delivre_hors_titre`, `meme_diplome_muet`, `renvoi_couche1_absent`, `cite_autre_annexe`.
 """
 from __future__ import annotations
 
@@ -537,11 +537,30 @@ def portee_concours(o, cid: str, x: dict) -> tuple[str | None, list[dict], set]:
         valeurs += [{"valeur": float(y["nombre"]), "unite": "places", "id": cid, "cle": "concours.places_litteraires",
                      "source_id": src, "libelle": f"Places 2026, {e['ecole_programme']}, ligne « {y['libelle']} »"}
                     for e, y in litt]
-    for e, y in precises:
-        phrases.append(f"Pour {e['ecole_programme']}, la ligne comptée dit « {y['libelle']} ».")
-    phrases.append("Pour aucun programme, le document ne dit combien de places de la ligne comptée vont à chaque voie de "
-                   "prépa (ECG, ECT, B/L...).")
+    # Contre-relecture R1 du 24/11 : l'exception d'abord, puis la règle (« pour aucun programme » après la ligne d'emlyon
+    # se lisait comme une contradiction).
+    k = len(precises)
+    phrases.append("Le document ne répartit les places d'aucune ligne comptée entre les voies de prépa (ECG, ECT, B/L...)"
+                   + ("" if not k else (" ; une seule ligne comptée dit à quelles voies elle s'adresse : " if k == 1 else
+                                        f" ; {k} lignes comptées disent à quelles voies elles s'adressent : ")
+                      + " ; ".join(f"{e['ecole_programme']}, « {y['libelle']} »" for e, y in precises)) + ".")
     return " ".join(phrases), valeurs, {(e["n"], int(y["nombre"])) for e, y in litt}
+
+
+def hors_autre_annexe(o, x: dict) -> list[dict]:
+    """Contre-relecture R1 du 24/11 : « Concours Ecricome » (320 places), concours propre du programme grande école de
+    Rennes (annexe 3 du document), était cité par la fiche Ecricome Prépa, dont les programmes sont en annexe 2 : il
+    pouvait se lire comme des places de plus pour la prépa. Une ligne « citée sans être comptée » dont l'annexe n'est celle
+    d'aucun programme compté est retirée ; une ligne d'annexe inconnue reste. Mesure du 24/11 sur la base servie : 5
+    lignes d'annexe 3 dans les « cite aussi » des 8 concours, 1 seule d'une annexe étrangère aux programmes comptés.
+    Levier `cite_autre_annexe`."""
+    nc = list(x.get("non_comptees") or [])
+    if _sab() == "cite_autre_annexe" or not nc:
+        return nc
+    lignes = _lignes_par_n(o)
+    annexe = lambda n: {y.get("annexe") for y in lignes.get(n, []) if y.get("annexe") is not None}   # noqa: E731
+    comptees = set().union(*(annexe(e["n"]) for e in x.get("ecoles", [])))
+    return [n for n in nc if not (annexe(n.get("n")) and comptees and not annexe(n.get("n")) & comptees)]
 
 
 def valeurs_concours(o, cid: str, x: dict, max_ecoles: int = 8) -> list[dict]:
@@ -574,6 +593,7 @@ def lire_concours(o, cid: str):
     if dites:       # relecture R1 du 24/11 : une ligne « Littéraires » dite dans la portée n'est pas répétée dans « cite aussi »
         x = {**x, "non_comptees": [n for n in x.get("non_comptees") or []
                                    if (n.get("n"), int(n.get("nombre") or -1)) not in dites]}
+    x = {**x, "non_comptees": hors_autre_annexe(o, x)}
     texte = R.fiche_concours(x)
     if portee:      # juste après la phrase des places (2e ligne), avant les lignes non comptées et les épreuves
         lignes = texte.split("\n")
@@ -696,7 +716,8 @@ def note_meme_diplome(o, ids: list[str]) -> str | None:
         if len(set(entrees.values())) < 2 and len(set(ecoles.values())) < 2:
             continue
         phrases.append("Même diplôme, plusieurs fiches de cette liste : " + " ; ".join(
-            f"[{i}] " + ", ".join(x for x in (entrees[i], f"à {ecoles[i]}" if len(set(ecoles.values())) > 1 else None)
+            f"[{i}] " + ", ".join(x for x in (entrees[i], f"lieu de la formation : {ecoles[i]}"
+                                              if len(set(ecoles.values())) > 1 else None)
                                    if x) for i in membres)
             + ". Ce sont des entrées ou des lieux d'un même diplôme, pas des diplômes différents ; le prix publié peut "
               "différer d'une entrée ou d'un lieu à l'autre.")
