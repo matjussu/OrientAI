@@ -1,6 +1,6 @@
 """Lot fiches justes (ordre 2026-11-24-0720) : témoin de prod du moteur, sur les corps ENTIERS.
 
-- /health : `v2.src_v2_sha` = c37367e9c9c3 (C6), base 6c6761484548, `v2` avant `mistral_cle` ;
+- /health : `v2.src_v2_sha` = 6a1d911a1be7 (C6 rejoué le 24/11 après le correctif FJ-04), base 6c6761484548, `v2` avant `mistral_cle` ;
 - /v2/fiches?ids=univ:ebb1200083c,psup:43298,psup:26156 : B571, bloc `ecole` en version 3 ; HEC/X : `delivre_par.nom`
   « l'École polytechnique » et titre « MSc, délivré par l'École polytechnique » ; UTC/EDHEC : titre « …, délivré par EDHEC
   Business School » ; ESSEC (témoin de ce qui ne change pas) : `delivre_par` null et titre égal à l'oracle ;
@@ -18,7 +18,7 @@ import json
 import sys
 from pathlib import Path
 
-SRC_V2_SHA = "c37367e9c9c3"
+SRC_V2_SHA = "6a1d911a1be7"
 VECTEURS = {v["id"]: v for v in json.loads((Path(__file__).parents[2] / "catalogue/v3b/fiche_ecole_b/vecteurs.json")
                                             .read_text(encoding="utf-8"))["vecteurs"]}
 

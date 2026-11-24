@@ -9,7 +9,7 @@ phrase de Matteo (section 6), tapée dans le terminal de Claudette 1.
 
 - **Moteur** (OrientIA #352, `feat/fiches-justes`) : code seul. `src/v2` (rendu des fiches, concours, renvoi), `src/api`
   (bloc `ecole` version 3, fichier de référence régénéré : une seule entrée change, HEC/X en MSc), `src/eval` (banc
-  ciblé). `src_v2_sha` **c37367e9c9c3** (C6 du 24/11, git archive de 384cef26 ; témoin : 48e853905c25 sur 4e391892).
+  ciblé). `src_v2_sha` **6a1d911a1be7** (C6 rejoué le 24/11 sur git archive de 930740f9, après le correctif de la désignation, FJ-04 ; avant : c37367e9c9c3 sur 384cef26 ; témoin de la mesure : 48e853905c25 sur 4e391892).
   Aucune base, aucune variable, aucun prompt ; catalogue d'outils inchangé à l'octet.
 - **Site** (OrientAI_Platform #196, `feat/fiche-ecole-v3-delivre`) : ligne « Lieu de la formation » sous le titre quand
   le bloc porte `delivre_par` (8 fiches) ; schéma tolérant. Sans le moteur neuf, rien ne change à l'écran.

@@ -292,8 +292,9 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # Fiches justes (ordre 2026-11-24-0720, PR #352), C6 du 24/11 : src_v2_sha c37367e9c9c3 relevé sur git archive de 384cef26,
 # tête finale après la relecture de l'affichage (témoin : la même mesure sur 4e391892 rend 48e853905c25, l'empreinte servie) ;
 # base, prompt et corpus inchangés. Code seul ; merger = mettre le lot en prod, sur go de Matteo
-# (docs/couverture/fiches_justes/PROCEDURE-prod.md).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "c37367e9c9c3", "prompt_fichier_sha": "b76f2e49189e",
+# (docs/couverture/fiches_justes/PROCEDURE-prod.md). C6 rejoué le 24/11 après le correctif de la désignation (FJ-04 du
+# banc ciblé, d3cc6531) et la fusion de main (#353, docs seules) : src_v2_sha 6a1d911a1be7 sur git archive de 930740f9.
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "6a1d911a1be7", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "1c66a8112920", "base_sha256": "6c6761484548c60574bb8f69f3f3ef775247f3094534ae86ea89225272bc39d6"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
