@@ -51,7 +51,7 @@ canary rougit) :
 - `silence_mistral_ignore` : le silence de Mistral principal n'est plus surveillé (B685) ;
 - `lenteur_ignoree` : le débit de Mistral principal n'est plus contrôlé, l'appel lent attend l'échéance (B685) ;
 - `bascule_non_collante` : après une bascule pour silence ou lenteur, l'appel suivant du tour réessaie le principal ;
-- `pause_comptee`, `controle_apres_fin` : voir `src/api/flux_mistral.py` ;
+- `pause_comptee`, `controle_apres_fin`, `plancher_reel_ignore` : voir `src/api/flux_mistral.py` ;
 - `collant_garde_apres_echec` : un secours qui échoue garde quand même le reste du tour (relecture du 24/11, point 3).
 
 Journal par appel (ordre 2026-10-26-1100, go de Matteo 13470) : chaque entrée de `Releve.fournisseurs` porte aussi les
@@ -82,7 +82,7 @@ STATUTS_BASCULE = frozenset({401, 402, 403, 404, 410, 423, 429})
 SABOTAGES = ("scaleway_en_panne", "mistral_en_panne", "bascule_absente", "depassement_rejoue",
              "modele_secours_non_controle", "appel_sans_cache", "appel_non_journalise", "silence_ignoree",
              "silence_mistral_ignore", "lenteur_ignoree", "bascule_non_collante", "pause_comptee",
-             "controle_apres_fin", "collant_garde_apres_echec")
+             "controle_apres_fin", "collant_garde_apres_echec", "plancher_reel_ignore")
 # Secours permis sous un cerveau Mistral (ordre 2026-11-24-0720). Sous Scaleway, le secours est toujours Mistral.
 SECOURS_PERMIS = ("scaleway",)
 
@@ -129,7 +129,8 @@ def sante(c: dict) -> dict:
     """Bloc `cerveau` de `/health` : le fournisseur actif, son modèle et son serveur, le secours. `silence_s` : le seuil
     du fournisseur muet (B172) ; sous un Mistral principal avec secours, l'actif le porte aussi, avec son débit minimal
     (`debit`, B685). Sans secours, le bloc garde sa forme d'avant."""
-    from src.api.flux_mistral import CARACTERES_MIN, DEBIT_MIN_JETONS_S, FENETRE_S
+    from src.api.flux_mistral import (CARACTERES_MIN, CARACTERES_MIN_REEL, DEBIT_MIN_JETONS_S, DEBIT_MIN_REEL_JETONS_S,
+                                      FENETRE_REELLE_S, FENETRE_S)
     from src.api.flux_scaleway import SILENCE_S
     from src.v2.pipeline import MODELE, SERVEUR
     if c["actif"] == "scaleway":
@@ -140,7 +141,9 @@ def sante(c: dict) -> dict:
                  "secours": {"fournisseur": "scaleway", "modele": MODELE_SCALEWAY, "serveur": SERVEUR_SCALEWAY,
                              "silence_s": SILENCE_S},
                  "silence_s": SILENCE_S,
-                 "debit": {"jetons_s": DEBIT_MIN_JETONS_S, "fenetre_s": FENETRE_S, "caracteres_min": CARACTERES_MIN}}
+                 "debit": {"jetons_s": DEBIT_MIN_JETONS_S, "fenetre_s": FENETRE_S, "caracteres_min": CARACTERES_MIN,
+                           "reel": {"jetons_s": DEBIT_MIN_REEL_JETONS_S, "fenetre_s": FENETRE_REELLE_S,
+                                    "caracteres_min": CARACTERES_MIN_REEL}}}
     else:
         actif = {"actif": "mistral", "modele": MODELE, "serveur": SERVEUR, "secours": None}
     return {**actif, "demande": c["demande"], "anomalie": c["anomalie"], "sabotage": _sabotage()}
@@ -307,7 +310,8 @@ class ClientCerveau:
         m = getattr(flux, "mesure", None) or {}
         if flux is not None:
             flux.mesure = None
-        return {k: m[k] for k in ("premier_octet_s", "silence_max_s", "fenetre_min_car") if k in m}
+        return {k: m[k] for k in ("premier_octet_s", "silence_max_s", "fenetre_min_car", "fenetre_reelle_min_car")
+                if k in m}
 
     def nouveau_releve(self):
         from src.eval.multiversion.comptage import Releve

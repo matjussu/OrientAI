@@ -490,3 +490,88 @@ def test_m7_sans_variable_de_secours_client_d_avant(monkeypatch):
                                                         "anomalie": None})()
     assert type(client) is ClientCompte
     assert not isinstance(client._client.sdk_configuration.client._transport, TransportFluxMistral)
+
+
+# ─────────────── Contre-relecture du 24/11 : rafales espacées, plancher en temps réel ───────────────
+
+def rafales(horloge: HorlogeFlux, caracteres_par_rafale: int, pas_s: float, duree_s: float):
+    """Flux lent qui regroupe ses envois : une rafale de raisonnement tous les `pas_s`, puis la fin."""
+    def gen():
+        for _ in range(int(duree_s / pas_s)):
+            horloge.t += pas_s
+            yield f"data: {json.dumps(morceau_mistral(pense='a' * caracteres_par_rafale))}\n\n".encode()
+        horloge.t += pas_s
+        yield f"data: {json.dumps(morceau_mistral(texte='Fin.', fin='stop', usage=USAGE))}\n\ndata: [DONE]\n\n".encode()
+    return gen()
+
+
+@pytest.mark.parametrize("levier", [None, "plancher_reel_ignore"])
+def test_c1_rafales_de_160_caracteres_toutes_les_5_s_basculent(monkeypatch, levier):
+    """La brèche du temps actif (contre-relecture) : 160 caractères toutes les 5 s (environ 8,3 jetons par seconde) tiennent
+    11 fois dans 20 s actives (1 760 > 1 548) ; le plancher en temps réel les coupe, 60 s après le premier octet. Levier
+    `plancher_reel_ignore` : la brèche revient, l'appel va au bout de ses 200 s."""
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_CERVEAU", levier)
+    from src.api.flux_mistral import CARACTERES_MIN_REEL, FENETRE_REELLE_S
+    h = HorlogeFlux()
+    t = TransportFluxMistral(Faux(rafales(h, 160, 5.0, 200.0)), horloge=h)
+    if levier:
+        r = sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+        assert r.choices[0].finish_reason == "stop" and h.t > 200.0
+    else:
+        with pytest.raises(FournisseurLent, match="réelles") as e:
+            sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+        assert FENETRE_REELLE_S <= h.t - 5.0 <= FENETRE_REELLE_S + 5.0        # premier octet à 5 s
+        assert t.mesure["fenetre_reelle_min_car"] < CARACTERES_MIN_REEL and cerveau.collante(e.value)
+
+
+def test_c1_rafales_de_160_caracteres_toutes_les_14_s_basculent():
+    """160 caractères toutes les 14 s (environ 3 jetons par seconde), sous le silence de 15 s : coupé à 60 s réelles,
+    pas à l'échéance."""
+    h = HorlogeFlux()
+    with pytest.raises(FournisseurLent):
+        sdk_mistral(TransportFluxMistral(Faux(rafales(h, 160, 14.0, 300.0)), horloge=h)).chat.complete(
+            model=MODELE, messages=MESSAGES)
+    assert h.t <= 14.0 + 60.0 + 14.0
+
+
+def test_c1_longue_reflexion_normale_avec_pauses_de_14_s_ne_bascule_pas():
+    """Le plancher réel ne coupe pas une réflexion normale : 38,2 jetons par seconde, avec une pause de 14 s toutes les
+    20 s (bien plus que la mesure n'en a jamais vu), pendant environ 175 s."""
+    h = HorlogeFlux()
+
+    def gen():
+        for _ in range(5):
+            for o in flux_cadence(h, 38.2, 20.0):
+                if b"[DONE]" in o:
+                    break
+                yield o
+            h.t += 14.0
+        yield from flux_cadence(h, 38.2, 5.0)
+    r = sdk_mistral(TransportFluxMistral(Faux(gen()), horloge=h)).chat.complete(model=MODELE, messages=MESSAGES)
+    assert r.choices[0].finish_reason == "stop" and h.t > 170.0
+
+
+class FluxFermable(httpx.SyncByteStream):
+    """Corps de réponse qui relève sa fermeture : c'est le transport, pas le SDK, qui doit le fermer à la bascule."""
+
+    def __init__(self, morceaux):
+        self.morceaux, self.ferme = morceaux, False
+
+    def __iter__(self):
+        yield from self.morceaux
+
+    def close(self):
+        self.ferme = True
+
+
+def test_notre_transport_ferme_la_connexion_a_la_bascule():
+    h = HorlogeFlux()
+    corps = FluxFermable(flux_cadence(h, 8.7, 171.0))
+
+    class Interne(httpx.BaseTransport):
+        def handle_request(self, request):
+            return httpx.Response(200, headers={"content-type": "text/event-stream"}, stream=corps)
+    with pytest.raises(FournisseurLent):
+        sdk_mistral(TransportFluxMistral(Interne(), horloge=h)).chat.complete(model=MODELE, messages=MESSAGES)
+    assert corps.ferme and h.t < 30.0      # fermé par TransportFlux (finally), au moment de la bascule
