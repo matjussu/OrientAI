@@ -80,3 +80,18 @@ Ces seuils sont prudents, pas mesurés : banc et prod n'ont pas les mêmes quest
 - Un Mistral principal muet n'est pas détecté : il attend l'échéance de 210 s (B685).
 - Mistral reçoit désormais la conversation entière à chaque tour, plus seulement la question (filtre, embedding,
   résumés). Mode sans conservation demandé par Matteo, sans réponse : la page dit « jusqu'à 30 jours » (B687).
+
+## 8. Limites (relecture indépendante du 24/11 sur 5dc288c7, relayée par Jarvis)
+
+- **Le canary vérifie que le secours est déclaré, pas qu'il répond.** Un compte Scaleway mort (clé refusée, compte
+  supprimé) laisse le canary VERT, alors que chaque bascule échouerait en 401, 404 ou 410 : on ne le verrait qu'au
+  premier tour qui en a besoin. Rattaché à B681 (sonde gratuite de la clé Scaleway).
+- **Une panne du compte Mistral (401, 402, 403) ne fait basculer que le cerveau.** Le filtre se rabat sur les mots-clés
+  (`src/v2/routeur.py`, lignes 311 et 312, relu le 24/11) et l'embedding de `chercher_connaissance` échoue (`src/v2/pipeline.py`,
+  lignes 540 à 542) : dans ce sens, le secours protège moins que dans l'autre, où Mistral gardait tout. B700, sans
+  correctif aujourd'hui.
+- **Coupure réseau en cours de génération** (`RemoteProtocolError`) : basculée, donc la demande peut être payée deux
+  fois (une génération coupée chez le principal, une complète chez le secours). Le cas existait déjà sous Scaleway
+  principal ; rien de neuf. B701.
+- **Un secours Scaleway muet** échoue en `SILENCE_S` (15 s), pas à l'échéance : testé sur un vrai serveur local,
+  `tests/api/test_flux_scaleway.py`, `test_inv_secours_scaleway_muet_echoue_vite_et_journalise`, levier `silence_ignoree`.
