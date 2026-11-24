@@ -26,9 +26,17 @@ APPELS = [
  ("HS-pass-las-T3", "chercher_connaissance", {"question": "Quelles sont les règles d'accès en PASS et en LAS ?", "theme": "T3"}),
  ("Q07-cf", "chercher_formations", {"domaines": ["eco_gestion"], "limite": 10, "statut": "prive"}),
 ]
+# Message de l'élève du tour (banc fiches_justes, sha eea215cd500d) ; pour les témoins, la question elle-même.
+MESSAGES = {"V3B-Q01": "C'est quoi un bachelor, ça vaut une licence ?",
+            "V3B-Q07": "Je suis en BTS, je peux entrer en école de commerce après ? Par quel concours ?",
+            "V3B-Q08": "Une école de design avec un diplôme reconnu par l'État, ça existe ?",
+            "V3B-Q09": "Entre une licence d'éco-gestion à la fac et un bachelor en école, qu'est-ce qui change pour la suite ?",
+            "Q07-cf": "Je cherche une école de commerce privée"}
 out = {"charge_s": charge, "rendus": []}
 for qid, nom, args in APPELS:
-    r = o.executer(nom, json.dumps(args, ensure_ascii=False), EtatConversation())
+    e = EtatConversation()
+    e.messages_eleve.append(MESSAGES.get(qid.split("-")[0] + "-" + qid.split("-")[1] if qid.startswith("V3B") else qid, ""))
+    r = o.executer(nom, json.dumps(args, ensure_ascii=False), e)
     out["rendus"].append({"qid": qid, "outil": nom, "arguments": args, "texte": r.texte, "ids": list(r.ids),
                           "nb_valeurs": len(r.valeurs), "meta_b589": {k: (r.meta or {}).get(k) for k in ("fiches_question", "ecoles_liste")},
                           "repli_lexical": (r.meta or {}).get("repli_lexical")})

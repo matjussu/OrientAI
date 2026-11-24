@@ -58,3 +58,32 @@ Le vérificateur ne lit que les valeurs structurées (`verificateur.verifier`). 
 sans valeurs, comme `bloc_ecoles` : une fiche citée par le brouillon et jamais lue est lue d'office (M5,
 `pipeline._a_lire_d_office`), et ses prix sont alors adossés. Ce lot ne crée aucun chemin nouveau. **Non mesuré ici
 sur un tour complet** : ce sera visible au banc ciblé (« chiffres_non_adosses » dans la trace).
+
+## 7. Après la relecture indépendante de Jarvis (24/11), `RENDUS-2.md`
+
+**Bloquant 1 (Q09a, 3 masters de HEC).** Le principe demandé (« au moins un terme apparié dans l'intitulé ou le type,
+pas dans le nom de l'établissement ») **ne suffisait pas**. Mesure (`o.fiches_titre` des 3 fiches de HEC) : « diplom » est
+dans leur titre (« diplôme en marketing », « diplôme en management stratégique ») ou dans leur libellé de type (« école
+spécialisée, diplôme à grade »), et « etude » dans le nom de l'école. Les trois passaient la condition. Retenue, la forme
+stricte du même principe : **le compte des min(2, n) termes se fait sur le titre seul** (programme sans le préfixe
+« <établissement> : » des fiches `univ:e`, 154 sur 154, plus le libellé de type ; pour un concours, son nom). Le nom de
+l'établissement ne sert plus qu'au BM25. Levier `fiches_recherche_par_etablissement`.
+
+| Appel | RENDUS (passe 1) | RENDUS-2 |
+|---|---|---|
+| Q09a | 5 fiches, dont 3 masters de HEC | 37 trouvées, 5 montrées, plus aucune de HEC ; 2 bachelors, puis 3 programmes intitulés « diplôme d'études supérieures » (Excelia, ESRA, Audencia) : les mots sont ceux du titre, mais leur pertinence pour un bachelor est faible (limite du lexical, B723) |
+| Q08 reformulée | RUBIKA x2 (sur « privé », tiré de son nom, point 3), Besign, Nantes Atlantique | Besign, Nantes Atlantique (2 trouvées) : RUBIKA ne sort plus ; Q08 n'est pas cassé, 2 écoles de design nommées avec leur valeur |
+| Q08, phrase de l'élève | Besign, Nantes Atlantique | inchangé, avec le total dans l'en-tête |
+| « admission en master » (T3) | EM Lyon, Master in Finance | **inchangé** : « master » et « admission » sont dans son titre et son libellé de type ; le principe ne règle pas le point 5 |
+| Q08, part réservée | Camondo x2, Émile Cohl, Troyes x2 (par id) | **Nantes Atlantique, Strate, Troyes x2, Camondo** (rangées par le message de l'élève, point 4) |
+| Q07-cf (commerce, statut privé) | 5 EGC par id | rangées par « Je cherche une école de commerce privée » : 2 « Bachelor in Business » en tête, puis des EGC (seul « privé » est discriminant) |
+| 6 autres appels | rien | rien |
+
+**Point 2** : l'en-tête dit le total et que c'est une recherche par mots (« Fiches d'écoles et de concours trouvées par
+les mots de la question : N trouvée(s), en voici k (une recherche par mots, pas la liste complète : chercher_formations
+pour la liste entière, lire_fiche pour une fiche) »).
+
+**Point 6** (EGC Guyane, « prix de la 1re année : 5 500 euros », vrai mais partiel, `_prix_court`, antérieur au lot) : B724.
+
+Tests : 26 dans `tests/test_b589_fiches_recherche.py` (bloquant 1, point 3, en-tête, part réservée rangée et leurs leviers
+compris), 48 verts avec `test_ecoles_moteur.py`.
