@@ -1,0 +1,45 @@
+[Q01] "Qu'est-ce qu'un bachelor ? Est-il équivalent à une licence ?"
+    (a) bachelor(0.25/0.01) equivalent(0.00/0.02) licenc(0.25/0.20)
+    selection=['bachelor', 'licenc'] -> 121 : psup:31885 EXCELIA ; psup:35506 Audencia ; psup:256 EM Normandie ; psup:259 BSB Dijon ; univ:eb64b8ab2bc Sports Management Sc
+[Q01-eleve] "C'est quoi un bachelor, ça vaut une licence ?"
+    (a) bachelor(0.25/0.01) vaut(0.00/0.01) licenc(0.25/0.20)
+    selection=['bachelor', 'licenc'] -> 121 : psup:31885 EXCELIA ; psup:35506 Audencia ; psup:256 EM Normandie ; psup:259 BSB Dijon ; univ:eb64b8ab2bc Sports Management Sc
+[Q07a] 'Peut-on entrer dans une école de commerce après un BTS ?'
+    (a) entrer(0.00/0.01) bts(0.00/0.05)
+    selection=[] -> 0 : 
+[Q07b] "Quels concours d'admission parallèle en école de commerce ap"
+    (a) concour(0.02/0.10) admission(0.32/0.16) parallel(0.00/0.00) bts(0.00/0.05)
+    selection=['admission'] -> 79 : univ:eb64b8ab2bc Sports Management Sc ; univ:ef9ddc36763 ESSEC Business Schoo ; univ:e222e9496c8 Audencia ; univ:e8a7d979e69 Excelia ; univ:ec482b62dcc ESSEC Business Schoo
+[Q08] "Un diplôme d'école de design peut-il être reconnu par l'État"
+    (a) diplom(0.42/0.30) design(0.04/0.02) reconnu(0.00/0.02) etat(0.36/0.12) nationau(0.00/0.02) dn(0.00/0.04) made(0.00/0.01) dna(0.00/0.01) valent(0.00/0.00) titre(0.00/0.12) certifi(0.00/0.10) prive(0.03/0.03)
+    selection=['diplom', 'design', 'etat'] -> 201 : psup:47377 Etablissement d'ense ; psup:44894 Etablissement d'ense ; univ:e3bd9db5c24 Besign - The Sustain ; psup:26224 Strate - Ecole de de ; psup:26204 Ecole Supérieure de 
+[Q08-eleve] "Une école de design avec un diplôme reconnu par l'État, ça e"
+    (a) design(0.04/0.02) diplom(0.42/0.30) reconnu(0.00/0.02) etat(0.36/0.12) exist(0.00/0.03)
+    selection=['design', 'diplom', 'etat'] -> 201 : univ:e3bd9db5c24 Besign - The Sustain ; psup:26224 Strate - Ecole de de ; psup:26204 Ecole Supérieure de  ; psup:26205 Ecole Supérieure de  ; psup:26291 L'École de design Na
+[Q09a] "Bachelor d'école de commerce : valeur du diplôme, reconnaiss"
+    (a) bachelor(0.25/0.01) valeur(0.00/0.01) diplom(0.42/0.30) reconnaissanc(0.00/0.01) national(0.00/0.24) poursu(0.00/0.07) etude(0.18/0.22) possibl(0.00/0.05)
+    selection=['bachelor', 'diplom'] -> 203 : psup:51917 Institut Supérieur d ; univ:ec86957090e NEOMA Business Schoo ; univ:ebb1200083c École des Hautes Étu ; univ:e1f94df7210 École des Hautes Étu ; univ:e93b7210bed École des Hautes Étu
+[Q09-eleve] "Entre une licence d'éco-gestion à la fac et un bachelor en é"
+    (a) licenc(0.25/0.20) gestion(0.10/0.04) fac(0.00/0.03) bachelor(0.25/0.01) chang(0.00/0.01) suite(0.00/0.02)
+    selection=['licenc', 'gestion', 'bachelor'] -> 133 : concours:ecricome_bachelor  ; psup:33549 EDC Paris Business S ; psup:16784 ESC Amiens - Bachelo ; psup:47439 ASCENCIA Business Sc ; univ:e15fe829648 Institut Supérieur d
+[HS Q09b] "Droits d'inscription à l'université pour une licence, montan"
+    (a) droit(0.01/0.11) inscription(0.00/0.16) univers(0.00/0.23) licenc(0.25/0.20) montant(0.00/0.03) annuel(0.00/0.04)
+    selection=['licenc'] -> 90 : psup:43298 UTC Université de Te ; psup:52352 UCLy Alpes-Europe ; psup:52353 ESDES LYON BUSINESS  ; psup:26156 ESSEC Business Schoo ; psup:50522 EXCELIA
+[HS] 'Quand ouvre la phase principale de Parcoursup ?'
+    (a) ouvre(0.00/0.00) phase(0.00/0.10) principal(0.00/0.08) parcoursup(0.00/0.12)
+    selection=[] -> 0 : 
+[HS] 'Comment demander une bourse sur critères sociaux ?'
+    (a) demand(0.00/0.20) bours(0.00/0.10) criter(0.00/0.11) sociau(0.00/0.04)
+    selection=[] -> 0 : 
+[HS] 'Peut-on faire une année de césure en licence ?'
+    (a) annee(0.00/0.28) cesur(0.00/0.06) licenc(0.25/0.20)
+    selection=['licenc'] -> 90 : psup:26156 ESSEC Business Schoo ; psup:50522 EXCELIA ; psup:44895 Grenoble Ecole de Ma ; psup:26203 ECOLE DE MANAGEMENT  ; psup:31885 EXCELIA
+[HS] 'Qui peut candidater sur MonMaster, quels diplômes sont accep'
+    (a) candidat(0.00/0.38) monmast(0.00/0.01) diplom(0.42/0.30) accept(0.00/0.09)
+    selection=['diplom'] -> 122 : psup_app:53517 Pôle Paris alternanc ; univ:e1825f05943 École supérieure de  ; univ:eb320d75081 École supérieure des ; univ:ed51e2fcf34 ESSEC Business Schoo ; univ:e35d9a16d97 Centre de formation 
+[HS] "Comment se passe l'admission en master après une licence ?"
+    (a) passe(0.00/0.04) admission(0.32/0.16) master(0.37/0.13) licenc(0.25/0.20)
+    selection=['admission', 'master', 'licenc'] -> 205 : univ:eb64b8ab2bc Sports Management Sc ; univ:eb39fbd029e GEM Alpine Business  ; univ:ec86957090e NEOMA Business Schoo ; univ:ed5eaf24a90 Lycée Notre-Dame des ; univ:e9cd9c0d45d EM Lyon Business Sch
+[HS] "Quelles sont les règles d'accès en PASS et en LAS ?"
+    (a) regle(0.00/0.05) acces(0.00/0.13) pass(0.00/0.08) las(0.00/0.03)
+    selection=[] -> 0 : 

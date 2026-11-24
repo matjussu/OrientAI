@@ -1,5 +1,20 @@
 # B589 option B : les fiches d'école et de concours dans la recherche (conception, 24/11 au soir)
 
+> **Amendements après le GO de Jarvis (24/11)**, détail et chiffres dans `MESURES.md` :
+> 1. Arbitrages : (a) Strate est un exemple, pas une exigence ; (b) le seuil de la moitié est accepté, et il n'est PAS
+>    un réglage sur le banc (aucune sortie de banc lue pour le choisir) ; (c) A ne corrige pas Q08 quand le modèle part
+>    directement sur `chercher_formations`. D'où un second bloc, dans ce lot.
+> 2. **Règle de sélection changée à la construction** : la règle « un terme discriminant suffit » de la section 3 rendait
+>    des fiches sur 5 questions de procédure sur 7. Elle est remplacée par la règle déjà écrite du lexical du corpus,
+>    min(2, n) termes, sur l'**identité seule** (la valeur du diplôme n'est plus indexée, seulement affichée), avec une
+>    ligne par couple (intitulé, établissement). Levier ajouté : `fiches_recherche_un_terme`.
+> 3. **Part réservée sous `chercher_formations`** (arbitrage (c)) : la liste nationale est rangée par id
+>    (`base_c/outils.py`, `ORDER BY f.id`) et tronquée. La réordonner contredirait D4 (« la liste nationale n'est jamais
+>    changée », Matteo 15706). Les fiches d'école de la recherche que la liste ne montre pas viennent donc dans un bloc à
+>    part (« Formations d'école de cette recherche, avec la valeur de leur diplôme et leur prix », 5 lignes, puis « … et
+>    N autre(s) »), seulement si la liste est tronquée. Levier `ecoles_liste_absentes`. Q08 : 31 fiches, dont Camondo,
+>    Émile Cohl et Troyes listées.
+
 Ordre 2026-11-24-1805 (Matteo 16006). Écrit avant tout code, sur `origin/main` 0e86132e, base servie 6c6761484548
 (`_orientai-ref/v3b-construction-2026-11-19d/base_etape_c.sqlite`, sha256 relu le 24/11). Mesures à 0 USD, sondes dans
 le scratchpad de la session, rejouables (section 5).
