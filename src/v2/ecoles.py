@@ -20,7 +20,7 @@ Règles (CONCEPTION-couche-1.md ; C3-fonctions-touchees.md) :
 Leviers (règle 9), `ORIENTIA_SABOTAGE_V2` : `jointure_ecole_eteinte`, `bloc_melange`, `bloc_sans_grade`,
 `bloc_master_porte`, `mot_reconnue`, `echeance_affichee`, `concours_ignores`, `devenir_non_declare` ;
 fiches justes (ordre 2026-11-24-0720) : `concours_ponctuation`, `concours_sans_valeurs`, `concours_sans_portee`,
-`delivre_hors_titre`, `meme_diplome_muet`.
+`delivre_hors_titre`, `meme_diplome_muet`, `renvoi_couche1_absent`.
 """
 from __future__ import annotations
 
@@ -551,8 +551,53 @@ def lire_concours(o, cid: str):
     return Resultat(texte=f"[fiche {cid}]\n" + texte, valeurs=valeurs, ids=[cid], meta={"concours": cid})
 
 
-def apres_outil(o, nom: str, params, r):
+THEMES_RENVOI = ("T3", "T5")      # l'admission ; les diplômes et concours (thèmes de chercher_connaissance)
+
+
+def renvoi_couche1(o) -> tuple[str, list[dict]] | None:
+    """Q3 (A) de l'ordre 2026-11-24-0720 (B589), arbitrée par Jarvis le 24/11 : à une question générale, dire que des
+    fiches d'écoles et de concours existent et par quel outil les lire. Banc du 19/11 : Q01, Q07, Q08, Q09 s'arrêtaient à
+    `chercher_connaissance` (« je n'ai pas les montants », « pas de fiche vérifiée sur les concours ») ; le corpus n'a
+    aucune section sur les admissions parallèles (mesure du 24/11). Tout est compté dans la base, rien n'est écrit en dur.
+    Taille mesurée le 24/11 sur la base servie : 723 caractères, environ 223 jetons. Levier `renvoi_couche1_absent`."""
+    if _sab() == "renvoi_couche1_absent":
+        return None
+    val = getattr(o, "ecole_val", {})
+    rncp = [((v.get("ecole_rncp_type") or (None, None))[1] or "").lower() for v in val.values() if "ecole_cle" in v]
+    if not rncp:
+        return None
+    n, lic = len(rncp), sum("grade de licence" in t for t in rncp)
+    mas = sum("grade de master" in t for t in rncp)
+    vise = n - lic - mas
+    prix = sum(1 for v in val.values() if "ecole_cle" in v and (
+        (v.get("ecole_prix") or (None, None)) != (None, None) or (v.get("ecole_prix_total") or (None, None))[0] is not None))
+    conc = sorted(getattr(o, "concours", {}).items())
+    texte = ("Aussi en fiches, hors de ces pages (outils de formation) :\n"
+             f"- {n} formations d'écoles privées avec ce que vaut leur diplôme ({vise} visées par l'État sans grade, {lic} au "
+             f"grade de licence, {mas} au grade de master) et, pour {prix} d'entre elles, leur prix : chercher_formations "
+             "avec statut privé, puis lire_fiche ou comparer"
+             + (" ;\n- " + f"{len(conc)} concours communs d'écoles, avec leurs écoles et leurs places 2026, à lire avec "
+                "lire_fiche : " + ", ".join(f"{x['nom']} [{i}]" for i, x in conc) if conc else "") + ".")
+    valeurs = [{"valeur": float(x), "unite": "effectif", "id": "couche1", "cle": "couche1.fiches", "source_id": None,
+                "libelle": lib} for x, lib in ((n, "Fiches d'écoles privées avec la valeur de leur diplôme"),
+                                               (vise, "dont visées sans grade"), (lic, "dont au grade de licence"),
+                                               (mas, "dont au grade de master"), (prix, "dont avec un prix"),
+                                               (len(conc), "Concours communs d'écoles en fiche"))]
+    return texte, valeurs
+
+
+def apres_outil(o, nom: str, params, r, etat=None):
     """Concours nommés par `trouver_formation` ou `chercher_connaissance` ; prix et places des écoles dans `comparer`."""
+    if nom == "chercher_connaissance" and getattr(params, "theme", None) in THEMES_RENVOI and not getattr(r, "erreur", None):
+        # Q3 (A) : une seule fois par tour (le tour = le nombre de messages de l'élève reçus), au premier appel T3 ou T5.
+        tour = len(getattr(etat, "messages_eleve", None) or []) if etat is not None else None
+        if tour is None or getattr(etat, "renvoi_couche1_tour", None) != tour:
+            rv = renvoi_couche1(o)
+            if rv:
+                r.texte += "\n\n" + rv[0]
+                r.valeurs = list(r.valeurs) + rv[1]
+                if etat is not None:
+                    etat.renvoi_couche1_tour = tour
     if nom in ("trouver_formation", "chercher_connaissance"):
         texte = getattr(params, "texte", None) or getattr(params, "question", None) or ""
         ids = concours_nommes(o, texte)

@@ -245,3 +245,36 @@ def test_prix_prive_court(monkeypatch):
     assert prix_prive_court({"statut": "Privé"}, {"cout.texte_source": _v()}) == set()   # aucun montant chiffré
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_prive_cache")
     assert prix_prive_court({"statut": "Privé"}, isen) == set()
+
+
+# ─────────────────────────── Q3 (A) : renvoi vers la couche 1, une fois par tour ───────────────────────────
+def _o_couche1():
+    return SimpleNamespace(
+        ecole_val={"a": {"ecole_cle": (None, "x"), "ecole_rncp_type": (None, "Diplôme visé"), "ecole_prix": (11000, "t")},
+                   "b": {"ecole_cle": (None, "y"), "ecole_rncp_type": (None, "Diplôme visé grade de licence")},
+                   "c": {"ecole_cle": (None, "z"), "ecole_rncp_type": (None, "Diplôme conférant le grade de Master"),
+                         "ecole_prix": (None, "entre 26 000 et 38 400 euros")}},
+        concours={"concours:bce": BCE, "concours:sesame": SESAME}, concours_alias={})
+
+
+def test_renvoi_une_fois_par_tour_en_t3_ou_t5(monkeypatch):
+    from src.v2.pipeline import EtatConversation
+    o, etat = _o_couche1(), EtatConversation()
+    etat.messages_eleve.append("c'est quoi un bachelor ?")
+    r1 = E.apres_outil(o, "chercher_connaissance", SimpleNamespace(question="bachelor", theme="T5"), P_resultat(), etat)
+    assert "Aussi en fiches" in r1.texte and "3 formations d'écoles privées" in r1.texte
+    assert "(1 visées par l'État sans grade, 1 au grade de licence, 1 au grade de master)" in r1.texte
+    assert "pour 2 d'entre elles, leur prix" in r1.texte and "BCE [concours:bce], Sésame [concours:sesame]" in r1.texte
+    assert {v["valeur"] for v in r1.valeurs if v["id"] == "couche1"} == {3.0, 1.0, 2.0}
+    r2 = E.apres_outil(o, "chercher_connaissance", SimpleNamespace(question="concours", theme="T3"), P_resultat(), etat)
+    assert "Aussi en fiches" not in r2.texte                                   # même tour : une seule fois
+    etat.messages_eleve.append("et après un BTS ?")
+    r3 = E.apres_outil(o, "chercher_connaissance", SimpleNamespace(question="BTS", theme="T3"), P_resultat(), etat)
+    assert "Aussi en fiches" in r3.texte                                       # tour suivant : de nouveau
+    r4 = E.apres_outil(o, "chercher_connaissance", SimpleNamespace(question="calendrier", theme="T1"), P_resultat(),
+                       EtatConversation())
+    assert "Aussi en fiches" not in r4.texte                                   # autre thème : rien
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "renvoi_couche1_absent")
+    r5 = E.apres_outil(o, "chercher_connaissance", SimpleNamespace(question="bachelor", theme="T5"), P_resultat(),
+                       EtatConversation())
+    assert "Aussi en fiches" not in r5.texte

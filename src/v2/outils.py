@@ -151,7 +151,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # V3b couche 1, C3 (src/v2/ecoles.py) : écoles privées et concours communs.
              "jointure_ecole_eteinte", "bloc_melange", "bloc_sans_grade", "bloc_master_porte", "mot_reconnue",
              "echeance_affichee", "concours_ignores", "concours_ponctuation", "concours_sans_valeurs",
-             "concours_sans_portee", "delivre_hors_titre", "meme_diplome_muet", "intitule_gabarit_vide", "prix_prive_cache",
+             "concours_sans_portee", "delivre_hors_titre", "meme_diplome_muet", "intitule_gabarit_vide", "prix_prive_cache", "renvoi_couche1_absent",
              "prix_double", "titres_cours_de_cursus",
              "places_parcoursup_confondues", "borne_cout_base", "prix_unite_apres", "insertion_double", "egalite_phrase_ignoree", "metiers_dans_filtre",
              # Fusion et contre-relecture du 19/11 (V3b) : emploi, R2, banques, portes, bornes.
@@ -1249,7 +1249,7 @@ class Outils:
         try:
             if nom == "chercher_connaissance":
                 from src.v2 import ecoles as ec
-                return ec.apres_outil(self, nom, params, self.chercher_connaissance(params, etat, embed))
+                return ec.apres_outil(self, nom, params, self.chercher_connaissance(params, etat, embed), etat)
             r = getattr(self, nom)(params, etat)
             from src.v2 import ecoles as ec
             r = ec.apres_outil(self, nom, params, r)
