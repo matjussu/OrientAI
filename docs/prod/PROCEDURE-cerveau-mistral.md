@@ -67,6 +67,16 @@ Retour arrière du moteur (section 5) : revert de #195 le même jour.
   mistral : la retirer ou la poser à vide).
 - **Retour du code** : « Redeploy » de l'ancre notée en 2.3, après avoir remis `ORIENTIA_CERVEAU=scaleway`.
 
+## 5 bis. Variables : divergence du 24/11, close à 12h58
+
+Après le 4e témoin (132,6 s), le retour à Scaleway a été préparé sans redéploiement à 12h44 (`ORIENTIA_CERVEAU=scaleway`,
+`ORIENTIA_CERVEAU_SECOURS` vide) puis suspendu par Jarvis ; pendant 14 minutes, les variables disaient Scaleway alors que
+68cdc6c8 servait Mistral, et un redéploiement aurait basculé le cerveau sans qu'on le veuille. **Décision de Matteo
+(15986) : on reste sur Mistral** ; variables remises à 12h58 (`ORIENTIA_CERVEAU=mistral`, `ORIENTIA_CERVEAU_SECOURS=scaleway`,
+`--skip-deploys`), relues, /health inchangé (actif mistral, secours scaleway, anomalie nulle), canary VERT.
+**Règle pour la suite : un retour préparé sans redéploiement se défait aussitôt que la décision tombe, et `railway
+variables` se relit avant tout redéploiement.**
+
 ## 6. Surveillance de la première semaine (seuils acceptés par Jarvis le 24/11)
 
 Base : Mistral, 161 tours v2w de banc, médiane 29,4 s, p90 85,2 s, 3 échéances à 210 s (toutes au banc du train 1,
@@ -82,6 +92,13 @@ un p90 ne se lit pas, d'où des déclencheurs absolus, relus chaque jour dans le
 - (d) plus de 1 tour sur 10 servi par le secours Scaleway.
 
 Ces seuils sont prudents, pas mesurés : banc et prod n'ont pas les mêmes questions (BACKLOG B688).
+
+**État de départ (mise en prod du 24/11, `results/demo/2026-11-24-cerveau-mistral-prod-temoins/RAPPORT.md`) : 1 échéance
+sur 4 tours** (décision de Matteo 15986 après le 4e témoin) (témoin bts_info, 199,7 s, 171 s sur un seul appel à Mistral), un tour lent (71,2 s) et un rapide (6,6 s).
+Surveillance ouverte le 24/11. Le 4e témoin (132,6 s, sans échéance) sort de la règle : le seuil de 120 s sur un seul
+tour, posé par Jarvis pour les témoins, était mal calibré (p90 de la prod Scaleway : 130,4 s), et la décision est revenue
+à Matteo. Le seuil (a) compte l'échéance du tour 1 : une 2e parmi les 20 derniers déclenche le retour. **Suivi du coût
+réel par tour** en plus : `cout_facture_usd` et `appels[].cache` des lignes de journal (B683).
 
 ## 7. Ce qui change pour les lecteurs
 

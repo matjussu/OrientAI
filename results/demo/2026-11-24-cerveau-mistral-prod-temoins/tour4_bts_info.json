@@ -1,0 +1,663 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-11-24T11:41:34Z",
+ "plafond_usd": 0.3,
+ "tours": [
+  {
+   "nom": "bts_info",
+   "question": "Je suis en terminale STI2D, c'est quoi la différence entre un BTS SIO et un BUT informatique ?",
+   "conversation": "3ff2ba3f",
+   "statut": 200,
+   "latence_s": 132.64,
+   "cout_usd": 0.130353,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "mistral",
+     "secondes": 70.41,
+     "entree": 9300,
+     "cache": 0,
+     "sortie": 13466,
+     "raisonnement": 13111,
+     "fin": "tool_calls"
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 66.82,
+     "entree": 7527,
+     "cache": 0,
+     "sortie": 10730,
+     "raisonnement": 9937,
+     "fin": "stop"
+    }
+   ],
+   "reponse": "Le BTS SIO est un diplôme de 2 ans, le plus souvent en lycée, pensé pour travailler tout de suite ; le BUT informatique dure 3 ans, en IUT, et donne le grade de licence (Ministère de l'Enseignement supérieur). Même domaine, donc, mais pas le même niveau de sortie.\n\n**Ce qui les distingue**\n- BTS SIO : 2 ans, 120 crédits européens, un niveau en dessous de la licence (Ministère de l'Enseignement supérieur, Service-public.fr).\n- BUT informatique : 3 ans, 180 crédits, diplôme de licence professionnelle porté exclusivement par les IUT, au niveau de la licence (Ministère de l'Enseignement supérieur, Service-public.fr).\n- En BUT, tu peux aussi sortir au bout de 2 ans avec un DUT intermédiaire (120 crédits) (Ministère de l'Enseignement supérieur).\n\n**Ce qu'on y apprend**\n- BTS SIO : deux options au choix — « solutions d'infrastructure, systèmes et réseaux » (administrer, installer, superviser des réseaux) ou « solutions logicielles et applications métiers » (développer et maintenir des applications, gérer les données) (Légifrance).\n- BUT informatique : réalisation d'applications, déploiement d'applications communicantes et sécurisées, administration et exploitation des données, intégration d'applications et management du système d'information (Ministère de l'Enseignement supérieur) ; le tout par compétences, en mode projet, avec des stages.\n\n**Alternance et poursuite d'études**\n- BTS SIO : l'insertion est la vocation première, mais tu peux poursuivre en licence professionnelle ou BUT compatible, en prépa ATS ou vers certaines écoles d'ingénieurs (Ministère de l'Enseignement supérieur).\n- BUT : l'alternance peut couvrir tout ou partie du cursus ; l'année où elle commence dépend de l'IUT et de la spécialité — regarde la fiche Parcoursup ou le site de l'IUT (Clairière).\n\n**Pour toi, en STI2D**\n- Les BUT ont pour objectif d'accueillir 50 % de bacheliers technologiques, un objectif mesuré sur l'ensemble des spécialités de l'IUT, pas formation par formation (Ministère de l'Enseignement supérieur).\n- Je n'ai pas pu vérifier la part de bacs techno dans les BTS SIO : elle est indiquée sur la fiche Parcoursup de chaque formation.\n\n**Quelques chiffres (session 2025)**\n- BUT informatique : j'en ai trouvé 50 dans mes sources ; coût annuel de 178 €, taux d'accès de 10 % à 69 % (renseigné pour 49 formations).\n- BTS SIO : j'en ai trouvé 409 ; coût annuel de 0 € à 5 200 € (renseigné pour 130 ; les 244 autres sont privés, sans coût publié), taux d'accès de 2 % à 100 % (renseigné pour 171).\n- Le taux d'accès est la part des candidats qui ont reçu une proposition : il varie beaucoup d'une formation à l'autre, ce ne sont pas tes chances.\n\nDis-moi ta ville ou ta zone, et je te liste les BTS SIO et BUT informatique autour de chez toi.\n\nSources :\n- Ministère de l'Enseignement supérieur : « LP-BUT | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/lp-86602 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)\n- Service-public.fr : « Quelle est la nomenclature des diplômes par niveau ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F199 (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 29 avril 2019 portant définition et fixant les conditions de délivrance du brevet de technicien supérieur « services informatiques aux organisations », option A : « solutions d'infrastructure, systèmes et réseaux », option B : « solutions logicielles et applications métiers » - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038529532 (relevé le 2026-09-27)\n- Clairière : « Repères et renvois » (relu le 2026-10-13)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 1,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+     "n": 2,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 4,
+     "erreur": null,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+     "n": 3,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 extrait trouvé dans les pages officielles"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+     "n": 4,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 extraits trouvés dans les pages officielles"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les formations BUT Informatique",
+     "n": 5,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 5,
+     "trouve": 50,
+     "erreur": null,
+     "texte": "50 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche encore les formations BUT Informatique",
+     "n": 6,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 6,
+     "trouve": 48,
+     "erreur": null,
+     "texte": "48 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les formations BTS Services informatiques aux organisations",
+     "n": 7,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 7,
+     "trouve": 409,
+     "erreur": null,
+     "texte": "409 formations trouvées"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "tableau_droits_2026_2027",
+       "id": "ens:703f197f",
+       "nom": "ens:703f197f",
+       "sources_ids": [
+        "tableau_droits_2026_2027",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "tableau_droits_2026_2027",
+       "id": "psup:10175",
+       "nom": "BUT - Informatique",
+       "etablissement": "IUT d'Amiens",
+       "ville": "Amiens",
+       "sources_ids": [
+        "tableau_droits_2026_2027"
+       ]
+      },
+      {
+       "source": "tableau_droits_2026_2027",
+       "id": "psup:9993",
+       "nom": "BUT - Informatique",
+       "etablissement": "I.U.T de Velizy",
+       "ville": "Vélizy-Villacoublay",
+       "sources_ids": [
+        "tableau_droits_2026_2027"
+       ]
+      },
+      {
+       "source": "tableau_droits_2026_2027",
+       "id": "ens:8fe5137d",
+       "nom": "ens:8fe5137d",
+       "sources_ids": [
+        "tableau_droits_2026_2027",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:9515",
+       "nom": "BUT - Informatique",
+       "etablissement": "IUT de Paris - Rives de Seine - Université Paris Cité",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:7192",
+       "nom": "BUT - Informatique",
+       "etablissement": "I.U.T. de Valenciennes - Site de Maubeuge",
+       "ville": "Maubeuge",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:10757",
+       "nom": "BUT - Informatique",
+       "etablissement": "I.U.T de Saint Dié - Université de Lorraine",
+       "ville": "Saint-Dié-des-Vosges",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "service_public_f36520",
+       "id": "ens:b89fe268",
+       "nom": "ens:b89fe268",
+       "sources_ids": [
+        "service_public_f36520",
+        "onisep_ideo_actions_es",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "service_public_f36520",
+       "id": "psup:10135",
+       "nom": "BTS - Services - Services informatiques aux organisations",
+       "etablissement": "Lycée de la Venise Verte",
+       "ville": "Niort",
+       "sources_ids": [
+        "service_public_f36520"
+       ]
+      },
+      {
+       "source": "onisep_ideo_actions_es",
+       "id": "psup:25049",
+       "nom": "BTS - Services - Services informatiques aux organisations",
+       "etablissement": "EFREI Paris",
+       "ville": "Villejuif",
+       "sources_ids": [
+        "onisep_ideo_actions_es"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:9160",
+       "nom": "BTS - Services - Services informatiques aux organisations",
+       "etablissement": "Ecole Nationale De Commerce",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:4678",
+       "nom": "BTS - Services - Services informatiques aux organisations",
+       "etablissement": "Lycée St Sauveur",
+       "ville": "Redon",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "esr-lp-but-86602",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "LP-BUT | enseignementsup-recherche.gouv.fr",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/lp-86602"
+      },
+      {
+       "source": "procedure",
+       "id": "esr-bts-45915",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915"
+      },
+      {
+       "source": "procedure",
+       "id": "sp-f199",
+       "nom": "Service-public.fr",
+       "titre": "Quelle est la nomenclature des diplômes par niveau ? | Service Public",
+       "provenance": "https://www.service-public.gouv.fr/particuliers/vosdroits/F199"
+      },
+      {
+       "source": "procedure",
+       "id": "legi-bts-sio-2019",
+       "nom": "Légifrance",
+       "titre": "Arrêté du 29 avril 2019 portant définition et fixant les conditions de délivrance du brevet de technicien supérieur « services informatiques aux organisations », option A : « solutions d'infrastructure, systèmes et réseaux », option B : « solutions logicielles et applications métiers » - Légifrance",
+       "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038529532"
+      },
+      {
+       "source": "procedure",
+       "id": "clairiere-reperes",
+       "nom": "Clairière",
+       "titre": "Repères et renvois"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Le BTS SIO est un diplôme de 2 ans, le plus souvent en lycée, pensé pour travailler tout de suite ; le BUT informatique dure 3 ans, en IUT, et donne le grade de licence (Ministère de l'Enseignement supérieur). Même domaine, donc, mais pas le même niveau de sortie.\n\n**Ce qui les distingue**\n- BTS SIO : 2 ans, 120 crédits européens, un niveau en dessous de la licence (Ministère de l'Enseignement supérieur, Service-public.fr).\n- BUT informatique : 3 ans, 180 crédits, diplôme de licence professionnelle porté exclusivement par les IUT, au niveau de la licence (Ministère de l'Enseignement supérieur, Service-public.fr).\n- En BUT, tu peux aussi sortir au bout de 2 ans avec un DUT intermédiaire (120 crédits) (Ministère de l'Enseignement supérieur).\n\n**Ce qu'on y apprend**\n- BTS SIO : deux options au choix — « solutions d'infrastructure, systèmes et réseaux » (administrer, installer, superviser des réseaux) ou « solutions logicielles et applications métiers » (développer et maintenir des applications, gérer les données) (Légifrance).\n- BUT informatique : réalisation d'applications, déploiement d'applications communicantes et sécurisées, administration et exploitation des données, intégration d'applications et management du système d'information (Ministère de l'Enseignement supérieur) ; le tout par compétences, en mode projet, avec des stages.\n\n**Alternance et poursuite d'études**\n- BTS SIO : l'insertion est la vocation première, mais tu peux poursuivre en licence professionnelle ou BUT compatible, en prépa ATS ou vers certaines écoles d'ingénieurs (Ministère de l'Enseignement supérieur).\n- BUT : l'alternance peut couvrir tout ou partie du cursus ; l'année où elle commence dépend de l'IUT et de la spécialité — regarde la fiche Parcoursup ou le site de l'IUT (Clairière).\n\n**Pour toi, en STI2D**\n- Les BUT ont pour objectif d'accueillir 50 % de bacheliers technologiques, un objectif mesuré sur l'ensemble des spécialités de l'IUT, pas formation par formation (Ministère de l'Enseignement supérieur).\n- Je n'ai pas pu vérifier la part de bacs techno dans les BTS SIO : elle est indiquée sur la fiche Parcoursup de chaque formation.\n\n**Quelques chiffres (session 2025)**\n- BUT informatique : j'en ai trouvé 50 dans mes sources ; coût annuel de 178 €, taux d'accès de 10 % à 69 % (renseigné pour 49 formations).\n- BTS SIO : j'en ai trouvé 409 ; coût annuel de 0 € à 5 200 € (renseigné pour 130 ; les 244 autres sont privés, sans coût publié), taux d'accès de 2 % à 100 % (renseigné pour 171).\n- Le taux d'accès est la part des candidats qui ont reçu une proposition : il varie beaucoup d'une formation à l'autre, ce ne sont pas tes chances.\n\nDis-moi ta ville ou ta zone, et je te liste les BTS SIO et BUT informatique autour de chez toi.\n\nSources :\n- Ministère de l'Enseignement supérieur : « LP-BUT | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/lp-86602 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)\n- Service-public.fr : « Quelle est la nomenclature des diplômes par niveau ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F199 (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 29 avril 2019 portant définition et fixant les conditions de délivrance du brevet de technicien supérieur « services informatiques aux organisations », option A : « solutions d'infrastructure, systèmes et réseaux », option B : « solutions logicielles et applications métiers » - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038529532 (relevé le 2026-09-27)\n- Clairière : « Repères et renvois » (relu le 2026-10-13)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 139885.2,
+     "conversation_id": "prod-cerveau-mistral-bts_info-c58a1d79",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       },
+       {
+        "n": 2,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+        "trouve": 4,
+        "erreur": null,
+        "texte_fin": "4 extraits trouvés dans les pages officielles"
+       },
+       {
+        "n": 3,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 extrait trouvé dans les pages officielles"
+       },
+       {
+        "n": 4,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 extraits trouvés dans les pages officielles"
+       },
+       {
+        "n": 5,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations BUT Informatique",
+        "trouve": 50,
+        "erreur": null,
+        "texte_fin": "50 formations trouvées"
+       },
+       {
+        "n": 6,
+        "outil": "chercher_formations",
+        "texte": "je cherche encore les formations BUT Informatique",
+        "trouve": 48,
+        "erreur": null,
+        "texte_fin": "48 formations trouvées"
+       },
+       {
+        "n": 7,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations BTS Services informatiques aux organisations",
+        "trouve": 409,
+        "erreur": null,
+        "texte_fin": "409 formations trouvées"
+       }
+      ],
+      "chiffres_verifies": 8,
+      "fiches": 12,
+      "pages_procedure": 5,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:10175",
+        "etablissement": "IUT d'Amiens",
+        "formation": "BUT - Informatique",
+        "commune": "Amiens",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:9993",
+        "etablissement": "I.U.T de Velizy",
+        "formation": "BUT - Informatique",
+        "commune": "Vélizy-Villacoublay",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:9515",
+        "etablissement": "IUT de Paris - Rives de Seine - Université Paris Cité",
+        "formation": "BUT - Informatique",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:7192",
+        "etablissement": "I.U.T. de Valenciennes - Site de Maubeuge",
+        "formation": "BUT - Informatique",
+        "commune": "Maubeuge",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:10757",
+        "etablissement": "I.U.T de Saint Dié - Université de Lorraine",
+        "formation": "BUT - Informatique",
+        "commune": "Saint-Dié-des-Vosges",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:10135",
+        "etablissement": "Lycée de la Venise Verte",
+        "formation": "BTS - Services - Services informatiques aux organisations",
+        "commune": "Niort",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25049",
+        "etablissement": "EFREI Paris",
+        "formation": "BTS - Services - Services informatiques aux organisations",
+        "commune": "Villejuif",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:9160",
+        "etablissement": "Ecole Nationale De Commerce",
+        "formation": "BTS - Services - Services informatiques aux organisations",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:4678",
+        "etablissement": "Lycée St Sauveur",
+        "formation": "BTS - Services - Services informatiques aux organisations",
+        "commune": "Redon",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [
+       {
+        "provenance": "Ministère de l'Enseignement supérieur",
+        "titre": "LP-BUT | enseignementsup-recherche.gouv.fr",
+        "lien": "https://www.enseignementsup-recherche.gouv.fr/fr/lp-86602"
+       },
+       {
+        "provenance": "Ministère de l'Enseignement supérieur",
+        "titre": "Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr",
+        "lien": "https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915"
+       },
+       {
+        "provenance": "Service-public.fr",
+        "titre": "Quelle est la nomenclature des diplômes par niveau ? | Service Public",
+        "lien": "https://www.service-public.gouv.fr/particuliers/vosdroits/F199"
+       },
+       {
+        "provenance": "Légifrance",
+        "titre": "Arrêté du 29 avril 2019 portant définition et fixant les conditions de délivrance du brevet de technicien supérieur « services informatiques aux organisations », option A : « solutions d'infrastructure, systèmes et réseaux », option B : « solutions logicielles et applications métiers » - Légifrance",
+        "lien": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038529532"
+       },
+       {
+        "provenance": "Clairière",
+        "titre": "Repères et renvois",
+        "lien": null
+       }
+      ],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-d8bb1a670b934cdc9124ca24",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": true,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.130353,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "mistral",
+       "secondes": 70.41,
+       "entree": 9300,
+       "cache": 0,
+       "sortie": 13466,
+       "raisonnement": 13111,
+       "fin": "tool_calls"
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 66.82,
+       "entree": 7527,
+       "cache": 0,
+       "sortie": 10730,
+       "raisonnement": 9937,
+       "fin": "stop"
+      }
+     ],
+     "profil_champs": [
+      "interets",
+      "niveau_actuel",
+      "statut",
+      "voie_bac"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "interets": [
+          "informatique"
+         ],
+         "niveau_actuel": "terminale",
+         "statut": "lyceen",
+         "voie_bac": "sti2d"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "Quelle est la différence entre un BTS et un BUT : durée, niveau d'études, grade de licence, crédits ECTS, type d'établissement, alternance, poursuites d'études ?",
+         "theme": "T5"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "BTS SIO (services informatiques aux organisations) : options SISR et SLAM, contenu du programme, poursuites d'études",
+         "theme": "T5"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "BUT informatique : parcours, contenu du programme, alternance, poursuites d'études",
+         "theme": "T5"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "filieres": [
+          "Informatique"
+         ],
+         "limite": 1,
+         "types": [
+          "but"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "filieres": [
+          "Informatique"
+         ],
+         "limite": 5,
+         "part_bac_techno_min": 10,
+         "types": [
+          "but"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "filieres": [
+          "Services informatiques aux organisations"
+         ],
+         "limite": 1,
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": "{\"filieres\": [\"Services informatiques aux organisations\"], \"limite\": 5, \"part_bac_techno_min\": 50, \"types\": [\"bts\"]}",
+        "erreur": "plafond"
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "deja_usd": 0.099081,
+ "health_apres": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "48e853905c25",
+  "base_sha_fichier": "6c6761484548",
+  "corpus_sha": "1c66a8112920",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "32ea3ed05ef4",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 4,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "mistral",
+   "modele": "zai-glm-5-3",
+   "serveur": "https://api.eu.mistral.ai",
+   "secours": {
+    "fournisseur": "scaleway",
+    "modele": "glm-5.3",
+    "serveur": "https://api.scaleway.ai",
+    "silence_s": 15.0
+   },
+   "silence_s": null,
+   "demande": "mistral",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "total_usd": 0.229434,
+ "verdict": "VERT",
+ "ecarts_apres": []
+}
