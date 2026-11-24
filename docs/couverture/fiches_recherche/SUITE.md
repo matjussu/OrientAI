@@ -53,6 +53,12 @@ Rejeu des tests ciblés sur l'arbre de 41614cb4 (`sondes/rejeu_32_tests.txt`) : 
 `tests/test_ecoles_moteur.py`, 32 verts ; `tests/api/test_v2_route.py` et `tests/relecture/test_empreintes_relecture.py`,
 25 verts et 1 sauté, après le C6.
 
+De la tête de la suite à la tête finale (`sondes/equivalence_ast.py 826afa7d bb1fd418`,
+`sondes/equivalence_ast_tete_finale.txt`) : mêmes résultats pour `src/v2/ecoles.py` et le test, plus `src/api/v2.py`
+(AST différent), dont la seule ligne de code changée est la constante d'empreinte, `ATTENDU_V2W["src_v2_sha"]`
+5f8f322f4f4c -> ce6cfdaf490a, le report du C6 ci-dessous, gardé par `tests/api/test_v2_route.py` (vert). Les autres
+`.py` modifiés sont des sondes de `docs/`, hors de l'image.
+
 ## 4. C6 sur la nouvelle tête
 
 `src_v2_sha` **ce6cfdaf490a** sur git archive de 41614cb4 (témoin : la même mesure sur main 0e86132e rend 6a1d911a1be7,
