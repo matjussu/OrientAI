@@ -48,6 +48,23 @@ def _sab() -> str | None:
     return os.environ.get("ORIENTIA_SABOTAGE_V2")
 
 
+# B571 (ordre 2026-11-24-0720, contrat de la fiche d'école version 3) : la phrase que la collecte écrit pour un verdict
+# relu `autre_ecole` (`src/collect/ecoles_v3b.py`, gabarit unique) ; 8 fiches sur la base 6c6761484548, toutes de cette
+# forme (tests/test_fiches_justes.py, test sur la base). Lue ici pour le titre de Claire et pour le bloc du site.
+DELIVRE = re.compile(r"^Le diplôme est délivré par (.+?) ; la formation a lieu à (.+)\.$")
+
+
+def article_minuscule(nom: str) -> str:
+    """« L'École de design » devient « l'École de design » au milieu d'une phrase."""
+    return re.sub(r"^(L'|Le |La |Les )", lambda m: m.group(1).lower(), nom.strip())
+
+
+def delivreur(texte: str | None) -> tuple[str, str] | None:
+    """(école qui délivre le diplôme, lieu de la formation), ou None si la phrase n'est pas celle du gabarit."""
+    m = DELIVRE.match(texte or "")
+    return (article_minuscule(m.group(1)), m.group(2).strip()) if m else None
+
+
 def euros(n) -> str:
     return f"{int(round(n)):,}".replace(",", " ")
 

@@ -30,7 +30,8 @@ from pathlib import Path
 
 REF = Path(__file__).with_name("fiche_ecole_ref.json")
 SABOTAGES = ("fiche_ecole_sans_garde", "fiche_ecole_cle_ignoree", "fiche_ecole_absent_plante", "ecole_rncp_dans_valeur",
-             "ecole_absent_en_zero", "ecole_porte_sans_annee", "ecole_code_dans_valeur")
+             "ecole_absent_en_zero", "ecole_porte_sans_annee", "ecole_code_dans_valeur",
+             "ecole_delivre_ignore")
 # Mots de diplôme cherchés, dans cet ordre (conception, section 3). « BBA » n'est écrit dans aucun champ de la base du
 # 20/11 (mesure du 21/11) : il n'est jamais affiché, faute de source.
 TYPES = (("Bachelor", r"\bbachelor\b"), ("BBA", r"\bbba\b"), ("Programme grande école", r"programme grande [ée]cole"),
@@ -128,6 +129,18 @@ def _gratuit(con: sqlite3.Connection, id_: str) -> str | None:
     return "en_apprentissage" if "cout.gratuit_en_apprentissage" in champs else None
 
 
+def delivre_par(texte: str | None, etablissement: str | None) -> dict | None:
+    """B571 (contrat version 3, ordre 2026-11-24-0720) : l'école qui délivre le diplôme, quand ce n'est pas
+    l'établissement de la fiche, lue dans la phrase de la base (`rendu_v3b.delivreur`) ; l'oracle du contrat lit la table
+    relue, pas cette phrase. Levier
+    `ecole_delivre_ignore` : le bloc d'avant (rien sur la délivrance, titre « type, établissement »)."""
+    from src.v2 import rendu_v3b as R
+    d = R.delivreur(texte)
+    if d is None or _sabotage() == "ecole_delivre_ignore":
+        return None
+    return {"nom": d[0], "lieu": etablissement or d[1]}
+
+
 def bloc(con: sqlite3.Connection, id_: str, nom: str, etablissement: str | None, base_sha_servie: str | None) -> dict | None:
     """Le bloc `ecole` d'une fiche qui porte `ecole_cle`, ou None. Contrat : fiche_ecole_b/CONTRACT.md, section 2 (v2)."""
     v = {c: (n, t) for c, n, t in con.execute(
@@ -184,10 +197,14 @@ def bloc(con: sqlite3.Connection, id_: str, nom: str, etablissement: str | None,
                    "promotion": ", ".join(d.get("promo") or []),
                    "salaire_median_net_eur": int(sal["valeur"]) if sal else None,
                    "salaire_promotion": sal["promo"] if sal else None}
-    return {"version": "2", "mode": "reference" if e else "base_seule",
-            "titre": {"type": typ, "type_source": src, "libelle": f"{typ or REPLI_TITRE}, {etablissement}" if etablissement
-                      else (typ or REPLI_TITRE), "intitule": intitule, "precision": precision},
+    delivre = delivre_par(txt("ecole_delivre_par"), etablissement)
+    if delivre:
+        libelle = f"{typ}, diplôme de {delivre['nom']}" if typ else f"Diplôme de {delivre['nom']}"
+    else:
+        libelle = f"{typ or REPLI_TITRE}, {etablissement}" if etablissement else (typ or REPLI_TITRE)
+    return {"version": "3", "mode": "reference" if e else "base_seule",
+            "titre": {"type": typ, "type_source": src, "libelle": libelle, "intitule": intitule, "precision": precision},
             "reconnaissance": {"vise": "visé" in rncp_type.lower() or "conférant" in rncp_type.lower(),
                                "grade": _grade(rncp_type), "rncp": txt("ecole_rncp"), "rncp_fin": txt("ecole_rncp_fin")},
             "niveau": niveau, "valeur": valeur.strip(), "valeur_reference": reference, "prix": prix, "places": places,
-            "devenir": devenir}
+            "devenir": devenir, "delivre_par": delivre}

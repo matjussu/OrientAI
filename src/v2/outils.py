@@ -151,7 +151,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # V3b couche 1, C3 (src/v2/ecoles.py) : écoles privées et concours communs.
              "jointure_ecole_eteinte", "bloc_melange", "bloc_sans_grade", "bloc_master_porte", "mot_reconnue",
              "echeance_affichee", "concours_ignores", "concours_ponctuation", "concours_sans_valeurs",
-             "concours_sans_portee", "prix_double", "titres_cours_de_cursus",
+             "concours_sans_portee", "delivre_hors_titre", "prix_double", "titres_cours_de_cursus",
              "places_parcoursup_confondues", "borne_cout_base", "prix_unite_apres", "insertion_double", "egalite_phrase_ignoree", "metiers_dans_filtre",
              # Fusion et contre-relecture du 19/11 (V3b) : emploi, R2, banques, portes, bornes.
              "devenir_arrondi_par_part", "devenir_non_declare", "titres_banque_propre", "places_toutes_portes",
@@ -2382,7 +2382,10 @@ class Outils:
         gardees = tout if detail else {k: v for k, v in tout.items() if notion(k) in _essentiel()}
         sources: list[str] = []
         l_ecole, v_ecole = ec.lignes_ecole(self, fiche)
-        lignes = ([f._entete(fiche)] + l_ecole + self._nature_diplome(fiche["formation"]["id"])
+        m_delivre = ec.marque_delivre(self, fiche["formation"]["id"])     # B571 : le titre dit qui délivre le diplôme
+        entete = f._entete({**fiche, "formation": {**fiche["formation"], "intitule": f"{fiche['formation']['intitule']} "
+                                                                                     f"({m_delivre})"}} if m_delivre else fiche)
+        lignes = ([entete] + l_ecole + self._nature_diplome(fiche["formation"]["id"])
                   + self._ligne_prepa(fiche["formation"]["id"]) + self._ligne_sante(fiche["formation"]["id"]))
         definies = set() if definies is None else definies
         if ("non_selective" not in definies and sabotage() != "non_selective_sans_definition"
@@ -3000,7 +3003,8 @@ class Outils:
         if f is None or sabotage() == "ligne_sans_type":
             return intitule or ""
         texte, norme = intitule or "", f.get("intitule_norm") or ""
-        marques = []
+        from src.v2 import ecoles as ec
+        marques = [m for m in (ec.marque_delivre(self, fid),) if m]       # B571 : la délivrance en premier
         if f["type"] == "las" and not re.search(r"(las|l as|acces sante)", norme):
             marques.append("LAS : licence avec option accès santé")
         if f["type"] == "ecole_ingenieur" and "bachelor" in (f.get("type_libelle") or "").lower() \

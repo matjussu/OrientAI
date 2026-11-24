@@ -213,7 +213,7 @@ def test_gratuite_lue_dans_la_base(con):
 
 
 @avec_base
-@pytest.mark.parametrize("levier", ["ecole_porte_sans_annee", "ecole_code_dans_valeur"])
+@pytest.mark.parametrize("levier", ["ecole_porte_sans_annee", "ecole_code_dans_valeur", "ecole_delivre_ignore"])
 def test_leviers_v2_font_rougir_les_vecteurs(con, monkeypatch, levier):
     """Chaque mécanisme de la version 2 a son levier : sous lui, au moins un vecteur du contrat n'est plus rendu."""
     def ecarts() -> int:
@@ -243,3 +243,16 @@ def test_arrondi_par_an_a_la_demi_centaine_superieure(con):
     """Contre-relecture E1 N3 : 28 900 € sur 2 ans font 14 450, arrondi à 14 500 (et non 14 400, arrondi au pair)."""
     assert _ecole(con, "univ:e622e70ead2")["prix"]["par_an_eur"] == 14500
 
+
+
+@avec_base
+def test_delivre_par_v3_chaque_phrase_de_la_base_suit_le_gabarit(con):
+    """B571 (contrat version 3, ordre 2026-11-24-0720) : chaque `ecole_delivre_par` de la base se lit (aucune phrase
+    perdue en silence), et compte attendu : 8 fiches sur 6c6761484548 (une preuve sur zéro fiche ne prouve rien)."""
+    from src.v2 import rendu_v3b as R
+    phrases = con.execute("SELECT id, valeur_texte FROM valeur WHERE champ = 'ecole_delivre_par'").fetchall()
+    assert len(phrases) == 8
+    assert [i for i, t in phrases if R.delivreur(t) is None] == []
+    for i, _ in phrases:
+        b = _ecole(con, i)
+        assert b["delivre_par"] and b["titre"]["libelle"].lower().endswith(f"diplôme de {b['delivre_par']['nom']}".lower()), i

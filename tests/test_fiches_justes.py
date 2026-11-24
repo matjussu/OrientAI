@@ -138,3 +138,45 @@ def test_q07_tremplin_suivi_d_une_virgule(monkeypatch):
 def test_pas_de_jointure_sur_un_bout_de_mot():
     assert E.concours_nommes(outils(), "les abces du tremplinage") == []
     assert E.concours_nommes(outils(), "c'est quoi la BCE ?") == ["concours:bce"]
+
+
+# ─────────────────────────── B571 : diplôme délivré par une autre école ───────────────────────────
+# Phrases recopiées de la base servie 6c6761484548 (valeurs `ecole_delivre_par`, relevé du 24/11).
+HEC = ("Le diplôme est délivré par l'École polytechnique ; la formation a lieu à École des Hautes Études Commerciales de "
+       "Paris.")
+BESIGN = ("Le diplôme est délivré par L'École de design Nantes Atlantique ; la formation a lieu à Besign - The Sustainable "
+          "Design School.")
+
+
+def test_delivreur_lit_le_gabarit_et_met_l_article_en_minuscule():
+    from src.v2 import rendu_v3b as R
+    assert R.delivreur(HEC) == ("l'École polytechnique", "École des Hautes Études Commerciales de Paris")
+    assert R.delivreur(BESIGN)[0] == "l'École de design Nantes Atlantique"
+    assert R.delivreur(None) is None and R.delivreur("Le diplôme est délivré par X.") is None
+
+
+def test_bloc_du_site_titre_et_delivre_par(monkeypatch):
+    from src.api import fiche_ecole as F
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
+    d = F.delivre_par(HEC, "École des Hautes Études Commerciales de Paris")
+    assert d == {"nom": "l'École polytechnique", "lieu": "École des Hautes Études Commerciales de Paris"}
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", "ecole_delivre_ignore")
+    assert F.delivre_par(HEC, "École des Hautes Études Commerciales de Paris") is None
+
+
+def _o_hec():
+    return SimpleNamespace(ecole_val={"univ:ebb1200083c": {"ecole_delivre_par": (None, HEC)}, "univ:autre": {}},
+                           par_id={"univ:ebb1200083c": {"intitule": "École des Hautes Études Commerciales de Paris : Master "
+                                                        "of Science and Technology, entrée après un bac+3",
+                                                        "etablissement": "École des Hautes Études Commerciales de Paris",
+                                                        "commune": "Jouy-en-Josas"}})
+
+
+def test_marque_delivre_dans_les_listes_de_claire(monkeypatch):
+    o = _o_hec()
+    assert E.marque_delivre(o, "univ:ebb1200083c") == "diplôme délivré par l'École polytechnique"
+    assert E.marque_delivre(o, "univ:autre") is None
+    assert "(diplôme délivré par l'École polytechnique) | École des Hautes" in E._ligne(o, "univ:ebb1200083c")
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "delivre_hors_titre")
+    assert E.marque_delivre(o, "univ:ebb1200083c") is None
+    assert "délivré" not in E._ligne(o, "univ:ebb1200083c")

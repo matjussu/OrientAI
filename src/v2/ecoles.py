@@ -19,7 +19,8 @@ Règles (CONCEPTION-couche-1.md ; C3-fonctions-touchees.md) :
 - concours : un nom de banque dans `trouver_formation` ou `chercher_connaissance` rend sa fiche (`concours:<clé>`).
 Leviers (règle 9), `ORIENTIA_SABOTAGE_V2` : `jointure_ecole_eteinte`, `bloc_melange`, `bloc_sans_grade`,
 `bloc_master_porte`, `mot_reconnue`, `echeance_affichee`, `concours_ignores`, `devenir_non_declare` ;
-fiches justes (ordre 2026-11-24-0720) : `concours_ponctuation`, `concours_sans_valeurs`, `concours_sans_portee`.
+fiches justes (ordre 2026-11-24-0720) : `concours_ponctuation`, `concours_sans_valeurs`, `concours_sans_portee`,
+`delivre_hors_titre`.
 """
 from __future__ import annotations
 
@@ -61,7 +62,7 @@ def charger(o, con) -> None:
     o.ecole_val = {}
     for fid, champ, num, txt in con.execute(
             "SELECT id, champ, valeur_num, valeur_texte FROM valeur WHERE champ IN ('ecole_cle', 'ecole_rncp_type', "
-            "'ecole_prix', 'ecole_prix_total', 'ecole_porte', 'ecole_places_2026', 'ecole_entree')"):
+            "'ecole_prix', 'ecole_prix_total', 'ecole_porte', 'ecole_places_2026', 'ecole_entree', 'ecole_delivre_par')"):
         o.ecole_val.setdefault(fid, {})[champ] = (num, txt)
     # R2 dans les listes et les comparaisons (19/11, F-13 du dossier de contre-relecture 2) : mêmes fiches que
     # lignes_ecole (espace psup_app, gratuit pour l'apprenti ou en apprentissage, valeur 1 disponible).
@@ -203,9 +204,20 @@ def _mots_couvrent(f: dict, ts) -> bool:
     return all(any(all(any(m.startswith(x) for m in mots) for x in alt) for alt in terme) for terme in ts)
 
 
+def marque_delivre(o, fid: str) -> str | None:
+    """B571 (ordre 2026-11-24-0720) : « diplôme délivré par X » pour une fiche qui prépare le diplôme d'une autre école.
+    Contre-relecture du 19/11, S-32 : titre « École des Hautes Études Commerciales de Paris : Master of Science and
+    Technology », la délivrance par l'École polytechnique dite seulement plus bas dans `lire_fiche`, et nulle part dans
+    une liste. 8 fiches sur la base servie (mesure du 24/11). Levier `delivre_hors_titre` : la marque d'avant (aucune)."""
+    from src.v2 import rendu_v3b as R
+    d = R.delivreur((getattr(o, "ecole_val", {}).get(fid, {}).get("ecole_delivre_par") or (None, None))[1])
+    return None if d is None or _sab() == "delivre_hors_titre" else f"diplôme délivré par {d[0]}"
+
+
 def _ligne(o, fid: str) -> str:
     f = o.par_id[fid]
-    return (f"- [{fid}] {f['intitule']} | {f['etablissement']} | {f.get('commune') or ''} | "
+    m = marque_delivre(o, fid)
+    return (f"- [{fid}] {f['intitule']}{f' ({m})' if m else ''} | {f['etablissement']} | {f.get('commune') or ''} | "
             f"{prix_court(o.ecole_val.get(fid, {}), fid in getattr(o, 'ecole_gratuit', set()))}")
 
 

@@ -43,10 +43,15 @@ VECTEURS = {
     "univ:e264d66baf4": "ISC, deux portes de même nombre à l'entrée : jamais additionnées (C1 v3)",
     "psup:50683": "European track : précision du parcours (C3 v3)",
     "psup:26443": "ESRA, 28 diplômés et 47 % non détaillés : la part et l'effectif dans la tuile (B2, arbitrage du 21/11 au soir)",
+    "univ:ebb1200083c": "HEC, diplôme délivré par l'École polytechnique : titre et lieu de la formation (B571, version 3)",
+    "psup:43298": "UTC, fiche Parcoursup, diplôme délivré par EDHEC Business School (B571)",
+    "univ:e3bd9db5c24": "Besign, diplôme de « L'École de design Nantes Atlantique » : article en minuscule (B571)",
 }
 TYPES = [("Bachelor", r"\bbachelor\b"), ("BBA", r"\bbba\b"), ("Programme grande école", r"programme grande [ée]cole"),
          ("MSc", r"\bmsc\b"), ("MBA", r"\bmba\b"), ("Master", r"\bmaster\b"), ("Diplôme d'ingénieur", r"ing[ée]nieur")]
 REPLI = "Diplôme d'école visé par l'État"
+# B571 (version 3) : délivrance par une autre école, lue dans la table RELUE (verdict `autre_ecole`), jamais dans la base.
+TIERS = Path("data/reference/v3b_tiers.csv")
 SEUIL_AUTRE = 50       # au-delà, le devenir n'est pas mis en avant (B578, B632) : décision de Matteo 15892 (21/11)
 SEUIL_AUTRE_DIT = 10   # dès cette part, la tuile dit la part non détaillée (B2, proposition mesurée : 165 sur 166)
 SEUIL_PETIT = 50       # sous ce nombre de diplômés, l'effectif est écrit dans la tuile (B577)
@@ -87,7 +92,18 @@ def prix(con, id_: str, a: dict) -> dict:
     return out
 
 
-def bloc(con, f: dict, act: dict) -> dict:
+def article_minuscule(nom: str) -> str:
+    """« L'École de design » devient « l'École de design » au milieu d'une phrase (CONTRACT.md, section 2, version 3)."""
+    return re.sub(r"^(L'|Le |La |Les )", lambda m: m.group(1).lower(), nom.strip())
+
+
+def tiers_autre_ecole() -> dict[str, str]:
+    import csv
+    with TIERS.open(encoding="utf-8") as fh:
+        return {r["cle"]: r["delivre_par"] for r in csv.DictReader(fh, delimiter=";") if r["verdict"] == "autre_ecole"}
+
+
+def bloc(con, f: dict, act: dict, tiers: dict[str, str] | None = None) -> dict:
     v = {c: (n, t) for c, n, t in con.execute(
         "SELECT champ, valeur_num, valeur_texte FROM valeur WHERE id = ? AND champ LIKE 'ecole%'", (f["id"],))}
     a = act[v["ecole_cle"][1]]
@@ -120,14 +136,18 @@ def bloc(con, f: dict, act: dict) -> dict:
                    "promotion": ", ".join(d.get("promo") or []),
                    "salaire_median_net_eur": int(sal["valeur"]) if sal else None,
                    "salaire_promotion": sal["promo"] if sal else None}
-    return {"version": "2",
-            "titre": {"type": typ, "type_source": src, "libelle": f"{typ or REPLI}, {f['etablissement']}",
+    nom_d = (tiers or {}).get(v["ecole_cle"][1])
+    delivre = {"nom": article_minuscule(nom_d), "lieu": f["etablissement"]} if nom_d else None
+    libelle = (f"{typ}, diplôme de {delivre['nom']}" if typ else f"Diplôme de {delivre['nom']}") if delivre else \
+        f"{typ or REPLI}, {f['etablissement']}"
+    return {"version": "3",
+            "titre": {"type": typ, "type_source": src, "libelle": libelle,
                       "intitule": intitule[:1].upper() + intitule[1:], "precision": precision},
             "reconnaissance": {"vise": "visé" in t or "conférant" in t, "grade": gr, "rncp": v["ecole_rncp"][1],
                                "rncp_fin": v["ecole_rncp_fin"][1]},
             "niveau": {"entree_bac_plus": a["entree_bac_plus"], "sortie_bac_plus": a["sortie_bac_plus"], "duree_ans": a["duree_ans"]},
             "valeur": valeur, "valeur_reference": m.group(1) if m else None, "prix": prix(con, f["id"], a),
-            "places": places, "devenir": devenir}
+            "places": places, "devenir": devenir, "delivre_par": delivre}
 
 
 def nb(v: int) -> str:
@@ -215,7 +235,8 @@ def affichage(f: dict, b: dict) -> dict:
     etiquette = f"Grade de {r['grade']}" if r["grade"] else (
         ("Visé, sans valeur de master" if n["sortie_bac_plus"] >= 5 else "Visé, sans valeur de licence") if r["vise"] else None)
     sous = ", ".join(x for x in (b["titre"]["precision"], b["titre"]["intitule"]) if x)
-    return {"titre": b["titre"]["libelle"], "sous_titre": sous, "etiquette": etiquette, "bandeau": t}
+    lieu = f"Lieu de la formation : {b['delivre_par']['lieu']}" if b.get("delivre_par") else None
+    return {"titre": b["titre"]["libelle"], "sous_titre": sous, "lieu": lieu, "etiquette": etiquette, "bandeau": t}
 
 
 def main() -> None:
@@ -226,7 +247,9 @@ def main() -> None:
     fs = {}
     for i in range(0, len(ec), 50):
         fs.update({f["id"]: f for f in fiches.lire(con, ec[i:i + 50])["fiches"]})
-    blocs = {i: bloc(con, f, act) for i, f in fs.items()}
+    tiers = tiers_autre_ecole()
+    blocs = {i: bloc(con, f, act, tiers) for i, f in fs.items()}
+    print("délivré par une autre école :", sum(1 for b in blocs.values() if b["delivre_par"]))
     aff = {i: affichage(fs[i], b) for i, b in blocs.items()}
     print("titre, type retenu :", collections.Counter(b["titre"]["type"] or "repli" for b in blocs.values()).most_common())
     print("prix :", collections.Counter(b["prix"]["statut"] for b in blocs.values()).most_common())
@@ -239,7 +262,7 @@ def main() -> None:
                                            else "pourcentage" for i in aff).most_common())
     if len(sys.argv) > 2:
         out = {"_origine": {"base_sha_fichier": hashlib.sha256(base.read_bytes()).hexdigest()[:12],
-                            "ecrit_par": "docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py (version 3)"},
+                            "ecrit_par": "docs/catalogue/v3b/fiche_ecole_b/extraire_vecteurs.py (version 4)"},
                "seuils": {"autre_pct": SEUIL_AUTRE, "autre_dit_pct": SEUIL_AUTRE_DIT, "petit_effectif": SEUIL_PETIT},
                "vecteurs": [{"id": i, "pourquoi": why, "ecole": blocs[i], "places_parcoursup": fs[i]["rubriques"].get("places"),
                              "etablissement": fs[i]["etablissement"], "affichage": aff[i]} for i, why in VECTEURS.items()]}
