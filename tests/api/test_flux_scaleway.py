@@ -319,3 +319,32 @@ def test_fabrique_pose_le_transport_sous_scaleway(monkeypatch):
                                                         "anomalie": None})()
     assert isinstance(client.flux, TransportFlux)
     assert client.scaleway._client.sdk_configuration.client._transport is client.flux
+
+
+# ─────────── Inversion (ordre 2026-11-24-0720) : Scaleway en SECOURS, muet, sur un vrai serveur local ───────────
+
+@pytest.mark.parametrize("levier", [None, "silence_ignoree"])
+def test_inv_secours_scaleway_muet_echoue_vite_et_journalise(serveur, monkeypatch, levier):
+    """Mistral principal refuse (503), Scaleway en secours ne rend aucun octet : le silence est vu sous le SDK de
+    Scaleway aussi quand il est le secours, l'appel échoue vite (le pipeline décide ensuite), et le journal porte les
+    deux échecs. Levier `silence_ignoree` : le secours attend l'échéance (défaut du 27/10, dans l'autre sens)."""
+    from tests.api.test_cerveau import http
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_CERVEAU", levier)
+    flux = TransportFlux(silence_s=0.5)
+    scw = Mistral(api_key="cle-factice", server_url=serveur(silencieux), timeout_ms=2_000,
+                  client=httpx.Client(transport=flux))
+    mis = SdkFaux(http(503))
+    c = cerveau.ClientCerveau(mis, scw, flux=flux, principal="mistral")
+    t0 = time.monotonic()
+    with pytest.raises(httpx.TimeoutException if levier else FournisseurMuet) as e:
+        c.chat.complete(model="zai-glm-5-3", messages=MESSAGES, timeout_ms=2_000)
+    ecoule = time.monotonic() - t0
+    principal, secours = c.releve.fournisseurs
+    assert principal == {"fournisseur": "mistral", "secondes": principal["secondes"], "echec": "HTTP 503"}
+    assert secours["fournisseur"] == "scaleway" and secours["secours"] is True
+    assert e.value.__cause__.status_code == 503           # l'erreur de Mistral reste attachée
+    if levier is None:
+        assert ecoule < 1.5 and secours["echec"] == "FournisseurMuet" and secours["premier_octet_s"] is None
+    else:
+        assert ecoule >= 1.5 and secours["echec"] != "FournisseurMuet"
