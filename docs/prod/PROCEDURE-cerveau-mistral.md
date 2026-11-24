@@ -114,9 +114,10 @@ réel par tour** en plus : `cout_facture_usd` et `appels[].cache` des lignes de 
 - Journal : `cerveau` redevient une liste (Mistral principal, secours Scaleway), comme sous Scaleway.
 - Coût : le budget du jour (`src/api/budget.py`) et les avis comptent `cout_facture`, cache remisé : environ 2,5 fois
   plus de tours pour les mêmes 30 USD.
-- Un Mistral principal muet n'est pas détecté : il attend l'échéance de 210 s (B685). **Après B685** : muet 15 s ou sous
-  1 548 caractères sur 20 s, il bascule chez Scaleway, et le reste du tour y va directement (bascule collante) ; le
-  journal porte `premier_octet_s`, `silence_max_s` et `fenetre_min_car` pour chaque appel à Mistral.
+- Un Mistral principal muet n'est pas détecté : il attend l'échéance de 210 s (B685). **Après B685** : muet 15 s, sous
+  1 548 caractères sur 20 s de temps actif ou sous 2 322 sur 60 s réelles, il bascule chez Scaleway, et le reste du tour y va directement (bascule collante) ; le
+  journal porte `premier_octet_s`, `silence_max_s`, `fenetre_min_car` et `fenetre_reelle_min_car` pour chaque appel à
+  Mistral. Chez Scaleway aussi, un morceau de flux illisible fait maintenant basculer (au lieu d'une erreur du tour).
 - Un refus de Mistral (401, 402, 403) sur un appel au cerveau s'inscrit au registre des refus réels
   (`comptage.REFUS`) : le bloc `mistral_cle` de `/health` passe au rouge, et le canary avec, même quand Scaleway a servi
   le tour en secours. Voulu : c'est le compte Mistral qui est en cause, et le filtre comme l'embedding en dépendent (B700).

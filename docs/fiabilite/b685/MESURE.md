@@ -71,10 +71,13 @@ donnait 26 dont 18 à 60 s et 14 dont 7 à 90 s, comptés avant dédoublonnage ;
    148 caractères par seconde), une pause de P secondes faisait basculer dès que 148 x (20 - P) < 1 548, soit P > 9,5 s
    (simulation du relecteur : 25 s de raisonnement puis 12 s de pause, 1 264 caractères sur 20 s, bascule à tort).
    Avec 2 s : il reste au moins 148 x 18 = 2 664 caractères après une pause de durée quelconque, et il faudrait cinq
-   trous de plus de 2 s dans 20 s actives pour basculer. Un flux lent reste vu : son débit en temps actif n'est jamais
-   inférieur à son débit réel ; un trou plus long que 2 s le relève (n caractères comptés sur 2 s), et un flux à 8,7
-   jetons par seconde reste sous le seuil tant que ses paquets font moins de 155 caractères (environ 40 jetons). Paquets
-   mesurés à la sonde : 3,3 et 3,5 jetons en moyenne, un paquet toutes les 0,4 s à 8,7 jetons par seconde.
+   trous de plus de 2 s dans 20 s actives pour basculer. Ce que le temps actif laisse passer (contre-relecture du
+   24/11, mesurée par le relecteur) : un trou de 2 à 15 s ne compte que pour 2 s, donc 11 paquets tiennent dans une
+   fenêtre de 20 s actives (ses deux bornes comprises), et des rafales d'au moins 141 caractères (environ 36 jetons)
+   espacées de moins de 15 s y échappent quel que soit leur débit réel : 154 caractères toutes les 5 s (8 jetons par
+   seconde) ne basculaient jamais sur 200 s. La taille des paquets d'un appel LENT n'est pas mesurée (la sonde, 3,3 à
+   3,5 jetons par paquet, vient d'appels rapides) : la brèche se ferme par le point 10, pas par une hypothèse sur les
+   paquets. Le premier envoi de ce point annonçait 155 caractères ; le bon compte est 141 (borne de fenêtre comprise).
 7. **Après la raison de fin, plus aucun contrôle** (point 2) : le dernier morceau peut arriver après une pause, et
    l'usage de Scaleway arrive dans un morceau à part ; une réponse finie n'est jamais jetée ni payée deux fois.
 8. **Un secours qui échoue rend le tour au principal** (point 3) : sous collant, Mistral lent une fois puis Scaleway en
@@ -88,7 +91,17 @@ donnait 26 dont 18 à 60 s et 14 dont 7 à 90 s, comptés avant dédoublonnage ;
    tour sans bascule. Choix : basculer plutôt qu'ignorer un morceau illisible, parce qu'un morceau ignoré peut porter un
    bout de réponse ou d'appel d'outil, et que le rassemblement rendrait alors une réponse fausse sans erreur.
 
-Témoins des corrections : `tests/api/test_flux_mistral.py`, tests `r1` à `r4`, leviers `pause_comptee`,
+10. **Plancher en temps réel** (contre-relecture du 24/11) : à partir de 60 s après le premier octet, moins de 2 322
+   caractères (10 jetons par seconde x 60 s x 3,87) sur les 60 dernières secondes RÉELLES lève aussi `FournisseurLent`,
+   quelle que soit la forme des paquets. Ce qui ne le franchit pas : une pause de 15 s (au-delà, le silence coupe) au
+   débit normal le plus bas laisse 148 x 45 = 6 660 caractères ; il faudrait plus de 44 s de trous dans 60 s. Sur les 20
+   appels de 60 s ou plus de la mesure (sans flux, dédoublonnés), seuls 4 sont sous 10 jetons par seconde en moyenne :
+   les lents du 16/11 (Q09, 4,2) et du 24/11 (FJ-05 4,2, FJ-03 5,6, FJ-01 6,2) ; le suivant est à 13,2 (FJ-04, même banc
+   lent) ; toutes les réflexions normales sont au-dessus de 40. Levier `plancher_reel_ignore`. Tests : rafales de 160
+   caractères toutes les 5 s et toutes les 14 s, coupées vers 60 s ; réflexion normale à 38,2 jetons par seconde avec une
+   pause de 14 s toutes les 20 s, non coupée.
+
+Témoins des corrections : `tests/api/test_flux_mistral.py`, tests `r1` à `r4`, `c1`, leviers `pause_comptee`,
 `controle_apres_fin`, `collant_garde_apres_echec`. Joués aussi sur la version fautive 19e56027 (copie jetable par
 `git archive`, nouveaux tests seuls) : 12 rouges sur 18 ; les 6 verts sont les variantes à levier (inconnu de l'ancien
 code, qui garde donc l'ancien comportement), la connexion fermée et la fabrique sans secours, deux garanties qui
@@ -139,6 +152,9 @@ compté dans les 0,005 USD.
 - **La forme de la lenteur du 24/11** : sans flux, on ne sait pas si ces appels étaient muets puis rapides, ou lents
   d'un bout à l'autre. Les deux sont couverts (silence, débit) ; une lenteur par à-coups (trous de moins de 15 s,
   paquets de plus de 40 jetons) ne l'est pas.
+- **Un flux entre 10 et 20 jetons par seconde en rafales** de plus de 141 caractères espacées de 2 à 15 s échappe aux
+  deux contrôles de débit : il n'est ni sous le plancher réel, ni vu par le temps actif. Non observé ; un tel flux rend
+  une réponse de 1 500 jetons en 75 à 150 s.
 - **Un flux de battements seuls** chez Scaleway (aucun contenu, des lignes `data:` vides) attend l'échéance : le silence
   se remet à zéro et Scaleway n'a pas de débit minimal (B708). Non observé.
 - **La latence en flux contre sans flux chez Mistral** en prod : les témoins après déploiement la relèvent.

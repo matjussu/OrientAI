@@ -12,8 +12,11 @@ conception : `MESURE.md` (ce dossier).
   `src/api/v2.py` (transport posé sous le SDK de Mistral). `src_v2_sha` inchangé, **6a1d911a1be7** ; aucune base, aucune
   variable, aucun prompt, rien côté site.
 - Effet en prod, sous `ORIENTIA_CERVEAU=mistral` et `ORIENTIA_CERVEAU_SECOURS=scaleway` (les variables du 24/11) :
-  chaque appel au cerveau chez Mistral passe en flux ; muet 15 s ou sous 1 548 caractères sur 20 s, il bascule chez
-  Scaleway, et le reste du tour y va directement.
+  chaque appel au cerveau chez Mistral passe en flux ; muet 15 s, sous 1 548 caractères sur 20 s de temps actif ou sous
+  2 322 sur 60 s réelles, il bascule chez Scaleway, et le reste du tour y va directement.
+- **Changement observable chez Scaleway aussi** (relecture du 24/11, point 4) : un morceau de flux illisible (JSON
+  invalide, valeur qui n'est pas un objet) fait maintenant basculer chez Mistral, au lieu de couper le tour par une
+  erreur ; une ligne `data:` vide est ignorée. Après la raison de fin, plus aucun contrôle ne juge la réponse.
 
 ## 1. Avant (lecture seule et gratuit, sauf l'éclaireur)
 
@@ -41,7 +44,7 @@ conception : `MESURE.md` (ce dossier).
 ## 3. Témoins après déploiement
 
 1. `/health` : `cerveau.actif` mistral, `silence_s` 15, `debit` = `{"jetons_s": 20.0, "fenetre_s": 20.0,
-   "caracteres_min": 1548}`, `secours` scaleway avec `silence_s` 15, `anomalie` et `sabotage` nuls ; `src_v2_sha`
+   "caracteres_min": 1548, "reel": {"jetons_s": 10.0, "fenetre_s": 60.0, "caracteres_min": 2322}}`, `secours` scaleway avec `silence_s` 15, `anomalie` et `sabotage` nuls ; `src_v2_sha`
    6a1d911a1be7.
 2. Canary local (`scripts/prod/canary_health.py`) : vert.
 3. Un tour réel (plafond 0,10 USD, sur go de Jarvis) : ligne de journal (`railway logs $P --json -n 200`), `appels[]`
