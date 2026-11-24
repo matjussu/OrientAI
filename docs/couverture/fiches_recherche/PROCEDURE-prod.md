@@ -28,7 +28,7 @@ identique à l'octet (`test_catalogue_inchange_a_l_octet`) ; sortie de `chercher
 
 ## 2. Moteur
 
-1. `gh pr ready <n>` puis `gh pr merge <n> --merge --match-head-commit <sha COMPLET de la tête>`. Si le garde-fou refuse :
+1. `gh pr ready 355` puis `gh pr merge 355 --merge --match-head-commit <sha COMPLET de la tête>`. Si le garde-fou refuse :
    `order-blocked`, pas de contournement.
 2. `railway deployment list $P --json` : SKIPPED attendu (constaté du 12/11 au 24/11) ; sinon attendre SUCCESS et passer
    au 4.
@@ -55,7 +55,7 @@ revert (témoin avant envoi : `sha_src_v2` = 6a1d911a1be7). Témoins : SUCCESS ;
 
 ## 5. La phrase de Matteo
 
-« J'autorise Claudette 1 à mettre en prod B589 (part réservée) : passer la PR <n> en prête et la fusionner à sa tête
+« J'autorise Claudette 1 à mettre en prod B589 (part réservée) : passer la PR #355 en prête et la fusionner à sa tête
 vérifiée, déployer le commit de la fusion avec la commande railway up de la procédure si Railway saute le déploiement,
 et jouer les témoins jusqu'à 0,10 USD. »
 
