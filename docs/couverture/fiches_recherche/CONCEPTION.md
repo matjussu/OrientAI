@@ -113,3 +113,10 @@ Sonde lexicale : `proto_lex.py` (scratchpad de la session ; à recopier dans `do
 sa sortie au moment de la construction). Fréquences relevées le 24/11 sur 387 fiches : bachelor 96, licenc 0, concour
 8, admission 123, ecole 385, commerc 318, bac 384, bts 0, design 14, diplom 164, eco 385 (le préfixe « eco » prend
 « école »), gestion 38, prive 10, communic 6, architect 2, graphism 0, journalism 1.
+
+## 6. Décisions pour Matteo (relayées par Jarvis)
+
+| N° | Décision | Ce qu'il faut savoir pour trancher |
+|---|---|---|
+| B722 | Donner un rang à la liste nationale de `chercher_formations` ? | Aujourd'hui, la liste est rangée par identifiant (`base_c/outils.py`, `ORDER BY f.id`) : les 10 premières d'une recherche ne sont pas les plus pertinentes, ce sont les plus petits numéros. Q08 du banc du 24/11 : Strate était dans les 430 résultats, pas dans les 10 listés. Ce lot l'atténue sans toucher la liste (part réservée aux fiches d'école). Tout rang change la liste nationale, donc touche D4 (« la liste nationale n'est jamais changée », Matteo 15706) : c'est à Matteo de dire si D4 se lit « jamais mêlée » ou « jamais réordonnée », avant toute conception. |
+| B723 | Passer la recherche des fiches en sémantique ? | La jointure lexicale de ce lot ne connaît pas les paraphrases (« graphisme » : 0 fiche) et confond un mot du nom (« études » rend HEC). Le sémantique coûte peu à construire (environ 0,002 USD, estimé), mais il demande d'abord un jeu de questions étiquetées pour régler son seuil honnêtement. |
