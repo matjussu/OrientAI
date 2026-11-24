@@ -11,9 +11,10 @@ from src.api import cerveau
 
 ATT = json.loads(ATTENDU.read_text(encoding="utf-8"))
 # /health sain après le lot 3 : forme rendue par src/api/server.py (champs du v1 à null) ; bloc `cerveau` depuis l'ordre
-# 2026-10-20-1015 (cerveau servi par Mistral, le défaut).
+# 2026-10-20-1015 ; depuis l'inversion (ordre 2026-11-24-0720), le fichier exige un secours : Mistral, secours Scaleway.
 SAIN = {"ok": True, "version": "v2e5", "pipeline_loaded": False, "index_size": None, "provenance": None,
-        "v2": {**ATT["v2"], "cerveau": cerveau.sante({"demande": "mistral", "actif": "mistral", "anomalie": None}),
+        "v2": {**ATT["v2"], "cerveau": cerveau.sante({"demande": "mistral", "actif": "mistral", "secours": "scaleway",
+                                                      "anomalie": None}),
                # Ordre 2026-11-02-1515 : le fichier porte `verificateurs_permis`, le bloc est exigé.
                "verificateur": {"mode": "actif", "demande": "actif", "anomalie": None},
                # Ordre 2026-11-02-1710 : de même `echeances_permises`.

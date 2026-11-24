@@ -6,7 +6,8 @@ répond pas 200 ; `ok` est faux ; le fichier d'empreintes (`docs/prod/empreintes
 diffère du fichier ; le contrôle de la clé Mistral, actif, dit la clé refusée ; le bloc `signalements_ecriture` dit
 l'écriture impossible, ou manque alors que le fichier d'empreintes l'exige (`exige_signalements_ecriture`, à lever une
 fois le moteur qui le sert déployé : avant, la prod ne l'a pas) ; le fichier d'empreintes porte `cerveaux_permis` et le
-bloc `v2.cerveau` manque, sert un fournisseur hors de la liste, sert Scaleway sans secours, dit une anomalie (variable
+bloc `v2.cerveau` manque, sert un fournisseur hors de la liste, sert Scaleway sans secours (ou n'importe quel
+fournisseur sans secours si le fichier porte `exige_secours`, ordre 2026-11-24-0720), dit une anomalie (variable
 inconnue, clé Scaleway absente) ou un levier de sabotage posé (ordre 2026-10-20-1015) ; le fichier porte
 `verificateurs_permis` et le bloc `v2.verificateur` manque, sert un mode hors de la liste ou dit une anomalie (variable
 `ORIENTIA_VERIFICATEUR` inconnue, ordre 2026-11-02-1515) ; le fichier porte `echeances_permises` et le bloc `v2.limite_tour`
@@ -51,7 +52,7 @@ def ecarts(sante: dict, attendu: dict) -> list[str]:
     for k, v in v2.items():
         if servi.get(k) != v:
             e.append(f"v2.{k} = {servi.get(k)} au lieu de {v}")
-    e += ecarts_cerveau(servi.get("cerveau"), attendu.get("cerveaux_permis"))
+    e += ecarts_cerveau(servi.get("cerveau"), attendu.get("cerveaux_permis"), bool(attendu.get("exige_secours")))
     e += ecarts_verificateur(servi.get("verificateur"), attendu.get("verificateurs_permis"))
     e += ecarts_limite(servi.get("limite_tour"), attendu.get("echeances_permises"))
     e += ecarts_comptes(sante)
@@ -79,18 +80,25 @@ def ecarts_comptes(sante: dict) -> list[str]:
     return e
 
 
-def ecarts_cerveau(cerveau, permis: list | None) -> list[str]:
+def ecarts_cerveau(cerveau, permis: list | None, exige_secours: bool = False) -> list[str]:
     """Le fournisseur du cerveau change par une variable (`ORIENTIA_CERVEAU`) : le canary accepte chacun des fournisseurs
-    permis, mais jamais un choix dégradé ou un levier de test."""
+    permis, mais jamais un choix dégradé ou un levier de test. `exige_secours` (fichier d'empreintes, ordre
+    2026-11-24-0720) : rouge si le cerveau n'a pas de secours, quel que soit le fournisseur actif, ou si le secours est
+    l'actif lui-même ; sans lui, seul Scaleway sans secours rougit, comme avant."""
     if not permis:
         return []
     if not isinstance(cerveau, dict):
         return ["bloc v2.cerveau attendu, absent de /health"]
     e = []
-    if cerveau.get("actif") not in permis:
-        e.append(f"v2.cerveau.actif = {cerveau.get('actif')} hors de {permis}")
-    if cerveau.get("actif") == "scaleway" and not cerveau.get("secours"):
+    actif, secours = cerveau.get("actif"), cerveau.get("secours")
+    if actif not in permis:
+        e.append(f"v2.cerveau.actif = {actif} hors de {permis}")
+    if actif == "scaleway" and not secours:
         e.append("cerveau servi par Scaleway sans secours")
+    elif exige_secours and not secours:
+        e.append(f"cerveau servi par {actif} sans secours, alors que le fichier d'empreintes l'exige")
+    if isinstance(secours, dict) and secours.get("fournisseur") == actif:
+        e.append(f"secours du cerveau = fournisseur actif ({actif})")
     if cerveau.get("anomalie"):
         e.append(f"cerveau : {cerveau['anomalie']}")
     if cerveau.get("sabotage"):
