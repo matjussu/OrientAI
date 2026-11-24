@@ -67,6 +67,16 @@ Retour arrière du moteur (section 5) : revert de #195 le même jour.
   mistral : la retirer ou la poser à vide).
 - **Retour du code** : « Redeploy » de l'ancre notée en 2.3, après avoir remis `ORIENTIA_CERVEAU=scaleway`.
 
+## 5 bis. ÉTAT DES VARIABLES DEPUIS LE 24/11 À 12H44 : ELLES NE DISENT PAS CE QUI EST SERVI
+
+Après le 4e témoin (132,6 s, règle de 120 s alors en vigueur), le retour a été préparé SANS redéploiement :
+`ORIENTIA_CERVEAU=scaleway` et `ORIENTIA_CERVEAU_SECOURS=` (vide), toutes deux en `--skip-deploys`. Jarvis a ensuite
+suspendu le retour (seuil de 120 s sur un seul tour mal calibré : la prod Scaleway avait un p90 de 130,4 s) et posé la
+décision à Matteo. **Tant qu'elle n'est pas prise, le déploiement actif 68cdc6c8 sert Mistral, et les variables disent
+Scaleway : le prochain redéploiement, quel qu'il soit (une autre mise en prod, un Redeploy), basculerait le cerveau
+chez Scaleway sans qu'on le veuille.** Si Matteo garde Mistral : remettre `ORIENTIA_CERVEAU=mistral` et
+`ORIENTIA_CERVEAU_SECOURS=scaleway` en `--skip-deploys` AVANT tout redéploiement, et relire `railway variables`.
+
 ## 6. Surveillance de la première semaine (seuils acceptés par Jarvis le 24/11)
 
 Base : Mistral, 161 tours v2w de banc, médiane 29,4 s, p90 85,2 s, 3 échéances à 210 s (toutes au banc du train 1,

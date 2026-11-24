@@ -1,4 +1,4 @@
-# Inversion du cerveau en prod : Mistral principal, Scaleway en secours (24/11/2026)
+# Inversion du cerveau en prod (décision de Matteo en attente après le 4e témoin, voir la fin) : Mistral principal, Scaleway en secours (24/11/2026)
 
 Ordre 2026-11-24-0720 (avenant de Jarvis) ; phrase de Matteo dans la session de Claudette 2, 24/11 à 12h01 Paris ;
 procédure `docs/prod/PROCEDURE-cerveau-mistral.md`. Mise en prod depuis le terminal de Claudette 2.
@@ -25,6 +25,7 @@ procédure `docs/prod/PROCEDURE-cerveau-mistral.md`. Mise en prod depuis le term
 | bts_info (recherche) | **199,67 s** | 0,0199 | **ROUGE : secours de l'échéance** (« Je n'ai pas pu terminer ma réponse à temps ») | Mistral 171,03 s (entrée 9 300, cache 0, sortie 1 486, tool_calls) ; Mistral 36,77 s **ReadTimeout** |
 | licence_droit (recherche) | 71,21 s | 0,0487 | VERT | Mistral 5,85 s (cache 9 152) ; 21,89 s (cache 9 216) ; 45,44 s (sortie 710, cache 0, stop) |
 | sans_recherche | 6,60 s | 0,0305 | VERT | Mistral 0,92 s (cache 9 152) ; 4,86 s (sortie 629, stop) |
+| bts_info, 4e témoin lourd (oui de Matteo 15979, 12h41) | **132,64 s** | 0,1304 | VERT au script, **au-delà de 120 s** | Mistral 70,41 s (entrée 9 300, cache 0, sortie 13 466 dont 13 111 de raisonnement) ; 66,82 s (entrée 7 527, cache 0, sortie 10 730 dont 9 937 de raisonnement) |
 
 Lecture :
 - Tour 1 : environ 8,7 jetons par seconde au 1er appel, contre 183 pour GLM chez Mistral à l'analyse du 05/11.
@@ -39,3 +40,16 @@ Lecture :
 
 `ORIENTIA_CERVEAU=scaleway --skip-deploys`, retrait de `ORIENTIA_CERVEAU_SECOURS` (sous Scaleway, la valeur `scaleway`
 lève une anomalie), puis « Redeploy » de 68cdc6c8 par Matteo ; revert de #195 le même jour.
+
+## Après le 4e témoin (12h41 à 12h45)
+
+- 132,6 s : au-delà de la règle de 120 s alors posée. Mistral n'était **pas** lent (environ 190 jetons par seconde) : GLM a
+  raisonné 23 000 jetons, contre 1 380 au 1er appel du tour 1 pour la même question ; cache nul sur les deux appels.
+- Retour préparé sans redéploiement à 12h44 (`ORIENTIA_CERVEAU=scaleway`, `ORIENTIA_CERVEAU_SECOURS` vide), puis
+  **suspendu par Jarvis** : le seuil de 120 s sur un seul tour était mal calibré (p90 de la prod Scaleway : 130,4 s).
+  Décision posée à Matteo. **Les variables ne disent pas ce qui est servi** : procédure, section 5 bis.
+- Total des 4 témoins : 0,2294 USD (plafond 0,30). Réponses intégrales : `REPONSES.md` (moteur appelé en direct, rendu
+  du site non vu).
+- Cache : le 1er appel d'un tour n'a son cache que si le tour précédent date de quelques minutes (B683) ; prix réaliste
+  avec un trafic clairsemé, 0,074 USD par question. Défauts de fond relevés par Jarvis dans la réponse du tour 4 : B703
+  (source fidèle, « grade de licence » perdu) et B704 (l'outil oublie 35 BTS SIO publics sans coût).
