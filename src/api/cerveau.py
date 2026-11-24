@@ -53,8 +53,13 @@ MODELE_SCALEWAY = "glm-5.3"
 FOURNISSEURS = ("mistral", "scaleway")
 # 423 : « modèle bloqué », rendu par Scaleway le 20/10 au matin avant le déblocage du compte. 401 et 403 : une clé
 # refusée chez Scaleway ne doit pas priver l'élève de réponse quand Mistral peut la donner (ajout à la liste de l'ordre,
-# signalé à Jarvis au point d'étape).
-STATUTS_BASCULE = frozenset({401, 403, 423, 429})
+# signalé à Jarvis au point d'étape). 402, 404 et 410 : compte Scaleway impayé ou supprimé (ordre
+# 2026-11-24-0720, avenant de Jarvis du 24/11 au matin : facture d'octobre en échec de prélèvement, suppression des
+# ressources annoncée par Scaleway pour le 24/11). Le code qu'ils rendraient alors n'est pas établi : les trois couvrent
+# les réponses plausibles, sans appel réel pour le vérifier. Choix arbitré par Jarvis le 24/11 : un 404 venu de notre
+# côté (nom de modèle faux) bascule lui aussi chez Mistral sans erreur pour l'élève ; il reste visible dans le journal
+# du tour (`echec` = « HTTP 404 » dans `Releve.fournisseurs`), et l'élève a sa réponse au lieu d'une panne.
+STATUTS_BASCULE = frozenset({401, 402, 403, 404, 410, 423, 429})
 SABOTAGES = ("scaleway_en_panne", "bascule_absente", "depassement_rejoue", "modele_secours_non_controle",
              "appel_sans_cache", "appel_non_journalise", "silence_ignoree")
 

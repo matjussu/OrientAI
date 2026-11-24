@@ -1,7 +1,7 @@
 """Fournisseur du cerveau (ordre 2026-10-20-1015, `src/api/cerveau.py`) : Scaleway, Mistral en secours appel par appel.
 
 Garanties, chacune avec son levier (`ORIENTIA_SABOTAGE_CERVEAU`, règle 9) et un test qui rougit quand on le pose :
-- B1 : une erreur de Scaleway de la liste (5xx, 429, 423, 401, 403, réseau) rejoue l'appel chez Mistral, même demande
+- B1 : une erreur de Scaleway de la liste (5xx, 429, 423, 401, 402, 403, 404, 410, réseau) rejoue l'appel chez Mistral, même demande
   (levier `bascule_absente`) ;
 - B2 : un dépassement de temps n'est jamais rejoué (P1 du lot C) (levier `depassement_rejoue`) ;
 - B3 : le modèle rendu par Mistral en secours est contrôlé (levier `modele_secours_non_controle`) ;
@@ -122,6 +122,7 @@ def test_scaleway_sert_sans_toucher_mistral():
 
 
 @pytest.mark.parametrize("erreur", [http(500), http(502), http(503), http(429), http(423), http(401), http(403),
+                                    http(402), http(404), http(410),
                                     httpx.ConnectError("refus"), httpx.RemoteProtocolError("coupé"),
                                     errors.NoResponseError()])
 def test_b1_erreur_de_la_liste_bascule_chez_mistral(erreur):
@@ -145,8 +146,9 @@ def test_b1_falsification_bascule_absente(monkeypatch):
     assert mis.recus == []
 
 
-@pytest.mark.parametrize("statut", [400, 404, 422])
+@pytest.mark.parametrize("statut", [400, 422])
 def test_erreur_de_demande_ne_bascule_pas(statut):
+    """404 a quitté cette liste le 24/11 (compte Scaleway supprimé, arbitrage de Jarvis, `cerveau.STATUTS_BASCULE`)."""
     scw, mis = SdkFaux(http(statut)), SdkFaux(reponse(MODELE))
     with pytest.raises(errors.SDKError):
         client(scw, mis).chat.complete(**DEMANDE)
