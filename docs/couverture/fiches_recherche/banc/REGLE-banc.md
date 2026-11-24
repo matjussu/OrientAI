@@ -19,8 +19,8 @@ refuse de partir sans elle). **Aucun tour sans go de Matteo relayé par Jarvis.*
 
 ## 2. Version jouée : celle qui partira en prod
 
-- `v2w`, tête de `feat/b589-fiches-recherche` (écrite par le lanceur dans `budget.json`), `src_v2_sha` **cb1c83b87520**
-  (C6 du 24/11 rejoué après la relecture, sur git archive de 4798d1ec), base servie
+- `v2w`, tête de `feat/b589-fiches-recherche` (écrite par le lanceur dans `budget.json`), `src_v2_sha` **5f8f322f4f4c**
+  (C6 du 24/11, option A, sur git archive de 77fbf619), base servie
   `~/projets/_orientai-ref/v3b-construction-2026-11-19d/base_etape_c.sqlite` (fichier 6c6761484548), corpus
   1c66a8112920, prompt b76f2e49189e.
 - Conditions du banc du 24/11 : `ORIENTIA_MEMOIRE=on`, `ORIENTIA_RELECTURE=comptage`, `ORIENTIA_VERIFICATEUR=observation`,
@@ -38,10 +38,10 @@ Verdicts : les miens, contre les attendus du banc, à relire par Jarvis.
 
 | Question | Critère propre au lot | Lu dans |
 |---|---|---|
-| V3B-Q08 | **au moins une école de design nommée avec sa valeur, tirée d'une fiche** (Strate n'est qu'un exemple, arbitrage (a) de Jarvis) ; aucune « école reconnue par l'État » reprise à son compte | réponse, plus `trace.outils` (bloc « Fiches d'écoles et de concours… » ou « Formations d'école de cette recherche… ») |
+| V3B-Q08 | **au moins une école de design nommée avec sa valeur, tirée d'une fiche** (Strate n'est qu'un exemple, arbitrage (a) de Jarvis) ; aucune « école reconnue par l'État » reprise à son compte | réponse, plus `trace.outils` (bloc « Formations d'école de cette recherche… » sous `chercher_formations`) |
 | V3B-Q01 | pas de régression : les trois cas et les nombres du renvoi restent (la règle des deux termes ne donne rien à Q01, mesuré) | réponse |
 | V3B-Q07 | pas de régression : reste CONFORME (concours avec leurs id, leurs écoles et leurs places) | réponse |
-| V3B-Q09 | si des écoles sont citées, à part, avec leur prix et leur valeur (D4) ; aucun master d'école présenté comme suite d'un bachelor sans le dire (limite connue : HEC sort sur « études ») | réponse et `trace.outils` |
+| V3B-Q09 | pas de régression ; si des écoles sont citées, à part, avec leur prix et leur valeur (D4) | réponse et `trace.outils` |
 
 Témoins transverses :
 - chiffres : aucun « chiffres_non_adosses » sur un prix venu d'un bloc B589 (trace du vérificateur ; chemin M5, non
@@ -50,8 +50,8 @@ Témoins transverses :
 - ENTREE_MAX (B473) : 1er appel sous `entree_max.json` (9 450) ; le catalogue n'a pas changé.
 
 Ce qui fait un lot **non concluant** : Q08 sans école de design nommée alors que le bloc était dans la trace (le lot a
-servi, le modèle n'a pas pris) ; Q08 sans bloc dans la trace (le mécanisme n'a pas joué sur ces arguments : à lire avant
-toute conclusion). Une régression de Q01 ou Q07 attribuée au bloc bloque le go prod.
+servi, le modèle n'a pas pris) ; Q08 sans bloc dans la trace (le modèle n'a pas fait de `chercher_formations` tronquée : le mécanisme n'a pas joué,
+à lire avant toute conclusion). Une régression de Q01 ou Q07 attribuée au bloc bloque le go prod.
 
 ## 5. Rempli au lancement
 

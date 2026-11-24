@@ -25,6 +25,7 @@ APPELS = [
  ("HS-monmaster-sans-theme", "chercher_connaissance", {"question": "Qui peut candidater sur MonMaster, quels diplômes sont acceptés"}),
  ("HS-pass-las-T3", "chercher_connaissance", {"question": "Quelles sont les règles d'accès en PASS et en LAS ?", "theme": "T3"}),
  ("Q07-cf", "chercher_formations", {"domaines": ["eco_gestion"], "limite": 10, "statut": "prive"}),
+ ("Q08-cf-sans-message", "chercher_formations", {"domaines": ["arts"], "limite": 10, "types": ["dn_made", "dna", "ecole_art", "titre_pro"]}),
 ]
 # Message de l'élève du tour (banc fiches_justes, sha eea215cd500d) ; pour les témoins, la question elle-même.
 MESSAGES = {"V3B-Q01": "C'est quoi un bachelor, ça vaut une licence ?",

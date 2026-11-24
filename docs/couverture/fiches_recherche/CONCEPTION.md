@@ -14,6 +14,12 @@
 >    part (« Formations d'école de cette recherche, avec la valeur de leur diplôme et leur prix », 5 lignes, puis « … et
 >    N autre(s) »), seulement si la liste est tronquée. Levier `ecoles_liste_absentes`. Q08 : 31 fiches, dont Camondo,
 >    Émile Cohl et Troyes listées.
+> 4. **Option A (24/11 au soir, recommandée par Jarvis, soumise à Matteo, 16014)** : après trois principes de sélection
+>    qui n'ont pas tenu sur Q09 (MESURES.md, sections 7 et 8), le bloc sous `chercher_connaissance` est **retiré** et
+>    passe à B723. Le lot se réduit à la part réservée sous `chercher_formations`, rangée par les mots du message de
+>    l'élève (point 4 de la relecture), ordre des ids sans message (comportement connu). La sortie de
+>    `chercher_connaissance` est identique à main, à l'octet (RENDUS-3.md). Les sections 2 et 3 ci-dessous décrivent le
+>    mécanisme retiré ; elles restent pour la trace.
 
 Ordre 2026-11-24-1805 (Matteo 16006). Écrit avant tout code, sur `origin/main` 0e86132e, base servie 6c6761484548
 (`_orientai-ref/v3b-construction-2026-11-19d/base_etape_c.sqlite`, sha256 relu le 24/11). Mesures à 0 USD, sondes dans

@@ -87,3 +87,39 @@ pour la liste entière, lire_fiche pour une fiche) »).
 
 Tests : 26 dans `tests/test_b589_fiches_recherche.py` (bloquant 1, point 3, en-tête, part réservée rangée et leurs leviers
 compris), 48 verts avec `test_ecoles_moteur.py`.
+
+## 8. Le principe du terme le plus rare, puis l'option A (24/11)
+
+Contre-relecture de Jarvis sur fbd1a0d9 : bloquant restant sur Q09a (ESRA, Excelia, Audencia sortent par « diplom » et
+« etude »). Principe demandé : le terme le plus rare de la question, parmi ceux présents dans l'index des titres, doit
+figurer dans le titre. Mesure (`sondes/rare.py`, fréquences dans les 387 titres) :
+
+| Appel | Termes discriminants : titres qui les portent | Terme le plus rare |
+|---|---|---|
+| Q09a | bachelor 92, diplom 159, **etude 63** | « etude », pas « bachelor » : Q09a inchangé |
+| admission en master | passe 1, admission 123, master 3 | « passe », un mot vide |
+| Q01 | bachelor 92 | bachelor |
+| Q07b | concour 8, admission 123 | concour |
+| Q08 (deux formes) | design 13, diplom 159 | design |
+| Q09b | droit 2 | droit |
+| PASS/LAS | acces 1, pass 1 | acces |
+| MonMaster | diplom 159 | diplom |
+
+Sur les 14 appels, seul « admission en master » change (`sondes/rendus_apres_terme_rare.json`), et c'est par le mot vide. Le patch
+essayé est gardé dans `sondes/terme_le_plus_rare.patch`, non appliqué.
+
+**Lecture** : les questions reformulées par le modèle portent des mots génériques (« diplôme », « études »,
+« admission ») qui sont aussi rares, ou plus rares, dans les titres que le mot qui compte ; trois principes successifs
+(un terme, deux termes sur le titre, terme le plus rare) n'ont pas tenu sur Q09, et chacun se réglait de fait sur ces 15
+questions. **Option A** (recommandation de Jarvis, soumise à Matteo, 16014) : le bloc sous `chercher_connaissance` est
+retiré et passe à B723 (sémantique) ; la part réservée de `chercher_formations` reste (elle travaille sur les propres
+filtres du modèle ; contre-relecture : Strate en 2e position sur Q08). Q08 reste couvert par le chemin qu'il a pris au
+banc ; Q01 et Q07 restent servis par la prod.
+
+Réserve du relecteur, mesurée (`sondes/vide.py`) : sans état, ou avec un état sans message, la part réservée est dans
+l'ordre des ids (Q08 : Camondo x2, Émile Cohl, Troyes x2). C'est un comportement connu, gardé par
+`test_sans_mot_discriminant_l_ordre_des_ids` ; en prod, le message de l'élève est ajouté avant les outils
+(`pipeline._repondre`). `RENDUS-3.md` : les 11 appels de `chercher_connaissance` sont identiques à main à l'octet.
+
+Tests de l'option A : 10 dans `tests/test_b589_fiches_recherche.py`, 32 verts avec `test_ecoles_moteur.py` ; le témoin
+`test_temoin_par_le_comportement` rougit sur main par une AssertionError (Camondo absent des 10 listés).
