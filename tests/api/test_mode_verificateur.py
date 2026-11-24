@@ -62,7 +62,8 @@ def test_fabrique_passe_le_mode_au_pipeline(monkeypatch):
 def _sain(mode="actif"):
     from src.api import cerveau
     return {"ok": True, "signalements_ecriture": {"ok": True},
-            "v2": {**ATT["v2"], "cerveau": cerveau.sante({"demande": "mistral", "actif": "mistral", "anomalie": None}),
+            "v2": {**ATT["v2"], "cerveau": cerveau.sante({"demande": "mistral", "actif": "mistral", "secours": "scaleway",
+                                                              "anomalie": None}),
                    "verificateur": mv.sante({"demande": mode, "mode": mode, "anomalie": None}),
                    "limite_tour": {"echeance_s": 120.0, "route_s": 150.0, "demande": None, "anomalie": None}}}
 

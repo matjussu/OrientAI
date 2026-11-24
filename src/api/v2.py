@@ -440,7 +440,9 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None, mode_verificateu
     en cours dans un attribut, donc ni l'un ni l'autre ne se partage entre deux tours simultanés.
 
     Cerveau chez Scaleway (`src/api/cerveau.py`, ordre 2026-10-20-1015) : `ClientCerveau` et le nom de modèle de
-    Scaleway, passé au paramètre `modele` du pipeline ; `src/v2` ne change pas. Chez Mistral : le client d'avant.
+    Scaleway, passé au paramètre `modele` du pipeline ; `src/v2` ne change pas. Chez Mistral : le client d'avant, sauf
+    avec `ORIENTIA_CERVEAU_SECOURS=scaleway` (ordre 2026-11-24-0720) : `ClientCerveau` à principal Mistral, le pipeline
+    demande le nom de Mistral et Scaleway rejoue un appel refusé.
     Mode du vérificateur (`src/api/mode_verificateur.py`) et échéance du tour (`src/api/limite_tour.py`) : passés tels
     quels au pipeline, lus au démarrage par `demarrer`."""
     from mistralai.client import Mistral
@@ -455,18 +457,22 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None, mode_verificateu
     cle = os.environ.get("MISTRAL_API_KEY")
     if not cle:
         raise V2Indisponible("MISTRAL_API_KEY absente")
-    scaleway = (choix_cerveau or cerveau.choix())["actif"] == "scaleway"
-    cle_scaleway = os.environ.get("SCALEWAY_API_KEY") if scaleway else None
+    c = choix_cerveau or cerveau.choix()
+    scaleway = c["actif"] == "scaleway"
+    # Ordre 2026-11-24-0720 : Mistral principal, Scaleway en secours, sur `ORIENTIA_CERVEAU_SECOURS=scaleway` seulement.
+    avec_secours = scaleway or c.get("secours") == "scaleway"
+    cle_scaleway = os.environ.get("SCALEWAY_API_KEY") if avec_secours else None
 
     def fabriquer():
         sdk = Mistral(api_key=cle, server_url=SERVEUR, timeout_ms=TIMEOUT_MS)
-        if scaleway:
-            # B172 : l'appel à Scaleway passe en flux sous le SDK, pour basculer sur un fournisseur muet.
+        if avec_secours:
+            # B172 : l'appel à Scaleway passe en flux sous le SDK, pour basculer sur un fournisseur muet (principal ou
+            # secours) ; rien de tel sous le SDK de Mistral (B685).
             flux = TransportFlux()
             client = cerveau.ClientCerveau(sdk, Mistral(api_key=cle_scaleway, server_url=cerveau.SERVEUR_SCALEWAY,
                                                         timeout_ms=TIMEOUT_MS,
                                                         client=httpx.Client(follow_redirects=True, transport=flux)),
-                                           flux=flux)
+                                           flux=flux, principal=c["actif"])
         else:
             client = ClientCompte(sdk)
         return client, Pipeline(client, outils=outils, prompt=prompt_version(),
@@ -498,7 +504,8 @@ class ServiceV2:
     memoire: Any
     empreinte: dict
     # Fournisseur du cerveau (`src/api/cerveau.py`, `choix()`), lu au démarrage ; Mistral par défaut.
-    cerveau: dict = field(default_factory=lambda: {"demande": "mistral", "actif": "mistral", "anomalie": None})
+    cerveau: dict = field(default_factory=lambda: {"demande": "mistral", "actif": "mistral", "secours": None,
+                                                                   "anomalie": None})
     # Mode du vérificateur (`src/api/mode_verificateur.py`, `choix()`), lu au démarrage ; actif par défaut.
     verificateur: dict = field(default_factory=lambda: {"demande": "actif", "mode": "actif", "anomalie": None})
     # Limite du tour (`src/api/limite_tour.py`, `choix()`), lue au démarrage ; 120 s et 150 s par défaut.
