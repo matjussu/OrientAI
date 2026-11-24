@@ -1,0 +1,82 @@
+# Procédure : cerveau chez Mistral, Scaleway en secours
+
+Ordre 2026-11-24-0720 (avenant de Jarvis), go de Matteo 15952, option B 15963 : **une seule mise en prod** qui porte
+#350 (402, 404, 410 dans les motifs de bascule), le code de l'inversion (`ORIENTIA_CERVEAU_SECOURS`) et le réglage
+Mistral. Mise en prod depuis le terminal de Claudette 2, sur la phrase de Matteo, après le point de Jarvis. La page
+Confidentialité du site change le même jour (OrientAI_Platform #195).
+
+## 1. Pourquoi
+
+Coût par question aux mêmes jetons, 161 tours de la v2w (15 au 21/11, `results/multiversion/2026-11-*/v2w__*.jsonl`) :
+GLM 5.3 chez Scaleway 0,106 USD, chez Mistral 0,042 USD (0,046 avec la majoration UE supposée). Mistral remise le cache
+(75 % de l'entrée), Scaleway non (facture d'octobre, B143). Prix Mistral : tarif, pas encore facture (B684). Qualité :
+même modèle, non comparée fournisseur contre fournisseur (le banc prévu a été annulé par Matteo, 15950).
+
+## 2. Avant le geste
+
+1. #350 fusionnée, cette PR remise sur `main` et fusionnée, suite complète verte sur la tête fusionnée (sous garde).
+2. `/health` relu : `version` v2w, `src_v2_sha` 48e853905c25 (ce lot ne touche pas `src/v2`), `cerveau.actif` scaleway.
+3. **Ancre de retour** : l'identifiant du déploiement actif, relu par `railway deployment list --json` au moment du
+   geste (d8f208f8 le 24/11 au matin), noté ici.
+4. Aucun tour en cours : la ligne de journal du dernier tour `/v2/answer/stream` est écrite.
+5. `SCALEWAY_API_KEY` présente sur le moteur (nom relu par `railway variables`, jamais la valeur).
+
+## 3. Le geste
+
+La CI GitHub ne démarre plus depuis le 11/11 : une fusion est SKIPPED chez Railway. Le code part donc par `railway up`
+d'un contexte construit depuis la tête de `main` (`git archive`, chemins du `Dockerfile`, chemin ABSOLU ; mémoire
+`reference_gestes_railway_vercel_05-11`). Ce geste exige l'autorisation écrite de Matteo dans la session.
+
+1. `railway variable set ORIENTIA_CERVEAU_SECOURS=scaleway --skip-deploys`
+2. `railway variable set ORIENTIA_CERVEAU=mistral --skip-deploys`
+3. `railway up <contexte absolu> -p <projet> -e production -s <service> --ci`, qui déploie le code ET lit les deux
+   variables au démarrage.
+
+Les variables d'abord, le code ensuite : le code d'avant ignore `ORIENTIA_CERVEAU_SECOURS`. Et si `railway up`
+échouait, `ORIENTIA_CERVEAU=mistral` posé sans le code donnerait Mistral SANS secours au prochain redéploiement. **En
+cas d'échec du `railway up`, remettre `ORIENTIA_CERVEAU=scaleway --skip-deploys` aussitôt.**
+
+## 4. Témoins
+
+1. `/health` : `cerveau.actif` mistral, `modele` zai-glm-5-3, `secours.fournisseur` scaleway, `secours.silence_s` 15,
+   `silence_s` null, `demande` mistral, `anomalie` et `sabotage` nuls ; `src_v2_sha` 48e853905c25 ; `mistral_cle` ok.
+2. Canary local : `python scripts/prod/canary_health.py` VERT (il exige désormais un secours : `exige_secours`).
+3. **3 tours réels** par le site : chaque ligne de journal porte `cerveau` = liste d'appels `mistral` sans `echec`,
+   `appels[].fournisseur` = mistral, et un `cout_facture_usd` vers 0,03 à 0,05 USD. Le texte s'affiche dans le site.
+4. Rien ne témoigne du secours en prod sans casser Mistral : le secours est prouvé par les tests (`tests/api/
+   test_cerveau.py`, `test_inv_*`, levier `mistral_en_panne`), pas par la prod.
+
+## 5. Retour arrière
+
+- **Retour au réglage d'avant, sans code** : `railway variable set ORIENTIA_CERVEAU=scaleway --skip-deploys`, puis
+  « Redeploy » du déploiement actif au tableau de bord par Matteo (chemin mesuré le 15/11 : 897839e5, même code, variable
+  effective ; trois `reason: redeploy` depuis l'arrêt de la CI, aucun SKIPPED). Scaleway redevient principal, avec
+  Mistral en secours ; `ORIENTIA_CERVEAU_SECOURS` est alors ignorée (une anomalie le dit si elle vaut autre chose que
+  mistral : la retirer ou la poser à vide).
+- **Retour du code** : « Redeploy » de l'ancre notée en 2.3, après avoir remis `ORIENTIA_CERVEAU=scaleway`.
+
+## 6. Surveillance de la première semaine (seuils acceptés par Jarvis le 24/11)
+
+Base : Mistral, 161 tours v2w de banc, médiane 29,4 s, p90 85,2 s, 3 échéances à 210 s (toutes au banc du train 1,
+17/11) ; Scaleway, 41 tours réels de prod avec cerveau (09 au 22/11, journaux Railway relus le 24/11), médiane
+32,8 s, p90 130,4 s, 1 échéance (13/11), 1 tour en secours (09/11). Environ 4 tours réels par jour : sur une semaine,
+un p90 ne se lit pas, d'où des déclencheurs absolus, relus chaque jour dans les journaux Railway
+(`railway logs <déploiement> --deployment --json`, lignes `/v2/answer/stream`).
+
+**On revient à Scaleway (section 5) si :**
+- (a) 2 tours arrivés à l'échéance de 210 s parmi les 20 derniers ;
+- (b) la médiane dépasse 60 s sur au moins 10 tours ;
+- (c) un 401 ou un 402 de Mistral sur le cerveau, ou 3 tours de suite en erreur ;
+- (d) plus de 1 tour sur 10 servi par le secours Scaleway.
+
+Ces seuils sont prudents, pas mesurés : banc et prod n'ont pas les mêmes questions (BACKLOG B688).
+
+## 7. Ce qui change pour les lecteurs
+
+- `/health` : bloc `cerveau` ci-dessus. UptimeRobot ne lit que `"v2":{"ok":true,` et `mistral_cle` : inchangé.
+- Journal : `cerveau` redevient une liste (Mistral principal, secours Scaleway), comme sous Scaleway.
+- Coût : le budget du jour (`src/api/budget.py`) et les avis comptent `cout_facture`, cache remisé : environ 2,5 fois
+  plus de tours pour les mêmes 30 USD.
+- Un Mistral principal muet n'est pas détecté : il attend l'échéance de 210 s (B685).
+- Mistral reçoit désormais la conversation entière à chaque tour, plus seulement la question (filtre, embedding,
+  résumés). Mode sans conservation demandé par Matteo, sans réponse : la page dit « jusqu'à 30 jours » (B687).
