@@ -14,6 +14,18 @@ phrase de Matteo (section 6), tapée dans le terminal de Claudette 1.
 - **Site** (OrientAI_Platform #196, `feat/fiche-ecole-v3-delivre`) : ligne « Lieu de la formation » sous le titre quand
   le bloc porte `delivre_par` (8 fiches) ; schéma tolérant. Sans le moteur neuf, rien ne change à l'écran.
 
+## 0 bis. Établi le 24/11 (avant le geste)
+
+| Fait | Valeur et trace |
+|---|---|
+| Tête moteur testée | df29296c (fusions de main #350, #351, #353 comprises) ; tête de #352 = df29296c + docs et résultats seulement |
+| `src_v2_sha` | 6a1d911a1be7 (C6 sur git archive de 930740f9, revérifié sur df29296c ; égal à ATTENDU_V2W et à empreintes_attendues.json) |
+| Suite complète | VERTE, 6 804 verts, 0 échec, tout sur df29296c (`SUITE-tete-finale.md`) ; couverture 6 886 = 6 886 |
+| Banc ciblé | 0,432 USD sur 1,20 (Matteo 15969) ; FJ-01 (B654), FJ-02 (B571), FJ-04, FJ-05, FJ-06, Q07 conformes ; Q01, Q08, Q09, FJ-03 partiels, par le modèle (`results/multiversion/2026-11-24_fiches_justes*/LECTURE.md`) |
+| Relecture de l'affichage | close par Jarvis (APRÈS-3, puis contrôle des 52 noms du correctif FJ-04) |
+| Témoin de prod | `temoin_prod.py` ROUGE sur les corps de main (8 sur 10), VERT sur la branche avec 6a1d911a1be7 |
+| Site | #196, tête e4740d7 (fusion de main du site 5045ae8, #195) ; tsc vert, 297 tests verts dans src/lib |
+
 ## 1. Avant (lecture seule et gratuit)
 
 1. **`main` ancêtre de la tête** : #350 (cerveau 402/404/410) et #351 (Mistral en principal) passent avant. Après leur
