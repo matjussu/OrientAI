@@ -1,0 +1,365 @@
+{
+ "outil": "chercher_formations",
+ "arguments": {
+  "domaines": [
+   "arts"
+  ],
+  "types": [
+   "dn_made",
+   "dna",
+   "ecole_art",
+   "titre_pro"
+  ],
+  "limite": "10"
+ },
+ "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"dn_made\", \"dna\", \"ecole_art\", \"titre_pro\"], \"domaines\": [\"arts\"]}\n430 formation(s) trouvée(s), liste tronquée aux 10 premières\nPar type : dn_made 330, dna 57, ecole_art 36, titre_pro 7\n- [psup:12030] Diplôme National d'Art | Ecole supérieure d'art et de design d'Orléans | Orléans : Places : 61 places (session 2025, S1) ; Taux d'accès : 45 % (session 2025, S1)\n- [psup:12035] Diplôme National d'Art | Ecole supérieure d'art annecy alpes | Annecy : Places : 40 places (session 2025, S1) ; Taux d'accès : 49 % (session 2025, S1)\n- [psup:18090] Diplôme National d'Art | Ecole nationale supérieure d'arts de Paris-Cergy | Cergy : Places : 30 places (session 2025, S1) ; Taux d'accès : 6 % (session 2025, S1)\n- [psup:19253] Diplôme National d'Art (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres et sa fiche officielle (lien dans lire_fiche)) | Ecole supérieure d'art et de design TALM-Angers | Angers : Places : 40 places (session 2025, S1) ; Taux d'accès : 22 % (session 2025, S1)\n- [psup:19254] Diplôme National d'Art (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres et sa fiche officielle (lien dans lire_fiche)) | Ecole supérieure d'art et de design TALM-Le Mans | Le Mans : Places : 25 places (session 2025, S1) ; Taux d'accès : 45 % (session 2025, S1)\n- [psup:19445] Diplôme National d'Art | Ecole supérieure d'art Dunkerque-Tourcoing - Site de Tourcoing | Tourcoing : Places : 50 places (session 2025, S1) ; Taux d'accès : 68 % (session 2025, S1)\n- [psup:21535] DN MADE - Espace - Spécialité : Scénarii de l'architecture et des espaces construits | Lycée Le Corbusier | Illkirch-Graffenstaden : Places : 15 places (session 2025, S1) ; Taux d'accès : 11 % (session 2025, S1)\n- [psup:21537] DN MADE - Graphisme - spécialité Édition, identité, motion design | Lycée Le Corbusier | Illkirch-Graffenstaden : Places : 15 places (session 2025, S1) ; Taux d'accès : 11 % (session 2025, S1)\n- [psup:21539] DN MADE - Innovation sociale - Spécialité : Design, territoires et société : produit et graphisme | Lycée Le Corbusier | Illkirch-Graffenstaden : Places : 15 places (session 2025, S1) ; Taux d'accès : 55 % (session 2025, S1)\n- [psup:21543] DN MADE - Mode - Spécialité : Mode et édition | Lycée ORT STRASBOURG | Strasbourg : Places : 18 places (session 2025, S1) ; Taux d'accès : 24 % (session 2025, S1)\nSources : S1 MESR (SIES), données fr-esr-parcoursup, session 2025\nSur les 430 formations de cette recherche (toutes, pas seulement celles listées) : coût annuel (frais de scolarité, ou à défaut droits d'inscription ; fourchettes sans période non comptées ; pour une école, son prix moyen par an) de 739 € [psup:44680] à 15000 € [psup:35964] (57 renseignées ; 5 écoles sans prix annuel publié (fourchette du cursus ou non publié), hors du compte ; 67 formations privées sans coût publié, hors du compte : ces montants ne sont pas leur coût) ; taux d'accès (session 2025) de 1 % [psup:21735] à 100 % [psup:26291] (408 renseignées). Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées.\nFormations d'école de cette recherche, avec la valeur de leur diplôme et leur prix (à lire avec lire_fiche) : 31\n- [psup:26163] Formation des écoles supérieure d'art Bac + 5 - Architecte d’intérieur - designer | Ecole Camondo | Paris | prix par an : environ 11 000 euros | diplôme au grade de master\n- [psup:26165] Formation des écoles supérieure d'art Bac + 5 - Architecte d’intérieur - designer | Ecole Camondo Méditerranée - Toulon | Toulon | prix du cursus (5 ans) : entre 53 800 et 62 700 euros, selon le parcours | diplôme au grade de master\n- [psup:26202] Formation des écoles supérieure d'art Bac + 3 - Dessinateur praticien | ECOLE EMILE COHL | Lyon | prix par an : environ 10 000 euros | diplôme visé par l'État sans grade\n- [psup:26204] Formation des écoles supérieure d'art Bac + 3 - Design graphique | Ecole Supérieure de Design de Troyes | Troyes | prix par an : environ 7 300 euros | diplôme visé par l'État sans grade\n- [psup:26205] Formation des écoles supérieure d'art Bac + 5 - Design global | Ecole Supérieure de Design de Troyes | Troyes | prix du cursus (5 ans) : entre 30 000 et 30 500 euros, selon le parcours | diplôme visé par l'État sans grade\n... et 26 autre(s).\nMême diplôme, plusieurs fiches de cette liste : [psup:26163] entrée après le bac, 5 ans, lieu de la formation : Ecole Camondo ; [psup:26165] entrée après le bac, 5 ans, lieu de la formation : Ecole Camondo Méditerranée - Toulon. Ce sont des entrées ou des lieux d'un même diplôme, pas des diplômes différents ; le prix publié peut différer d'une entrée ou d'un lieu à l'autre.",
+ "valeurs": [
+  {
+   "valeur": 45.0,
+   "unite": "pct",
+   "id": "psup:12030",
+   "cle": "taux_acces@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Taux d'accès"
+  },
+  {
+   "valeur": 61.0,
+   "unite": "places",
+   "id": "psup:12030",
+   "cle": "places@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Places"
+  },
+  {
+   "valeur": 49.0,
+   "unite": "pct",
+   "id": "psup:12035",
+   "cle": "taux_acces@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Taux d'accès"
+  },
+  {
+   "valeur": 40.0,
+   "unite": "places",
+   "id": "psup:12035",
+   "cle": "places@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Places"
+  },
+  {
+   "valeur": 6.0,
+   "unite": "pct",
+   "id": "psup:18090",
+   "cle": "taux_acces@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Taux d'accès"
+  },
+  {
+   "valeur": 30.0,
+   "unite": "places",
+   "id": "psup:18090",
+   "cle": "places@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Places"
+  },
+  {
+   "valeur": 22.0,
+   "unite": "pct",
+   "id": "psup:19253",
+   "cle": "taux_acces@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Taux d'accès"
+  },
+  {
+   "valeur": 40.0,
+   "unite": "places",
+   "id": "psup:19253",
+   "cle": "places@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Places"
+  },
+  {
+   "valeur": 45.0,
+   "unite": "pct",
+   "id": "psup:19254",
+   "cle": "taux_acces@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Taux d'accès"
+  },
+  {
+   "valeur": 25.0,
+   "unite": "places",
+   "id": "psup:19254",
+   "cle": "places@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Places"
+  },
+  {
+   "valeur": 68.0,
+   "unite": "pct",
+   "id": "psup:19445",
+   "cle": "taux_acces@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Taux d'accès"
+  },
+  {
+   "valeur": 50.0,
+   "unite": "places",
+   "id": "psup:19445",
+   "cle": "places@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Places"
+  },
+  {
+   "valeur": 11.0,
+   "unite": "pct",
+   "id": "psup:21535",
+   "cle": "taux_acces@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Taux d'accès"
+  },
+  {
+   "valeur": 15.0,
+   "unite": "places",
+   "id": "psup:21535",
+   "cle": "places@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Places"
+  },
+  {
+   "valeur": 11.0,
+   "unite": "pct",
+   "id": "psup:21537",
+   "cle": "taux_acces@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Taux d'accès"
+  },
+  {
+   "valeur": 15.0,
+   "unite": "places",
+   "id": "psup:21537",
+   "cle": "places@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Places"
+  },
+  {
+   "valeur": 55.0,
+   "unite": "pct",
+   "id": "psup:21539",
+   "cle": "taux_acces@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Taux d'accès"
+  },
+  {
+   "valeur": 15.0,
+   "unite": "places",
+   "id": "psup:21539",
+   "cle": "places@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Places"
+  },
+  {
+   "valeur": 24.0,
+   "unite": "pct",
+   "id": "psup:21543",
+   "cle": "taux_acces@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Taux d'accès"
+  },
+  {
+   "valeur": 18.0,
+   "unite": "places",
+   "id": "psup:21543",
+   "cle": "places@2025",
+   "source_id": "parcoursup_2025",
+   "portee": "formation",
+   "libelle": "Places"
+  },
+  {
+   "valeur": 739.0,
+   "unite": "eur",
+   "id": "ens:407a0fd6",
+   "cle": "cout.scolarite_annuel_eur:min",
+   "source_id": "onisep_ideo_actions_es",
+   "portee": "ensemble : sur les 430 formations de cette recherche, 57 renseignées",
+   "libelle": "Coût de scolarité annuel, minimum sur les 430 formations de cette recherche"
+  },
+  {
+   "valeur": 739.0,
+   "unite": "eur",
+   "id": "psup:44680",
+   "cle": "cout.scolarite_annuel_eur",
+   "source_id": "onisep_ideo_actions_es",
+   "portee": null,
+   "libelle": "Coût de scolarité annuel"
+  },
+  {
+   "valeur": 15000.0,
+   "unite": "eur",
+   "id": "ens:407a0fd6",
+   "cle": "cout.scolarite_annuel_eur:max",
+   "source_id": "onisep_ideo_actions_es_20261020",
+   "portee": "ensemble : sur les 430 formations de cette recherche, 57 renseignées",
+   "libelle": "Coût de scolarité annuel, maximum sur les 430 formations de cette recherche"
+  },
+  {
+   "valeur": 15000.0,
+   "unite": "eur",
+   "id": "psup:35964",
+   "cle": "ecole_prix",
+   "source_id": "onisep_ideo_actions_es_20261020",
+   "portee": null,
+   "libelle": "Prix moyen par an"
+  },
+  {
+   "valeur": 57.0,
+   "unite": "effectif",
+   "id": "ens:407a0fd6",
+   "cle": "cout.scolarite_annuel_eur:n",
+   "source_id": null,
+   "portee": "ensemble : sur les 430 formations de cette recherche, 57 renseignées",
+   "libelle": "Formations renseignées pour coût de scolarité annuel"
+  },
+  {
+   "valeur": 1.0,
+   "unite": "pct",
+   "id": "ens:407a0fd6",
+   "cle": "taux_acces@2025:min",
+   "source_id": "parcoursup_2025",
+   "portee": "ensemble : sur les 430 formations de cette recherche, 408 renseignées",
+   "libelle": "Taux d'accès (session 2025), minimum sur les 430 formations de cette recherche"
+  },
+  {
+   "valeur": 1.0,
+   "unite": "pct",
+   "id": "psup:21735",
+   "cle": "taux_acces@2025",
+   "source_id": "parcoursup_2025",
+   "portee": null,
+   "libelle": "Taux d'accès (session 2025)"
+  },
+  {
+   "valeur": 100.0,
+   "unite": "pct",
+   "id": "ens:407a0fd6",
+   "cle": "taux_acces@2025:max",
+   "source_id": "parcoursup_2025",
+   "portee": "ensemble : sur les 430 formations de cette recherche, 408 renseignées",
+   "libelle": "Taux d'accès (session 2025), maximum sur les 430 formations de cette recherche"
+  },
+  {
+   "valeur": 100.0,
+   "unite": "pct",
+   "id": "psup:26291",
+   "cle": "taux_acces@2025",
+   "source_id": "parcoursup_2025",
+   "portee": null,
+   "libelle": "Taux d'accès (session 2025)"
+  },
+  {
+   "valeur": 408.0,
+   "unite": "effectif",
+   "id": "ens:407a0fd6",
+   "cle": "taux_acces@2025:n",
+   "source_id": null,
+   "portee": "ensemble : sur les 430 formations de cette recherche, 408 renseignées",
+   "libelle": "Formations renseignées pour taux d'accès (session 2025)"
+  }
+ ],
+ "ids": [
+  "psup:12030",
+  "psup:12035",
+  "psup:18090",
+  "psup:19253",
+  "psup:19254",
+  "psup:19445",
+  "psup:21535",
+  "psup:21537",
+  "psup:21539",
+  "psup:21543",
+  "psup:26163",
+  "psup:26165",
+  "psup:26202",
+  "psup:26204",
+  "psup:26205"
+ ],
+ "meta": {
+  "nb_resultats": 430,
+  "tronque": true,
+  "limite": 10,
+  "ecartees_non_disponible": 0,
+  "filtres": {
+   "session": "2025",
+   "types": [
+    "dn_made",
+    "dna",
+    "ecole_art",
+    "titre_pro"
+   ],
+   "domaines": [
+    "arts"
+   ]
+  },
+  "par_type": {
+   "dn_made": 330,
+   "dna": 57,
+   "ecole_art": 36,
+   "titre_pro": 7
+  },
+  "bornes": "ens:407a0fd6",
+  "ecoles_liste": [
+   "psup:26163",
+   "psup:26165",
+   "psup:26202",
+   "psup:26204",
+   "psup:26205",
+   "psup:26224",
+   "psup:26291",
+   "psup:26436",
+   "psup:26439",
+   "psup:26441",
+   "psup:26442",
+   "psup:26443",
+   "psup:26445",
+   "psup:27121",
+   "psup:27122",
+   "psup:27825",
+   "psup:35964",
+   "psup:39613",
+   "psup:39636",
+   "psup:39646",
+   "psup:40123",
+   "psup:43489",
+   "psup:44603",
+   "psup:44605",
+   "psup:44606",
+   "psup:44887",
+   "psup:44894",
+   "psup:44896",
+   "psup:47377",
+   "psup:47378",
+   "psup:47379"
+  ]
+ },
+ "erreur": null,
+ "base_sha_fichier": "6c6761484548"
+}
