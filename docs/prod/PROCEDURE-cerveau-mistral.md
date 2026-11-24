@@ -46,6 +46,18 @@ cas d'échec du `railway up`, remettre `ORIENTIA_CERVEAU=scaleway --skip-deploys
 4. Rien ne témoigne du secours en prod sans casser Mistral : le secours est prouvé par les tests (`tests/api/
    test_cerveau.py`, `test_inv_*`, levier `mistral_en_panne`), pas par la prod.
 
+## 4 bis. Le site, le même jour (Matteo 15969, option A : sans annonce préalable, aucun utilisateur)
+
+Ordre qui évite une fenêtre où la page dit faux, proposé par Jarvis le 24/11 :
+1. Moteur d'abord : sections 3 et 4, témoins verts.
+2. Dans la foulée : la date « Mise à jour le » de OrientAI_Platform #195 recalée sur le jour du geste, module régénéré
+   (`node scripts/legal/textes.mjs`), tests juridiques verts, puis fusion de #195 ; témoin : la page
+   `/confidentialite` de clairiere.eu dit « Mistral AI ... rédiger les réponses de Claire » et Scaleway en secours.
+Entre les deux, la page dit encore « Scaleway rédige » alors que Mistral rédige : fenêtre de quelques minutes, dans le
+sens prudent (la page cite déjà les deux fournisseurs et la conservation de 30 jours chez Mistral). L'ordre inverse
+ouvrirait une fenêtre où la page annonce un sous-traitant principal qui ne l'est pas encore.
+Retour arrière du moteur (section 5) : revert de #195 le même jour.
+
 ## 5. Retour arrière
 
 - **Retour au réglage d'avant, sans code** : `railway variable set ORIENTIA_CERVEAU=scaleway --skip-deploys`, puis
