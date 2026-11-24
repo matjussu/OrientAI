@@ -22,6 +22,7 @@ import sys
 import time
 
 RACINE = pathlib.Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(RACINE))            # lancé depuis docs/ : le paquet `src` est à la racine du dépôt
 PLAFOND_USD, RESERVE_USD = 0.30, 0.10      # go de Jarvis ; réserve : le tour le plus cher du banc du 24/11, 0,05, x 2
 IDS_DEFAUT = "FJ-02,FJ-05,FJ-03"           # les trois questions les plus lentes du banc du 24/11 (MESURE.md, section 2)
 
