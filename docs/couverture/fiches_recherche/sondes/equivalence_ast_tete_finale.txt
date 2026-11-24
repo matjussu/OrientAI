@@ -1,0 +1,7 @@
+têtes 826afa7d -> bb1fd418 ; .py modifiés : 6
+- docs/couverture/fiches_recherche/sondes/corps_recherche.py : ajouté entre les deux têtes (compté comme une différence)
+- docs/couverture/fiches_recherche/sondes/equivalence_ast.py : ajouté entre les deux têtes (compté comme une différence)
+- docs/couverture/fiches_recherche/temoin_prod.py : ajouté entre les deux têtes (compté comme une différence)
+- src/api/v2.py : AST brut identique False ; AST sans docstrings identique False ; docstrings changées []
+- src/v2/ecoles.py : AST brut identique False ; AST sans docstrings identique True ; docstrings changées ['<module>', 'bloc_ecoles_de_la_liste', 'classer_par_texte']
+- tests/test_b589_fiches_recherche.py : AST brut identique False ; AST sans docstrings identique True ; docstrings changées ['<module>']

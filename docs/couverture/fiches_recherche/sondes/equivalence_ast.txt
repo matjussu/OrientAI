@@ -1,0 +1,3 @@
+têtes 826afa7d -> 41614cb4 ; .py modifiés : 2
+- src/v2/ecoles.py : AST brut identique False ; AST sans docstrings identique True ; docstrings changées ['<module>', 'bloc_ecoles_de_la_liste', 'classer_par_texte']
+- tests/test_b589_fiches_recherche.py : AST brut identique False ; AST sans docstrings identique True ; docstrings changées ['<module>']

@@ -1,0 +1,96 @@
+
+######## V1 identite, 1 terme
+  [Q01] "Qu'est-ce qu'un bachelor ? Est-il équivalent à une licence ?"
+      discriminants=['bachelor', 'equivalent', 'licenc'] -> 93 : concours:ecricome_bachelor  ; univ:e1ba035d3de Igensia alternance ; psup:31885 EXCELIA ; psup:35506 Audencia ; psup:256 EM Normandie
+  [Q01-eleve] "C'est quoi un bachelor, ça vaut une licence ?"
+      discriminants=['bachelor', 'vaut', 'licenc'] -> 93 : concours:ecricome_bachelor  ; univ:e1ba035d3de Igensia alternance ; psup:31885 EXCELIA ; psup:35506 Audencia ; psup:256 EM Normandie
+  [Q07a] 'Peut-on entrer dans une école de commerce après un BTS ?'
+      discriminants=['entrer', 'bts'] -> 0 : 
+  [Q07b] "Quels concours d'admission parallèle en école de commerce après un bac"
+      discriminants=['concour', 'admission', 'parallel', 'bts'] -> 87 : concours:passerelle  ; concours:acces  ; concours:ecricome_bachelor  ; concours:ecricome_prepa  ; concours:ecricome_tremplin 
+  [Q08] "Un diplôme d'école de design peut-il être reconnu par l'État ? Quels d"
+      discriminants=['diplom', 'design', 'reconnu', 'etat', 'nationau', 'dn', 'made', 'dna', 'valent', 'titre', 'certifi', 'prive'] -> 135 : psup:47377 Etablissement d'enseig ; psup:44894 Etablissement d'enseig ; univ:e3bd9db5c24 Besign - The Sustainab ; psup:26291 L'École de design Nant ; psup:26224 Strate - Ecole de desi
+  [Q08-eleve] "Une école de design avec un diplôme reconnu par l'État, ça existe ?"
+      discriminants=['design', 'diplom', 'reconnu', 'etat', 'exist'] -> 131 : univ:e3bd9db5c24 Besign - The Sustainab ; psup:26291 L'École de design Nant ; psup:26224 Strate - Ecole de desi ; psup:26204 Ecole Supérieure de De ; psup:26205 Ecole Supérieure de De
+  [Q09a] "Bachelor d'école de commerce : valeur du diplôme, reconnaissance natio"
+      discriminants=['bachelor', 'valeur', 'diplom', 'reconnaissanc', 'national', 'poursu', 'etude', 'possibl'] -> 213 : psup:51917 Institut Supérieur de  ; univ:ec86957090e NEOMA Business School ; univ:ebb1200083c École des Hautes Étude ; univ:e1f94df7210 École des Hautes Étude ; univ:e93b7210bed École des Hautes Étude
+  [Q09-eleve] "Entre une licence d'éco-gestion à la fac et un bachelor en école, qu'e"
+      discriminants=['licenc', 'gestion', 'fac', 'bachelor', 'chang', 'suite'] -> 105 : concours:ecricome_bachelor  ; psup:16784 ESC Amiens - Bachelor  ; psup:47439 ASCENCIA Business Scho ; psup:47441 ASCENCIA Business Scho ; psup:48969 Ecole Supérieure de Ge
+  [HS Q09b] "Droits d'inscription à l'université pour une licence, montant annuel"
+      discriminants=['droit', 'inscription', 'univers', 'licenc', 'montant', 'annuel'] -> 3 : psup:43298 UTC Université de Tech ; psup:52352 UCLy Alpes-Europe ; psup:52353 ESDES LYON BUSINESS SC
+  [HS] 'Quand ouvre la phase principale de Parcoursup ?'
+      discriminants=['ouvre', 'phase', 'principal', 'parcoursup'] -> 0 : 
+  [HS] 'Comment demander une bourse sur critères sociaux ?'
+      discriminants=['demand', 'bours', 'criter', 'sociau'] -> 0 : 
+  [HS] 'Peut-on faire une année de césure en licence ?'
+      discriminants=['annee', 'cesur', 'licenc'] -> 0 : 
+  [HS] 'Qui peut candidater sur MonMaster, quels diplômes sont acceptés'
+      discriminants=['candidat', 'monmast', 'diplom', 'accept'] -> 122 : psup_app:53517 Pôle Paris alternance  ; univ:e1825f05943 École supérieure de ré ; univ:e35d9a16d97 Centre de formation de ; univ:eb320d75081 École supérieure des p ; univ:ed51e2fcf34 ESSEC Business School
+  [HS] "Comment se passe l'admission en master après une licence ?"
+      discriminants=['passe', 'admission', 'master', 'licenc'] -> 82 : univ:e9cd9c0d45d EM Lyon Business Schoo ; psup:24113 ISTEC - Ecole Supérieu ; univ:ebb1200083c École des Hautes Étude ; concours:passerelle  ; univ:e8a7d979e69 Excelia
+  [HS] "Quelles sont les règles d'accès en PASS et en LAS ?"
+      discriminants=['regle', 'acces', 'pass', 'las'] -> 2 : concours:acces  ; concours:passerelle 
+
+######## V2 identite, 2 termes (regle du corpus)
+  [Q01] "Qu'est-ce qu'un bachelor ? Est-il équivalent à une licence ?"
+      discriminants=['bachelor', 'equivalent', 'licenc'] -> 0 : 
+  [Q01-eleve] "C'est quoi un bachelor, ça vaut une licence ?"
+      discriminants=['bachelor', 'vaut', 'licenc'] -> 0 : 
+  [Q07a] 'Peut-on entrer dans une école de commerce après un BTS ?'
+      discriminants=['entrer', 'bts'] -> 0 : 
+  [Q07b] "Quels concours d'admission parallèle en école de commerce après un bac"
+      discriminants=['concour', 'admission', 'parallel', 'bts'] -> 0 : 
+  [Q08] "Un diplôme d'école de design peut-il être reconnu par l'État ? Quels d"
+      discriminants=['diplom', 'design', 'reconnu', 'etat', 'nationau', 'dn', 'made', 'dna', 'valent', 'titre', 'certifi', 'prive'] -> 4 : psup:47377 Etablissement d'enseig ; psup:44894 Etablissement d'enseig ; univ:e3bd9db5c24 Besign - The Sustainab ; psup:26291 L'École de design Nant
+  [Q08-eleve] "Une école de design avec un diplôme reconnu par l'État, ça existe ?"
+      discriminants=['design', 'diplom', 'reconnu', 'etat', 'exist'] -> 2 : univ:e3bd9db5c24 Besign - The Sustainab ; psup:26291 L'École de design Nant
+  [Q09a] "Bachelor d'école de commerce : valeur du diplôme, reconnaissance natio"
+      discriminants=['bachelor', 'valeur', 'diplom', 'reconnaissanc', 'national', 'poursu', 'etude', 'possibl'] -> 48 : psup:51917 Institut Supérieur de  ; univ:ec86957090e NEOMA Business School ; univ:ebb1200083c École des Hautes Étude ; univ:e1f94df7210 École des Hautes Étude ; univ:e93b7210bed École des Hautes Étude
+  [Q09-eleve] "Entre une licence d'éco-gestion à la fac et un bachelor en école, qu'e"
+      discriminants=['licenc', 'gestion', 'fac', 'bachelor', 'chang', 'suite'] -> 16 : concours:ecricome_bachelor  ; psup:16784 ESC Amiens - Bachelor  ; psup:47439 ASCENCIA Business Scho ; psup:47441 ASCENCIA Business Scho ; psup:48969 Ecole Supérieure de Ge
+  [HS Q09b] "Droits d'inscription à l'université pour une licence, montant annuel"
+      discriminants=['droit', 'inscription', 'univers', 'licenc', 'montant', 'annuel'] -> 0 : 
+  [HS] 'Quand ouvre la phase principale de Parcoursup ?'
+      discriminants=['ouvre', 'phase', 'principal', 'parcoursup'] -> 0 : 
+  [HS] 'Comment demander une bourse sur critères sociaux ?'
+      discriminants=['demand', 'bours', 'criter', 'sociau'] -> 0 : 
+  [HS] 'Peut-on faire une année de césure en licence ?'
+      discriminants=['annee', 'cesur', 'licenc'] -> 0 : 
+  [HS] 'Qui peut candidater sur MonMaster, quels diplômes sont acceptés'
+      discriminants=['candidat', 'monmast', 'diplom', 'accept'] -> 0 : 
+  [HS] "Comment se passe l'admission en master après une licence ?"
+      discriminants=['passe', 'admission', 'master', 'licenc'] -> 1 : univ:e9cd9c0d45d EM Lyon Business Schoo
+  [HS] "Quelles sont les règles d'accès en PASS et en LAS ?"
+      discriminants=['regle', 'acces', 'pass', 'las'] -> 0 : 
+
+######## V3 identite+valeur, 2 termes
+  [Q01] "Qu'est-ce qu'un bachelor ? Est-il équivalent à une licence ?"
+      discriminants=['bachelor', 'equivalent', 'licenc'] -> 62 : psup:31885 EXCELIA ; psup:35506 Audencia ; psup:256 EM Normandie ; psup:259 BSB Dijon ; univ:eb64b8ab2bc Sports Management Scho
+  [Q01-eleve] "C'est quoi un bachelor, ça vaut une licence ?"
+      discriminants=['bachelor', 'vaut', 'licenc'] -> 62 : psup:31885 EXCELIA ; psup:35506 Audencia ; psup:256 EM Normandie ; psup:259 BSB Dijon ; univ:eb64b8ab2bc Sports Management Scho
+  [Q07a] 'Peut-on entrer dans une école de commerce après un BTS ?'
+      discriminants=['entrer', 'bts'] -> 0 : 
+  [Q07b] "Quels concours d'admission parallèle en école de commerce après un bac"
+      discriminants=['concour', 'admission', 'parallel', 'bts'] -> 0 : 
+  [Q08] "Un diplôme d'école de design peut-il être reconnu par l'État ? Quels d"
+      discriminants=['diplom', 'design', 'reconnu', 'etat', 'nationau', 'dn', 'made', 'dna', 'valent', 'titre', 'certifi', 'prive'] -> 52 : psup:47377 Etablissement d'enseig ; psup:44894 Etablissement d'enseig ; univ:e3bd9db5c24 Besign - The Sustainab ; psup:26224 Strate - Ecole de desi ; psup:26204 Ecole Supérieure de De
+  [Q08-eleve] "Une école de design avec un diplôme reconnu par l'État, ça existe ?"
+      discriminants=['design', 'diplom', 'reconnu', 'etat', 'exist'] -> 48 : univ:e3bd9db5c24 Besign - The Sustainab ; psup:26224 Strate - Ecole de desi ; psup:26204 Ecole Supérieure de De ; psup:26205 Ecole Supérieure de De ; psup:26291 L'École de design Nant
+  [Q09a] "Bachelor d'école de commerce : valeur du diplôme, reconnaissance natio"
+      discriminants=['bachelor', 'valeur', 'diplom', 'reconnaissanc', 'national', 'poursu', 'etude', 'possibl'] -> 48 : psup:51917 Institut Supérieur de  ; univ:ec86957090e NEOMA Business School ; univ:ebb1200083c École des Hautes Étude ; univ:e1f94df7210 École des Hautes Étude ; univ:e93b7210bed École des Hautes Étude
+  [Q09-eleve] "Entre une licence d'éco-gestion à la fac et un bachelor en école, qu'e"
+      discriminants=['licenc', 'gestion', 'fac', 'bachelor', 'chang', 'suite'] -> 77 : concours:ecricome_bachelor  ; psup:33549 EDC Paris Business Sch ; psup:16784 ESC Amiens - Bachelor  ; psup:47439 ASCENCIA Business Scho ; psup:47441 ASCENCIA Business Scho
+  [HS Q09b] "Droits d'inscription à l'université pour une licence, montant annuel"
+      discriminants=['droit', 'inscription', 'univers', 'licenc', 'montant', 'annuel'] -> 3 : psup:43298 UTC Université de Tech ; psup:52352 UCLy Alpes-Europe ; psup:52353 ESDES LYON BUSINESS SC
+  [HS] 'Quand ouvre la phase principale de Parcoursup ?'
+      discriminants=['ouvre', 'phase', 'principal', 'parcoursup'] -> 0 : 
+  [HS] 'Comment demander une bourse sur critères sociaux ?'
+      discriminants=['demand', 'bours', 'criter', 'sociau'] -> 0 : 
+  [HS] 'Peut-on faire une année de césure en licence ?'
+      discriminants=['annee', 'cesur', 'licenc'] -> 0 : 
+  [HS] 'Qui peut candidater sur MonMaster, quels diplômes sont acceptés'
+      discriminants=['candidat', 'monmast', 'diplom', 'accept'] -> 0 : 
+  [HS] "Comment se passe l'admission en master après une licence ?"
+      discriminants=['passe', 'admission', 'master', 'licenc'] -> 62 : univ:eb64b8ab2bc Sports Management Scho ; univ:eb39fbd029e GEM Alpine Business Sc ; univ:ec86957090e NEOMA Business School ; univ:ed5eaf24a90 Lycée Notre-Dame des M ; univ:e9cd9c0d45d EM Lyon Business Schoo
+  [HS] "Quelles sont les règles d'accès en PASS et en LAS ?"
+      discriminants=['regle', 'acces', 'pass', 'las'] -> 0 : 

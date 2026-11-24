@@ -294,7 +294,15 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # base, prompt et corpus inchangés. Code seul ; merger = mettre le lot en prod, sur go de Matteo
 # (docs/couverture/fiches_justes/PROCEDURE-prod.md). C6 rejoué le 24/11 après le correctif de la désignation (FJ-04 du
 # banc ciblé, d3cc6531) et la fusion de main (#353, docs seules) : src_v2_sha 6a1d911a1be7 sur git archive de 930740f9.
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "6a1d911a1be7", "prompt_fichier_sha": "b76f2e49189e",
+# B589 option B (ordre 2026-11-24-1805, branche feat/b589-fiches-recherche), C6 du 24/11 : src_v2_sha bf47623130a0
+# relevé sur git archive de fb53e3aa (témoin : la même mesure sur main 0e86132e rend 6a1d911a1be7, l'empreinte servie) ;
+# base, prompt et corpus inchangés. Code seul ; merger = mettre le lot en prod, sur go de Matteo
+# (docs/couverture/fiches_recherche/CONCEPTION.md, section 4). C6 rejoué le 24/11 après les retouches de la relecture
+# indépendante (bloquant 1, points 2 à 4) : src_v2_sha cb1c83b87520 sur git archive de 4798d1ec (même témoin sur main).
+# Option A (part réservée seule, validée par Matteo, 16015) : src_v2_sha 5f8f322f4f4c sur git archive de 77fbf619 ; puis,
+# commentaires corrigés (D4 n'interdit que de mêler ; AST sans docstrings identique, SUITE.md du lot) : src_v2_sha
+# ce6cfdaf490a sur git archive de 41614cb4 (même témoin sur main).
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "ce6cfdaf490a", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "1c66a8112920", "base_sha256": "6c6761484548c60574bb8f69f3f3ef775247f3094534ae86ea89225272bc39d6"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code

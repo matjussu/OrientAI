@@ -1,0 +1,52 @@
+diff --git a/src/v2/ecoles.py b/src/v2/ecoles.py
+index 6fefbe94..f839b39c 100644
+--- a/src/v2/ecoles.py
++++ b/src/v2/ecoles.py
+@@ -22,7 +22,8 @@ Leviers (règle 9), `ORIENTIA_SABOTAGE_V2` : `jointure_ecole_eteinte`, `bloc_mel
+ fiches justes (ordre 2026-11-24-0720) : `concours_ponctuation`, `concours_sans_valeurs`, `concours_sans_portee`,
+ `delivre_hors_titre`, `meme_diplome_muet`, `renvoi_couche1_absent`, `cite_autre_annexe` ; B589 option B (ordre
+ 2026-11-24-1805) : `fiches_recherche_absentes`, `fiches_recherche_sans_seuil`, `fiches_recherche_un_terme`,
+-`fiches_recherche_par_etablissement`, `ecoles_liste_absentes`, `ecoles_liste_par_id`.
++`fiches_recherche_par_etablissement`, `fiches_recherche_sans_terme_rare`, `ecoles_liste_absentes`,
++`ecoles_liste_par_id`.
+ """
+ from __future__ import annotations
+ 
+@@ -734,6 +735,21 @@ def _rang_bm25(o, ts: list[str]) -> list[str]:
+     return [r[0] for r in o.fiches_fts.execute("SELECT id FROM d WHERE d MATCH ? ORDER BY bm25(d), id", (requete,))]
+ 
+ 
++def terme_le_plus_rare(o, ts: list[str]) -> str | None:
++    """Contre-relecture de Jarvis (24/11, bloquant de Q09) : « Bachelor d'école de commerce : valeur du diplôme… »
++    rendait l'ESRA (« diplôme des hautes études cinématographiques ») par « diplom » et « etude », deux mots génériques,
++    jamais par « bachelor ». Le terme le plus rare de la question PARMI LES TITRES (au moins un titre le porte) est celui
++    qui dit le plus ce que l'élève cherche : il doit figurer dans le titre de la fiche. Égalité : le premier de la
++    question. None si aucun terme n'est dans un titre. Levier `fiches_recherche_sans_terme_rare`."""
++    from src.v2.connaissance import _contient
++    if _sab() == "fiches_recherche_sans_terme_rare":
++        return None
++    titres = list(getattr(o, "fiches_titre", {}).values())
++    freq = [(sum(_contient(x, t) for x in titres), k, t) for k, t in enumerate(ts)]
++    freq = [f for f in freq if f[0] > 0]
++    return min(freq)[2] if freq else None
++
++
+ def fiches_de_la_question(o, question: str, exclure=()) -> list[str]:
+     """Ids des fiches qui contiennent au moins min(2, n) des n termes discriminants de la question (la règle « rien
+     trouvé » du lexical du corpus, `connaissance.Corpus.chercher`, reprise telle quelle), comptés dans ce que la
+@@ -755,12 +771,15 @@ def fiches_de_la_question(o, question: str, exclure=()) -> list[str]:
+         return []
+     requis = 1 if _sab() == "fiches_recherche_un_terme" else min(2, len(ts))
+     par_etab = _sab() == "fiches_recherche_par_etablissement"
++    rare = terme_le_plus_rare(o, ts)
+     # Le MATCH de FTS5 coupe aux frontières de jetons ; `_contient` est la règle du corpus (début de mot) : le compte
+     # se fait par elle, pour qu'aucune fiche ne sorte sur un terme que la règle de fréquence n'a pas compté.
+     out, vus = [], set()
+     for i in _rang_bm25(o, ts):
+         if i in exclure or sum(_contient(norm[i] if par_etab else o.fiches_titre.get(i, ""), t) for t in ts) < requis:
+             continue
++        if rare and not _contient(o.fiches_titre.get(i, ""), rare):
++            continue
+         cle = o.fiches_cle.get(i, (i, None))
+         if cle not in vus:      # homonymes (sonde du 24/11 : 3 « Designer Industriel » de RUBIKA en tête de Q08)
+             vus.add(cle)

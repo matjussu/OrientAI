@@ -1,0 +1,528 @@
+{
+ "charge_s": 6.1,
+ "rendus": [
+  {
+   "qid": "V3B-Q01",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "Qu'est-ce qu'un bachelor ? Est-il équivalent à une licence ?",
+    "theme": "T5"
+   },
+   "texte": "4 section(s) trouvée(s) pour « Qu'est-ce qu'un bachelor ? Est-il équivalent à une licence ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[legi-arrete-lp-2019-02]] Légifrance, « Arrêté du 6 décembre 2019 portant réforme de la licence professionnelle - Légifrance », relevé le 2026-09-27, permanent, en vigueur\nArticle 17\nLe bachelor universitaire de technologie comprend des activités de formation correspondant pour l'étudiant à l'équivalent de 2 000 heures d'enseignement encadré pour les spécialités du secteur d'activités production, et de 1 800 heures d'enseignement encadré pour les spécialités du secteur d'activités services, conformément à l'annexe du présent arrêté.\n\nEn cohérence avec ses objectifs d'accueil, d'encadrement et de réussite, et afin de permettre une pédagogie innovante et différenciée, tout en laissant une large place au travail en mode projet et aux mises en situation, des activités dirigées sont proposées aux étudiants. Elles correspondent à un total de 600 heures de projets tutorés et de 22 à 26 semaines de stages et s'ajoutent aux activités encadrées définies comme les enseignements en présentiel ou organisés selon des modalités équivalentes.\n\n[[legi-arrete-lp-2019-01]] Légifrance, « Arrêté du 6 décembre 2019 portant réforme de la licence professionnelle - Légifrance », relevé le 2026-09-27, permanent, en vigueur\nArticle 17\nLes parcours de licence professionnelle organisés en 180 crédits européens et opérés dans les instituts universitaires de technologie, désignés ci-après IUT, prennent le nom d'usage de bachelor universitaire de technologie (BUT) et obéissent aux dispositions particulières du présent titre, ainsi qu'à l'ensemble des dispositions applicables à la licence professionnelle telle que régie par le présent arrêté.\n\nLe bachelor universitaire de technologie est défini par des spécialités qui tiennent lieu de mention.\n\nLe bachelor universitaire de technologie s'inscrit dans un cadre national défini par arrêté du ministre en charge de l'enseignement supérieur. Pour deux tiers du volume global des heures, le bachelor universitaire de technologie s'appuie sur un programme national fixé après avis de la commission consultative nationale des IUT. Pour un tiers du volume horaire global des heures, le bachelor universitaire de technologie s'appuie sur des adaptations locales de la formation définies par la commission de la formation et de la vie universitaire ou l'instance en tenant lieu, après avis du conseil de l'IUT.\n\n[[esr-bts-45915-03]] Ministère de l'Enseignement supérieur, « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nValidation des études et positionnement dans l'organisation du LMD\nLe BTS s'inscrit dans le système européen Licence, Master et Doctorat (LMD), au sein des études menant au grade de licence, ce qui favorise les passerelles, essentiellement avec les licences professionnelles dont le Bachelor Universitaire et Technologique (BUT).\n\nL’obtention du BTS emporte l'acquisition de 120 crédits européens.\n\n[[esr-lp-but-86602-01]] Ministère de l'Enseignement supérieur, « LP-BUT | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nLP-BUT\nLe \"bachelor universitaire de technologie\" (BUT) est un diplôme de licence professionnelle porté exclusivement par les instituts universitaires de technologie (IUT), sanctionnant une formation organisée en 180 ECTS et conférant le grade de licence.\n\nPublié le 08 août 2022\n\nIl est régi par l’arrêté du 6 décembre 2019 portant réforme de la licence professionnelle. Le diplôme universitaire de technologie (DUT) est délivré aux étudiants ayant validé 120 crédits européens au sein de ce cursus de LP-BUT, en tant que diplôme intermédiaire.\n\nAussi en fiches, hors de ces pages (outils de formation) :\n- 379 formations d'écoles privées avec ce que vaut leur diplôme (140 visées par l'État sans grade, 96 au grade de licence, 143 au grade de master) et, pour 377 d'entre elles, leur prix : chercher_formations avec statut privé, puis lire_fiche ou comparer ;\n- 8 concours communs d'écoles, avec leurs écoles et leurs places 2026, à lire avec lire_fiche : ACCÈS [concours:acces], BCE [concours:bce], Ecricome Bachelor [concours:ecricome_bachelor], Ecricome Prépa [concours:ecricome_prepa], Ecricome Tremplin Bac+2 et Tremplin Bac+3 [concours:ecricome_tremplin], Banque d'épreuves EGC [concours:egc], Concours Passerelle [concours:passerelle], Sésame [concours:sesame].",
+   "ids": [],
+   "nb_valeurs": 6,
+   "meta_b589": {
+    "fiches_question": null,
+    "ecoles_liste": null
+   },
+   "repli_lexical": "RuntimeError: aucun client d'embedding"
+  },
+  {
+   "qid": "V3B-Q07",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "Peut-on entrer dans une école de commerce après un BTS ?",
+    "theme": "T3"
+   },
+   "texte": "4 section(s) trouvée(s) pour « Peut-on entrer dans une école de commerce après un BTS ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[esr-cpge-46496-01]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nLes classes préparatoires ATS\nLes classes préparatoires ATS (adaptation des techniciens supérieurs) permettent aux bons étudiants des formations technologiques supérieures, titulaires d’un BTS ou ayant validé une deuxième ou troisième année de licence professionnelle-BUT, de se préparer en un an à intégrer une école supérieure de commerce, d'ingénieurs, du paysage ou une école vétérinaire. Il existe en effet six voies de classes ATS : économie-gestion, ingénierie industrielle, génie civil, métiers de la chimie, et métiers de l’horticulture et du paysage.\n\n[[esr-cpge-46496-21]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nPrésentation\nFormations sélectives implantées dans les lycées, les classes préparatoires aux grandes écoles préparent en deux ans aux concours d’entrée dans les grandes écoles (écoles normales supérieures, écoles vétérinaires, militaires, d’ingénieurs et de commerce, etc.) en dispensant une formation pluridisciplinaire approfondie, définie par des programmes nationaux. Elles sont accessibles avec un baccalauréat général ou technologique (ou un titre admis en équivalence), la sélection opérée sur dossier par les lycées, via Parcoursup, tenant compte des résultats et de la cohérence du parcours scolaire avec la formation visée.\n\n[[esr-cpge-46496-02]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nLes classes préparatoires ATS\nLes classes ATS ingénierie industrielle et génie civil offrent une possibilité d’intégration en écoles d’ingénieurs par concours (concours ATS et LP-BUT/BTS) ou sur dossier. Pour les étudiants d’ATS biologie, l’admission en école d’ingénieurs agronomes et en école nationale vétérinaire se fait par la voie C du concours agro-véto. En revanche, la classe ATS métiers de la chimie rend accessibles sans concours les écoles de la Fédération Gay-Lussac ou d’autres écoles d’ingénieurs dans les domaines de la chimie et de la physique, l’évaluation se faisant par contrôle continu et la progression dans le cursus par examen interne.\n\n[[psup-phase-complementaire-04]] Parcoursup, « Tout savoir sur la phase complémentaire | Parcoursup », relevé le 2026-09-27, permanent, en vigueur\nQuelques règles à connaître sur la phase complémentaire\nun candidat qui a déjà confirmé un vœu pour un regroupement d'école (exemple des écoles d'ingénieur ou de commerce) et qui n'a pas été refusé peut de nouveau formuler un vœu pour une des écoles de ce regroupement non sélectionnée en phase principale si celle-ci propose des places en phase complémentaire.\nun candidat qui a déjà confirmé un vœu en CPGE - ECG dans un lycée proposant plusieurs parcours et qui n'a pas été refusé peut formuler un vœu dans un autre parcours non sélectionné en phase principale si celui-ci est disponible en phase complémentaire\nun candidat qui a déjà confirmé un vœu en CPGE avec internat uniquement et qui n’a pas été refusé par la formation, peut formuler le même vœu sans internat si la formation propose des places en phase complémentaire.\n\nAussi en fiches, hors de ces pages (outils de formation) :\n- 379 formations d'écoles privées avec ce que vaut leur diplôme (140 visées par l'État sans grade, 96 au grade de licence, 143 au grade de master) et, pour 377 d'entre elles, leur prix : chercher_formations avec statut privé, puis lire_fiche ou comparer ;\n- 8 concours communs d'écoles, avec leurs écoles et leurs places 2026, à lire avec lire_fiche : ACCÈS [concours:acces], BCE [concours:bce], Ecricome Bachelor [concours:ecricome_bachelor], Ecricome Prépa [concours:ecricome_prepa], Ecricome Tremplin Bac+2 et Tremplin Bac+3 [concours:ecricome_tremplin], Banque d'épreuves EGC [concours:egc], Concours Passerelle [concours:passerelle], Sésame [concours:sesame].",
+   "ids": [],
+   "nb_valeurs": 6,
+   "meta_b589": {
+    "fiches_question": null,
+    "ecoles_liste": null
+   },
+   "repli_lexical": "RuntimeError: aucun client d'embedding"
+  },
+  {
+   "qid": "V3B-Q07",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "Quels concours d'admission parallèle en école de commerce après un bac+2 comme un BTS ?",
+    "theme": "T5"
+   },
+   "texte": "4 section(s) trouvée(s) pour « Quels concours d'admission parallèle en école de commerce après un bac+2 comme un BTS ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[edu-bo-concours-2027-01]] Ministère de l'Éducation nationale, « Personnels enseignants, personnels d’éducation, psychologues de l’éducation nationale, personnels d’encadrement, personnels de la jeunesse et des sports et personnels administratifs, sociaux, de santé et des bibliothèques - Session 2027 | Ministère de l'Education nationale », relevé le 2026-09-27, année 2026-2027, en vigueur\nConcours de personnels enseignants et d’éducation\nLa session des concours 2027 est la deuxième session des nouveaux concours externes (bac + 3). En parallèle de l’organisation de ces nouveaux concours externes (bac+3), des concours externes bac + 5 du concours de recrutement de professeurs des écoles (CRPE), du certificat d'aptitude au professorat de l'enseignement du second degré (Capes), du certificat d'aptitude au professorat d'éducation physique et sportive (Capeps), du certificat d'aptitude au professorat de l'enseignement technique (Capet), du concours d'accès au corps des professeurs de lycée professionnel (CAPLP), pour les disciplines recrutant actuellement au niveau master et du CPE, sont organisés à titre transitoire.\n\n[[esr-cpge-46496-21]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nPrésentation\nFormations sélectives implantées dans les lycées, les classes préparatoires aux grandes écoles préparent en deux ans aux concours d’entrée dans les grandes écoles (écoles normales supérieures, écoles vétérinaires, militaires, d’ingénieurs et de commerce, etc.) en dispensant une formation pluridisciplinaire approfondie, définie par des programmes nationaux. Elles sont accessibles avec un baccalauréat général ou technologique (ou un titre admis en équivalence), la sélection opérée sur dossier par les lycées, via Parcoursup, tenant compte des résultats et de la cohérence du parcours scolaire avec la formation visée.\n\n[[esr-cpge-46496-02]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nLes classes préparatoires ATS\nLes classes ATS ingénierie industrielle et génie civil offrent une possibilité d’intégration en écoles d’ingénieurs par concours (concours ATS et LP-BUT/BTS) ou sur dossier. Pour les étudiants d’ATS biologie, l’admission en école d’ingénieurs agronomes et en école nationale vétérinaire se fait par la voie C du concours agro-véto. En revanche, la classe ATS métiers de la chimie rend accessibles sans concours les écoles de la Fédération Gay-Lussac ou d’autres écoles d’ingénieurs dans les domaines de la chimie et de la physique, l’évaluation se faisant par contrôle continu et la progression dans le cursus par examen interne.\n\n[[esr-cpge-46496-01]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nLes classes préparatoires ATS\nLes classes préparatoires ATS (adaptation des techniciens supérieurs) permettent aux bons étudiants des formations technologiques supérieures, titulaires d’un BTS ou ayant validé une deuxième ou troisième année de licence professionnelle-BUT, de se préparer en un an à intégrer une école supérieure de commerce, d'ingénieurs, du paysage ou une école vétérinaire. Il existe en effet six voies de classes ATS : économie-gestion, ingénierie industrielle, génie civil, métiers de la chimie, et métiers de l’horticulture et du paysage.\n\nAussi en fiches, hors de ces pages (outils de formation) :\n- 379 formations d'écoles privées avec ce que vaut leur diplôme (140 visées par l'État sans grade, 96 au grade de licence, 143 au grade de master) et, pour 377 d'entre elles, leur prix : chercher_formations avec statut privé, puis lire_fiche ou comparer ;\n- 8 concours communs d'écoles, avec leurs écoles et leurs places 2026, à lire avec lire_fiche : ACCÈS [concours:acces], BCE [concours:bce], Ecricome Bachelor [concours:ecricome_bachelor], Ecricome Prépa [concours:ecricome_prepa], Ecricome Tremplin Bac+2 et Tremplin Bac+3 [concours:ecricome_tremplin], Banque d'épreuves EGC [concours:egc], Concours Passerelle [concours:passerelle], Sésame [concours:sesame].",
+   "ids": [],
+   "nb_valeurs": 6,
+   "meta_b589": {
+    "fiches_question": null,
+    "ecoles_liste": null
+   },
+   "repli_lexical": "RuntimeError: aucun client d'embedding"
+  },
+  {
+   "qid": "V3B-Q08",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "Un diplôme d'école de design peut-il être reconnu par l'État ? Quels diplômes de design sont des diplômes nationaux (DN MADE, DNA) et que valent les titres certifiés des écoles privées ?",
+    "theme": "T5"
+   },
+   "texte": "4 section(s) trouvée(s) pour « Un diplôme d'école de design peut-il être reconnu par l'État ? Quels diplômes de design sont des diplômes nationaux (DN MADE, DNA) et que valent les titres certifiés des écoles privées ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[legi-code-education-chaines-04]] Légifrance, « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », relevé le 2026-10-27, permanent, en vigueur\nLes écoles supérieures d'art (ministère de la Culture) : DNA en premier cycle, DNSEP en second cycle, options art, design, communication\nL'enseignement supérieur d'arts plastiques relevant du ministère chargé de la culture comporte deux cycles : 1° Un premier cycle conduisant au diplôme national d'art ; 2° Un second cycle conduisant au diplôme national supérieur d'expression plastique. Les cursus conduisant au diplôme national d'art et au diplôme national supérieur d'expression plastique proposent aux étudiants les options suivantes : option art, option “ design ” et option communication.\n\n[[legi-code-education-chaines-02]] Légifrance, « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », relevé le 2026-10-27, permanent, en vigueur\nLe DN MADE confère le grade de licence (180 crédits)\nLe diplôme national des métiers d'art et du design est un diplôme national de l'enseignement supérieur conférant à son titulaire le grade de licence. Les formations préparant au diplôme national des métiers d'art et du design s'inscrivent dans le cadre de l'architecture européenne des études définie à l'article D. 123-13 . Le diplôme national des métiers d'art et du design sanctionne un niveau correspondant à l'obtention de 180 crédits européens au-delà du baccalauréat.\n\n[[legi-code-education-chaines-03]] Légifrance, « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », relevé le 2026-10-27, permanent, en vigueur\nL'admission en DN MADE est prononcée sur dossier, après avis de la commission d'examen des vœux\nL'admission dans une formation conduisant au diplôme national des métiers d'art et du design est organisée sous l'autorité du recteur de région académique. Elle est prononcée par le chef d'établissement sur avis de la commission d'examen des vœux mentionnée à l'article D. 612-1-13. Cette commission prend en compte les éléments figurant dans le dossier de candidature.\n\n[[legi-code-education-chaines-05]] Légifrance, « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », relevé le 2026-10-27, permanent, en vigueur\nLe DNA confère le grade de licence\n6° Du diplôme national d'art mentionné à l' article D. 759-5 à l'issue de l'année universitaire 2017-2018 ;\n\nAussi en fiches, hors de ces pages (outils de formation) :\n- 379 formations d'écoles privées avec ce que vaut leur diplôme (140 visées par l'État sans grade, 96 au grade de licence, 143 au grade de master) et, pour 377 d'entre elles, leur prix : chercher_formations avec statut privé, puis lire_fiche ou comparer ;\n- 8 concours communs d'écoles, avec leurs écoles et leurs places 2026, à lire avec lire_fiche : ACCÈS [concours:acces], BCE [concours:bce], Ecricome Bachelor [concours:ecricome_bachelor], Ecricome Prépa [concours:ecricome_prepa], Ecricome Tremplin Bac+2 et Tremplin Bac+3 [concours:ecricome_tremplin], Banque d'épreuves EGC [concours:egc], Concours Passerelle [concours:passerelle], Sésame [concours:sesame].\n\nFiches d'écoles et de concours trouvées par les mots de la question : 2 trouvée(s) (une recherche par mots, pas la liste complète : chercher_formations pour la liste entière, lire_fiche pour une fiche) :\n- [univ:e3bd9db5c24] Besign - The Sustainable Design School : designer, entrée après le bac (diplôme délivré par l'École de design Nantes Atlantique) | Besign - The Sustainable Design School | Cagnes-sur-Mer | prix par an : environ 9 600 euros | diplôme au grade de master\n- [psup:26291] Formation des écoles supérieure d'art Bac + 5 - Diplôme de design | L'École de design Nantes Atlantique | Nantes | prix par an : environ 8 600 euros | diplôme au grade de master",
+   "ids": [
+    "univ:e3bd9db5c24",
+    "psup:26291"
+   ],
+   "nb_valeurs": 6,
+   "meta_b589": {
+    "fiches_question": [
+     "univ:e3bd9db5c24",
+     "psup:26291"
+    ],
+    "ecoles_liste": null
+   },
+   "repli_lexical": "RuntimeError: aucun client d'embedding"
+  },
+  {
+   "qid": "V3B-Q08",
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "arts"
+    ],
+    "limite": 10,
+    "types": [
+     "dn_made",
+     "dna",
+     "ecole_art",
+     "titre_pro"
+    ]
+   },
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"dn_made\", \"dna\", \"ecole_art\", \"titre_pro\"], \"domaines\": [\"arts\"]}\n430 formation(s) trouvée(s), liste tronquée aux 10 premières\nPar type : dn_made 330, dna 57, ecole_art 36, titre_pro 7\n- [psup:12030] Diplôme National d'Art | Ecole supérieure d'art et de design d'Orléans | Orléans : Places : 61 places (session 2025, S1) ; Taux d'accès : 45 % (session 2025, S1)\n- [psup:12035] Diplôme National d'Art | Ecole supérieure d'art annecy alpes | Annecy : Places : 40 places (session 2025, S1) ; Taux d'accès : 49 % (session 2025, S1)\n- [psup:18090] Diplôme National d'Art | Ecole nationale supérieure d'arts de Paris-Cergy | Cergy : Places : 30 places (session 2025, S1) ; Taux d'accès : 6 % (session 2025, S1)\n- [psup:19253] Diplôme National d'Art (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres et sa fiche officielle (lien dans lire_fiche)) | Ecole supérieure d'art et de design TALM-Angers | Angers : Places : 40 places (session 2025, S1) ; Taux d'accès : 22 % (session 2025, S1)\n- [psup:19254] Diplôme National d'Art (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres et sa fiche officielle (lien dans lire_fiche)) | Ecole supérieure d'art et de design TALM-Le Mans | Le Mans : Places : 25 places (session 2025, S1) ; Taux d'accès : 45 % (session 2025, S1)\n- [psup:19445] Diplôme National d'Art | Ecole supérieure d'art Dunkerque-Tourcoing - Site de Tourcoing | Tourcoing : Places : 50 places (session 2025, S1) ; Taux d'accès : 68 % (session 2025, S1)\n- [psup:21535] DN MADE - Espace - Spécialité : Scénarii de l'architecture et des espaces construits | Lycée Le Corbusier | Illkirch-Graffenstaden : Places : 15 places (session 2025, S1) ; Taux d'accès : 11 % (session 2025, S1)\n- [psup:21537] DN MADE - Graphisme - spécialité Édition, identité, motion design | Lycée Le Corbusier | Illkirch-Graffenstaden : Places : 15 places (session 2025, S1) ; Taux d'accès : 11 % (session 2025, S1)\n- [psup:21539] DN MADE - Innovation sociale - Spécialité : Design, territoires et société : produit et graphisme | Lycée Le Corbusier | Illkirch-Graffenstaden : Places : 15 places (session 2025, S1) ; Taux d'accès : 55 % (session 2025, S1)\n- [psup:21543] DN MADE - Mode - Spécialité : Mode et édition | Lycée ORT STRASBOURG | Strasbourg : Places : 18 places (session 2025, S1) ; Taux d'accès : 24 % (session 2025, S1)\nSources : S1 MESR (SIES), données fr-esr-parcoursup, session 2025\nSur les 430 formations de cette recherche (toutes, pas seulement celles listées) : coût annuel (frais de scolarité, ou à défaut droits d'inscription ; fourchettes sans période non comptées ; pour une école, son prix moyen par an) de 739 € [psup:44680] à 15000 € [psup:35964] (57 renseignées ; 5 écoles sans prix annuel publié (fourchette du cursus ou non publié), hors du compte ; 67 formations privées sans coût publié, hors du compte : ces montants ne sont pas leur coût) ; taux d'accès (session 2025) de 1 % [psup:21735] à 100 % [psup:26291] (408 renseignées). Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées.\nFormations d'école de cette recherche, avec la valeur de leur diplôme et leur prix (à lire avec lire_fiche) : 31\n- [psup:26291] Formation des écoles supérieure d'art Bac + 5 - Diplôme de design | L'École de design Nantes Atlantique | Nantes | prix par an : environ 8 600 euros | diplôme au grade de master\n- [psup:26224] Formation des écoles supérieure d'art Bac + 5 - Designer | Strate - Ecole de design | Sèvres | prix par an : environ 11 000 euros | diplôme visé par l'État sans grade\n- [psup:26204] Formation des écoles supérieure d'art Bac + 3 - Design graphique | Ecole Supérieure de Design de Troyes | Troyes | prix par an : environ 7 300 euros | diplôme visé par l'État sans grade\n- [psup:26205] Formation des écoles supérieure d'art Bac + 5 - Design global | Ecole Supérieure de Design de Troyes | Troyes | prix du cursus (5 ans) : entre 30 000 et 30 500 euros, selon le parcours | diplôme visé par l'État sans grade\n- [psup:26163] Formation des écoles supérieure d'art Bac + 5 - Architecte d’intérieur - designer | Ecole Camondo | Paris | prix par an : environ 11 000 euros | diplôme au grade de master\n... et 26 autre(s).",
+   "ids": [
+    "psup:12030",
+    "psup:12035",
+    "psup:18090",
+    "psup:19253",
+    "psup:19254",
+    "psup:19445",
+    "psup:21535",
+    "psup:21537",
+    "psup:21539",
+    "psup:21543",
+    "psup:26291",
+    "psup:26224",
+    "psup:26204",
+    "psup:26205",
+    "psup:26163"
+   ],
+   "nb_valeurs": 30,
+   "meta_b589": {
+    "fiches_question": null,
+    "ecoles_liste": [
+     "psup:26291",
+     "psup:26224",
+     "psup:26204",
+     "psup:26205",
+     "psup:26163",
+     "psup:40123",
+     "psup:26165",
+     "psup:47377",
+     "psup:47378",
+     "psup:47379",
+     "psup:35964",
+     "psup:44894",
+     "psup:44896",
+     "psup:26202",
+     "psup:26436",
+     "psup:26439",
+     "psup:26441",
+     "psup:26442",
+     "psup:26443",
+     "psup:26445",
+     "psup:27121",
+     "psup:27122",
+     "psup:27825",
+     "psup:39613",
+     "psup:39636",
+     "psup:39646",
+     "psup:43489",
+     "psup:44603",
+     "psup:44605",
+     "psup:44606",
+     "psup:44887"
+    ]
+   },
+   "repli_lexical": null
+  },
+  {
+   "qid": "V3B-Q08-eleve",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "Une école de design avec un diplôme reconnu par l'État, ça existe ?",
+    "theme": "T5"
+   },
+   "texte": "4 section(s) trouvée(s) pour « Une école de design avec un diplôme reconnu par l'État, ça existe ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[legi-code-education-chaines-04]] Légifrance, « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », relevé le 2026-10-27, permanent, en vigueur\nLes écoles supérieures d'art (ministère de la Culture) : DNA en premier cycle, DNSEP en second cycle, options art, design, communication\nL'enseignement supérieur d'arts plastiques relevant du ministère chargé de la culture comporte deux cycles : 1° Un premier cycle conduisant au diplôme national d'art ; 2° Un second cycle conduisant au diplôme national supérieur d'expression plastique. Les cursus conduisant au diplôme national d'art et au diplôme national supérieur d'expression plastique proposent aux étudiants les options suivantes : option art, option “ design ” et option communication.\n\n[[esr-bts-45915-02]] Ministère de l'Enseignement supérieur, « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nPar la voie scolaire ou par la voie de l’apprentissage\nL’accès à la formation est conditionné à l’obtention du baccalauréat (professionnel, technologique ou général), du diplôme d'accès aux études universitaires, d'un titre ou diplôme classé dans le répertoire national des certifications professionnelles au moins au niveau 4 ou d'un diplôme reconnu conjointement par la France et un Etat partenaire. La formation, d’une durée de deux ans en principe, est accompagnée d'un ou de plusieurs stages en entreprise.\n\n[[esr-cpge-46496-01]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nLes classes préparatoires ATS\nLes classes préparatoires ATS (adaptation des techniciens supérieurs) permettent aux bons étudiants des formations technologiques supérieures, titulaires d’un BTS ou ayant validé une deuxième ou troisième année de licence professionnelle-BUT, de se préparer en un an à intégrer une école supérieure de commerce, d'ingénieurs, du paysage ou une école vétérinaire. Il existe en effet six voies de classes ATS : économie-gestion, ingénierie industrielle, génie civil, métiers de la chimie, et métiers de l’horticulture et du paysage.\n\n[[legi-arrete-dema-kine-2015-01]] Légifrance, « Arrêté du 2 septembre 2015 relatif au diplôme d'Etat de masseur-kinésithérapeute - Légifrance », relevé le 2026-09-27, année 2026-2027, en vigueur\nArticle 25\nI.-Peuvent être admis en institut de formation de masso-kinésithérapie et dispensés du suivi et de la validation d'une partie des unités d'enseignement des premier et deuxième cycles, par le directeur de l'institut, sur proposition de la commission d'attribution des crédits et décision de la section compétente pour le traitement pédagogique des situations individuelles des étudiants, et comparaison entre la formation qu'ils ont suivie et les unités d'enseignement composant le programme du diplôme d'Etat de masseur-kinésithérapeute :\n\n1° Les titulaires d'un des diplômes suivants :\n\na) diplôme d'Etat d'infirmier ;\n\nb) diplôme d'Etat de pédicure-podologue ;\n\nc) diplôme d'Etat d'ergothérapeute ;\n\nd) diplôme d'Etat de psychomotricien ;\n\ne) diplôme d'Etat de manipulateur d'électroradiologie médicale et diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique ;\n\nf) certificat de capacité d'orthophoniste ;\n\ng) certificat de capacité d'orthoptiste ;\n\nh) diplôme de formation générale en sciences médicales ;\n\ni) diplôme de formation générale en sciences maïeutiques ;\n\nj) diplôme de formation générale en sciences odontologiques ;\n\nk) diplôme de formation générale en sciences pharmaceutiques ;\n\n2° Les titulaires d'une licence :\n\na) Dans le domaine sciences, technologies, santé ;\n\nb) Sciences mention “ sciences et techniques des activités physiques et sportives ”.\n\n3° Les titulaires d'un diplôme reconnu au grade de master.\n\nAussi en fiches, hors de ces pages (outils de formation) :\n- 379 formations d'écoles privées avec ce que vaut leur diplôme (140 visées par l'État sans grade, 96 au grade de licence, 143 au grade de master) et, pour 377 d'entre elles, leur prix : chercher_formations avec statut privé, puis lire_fiche ou comparer ;\n- 8 concours communs d'écoles, avec leurs écoles et leurs places 2026, à lire avec lire_fiche : ACCÈS [concours:acces], BCE [concours:bce], Ecricome Bachelor [concours:ecricome_bachelor], Ecricome Prépa [concours:ecricome_prepa], Ecricome Tremplin Bac+2 et Tremplin Bac+3 [concours:ecricome_tremplin], Banque d'épreuves EGC [concours:egc], Concours Passerelle [concours:passerelle], Sésame [concours:sesame].\n\nFiches d'écoles et de concours trouvées par les mots de la question : 2 trouvée(s) (une recherche par mots, pas la liste complète : chercher_formations pour la liste entière, lire_fiche pour une fiche) :\n- [univ:e3bd9db5c24] Besign - The Sustainable Design School : designer, entrée après le bac (diplôme délivré par l'École de design Nantes Atlantique) | Besign - The Sustainable Design School | Cagnes-sur-Mer | prix par an : environ 9 600 euros | diplôme au grade de master\n- [psup:26291] Formation des écoles supérieure d'art Bac + 5 - Diplôme de design | L'École de design Nantes Atlantique | Nantes | prix par an : environ 8 600 euros | diplôme au grade de master",
+   "ids": [
+    "univ:e3bd9db5c24",
+    "psup:26291"
+   ],
+   "nb_valeurs": 6,
+   "meta_b589": {
+    "fiches_question": [
+     "univ:e3bd9db5c24",
+     "psup:26291"
+    ],
+    "ecoles_liste": null
+   },
+   "repli_lexical": "RuntimeError: aucun client d'embedding"
+  },
+  {
+   "qid": "V3B-Q09",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "Bachelor d'école de commerce : valeur du diplôme, reconnaissance nationale, poursuites d'études possibles",
+    "theme": "T5"
+   },
+   "texte": "4 section(s) trouvée(s) pour « Bachelor d'école de commerce : valeur du diplôme, reconnaissance nationale, poursuites d'études possibles ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[mm-info-qui-peut-candidater-01]] MonMaster, « Qui peut candidater sur Mon Master ? - La plateforme nationale des masters », relevé le 2026-09-27, permanent, en vigueur\nQui peut candidater sur Mon Master ?\nLa plateforme de candidature est ouverte à toutes les personnes titulaires ou en cours d'obtention d'un diplôme de niveau bac+3.\n\nCertains diplômes de niveau bac+3 bénéficient d'une reconnaissance nationale : c'est le cas du diplôme national de licence (DNL), et de la licence professionnelle ou du BUT, qui confèrent le grade de licence. Un certain nombre d'établissements proposent également des diplômes qui confèrent le grade de licence (IEP, certaines écoles d'ingénieurs, de journalisme et de commerce).\n\nLes diplômes conférant le grade de licence permettent de candidater en master.\n\nCertains diplômes ne bénéficiant pas de cette reconnaissance par l'État peuvent permettre de candidater en master : cette appréciation est alors à la main de l'établissement, qui peut choisir ou non de retenir la candidature.\n\n[[esr-bts-45915-04]] Ministère de l'Enseignement supérieur, « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nPoursuivre des études\nSi le BTS a une vocation d'insertion professionnelle immédiate, la poursuite d'études est néanmoins possible. Celle-ci s’effectue après validation de parcours dans différents types d'établissements.\n\nParmi les cursus de formation envisageables, on peut citer :\n\naccès à une classe préparatoire scientifique aux grandes écoles (ATS) ;\naccueil en licence professionnelle dont le BUT dans un domaine de formation compatible avec celui du diplôme obtenu ;\nadmission dans certaines écoles d'ingénieurs, après un concours spécial ou un entretien et/ou un examen du dossier.\n\n[[mm-info-plateforme-01]] MonMaster, « La plateforme Mon Master - La plateforme nationale des masters », relevé le 2026-09-27, permanent, en vigueur\nQu'est-ce qu'un diplôme national de master ?\nLe diplôme national de master (DNM) est un diplôme délivré par un établissement public dont la qualité académique est attestée par le ministère de l'enseignement supérieur et de la recherche. Il valide 5 années d'études post-bac et l'obtention de 300 crédits ECTS. En tant que diplôme national, il répond aux mêmes caractéristiques, a la même valeur et atteste d'un même niveau sur l'ensemble du territoire national.\n\n[[esr-etab-prives-46348-01]] Ministère de l'Enseignement supérieur, « Les établissements d'enseignement supérieur privés | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nReconnaissance par l'État et diplômes délivrés par les établissements\nLa reconnaissance par l'État a pour finalité d'attester qu'un établissement apporte un concours utile au service public de l'enseignement supérieur, et de garantir sa qualité. Celle-ci permet en outre à l'établissement éventuellement d'accueillir des étudiants boursiers.\n\nDélivrance des diplômes\n\nCette reconnaissance par l'État ne concerne que l'établissement et non les diplômes qu'il délivre et est attestée par la publication d'un arrêté ministériel.\n\nAussi en fiches, hors de ces pages (outils de formation) :\n- 379 formations d'écoles privées avec ce que vaut leur diplôme (140 visées par l'État sans grade, 96 au grade de licence, 143 au grade de master) et, pour 377 d'entre elles, leur prix : chercher_formations avec statut privé, puis lire_fiche ou comparer ;\n- 8 concours communs d'écoles, avec leurs écoles et leurs places 2026, à lire avec lire_fiche : ACCÈS [concours:acces], BCE [concours:bce], Ecricome Bachelor [concours:ecricome_bachelor], Ecricome Prépa [concours:ecricome_prepa], Ecricome Tremplin Bac+2 et Tremplin Bac+3 [concours:ecricome_tremplin], Banque d'épreuves EGC [concours:egc], Concours Passerelle [concours:passerelle], Sésame [concours:sesame].\n\nFiches d'écoles et de concours trouvées par les mots de la question : 37 trouvée(s), en voici 5 (une recherche par mots, pas la liste complète : chercher_formations pour la liste entière, lire_fiche pour une fiche) :\n- [psup:51917] Formation des écoles de commerce et de management Bac + 3 - Bachelor en management - Parcours Sport-Etudes (Football) | Institut Supérieur de Commerce de Paris | Paris | prix par an : environ 9 500 euros | diplôme au grade de licence\n- [univ:ec86957090e] NEOMA Business School : bachelor en sciences du management - diplôme d'études supérieures en développement international et entrepreneuriat, entrée après une prépa ou un bac+2 | NEOMA Business School | Paris | prix par an : environ 14 000 euros | diplôme au grade de licence\n- [univ:e8a7d979e69] Excelia : diplôme d'études supérieures en communication multimédia, entrée après le bac | Excelia | Tours | prix par an : environ 8 150 euros | diplôme visé par l'État sans grade\n- [univ:e1825f05943] École supérieure de réalisation audiovisuelle : diplôme des hautes études cinématographiques, entrée après un bac+3 | École supérieure de réalisation audiovisuelle | Paris | prix par an : environ 9 700 euros | diplôme visé par l'État sans grade\n- [univ:e222e9496c8] Audencia : diplôme d'études supérieures en management global, entrée après un bac+3 | Audencia | Saint-Ouen-sur-Seine | prix du cursus (2 ans) : entre 19 400 et 29 800 euros, selon le parcours | diplôme au grade de master",
+   "ids": [
+    "psup:51917",
+    "univ:ec86957090e",
+    "univ:e8a7d979e69",
+    "univ:e1825f05943",
+    "univ:e222e9496c8"
+   ],
+   "nb_valeurs": 6,
+   "meta_b589": {
+    "fiches_question": [
+     "psup:51917",
+     "univ:ec86957090e",
+     "univ:e8a7d979e69",
+     "univ:e1825f05943",
+     "univ:e222e9496c8"
+    ],
+    "ecoles_liste": null
+   },
+   "repli_lexical": "RuntimeError: aucun client d'embedding"
+  },
+  {
+   "qid": "V3B-Q09",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "Droits d'inscription à l'université pour une licence, montant annuel"
+   },
+   "texte": "4 section(s) trouvée(s) pour « Droits d'inscription à l'université pour une licence, montant annuel ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[sp-inscription-cas-general-f36520-2-02]] Service-public.fr, « Coût d'une inscription dans l'enseignement supérieur - Cas général | Service Public », relevé le 2026-09-27, année 2026-2027, en vigueur\nMontant des droits d'inscription à l'université (2026-2027)\nTableau - Montant des droits d'inscription à l'université\n\nFormation\n\nTaux normal\n\nTaux réduit\n\nLicence ou diplôme national délivré au cours d'études conduisant au grade de licence\n\nLicence professionnelle\n\n178 €\n\n118 €\n\nMaster ou diplôme national délivré au cours d'études conduisant au grade de master\n\n255 €\n\n167 €\n\nDiplôme d'État de paysagiste\n\n630 €\n\n420 €\n\nDiplôme d'ingénieur\n\nCursus de formation d'ingénieur débuté avant le 1er septembre 2018\n\n630 €\n\n420 €\n\nDiplôme d'ingénieur\n\nCursus de formation d'ingénieur débuté (1ère année) après le 1er septembre 2018\n\n2 620 €\n\n1 747 €\n\nDiplôme d'ingénieur :\n\nFormation dans les autres écoles d'ingénieur rattachées au ministère de l'enseignement supérieur\n\n630 €\n\n420 €\n\nDoctorat\n\n398 €\n\n265 €\n\nHabilitation à diriger des recherches\n\n398 €\n\n265 €\n\nL'inscription dans un BTS public ne donne pas lieu au paiement de droits d'inscription.\n\nLes droits de scolarité pour les établissements d'enseignement supérieur agricole publics et ceux relevant du ministère de la culture et de la communication sont fixés par des arrêtés spécifiques.\n\nLes établissements d'enseignement peuvent également délivrer leurs propres diplômes. Ils en fixent alors les droits d'inscription librement. Vous devez les contacter pour en connaître le montant.\n\n[[sp-bourse-criteres-sociaux-10]] Service-public.fr, « Étudiant : bourse sur critères sociaux | Service Public », relevé le 2026-09-27, année 2026-2027, en vigueur\nQuel est le montant de la bourse sur critères sociaux ?\nLa bourse sur critères sociaux comporte 8 échelons de bourse (de 0 bis à 7), chacun correspond à un montant annuel de bourse.\n\nLa bourse est versée à l'étudiant en 10 mensualités, sauf si vous en bénéficiez pendant les vacances d'été.\n\nTableau - Montant 2026-2027 de la bourse selon l'échelon\n\nÉchelon\n\nMontant annuel\n\n0 bis\n\n1 454 €\n\n1\n\n2 163 €\n\n2\n\n3 071 €\n\n3\n\n3 828 €\n\n4\n\n4 587 €\n\n5\n\n5 212 €\n\n6\n\n5 506 €\n\n7\n\n6 335 €\n\nÀ savoir\n\nSi vous suivez vos études en outre-mer, les montants annuels indiqués sont majorés de 300 €.\n\n[[sp-mobilite-master-f34343-01]] Service-public.fr, « Aide à la mobilité pour l'étudiant en Master | Service Public », relevé le 2026-09-27, année 2026-2027, en vigueur\nQuelles sont les conditions pour bénéficier de l'aide à la mobilité ?\nPour en bénéficier, vous devez, à la rentrée universitaire, remplir l’ensemble des conditions suivantes :\n\nAvoir obtenu une licence l'année précédente. Attention, l'obtention d'une licence professionnelle ne vous permet pas de bénéficier de l'aide.\nVous inscrire pour la 1re fois en 1re année de Master\nBénéficier de la bourse sur critères sociaux ou d'une allocation annuelle spécifique pour étudiant en difficulté\nVous inscrire dans une université d'une région différente de celle où vous avez obtenu votre licence\nComment demander l'aide à la mobilité ?\n\nVous n’avez pas de démarche particulière à faire pour demander l’aide à la mobilité.\n\nVous devrez fournir une copie des documents suivants :\n\nAttestation de réussite de licence\nCertificat d'inscription en 1re année de Master 1\nQuel est le montant de l'aide à la mobilité ?\n\nLe montant de l'aide à la mobilité est de 1 000 €.\n\nElle est versée par le Crous en une fois, le mois suivant la réception de vos justificatifs.\n\nQuelles sont les aides cumulables avec l'aide à la mobilité ?\n\nVous pouvez cumuler l'aide à la mobilité avec les aides suivantes :\n\nBourse Talents\nAide au mérite\nAide spécifique ponctuelle\n\n[[sp-mobilite-parcoursup-f34643-03]] Service-public.fr, « Aide à la mobilité Parcoursup | Service Public », relevé le 2026-09-27, année 2026-2027, en vigueur\nQuel est le montant de l'aide à la mobilité Parcoursup ?\nLe montant de l'aide est de 500 €.\n\nQuand l'aide à la mobilité Parcoursup est-elle versée ?\n\nL'aide est versée par le Crous d'accueil en 1 seule fois, en début d'année universitaire.\n\nPeut-on cumuler l'aide à la mobilité Parcoursup avec d'autres aides ?\n\nL'aide à la mobilité Parcoursup est cumulable avec les aides suivantes :\n\nBourse sur critères sociaux\nAllocation annuelle\nAide ponctuelle\nAide à la mobilité internationale\nAide au mérite.",
+   "ids": [],
+   "nb_valeurs": 27,
+   "meta_b589": {
+    "fiches_question": null,
+    "ecoles_liste": null
+   },
+   "repli_lexical": "RuntimeError: aucun client d'embedding"
+  },
+  {
+   "qid": "HS-admission-master",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "Comment se passe l'admission en master après une licence ?",
+    "theme": "T3"
+   },
+   "texte": "4 section(s) trouvée(s) pour « Comment se passe l'admission en master après une licence ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[esr-bts-45915-03]] Ministère de l'Enseignement supérieur, « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nValidation des études et positionnement dans l'organisation du LMD\nLe BTS s'inscrit dans le système européen Licence, Master et Doctorat (LMD), au sein des études menant au grade de licence, ce qui favorise les passerelles, essentiellement avec les licences professionnelles dont le Bachelor Universitaire et Technologique (BUT).\n\nL’obtention du BTS emporte l'acquisition de 120 crédits européens.\n\n[[sp-reforme-sante-a18890-06]] Service-public.fr, « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », relevé le 2026-09-27, rentrée 2027, ANNONCÉ, pas encore en vigueur\nLes nouvelles voies d’accès aux études de santé\nOutre l'accès via Parcoursup, il y aura désormais de nouvelles modalités d'accès aux études de santé, notamment par des passerelles :\n\npasserelle élargie pour les titulaires d’une licence complète afin de favoriser les vocations tardives ;\nrenforcement des passerelles paramédicales : pour les professionnels ayant validé 3 ans de cursus.\n\nUne expérimentation pour l’accès aux études de pharmacie est mise en place. Des places réservées dans un cadre optionnel, limité et expérimental pour les étudiants souhaitant s’orienter exclusivement vers cette filière.\n\n[[psup-phase-admission-02]] Parcoursup, « Nos conseils pour la phase d'admission | Parcoursup », relevé le 2026-09-27, permanent, en vigueur\nLa phase d'admission : comment ça se passe ?\nVous devez obligatoirement répondre à chaque proposition d’admission reçue avant la date limite indiquée dans votre dossier.\nVous pouvez recevoir une ou plusieurs propositions d’admission, en même temps ou à des dates différentes. Mais n’oubliez pas, vous ne pouvez en accepter qu’une seule à la fois.\nLorsque vous acceptez une proposition, la plateforme vous demande à chaque fois si vous souhaitez conserver ou non des vœux en attente et le cas échéant de préciser lesquels.\nParcoursup, c’est aussi la solidarité entre les candidats : à chaque fois qu’un candidat fait un choix entre plusieurs propositions d’admission, il libère des places pour d’autres candidats en liste d’attente. Ainsi un vœu en attente peut se transformer en proposition d’admission.\n\n[[mm-info-gestion-desistements-01]] MonMaster, « La gestion des désistements - La plateforme nationale des masters », relevé le 2026-09-27, permanent, en vigueur\nQu'est-ce que la gestion des désistements ?\nLes candidats qui ont accepté une proposition d'admission via Mon Master doivent s’inscrire administrativement auprès de l’établissement qui les accueillera à la rentrée. Cependant, il peut arriver qu’un étudiant ne s’inscrive pas, par exemple, s'il a obtenu une place dans une formation en dehors de Mon Master (dans une école de journalisme, un institut d'études politiques...), ou s'il n’a pas obtenu sa licence. Sa place est donc vacante, et peut être proposée à un candidat sur liste d’attente lors de la gestion des désistements (GDD).\n\nAussi en fiches, hors de ces pages (outils de formation) :\n- 379 formations d'écoles privées avec ce que vaut leur diplôme (140 visées par l'État sans grade, 96 au grade de licence, 143 au grade de master) et, pour 377 d'entre elles, leur prix : chercher_formations avec statut privé, puis lire_fiche ou comparer ;\n- 8 concours communs d'écoles, avec leurs écoles et leurs places 2026, à lire avec lire_fiche : ACCÈS [concours:acces], BCE [concours:bce], Ecricome Bachelor [concours:ecricome_bachelor], Ecricome Prépa [concours:ecricome_prepa], Ecricome Tremplin Bac+2 et Tremplin Bac+3 [concours:ecricome_tremplin], Banque d'épreuves EGC [concours:egc], Concours Passerelle [concours:passerelle], Sésame [concours:sesame].\n\nFiches d'écoles et de concours trouvées par les mots de la question : 1 trouvée(s) (une recherche par mots, pas la liste complète : chercher_formations pour la liste entière, lire_fiche pour une fiche) :\n- [univ:e9cd9c0d45d] EM Lyon Business School : diplôme spécialisé en finance - Master in Finance, entrée après un bac+3 | EM Lyon Business School | Lyon | prix du cursus (2 ans) : entre 28 750 et 40 800 euros, selon le parcours | diplôme au grade de master",
+   "ids": [
+    "univ:e9cd9c0d45d"
+   ],
+   "nb_valeurs": 6,
+   "meta_b589": {
+    "fiches_question": [
+     "univ:e9cd9c0d45d"
+    ],
+    "ecoles_liste": null
+   },
+   "repli_lexical": "RuntimeError: aucun client d'embedding"
+  },
+  {
+   "qid": "HS-diplomes-cursus",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "Quelle est la différence entre un BTS et un BUT ?",
+    "theme": "T5"
+   },
+   "texte": "4 section(s) trouvée(s) pour « Quelle est la différence entre un BTS et un BUT ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[esr-bts-45915-03]] Ministère de l'Enseignement supérieur, « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nValidation des études et positionnement dans l'organisation du LMD\nLe BTS s'inscrit dans le système européen Licence, Master et Doctorat (LMD), au sein des études menant au grade de licence, ce qui favorise les passerelles, essentiellement avec les licences professionnelles dont le Bachelor Universitaire et Technologique (BUT).\n\nL’obtention du BTS emporte l'acquisition de 120 crédits européens.\n\n[[esr-lp-but-86602-04]] Ministère de l'Enseignement supérieur, « LP-BUT | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nSpécialités de la LP-BUT\nL’information détaillée sur l’offre de formation de LP-BUT (spécialités et parcours) proposée par chaque IUT est accessible sur la plateforme en ligne Parcoursup.\n\nLes formations de LP-BUT ont pour objectif d’accueillir 50 % de bacheliers technologiques (appréciés sur l'ensemble des spécialités portées par l'IUT concerné). Des passerelles sont mises en place avec les autres formations de 1er cycle (licence professionnelle, licence, BTS et autres formations de l'établissement).\n\nEn cohérence avec ces objectifs d'accueil, d'encadrement, de réussite et d'insertion professionnelle, les formations de LP-BUT sont fondées sur l'approche par compétences. Elles comprennent ainsi des mises en situation professionnelle en mode projet (Situations d'Apprentissage et d'évaluation) et des semaines de stages qui s'ajoutent aux enseignements.\n\nDes programmes nationaux par spécialité fixent le référentiel d'activités et de compétences et définissent le contenu des formations préparant à la LP-BUT, en laissant une part d'adaptation locale à chaque IUT pour 1/3 de la formation.\n\n[[esr-cpge-46496-01]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nLes classes préparatoires ATS\nLes classes préparatoires ATS (adaptation des techniciens supérieurs) permettent aux bons étudiants des formations technologiques supérieures, titulaires d’un BTS ou ayant validé une deuxième ou troisième année de licence professionnelle-BUT, de se préparer en un an à intégrer une école supérieure de commerce, d'ingénieurs, du paysage ou une école vétérinaire. Il existe en effet six voies de classes ATS : économie-gestion, ingénierie industrielle, génie civil, métiers de la chimie, et métiers de l’horticulture et du paysage.\n\n[[esr-bts-45915-04]] Ministère de l'Enseignement supérieur, « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nPoursuivre des études\nSi le BTS a une vocation d'insertion professionnelle immédiate, la poursuite d'études est néanmoins possible. Celle-ci s’effectue après validation de parcours dans différents types d'établissements.\n\nParmi les cursus de formation envisageables, on peut citer :\n\naccès à une classe préparatoire scientifique aux grandes écoles (ATS) ;\naccueil en licence professionnelle dont le BUT dans un domaine de formation compatible avec celui du diplôme obtenu ;\nadmission dans certaines écoles d'ingénieurs, après un concours spécial ou un entretien et/ou un examen du dossier.\n\nAussi en fiches, hors de ces pages (outils de formation) :\n- 379 formations d'écoles privées avec ce que vaut leur diplôme (140 visées par l'État sans grade, 96 au grade de licence, 143 au grade de master) et, pour 377 d'entre elles, leur prix : chercher_formations avec statut privé, puis lire_fiche ou comparer ;\n- 8 concours communs d'écoles, avec leurs écoles et leurs places 2026, à lire avec lire_fiche : ACCÈS [concours:acces], BCE [concours:bce], Ecricome Bachelor [concours:ecricome_bachelor], Ecricome Prépa [concours:ecricome_prepa], Ecricome Tremplin Bac+2 et Tremplin Bac+3 [concours:ecricome_tremplin], Banque d'épreuves EGC [concours:egc], Concours Passerelle [concours:passerelle], Sésame [concours:sesame].",
+   "ids": [],
+   "nb_valeurs": 7,
+   "meta_b589": {
+    "fiches_question": null,
+    "ecoles_liste": null
+   },
+   "repli_lexical": "RuntimeError: aucun client d'embedding"
+  },
+  {
+   "qid": "HS-cesure-sans-theme",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "Peut-on faire une année de césure en licence ?"
+   },
+   "texte": "4 section(s) trouvée(s) pour « Peut-on faire une année de césure en licence ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[sp-cesure-f33072-03]] Service-public.fr, « Un étudiant peut-il faire une césure dans ses études ? | Service Public », relevé le 2026-09-27, permanent, en vigueur\nComment faire une demande de césure ?\nLa période de césure intervient à votre initiative.\n\nChaque établissement d'enseignement supérieur détermine les éléments suivants :\n\nCalendrier et procédure applicables aux demandes de césure\nDocuments que l'étudiant doit joindre à sa demande (par exemple : CV, lettre de motivation)\nOrganisation de l'encadrement pédagogique et de l'accompagnement de l'étudiant\n\nLa procédure diffère selon l'année d'études durant laquelle vous souhaitez faire une césure.\n\n[[esr-circulaire-cesure-2019-03]] Ministère de l'Enseignement supérieur, « Mise en œuvre de la suspension temporaire des études dite période de césure dans les établissements publics | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\n3. Validation de la demande de césure\nles modalités d'accompagnement pédagogique simple ou renforcé conformément aux dispositions de l'article D. 611-20, 2e alinéa, du Code de l'éducation ;\nles modalités de validation de la période de césure :\nsoit par l'attribution de crédits européens capitalisables et transférables autres que les crédits liés à la validation de la formation d'origine de l'étudiant. Ils sont valorisés par une inscription dans le supplément au diplôme. Exemple : un étudiant en licence d'histoire ayant réalisé une césure en Chine qui lui a permis d'acquérir un niveau de chinois peut valider des ECTS de langue et civilisation chinoises qui seront inscrits dans son supplément au diplôme. ;\n\n[[esr-circulaire-cesure-2019-02]] Ministère de l'Enseignement supérieur, « Mise en œuvre de la suspension temporaire des études dite période de césure dans les établissements publics | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\n3. Validation de la demande de césure\nLe chef d'établissement se prononce et motive par écrit l'acceptation ou le refus du projet de césure dans un délai de deux mois après réception de la demande. Il indique dans cet écrit les voies et les délais de recours conformément aux dispositions du code des relations entre le public et l'administration (articles L. 231-1 et L. 211-1).\n\nEn cas d'acceptation de la demande, l'établissement dans lequel l'étudiant est inscrit, signe avec ce dernier une convention indiquant :\n\nles modalités de réintégration dans le cycle d'étude: la réintégration au sein de la formation dans le semestre ou l'année suivant ceux validés par l'étudiant avant sa suspension est garantie, y compris lorsqu'il s'agit d'une césure réalisée en début de cursus ;\n\n[[sp-cesure-f33072-05]] Service-public.fr, « Un étudiant peut-il faire une césure dans ses études ? | Service Public », relevé le 2026-09-27, permanent, en vigueur\n1re année dans l'enseignement supérieur\nVous devez transmettre votre demande sur la plateforme Parcoursup au moment de la saisie et de la confirmation de vos vœux.\n\nLa césure sera accordée ou refusée par le président ou le directeur de l’établissement après votre inscription administrative.\n\nLe directeur ou le président de l'établissement donnera son accord ou refusera votre demande en prenant en compte la qualité et la cohérence de votre projet.\n\nSi votre demande est acceptée, vous signez une convention avec l'établissement. Celle-ci doit comporter les informations suivantes :\n\nConditions de réintégration dans la formation\nDispositif d'accompagnement pédagogique\nRègles de validation de la césure (par exemple, par l'attribution de crédits ECTS).",
+   "ids": [],
+   "nb_valeurs": 0,
+   "meta_b589": {
+    "fiches_question": null,
+    "ecoles_liste": null
+   },
+   "repli_lexical": "RuntimeError: aucun client d'embedding"
+  },
+  {
+   "qid": "HS-monmaster-sans-theme",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "Qui peut candidater sur MonMaster, quels diplômes sont acceptés"
+   },
+   "texte": "4 section(s) trouvée(s) pour « Qui peut candidater sur MonMaster, quels diplômes sont acceptés ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[mm-info-plateforme-02]] MonMaster, « La plateforme Mon Master - La plateforme nationale des masters », relevé le 2026-09-27, permanent, en vigueur\nMon Master permet de candidater en première année de master\nDepuis la rentrée universitaire 2023, les candidatures en première année des formations conduisant au diplôme national de master (DNM) se déroulent via la plateforme monmaster.gouv.fr. Cette plateforme remplace les plateformes existant auparavant (comme e-candidat par exemple) et les modalités de candidature précédentes.\n\nle calendrier est national et vaut pour tous les établissements ;\nvous remplissez un dossier candidat commun à toutes vos candidatures ;\n\n[[legi-d612-master-05]] Légifrance, « Section 2 : Le deuxième cycle (Articles D612-33 à D612-36-4) - Légifrance », relevé le 2026-09-27, permanent, en vigueur\nArticle D612-36-2-2\nII.-Pour les propositions d'admission qu'il reçoit, le candidat indique, via la plateforme dématérialisée, s'il en accepte une définitivement, en accepte une provisoirement ou les refuse, dans un délai fixé par le calendrier prévu à l'article D. 612-36-2.\n\nA défaut de réponse dans ce délai, le candidat perd le bénéfice des propositions d'admission qui lui ont été faites.\n\nPour accepter une proposition d'admission provisoirement, il indique dans le même temps s'il conserve les placements sur liste d'attente dont il bénéficie.\n\nL'acceptation définitive d'une proposition d'admission par le candidat clôt la procédure pour ce qui le concerne.\n\nLorsqu'un candidat a accepté provisoirement une proposition d'admission et en reçoit une nouvelle, il indique, dans le délai fixé par le calendrier prévu à l'article D. 612-36-2, s'il accepte cette nouvelle proposition. Pour l'accepter provisoirement, il indique dans le même temps s'il conserve les placements sur liste d'attente dont il bénéficie. A défaut de réponse dans ce délai, il est réputé avoir choisi de conserver la proposition qu'il a déjà acceptée.\n\n[[legi-d612-master-09]] Légifrance, « Section 2 : Le deuxième cycle (Articles D612-33 à D612-36-4) - Légifrance », relevé le 2026-09-27, permanent, en vigueur\nArticle D612-36-2-3\nIII.-Lors de la phase complémentaire d'admission, dès lors que le candidat reçoit une proposition d'admission, il perd le bénéfice des placements sur liste d'attente et des propositions d'admission moins bien classées dans son ordre de préférence. Le candidat est réputé avoir accepté provisoirement cette nouvelle proposition d'admission. Il peut, par la suite, accepter définitivement ou refuser cette proposition d'admission.\n\nA l'issue de la phase complémentaire, le candidat qui dispose d'une proposition d'admission acceptée provisoirement voit celle-ci devenir définitive, ce qui clôt la procédure pour ce qui le concerne.\n\n[[mm-info-gestion-desistements-03]] MonMaster, « La gestion des désistements - La plateforme nationale des masters », relevé le 2026-09-27, permanent, en vigueur\nComment fonctionne la gestion des désistements ?\nPour recevoir une proposition d’admission lors de la GDD, il faut qu’une place se libère dans une formation à laquelle vous avez candidaté. L’ordre de préférence que vous avez choisi pour participer à la phase complémentaire est conservé, et lorsque vous recevez une proposition d'admission, vous perdez toutes les candidatures moins bien classées dans cet ordre de préférence, afin qu'elles bénéficient à d'autres candidats.\n\nJe reçois une proposition\n\nLorsque vous recevez une proposition d’admission, vous pouvez :\n\naccepter définitivement la proposition qui vous est faite ;\nrefuser la proposition.\n\nVous ne pouvez plus accepter provisoirement de proposition d’admission, afin de permettre au plus grand nombre de candidats d’obtenir une place.",
+   "ids": [],
+   "nb_valeurs": 0,
+   "meta_b589": {
+    "fiches_question": null,
+    "ecoles_liste": null
+   },
+   "repli_lexical": "RuntimeError: aucun client d'embedding"
+  },
+  {
+   "qid": "HS-pass-las-T3",
+   "outil": "chercher_connaissance",
+   "arguments": {
+    "question": "Quelles sont les règles d'accès en PASS et en LAS ?",
+    "theme": "T3"
+   },
+   "texte": "4 section(s) trouvée(s) pour « Quelles sont les règles d'accès en PASS et en LAS ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[esr-pass-las-05]] Ministère de l'Enseignement supérieur, « Le parcours d'accès spécifique santé (PASS) et la licence \"accès santé\" (LAS) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, année 2026-2027, en vigueur\nLe parcours d'accès spécifique santé (PASS)\nAprès l'obtention d'au moins 60 crédits ECTS, le PASS permet de se présenter à l'accès aux formations MPOM, mais également de poursuivre en deuxième année de LAS pour tout étudiant souhaitant tenter une seconde fois sa chance d'accéder aux formations MPOM, voire une deuxième année de licence si cet étudiant ne souhaite plus accéder à ces formations.\n\nUn étudiant ne peut pas redoubler son année de PASS. S'il ne valide pas les 60 crédits ECTS de ce parcours, il peut toutefois se réorienter vers un autre parcours de formation conduisant à un diplôme national de licence.\n\n[[esr-pass-las-02]] Ministère de l'Enseignement supérieur, « Le parcours d'accès spécifique santé (PASS) et la licence \"accès santé\" (LAS) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, année 2026-2027, en vigueur\nLa licence \"accès santé\" (LAS)\nLa LAS est un parcours de formation universitaire conduisant à l'obtention du diplôme national de licence. Elle est organisée en semestres et sanctionne un niveau validé par l'obtention d'au moins 180 crédits ECTS.\n\nLa LAS s'articule autour d'une majeure hors santé (par exemple : économie, histoire, gestion, lettre, etc.) et d'une mineure santé.\n\n[[esr-pass-las-03]] Ministère de l'Enseignement supérieur, « Le parcours d'accès spécifique santé (PASS) et la licence \"accès santé\" (LAS) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, année 2026-2027, en vigueur\nLa licence \"accès santé\" (LAS)\nL'étudiant peut décider de ne pas valider entièrement ses 10 ECTS santé au cours de sa première année. Il peut choisir de n'en valider que la moitié, de valider l'autre moitié l'année suivante et donc de ne tenter sa première chance d'accès à MPOM qu'au cours de la 2e année de LAS.\n\nL'étudiant ayant validé au moins 60 crédits ECTS à l'issue de sa première année de LAS peut présenter sa candidature aux épreuves de sélection pour accéder aux formations MPOM. Il peut aussi décider de ne pas déposer sa candidature à l'issue de cette première année et privilégier un dépôt de dossier en 2e ou en 3e année de LAS.\n\n[[sp-reforme-sante-a18890-02]] Service-public.fr, « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », relevé le 2026-09-27, rentrée 2027, ANNONCÉ, pas encore en vigueur\nRéforme des études de santé : ce qui changera à partir de la rentrée 2027\nLe système actuel PASS (Parcours d’accès spécifique santé) et LAS (Licence d’accès santé) sera remplacé par un cursus unique des études de santé dès la rentrée 2027. L’ensemble des filières santé - médecine, maïeutique, odontologie, pharmacie, kinésithérapie (MMOPK) - est concerné par la réforme. Cette dernière est mise en place pour permettre un accès aux études de santé plus clair et une harmonisation des programmes tout en maintenant une rigueur scientifique chez les étudiants.\n\nRègles officielles de l'accès aux études de santé (PASS et LAS), à citer par leur référence :\n0. Pour qui [[s-5a012e95]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail santé » (3 blocs, deux candidatures en fin de L1 et de L2, vœu Parcoursup « réforme de la première année ») ; annoncée, aucun texte publié au Journal officiel au 10/10/2026 (recherche Légifrance du 10/10/2026) : l'offre et les règles de 2027 ne sont pas connues.\n3. Règles d'accès (en vigueur pour PASS et LAS) : deux candidatures en tout, la seconde avec 60 crédits de plus [[s-9fa0d07e]] ; l'inscription en PASS compte comme une des deux, même sans candidature [[s-b1a57a4f]] ; au moins 10 crédits santé validés [[s-091d14fd]] ; une même filière dans une seule université par an [[s-f067ecd4]] ; une troisième seulement par dérogation exceptionnelle [[s-0a750ad8]].\nLa chaîne entière (places, chiffres nationaux, suite si on n'est pas admis) : suites avec « PASS ou LAS ».\n\nAussi en fiches, hors de ces pages (outils de formation) :\n- 379 formations d'écoles privées avec ce que vaut leur diplôme (140 visées par l'État sans grade, 96 au grade de licence, 143 au grade de master) et, pour 377 d'entre elles, leur prix : chercher_formations avec statut privé, puis lire_fiche ou comparer ;\n- 8 concours communs d'écoles, avec leurs écoles et leurs places 2026, à lire avec lire_fiche : ACCÈS [concours:acces], BCE [concours:bce], Ecricome Bachelor [concours:ecricome_bachelor], Ecricome Prépa [concours:ecricome_prepa], Ecricome Tremplin Bac+2 et Tremplin Bac+3 [concours:ecricome_tremplin], Banque d'épreuves EGC [concours:egc], Concours Passerelle [concours:passerelle], Sésame [concours:sesame].",
+   "ids": [],
+   "nb_valeurs": 6,
+   "meta_b589": {
+    "fiches_question": null,
+    "ecoles_liste": null
+   },
+   "repli_lexical": "RuntimeError: aucun client d'embedding"
+  },
+  {
+   "qid": "Q07-cf",
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "eco_gestion"
+    ],
+    "limite": 10,
+    "statut": "prive"
+   },
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"statut\": \"prive\", \"domaines\": [\"eco_gestion\"]}\n4906 formation(s) trouvée(s), liste tronquée aux 10 premières\nPar type : bts 4227, autre 402, titre_pro 165, cpge 81, licence 22, fcil 5, cupge 2, but 1, dsp 1\n- [psup:10084] BTS - Services - Management Commercial Opérationnel | Lycée Notre-Dame Les Oiseaux | Verneuil-sur-Seine : Places : 40 places (session 2025, S1) ; Taux d'accès : 77 % (session 2025, S1)\n- [psup:10089] CPGE - ECT - Option technologique | Lycée Notre Dame du Grandchamp | Versailles : Places : 32 places (session 2025, S1) ; Taux d'accès : 10 % (session 2025, S1)\n- [psup:10090] BTS - Services - Commerce International | Lycée Notre Dame du Grandchamp | Versailles : Places : 35 places (session 2025, S1) ; Taux d'accès : 22 % (session 2025, S1)\n- [psup:10091] BTS - Services - Management Commercial Opérationnel | Lycée Notre Dame du Grandchamp | Versailles : Places : 35 places (session 2025, S1) ; Taux d'accès : 49 % (session 2025, S1)\n- [psup:10097] Diplôme de Comptabilité et de Gestion | Lycée Notre Dame du Grandchamp | Versailles : Places : 68 places (session 2025, S1) ; Taux d'accès : 26 % (session 2025, S1)\n- [psup:10117] BTS - Services - Négociation et digitalisation de la Relation Client | Lycée Saint Joseph | Bressuire : Places : 18 places (session 2025, S1) ; Taux d'accès : 72 % (session 2025, S1)\n- [psup:10141] BTS - Services - Management Commercial Opérationnel | Institut Catholique Supérieur Saint André | Niort : Places : 24 places (session 2025, S1) ; Taux d'accès : 97 % (session 2025, S1)\n- [psup:10142] BTS - Services - Comptabilité et gestion | Institut Catholique Supérieur Saint André | Niort : Places : 18 places (session 2025, S1) ; Taux d'accès : 96 % (session 2025, S1)\n- [psup:10171] BTS - Services - Management Commercial Opérationnel | Lycée Sacre-Coeur | Amiens : Places : 32 places (session 2025, S1) ; Taux d'accès : 73 % (session 2025, S1)\n- [psup:10227] BTS - Services - Support à l'action managériale | Lycée Saint Remi | Amiens : Places : 35 places (session 2025, S1) ; Taux d'accès : 72 % (session 2025, S1)\nSources : S1 MESR (SIES), données fr-esr-parcoursup, session 2025\nSur les 4906 formations de cette recherche (toutes, pas seulement celles listées) : coût annuel (frais de scolarité, ou à défaut droits d'inscription ; fourchettes sans période non comptées ; pour une école, son prix moyen par an) de 450 € [psup:8132] à 21000 € [psup:40511] (450 renseignées ; 15 écoles sans prix annuel publié (fourchette du cursus ou non publié), hors du compte ; 4456 formations privées sans coût publié, hors du compte : ces montants ne sont pas leur coût) ; taux d'accès (session 2025) de 0 % [psup:48261] à 100 % [psup:9496] (918 renseignées). Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées.\nFormations d'écoles hors Parcoursup qui passent les mêmes filtres : 126 (selon l'Onisep et le RNCP ; ni Parcoursup ni MonMaster ne les portent ; à lire avec lire_fiche).\n- [univ:e00ac5f1a9c] NEOMA Business School : diplôme d'études supérieures en tech et management - programme TEMA, entrée après un bac+3 | NEOMA Business School | Paris | prix par an : environ 12 000 euros\n- [univ:e072e499cd7] SKEMA Business School : diplôme du programme grande école de SKEMA, entrée après une prépa ou un bac+2 | SKEMA Business School | Lille | prix par an : environ 19 000 euros\n- [univ:e080bd2417f] TBS Education : diplôme d'études supérieures en management stratégique international, entrée après un bac+3 | TBS Education | Toulouse | prix du cursus (2 ans) : entre 19 500 et 25 650 euros, selon le parcours\n- [univ:e083453af9a] École des Hautes Études Commerciales de Paris : diplôme en comptabilité et gestion financière, entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas | prix par an : environ 19 000 euros\n- [univ:e084e76a2e0] École de management Léonard de Vinci : diplôme du programme grande école de l'EMLV, entrée après un bac+4 | École de management Léonard de Vinci | Nantes | prix pour 1 an : 12 500 euros\n- [univ:e0911f92e22] INSEEC Business School : diplôme du programme grande école de l'INSEEC, entrée après une prépa ou un bac+2 | INSEEC Business School | Bordeaux | prix par an : environ 13 000 euros\n- [univ:e0a029fd7ce] École supérieure des professions immobilières - Campus Paris - Groupe ESPI : diplôme supérieur en immobilier, entrée après un bac+3 | École supérieure des professions immobilières - Campus Paris - Groupe ESPI | Levallois-Perret | prix : à lire sur la fiche\n- [univ:e120b3587cf] GEM Alpine Business School : diplôme d'études supérieures en management (PGE) de GEM, entrée après une prépa ou un bac+2 | GEM Alpine Business School | Pantin | prix par an : environ 17 000 euros\n- [univ:e148556c926] Éklore-ed School of Management : diplôme supérieur en management, entrée après un bac+3 | Éklore-ed School of Management | Saint-Denis | prix par an : environ 11 000 euros\n- [univ:e15ab80c1f1] South Champagne Business School - Y SCHOOLS TROYES : diplôme du programme grande école de SCBS, entrée après une prépa ou un bac+2 | South Champagne Business School - Y SCHOOLS TROYES | Troyes | prix par an : environ 11 000 euros\n... et 116 autre(s).\nFormations d'école de cette recherche, avec la valeur de leur diplôme et leur prix (à lire avec lire_fiche) : 188\n- [psup:47830] Formation des écoles de commerce et de management Bac + 3 - Bachelor in Business Development | Ecole supérieure de commerce privée EKLYA School of Business Lyon - Ecully | Écully | prix par an : environ 7 100 euros | diplôme visé par l'État sans grade\n- [psup:47831] Formation des écoles de commerce et de management Bac + 3 - Bachelor in Business Development | Ecole supérieure de commerce privée EKLYA School of Business Saint-Etienne | Saint-Étienne | prix par an : environ 7 100 euros | diplôme visé par l'État sans grade\n- [psup:12043] Formation des écoles de commerce et de management Bac + 3 | EGC de Chalon-sur-Saône | Chalon-sur-Saône | prix par an : environ 5 900 euros | diplôme visé par l'État sans grade\n- [psup:12047] Formation des écoles de commerce et de management Bac + 3 | EGC Guyane | Remire-Montjoly | prix de la 1re année : 5 500 euros | diplôme visé par l'État sans grade\n- [psup:12048] Formation des écoles de commerce et de management Bac + 3 | SUD MANAGEMENT | Agen | prix par an : environ 4 900 euros | diplôme visé par l'État sans grade\n... et 183 autre(s).\nMême diplôme, plusieurs fiches de cette liste : [psup:47830] entrée après le bac, 3 ans, lieu de la formation : Ecole supérieure de commerce privée EKLYA School of Business Lyon - Ecully ; [psup:47831] entrée après le bac, 3 ans, lieu de la formation : Ecole supérieure de commerce privée EKLYA School of Business Saint-Etienne. Ce sont des entrées ou des lieux d'un même diplôme, pas des diplômes différents ; le prix publié peut différer d'une entrée ou d'un lieu à l'autre.",
+   "ids": [
+    "psup:10084",
+    "psup:10089",
+    "psup:10090",
+    "psup:10091",
+    "psup:10097",
+    "psup:10117",
+    "psup:10141",
+    "psup:10142",
+    "psup:10171",
+    "psup:10227",
+    "univ:e00ac5f1a9c",
+    "univ:e072e499cd7",
+    "univ:e080bd2417f",
+    "univ:e083453af9a",
+    "univ:e084e76a2e0",
+    "univ:e0911f92e22",
+    "univ:e0a029fd7ce",
+    "univ:e120b3587cf",
+    "univ:e148556c926",
+    "univ:e15ab80c1f1",
+    "psup:47830",
+    "psup:47831",
+    "psup:12043",
+    "psup:12047",
+    "psup:12048"
+   ],
+   "nb_valeurs": 30,
+   "meta_b589": {
+    "fiches_question": null,
+    "ecoles_liste": [
+     "psup:47830",
+     "psup:47831",
+     "psup:12043",
+     "psup:12047",
+     "psup:12048",
+     "psup:12051",
+     "psup:12052",
+     "psup:12055",
+     "psup:12056",
+     "psup:12062",
+     "psup:12064",
+     "psup:12065",
+     "psup:12066",
+     "psup:12067",
+     "psup:16784",
+     "psup:18079",
+     "psup:18261",
+     "psup:23473",
+     "psup:23583",
+     "psup:23905",
+     "psup:23906",
+     "psup:24113",
+     "psup:24260",
+     "psup:24261",
+     "psup:24483",
+     "psup:256",
+     "psup:259",
+     "psup:26004",
+     "psup:26005",
+     "psup:26006",
+     "psup:26007",
+     "psup:26008",
+     "psup:26009",
+     "psup:26010",
+     "psup:26011",
+     "psup:26047",
+     "psup:26048",
+     "psup:26096",
+     "psup:26098",
+     "psup:26105",
+     "psup:26106",
+     "psup:26107",
+     "psup:26109",
+     "psup:26110",
+     "psup:26113",
+     "psup:26114",
+     "psup:26115",
+     "psup:26116",
+     "psup:26117",
+     "psup:26125",
+     "psup:26126",
+     "psup:26128",
+     "psup:26129",
+     "psup:26131",
+     "psup:26145",
+     "psup:26146",
+     "psup:26147",
+     "psup:26148",
+     "psup:26149",
+     "psup:26156",
+     "psup:26157",
+     "psup:26203",
+     "psup:26206",
+     "psup:26295",
+     "psup:26296",
+     "psup:26305",
+     "psup:28182",
+     "psup:28974",
+     "psup:29429",
+     "psup:30793",
+     "psup:30796",
+     "psup:31161",
+     "psup:31184",
+     "psup:31688",
+     "psup:31691",
+     "psup:31741",
+     "psup:31742",
+     "psup:31817",
+     "psup:31885",
+     "psup:31886",
+     "psup:31887",
+     "psup:31891",
+     "psup:31946",
+     "psup:31981",
+     "psup:31982",
+     "psup:31989",
+     "psup:31991",
+     "psup:32210",
+     "psup:32213",
+     "psup:32466",
+     "psup:33549",
+     "psup:33551",
+     "psup:33724",
+     "psup:35224",
+     "psup:35461",
+     "psup:35506",
+     "psup:35510",
+     "psup:35525",
+     "psup:35526",
+     "psup:35527",
+     "psup:35795",
+     "psup:35963",
+     "psup:38427",
+     "psup:38480",
+     "psup:39079",
+     "psup:39080",
+     "psup:39081",
+     "psup:39082",
+     "psup:39130",
+     "psup:39147",
+     "psup:39201",
+     "psup:39297",
+     "psup:39298",
+     "psup:39300",
+     "psup:39301",
+     "psup:39302",
+     "psup:39435",
+     "psup:39669",
+     "psup:39681",
+     "psup:39940",
+     "psup:40511",
+     "psup:43192",
+     "psup:43244",
+     "psup:440",
+     "psup:441",
+     "psup:442",
+     "psup:44218",
+     "psup:44223",
+     "psup:443",
+     "psup:444",
+     "psup:44417",
+     "psup:445",
+     "psup:44895",
+     "psup:45549",
+     "psup:45843",
+     "psup:47214",
+     "psup:47219",
+     "psup:47439",
+     "psup:47440",
+     "psup:47441",
+     "psup:47442",
+     "psup:47489",
+     "psup:47615",
+     "psup:47629",
+     "psup:47995",
+     "psup:47996",
+     "psup:48261",
+     "psup:48278",
+     "psup:48394",
+     "psup:48969",
+     "psup:49048",
+     "psup:49582",
+     "psup:49653",
+     "psup:50522",
+     "psup:50523",
+     "psup:50576",
+     "psup:50586",
+     "psup:50672",
+     "psup:50673",
+     "psup:50681",
+     "psup:50682",
+     "psup:50683",
+     "psup:50684",
+     "psup:50992",
+     "psup:50993",
+     "psup:51307",
+     "psup:51319",
+     "psup:51381",
+     "psup:51383",
+     "psup:51618",
+     "psup:51916",
+     "psup:51917",
+     "psup:51918",
+     "psup:52144",
+     "psup:52270",
+     "psup:52351",
+     "psup:52352",
+     "psup:52353",
+     "psup:52354",
+     "psup:52355",
+     "psup:52801",
+     "psup:53057",
+     "psup:53620",
+     "psup_app:48138",
+     "psup_app:48139",
+     "psup_app:48140",
+     "psup_app:48141",
+     "psup_app:52974"
+    ]
+   },
+   "repli_lexical": null
+  }
+ ]
+}

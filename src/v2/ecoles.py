@@ -13,14 +13,18 @@ Règles (CONCEPTION-couche-1.md ; C3-fonctions-touchees.md) :
   leur propre bloc, « Formations d'écoles hors Parcoursup (selon l'Onisep et le RNCP) », sous les filtres de la recherche,
   statut `prive` compris ; un filtre sur un chiffre national (taux d'accès, places…) les écarte et le dit ;
 - D4 : sous une recherche de licences, un bloc à part « Formations d'écoles de même valeur qu'une licence » (grades de
-  licence seuls) ; sous une recherche de masters, « … qu'un master » (grades de master, portes M1 et M2 seules) ; la
-  liste nationale n'est jamais changée ;
+  licence seuls) ; sous une recherche de masters, « … qu'un master » (grades de master, portes M1 et M2 seules). Les
+  blocs viennent après la liste nationale, jamais mêlés à elle : D4 (Matteo 15706) exige seulement de ne jamais mêler
+  les écoles aux licences ou aux masters (correction du 24/11, B589 : ce commentaire disait « la liste nationale n'est
+  jamais changée », ce que D4 ne dit pas ; et `bloc_ecoles` complète la phrase « 0 formation(s) trouvée(s) » quand la
+  liste est vide) ;
 - chaque ligne de bloc porte un prix ou « prix : à lire sur la fiche » ;
 - concours : un nom de banque dans `trouver_formation` ou `chercher_connaissance` rend sa fiche (`concours:<clé>`).
 Leviers (règle 9), `ORIENTIA_SABOTAGE_V2` : `jointure_ecole_eteinte`, `bloc_melange`, `bloc_sans_grade`,
 `bloc_master_porte`, `mot_reconnue`, `echeance_affichee`, `concours_ignores`, `devenir_non_declare` ;
 fiches justes (ordre 2026-11-24-0720) : `concours_ponctuation`, `concours_sans_valeurs`, `concours_sans_portee`,
-`delivre_hors_titre`, `meme_diplome_muet`, `renvoi_couche1_absent`, `cite_autre_annexe`.
+`delivre_hors_titre`, `meme_diplome_muet`, `renvoi_couche1_absent`, `cite_autre_annexe` ; B589, part réservée
+(ordre 2026-11-24-1805, option A) : `ecoles_liste_absentes`, `ecoles_liste_par_id`.
 """
 from __future__ import annotations
 
@@ -96,6 +100,7 @@ def charger(o, con) -> None:
         o.ecole_commune = dict(con.execute("SELECT id, commune FROM lieu WHERE rang = 1 AND id LIKE 'univ:e%'"))
     except Exception:  # noqa: BLE001 - base sans lieux
         o.ecole_commune = {}
+    indexer_fiches(o, con)
 
 
 def commerce_prepa(o) -> dict | None:
@@ -635,6 +640,107 @@ def renvoi_couche1(o) -> tuple[str, list[dict]] | None:
                                                (mas, "dont au grade de master"), (prix, "dont avec un prix"),
                                                (len(conc), "Concours communs d'écoles en fiche"))]
     return texte, valeurs
+
+
+# ── B589, part réservée sous une liste tronquée (ordre 2026-11-24-1805, option A de Jarvis, 24/11) ───────────────
+# docs/couverture/fiches_recherche/CONCEPTION.md. Option A : le bloc sous `chercher_connaissance` est retiré (B723) ;
+# reste la part réservée de `chercher_formations` (arbitrage (c) de Jarvis). Pourquoi le bloc est retiré, mesuré :
+# MESURES.md, sections 7 et 8 (les questions reformulées par le modèle portent des mots génériques, « diplôme »,
+# « études », « admission », aussi rares que le mot qui compte ; trois principes successifs n'ont pas tenu sur Q09).
+MAX_FICHES_RECHERCHE = 5
+# Un terme sert au classement s'il apparaît dans au plus cette part des fiches d'école indexées. Seuil posé le 24/11
+# APRÈS lecture des fréquences de 27 termes sur la base servie 6c6761484548 (« ecole » 385, « bac » 384, « commerc »
+# 318 contre « diplom » 164, « admission » 123, « bachelor » 96, « design » 14, sur 387 fiches et concours) : il tombe
+# dans un trou du relevé. Ce n'est PAS un réglage sur le banc (arbitrage (b) de Jarvis, 24/11). Il ne garde ni
+# n'écarte aucune fiche : il range seulement la part réservée.
+PART_DISCRIMINANTE = 0.5
+TETE_FICHES_LISTE = ("Formations d'école de cette recherche, avec la valeur de leur diplôme et leur prix "
+                     "(à lire avec lire_fiche)")
+
+
+def valeur_courte(o, fid: str) -> str | None:
+    """La valeur du diplôme d'une fiche d'école, dans les mots du renvoi Q3 A (`renvoi_couche1`, en prod le 24/11)."""
+    t = ((getattr(o, "ecole_val", {}).get(fid, {}).get("ecole_rncp_type") or (None, None))[1] or "").lower()
+    if "grade de licence" in t:
+        return "au grade de licence"
+    if "grade de master" in t:
+        return "au grade de master"
+    return "visé par l'État sans grade" if t.startswith("diplôme visé") else None
+
+
+def indexer_fiches(o, con) -> None:
+    """Index lexical des fiches d'école (`ecole_cle`), construit à l'ouverture depuis la base servie : rien à déployer
+    d'autre que le code. Texte : l'identité (intitulé, établissement, libellé de type), mêmes normalisation et racines
+    que le corpus de procédures. Il ne sert qu'à ranger la part réservée (`classer_par_texte`)."""
+    import sqlite3
+    from src.v2.connaissance import normaliser
+    try:
+        lignes = con.execute("SELECT f.id, f.intitule, f.etablissement, f.type_libelle FROM formation f WHERE f.id IN "
+                             "(SELECT id FROM valeur WHERE champ = 'ecole_cle')").fetchall()
+    except Exception:  # noqa: BLE001 - base sans la couche 1
+        lignes = []
+    o.fiches_norm = {fid: normaliser(" ".join(x for x in (intitule, etab, tlib) if x))
+                     for fid, intitule, etab, tlib in lignes}
+    o.fiches_fts = sqlite3.connect(":memory:", check_same_thread=False)
+    o.fiches_fts.execute("CREATE VIRTUAL TABLE d USING fts5(id UNINDEXED, t)")
+    o.fiches_fts.executemany("INSERT INTO d VALUES (?, ?)", list(o.fiches_norm.items()))
+
+
+def _termes_discriminants(o, texte: str) -> list[str]:
+    from src.v2.connaissance import _contient, termes_requete
+    norm = getattr(o, "fiches_norm", None) or {}
+    return [t for t in termes_requete(texte or "")
+            if sum(_contient(v, t) for v in norm.values()) <= PART_DISCRIMINANTE * len(norm)]
+
+
+def _rang_bm25(o, ts: list[str]) -> list[str]:
+    if not ts:
+        return []
+    requete = " OR ".join(f'"{t}"*' for t in ts)
+    return [r[0] for r in o.fiches_fts.execute("SELECT id FROM d WHERE d MATCH ? ORDER BY bm25(d), id", (requete,))]
+
+
+def ligne_fiche(o, fid: str) -> str:
+    """Ligne de la part réservée : celle de `bloc_ecoles`, plus la valeur du diplôme."""
+    v = valeur_courte(o, fid)
+    return _ligne(o, fid) + (f" | diplôme {v}" if v else "")
+
+
+def classer_par_texte(o, ids: list[str], texte: str) -> list[str]:
+    """Point 4 de la relecture de Jarvis (24/11) : la part réservée prenait les 5 premières par id (Q08 : Strate restait
+    dans « … et 26 autre(s) »). Elle est rangée par le BM25 des termes discriminants du texte (le message de l'élève et
+    le filtre d'intitulé de la recherche), puis par id. Sans message ni terme discriminant, c'est l'ordre des ids
+    (comportement connu, mesuré le 24/11, `sondes/vide.py`). Seule la part réservée est rangée : la liste principale
+    est inchangée, vérifié par préfixe (`test_liste_tronquee_montre_les_ecoles_a_part`, RENDUS-3.md) ; D4 (Matteo
+    15706) exige seulement de ne jamais mêler les écoles aux licences ou aux masters. Levier `ecoles_liste_par_id`."""
+    if _sab() == "ecoles_liste_par_id":
+        return list(ids)
+    rang = {i: k for k, i in enumerate(_rang_bm25(o, _termes_discriminants(o, texte)))}
+    return sorted(ids, key=lambda i: (rang.get(i, len(rang)), i))
+
+
+def bloc_ecoles_de_la_liste(o, r, ids_tous: list[str], texte: str = "", limite: int = MAX_FICHES_RECHERCHE):
+    """Arbitrage (c) de Jarvis (24/11) : la liste nationale d'une recherche est rangée par id et tronquée ; une fiche
+    d'école de la recherche peut ne jamais être vue (Q08 du banc du 24/11 : Strate, psup:26224, dans les 430 résultats,
+    pas dans les 10 listés). Les fiches d'école de la recherche que la liste ne montre pas viennent dans un bloc à part,
+    avec leur valeur et leur prix, rangées par `classer_par_texte`. La liste principale est inchangée, vérifié par
+    préfixe (`test_liste_tronquee_montre_les_ecoles_a_part`, RENDUS-3.md) ; D4 (Matteo 15706) exige seulement de ne
+    jamais mêler les écoles aux licences ou aux masters. Les ids rejoignent `r.ids` sans valeurs, comme `bloc_ecoles` :
+    une fiche citée et jamais lue est lue d'office (M5). Levier `ecoles_liste_absentes`."""
+    if _sab() == "ecoles_liste_absentes" or not getattr(o, "ecole_val", None):
+        return r
+    meta = r.meta or {}
+    vus = set(r.ids) | set(meta.get("bloc_licence") or []) | set(meta.get("ecoles") or [])   # déjà listées (D4, C3)
+    gardes = classer_par_texte(o, [i for i in ids_tous if i in o.ecole_val and i not in vus], texte)
+    if not gardes:
+        return r
+    lignes = [ligne_fiche(o, i) for i in gardes[:limite]]
+    r.texte += f"\n{TETE_FICHES_LISTE} : {len(gardes)}\n" + "\n".join(lignes)
+    if len(gardes) > limite:
+        r.texte += f"\n... et {len(gardes) - limite} autre(s)."
+    r.ids = list(r.ids) + gardes[:limite]
+    r.meta = {**(r.meta or {}), "ecoles_liste": gardes}
+    return r
 
 
 def apres_outil(o, nom: str, params, r, etat=None):
