@@ -9,11 +9,15 @@
 >    min(2, n) termes, sur l'**identité seule** (la valeur du diplôme n'est plus indexée, seulement affichée), avec une
 >    ligne par couple (intitulé, établissement). Levier ajouté : `fiches_recherche_un_terme`.
 > 3. **Part réservée sous `chercher_formations`** (arbitrage (c)) : la liste nationale est rangée par id
->    (`base_c/outils.py`, `ORDER BY f.id`) et tronquée. La réordonner contredirait D4 (« la liste nationale n'est jamais
->    changée », Matteo 15706). Les fiches d'école de la recherche que la liste ne montre pas viennent donc dans un bloc à
->    part (« Formations d'école de cette recherche, avec la valeur de leur diplôme et leur prix », 5 lignes, puis « … et
+>    (`base_c/outils.py`, `ORDER BY f.id`) et tronquée. Les fiches d'école de la recherche que la liste ne montre pas
+>    viennent dans un bloc à part (« Formations d'école de cette recherche, avec la valeur de leur diplôme et leur prix », 5 lignes, puis « … et
 >    N autre(s) »), seulement si la liste est tronquée. Levier `ecoles_liste_absentes`. Q08 : 31 fiches, dont Camondo,
 >    Émile Cohl et Troyes listées.
+>    **Correction du 24/11 au soir** : j'avais écrit ici que réordonner la liste « contredirait D4 (« la liste nationale
+>    n'est jamais changée », Matteo 15706) ». C'est FAUX : cette phrase n'est pas le texte de D4, elle vient d'un
+>    commentaire d'en-tête de `src/v2/ecoles.py` (l. 17). D4 (Matteo 15706, `docs/catalogue/v3b/CONCEPTION-couche-1.md`, l. 210 et 355) : un diplôme d'école de même valeur sort « dans un bloc séparé sous les licences, avec son prix, jamais mêlé » : D4 interdit de MÊLER les écoles à la liste,
+>    pas de RANGER la liste par pertinence. La part réservée reste un bloc séparé, donc compatible avec D4 ; ranger la
+>    liste nationale l'est aussi (B722, Matteo 16023).
 > 4. **Option A (24/11 au soir, recommandée par Jarvis, soumise à Matteo, 16014)** : après trois principes de sélection
 >    qui n'ont pas tenu sur Q09 (MESURES.md, sections 7 et 8), le bloc sous `chercher_connaissance` est **retiré** et
 >    passe à B723. Le lot se réduit à la part réservée sous `chercher_formations`, rangée par les mots du message de
@@ -124,5 +128,5 @@ sa sortie au moment de la construction). Fréquences relevées le 24/11 sur 387 
 
 | N° | Décision | Ce qu'il faut savoir pour trancher |
 |---|---|---|
-| B722 | Donner un rang à la liste nationale de `chercher_formations` ? | Aujourd'hui, la liste est rangée par identifiant (`base_c/outils.py`, `ORDER BY f.id`) : les 10 premières d'une recherche ne sont pas les plus pertinentes, ce sont les plus petits numéros. Q08 du banc du 24/11 : Strate était dans les 430 résultats, pas dans les 10 listés. Ce lot l'atténue sans toucher la liste (part réservée aux fiches d'école). Tout rang change la liste nationale, donc touche D4 (« la liste nationale n'est jamais changée », Matteo 15706) : c'est à Matteo de dire si D4 se lit « jamais mêlée » ou « jamais réordonnée », avant toute conception. |
+| B722 | ~~Donner un rang à la liste nationale de `chercher_formations` ?~~ **Tranché par Matteo (16023) : TRÈS IMPORTANT, prochain lot, avec B723** | La liste est rangée par identifiant (`base_c/outils.py`, `ORDER BY f.id`) : sur toute question large, une fiche pertinente tombe après la coupure (Q08 du banc du 24/11 : Strate dans les 430 résultats, pas dans les 10 listés). Compatible avec D4 : D4 (Matteo 15706, `docs/catalogue/v3b/CONCEPTION-couche-1.md`, l. 210 et 355) : un diplôme d'école de même valeur sort « dans un bloc séparé sous les licences, avec son prix, jamais mêlé » ; D4 interdit de mêler, pas de ranger. (Ma question d'avant, « jamais mêlée ou jamais réordonnée ? », reposait sur une citation fausse de D4, corrigée en tête de ce document.) |
 | B723 | Passer la recherche des fiches en sémantique ? | La jointure lexicale de ce lot ne connaît pas les paraphrases (« graphisme » : 0 fiche) et confond un mot du nom (« études » rend HEC). Le sémantique coûte peu à construire (environ 0,002 USD, estimé), mais il demande d'abord un jeu de questions étiquetées pour régler son seuil honnêtement. |

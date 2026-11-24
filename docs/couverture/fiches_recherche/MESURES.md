@@ -41,7 +41,8 @@ question qui contient « études ». C'est un lexical, et B723 (sémantique) en 
 ## 4. Rendus finaux
 
 `RENDUS.md` (14 appels, produit par `sondes/ecrire_rendus.py`). Ce que le contrôle établit : à chaque appel, le texte
-d'après commence à l'octet par le texte d'avant, donc la liste nationale n'est pas changée (D4). Tailles d'ajout de 0 à
+d'après commence à l'octet par le texte d'avant, donc la liste nationale n'est pas changée et le bloc vient à part,
+jamais mêlé à elle (ce qu'exige D4, Matteo 15706). Tailles d'ajout de 0 à
 1 568 caractères.
 
 ## 5. Témoin positif (règle 13, i)
