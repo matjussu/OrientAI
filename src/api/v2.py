@@ -463,6 +463,7 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None, mode_verificateu
     import httpx
 
     from src.api import cerveau
+    from src.api.flux_mistral import TransportFluxMistral
     from src.api.flux_scaleway import TransportFlux
     from src.eval.multiversion.comptage import ClientCompte
     from src.v2.pipeline import ECHEANCE_S, MODELE, PLAFOND_ACTIF, PLAFOND_SORTIE, SERVEUR, TIMEOUT_MS, Pipeline
@@ -477,15 +478,20 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None, mode_verificateu
     cle_scaleway = os.environ.get("SCALEWAY_API_KEY") if avec_secours else None
 
     def fabriquer():
-        sdk = Mistral(api_key=cle, server_url=SERVEUR, timeout_ms=TIMEOUT_MS)
+        # B685 : sous Mistral principal avec Scaleway en secours, le cerveau chez Mistral passe en flux (silence et débit
+        # minimal) ; le filtre et l'embedding traversent le transport tels quels. Mistral en secours de Scaleway : rien
+        # derrière lui, client d'avant.
+        flux_mistral = TransportFluxMistral() if avec_secours and not scaleway else None
+        sdk = Mistral(api_key=cle, server_url=SERVEUR, timeout_ms=TIMEOUT_MS,
+                      **({"client": httpx.Client(follow_redirects=True, transport=flux_mistral)} if flux_mistral else {}))
         if avec_secours:
             # B172 : l'appel à Scaleway passe en flux sous le SDK, pour basculer sur un fournisseur muet (principal ou
-            # secours) ; rien de tel sous le SDK de Mistral (B685).
+            # secours).
             flux = TransportFlux()
             client = cerveau.ClientCerveau(sdk, Mistral(api_key=cle_scaleway, server_url=cerveau.SERVEUR_SCALEWAY,
                                                         timeout_ms=TIMEOUT_MS,
                                                         client=httpx.Client(follow_redirects=True, transport=flux)),
-                                           flux=flux, principal=c["actif"])
+                                           flux=flux, principal=c["actif"], flux_mistral=flux_mistral)
         else:
             client = ClientCompte(sdk)
         return client, Pipeline(client, outils=outils, prompt=prompt_version(),

@@ -1,0 +1,24 @@
+data: {"id":"505c9ba3d4b8446080996ca33f9bdc01","object":"chat.completion.chunk","created":1795540129,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"505c9ba3d4b8446080996ca33f9bdc01","object":"chat.completion.chunk","created":1795540129,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"role":"assistant","index":0,"content":""},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"505c9ba3d4b8446080996ca33f9bdc01","object":"chat.completion.chunk","created":1795540129,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":"The"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"505c9ba3d4b8446080996ca33f9bdc01","object":"chat.completion.chunk","created":1795540129,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" user asks"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"505c9ba3d4b8446080996ca33f9bdc01","object":"chat.completion.chunk","created":1795540129,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" what"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"505c9ba3d4b8446080996ca33f9bdc01","object":"chat.completion.chunk","created":1795540129,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" 17 times 23 is"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"505c9ba3d4b8446080996ca33f9bdc01","object":"chat.completion.chunk","created":1795540129,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":". I should use the multiplier"}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"505c9ba3d4b8446080996ca33f9bdc01","object":"chat.completion.chunk","created":1795540129,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"index":0,"content":[{"type":"thinking","thinking":[{"type":"text","text":" tool."}],"closed":true}]},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"505c9ba3d4b8446080996ca33f9bdc01","object":"chat.completion.chunk","created":1795540129,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"tool_calls":[{"id":"chatcmpl-tool-a7d66f7d6222cf60","type":"function","function":{"name":"multiplier","arguments":"{\"a\": "},"index":0}],"index":0,"content":""},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"505c9ba3d4b8446080996ca33f9bdc01","object":"chat.completion.chunk","created":1795540129,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"tool_calls":[{"function":{"name":"","arguments":"17, \"b\": "},"index":0}],"index":0,"content":""},"finish_reason":null,"logprobs":null}]}
+
+data: {"id":"505c9ba3d4b8446080996ca33f9bdc01","object":"chat.completion.chunk","created":1795540129,"model":"zai-glm-5-3","choices":[{"index":0,"delta":{"tool_calls":[{"function":{"name":"","arguments":"23}"},"index":0}],"index":0,"content":""},"finish_reason":"tool_calls","logprobs":null,"response_error":{"format_error":null,"content_validation":["valid_think_chunk"],"tool_calls_validation":["valid_tool_call"],"extra_tags":[]}}],"usage":{"prompt_tokens":193,"total_tokens":229,"completion_tokens":36,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":18}}}
+
+data: [DONE]
+

@@ -12,8 +12,14 @@ Inversion (ordre 2026-11-24-0720, avenant de Jarvis, go de Matteo 15952 et 15963
 `ORIENTIA_CERVEAU_SECOURS=scaleway` sert le cerveau chez Mistral et rejoue chez Scaleway un appel refusé, appel par
 appel, par la même règle de bascule dans l'autre sens. Pourquoi : coût par question 0,042 USD chez Mistral contre
 0,106 chez Scaleway, aux mêmes jetons (161 tours de la v2w, 15 au 21/11, cache de Mistral remisé à 75 % de l'entrée ;
-BACKLOG B683). Sans `ORIENTIA_CERVEAU_SECOURS`, rien ne change (garantie B4). Le silence de `SILENCE_S` n'est surveillé
-que sous le SDK de Scaleway : un Mistral principal muet attend l'échéance, sans bascule (B685, lot séparé après sonde).
+BACKLOG B683). Sans `ORIENTIA_CERVEAU_SECOURS`, rien ne change (garantie B4).
+
+B685 (ordre 2026-11-24-1805) : sous Mistral principal avec Scaleway en secours, le cerveau chez Mistral passe lui aussi
+en flux (`src/api/flux_mistral.py`) : aucun octet pendant `SILENCE_S` lève `FournisseurMuet`, un débit sous le minimum
+sur une fenêtre entière lève `FournisseurLent`, et les deux basculent chez Scaleway. **Bascule collante** : après une
+bascule pour silence ou lenteur, les appels suivants du même tour vont directement chez le secours, sans réessayer le
+principal (la lenteur du 24/11 a duré de 13h55 à 14h20 au banc de Claudette 1, avec jusqu'à trois appels lents dans la
+même question ; `docs/fiabilite/b685/MESURE.md`). Les 429 et 5xx gardent la règle appel par appel.
 
 Bascule (section 5 du rapport) : un appel au cerveau ne garde aucun état chez le fournisseur, on renvoie toute la
 conversation à chaque fois ; un appel refusé par Scaleway est donc rejoué tel quel chez Mistral, dans le même appel du
@@ -41,7 +47,12 @@ canary rougit) :
 - `modele_secours_non_controle` : le nom du modèle rendu par le secours n'est plus contrôlé ;
 - `appel_sans_cache` : l'entrée d'un appel abouti perd son cache (journal par appel, ordre 2026-10-26-1100) ;
 - `appel_non_journalise` : un appel abouti chez le principal n'écrit pas son entrée ;
-- `silence_ignoree` : le silence de Scaleway n'est plus surveillé, l'appel attend l'échéance sans basculer (B172).
+- `silence_ignoree` : le silence de Scaleway n'est plus surveillé, l'appel attend l'échéance sans basculer (B172) ;
+- `silence_mistral_ignore` : le silence de Mistral principal n'est plus surveillé (B685) ;
+- `lenteur_ignoree` : le débit de Mistral principal n'est plus contrôlé, l'appel lent attend l'échéance (B685) ;
+- `bascule_non_collante` : après une bascule pour silence ou lenteur, l'appel suivant du tour réessaie le principal ;
+- `pause_comptee`, `controle_apres_fin`, `plancher_reel_ignore` : voir `src/api/flux_mistral.py` ;
+- `collant_garde_apres_echec` : un secours qui échoue garde quand même le reste du tour (relecture du 24/11, point 3).
 
 Journal par appel (ordre 2026-10-26-1100, go de Matteo 13470) : chaque entrée de `Releve.fournisseurs` porte aussi les
 jetons de la réponse (`comptage.detail_appel` : entree, cache, sortie, raisonnement, fin, et cache_cree chez Scaleway).
@@ -69,7 +80,9 @@ FOURNISSEURS = ("mistral", "scaleway")
 # du tour (`echec` = « HTTP 404 » dans `Releve.fournisseurs`), et l'élève a sa réponse au lieu d'une panne.
 STATUTS_BASCULE = frozenset({401, 402, 403, 404, 410, 423, 429})
 SABOTAGES = ("scaleway_en_panne", "mistral_en_panne", "bascule_absente", "depassement_rejoue",
-             "modele_secours_non_controle", "appel_sans_cache", "appel_non_journalise", "silence_ignoree")
+             "modele_secours_non_controle", "appel_sans_cache", "appel_non_journalise", "silence_ignoree",
+             "silence_mistral_ignore", "lenteur_ignoree", "bascule_non_collante", "pause_comptee",
+             "controle_apres_fin", "collant_garde_apres_echec", "plancher_reel_ignore")
 # Secours permis sous un cerveau Mistral (ordre 2026-11-24-0720). Sous Scaleway, le secours est toujours Mistral.
 SECOURS_PERMIS = ("scaleway",)
 
@@ -114,8 +127,10 @@ def choix() -> dict:
 
 def sante(c: dict) -> dict:
     """Bloc `cerveau` de `/health` : le fournisseur actif, son modèle et son serveur, le secours. `silence_s` : le seuil
-    du fournisseur muet, surveillé sous le SDK de Scaleway seulement (B172) ; sous un Mistral principal, il est porté par
-    le secours, et l'actif n'en a pas (B685). Sans secours, le bloc garde sa forme d'avant."""
+    du fournisseur muet (B172) ; sous un Mistral principal avec secours, l'actif le porte aussi, avec son débit minimal
+    (`debit`, B685). Sans secours, le bloc garde sa forme d'avant."""
+    from src.api.flux_mistral import (CARACTERES_MIN, CARACTERES_MIN_REEL, DEBIT_MIN_JETONS_S, DEBIT_MIN_REEL_JETONS_S,
+                                      FENETRE_REELLE_S, FENETRE_S)
     from src.api.flux_scaleway import SILENCE_S
     from src.v2.pipeline import MODELE, SERVEUR
     if c["actif"] == "scaleway":
@@ -125,7 +140,10 @@ def sante(c: dict) -> dict:
         actif = {"actif": "mistral", "modele": MODELE, "serveur": SERVEUR,
                  "secours": {"fournisseur": "scaleway", "modele": MODELE_SCALEWAY, "serveur": SERVEUR_SCALEWAY,
                              "silence_s": SILENCE_S},
-                 "silence_s": None}
+                 "silence_s": SILENCE_S,
+                 "debit": {"jetons_s": DEBIT_MIN_JETONS_S, "fenetre_s": FENETRE_S, "caracteres_min": CARACTERES_MIN,
+                           "reel": {"jetons_s": DEBIT_MIN_REEL_JETONS_S, "fenetre_s": FENETRE_REELLE_S,
+                                    "caracteres_min": CARACTERES_MIN_REEL}}}
     else:
         actif = {"actif": "mistral", "modele": MODELE, "serveur": SERVEUR, "secours": None}
     return {**actif, "demande": c["demande"], "anomalie": c["anomalie"], "sabotage": _sabotage()}
@@ -135,9 +153,8 @@ def doit_basculer(e: Exception) -> bool:
     """Erreur du fournisseur principal qui justifie de rejouer l'appel chez le secours, dans les deux sens. Un dépassement
     de temps remonte du SDK Mistral en `httpx.TimeoutException` (lu dans `mistralai/client/basesdk.py`, lignes 266 à 278,
     le 24/11) : la même règle P1 vaut donc chez l'un et chez l'autre."""
-    from src.api.flux_scaleway import FournisseurMuet
-    if isinstance(e, FournisseurMuet):
-        return True                                     # B172 : aucun octet, rien d'écrit, pas un emballement
+    if collante(e):
+        return True                                     # B172, B685 : muet ou lent, pas un emballement
     if isinstance(e, httpx.TimeoutException):
         return _sabotage() == "depassement_rejoue"
     if isinstance(e, httpx.TransportError):
@@ -147,6 +164,14 @@ def doit_basculer(e: Exception) -> bool:
         return True
     statut = getattr(e, "status_code", None)
     return isinstance(statut, int) and (statut >= 500 or statut in STATUTS_BASCULE)
+
+
+def collante(e: Exception) -> bool:
+    """Panne du fournisseur vue dans le flux (B172 : muet ; B685 : lent) : elle bascule, et le reste du tour va chez le
+    secours (bascule collante)."""
+    from src.api.flux_mistral import FournisseurLent
+    from src.api.flux_scaleway import FournisseurMuet
+    return isinstance(e, (FournisseurMuet, FournisseurLent))
 
 
 def panne_simulee(fournisseur: str = "scaleway") -> Exception:
@@ -187,27 +212,37 @@ class _ChatCerveau:
         from src.v2.pipeline import PanneModele
         principal, secours = c.principal, c.secours
         sdk_p, sdk_s = c.compteur(principal), c.compteur(secours)
-        t0 = c.horloge()
-        try:
-            if _sabotage() == f"{principal}_en_panne":
-                raise panne_simulee(principal)
-            r = sdk_p.chat.complete(**{**kw, "model": c.modele_de(principal)})
-            if _sabotage() != "appel_non_journalise":
-                c.releve.fournisseurs.append(entree_appel(principal, c.horloge() - t0, r, **c.mesure_flux(principal)))
-            return r
-        except Exception as e:  # noqa: BLE001 - trié par doit_basculer, sinon remonté tel quel au pipeline
-            ecoule = c.horloge() - t0
-            c.releve.fournisseurs.append(entree_appel(principal, ecoule, echec=_motif(e), **c.mesure_flux(principal)))
-            if _sabotage() == "bascule_absente" or not doit_basculer(e):
-                raise
-            erreur = e
+        erreur, ecoule = None, 0.0
+        if c.collant is not None and _sabotage() != "bascule_non_collante":
+            motif = f"collant : {c.collant}"            # B685 : le principal a été muet ou lent plus tôt dans ce tour
+        else:
+            motif = None
+        if motif is None:
+            t0 = c.horloge()
+            try:
+                if _sabotage() == f"{principal}_en_panne":
+                    raise panne_simulee(principal)
+                r = sdk_p.chat.complete(**{**kw, "model": c.modele_de(principal)})
+                if _sabotage() != "appel_non_journalise":
+                    c.releve.fournisseurs.append(entree_appel(principal, c.horloge() - t0, r,
+                                                              **c.mesure_flux(principal)))
+                return r
+            except Exception as e:  # noqa: BLE001 - trié par doit_basculer, sinon remonté tel quel au pipeline
+                ecoule = c.horloge() - t0
+                c.releve.fournisseurs.append(entree_appel(principal, ecoule, echec=_motif(e),
+                                                          **c.mesure_flux(principal)))
+                if _sabotage() == "bascule_absente" or not doit_basculer(e):
+                    raise
+                erreur, motif = e, _motif(e)
+                if collante(e):
+                    c.collant = motif
         # Secours : même demande, nom du modèle chez le secours, et ce qui reste du délai que le pipeline a donné.
         attendu = c.modele_de(secours)
         kw2 = {**kw, "model": attendu}
         if "timeout_ms" in kw:
             reste = int(kw["timeout_ms"] - ecoule * 1000)
             if reste <= 0:
-                raise erreur
+                raise erreur if erreur is not None else httpx.ReadTimeout("délai épuisé avant le secours")
             kw2["timeout_ms"] = reste
         t1 = c.horloge()
         try:
@@ -215,8 +250,12 @@ class _ChatCerveau:
         except Exception as e2:  # noqa: BLE001 - les deux ont échoué : le pipeline décide (nouvel essai, échéance)
             c.releve.fournisseurs.append(entree_appel(secours, c.horloge() - t1, echec=_motif(e2), secours=True,
                                                       **c.mesure_flux(secours)))
+            # Relecture du 24/11, point 3 : un secours qui échoue ne garde pas le tour. Le nouvel essai du pipeline
+            # retente le principal (lent peut-être, mais vivant), au lieu de rester chez un secours en panne.
+            if _sabotage() != "collant_garde_apres_echec":
+                c.collant = None
             raise e2 from erreur
-        c.releve.fournisseurs.append(entree_appel(secours, c.horloge() - t1, r, secours=True, motif=_motif(erreur),
+        c.releve.fournisseurs.append(entree_appel(secours, c.horloge() - t1, r, secours=True, motif=motif,
                                                   **c.mesure_flux(secours)))
         if r.model and r.model != attendu and _sabotage() != "modele_secours_non_controle":
             raise PanneModele(f"secours : modèle rendu {r.model!r} différent du modèle demandé {attendu!r}")
@@ -236,7 +275,7 @@ class ClientCerveau:
     l'embedding restent toujours chez Mistral, quel que soit le principal."""
 
     def __init__(self, sdk_mistral, sdk_scaleway, horloge: Callable[[], float] = time.monotonic, flux=None,
-                 principal: str = "scaleway"):
+                 principal: str = "scaleway", flux_mistral=None):
         from src.eval.multiversion.comptage import ClientCompte
         if principal not in FOURNISSEURS:
             raise ValueError(f"principal {principal!r} inconnu ; connus : {', '.join(FOURNISSEURS)}")
@@ -247,8 +286,10 @@ class ClientCerveau:
         self.modele_demande = self.modele_de(principal)
         self.horloge = horloge
         self.flux = flux          # `flux_scaleway.TransportFlux` sous le SDK de Scaleway (B172), ou None
-        if flux is not None:
-            flux.mesure = None
+        self.flux_mistral = flux_mistral   # `flux_mistral.TransportFluxMistral` sous le SDK de Mistral (B685), ou None
+        for f in (flux, flux_mistral):
+            if f is not None:
+                f.mesure = None
         self.chat = _ChatCerveau(self)
         self.embeddings = self.mistral.embeddings
         self.nouveau_releve()
@@ -262,20 +303,21 @@ class ClientCerveau:
         return self.scaleway if fournisseur == "scaleway" else self.mistral
 
     def mesure_flux(self, fournisseur: str = "scaleway") -> dict:
-        """Premier octet et plus long silence du dernier appel à Scaleway (B172), puis remis à zéro : un appel qui
-        n'est pas passé par le transport n'hérite pas de la mesure du précédent. Rien pour un appel à Mistral : le
-        transport n'est que sous le SDK de Scaleway (B685)."""
-        if fournisseur != "scaleway":
-            return {}
-        m = getattr(self.flux, "mesure", None) or {}
-        if self.flux is not None:
-            self.flux.mesure = None
-        return {k: m[k] for k in ("premier_octet_s", "silence_max_s") if k in m}
+        """Premier octet et plus long silence du dernier appel au fournisseur passé par son transport en flux (B172 chez
+        Scaleway, B685 chez Mistral, plus `fenetre_min_car`), puis remis à zéro : un appel qui n'est pas passé par le
+        transport n'hérite pas de la mesure du précédent. Rien sans transport (Mistral en secours de Scaleway)."""
+        flux = self.flux if fournisseur == "scaleway" else self.flux_mistral
+        m = getattr(flux, "mesure", None) or {}
+        if flux is not None:
+            flux.mesure = None
+        return {k: m[k] for k in ("premier_octet_s", "silence_max_s", "fenetre_min_car", "fenetre_reelle_min_car")
+                if k in m}
 
     def nouveau_releve(self):
         from src.eval.multiversion.comptage import Releve
         r = Releve()
         r.fournisseurs = []       # un élément par appel au cerveau, journalisé par le tour (src/api/v2.py, _journal)
+        self.collant = None       # motif de la bascule collante du tour en cours (B685), remis à zéro à chaque tour
         self.releve = self.mistral.releve = self.scaleway.releve = r
         return r
 

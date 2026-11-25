@@ -84,7 +84,31 @@ def _rassembler(morceaux: list[dict]) -> dict:
 
 class TransportFlux(httpx.BaseTransport):
     """Transport du client Scaleway. `mesure` : premier octet, plus long silence et durée du dernier appel au cerveau
-    (un client par fil, donc un transport par fil : `cerveau.ClientCerveau` la recopie dans le journal du tour)."""
+    (un client par fil, donc un transport par fil : `cerveau.ClientCerveau` la recopie dans le journal du tour).
+
+    Points d'accroche (B685, `src/api/flux_mistral.py` les redéfinit pour le cerveau chez Mistral) : quelle requête
+    passer en flux, comment la préparer, comment rassembler la réponse, quel levier coupe le silence, et un contrôle
+    à chaque paquet reçu. Ici, ils rendent exactement le comportement de B172."""
+
+    nom = "Scaleway"
+
+    def _en_flux(self, corps: dict) -> bool:
+        return not corps.get("stream")
+
+    def _preparer(self, corps: dict) -> None:
+        corps["stream"], corps["stream_options"] = True, {"include_usage": True}
+
+    def _rassembler(self, morceaux: list[dict]) -> dict:
+        return _rassembler(morceaux)
+
+    def _silence_ignoree(self) -> bool:
+        return _sabotage() == "silence_ignoree"
+
+    def _debut(self, mesure: dict) -> None:
+        """Appelé au départ de chaque appel en flux, avec la mesure neuve."""
+
+    def _controle(self, maintenant: float, nouveaux: list[dict], mesure: dict) -> None:
+        """Appelé à chaque paquet reçu, avec les morceaux qu'il a complétés (avant la fin du flux)."""
 
     def __init__(self, interne: httpx.BaseTransport | None = None, silence_s: float = SILENCE_S,
                  horloge: Callable[[], float] = time.monotonic):
@@ -97,12 +121,13 @@ class TransportFlux(httpx.BaseTransport):
         if request.method != "POST" or not request.url.path.endswith("/chat/completions"):
             return self._interne.handle_request(request)
         corps = json.loads(request.read() or b"{}")
-        if corps.get("stream"):
+        if not self._en_flux(corps):
             return self._interne.handle_request(request)
-        corps["stream"], corps["stream_options"] = True, {"include_usage": True}
+        self._preparer(corps)
         delais = request.extensions.get("timeout") or {}
         total = delais.get("read") or 120.0
-        silence = total if _sabotage() == "silence_ignoree" else min(self.silence_s, total)
+        ignoree = self._silence_ignoree()
+        silence = total if ignoree else min(self.silence_s, total)
         entetes = [(k, v) for k, v in request.headers.multi_items() if k.lower() not in ("content-length", "accept",
                                                                                           "accept-encoding")]
         flux = httpx.Request("POST", request.url, headers=entetes + [("accept", "text/event-stream"),
@@ -113,13 +138,14 @@ class TransportFlux(httpx.BaseTransport):
                                                      "read": silence}})
         t0 = self.horloge()
         self.mesure = mesure = {"premier_octet_s": None, "silence_max_s": None}
+        self._debut(mesure)
 
         def muet(e: Exception) -> Exception:
             ecoule = self.horloge() - t0
-            if _sabotage() == "silence_ignoree":
+            if ignoree:
                 return e
             if isinstance(e, httpx.TimeoutException) and ecoule < total - 0.05:
-                return FournisseurMuet(f"aucun octet de Scaleway pendant {silence:g} s ({ecoule:.1f} s écoulées)")
+                return FournisseurMuet(f"aucun octet de {self.nom} pendant {silence:g} s ({ecoule:.1f} s écoulées)")
             return e
 
         try:
@@ -132,7 +158,7 @@ class TransportFlux(httpx.BaseTransport):
             return httpx.Response(reponse.status_code, headers=[(k, v) for k, v in reponse.headers.multi_items()
                                                                 if k.lower() not in ("content-length", "transfer-encoding")],
                                   content=contenu, request=request)
-        morceaux, tampon, dernier, fini = [], b"", t0, False
+        morceaux, tampon, dernier, fini, fin_vue = [], b"", t0, False, False
         try:
             for octets in reponse.stream:
                 maintenant = self.horloge()
@@ -144,28 +170,45 @@ class TransportFlux(httpx.BaseTransport):
                     raise httpx.ReadTimeout(f"échéance de {total:g} s dépassée, le flux écrit encore")
                 tampon += octets
                 *lignes, tampon = tampon.split(b"\n")
+                nouveaux = []
                 for ligne in lignes:
                     ligne = ligne.strip()
                     if not ligne.startswith(b"data:"):
                         continue
                     donnee = ligne[5:].strip()
+                    if not donnee:
+                        continue          # battement vide (`data:` seul) : des octets arrivent, rien à lire (B685)
                     if donnee == b"[DONE]":
                         fini = True
                         break
-                    m = json.loads(donnee)
+                    try:
+                        m = json.loads(donnee)
+                    except ValueError:
+                        m = None
+                    if not isinstance(m, dict):
+                        # B685 : un morceau illisible est une panne du transport, qui bascule ; rien n'est écrit à
+                        # l'élève, et la demande se rejoue entière chez l'autre fournisseur.
+                        raise httpx.RemoteProtocolError(f"flux de {self.nom} illisible : {donnee[:80]!r}")
                     if m.get("error"):
                         statut = m["error"].get("code") if isinstance(m["error"], dict) else None
                         return httpx.Response(statut if isinstance(statut, int) and statut >= 400 else 502,
                                               json=m, request=request)
                     morceaux.append(m)
+                    nouveaux.append(m)
+                    fin_vue = fin_vue or any(isinstance(ch, dict) and ch.get("finish_reason")
+                                             for ch in m.get("choices") or [])
                 if fini:
                     break
+                # B685 : après la raison de fin, la réponse est écrite ; plus rien ne la juge (le dernier morceau peut
+                # arriver après une pause, l'usage aussi). Levier `controle_apres_fin` : le contrôle continue.
+                if not fin_vue or _sabotage() == "controle_apres_fin":
+                    self._controle(maintenant, nouveaux, mesure)
         except httpx.TimeoutException as e:
             raise muet(e) from e
         finally:
             reponse.close()
             mesure["secondes"] = round(self.horloge() - t0, 3)
         if not fini and not any(ch.get("finish_reason") for m in morceaux for ch in m.get("choices") or []):
-            raise httpx.RemoteProtocolError("flux de Scaleway interrompu avant sa fin")
+            raise httpx.RemoteProtocolError(f"flux de {self.nom} interrompu avant sa fin")
         return httpx.Response(200, headers={"content-type": "application/json"},
-                              content=json.dumps(_rassembler(morceaux)).encode(), request=request)
+                              content=json.dumps(self._rassembler(morceaux)).encode(), request=request)
