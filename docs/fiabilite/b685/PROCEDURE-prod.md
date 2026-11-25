@@ -9,7 +9,8 @@ conception : `MESURE.md` (ce dossier).
 
 - **Code seul, hors de `src/v2`** : `src/api/flux_mistral.py` (nouveau), `src/api/flux_scaleway.py` (points
   d'accroche, comportement de Scaleway inchangé), `src/api/cerveau.py` (bascule collante, leviers, journal, `/health`),
-  `src/api/v2.py` (transport posé sous le SDK de Mistral). `src_v2_sha` inchangé, **6a1d911a1be7** ; aucune base, aucune
+  `src/api/v2.py` (transport posé sous le SDK de Mistral). `src_v2_sha` inchangé, celui de la prod : **ce6cfdaf490a**
+  (B589, #355, en prod depuis le 25/11 à 00h00, déploiement c51888e4 ; avant : 6a1d911a1be7) ; aucune base, aucune
   variable, aucun prompt, rien côté site.
 - Effet en prod, sous `ORIENTIA_CERVEAU=mistral` et `ORIENTIA_CERVEAU_SECOURS=scaleway` (les variables du 24/11) :
   chaque appel au cerveau chez Mistral passe en flux ; muet 15 s, sous 1 548 caractères sur 20 s de temps actif ou sous
@@ -21,12 +22,15 @@ conception : `MESURE.md` (ce dossier).
 ## 1. Avant (lecture seule et gratuit, sauf l'éclaireur)
 
 1. Suite locale complète verte sur la tête finale, par paquets sous `/tmp/clairiere-lourd.lock` et sous garde à
-   10 240 Mo (traces : `~/projets/_orientai-ref/suite685-b685-2026-11-24/`).
+   10 240 Mo (traces : `~/projets/_orientai-ref/suite685-b685-2026-11-24/`). Verte sur a4234a20 le 24/11 ; après la
+   fusion de `main` (B589, 005b667e) dans la branche, C6 rejoué sur git archive de 64554de8 : ce6cfdaf490a, égal au
+   même calcul sur main (témoin), à `ATTENDU_V2W` et à `docs/prod/empreintes_attendues.json` ; suite rejouée sur
+   64554de8 (passe 3).
 2. Relecture indépendante du diff (lancée par Jarvis), points traités.
 3. Éclaireur : 3 tours réels en local sur le nouveau chemin (go de Jarvis, plafond 0,30 USD). Témoin attendu : chaque
    appel à Mistral porte `premier_octet_s` et, s'il dure plus de 20 s, `fenetre_min_car` ; aucune bascule si Mistral
    répond normalement ; réponses lisibles.
-4. État relevé au geste : `/health` (`src_v2_sha` 6a1d911a1be7, cerveau actif mistral, secours scaleway), déploiement
+4. État relevé au geste : `/health` (`src_v2_sha` ce6cfdaf490a, cerveau actif mistral, secours scaleway), déploiement
    actif (`railway deployment list $P --json`, noté comme ancre), PR MERGEABLE, dépôt PRIVATE, aucun tour en cours,
    hors des minutes :15 à :35 (canary à :23), `df /mnt/c` au-dessus de 10 Go.
 
@@ -38,14 +42,14 @@ conception : `MESURE.md` (ce dossier).
 2. `railway deployment list $P --json` : SKIPPED attendu ; sinon attendre SUCCESS et passer au 3.
 3. `railway up` depuis le commit de fusion, par `git archive` dans un dossier jetable (même commande que
    `docs/couverture/fiches_justes/PROCEDURE-prod.md`, section 3.3 ; témoin avant envoi : `sha_src_v2($D/src/v2)` =
-   6a1d911a1be7, et `$D/src/api/flux_mistral.py` présent), chemin ABSOLU.
+   ce6cfdaf490a, et `$D/src/api/flux_mistral.py` présent), chemin ABSOLU.
 4. `railway deployment list $P --json` jusqu'à SUCCESS. Un build en échec laisse l'ancre servir.
 
 ## 3. Témoins après déploiement
 
 1. `/health` : `cerveau.actif` mistral, `silence_s` 15, `debit` = `{"jetons_s": 20.0, "fenetre_s": 20.0,
    "caracteres_min": 1548, "reel": {"jetons_s": 10.0, "fenetre_s": 60.0, "caracteres_min": 2322}}`, `secours` scaleway avec `silence_s` 15, `anomalie` et `sabotage` nuls ; `src_v2_sha`
-   6a1d911a1be7.
+   ce6cfdaf490a.
 2. Canary local (`scripts/prod/canary_health.py`) : vert.
 3. Un tour réel (plafond 0,10 USD, sur go de Jarvis) : ligne de journal (`railway logs $P --json -n 200`), `appels[]`
    chez Mistral avec `premier_octet_s` renseigné : c'est le témoin que le chemin en flux sert vraiment, la variable seule
@@ -70,4 +74,14 @@ pour lenteur et pour silence (B706).
 
 ## 6. La phrase de Matteo
 
-Une seule phrase, tapée dans le terminal de Claudette 2, après le §1 vert ; elle tient lieu de merge-approval.
+Une seule phrase, tapée dans le terminal de Claudette 2, après le §1 vert ; elle tient lieu de merge-approval :
+
+« J'autorise Claudette 2 à mettre en prod B685 : passer la PR #356 en prête et la fusionner à sa tête vérifiée, déployer
+le commit de la fusion avec la commande railway up de la procédure si Railway saute le déploiement, et jouer les témoins
+jusqu'à 0,10 USD. »
+
+## 7. Non établi
+
+- Que Railway saute le déploiement de la fusion : supposé d'après les déploiements du 24/11 (SKIPPED sur 005b667e,
+  0e86132e, 839ad821) ; relu au geste.
+- La bascule réelle en prod : elle n'a lieu que si Mistral est lent ou muet au moment d'un tour ; prouvée par les tests.
