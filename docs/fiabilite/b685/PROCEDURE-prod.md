@@ -1,5 +1,9 @@
 # B685 : procédure de mise en prod et de retour arrière (ordre 2026-11-24-1805)
 
+**Jouée le 25/11 : en prod à 08h38 (fusion `21a18aa8`, déploiement `ec99a5ef`), témoins verts**
+(`results/demo/2026-11-25-b685-prod-temoins/RAPPORT.md`). Le check GitHub rouge (job non démarré, facturation) a été
+soumis à Matteo, qui a répondu « Fusionner ».
+
 Tout geste de prod se fait sur la phrase de Matteo (section 6), tapée dans le terminal de Claudette 2. Mesure et
 conception : `MESURE.md` (ce dossier).
 

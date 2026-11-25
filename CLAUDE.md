@@ -5,7 +5,16 @@ FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3)
 20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (24/11/2026, 12h05)
+## 1. Statut (25/11/2026, 08h38)
+
+- **B685 en prod depuis le 25/11 à 08h38 Paris : un Mistral principal muet ou lent bascule chez Scaleway**
+  (`docs/fiabilite/b685/`, ordre 2026-11-24-1805, phrase de Matteo du 25/11 et sa réponse « Fusionner » sur la CI
+  aveugle ; fusion de #356 `21a18aa8`, déploiement Railway `ec99a5ef` par `railway up`, `src_v2_sha` ce6cfdaf490a
+  inchangé, celui de B589). Le cerveau chez Mistral passe en flux : muet 15 s, sous 20 jetons par seconde sur 20 s de
+  temps actif ou sous 10 sur 60 s réelles, il bascule, et le reste du tour va chez Scaleway. Témoins : /health (blocs
+  `silence_s` et `debit`) et canary verts, 1 tour réel dont les 3 appels Mistral portent `premier_octet_s`
+  (`results/demo/2026-11-25-b685-prod-temoins/RAPPORT.md`). Retour arrière : revert de `21a18aa8`. Surveillance : les
+  bascules pour lenteur se comptent à part (B706).
 
 - **Cerveau chez Mistral, Scaleway en secours appel par appel, depuis le 24/11 à 12h05 Paris** (`docs/prod/PROCEDURE-cerveau-mistral.md`,
   ordre 2026-11-24-0720, go de Matteo 15952, 15963 et phrase du 24/11 ; fusions de #350 `0289e080` et #351 `1b9f37f4`,
@@ -13,7 +22,7 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
   `ORIENTIA_CERVEAU_SECOURS=scaleway`). Pourquoi : 0,042 USD par question contre 0,106 chez Scaleway, aux mêmes jetons
   (B683). Témoins : /health et canary verts, 4 tours dont **1 à l'échéance** (Mistral lent à midi, 171 s sur un appel) ; Mistral gardé par Matteo (15986) après un 4e tour de 132,6 s (raisonnement de 23 000 jetons) ; prix réaliste à trafic clairsemé 0,074 USD par question, cache froid (B683)
   (`results/demo/2026-11-24-cerveau-mistral-prod-temoins/RAPPORT.md`) ; **surveillance de la semaine ouverte**, seuils (a) à
-  (d) de la procédure, section 6. Un Mistral lent ou muet ne bascule pas (P1, B685). Retour arrière sans code : section 5.
+  (d) de la procédure, section 6. Un Mistral lent ou muet ne basculait pas (P1) jusqu'à B685, le 25/11. Retour arrière sans code : section 5.
   Site : Confidentialité « Mistral rédige, Scaleway en secours » (OrientAI_Platform #195, `5045ae81`).
 
 Ce qui suit est l'état du 02/11, gardé pour la trace.

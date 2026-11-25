@@ -1,0 +1,532 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-11-25T07:39:29Z",
+ "plafond_usd": 0.1,
+ "tours": [
+  {
+   "nom": "licence_droit",
+   "question": "Est-ce que la licence de droit à Lyon 3 est sélective ?",
+   "conversation": "4a42c959",
+   "statut": 200,
+   "latence_s": 7.69,
+   "cout_usd": 0.047926,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "mistral",
+     "secondes": 0.99,
+     "entree": 9290,
+     "cache": 0,
+     "sortie": 81,
+     "raisonnement": 54,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.663,
+     "silence_max_s": 0.663,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 1.9,
+     "entree": 9908,
+     "cache": 9216,
+     "sortie": 191,
+     "raisonnement": 163,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.604,
+     "silence_max_s": 0.604,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 2.6,
+     "entree": 12388,
+     "cache": 9792,
+     "sortie": 497,
+     "raisonnement": 193,
+     "fin": "stop",
+     "premier_octet_s": 0.631,
+     "silence_max_s": 0.631,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    }
+   ],
+   "reponse": "Non, elle n'est pas sélective au sens légal, mais elle est demandée : à Lyon, environ 2 candidats sur 5 ont reçu une proposition en 2025.\n\n**Ce que dit sa fiche**\n- La licence Portail Droit de Lyon 3 à Lyon est une **formation non sélective** : quand les candidatures dépassent les places, l'université inscrit dans la limite des capacités, au regard de la cohérence entre ton projet et la formation.\n- **Taux d'accès 2025 : 39 %** (la part des candidats classés jusqu'au rang du dernier appelé, donc en position de recevoir une proposition). Il était de 50 % en 2024 et 49 % en 2023.\n- 11 419 candidats ont postulé pour 1 205 places en 2025.\n\n**À savoir**\n- Le taux d'accès n'est pas ta chance d'être admis : il dépend de ton dossier, de ton vœu et de ton rang.\n- Le campus de Bourg-en-Bresse propose la même licence, avec un taux d'accès de 46 % en 2025 (2 017 candidats pour 130 places).\n\nTu veux que je compare cette licence avec celle d'une autre université lyonnaise, comme Lyon 2 ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « licence droit Lyon 3 »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:8530",
+       "nom": "Licence - Portail Droit - Droit.",
+       "etablissement": "Université Jean Moulin Lyon 3",
+       "ville": "Lyon",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2024",
+        "parcoursup_2023"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:2037",
+       "nom": "Licence - Portail Droit - Droit.",
+       "etablissement": "Campus de Bourg-en-Bresse - Université Lyon 3",
+       "ville": "Bourg-en-Bresse",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2023",
+        "parcoursup_2024"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:8530",
+         "espace": "psup",
+         "nom": "Licence - Portail Droit - Droit.",
+         "specialite": "mention Droit",
+         "etablissement": "Université Jean Moulin Lyon 3",
+         "commune": "Lyon",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8530&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "droit",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "droit",
+            "libelle": "Droit"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 39,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 1205,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 11419,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:2037",
+         "espace": "psup",
+         "nom": "Licence - Portail Droit - Droit.",
+         "specialite": "mention Droit",
+         "etablissement": "Campus de Bourg-en-Bresse - Université Lyon 3",
+         "commune": "Bourg-en-Bresse",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2037&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "droit",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "droit",
+            "libelle": "Droit"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 46,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 130,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 2017,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Non, elle n'est pas sélective au sens légal, mais elle est demandée : à Lyon, environ 2 candidats sur 5 ont reçu une proposition en 2025.\n\n**Ce que dit sa fiche**\n- La licence Portail Droit de Lyon 3 à Lyon est une **formation non sélective** : quand les candidatures dépassent les places, l'université inscrit dans la limite des capacités, au regard de la cohérence entre ton projet et la formation.\n- **Taux d'accès 2025 : 39 %** (la part des candidats classés jusqu'au rang du dernier appelé, donc en position de recevoir une proposition). Il était de 50 % en 2024 et 49 % en 2023.\n- 11 419 candidats ont postulé pour 1 205 places en 2025.\n\n**À savoir**\n- Le taux d'accès n'est pas ta chance d'être admis : il dépend de ton dossier, de ton vœu et de ton rang.\n- Le campus de Bourg-en-Bresse propose la même licence, avec un taux d'accès de 46 % en 2025 (2 017 candidats pour 130 places).\n\nTu veux que je compare cette licence avec celle d'une autre université lyonnaise, comme Lyon 2 ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 7649.0,
+     "conversation_id": "prod-b685-licence_droit-bed9f303",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « licence droit Lyon 3 »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 9,
+      "fiches": 2,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:8530",
+        "etablissement": "Université Jean Moulin Lyon 3",
+        "formation": "Licence - Portail Droit - Droit.",
+        "commune": "Lyon",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:2037",
+        "etablissement": "Campus de Bourg-en-Bresse - Université Lyon 3",
+        "formation": "Licence - Portail Droit - Droit.",
+        "commune": "Bourg-en-Bresse",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-9f8bff01f0d94739b2a38298",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.047926,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "mistral",
+       "secondes": 0.99,
+       "entree": 9290,
+       "cache": 0,
+       "sortie": 81,
+       "raisonnement": 54,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.663,
+       "silence_max_s": 0.663,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 1.9,
+       "entree": 9908,
+       "cache": 9216,
+       "sortie": 191,
+       "raisonnement": 163,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.604,
+       "silence_max_s": 0.604,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 2.6,
+       "entree": 12388,
+       "cache": 9792,
+       "sortie": 497,
+       "raisonnement": 193,
+       "fin": "stop",
+       "premier_octet_s": 0.631,
+       "silence_max_s": 0.631,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "licence droit Lyon 3",
+         "types": [
+          "licence"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:8530",
+          "psup:2037"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "deja_usd": 0.0,
+ "health_apres": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "ce6cfdaf490a",
+  "base_sha_fichier": "6c6761484548",
+  "corpus_sha": "1c66a8112920",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "32ea3ed05ef4",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 1,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "mistral",
+   "modele": "zai-glm-5-3",
+   "serveur": "https://api.eu.mistral.ai",
+   "secours": {
+    "fournisseur": "scaleway",
+    "modele": "glm-5.3",
+    "serveur": "https://api.scaleway.ai",
+    "silence_s": 15.0
+   },
+   "silence_s": 15.0,
+   "debit": {
+    "jetons_s": 20.0,
+    "fenetre_s": 20.0,
+    "caracteres_min": 1548,
+    "reel": {
+     "jetons_s": 10.0,
+     "fenetre_s": 60.0,
+     "caracteres_min": 2322
+    }
+   },
+   "demande": "mistral",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "total_usd": 0.047926,
+ "verdict": "VERT",
+ "ecarts_apres": []
+}
