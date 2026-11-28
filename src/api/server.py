@@ -39,6 +39,7 @@ import uuid
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -107,14 +108,19 @@ async def lifespan(_app: FastAPI):
         _v2, _v2_raison = None, str(exc)[:300]
         logger.error("v2 indisponible : %s", _v2_raison)
     # Hors Railway seulement : version, commit, branche, base, et écarts au /health de prod (src/api/garde_version.py).
-    await asyncio.to_thread(garde_version.annoncer, _v2.sante() if _v2 is not None else {"version": _VERSION},
-                            service_v2.chemin_base(), logger)
+    # Un appelable : inactive (Railway), la garde n'évalue rien ; active, elle l'appelle dans sa partie qui ne lève pas.
+    await asyncio.to_thread(garde_version.annoncer, _lire_local_garde, logger)
     # Écriture des signalements mesurée dès le démarrage (puis au plus toutes les 5 min, par /health).
     ecriture = signalements.controle_ecriture(force=True)
     (logger.info if ecriture["ok"] else logger.error)("signalements : écriture %s", json.dumps(ecriture, ensure_ascii=False))
     yield
     logger.info("Arrêt du serveur OrientAI")
     _v2 = None
+
+
+def _lire_local_garde() -> tuple[dict, Path]:
+    """Bloc `v2` local et base servie, pour la garde de version (`src/api/garde_version.py`). Appelée par elle seule."""
+    return (_v2.sante() if _v2 is not None else {"version": _VERSION}), service_v2.chemin_base()
 
 
 # ───────────────────────────── App + middleware ─────────────────────────────

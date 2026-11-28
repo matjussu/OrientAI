@@ -91,8 +91,8 @@ def test_annoncer_journalise_et_ne_leve_jamais(env_vierge, caplog):
     def lire():
         raise RuntimeError("panne de lecture")
     with caplog.at_level(logging.INFO):
-        assert gv.annoncer(local(), BASE, logging.getLogger("t"), lire=lambda: (PROD, None))
-        assert alertes(gv.annoncer(local(), BASE, logging.getLogger("t"), lire=lire)) == [
+        assert gv.annoncer(lambda: (local(), BASE), logging.getLogger("t"), lire=lambda: (PROD, None))
+        assert alertes(gv.annoncer(lambda: (local(), BASE), logging.getLogger("t"), lire=lire)) == [
             "garde de version en échec : panne de lecture"]
     assert "garde de version : moteur local : version v2w" in caplog.text
 
@@ -103,7 +103,9 @@ def test_inactive_sur_railway_et_sur_demande(env_vierge, variable, valeur):
 
     def lire():
         raise AssertionError("la prod ne doit pas être lue")
-    assert gv.annoncer(local(), BASE, logging.getLogger("t"), lire=lire) == []
+    def lire_local():
+        raise AssertionError("inactive, la garde ne doit rien évaluer")
+    assert gv.annoncer(lire_local, logging.getLogger("t"), lire=lire) == []
 
 
 def test_le_serveur_annonce_au_demarrage(env_vierge, caplog):
@@ -116,3 +118,31 @@ def test_le_serveur_annonce_au_demarrage(env_vierge, caplog):
         pass
     assert "garde de version : moteur local : version" in caplog.text
     assert "prod injoignable (hors ligne (test))" in caplog.text
+
+
+def test_inactive_le_demarrage_n_appelle_jamais_sante(env_vierge, caplog):
+    """Chemin de prod strictement inchangé (relecture de Jarvis, PR #361) : sous Railway, `ServiceV2.sante()` et
+    `chemin_base()` ne sont pas appelés par la garde au démarrage."""
+    from fastapi.testclient import TestClient
+
+    from src.api import server
+    env_vierge.setenv("RAILWAY_PROJECT_ID", "a6e661aa")
+    appels = []
+    env_vierge.setattr(server, "_lire_local_garde", lambda: appels.append(1) or ({}, BASE))
+    with caplog.at_level(logging.INFO), TestClient(server.app):
+        pass
+    assert appels == [] and "garde de version" not in caplog.text
+
+
+def test_sante_qui_leve_en_local_n_empeche_pas_le_demarrage(env_vierge, caplog):
+    from fastapi.testclient import TestClient
+
+    from src.api import server
+
+    def leve():
+        raise RuntimeError("sante en panne")
+    env_vierge.setattr(server, "_lire_local_garde", leve)
+    env_vierge.setattr(gv, "lire_prod", lambda: (None, "hors ligne (test)"))
+    with caplog.at_level(logging.INFO), TestClient(server.app) as client:
+        assert client.get("/health").status_code == 200
+    assert "garde de version : garde de version en échec : sante en panne" in caplog.text

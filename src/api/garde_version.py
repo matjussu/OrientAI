@@ -97,11 +97,17 @@ def bilan(local: dict, git: dict, base: Path, prod: dict | None, erreur_prod: st
     return lignes
 
 
-def annoncer(local: dict, base: Path, journal, lire: Callable[[], tuple[dict | None, str | None]] | None = None) -> list:
-    """Appelée au démarrage du serveur. Ne lève jamais."""
+def annoncer(lire_local: Callable[[], tuple[dict, Path]], journal,
+             lire: Callable[[], tuple[dict | None, str | None]] | None = None) -> list:
+    """Appelée au démarrage du serveur. Ne lève jamais.
+
+    `lire_local` rend (bloc `v2` local, base servie) : un appelable et non des valeurs, pour qu'inactive (en prod) la garde
+    n'évalue RIEN, et qu'active une exception de `sante()` reste dans la partie qui ne lève pas (relecture de Jarvis du
+    28/11, PR #361 : des arguments évalués avant l'appel l'étaient aussi en prod, hors de tout `try`)."""
     if not active():
         return []
     try:
+        local, base = lire_local()
         prod, erreur = (lire or lire_prod)()
         lignes = bilan(local, lire_git(), base, prod, erreur)
     except Exception as exc:  # noqa: BLE001
