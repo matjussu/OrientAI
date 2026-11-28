@@ -16,14 +16,16 @@ from pathlib import Path
 
 import pytest
 
+from src.chemins import ref
 from src.collect import controles_v3b as C
 from src.v2 import sorties_v3b as S
+from tests.references import reference
 
 T = C.tables()
 ESSEC, EST, PGE, SMS = "AF.75626|0951266K", "AF.56649|0101117K", "AF.29836|0951266K", "AF.57525|0756500H"
 KED = "AF.58311|0333326L"       # Kedge, programme grande école (ligne 21 : « Ecricome Tremplin Bac+2 » en 1re année)
 CLES = {ESSEC, EST, PGE, SMS, KED}
-BASE_SERVIE = Path.home() / "projets/_orientai-ref/train1-2026-11-17-d/base_etape_c.sqlite"
+BASE_SERVIE = ref("train1-2026-11-17-d", "base_etape_c.sqlite")
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
         "décembre"]
 
@@ -130,7 +132,7 @@ def test_presence_rougit_quand_une_fiche_attendue_manque(tmp_path):
     assert any("psup:26157" in f for f in C.controler(con, T, cles=CLES)["T-V3B-RECO"])
 
 
-@pytest.mark.skipif(not BASE_SERVIE.exists(), reason="base servie du train 1 absente (hors dépôt)")
+@reference(BASE_SERVIE)
 def test_base_servie_rougit_tant_que_la_donnee_manque():
     con = sqlite3.connect(f"file:{BASE_SERVIE}?immutable=1", uri=True)
     out = C.controler(con, T)

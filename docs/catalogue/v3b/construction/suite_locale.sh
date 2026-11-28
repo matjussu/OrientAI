@@ -23,8 +23,10 @@
 set -u
 cd "$(dirname "$0")/../../../.."
 SORTIE=${V3B_SUITE_SORTIE:?V3B_SUITE_SORTIE : dossier jetable (scratchpad)}
-B=${V3B_BASE_FINALE:-$HOME/projets/_orientai-ref/v3b-construction-2026-11-19d/base_etape_c.sqlite}
-CAT=${V3B_CATALOGUE_DIR:-$HOME/projets/_orientai-ref/v3b-construction-2026-11-19/out}
+# Racine des références : la même que src/chemins.py (CLAIRIERE_REF), rangée sous clairiere/ref le 28/11.
+REF=${CLAIRIERE_REF:-$HOME/projets/clairiere/ref}
+B=${V3B_BASE_FINALE:-$REF/v3b-construction-2026-11-19d/base_etape_c.sqlite}
+CAT=${V3B_CATALOGUE_DIR:-$REF/v3b-construction-2026-11-19/out}
 GARDE=docs/catalogue/v3b/construction/garde.sh
 mkdir -p "$SORTIE"; : > "$SORTIE/suite_locale.log"
 echo "tête $(git rev-parse HEAD) ; base $(sha256sum "$B" | cut -c1-12) ; catalogue $CAT ; $(date '+%d/%m %H:%M')" >> "$SORTIE/suite_locale.log"

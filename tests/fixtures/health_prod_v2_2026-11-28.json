@@ -1,0 +1,46 @@
+{
+ "_source": "GET https://orientia-api-production.up.railway.app/health, bloc v2, relevé le 28/11/2026 (ordre 2026-11-28-2047) ; seuls les champs lus par src/api/garde_version.py",
+ "v2": {
+  "version": "v2w",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "ce6cfdaf490a",
+  "base_sha_fichier": "6c6761484548",
+  "corpus_sha": "1c66a8112920",
+  "cerveau": {
+   "actif": "mistral",
+   "modele": "zai-glm-5-3",
+   "serveur": "https://api.eu.mistral.ai",
+   "secours": {
+    "fournisseur": "scaleway",
+    "modele": "glm-5.3",
+    "serveur": "https://api.scaleway.ai",
+    "silence_s": 15.0
+   },
+   "silence_s": 15.0,
+   "debit": {
+    "jetons_s": 20.0,
+    "fenetre_s": 20.0,
+    "caracteres_min": 1548,
+    "reel": {
+     "jetons_s": 10.0,
+     "fenetre_s": 60.0,
+     "caracteres_min": 2322
+    }
+   },
+   "demande": "mistral",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ }
+}

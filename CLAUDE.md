@@ -2,7 +2,7 @@
 
 Assistant d'orientation pour lycéens et étudiants, chaque chiffre vérifiable dans une source officielle. Python 3.12,
 FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3) est servi par Scaleway (Paris) depuis le
-20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
+20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/clairiere/site`, dépôt GitHub `OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
 ## 1. Statut (25/11/2026, 08h38)
@@ -230,7 +230,7 @@ Ce qui suit est l'état du 02/11, gardé pour la trace.
 ## 5. Tests
 
 ```bash
-cd ~/projets/OrientIA && .venv/bin/python -m pytest tests/ -q      # hors ligne par défaut
+cd ~/projets/clairiere/worktrees/moteur-<nom> && .venv/bin/python -m pytest tests/ -q   # hors ligne par défaut
 ORIENTIA_TESTS_RESEAU=1 .venv/bin/python -m pytest tests/...        # adhésion : appels réels (Haiku, Mistral), payants
 ```
 
@@ -238,6 +238,8 @@ ORIENTIA_TESTS_RESEAU=1 .venv/bin/python -m pytest tests/...        # adhésion 
 - Sans adhésion, aucun test n'appelle le réseau ni ne lit `.env` ; `tests/test_hors_ligne.py` le garde.
 - `OFFLINE_JUDGE_TESTS=1` (posée par la CI) l'emporte toujours sur l'adhésion.
 - Chaque garantie livrée a son test de falsification (levier `ORIENTIA_SABOTAGE_*`, jamais posé en prod).
+- Références hors dépôt : lues par `src/chemins.py` seulement (`CLAIRIERE_REF`, défaut `~/projets/clairiere/ref`).
+  Absente en local, le test échoue ; en CI GitHub, il est sauté et compté en fin de run (`tests/references.py`).
 
 ## 6. Mesurer (bancs, juge, budget)
 
@@ -253,6 +255,10 @@ ORIENTIA_TESTS_RESEAU=1 .venv/bin/python -m pytest tests/...        # adhésion 
 - Tout geste de prod (Railway, Vercel, variables, volume, déploiement) se fait sur go de Matteo, par Jarvis ou sur
   délégation nommée. Plan et témoins : `docs/prod/CONTRAT-prod.md`.
 - Une seule instance et `--workers 1` : la mémoire des conversations du v2 vit dans le processus.
+- Lancer Claire en local à l'identique de la prod : `scripts/run_api.sh --comme-prod` depuis `~/projets/clairiere/moteur`
+  (reflet de la prod, règle du 28/11). Au démarrage hors Railway, la garde de version (`src/api/garde_version.py`)
+  journalise commit, branche, base, et avertit si la branche n'est pas `main` ou si une empreinte ou un réglage
+  diffère du `/health` de prod.
 - Canary : `.github/workflows/canary-answer.yml` lit `/health` et compare le bloc `v2` à
   `docs/prod/empreintes_attendues.json` (le v1 n'est plus vérifié depuis le lot 3) ; rouge s'il n'est pas armé, et rouge
   si le contrôle de clé (bloc `mistral_cle`) dit la clé Mistral refusée.

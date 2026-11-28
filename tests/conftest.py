@@ -30,6 +30,11 @@ if not os.environ.get("ORIENTIA_ETAT_DIR"):
     atexit.register(shutil.rmtree, _ETAT_TESTS, True)
 
 
+# Garde de version (src/api/garde_version.py) : au démarrage du serveur, elle lirait le /health de prod. La suite reste
+# hors ligne : éteinte ici, sauf valeur déjà posée par l'appelant ; ses tests appellent ses fonctions directement.
+os.environ.setdefault("ORIENTIA_GARDE_VERSION", "off")
+
+
 def reseau_autorise() -> bool:
     """Adhésion explicite aux tests qui appellent le réseau. `OFFLINE_JUDGE_TESTS=1` (CI) l'emporte toujours."""
     return os.environ.get("ORIENTIA_TESTS_RESEAU") == "1" and os.environ.get("OFFLINE_JUDGE_TESTS") != "1"
@@ -40,3 +45,23 @@ def reseau_autorise() -> bool:
 from tests.garde_disque import _garde_disque_tmp_path, installer as _installer_garde_disque  # noqa: E402,F401
 
 _installer_garde_disque()
+
+
+# Références hors dépôt (ordre 2026-11-28-2047) : absente en local, le test échoue ; en CI, saut compté. Détail et mesure :
+# `tests/references.py`.
+from tests import references as _references  # noqa: E402
+
+
+def pytest_configure(config):
+    config.addinivalue_line("markers", "reference(*chemins): lit une référence hors dépôt (tests/references.py)")
+
+
+def pytest_runtest_setup(item):
+    for m in item.iter_markers("reference"):
+        _references.verifier(item.nodeid, m.args)
+
+
+def pytest_terminal_summary(terminalreporter):
+    ligne = _references.resume()
+    if ligne:
+        terminalreporter.write_line(ligne)

@@ -10,8 +10,10 @@ import sqlite3
 
 import pytest
 
+from src.chemins import ref
 from src.collect import controles_v3b as C
 from src.collect import ecoles_v3b as E
+from tests.references import reference
 
 T = C.tables()
 
@@ -116,10 +118,10 @@ def test_garde_de_licence_fait_echouer_la_construction(monkeypatch):
         construire(monkeypatch, "source_non_exposee")
 
 
-BASE_SERVIE = __import__("pathlib").Path.home() / "projets/_orientai-ref/train1-2026-11-17-d/base_etape_c.sqlite"
+BASE_SERVIE = ref("train1-2026-11-17-d", "base_etape_c.sqlite")
 
 
-@pytest.mark.skipif(not BASE_SERVIE.exists(), reason="base servie absente : la règle du même UAI lit ses vrais domaines")
+@reference(BASE_SERVIE)  # la règle du même UAI lit ses vrais domaines
 def test_domaines_des_fiches_neuves(monkeypatch):
     """Arbitrage de Jarvis (18/11) : 19 fiches rangées par la NSF RNCP ; Polytechnique à HEC, IFM créateur et ESMOD
     restent en non_precise. Les fiches Parcoursup portent leurs vrais domaines (base servie, immuable) : la règle du même

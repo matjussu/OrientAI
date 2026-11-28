@@ -18,12 +18,13 @@ import random
 from pathlib import Path
 
 from src.base_c.outils import Base
+from src.chemins import ref
 from src.eval.battery.corpus import Corpus
 from src.eval.format_d import Formats
 
 N_EXPOSEES = 8
 GRAINE = 7
-BANC = Path.home() / "projets/_orientai-ref/verticale-2026-09/battery_verticale.json"
+BANC = ref("verticale-2026-09", "battery_verticale.json")
 
 
 def id_attendu(fiche: dict) -> list[str]:

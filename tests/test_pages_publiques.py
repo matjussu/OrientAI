@@ -4,19 +4,18 @@ Contrôle positif : sur les caches des inventaires de Jarvis (25/09, 88 pages Pa
 redonne chaque valeur relevée par l'inventaire, écrit par un autre auteur avec d'autres motifs.
 """
 import json
-from pathlib import Path
 
-import pytest
-
+from src.chemins import ref
 from src.collect.pages_publiques import Releve, lire_mm, lire_psup
+from tests.references import reference
 
-INV = Path.home() / "projets/_orientai-ref/verticale-2026-09/concordance"
+INV = ref("verticale-2026-09", "concordance")
 CLES = {"places_offertes_2025": "places_offertes", "candidats_2025": "candidats_ont_postule", "classes": "candidats_classes",
         "ont_pu_recevoir_une_proposition": "candidats_ont_pu_recevoir_une_proposition",
         "ont_choisi_d_integrer": "candidats_ont_choisi_d_integrer", "admis_repartition_bac": "admis_repartition",
         "pct_bac_general_admis": "repartition_admis_bac_general", "pct_bac_techno_admis": "repartition_admis_bac_techno",
         "pct_bac_pro_admis": "repartition_admis_bac_pro", "places_session_courante": "places_annee_en_cours"}
-sans_inventaire = pytest.mark.skipif(not (INV / "inventaire.json").exists(), reason="inventaires hors dépôt")
+sans_inventaire = reference(INV / "inventaire.json")
 
 
 @sans_inventaire
