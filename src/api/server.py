@@ -49,6 +49,7 @@ from src.api import budget as budgets
 from src.api import court as courts
 from src.api import fiches as fiches_base
 from src.api import fiche_ecole
+from src.api import garde_version
 from src.api import recherche as recherche_base
 from src.api import signalements
 from src.api import v2 as service_v2
@@ -105,6 +106,9 @@ async def lifespan(_app: FastAPI):
     except Exception as exc:  # noqa: BLE001 (le serveur démarre quand même : /health dit pourquoi le v2 manque)
         _v2, _v2_raison = None, str(exc)[:300]
         logger.error("v2 indisponible : %s", _v2_raison)
+    # Hors Railway seulement : version, commit, branche, base, et écarts au /health de prod (src/api/garde_version.py).
+    await asyncio.to_thread(garde_version.annoncer, _v2.sante() if _v2 is not None else {"version": _VERSION},
+                            service_v2.chemin_base(), logger)
     # Écriture des signalements mesurée dès le démarrage (puis au plus toutes les 5 min, par /health).
     ecriture = signalements.controle_ecriture(force=True)
     (logger.info if ecriture["ok"] else logger.error)("signalements : écriture %s", json.dumps(ecriture, ensure_ascii=False))
