@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from src.eval import format_d as fd
+from tests.references import exiger
 
 RACINE = Path(__file__).resolve().parents[1]
 BASE = RACINE / "data/processed/base_etape_c.sqlite"
@@ -95,8 +96,7 @@ def test_option_du_pass_dans_l_entete(reel):
 
 def test_exposition_deterministe_et_comptes(reel):
     from src.eval.exposition_d import BANC, construire
-    if not BANC.exists():
-        pytest.skip("banc vertical absent")
+    exiger(BANC)
     banc = json.loads(BANC.read_bytes())
     fm = _formats(reel)
     e1, e2 = construire(banc, fm), construire(banc, fm)

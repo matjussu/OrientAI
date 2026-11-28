@@ -21,9 +21,13 @@ import subprocess
 import sys
 import time
 import urllib.request
+from pathlib import Path
 
 PROJET_FRONT = "prj_hYvCw3kZbKeoXY6tXgclsaYl4Bch"
-DOSSIER_FRONT = os.path.expanduser("~/projets/OrientAI_Platform")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # lancé en `python3 scripts/prod/...` : racine du dépôt
+from src.chemins import SITE  # noqa: E402
+
+DOSSIER_FRONT = str(SITE)
 AUTH_CLI = os.path.expanduser("~/.local/share/com.vercel.cli/auth.json")
 CHAMPS = ("key", "target", "gitBranch", "type", "configurationId", "id", "createdAt", "updatedAt")
 

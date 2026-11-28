@@ -20,12 +20,13 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+from src.chemins import ref
 from src.eval.battery.config import PRICES, REPO
 from src.eval.battery.runner import code_state, complete_conversations, read_jsonl
 from src.eval.multiversion.mesures import est_v2, vitesse_sortie
 
 BANCS = {
-    "vertical": Path.home() / "projets/_orientai-ref/verticale-2026-09/battery_verticale.json",
+    "vertical": ref("verticale-2026-09", "battery_verticale.json"),
     "lot0": REPO / "src/eval/battery/battery.json",
     # Gate F du cerveau v2 (contrat du cerveau, section 9), écrit avant le code (étape 3).
     "gatef": REPO / "docs/cerveau/gate_f/requetes_gate_f.json",

@@ -6,11 +6,12 @@ import pytest
 from src.eval.battery.config import REPO
 from src.eval.multiversion.lanceur import BANCS
 from src.eval.multiversion.mesures import critere1, lire_banc
+from tests.references import reference
 
 RUN_E = REPO / "results/banc_e/runs/C-zai-glm-5-3/g1.jsonl"
 
 
-@pytest.mark.skipif(not BANCS["vertical"].exists() or not RUN_E.exists(), reason="banc vertical hors dépôt")
+@reference(BANCS["vertical"], RUN_E)
 def test_sans_correction_redonne_exactement_le_critere_1_publie_par_e():
     # RAPPORT E section 2 : C x GLM 5.3 = 0,805, témoin 0,068 (instrument de D, sans tableaux)
     recs = [json.loads(x) for x in RUN_E.read_text().splitlines() if x.strip()]
@@ -22,7 +23,7 @@ def test_sans_correction_redonne_exactement_le_critere_1_publie_par_e():
     assert avec["taux"] > sans["taux"] and avec["temoin_hasard"] == sans["temoin_hasard"]
 
 
-@pytest.mark.skipif(not BANCS["vertical"].exists(), reason="banc vertical hors dépôt")
+@reference(BANCS["vertical"])
 def test_run_partiel_ne_compte_que_les_conversations_jouees():
     banc = lire_banc(BANCS["vertical"])
     item = banc["items"][0]
@@ -32,7 +33,7 @@ def test_run_partiel_ne_compte_que_les_conversations_jouees():
     assert r["conversations"] == 1 and r["attendus"] < 20 and r["taux"] > 0
 
 
-@pytest.mark.skipif(not BANCS["vertical"].exists() or not RUN_E.exists(), reason="banc vertical hors dépôt")
+@reference(BANCS["vertical"], RUN_E)
 def test_detail_par_tour_somme_egale_au_critere_1():
     from src.eval.multiversion.mesures import detail_par_tour
     recs = [json.loads(x) for x in RUN_E.read_text().splitlines() if x.strip()]

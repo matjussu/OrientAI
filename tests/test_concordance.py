@@ -1,13 +1,12 @@
 """Contrôle de concordance (src/eval/concordance.py) : son parseur est indépendant de celui du constructeur, et les
 deux doivent lire les mêmes chiffres sur les pages réelles."""
-from pathlib import Path
 
-import pytest
-
+from src.chemins import ref
 from src.collect.pages_publiques import lire_psup
 from src.eval.concordance import DOUBLONS, chiffres_page_mm, chiffres_page_psup, texte
+from tests.references import reference
 
-INV = Path.home() / "projets/_orientai-ref/verticale-2026-09/concordance"
+INV = ref("verticale-2026-09", "concordance")
 CORRESP = {"places@2025": "places_offertes", "candidats_ont_postule@2025": "candidats_ont_postule",
            "candidats_classes@2025": "candidats_classes",
            "candidats_ont_pu_recevoir_une_proposition@2025": "candidats_ont_pu_recevoir_une_proposition",
@@ -18,7 +17,7 @@ CORRESP = {"places@2025": "places_offertes", "candidats_ont_postule@2025": "cand
            "repartition_admis_autres@2025": "repartition_admis_autres"}
 
 
-@pytest.mark.skipif(not (INV / "pages").exists(), reason="pages de l'inventaire hors dépôt")
+@reference(INV / "pages")
 def test_les_deux_parseurs_lisent_les_memes_chiffres_sur_88_pages():
     n = 0
     for p in sorted((INV / "pages").glob("*.html")):

@@ -23,12 +23,13 @@ import tempfile
 from pathlib import Path
 
 from src.base_c import SANS_SESSION, haversine_km
+from src.chemins import ref
 from src.collect.sources_officielles import RACINE, chemin_verifie
 
 BASE = RACINE / "data/processed/base_etape_c.sqlite"
 CORPUS = RACINE / "data/processed/formations_etape_b2.json"
 EXPORT = RACINE / "data/processed/base_etape_c.explorateur.json"
-GATE = Path.home() / "projets/_orientai-ref/verticale-2026-09/gate_c/requetes_gate_c.json"
+GATE = ref("verticale-2026-09", "gate_c", "requetes_gate_c.json")
 SORTIE = RACINE / "results/donnee_etape_c/audit"
 
 TEMOIN = {"id": "psup:7596", "taux_acces@2025": 34, "places@2025": 96}  # banc vertical, vérifié contre l'API le 23/09
