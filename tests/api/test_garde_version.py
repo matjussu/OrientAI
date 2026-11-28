@@ -70,7 +70,8 @@ def test_empreinte_differente_avertit_et_la_nomme(env_vierge):
 
 def test_empreintes_identiques_le_disent(env_vierge):
     lignes = gv.bilan(local(), MAIN, BASE, PROD, None)
-    assert ("info", "empreintes identiques à la prod (" + ", ".join(gv.EMPREINTES) + ")") in lignes
+    assert ("info", "empreintes identiques à la prod (" + ", ".join(gv.EMPREINTES) + ") ; " + gv.PORTEE) in lignes
+    assert "même code non prouvé" in gv.PORTEE
     assert "commit a761a959, branche main" in lignes[0][1] and str(BASE) in lignes[0][1]
 
 

@@ -30,6 +30,10 @@ from typing import Callable
 URL_PROD = "https://orientia-api-production.up.railway.app/health"
 EMPREINTES = ("version", "prompt_fichier_sha", "src_v2_sha", "base_sha_fichier", "corpus_sha")
 RACINE = Path(__file__).resolve().parents[2]
+# Ce que des empreintes égales ne prouvent pas (lu le 28/11 dans `sha_src_v2`, `src/api/v2.py` : `.py` et `.json` de
+# `src/v2` à plat). Un changement dans `src/api`, `src/base_c` ou `src/eval` laisse les empreintes égales ; ce lot-ci en
+# est un. Le commit servi ne se lit pas dans `/health` (B734) : seule la branche le borne ici.
+PORTEE = "elles couvrent src/v2 à plat, consigne, base et corpus, pas src/api ni src/base_c : même code non prouvé"
 
 
 def _secours(s: dict) -> str | None:
@@ -82,7 +86,7 @@ def bilan(local: dict, git: dict, base: Path, prod: dict | None, erreur_prod: st
         if ecarts:
             lignes.append(("alerte", "ATTENTION : ce moteur n'est pas la prod : " + " ; ".join(ecarts)))
         else:
-            lignes.append(("info", "empreintes identiques à la prod (" + ", ".join(EMPREINTES) + ")"))
+            lignes.append(("info", "empreintes identiques à la prod (" + ", ".join(EMPREINTES) + ") ; " + PORTEE))
     for nom, lire, variable in REGLAGES:
         v_local = lire(local)
         if prod is None:
