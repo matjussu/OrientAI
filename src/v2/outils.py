@@ -198,7 +198,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # Contre-relecture de la PR A (18/11), retouches R1 à R10.
              "homonyme_par_liste", "alternance_phrase_pr_a", "las_a_mi_chemin", "comparer_a_mi_chemin",
              "commune_du_texte_ignoree", "cout_borne_scolarite_seule", "pluriel_sur_un", "dauphine_r7_avant",
-             "type_du_texte_apres_commune")
+             "type_du_texte_apres_commune",
+             # B733 (29/11) : regroupement et ligne de liste sans les noms Parcoursup (comportement d'avant).
+             "homonyme_sans_parcoursup")
 # R2 (contre-relecture de la PR A, 18/11) : la définition unique de la ligne « Existe en alternance » d'une fiche
 # Parcoursup, que la valeur soit disponible ou non (`Outils._ligne_alternance`).
 DEFINITION_ALTERNANCE_PSUP = ("Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, "
@@ -1229,8 +1231,11 @@ class Outils:
                 if sy == "alias_nom_ecole":         # noms de l'établissement seulement (départage par l'expression)
                     alias_un.setdefault(fid, []).append(normaliser(val))
         out = []
+        # B733 : une base d'avant le 29/11 n'a pas les deux colonnes ; ses fiches n'ont alors pas de nom Parcoursup.
+        cols = {r[1] for r in b.con.execute("PRAGMA table_info(formation)")}
+        noms_pc = ", ".join(c if c in cols else f"NULL AS {c}" for c in ("etablissement_parcoursup", "intitule_parcoursup"))
         for f in b.con.execute("SELECT id, intitule, etablissement, filiere, specialite, type, type_libelle, espace, "
-                               "domaine_regle FROM formation ORDER BY id"):
+                               f"domaine_regle, {noms_pc} FROM formation ORDER BY id"):
             ls = lieux.get(f["id"], [])
             botte = " ".join(filter(None, [f["intitule"], f["etablissement"], f["filiere"], f["specialite"], f["type"],
                                            f["type_libelle"], *[x["commune"] for x in ls]]))
@@ -1246,6 +1251,7 @@ class Outils:
                         "alias_norms": alias_un.get(f["id"], []),
                         "filiere": f["filiere"], "domaine_regle": f["domaine_regle"],   # B212 (prepas.py)
                         "type_libelle": f["type_libelle"],     # M6b, M6e (relecture de la prod) : _designation
+                        "nom_parcoursup": (f["etablissement_parcoursup"], f["intitule_parcoursup"]),   # B733
                         "intitule_norm": normaliser(f["intitule"] or "")})
         return out
 
@@ -2478,7 +2484,7 @@ class Outils:
         # B571 : dans lire_fiche, la délivrance est dite par la ligne « Diplôme délivré par X » (lignes_ecole) ; l'en-tête ne
         # la répète pas (contre-relecture R2 du 24/11). Les listes, sans cette ligne, gardent la marque (_designation).
         entete = f._entete({**fiche, "formation": {**fiche["formation"], "intitule": intitule_lisible(fiche["formation"])}})
-        lignes = ([entete] + l_ecole + self._nature_diplome(fiche["formation"]["id"])
+        lignes = ([entete] + ligne_nom_parcoursup(fiche["formation"]) + l_ecole + self._nature_diplome(fiche["formation"]["id"])
                   + self._ligne_prepa(fiche["formation"]["id"]) + self._ligne_sante(fiche["formation"]["id"]))
         definies = set() if definies is None else definies
         if ("non_selective" not in definies and sabotage() != "non_selective_sans_definition"
@@ -3169,6 +3175,21 @@ class Outils:
         for f in self.index:
             groupes.setdefault((self._designation(f["id"], f["intitule"]), f["etablissement"], f["commune"]),
                                []).append(f["id"])
+        # B733 (ordre 2026-11-29-1626) : dans un groupe, le nom que Parcoursup donne à chaque fiche (etablissement_parcoursup,
+        # intitule_parcoursup) départage les programmes d'une même école ; ceux qu'il sépare ne sont plus homonymes et leur
+        # ligne dit ce nom (`marque_parcoursup`). Mesure du 29/11 sur la base 6c6761484548 (ref/b733-mesure-2026-11-29) :
+        # 217 groupes hors masters, 194 séparés entièrement, 0 en partie, 23 pas du tout. Levier `homonyme_sans_parcoursup`.
+        self._marques_parcoursup: dict[str, str] = {}
+        if sabotage() != "homonyme_sans_parcoursup":
+            separes: dict[tuple, list[str]] = {}
+            for cle, ids in groupes.items():
+                if len(ids) > 1:
+                    noms = [self.par_id[i]["nom_parcoursup"] for i in ids]
+                    for i in ids:
+                        self._marques_parcoursup[i] = marque_parcoursup(self.par_id[i]["nom_parcoursup"], noms)
+                for i in ids:
+                    separes.setdefault((*cle, self.par_id[i]["nom_parcoursup"]), []).append(i)
+            groupes = separes
         out: dict[str, dict] = {}
         for ids in groupes.values():
             if len(ids) < 2:
@@ -3222,7 +3243,9 @@ class Outils:
         fiches passent par elle : chercher_formations, comparer, trouver_formation, LAS secondaires. Levier :
         `homonyme_par_liste` rend la marque d'avant (clé coupée au premier « : », liste affichée seule)."""
         nom = self._designation(fid, intitule)
-        return nom if sabotage() == "homonyme_par_liste" else nom + self._marque_homonyme(fid)
+        if sabotage() == "homonyme_par_liste":
+            return nom
+        return nom + self._marques_parcoursup.get(fid, "") + self._marque_homonyme(fid)
 
     def _cout_absent(self, fi: dict, sources: list[str], resume: bool = False) -> str:
         """M7 (relecture de la prod) : une ligne de coût d'une fiche qui n'a pas ce montant dit l'état du coût que
@@ -3432,6 +3455,23 @@ def _objets_decodes(args: dict, schema: type[BaseModel]) -> dict:
         except ValueError:
             pass
     return out
+
+
+def marque_parcoursup(nom: tuple[str | None, str | None], groupe: list[tuple[str | None, str | None]]) -> str:
+    """B733 : la marque d'une ligne de liste dont l'intitulé est partagé dans son établissement et sa commune (`groupe` :
+    le nom Parcoursup de chaque fiche du groupe, elle comprise). Elle dit, mot pour mot, le ou les champs du nom
+    Parcoursup (établissement, formation) qui diffèrent dans le groupe, jamais un nom découpé ni deviné ; rien quand rien
+    ne diffère ou quand la fiche n'a pas de nom au catalogue. Seul endroit de la forme du rendu (décision de Jarvis du
+    29/11 : une autre forme sera une retouche ici, pas de la donnée)."""
+    champs = [k for k in (0, 1) if len({n[k] for n in groupe}) > 1]
+    valeurs = [nom[k] for k in champs if nom[k]]
+    return f" (sur Parcoursup : {' ; '.join(valeurs)})" if valeurs else ""
+
+
+def ligne_nom_parcoursup(formation: dict) -> list[str]:
+    """B733 : la ligne de `lire_fiche` qui dit le nom Parcoursup de la fiche, toujours quand le catalogue le donne."""
+    nom = [x for x in (formation.get("etablissement_parcoursup"), formation.get("intitule_parcoursup")) if x]
+    return [f"Nom sur Parcoursup : {' ; '.join(nom)}"] if nom else []
 
 
 def _homonymes_marques(lignes: list[str]) -> list[str]:

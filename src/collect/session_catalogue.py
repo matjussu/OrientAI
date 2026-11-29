@@ -221,6 +221,18 @@ def paysage_par_gta() -> dict[str, str]:
     return paysage
 
 
+def noms_parcoursup_par_gta() -> dict[str, tuple[str, str]]:
+    """B733 : le nom d'une formation tel que Parcoursup l'affiche, par code : (`etab_nom`, `nm`) du catalogue lu, mot pour
+    mot, les blancs seuls normés (espaces doubles, insécables, tabulation). Pas de repli sur un autre catalogue : le nom
+    est celui de la session que la base sert. Mesure du 29/11 (ref/b733-mesure-2026-11-29/titre_contre_carto.py) : sur
+    les 3 190 pages publiques en cache présentes au catalogue 2026, le libellé de formation de la page est `nm`, 3 190 sur
+    3 190, et le titre contient `nm` et, hors 48 écoles de santé à la mise en page différente, `etab_nom`. Les deux champs
+    sont nécessaires : le programme passe de l'un à l'autre d'une année à l'autre (EFREI 30824, PROPOSITION.md §4)."""
+    def blancs(s: str | None) -> str:
+        return " ".join((s or "").split())
+    return {li["gta"]: (blancs(li.get("etab_nom")), blancs(li.get("nm"))) for li in lire(chemin_cartographie())[1]}
+
+
 TABLE_CLASSEMENT = RACINE / "data/reference/catalogue/classement_neuves.csv"
 RESTE = "{reste}"
 
