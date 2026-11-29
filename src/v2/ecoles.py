@@ -714,7 +714,8 @@ def classer_par_texte(o, ids: list[str], texte: str) -> list[str]:
     est inchangée, vérifié par préfixe (`test_liste_tronquee_montre_les_ecoles_a_part`, RENDUS-3.md) ; D4 (Matteo
     15706) exige seulement de ne jamais mêler les écoles aux licences ou aux masters. Levier `ecoles_liste_par_id`."""
     if _sab() == "ecoles_liste_par_id":
-        return list(ids)
+        # B722 (29/11) : l'ensemble arrive rangé par places, plus par id ; le levier trie pour garder son sens.
+        return sorted(ids)
     rang = {i: k for k, i in enumerate(_rang_bm25(o, _termes_discriminants(o, texte)))}
     return sorted(ids, key=lambda i: (rang.get(i, len(rang)), i))
 

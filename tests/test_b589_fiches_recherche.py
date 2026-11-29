@@ -16,6 +16,12 @@ avec_base = pytest.mark.skipif(not BASE or not Path(BASE).is_file(), reason="V3B
 
 Q08_ELEVE = "Une école de design avec un diplôme reconnu par l'État, ça existe ?"
 Q08_RECHERCHE = {"domaines": ["arts"], "limite": 10, "types": ["dn_made", "dna", "ecole_art", "titre_pro"]}
+# B722 (29/11) : la liste est rangée par places ; à la limite 10 du banc, Strate (psup:26224) entre dans la liste
+# principale et quitte la part réservée (21 écoles à part au lieu de 31 ; sonde du 29/11 sur la base servie
+# 6c6761484548). Les garanties du rangement par le message se jouent donc à une limite où la liste la cache encore ET
+# où l'ordre des ids ne la montre pas dans la part : sonde du 29/11, Strate montrée par le message aux limites 1 à 5,
+# par l'ordre des ids aux limites 4 et 5 seulement (elle y est 5e des écoles cachées) ; limite 3.
+Q08_CACHEE = {**Q08_RECHERCHE, "limite": 3}
 
 
 @pytest.fixture(scope="module")
@@ -54,9 +60,10 @@ def test_temoin_par_le_comportement(outils):
 def test_liste_tronquee_montre_les_ecoles_a_part(outils, monkeypatch):
     from src.v2 import ecoles as ec
     r = jouer(outils, "chercher_formations", Q08_RECHERCHE, Q08_ELEVE)
-    assert f"{ec.TETE_FICHES_LISTE} : 31" in r.texte and "psup:26224" in r.meta["ecoles_liste"]   # Strate, base servie
+    # B722 : 21 (31 avant) ; Camondo (psup:26163) à part, Strate dans la liste (test_b722_strate_dans_la_liste).
+    assert f"{ec.TETE_FICHES_LISTE} : 21" in r.texte and "psup:26163" in r.meta["ecoles_liste"]
     bloc = r.texte.split(ec.TETE_FICHES_LISTE, 1)[1]
-    assert bloc.count("| diplôme ") == ec.MAX_FICHES_RECHERCHE and "... et 26 autre(s)." in bloc
+    assert bloc.count("| diplôme ") == ec.MAX_FICHES_RECHERCHE and "... et 16 autre(s)." in bloc
     assert set(montres(r)) <= set(r.ids)       # rendues, donc lues d'office si le brouillon les cite (M5)
     # La liste principale est inchangée : le texte d'avant le bloc est celui du levier qui l'éteint
     # (D4 exige seulement de ne jamais mêler les écoles aux licences ou aux masters).
@@ -69,13 +76,25 @@ def test_liste_tronquee_montre_les_ecoles_a_part(outils, monkeypatch):
 @avec_base
 def test_part_reservee_rangee_par_le_message(outils):
     """Point 4 de la relecture de Jarvis : rangée par le message de l'élève, Strate (psup:26224) est montrée."""
-    assert "psup:26224" in montres(jouer(outils, "chercher_formations", Q08_RECHERCHE, Q08_ELEVE))
+    r = jouer(outils, "chercher_formations", Q08_CACHEE, Q08_ELEVE)
+    assert "psup:26224" not in r.ids[:Q08_CACHEE["limite"]]          # la liste la cache : la preuve porte sur elle
+    assert "psup:26224" in montres(r)
 
 
 @avec_base
 def test_levier_par_id_fait_rougir(outils, monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "ecoles_liste_par_id")
-    assert "psup:26224" not in montres(jouer(outils, "chercher_formations", Q08_RECHERCHE, Q08_ELEVE))
+    r = jouer(outils, "chercher_formations", Q08_CACHEE, Q08_ELEVE)
+    assert "psup:26224" not in r.ids[:Q08_CACHEE["limite"]] and "psup:26224" not in montres(r)
+
+
+@avec_base
+def test_b722_strate_dans_la_liste(outils, monkeypatch):
+    """B722 : à la limite du banc, Strate est dans la liste principale (rang 6 sur 430 au rejeu du 29/11) ; sous
+    l'ordre d'avant, elle n'y était pas (rang 277) et seule la part réservée la montrait."""
+    assert "psup:26224" in jouer(outils, "chercher_formations", Q08_RECHERCHE, Q08_ELEVE).ids[:Q08_RECHERCHE["limite"]]
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "ordre_par_id")
+    assert "psup:26224" not in jouer(outils, "chercher_formations", Q08_RECHERCHE, Q08_ELEVE).ids[:Q08_RECHERCHE["limite"]]
 
 
 @avec_base
