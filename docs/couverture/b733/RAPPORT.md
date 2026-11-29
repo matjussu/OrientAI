@@ -81,11 +81,41 @@ les mêmes mots, la page intercale « EPITA Bachelors » entre eux.
 - `tests/test_relecture_prod_moteur.py`, R1 : deux témoins reposaient sur des groupes que le catalogue sépare désormais
   (Lannion, PSB, Lyon 2) ; remplacés par des groupes qu'il ne sépare pas (Sciences Po, BUT Carrières sociales de l'IUT de
   Paris), levier R1 compris.
+- `tests/api/test_fiche_ecole_b.py` : un test neuf, l'alignement de la référence sur la base attendue (section plus bas).
 - Suite complète : voir la section suivante.
 
 ## Suite complète
 
-À compléter.
+`docs/catalogue/v3b/construction/suite_locale.sh` (un fichier par processus, garde mémoire et disque), sous
+`/tmp/clairiere-lourd.lock`, base 9956b97769a3, catalogue 2026 : **tête c87c9698, 342 fichiers, 6 896 tests verts,
+0 échec, 71 sautés** (journal : `suite_finale.log` à côté de la base). Les 71 sautés tiennent au décor (bruts absents :
+RNCP, corpus ROME et France compétences, base de C5) ou à une adhésion (`V3B_BASE_CONSTRUITE`), aucun à l'empreinte de
+la base (raisons relues le 29/11). Commits après la suite : ce rapport seul.
+
+Contrôles globaux de la base et leurs leviers (`tests/test_v3b_controles_globaux.py`, `V3B_BASE_CONSTRUITE` = base
+neuve, copie jetable) : 7 verts en 8 min 30 (`temoins.log`).
+
+Trois passes ont été nécessaires, chacune arrêtée au premier échec :
+1. `test_metiers.py` : l'empreinte attendue de la v2w (`ATTENDU_V2W`, `docs/prod/empreintes_attendues.json`) n'était
+   pas encore posée ; posée comme aux lots précédents (code relevé sur `git archive`, témoin sur main).
+2. `test_relecture_v3b.py`, point 3 : ses témoins (les 8 licences CNAM INTEC, Lannion) sont désormais séparés par le
+   catalogue ; reposés sur des groupes restés homonymes, levier compris. Le cas « N autres ont la même ligne que
+   celle-ci » n'a plus d'exemple dans la base (les 12 groupes où la sélectivité ou le lieu diffèrent ont 2 fiches).
+3. Passe verte, mais 40 tests de `tests/api/test_fiche_ecole_b.py` SAUTÉS : voir la section suivante.
+
+## La fiche d'école s'éteignait avec la base neuve (trouvé par les sauts, corrigé)
+
+`src/api/fiche_ecole_ref.json` et les vecteurs de son contrat (`docs/catalogue/v3b/fiche_ecole_b/vecteurs.json`)
+portent l'empreinte de la base dont ils sont tirés (6c6761484548). `src/api/fiche_ecole.py` (`_entree`) n'en lit rien
+quand la base servie a une autre empreinte : servie avec la base neuve, la fiche d'école du site passait en repli, sans
+erreur, et ses tests sautaient. Les deux fichiers sont régénérés sur la base neuve (`python -m src.collect.fiche_ecole_ref`,
+`extraire_vecteurs.py`) : 379 fiches et tous les vecteurs identiques, seule l'empreinte change ; `test_fiche_ecole_b.py`
+42 sur 42. Nouveau test `test_reference_et_vecteurs_tires_de_la_base_attendue_par_le_code` : compare ces deux empreintes
+à `ATTENDU["base_sha256"]` sans aucune base locale ; témoin, sur l'état d'avant la régénération il refuse.
+
+Leçon : une base neuve se livre avec tout fichier servi qui porte son empreinte. Recherche faite le 29/11 dans `src`
+(`.py`, `.json`) et `scripts/prod` : seul ce fichier en porte une qui commande un comportement ; les autres mentions de
+6c6761484548 sont des commentaires.
 
 ## Ce qui n'est pas fait
 
@@ -94,3 +124,11 @@ les mêmes mots, la page intercale « EPITA Bachelors » entre eux.
   coûte, mesuré le 29/11 (`recherche_global_bba.txt` à côté de la base) : « emlyon Global BBA » ne rend aucune fiche
   emlyon dans les 5 premiers, « EDC International track » ne rend pas psup:31981 dans les 15 premiers. Ouvert en B763.
 - Aucun appel payant, aucun banc.
+
+## Mise en prod : non faite, ce qu'elle demandera
+
+Base, code et références vont ensemble. Merger cette PR met en prod un code qui exige la base 9956b97769a3
+(`ATTENDU_V2W`, canary) et une référence de fiche d'école tirée d'elle. À merger avec l'envoi de la base sur le volume
+et la variable `ORIENTIA_BASE_C_PATH`, jamais avant, sur go de Matteo. Après la mise en prod : `/health` doit porter
+`src_v2_sha` 673597207c53, `base_sha_fichier` 9956b97769a3 et `fiche_ecole.actif` vrai ; puis `clairiere/moteur` remis
+au commit déployé et sa base pointée vers la neuve (règle « moteur = prod »).
