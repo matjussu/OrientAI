@@ -1,0 +1,13 @@
+bts      psup_app:44127 n=764  avant= 555      R1= 444      en apprentissage / Hauts-de-France
+bts      psup_app:45176 n=1296 avant= 948      R1= 742      en apprentissage / Auvergne-Rhône-Alpes
+bts      psup_app:40601 n=926  avant= 499      R1= 455      en apprentissage / Grand Est
+bts      psup_app:26420 n=1296 avant= 249      R1= 607      en apprentissage / Auvergne-Rhône-Alpes
+licence  psup:35609   n=23   avant=  15 vue  R1=  11 vue  Economie / Auvergne-Rhône-Alpes
+licence  psup:35440   n=51   avant=  14 vue  R1=  40      Langues, littératures et civilisations é / Auvergne-Rhône-Alpes
+but      psup_app:16907 n=24   avant=   2 vue  R1=   2 vue  en apprentissage / Grand Est
+but      psup_app:48330 n=36   avant=  26      R1=  32      en apprentissage / Île-de-France
+cpge     psup:31659   n=80   avant=  71      R1=  32      ECG / Île-de-France
+cpge     psup:2221    n=66   avant=  16 vue  R1=  42      Option technologique / Provence-Alpes-Côte d'Azur
+dn_made  psup:21945   n=26   avant=  13 vue  R1=  24      Graphisme / Île-de-France
+
+11 cas ; attendue vue : avant 5, R1 2 ; tirages écartés (liste non coupée) : {'bts': 0, 'licence': 4, 'but': 2, 'cpge': 2, 'dn_made': 32, 'autre': 578}
