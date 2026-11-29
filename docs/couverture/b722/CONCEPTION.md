@@ -207,3 +207,22 @@ bien que l'ordre des ids, qui n'avait aucun rapport avec la pertinence mais la m
 11. L'en-tête le compense en partie, sans que ce soit mesuré ici : il dit au modèle que la liste est incomplète et
 qu'il faut affiner avec l'élève, et un filtre de ville ou de spécialité ramène une petite fiche dans une liste courte.
 Le banc éclaireur dira ce que le modèle en fait.
+
+### Tests d'avant réalignés par la suite complète (29 et 30/11)
+
+La suite complète a été jouée par `docs/catalogue/v3b/construction/suite_locale.sh`, un fichier par processus, sur la
+base servie 6c6761484548 copiée dans le worktree (avec `cp -L`, sans lien). Elle a trouvé cinq tests qui ne tenaient que
+par l'ordre des ids, et la garde de version. Aucun ne montrait un défaut de R1 :
+
+| Test | Ce qui ne tenait que par l'ordre des ids | Réalignement |
+|---|---|---|
+| `test_etape_c::test_part_bac_pro_min_inclusif` | l'ordre de deux fiches passant un seuil | ordre de R1 (40 places, puis 30) |
+| `test_b72_enrichissement::test_litteral_avant_enrichissement_chercher` | sous `litteral_apres`, psup:4591 sortait des 20 seulement parce que « psup:4591 » se range après « psup:2... » | le témoin porte sur la propriété : sous le levier, psup:4591 n'est plus en tête |
+| `test_b183_recherche` (7 tests) | l'oracle de la réécriture SQL compare à l'ordre des ids | joué sous `ordre_par_id`, ensemble vérifié sans le levier |
+| `test_b589_fiches_recherche` (2 tests) | à la limite 10 du banc, Strate entre dans la liste principale (21 écoles à part au lieu de 31) | garanties de la part réservée à la limite 3 (sonde du 29/11 : seule limite mesurée où le message montre Strate et l'ordre des ids non) ; test du gain B722 sur l'appel réel ; le levier `ecoles_liste_par_id` trie par id (`src/v2/ecoles.py`, levier seul) |
+| `test_v2_etape4::test_intitule_par_mots_pas_de_distanciel` | psup:20780, vrai BTS CIEL « entièrement en distanciel », hors des 20 par l'ordre des ids | chaque fiche rendue est un BTS CIEL, et aucune fiche « distanciel » qui ne l'est pas ; le levier `intitule_sous_chaine` le fait toujours rougir |
+| garde de version (`test_metiers`, `test_fiches_c5_base`) | `src/v2` change | C6 : `src_v2_sha` 248e8941337d relevé sur `git archive` de 14c6e4dc, témoin a8f8cbfe = ce6cfdaf490a, dans `ATTENDU_V2W` et `docs/prod/empreintes_attendues.json` |
+
+Le décor a aussi coupé la suite deux fois : il manquait le catalogue 2026, puis 8 fichiers bruts (dont
+`data/raw/metiers`). Ils ont été copiés depuis `ref/v3b-construction-2026-11-19/code/data/raw`, le code qui a construit
+la base servie. `moteur/` ne les a pas.
