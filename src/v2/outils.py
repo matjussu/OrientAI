@@ -160,6 +160,8 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "sante_arrondi_flottant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
+             # B722 (ordre 2026-11-29-1625) : la liste par id, l'ordre d'avant, sans la ligne d'en-tête qui dit l'ordre.
+             "ordre_par_id",
              # B75 (ordre 2026-10-13-1117) : la table des sigles tirée de la base est ignorée.
              "sigles_base_ignores",
              # B76 (ordre 2026-10-13-1117) : commune par son nom exact seulement, ni complément ni nom composé proposé.
@@ -199,6 +201,22 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "homonyme_par_liste", "alternance_phrase_pr_a", "las_a_mi_chemin", "comparer_a_mi_chemin",
              "commune_du_texte_ignoree", "cout_borne_scolarite_seule", "pluriel_sur_un", "dauphine_r7_avant",
              "type_du_texte_apres_commune")
+
+
+def _ligne_ordre(o: dict, tronque: bool) -> str:
+    """B722 (Matteo 16077) : la ligne d'en-tête qui dit l'ordre de la liste, pour que le modèle ne lise ni un classement
+    de qualité ni, quand la liste est coupée, une liste complète, et qu'il affine avec l'élève. Aucune règle de prompt."""
+    t = (f"Ordre de la liste : du plus grand nombre de places (session {o['session']}) au plus petit ; ce n'est pas un "
+         "classement de qualité ni un choix fait pour l'élève")
+    if o["sans_chiffre"]:
+        nouv = f", dont {o['nouvelles_2026']} nouvelle(s) au catalogue 2026" if o["nouvelles_2026"] else ""
+        t += f" ; {o['sans_chiffre']} formation(s) sans chiffre de places{nouv}, rangée(s) à la fin"
+    if tronque:
+        t += (" ; liste incomplète : pour trouver celles qui lui correspondent, affiner avec l'élève (ville, type de "
+              "formation, spécialité, alternance)")
+    return t + "."
+
+
 # R2 (contre-relecture de la PR A, 18/11) : la définition unique de la ligne « Existe en alternance » d'une fiche
 # Parcoursup, que la valeur soit disponible ou non (`Outils._ligne_alternance`).
 DEFINITION_ALTERNANCE_PSUP = ("Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, "
@@ -1337,6 +1355,8 @@ class Outils:
                      if res["ecartees_non_disponible"] else "")]
         if res.get("par_type"):   # filtre domaines (v2g) seulement : absent, l'en-tête est celui de la v2f
             entete.append("Par type : " + ", ".join(f"{t} {n}" for t, n in res["par_type"].items()))
+        if res.get("ordre") and res["nb_resultats"] > 1:
+            entete.append(_ligne_ordre(res["ordre"], res["tronque"]))
         sources: list[str] = []
         lignes, valeurs, ids = [], [], []
         for it in res["resultats"]:
@@ -1489,9 +1509,12 @@ class Outils:
         appliques = {**res["filtres_appliques"], "intitule_contient": p.intitule_contient,
                      "intitule_regle": "voie santé lue comme un type ; le reste cherché dans l'intitulé et l'option ou la "
                                        "majeure"}
-        return {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite,
-                "limite": p.limite, "ecartees_non_disponible": res["ecartees_non_disponible"],
-                "resultats": gardes[:p.limite], "sources": res["sources"], "ids_tous": [x["id"] for x in gardes]}
+        out = {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite,
+               "limite": p.limite, "ecartees_non_disponible": res["ecartees_non_disponible"],
+               "resultats": gardes[:p.limite], "sources": res["sources"], "ids_tous": [x["id"] for x in gardes]}
+        if res.get("ordre"):                 # B722 : l'ordre de la base, que le filtre garde ; compte sur les gardées
+            out["ordre"] = bc.ordre_places(self.base, out["ids_tous"], kw["session"])[1]
+        return out
 
     def _roles(self, fid: str, cles) -> set[str]:
         """Rôles (principal, secondaire) de la fiche dans ces domaines ; même ensemble que la requête par fiche sur
@@ -1937,11 +1960,16 @@ class Outils:
             if kw.get("pres_de"):
                 gardes.sort(key=lambda x: (x.get("distance_km") is None, x.get("distance_km") or 0, x["id"]))
             elif not kw.get("tri"):
-                gardes.sort(key=lambda x: x["id"])
+                ordre = bc.ordre_places(self.base, [x["id"] for x in gardes], kw["session"])
+                gardes.sort(key=lambda x: ordre[0][x["id"]] if ordre else x["id"])     # B722 : la clé de la base
         appliques = {**appliques, "intitule_contient": p.intitule_contient, "intitule_regle": regle}
         res = {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite,
                "limite": p.limite, "ecartees_non_disponible": ecartees, "resultats": gardes[:p.limite],
                "sources": sources, "ids_tous": [x["id"] for x in gardes]}
+        if not kw.get("tri") and not kw.get("pres_de"):
+            ordre = bc.ordre_places(self.base, res["ids_tous"], kw["session"])
+            if ordre:
+                res["ordre"] = ordre[1]
         if kw.get("domaines"):
             par = {}
             for x in gardes:
@@ -1984,7 +2012,9 @@ class Outils:
         elif kw.get("tri"):
             gardes.sort(key=rang)          # stable : l'ordre de la base dans chaque bloc
         else:
-            gardes.sort(key=lambda x: (rang(x), x["id"]))
+            # B722 : dans chaque bloc, la clé de la base (places décroissantes, puis id) ; l'id seul sous `ordre_par_id`.
+            ordre = bc.ordre_places(self.base, [x["id"] for x in gardes], kw["session"])
+            gardes.sort(key=lambda x: (rang(x), ordre[0][x["id"]] if ordre else x["id"]))
         return gardes, sources, ecartees
 
     def chercher_masters(self, p: ChercherMasters, etat=None) -> Resultat:

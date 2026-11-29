@@ -29,10 +29,12 @@ for t, liste in candidats(BASE, PASSE).items():
         k0 = ids0.index(c["id"]) + 1 if c["id"] in ids0 else None
         k1 = ids1.index(c["id"]) + 1 if c["id"] in ids1 else None
         pris += 1
-        sortie.append({**c, "n": len(ids1), "rang_avant": k0, "rang_r1": k1,
-                       "vue_avant": c["id"] in r0.ids, "vue_r1": c["id"] in r1.ids})
-        print(f"{t:8} {c['id']:12} n={len(ids1):<4} avant={k0!s:>4} {'vue' if c['id'] in r0.ids else '   '}  "
-              f"R1={k1!s:>4} {'vue' if c['id'] in r1.ids else '   '}  {c['args']['intitule_contient'][:40]} / "
+        # Vue = dans la liste montrée, lue par le rang (r.ids porte aussi les blocs d'école ajoutés après la liste).
+        lim = c["args"]["limite"]
+        v0, v1_ = bool(k0 and k0 <= lim), bool(k1 and k1 <= lim)
+        sortie.append({**c, "n": len(ids1), "rang_avant": k0, "rang_r1": k1, "vue_avant": v0, "vue_r1": v1_})
+        print(f"{t:8} {c['id']:12} n={len(ids1):<4} avant={k0!s:>4} {'vue' if v0 else '   '}  "
+              f"R1={k1!s:>4} {'vue' if v1_ else '   '}  {c['args']['intitule_contient'][:40]} / "
               f"{c['args']['regions'][0]}")
 os.environ.pop("ORIENTIA_SABOTAGE_V2", None)
 va, v1 = sum(x["vue_avant"] for x in sortie), sum(x["vue_r1"] for x in sortie)
