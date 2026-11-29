@@ -147,3 +147,63 @@ Depuis la racine du worktree, base servie lue en lecture seule :
 ```
 
 Le rejeu depuis le dépôt a rendu les mêmes ordres que la première passe (comparaison des listes d'ids, 29/11).
+
+## 7. Temps 2 : ce qui est livré (29/11, GO de Matteo 16077 relayé par Jarvis)
+
+R1 telle qu'écrite en section 4, sur feat/b722-liste-pertinence (82381a7d).
+
+- **Une clé** : `bc.ordre_places` (`src/base_c/outils.py`). Elle range par places de la session de l'appel en ordre
+  décroissant, les fiches sans chiffre à la fin, puis par id. Elle est appliquée par `_rechercher` pour
+  `chercher_formations` seulement (`ordre_places=True`), par la recherche par intitulé quand elle fusionne plusieurs
+  appels, et par l'enrichissement B72, à l'intérieur de chaque bloc (le littéral reste avant l'enrichi). La voie santé
+  filtre la liste de la base, donc garde son ordre. Les masters ne changent pas (B740).
+- **La session** : c'est celle de l'appel, 2025 par défaut. Ce choix est le mien : la conception disait « 2025 », mais
+  un appel en 2024 montre les chiffres de 2024 et doit être rangé par eux. Je ne l'ai pas mesuré : sur les 187 appels
+  extraits des bancs du 15 au 24/11, je n'ai pas compté ceux qui portent une autre session.
+- **L'en-tête** (`_ligne_ordre`, `src/v2/outils.py`), quand la liste a au moins 2 fiches : « Ordre de la liste : du
+  plus grand nombre de places (session 2025) au plus petit ; ce n'est pas un classement de qualité ni un choix fait
+  pour l'élève ; N formation(s) sans chiffre de places, dont M nouvelle(s) au catalogue 2026, rangée(s) à la fin ;
+  liste incomplète : pour trouver celles qui lui correspondent, affiner avec l'élève (ville, type de formation,
+  spécialité, alternance). » La dernière partie n'apparaît que si la liste est coupée. Il n'y a pas de règle de
+  prompt. Les comptes portent sur tout l'ensemble, avant la coupure. Le mot « nouvelle au catalogue 2026 » est lu
+  dans la raison que la base écrit (2 560 des 2 645 fiches sans places 2025, relevé du 29/11).
+- **Le levier** `ordre_par_id` (`ORIENTIA_SABOTAGE_V2`) rend l'ordre et l'en-tête d'avant.
+- **Tests** (`tests/test_b722_ordre_places.py`) :
+  - 7 sans base (mini-base, ils tournent en CI), dont 4 rouges avant le code ;
+  - 8 sur la base servie. B732 et V3B-Q08 rougissent sur a8f8cbfe, joués dans une copie jetable par `git archive`,
+    à la première assertion : psup:9272 absente des 20 montrées, ni Strate ni Camondo dans la liste. Ils sont verts
+    sur la tête, et rouges sous le levier dans le même test ;
+  - `tests/test_etape_c.py::test_part_bac_pro_min_inclusif` est aligné : il porte sur le seuil, et l'ordre change.
+- **Un piège d'instrument, relevé en route** : `Resultat.ids` porte aussi les blocs d'école ajoutés après la liste
+  (part réservée de B589). Sous l'ordre d'avant, Camondo y figure déjà. On lit donc la liste par
+  `ids[:limite]`, comme `mesurer.py` au temps 1.
+
+### Jeu complémentaire : fiche attendue petite (point 4 de l'order-unblock)
+
+Le critère est dans `mesures/jeu_petites.py`, commité avant toute mesure (428eb908). Une fiche est « petite » quand ses
+places 2025 sont sous la médiane de son type. Il y a 12 tirages fixes (graine 722) sur six types. L'appel est
+« <spécialité> en <région> », limite 20. Un tirage n'est gardé que si la liste est coupée.
+
+| Passe | Cas | Attendue vue, ordre des ids | Attendue vue, R1 | Trace |
+|---|---|---|---|---|
+| 1 | 11 | 5 | 2 | `mesures/5_petites.txt` |
+| 2 (correction d'instrument, 6901afcb) | 11 | 5 | **3** | `mesures/6_petites_passe2.txt` |
+
+La passe 1 avait un défaut, visible dans le texte des appels sans regarder un rang : pour les 4 BTS tirés, des
+fiches en apprentissage, la « spécialité » prise était « en apprentissage ». La passe 2 saute ce segment ; le reste du
+critère ne change pas.
+
+En passe 2, R1 perd trois petites fiches que l'ordre des ids montrait par hasard :
+- licence LLCER, Auvergne-Rhône-Alpes : rang 14 → 40 ;
+- CPGE option technologique, PACA : rang 16 → 42 ;
+- DN MADE graphisme, Île-de-France : rang 13 → 24.
+
+Elle en gagne une : BUT GEA en apprentissage, Île-de-France, rang 22 → 20. Cinq fiches sur 11 (les 4 BTS et la CPGE ECG) sont invisibles dans les
+deux ordres. Le type « autre » n'a donné aucun cas : sur 578 tirages, aucune liste n'était coupée.
+
+**Lecture** : c'est le biais nommé en section 3, maintenant mesuré. Quand la fiche attendue est petite, R1 fait moins
+bien que l'ordre des ids, qui n'avait aucun rapport avec la pertinence mais la montrait parfois. Sur le jeu du temps 1
+(grandes fiches attendues), R1 passe de 10 à 18 cas sur 18. Sur celui-ci (petites fiches), il passe de 5 à 3 cas sur
+11. L'en-tête le compense en partie, sans que ce soit mesuré ici : il dit au modèle que la liste est incomplète et
+qu'il faut affiner avec l'élève, et un filtre de ville ou de spécialité ramène une petite fiche dans une liste courte.
+Le banc éclaireur dira ce que le modèle en fait.
