@@ -305,13 +305,16 @@ def test_m6_la_ligne_dit_ce_qui_distingue(o, sabote):
 def _temoin_r1(o) -> bool:
     """Faux homonymes de la PR A : deux DN MADE de Caen de spécialités différentes (G6 N1) et les options A et B du BTS
     d'Andrézieux (G1 N-1), marqués parce que la clé était coupée au premier « : » de l'intitulé. Vrais homonymes de
-    Lannion (G1-08) : la marque dit que rien ne les distingue, au lieu de renvoyer à lire_fiche."""
+    Lannion (G1-08) : la marque dit que rien ne les distingue, au lieu de renvoyer à lire_fiche.
+    B733 (29/11) : Lannion n'est plus homonyme, le catalogue nomme ses deux CUPGE (« Cybersécurité », « Physique et
+    Photonique ») ; le vrai homonyme témoin est la double licence Histoire de Sciences Po, que le catalogue ne sépare
+    pas (ref/b733-mesure-2026-11-29/exemples.txt)."""
     caen = o.executer("comparer", {"ids": ["psup:24295", "psup:24296"]}).texte
     andrezieux = o.executer("comparer", {"ids": ["psup:20200", "psup:5370", "psup_app:40989"]}).texte
-    lannion = o.executer("comparer", {"ids": ["psup:43557", "psup:43558"]}).texte
+    vrais = o.executer("comparer", {"ids": ["psup:32552", "psup:32553"]}).texte
     return ("homonyme" not in caen and "homonyme" not in andrezieux
-            and lannion.count("(homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les "
-                              "distingue") == 2 and "à distinguer par lire_fiche" not in lannion)
+            and vrais.count("(homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les "
+                            "distingue") == 2 and "à distinguer par lire_fiche" not in vrais)
 
 
 def test_r1_seuls_les_vrais_homonymes_sont_marques(o, sabote):
@@ -320,16 +323,20 @@ def test_r1_seuls_les_vrais_homonymes_sont_marques(o, sabote):
 
 def test_r1_marque_hors_de_la_liste_affichee_et_dans_trouver_formation(o, sabote):
     """PSB à Paris (G5 N1) : psup:39302, même nom, même école, même ville, n'était pas dans les 20 premières ; et
-    trouver_formation ne marquait rien (ICAM Nantes, G5 ; Lyon 2, G2 N-02)."""
-    assert "(homonyme :" in o.executer("comparer", {"ids": ["psup:26129", "psup:24295"]}).texte.split("\n")[1]
-    t = o.executer("trouver_formation", {"texte": "Licence Droit Lyon 2"}).texte
-    assert "[psup:35345] Licence - Droit (homonyme : même nom, établissement et commune que 4 autres fiches" in t
+    trouver_formation ne marquait rien (ICAM Nantes, G5 ; Lyon 2, G2 N-02). B733 (29/11) : PSB (« French Track »,
+    « English Track ») et les licences de droit de Lyon 2 sont désormais nommées par le catalogue ; les témoins sont des
+    groupes qu'il ne sépare pas, Sciences Po (32553 hors de la liste) et le BUT Carrières sociales de l'IUT de Paris."""
+    assert "(homonyme :" in o.executer("comparer", {"ids": ["psup:32552", "psup:24295"]}).texte.split("\n")[1]
+    t = o.executer("trouver_formation", {"texte": "BUT Carrières sociales assistance sociale Paris"}).texte
+    assert ("[psup:29073] BUT - Carrières sociales Parcours assistance sociale (homonyme : même nom, établissement et "
+            "commune que 1 autre fiche") in t
 
 
 def test_r1_levier_rend_la_marque_d_avant_et_rougit(o, sabote):
     sabote("homonyme_par_liste")
     assert not _temoin_r1(o)
-    assert "(homonyme :" not in o.executer("trouver_formation", {"texte": "Licence Droit Lyon 2"}).texte
+    assert "(homonyme :" not in o.executer("trouver_formation",
+                                           {"texte": "BUT Carrières sociales assistance sociale Paris"}).texte
 
 
 def test_m6_levier_rend_la_ligne_nue_et_rougit(o, sabote):
