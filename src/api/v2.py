@@ -302,8 +302,12 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # Option A (part réservée seule, validée par Matteo, 16015) : src_v2_sha 5f8f322f4f4c sur git archive de 77fbf619 ; puis,
 # commentaires corrigés (D4 n'interdit que de mêler ; AST sans docstrings identique, SUITE.md du lot) : src_v2_sha
 # ce6cfdaf490a sur git archive de 41614cb4 (même témoin sur main).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "ce6cfdaf490a", "prompt_fichier_sha": "b76f2e49189e",
-               "corpus_sha": "1c66a8112920", "base_sha256": "6c6761484548c60574bb8f69f3f3ef775247f3094534ae86ea89225272bc39d6"}
+# B733, programmes homonymes d'une même école (ordre 2026-11-29-1626, docs/couverture/b733/RAPPORT.md) : src_v2_sha
+# 673597207c53 sur git archive de c51b37b3 (même mesure sur main a8f8cbfe : ce6cfdaf490a) ; base NEUVE 9956b97769a3,
+# empreinte canonique fa27712ecab1 (avant 6c6761484548, 32ea3ed05ef4 : deux colonnes du nom Parcoursup dans formation,
+# rien d'autre). À merger avec l'envoi de la base sur le volume et la variable ORIENTIA_BASE_C_PATH, jamais avant.
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "673597207c53", "prompt_fichier_sha": "b76f2e49189e",
+               "corpus_sha": "1c66a8112920", "base_sha256": "9956b97769a318af47e045b14d452d46e0bc3fe120d5d4d14897f144337bcaa0"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
