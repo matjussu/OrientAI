@@ -302,7 +302,11 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # Option A (part réservée seule, validée par Matteo, 16015) : src_v2_sha 5f8f322f4f4c sur git archive de 77fbf619 ; puis,
 # commentaires corrigés (D4 n'interdit que de mêler ; AST sans docstrings identique, SUITE.md du lot) : src_v2_sha
 # ce6cfdaf490a sur git archive de 41614cb4 (même témoin sur main).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "ce6cfdaf490a", "prompt_fichier_sha": "b76f2e49189e",
+# B722 (ordre 2026-11-29-1625, branche feat/b722-liste-pertinence), C6 du 29/11 : src_v2_sha 248e8941337d relevé sur git
+# archive de 14c6e4dc (témoin : la même mesure sur main a8f8cbfe rend ce6cfdaf490a, l'empreinte servie) ; base, prompt et
+# corpus inchangés. Code seul ; merger = mettre le lot en prod, sur go de Matteo. B733 change aussi src/v2 : la seconde
+# des deux PR fusionnée refait ce relevé.
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "248e8941337d", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "1c66a8112920", "base_sha256": "6c6761484548c60574bb8f69f3f3ef775247f3094534ae86ea89225272bc39d6"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
