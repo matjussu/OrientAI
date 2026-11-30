@@ -202,7 +202,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "commune_du_texte_ignoree", "cout_borne_scolarite_seule", "pluriel_sur_un", "dauphine_r7_avant",
              "type_du_texte_apres_commune",
              # B733 (29/11) : regroupement et ligne de liste sans les noms Parcoursup (comportement d'avant).
-             "homonyme_sans_parcoursup")
+             "homonyme_sans_parcoursup",
+             # B725 (30/11) : les prix des lignes des blocs d'école ne sont pas déclarés au vérificateur.
+             "prix_blocs_non_declares")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:
