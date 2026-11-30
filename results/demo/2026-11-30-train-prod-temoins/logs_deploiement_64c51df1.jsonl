@@ -1,0 +1,11 @@
+{"message":"Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/8b5d77bb-35e5-42cb-a808-76e97a8ef6a5/vol_p1yyjkshpgkqvnmb","timestamp":"2026-11-30T12:37:13.003482211Z","level":"info"}
+{"level":"info","message":"Starting Container","timestamp":"2026-11-30T12:37:13.003524475Z"}
+{"message":"INFO:     Started server process [2]","timestamp":"2026-11-30T12:37:13.576286517Z","level":"error"}
+{"message":"INFO:     Waiting for application startup.","timestamp":"2026-11-30T12:37:13.576291987Z","level":"error"}
+{"timestamp":"2026-11-30T12:37:33.566125437Z","level":"error","message":"2026-11-30 12:37:27,706 [INFO] v2 prêt : {\"modele\": \"zai-glm-5-3\", \"modele_filtre\": \"mistral-small-2603\", \"serveur\": \"https://api.eu.mistral.ai\", \"prompt\": \"v11\", \"prompt_fichier_sha\": \"b76f2e49189e\", \"src_v2_sha\": \"5948278ef695\", \"base_sha_fichier\": \"9956b97769a3\", \"corpus_sha\": \"1c66a8112920\", \"config_index\": \"page\", \"seuil_cosinus\": 0.82, \"base_empreinte\": \"fa27712ecab1\"}"}
+{"timestamp":"2026-11-30T12:37:33.566137986Z","message":"2026-11-30 12:37:27,709 [INFO] signalements : écriture {\"ok\": true, \"mesure_le\": \"2026-11-30T12:37:27.707137+00:00\"}","level":"error"}
+{"timestamp":"2026-11-30T12:37:33.566144146Z","message":"INFO:     Application startup complete.","level":"error"}
+{"timestamp":"2026-11-30T12:37:33.566149386Z","message":"INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)","level":"error"}
+{"level":"error","timestamp":"2026-11-30T12:37:34.184709262Z","message":"2026-11-30 12:37:34,175 [INFO] HTTP Request: GET https://api.eu.mistral.ai/v1/models \"HTTP/1.1 200 OK\""}
+{"level":"info","message":"INFO:     100.64.0.2:25954 - \"GET /health HTTP/1.1\" 200 OK","timestamp":"2026-11-30T12:37:34.303088950Z"}
+{"timestamp":"2026-11-30T12:37:42.690946689Z","level":"info","message":"INFO:     100.64.0.3:18388 - \"GET /health HTTP/1.1\" 200 OK"}

@@ -5,7 +5,17 @@ FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3)
 20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/clairiere/site`, dépôt GitHub `OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (25/11/2026, 08h38)
+## 1. Statut (30/11/2026, 13h37)
+
+- **Train du 01/12 en prod depuis le 30/11 à 13h37 Paris** (`docs/couverture/train-2026-12-01/RAPPORT.md`, ordre
+  2026-11-30-1300, go de Matteo 16121 ; fusion de #364 `ca577030`, déploiement Railway `64c51df1` par `railway up`,
+  `src_v2_sha` 5948278ef695, base NEUVE 9956b97769a3 / fa27712ecab1 dans `data/embeddings/base_c_20261201_train/`,
+  prompt et corpus inchangés) : B733 (nom Parcoursup des programmes d'une même école), B722 (liste rangée par places),
+  B763 (`trouver_formation` lit le nom Parcoursup), B704, B725, B724, B743, et #361 (garde de version), jamais servie
+  avant. Témoins : /health et canary verts, lignes de démarrage sans garde ni erreur, outils discriminants avant/après
+  par `/v2/recherche`, 3 tours réels verts (0,19 USD) (`results/demo/2026-11-30-train-prod-temoins/RAPPORT.md`).
+  Retour arrière : variable remise sur `base_c_20261119_v3b/`, puis `railway up` d'un `git archive` de a8f8cbfe
+  (21a18aa8 si le démarrage est en cause), puis revert de `ca577030` (section 5 du rapport des témoins).
 
 - **B685 en prod depuis le 25/11 à 08h38 Paris : un Mistral principal muet ou lent bascule chez Scaleway**
   (`docs/fiabilite/b685/`, ordre 2026-11-24-1805, phrase de Matteo du 25/11 et sa réponse « Fusionner » sur la CI
