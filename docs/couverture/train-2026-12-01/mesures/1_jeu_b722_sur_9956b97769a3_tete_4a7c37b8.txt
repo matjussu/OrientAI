@@ -1,0 +1,34 @@
+base 9956b97769a3, tête 4a7c37b8
+MF-05-A   n=1963 lim=1   cibles=- visible=None {"domaines": ["sante"], "limite": 1}
+Q01       n=27   lim=20  cibles=[2, 3, 4, 5, 6, 7] visible=True {"departements": ["69"], "domaines": ["eco_gestion"], "types": ["licence"]}
+Q06       n=162  lim=5   cibles=- visible=None {"filieres": ["Lettres"], "limite": 5, "types": ["licence"]}
+Q25       n=15   lim=5   cibles=- visible=None {"filieres": ["Science des données"], "limite": 5, "types": ["but"]}
+Q27       n=195  lim=1   cibles=- visible=None {"limite": 1, "types": ["dcg"]}
+Q27       n=819  lim=1   cibles=- visible=None {"filieres": ["Comptabilité et gestion"], "limite": 1, "types": ["bts", "but"]}
+Q29       n=50   lim=3   cibles=- visible=None {"filieres": ["Informatique"], "limite": 3, "types": ["but"]}
+V-INF-20  n=50   lim=20  cibles=- visible=None {"filieres": ["Cybersécurité"], "limite": 20}
+V-INF-20  n=477  lim=20  cibles=- visible=None {"intitule_contient": "cyber", "limite": 20, "types": ["licence", "bts", "ecole_
+Q18       n=251  lim=30  cibles=[222, 227] visible=False {"intitule_contient": "bachelor", "limite": 30}
+Q25       n=166  lim=5   cibles=- visible=None {"filieres": ["MPSI", "MP2I"], "limite": 5, "types": ["cpge"]}
+Q25       n=700  lim=1   cibles=- visible=None {"limite": 1, "types": ["ecole_ingenieur"]}
+Q28       n=50   lim=10  cibles=- visible=None {"filieres": ["Informatique"], "limite": 10, "types": ["but"]}
+V-INF-10  n=33   lim=20  cibles=- visible=None {"filieres": ["CIEL"], "limite": 20, "regions": ["Nouvelle-Aquitaine"], "types":
+V-INF-15  n=89   lim=50  cibles=[18, 56, 78] visible=True {"intitule_contient": "mathématiques et informatique", "limite": 50, "types": ["
+Q18       n=58   lim=20  cibles=[] visible=False {"intitule_contient": "bachelor", "types": ["titre_pro", "ecole_ingenieur", "lic
+V3B-Q03   n=179  lim=20  cibles=[1, 2, 3, 4, 5, 6] visible=True {"domaines": ["eco_gestion"], "intitule_contient": "bachelor", "limite": 20}
+V3B-Q03   n=67   lim=20  cibles=[1, 2, 3, 6, 8, 9] visible=True {"intitule_contient": "gestion et de commerce", "limite": 20}
+V3B-Q04   n=167  lim=20  cibles=[] visible=False {"domaines": ["eco_gestion"], "limite": 20, "types": ["titre_pro"]}
+V3B-Q04   n=153  lim=20  cibles=[1, 2, 3, 4, 5, 8] visible=True {"intitule_contient": "business", "limite": 20}
+V3B-Q04   n=582  lim=20  cibles=[2, 3, 4, 5, 6, 7] visible=True {"intitule_contient": "commerce", "limite": 20}
+V3B-Q06   n=582  lim=20  cibles=[2, 3, 4, 5, 6, 7] visible=True {"intitule_contient": "commerce", "limite": 20}
+V3B-Q08   n=423  lim=20  cibles=[6, 7, 16, 61] visible=True {"domaines": ["arts"], "limite": 20, "types": ["dn_made", "dna", "ecole_art"]}
+V3B-Q10   n=280  lim=20  cibles=[1, 2, 3, 4, 5, 6] visible=True {"intitule_contient": "école de commerce", "limite": 20}
+V3B-Q04   n=565  lim=20  cibles=[2, 3, 4, 5, 6, 7] visible=True {"domaines": ["eco_gestion"], "intitule_contient": "commerce", "limite": 20}
+V3B-Q04   n=179  lim=20  cibles=[1, 2, 3, 4, 5, 6] visible=True {"domaines": ["eco_gestion"], "intitule_contient": "bachelor", "limite": 20}
+V3B-Q08   n=423  lim=1   cibles=[6, 7, 16, 61] visible=False {"limite": 1, "types": ["dn_made", "dna", "ecole_art"]}
+V3B-Q10   n=59   lim=20  cibles=[1, 2, 3, 6, 7, 8] visible=True {"intitule_contient": "grande école", "limite": 20}
+V3B-Q03   n=280  lim=20  cibles=[1, 2, 3, 4, 5, 6] visible=True {"intitule_contient": "école de commerce", "limite": 20}
+V3B-Q08   n=423  lim=20  cibles=[6, 7, 16, 61] visible=True {"limite": 20, "types": ["dn_made", "dna", "ecole_art"]}
+V3B-Q08   n=430  lim=10  cibles=[6, 7, 16, 62] visible=True {"domaines": ["arts"], "limite": 10, "types": ["dn_made", "dna", "ecole_art", "t
+FJ-03     n=34   lim=30  cibles=[6, 11, 31] visible=True {"communes": ["Troyes"], "domaines": ["eco_gestion"], "limite": 30}
+B732      n=29   lim=20  cibles=[2] visible=True {"types": ["licence"], "intitule_contient": "LLCER anglais", "communes": ["Paris

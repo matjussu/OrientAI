@@ -43,9 +43,15 @@ def test_filiere_sigle_depliee(outils):
 
 
 def _intitule_par_mots(outils) -> bool:
+    """« CIEL » se lit comme un mot (sigle déplié), jamais comme la sous-chaîne de « distanCIEL ». B722 (29/11) : la
+    liste rangée par places met en tête psup:20780, un vrai BTS CIEL (« Cybersécurité, Informatique et réseaux,
+    ELectronique ») « entièrement en distanciel » ; l'ancien prédicat refusait tout intitulé contenant « distanciel » et ne
+    tenait que par l'ordre des ids. La propriété : chaque fiche rendue est un BTS CIEL ; et, pour que le levier
+    `intitule_sous_chaine` soit vu, aucune fiche « distanciel » qui ne l'est pas."""
     r = outils.executer("chercher_formations", {"types": ["bts"], "intitule_contient": "CIEL"})
     textes = [outils.par_id[i]["intitule_norm"] for i in r.ids]
-    return bool(textes) and all("cybersecurite" in t for t in textes) and not any("distanciel" in t for t in textes)
+    return bool(textes) and all("cybersecurite" in t for t in textes) and \
+        not any("distanciel" in t and "cybersecurite" not in t for t in textes)
 
 
 @base_requise
@@ -83,7 +89,10 @@ def test_ex_aequo_caches_signales_et_options_montrees(outils):
     # Toulouse (lieu, établissement ou intitulé) : 963 -> 1 015 (49 sorties, 59 neuves, 42 fiches nées de SISE).
     # Train V3b (base finale 6c6761484548, 20/11) : 1 030 = 1 026 + 4 fiches neuves d'école liées à Toulouse (TBS x2, ISG,
     # Brassart Toulouse), lues dans la base.
-    assert r.meta["ex_aequo_caches"] == 1030 and "non montrés" in r.texte
+    # B763 (30/11, base 9956b97769a3) : 1 031 = 1 030 + psup:39075, premier cycle INSA Martinique-Caraïbe, que la base
+    # range sous « Lycée Victor Schoelcher » (Fort-de-France) et dont seul le nom Parcoursup dit « INSA » ; relevé avec
+    # le levier nom_parcoursup_non_lu (1 030) et sans (1 031), seule fiche qui gagne « insa » ou « toulouse ».
+    assert r.meta["ex_aequo_caches"] == 1031 and "non montrés" in r.texte
 
 
 @base_requise

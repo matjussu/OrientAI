@@ -160,6 +160,8 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "sante_arrondi_flottant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
+             # B722 (ordre 2026-11-29-1625) : la liste par id, l'ordre d'avant, sans la ligne d'en-tête qui dit l'ordre.
+             "ordre_par_id",
              # B75 (ordre 2026-10-13-1117) : la table des sigles tirée de la base est ignorée.
              "sigles_base_ignores",
              # B76 (ordre 2026-10-13-1117) : commune par son nom exact seulement, ni complément ni nom composé proposé.
@@ -198,7 +200,33 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # Contre-relecture de la PR A (18/11), retouches R1 à R10.
              "homonyme_par_liste", "alternance_phrase_pr_a", "las_a_mi_chemin", "comparer_a_mi_chemin",
              "commune_du_texte_ignoree", "cout_borne_scolarite_seule", "pluriel_sur_un", "dauphine_r7_avant",
-             "type_du_texte_apres_commune")
+             "type_du_texte_apres_commune",
+             # B733 (29/11) : regroupement et ligne de liste sans les noms Parcoursup (comportement d'avant).
+             "homonyme_sans_parcoursup",
+             # B725 (30/11) : les prix des lignes des blocs d'école ne sont pas déclarés au vérificateur.
+             "prix_blocs_non_declares",
+             # B704 (30/11) : la borne de coût tait les formations publiques sans coût renseigné.
+             "publiques_muettes", "ecoles_comptees_deux_fois",
+             # B724 (30/11) : le prix de la 1re année sans la suite que la fiche publie.
+             "prix_1re_annee_seule",
+             # B763 (30/11) : trouver_formation sans les mots du nom Parcoursup (recherche d'avant).
+             "nom_parcoursup_non_lu")
+
+
+def _ligne_ordre(o: dict, tronque: bool) -> str:
+    """B722 (Matteo 16077) : la ligne d'en-tête qui dit l'ordre de la liste, pour que le modèle ne lise ni un classement
+    de qualité ni, quand la liste est coupée, une liste complète, et qu'il affine avec l'élève. Aucune règle de prompt."""
+    t = (f"Ordre de la liste : du plus grand nombre de places (session {o['session']}) au plus petit ; ce n'est pas un "
+         "classement de qualité ni un choix fait pour l'élève")
+    if o["sans_chiffre"]:
+        nouv = f", dont {o['nouvelles_2026']} nouvelle(s) au catalogue 2026" if o["nouvelles_2026"] else ""
+        t += f" ; {o['sans_chiffre']} formation(s) sans chiffre de places{nouv}, rangée(s) à la fin"
+    if tronque:
+        t += (" ; liste incomplète : pour trouver celles qui lui correspondent, affiner avec l'élève (ville, type de "
+              "formation, spécialité, alternance)")
+    return t + "."
+
+
 # R2 (contre-relecture de la PR A, 18/11) : la définition unique de la ligne « Existe en alternance » d'une fiche
 # Parcoursup, que la valeur soit disponible ou non (`Outils._ligne_alternance`).
 DEFINITION_ALTERNANCE_PSUP = ("Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, "
@@ -978,6 +1006,26 @@ def normaliser(texte: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+# B763 : la parenthèse de lieu qui clôt le nom d'établissement Parcoursup (« (Lyon 7e Arrondissement - 69) », « (92) »).
+_LIEU_PARCOURSUP = re.compile(r"\s*\((?:[^()]*-\s*)?(?:\d{2,3}|2A|2B)\)\s*$")
+
+
+def mots_nom_parcoursup(etablissement: str | None, intitule: str | None, mots: set[str]) -> set[str]:
+    """B763 (ordre 2026-11-30-0816, règle R1L3 retenue par Jarvis le 30/11) : les mots du nom Parcoursup d'une fiche
+    (B733) que ses mots de recherche n'ont pas, pour que `trouver_formation` la retrouve par son nom de programme
+    (« emlyon Global BBA », « EDC International track »). Ajoutés à `mots_trouver` seulement, jamais au filtre
+    `intitule_contient` (il changerait de sens et un compte testé, B764) ni à l'affichage.
+
+    Mesure (docs/couverture/b763/CONCEPTION.md, base 9956b97769a3, 30/11) : 371 requêtes « école + programme » sur 378
+    retrouvées dans les 5 premières lignes, contre 113 ; 7 recherches témoins sur 179 qui bougent, aucun faux voisin.
+    Étapes de la conception (même table) : sans la parenthèse de lieu ni les nombres (R1L), 3 737 fiches touchées au lieu
+    de 24 106 (R1), même rappel (372 et 372 sur 378) ; puis mots de 3 lettres au moins (R1L3, la règle codée), 3 662 fiches
+    et 371 sur 378 : « cs2i », coupé « cs 2 i », faisait sortir trois fiches sur « CS SNO » (seul faux voisin).
+    Pas de filtre de fréquence : il coupait d'abord le nom de l'école (efrei, isen, insa ; 44 requêtes perdues à 50)."""
+    texte = f"{_LIEU_PARCOURSUP.sub('', etablissement or '')} {intitule or ''}"
+    return {w for w in normaliser(texte).split() if len(w) >= 3 and not w.isdigit() and w not in mots}
+
+
 def termes(texte: str) -> list[list[list[str]]]:
     """Termes de la requête ; chaque terme = ses lectures (sigle déplié), chaque lecture = une suite de mots."""
     out = []
@@ -1229,8 +1277,12 @@ class Outils:
                 if sy == "alias_nom_ecole":         # noms de l'établissement seulement (départage par l'expression)
                     alias_un.setdefault(fid, []).append(normaliser(val))
         out = []
+        nom_lu = sabotage() != "nom_parcoursup_non_lu"      # B763, voir `mots_nom_parcoursup`
+        # B733 : une base d'avant le 29/11 n'a pas les deux colonnes ; ses fiches n'ont alors pas de nom Parcoursup.
+        cols = {r[1] for r in b.con.execute("PRAGMA table_info(formation)")}
+        noms_pc = ", ".join(c if c in cols else f"NULL AS {c}" for c in ("etablissement_parcoursup", "intitule_parcoursup"))
         for f in b.con.execute("SELECT id, intitule, etablissement, filiere, specialite, type, type_libelle, espace, "
-                               "domaine_regle FROM formation ORDER BY id"):
+                               f"domaine_regle, {noms_pc} FROM formation ORDER BY id"):
             ls = lieux.get(f["id"], [])
             botte = " ".join(filter(None, [f["intitule"], f["etablissement"], f["filiere"], f["specialite"], f["type"],
                                            f["type_libelle"], *[x["commune"] for x in ls]]))
@@ -1240,12 +1292,15 @@ class Outils:
                         "type": f["type"], "espace": f["espace"], "commune": (ls or [{}])[0].get("commune"),
                         "codes_insee": {x["code_insee"] for x in ls}, "mots": mots,
                         "enrichi_norm": enrichi, "mots_enrichis": mots | set(enrichi.split()),
-                        "mots_trouver": mots | set(enrichi.split()) | set(metiers_ecole.get(f["id"], "").split()),
+                        "mots_trouver": mots | set(enrichi.split()) | set(metiers_ecole.get(f["id"], "").split())
+                        | (mots_nom_parcoursup(f["etablissement_parcoursup"], f["intitule_parcoursup"], mots)
+                           if nom_lu else set()),
                         "coords": [(x["lat"], x["lon"]) for x in ls if x["lat"] is not None],
                         "etab_norm": normaliser(f["etablissement"] or ""), "specialite": f["specialite"],
                         "alias_norms": alias_un.get(f["id"], []),
                         "filiere": f["filiere"], "domaine_regle": f["domaine_regle"],   # B212 (prepas.py)
                         "type_libelle": f["type_libelle"],     # M6b, M6e (relecture de la prod) : _designation
+                        "nom_parcoursup": (f["etablissement_parcoursup"], f["intitule_parcoursup"]),   # B733
                         "intitule_norm": normaliser(f["intitule"] or "")})
         return out
 
@@ -1337,6 +1392,8 @@ class Outils:
                      if res["ecartees_non_disponible"] else "")]
         if res.get("par_type"):   # filtre domaines (v2g) seulement : absent, l'en-tête est celui de la v2f
             entete.append("Par type : " + ", ".join(f"{t} {n}" for t, n in res["par_type"].items()))
+        if res.get("ordre") and res["nb_resultats"] > 1:
+            entete.append(_ligne_ordre(res["ordre"], res["tronque"]))
         sources: list[str] = []
         lignes, valeurs, ids = [], [], []
         for it in res["resultats"]:
@@ -1489,9 +1546,12 @@ class Outils:
         appliques = {**res["filtres_appliques"], "intitule_contient": p.intitule_contient,
                      "intitule_regle": "voie santé lue comme un type ; le reste cherché dans l'intitulé et l'option ou la "
                                        "majeure"}
-        return {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite,
-                "limite": p.limite, "ecartees_non_disponible": res["ecartees_non_disponible"],
-                "resultats": gardes[:p.limite], "sources": res["sources"], "ids_tous": [x["id"] for x in gardes]}
+        out = {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite,
+               "limite": p.limite, "ecartees_non_disponible": res["ecartees_non_disponible"],
+               "resultats": gardes[:p.limite], "sources": res["sources"], "ids_tous": [x["id"] for x in gardes]}
+        if res.get("ordre"):                 # B722 : l'ordre de la base, que le filtre garde ; compte sur les gardées
+            out["ordre"] = bc.ordre_places(self.base, out["ids_tous"], kw["session"])[1]
+        return out
 
     def _roles(self, fid: str, cles) -> set[str]:
         """Rôles (principal, secondaire) de la fiche dans ces domaines ; même ensemble que la requête par fiche sur
@@ -1818,16 +1878,31 @@ class Outils:
                 # publié : la borne se lisait comme le coût de toute licence. Les fiches privées sans coût sont
                 # comptées et dites hors du compte. Levier `borne_privees_muettes`.
                 vus = {x[0] for x in lus}
-                privees = 0
+                # B704 (24/11, BTS SIO : 409 = 130 renseignées + 244 privées + 35 publiques que la phrase taisait) : les
+                # publiques sans coût renseigné sont comptées aussi, hors des écoles déjà dites. Levier `publiques_muettes`.
+                # Le même compte a montré (30/11, dn_made + dna + ecole_art : 57 + 5 + 60 + 306 = 428 pour 423) qu'une
+                # école sans prix annuel, déjà dite, était aussi comptée parmi les privées : elle ne l'est plus. Levier
+                # `ecoles_comptees_deux_fois` : le compte des privées d'avant.
+                ecoles_dites = set(getattr(self, "ecole_val", {})) if hors_ecoles else set()
+                double = sabotage() == "ecoles_comptees_deux_fois"
+                privees = publiques = 0
                 for k in range(0, len(ids), 900):
                     lot = [i for i in ids[k:k + 900] if i not in vus]
                     if lot:
-                        privees += self.base.con.execute(
-                            f"SELECT count(*) FROM formation WHERE statut LIKE 'Priv%' AND id IN ({','.join('?' * len(lot))})",
-                            lot).fetchone()[0]
+                        for i, st in self.base.con.execute(
+                                f"SELECT id, statut FROM formation WHERE id IN ({','.join('?' * len(lot))})", lot):
+                            if i in ecoles_dites and not double:
+                                continue
+                            if (st or "").startswith("Priv"):
+                                privees += 1
+                            elif st == "Public" and i not in ecoles_dites:
+                                publiques += 1
                 if privees:
                     hors += (f" ; {privees} formation{'s' if privees > 1 else ''} privée{'s' if privees > 1 else ''} "
                              f"sans coût publié, hors du compte : ces montants ne sont pas leur coût")
+                if publiques and sabotage() != "publiques_muettes":
+                    hors += (f" ; {publiques} formation{'s' if publiques > 1 else ''} publique{'s' if publiques > 1 else ''}"
+                             f" sans coût renseigné, hors du compte")
             morceaux.append(f"{lib_ens} de {_fr(bas[1])} {symbole} [{bas[0]}]{self._marque_borne(bas[0])} à "
                             f"{_fr(haut[1])} {symbole} [{haut[0]}]{self._marque_borne(haut[0])} ({n} renseignées{hors})")
             cle = champ if session is None else f"{champ}@{session}"
@@ -1937,11 +2012,16 @@ class Outils:
             if kw.get("pres_de"):
                 gardes.sort(key=lambda x: (x.get("distance_km") is None, x.get("distance_km") or 0, x["id"]))
             elif not kw.get("tri"):
-                gardes.sort(key=lambda x: x["id"])
+                ordre = bc.ordre_places(self.base, [x["id"] for x in gardes], kw["session"])
+                gardes.sort(key=lambda x: ordre[0][x["id"]] if ordre else x["id"])     # B722 : la clé de la base
         appliques = {**appliques, "intitule_contient": p.intitule_contient, "intitule_regle": regle}
         res = {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite,
                "limite": p.limite, "ecartees_non_disponible": ecartees, "resultats": gardes[:p.limite],
                "sources": sources, "ids_tous": [x["id"] for x in gardes]}
+        if not kw.get("tri") and not kw.get("pres_de"):
+            ordre = bc.ordre_places(self.base, res["ids_tous"], kw["session"])
+            if ordre:
+                res["ordre"] = ordre[1]
         if kw.get("domaines"):
             par = {}
             for x in gardes:
@@ -1984,7 +2064,9 @@ class Outils:
         elif kw.get("tri"):
             gardes.sort(key=rang)          # stable : l'ordre de la base dans chaque bloc
         else:
-            gardes.sort(key=lambda x: (rang(x), x["id"]))
+            # B722 : dans chaque bloc, la clé de la base (places décroissantes, puis id) ; l'id seul sous `ordre_par_id`.
+            ordre = bc.ordre_places(self.base, [x["id"] for x in gardes], kw["session"])
+            gardes.sort(key=lambda x: (rang(x), ordre[0][x["id"]] if ordre else x["id"]))
         return gardes, sources, ecartees
 
     def chercher_masters(self, p: ChercherMasters, etat=None) -> Resultat:
@@ -2478,7 +2560,7 @@ class Outils:
         # B571 : dans lire_fiche, la délivrance est dite par la ligne « Diplôme délivré par X » (lignes_ecole) ; l'en-tête ne
         # la répète pas (contre-relecture R2 du 24/11). Les listes, sans cette ligne, gardent la marque (_designation).
         entete = f._entete({**fiche, "formation": {**fiche["formation"], "intitule": intitule_lisible(fiche["formation"])}})
-        lignes = ([entete] + l_ecole + self._nature_diplome(fiche["formation"]["id"])
+        lignes = ([entete] + ligne_nom_parcoursup(fiche["formation"]) + l_ecole + self._nature_diplome(fiche["formation"]["id"])
                   + self._ligne_prepa(fiche["formation"]["id"]) + self._ligne_sante(fiche["formation"]["id"]))
         definies = set() if definies is None else definies
         if ("non_selective" not in definies and sabotage() != "non_selective_sans_definition"
@@ -3169,6 +3251,21 @@ class Outils:
         for f in self.index:
             groupes.setdefault((self._designation(f["id"], f["intitule"]), f["etablissement"], f["commune"]),
                                []).append(f["id"])
+        # B733 (ordre 2026-11-29-1626) : dans un groupe, le nom que Parcoursup donne à chaque fiche (etablissement_parcoursup,
+        # intitule_parcoursup) départage les programmes d'une même école ; ceux qu'il sépare ne sont plus homonymes et leur
+        # ligne dit ce nom (`marque_parcoursup`). Mesure du 29/11 sur la base 6c6761484548 (ref/b733-mesure-2026-11-29) :
+        # 217 groupes hors masters, 194 séparés entièrement, 0 en partie, 23 pas du tout. Levier `homonyme_sans_parcoursup`.
+        self._marques_parcoursup: dict[str, str] = {}
+        if sabotage() != "homonyme_sans_parcoursup":
+            separes: dict[tuple, list[str]] = {}
+            for cle, ids in groupes.items():
+                if len(ids) > 1:
+                    noms = [self.par_id[i]["nom_parcoursup"] for i in ids]
+                    for i in ids:
+                        self._marques_parcoursup[i] = marque_parcoursup(self.par_id[i]["nom_parcoursup"], noms)
+                for i in ids:
+                    separes.setdefault((*cle, self.par_id[i]["nom_parcoursup"]), []).append(i)
+            groupes = separes
         out: dict[str, dict] = {}
         for ids in groupes.values():
             if len(ids) < 2:
@@ -3222,7 +3319,9 @@ class Outils:
         fiches passent par elle : chercher_formations, comparer, trouver_formation, LAS secondaires. Levier :
         `homonyme_par_liste` rend la marque d'avant (clé coupée au premier « : », liste affichée seule)."""
         nom = self._designation(fid, intitule)
-        return nom if sabotage() == "homonyme_par_liste" else nom + self._marque_homonyme(fid)
+        if sabotage() == "homonyme_par_liste":
+            return nom
+        return nom + self._marques_parcoursup.get(fid, "") + self._marque_homonyme(fid)
 
     def _cout_absent(self, fi: dict, sources: list[str], resume: bool = False) -> str:
         """M7 (relecture de la prod) : une ligne de coût d'une fiche qui n'a pas ce montant dit l'état du coût que
@@ -3432,6 +3531,23 @@ def _objets_decodes(args: dict, schema: type[BaseModel]) -> dict:
         except ValueError:
             pass
     return out
+
+
+def marque_parcoursup(nom: tuple[str | None, str | None], groupe: list[tuple[str | None, str | None]]) -> str:
+    """B733 : la marque d'une ligne de liste dont l'intitulé est partagé dans son établissement et sa commune (`groupe` :
+    le nom Parcoursup de chaque fiche du groupe, elle comprise). Elle dit, mot pour mot, le ou les champs du nom
+    Parcoursup (établissement, formation) qui diffèrent dans le groupe, jamais un nom découpé ni deviné ; rien quand rien
+    ne diffère ou quand la fiche n'a pas de nom au catalogue. Seul endroit de la forme du rendu (décision de Jarvis du
+    29/11 : une autre forme sera une retouche ici, pas de la donnée)."""
+    champs = [k for k in (0, 1) if len({n[k] for n in groupe}) > 1]
+    valeurs = [nom[k] for k in champs if nom[k]]
+    return f" (sur Parcoursup : {' ; '.join(valeurs)})" if valeurs else ""
+
+
+def ligne_nom_parcoursup(formation: dict) -> list[str]:
+    """B733 : la ligne de `lire_fiche` qui dit le nom Parcoursup de la fiche, toujours quand le catalogue le donne."""
+    nom = [x for x in (formation.get("etablissement_parcoursup"), formation.get("intitule_parcoursup")) if x]
+    return [f"Nom sur Parcoursup : {' ; '.join(nom)}"] if nom else []
 
 
 def _homonymes_marques(lignes: list[str]) -> list[str]:

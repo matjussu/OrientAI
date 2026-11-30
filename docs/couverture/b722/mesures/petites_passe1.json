@@ -1,0 +1,221 @@
+{
+ "cas": [
+  {
+   "id": "psup_app:44127",
+   "intitule": "BTS - Services - Comptabilité et gestion - en apprentissage",
+   "args": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "en apprentissage",
+    "regions": [
+     "Hauts-de-France"
+    ],
+    "limite": 20
+   },
+   "n": 764,
+   "rang_avant": 555,
+   "rang_r1": 444,
+   "vue_avant": false,
+   "vue_r1": false
+  },
+  {
+   "id": "psup_app:45176",
+   "intitule": "BTS - Production - Maintenance des systèmes - option A Systèmes de production - en apprentissage",
+   "args": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "en apprentissage",
+    "regions": [
+     "Auvergne-Rhône-Alpes"
+    ],
+    "limite": 20
+   },
+   "n": 1296,
+   "rang_avant": 948,
+   "rang_r1": 742,
+   "vue_avant": false,
+   "vue_r1": false
+  },
+  {
+   "id": "psup_app:40601",
+   "intitule": "BTS - Services - Comptabilité et gestion - en apprentissage",
+   "args": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "en apprentissage",
+    "regions": [
+     "Grand Est"
+    ],
+    "limite": 20
+   },
+   "n": 926,
+   "rang_avant": 499,
+   "rang_r1": 455,
+   "vue_avant": false,
+   "vue_r1": false
+  },
+  {
+   "id": "psup_app:26420",
+   "intitule": "BTS - Production - Electrotechnique - en apprentissage",
+   "args": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "en apprentissage",
+    "regions": [
+     "Auvergne-Rhône-Alpes"
+    ],
+    "limite": 20
+   },
+   "n": 1296,
+   "rang_avant": 249,
+   "rang_r1": 607,
+   "vue_avant": false,
+   "vue_r1": false
+  },
+  {
+   "id": "psup:35609",
+   "intitule": "Licence - Economie",
+   "args": {
+    "types": [
+     "licence"
+    ],
+    "intitule_contient": "Economie",
+    "regions": [
+     "Auvergne-Rhône-Alpes"
+    ],
+    "limite": 20
+   },
+   "n": 23,
+   "rang_avant": 15,
+   "rang_r1": 11,
+   "vue_avant": true,
+   "vue_r1": true
+  },
+  {
+   "id": "psup:35440",
+   "intitule": "Licence - Langues, littératures et civilisations étrangères et régionales",
+   "args": {
+    "types": [
+     "licence"
+    ],
+    "intitule_contient": "Langues, littératures et civilisations étrangères et régionales",
+    "regions": [
+     "Auvergne-Rhône-Alpes"
+    ],
+    "limite": 20
+   },
+   "n": 51,
+   "rang_avant": 14,
+   "rang_r1": 40,
+   "vue_avant": true,
+   "vue_r1": false
+  },
+  {
+   "id": "psup_app:16907",
+   "intitule": "BUT - Génie électrique et informatique industrielle - en apprentissage",
+   "args": {
+    "types": [
+     "but"
+    ],
+    "intitule_contient": "en apprentissage",
+    "regions": [
+     "Grand Est"
+    ],
+    "limite": 20
+   },
+   "n": 24,
+   "rang_avant": 2,
+   "rang_r1": 2,
+   "vue_avant": true,
+   "vue_r1": true
+  },
+  {
+   "id": "psup_app:48330",
+   "intitule": "BUT - Génie industriel et maintenance - en apprentissage",
+   "args": {
+    "types": [
+     "but"
+    ],
+    "intitule_contient": "en apprentissage",
+    "regions": [
+     "Île-de-France"
+    ],
+    "limite": 20
+   },
+   "n": 36,
+   "rang_avant": 26,
+   "rang_r1": 32,
+   "vue_avant": false,
+   "vue_r1": false
+  },
+  {
+   "id": "psup:31659",
+   "intitule": "CPGE - ECG",
+   "args": {
+    "types": [
+     "cpge"
+    ],
+    "intitule_contient": "ECG",
+    "regions": [
+     "Île-de-France"
+    ],
+    "limite": 20
+   },
+   "n": 80,
+   "rang_avant": 71,
+   "rang_r1": 32,
+   "vue_avant": false,
+   "vue_r1": false
+  },
+  {
+   "id": "psup:2221",
+   "intitule": "CPGE - ECT - Option technologique",
+   "args": {
+    "types": [
+     "cpge"
+    ],
+    "intitule_contient": "Option technologique",
+    "regions": [
+     "Provence-Alpes-Côte d'Azur"
+    ],
+    "limite": 20
+   },
+   "n": 66,
+   "rang_avant": 16,
+   "rang_r1": 42,
+   "vue_avant": true,
+   "vue_r1": false
+  },
+  {
+   "id": "psup:21945",
+   "intitule": "DN MADE - Graphisme",
+   "args": {
+    "types": [
+     "dn_made"
+    ],
+    "intitule_contient": "Graphisme",
+    "regions": [
+     "Île-de-France"
+    ],
+    "limite": 20
+   },
+   "n": 26,
+   "rang_avant": 13,
+   "rang_r1": 24,
+   "vue_avant": true,
+   "vue_r1": false
+  }
+ ],
+ "ecartes": {
+  "bts": 0,
+  "licence": 4,
+  "but": 2,
+  "cpge": 2,
+  "dn_made": 32,
+  "autre": 578
+ }
+}

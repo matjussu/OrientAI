@@ -1,0 +1,9 @@
+tête 7ec08a84a4f83760cb8b08631da974f36651de15 ; base 6c6761484548 ; catalogue /home/matteo_linux/projets/clairiere/ref/v3b-construction-2026-11-19/out ; 29/11 19:15
+rc=0 tests/test_b183_recherche.py (garde 1024 Mo) | 8 passed in 8.39s | minimum vu : mémoire 3855 Mo, C: 20083 Mo | C: 20083 Mo, mémoire 3909 Mo
+rc=0 tests/test_b23_correctif1.py (garde 1024 Mo) | 6 passed in 6.30s | minimum vu : mémoire 3632 Mo, C: 20082 Mo | C: 20080 Mo, mémoire 3886 Mo
+rc=0 tests/test_b415_secours_insertion.py (garde 1024 Mo) | 5 passed in 0.38s | minimum vu : mémoire 3883 Mo, C: 20080 Mo | C: 20082 Mo, mémoire 3887 Mo
+rc=0 tests/test_b47_effectif_cohorte.py (garde 1024 Mo) | 11 passed in 0.09s | minimum vu : mémoire 3887 Mo, C: 20082 Mo | C: 20082 Mo, mémoire 3887 Mo
+rc=1 tests/test_b589_fiches_recherche.py (garde 1024 Mo) | 2 failed, 8 passed in 8.93s | minimum vu : mémoire 3599 Mo, C: 20081 Mo | C: 20081 Mo, mémoire 3885 Mo
+FAILED tests/test_b589_fiches_recherche.py::test_liste_tronquee_montre_les_ecoles_a_part
+FAILED tests/test_b589_fiches_recherche.py::test_part_reservee_rangee_par_le_message
+ARRÊT au fichier tests/test_b589_fiches_recherche.py (rc=1 ; 99 = garde, 124 = délai, 1 = échec) après 5 fichiers, 38 verts

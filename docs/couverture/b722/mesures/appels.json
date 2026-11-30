@@ -1,0 +1,6501 @@
+[
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 1,
+  "qid": "MF-01-B",
+  "question": "Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?",
+  "args": {
+   "filieres": [
+    "Informatique",
+    "Services informatiques aux organisations"
+   ],
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}"
+  },
+  "nb": 22,
+  "tronque": true,
+  "ids_rendus": [
+   "psup_app:16504",
+   "psup_app:48714",
+   "psup:8318",
+   "psup:8310",
+   "psup_app:43779",
+   "psup_app:42521",
+   "psup_app:33453",
+   "psup:26525",
+   "psup_app:29486",
+   "psup_app:49872",
+   "psup:26304",
+   "psup_app:30035",
+   "psup:8223",
+   "psup:25406",
+   "psup:8275",
+   "psup_app:49988",
+   "psup:35455",
+   "psup:35359",
+   "psup:8545",
+   "psup_app:49392"
+  ],
+  "designees": [
+   "psup:8275",
+   "psup:35359",
+   "psup:32114",
+   "psup:8291",
+   "psup:527",
+   "psup:8223"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 1,
+  "qid": "MF-01-B",
+  "question": "Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?",
+  "args": {
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+   "types": [
+    "ecole_ingenieur",
+    "cpge"
+   ]
+  },
+  "nb": 95,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:8312",
+   "psup:31313",
+   "psup:31455",
+   "psup:31571",
+   "psup:31608",
+   "psup:36347",
+   "psup:47577",
+   "psup:527",
+   "psup:31319",
+   "psup:31477",
+   "psup:31593",
+   "psup:31630",
+   "psup:8288",
+   "psup:32114",
+   "psup:42999",
+   "psup:8291",
+   "psup:8292",
+   "psup:8293",
+   "psup:8193",
+   "psup:8194"
+  ],
+  "designees": [
+   "psup:8275",
+   "psup:35359",
+   "psup:32114",
+   "psup:8291",
+   "psup:527",
+   "psup:8223"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 3,
+  "qid": "MF-02-B",
+  "question": "je veux faire de l'info mais je sais pas trop quoi ni ou",
+  "args": {
+   "domaines": [
+    "info"
+   ],
+   "limite": 30,
+   "pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 60}",
+   "types": [
+    "but",
+    "bts",
+    "licence"
+   ]
+  },
+  "nb": 22,
+  "tronque": false,
+  "ids_rendus": [
+   "psup_app:49010",
+   "psup_app:49011",
+   "psup:39126",
+   "psup:32042",
+   "psup:5515",
+   "psup_app:20714",
+   "psup_app:44242",
+   "psup_app:48648",
+   "psup:5482",
+   "psup_app:42339",
+   "psup:5605",
+   "psup_app:45301",
+   "psup:5469",
+   "psup:5611",
+   "psup:36476",
+   "psup_app:43868",
+   "psup:5527",
+   "psup_app:27407",
+   "psup_app:38187",
+   "psup:5909",
+   "psup_app:43819",
+   "psup:10493"
+  ],
+  "designees": [
+   "psup:5482",
+   "psup:32042",
+   "psup:39126",
+   "psup:5605",
+   "psup:5469",
+   "psup:5515",
+   "psup:32116",
+   "psup:5421",
+   "psup:5492",
+   "psup:17",
+   "psup:475",
+   "psup:24659",
+   "psup:36283"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 3,
+  "qid": "MF-02-B",
+  "question": "je veux faire de l'info mais je sais pas trop quoi ni ou",
+  "args": {
+   "filieres": [
+    "MPSI",
+    "MP2I"
+   ],
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 60}",
+   "types": [
+    "cpge"
+   ]
+  },
+  "nb": 3,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:5492",
+   "psup:32116",
+   "psup:5421"
+  ],
+  "designees": [
+   "psup:5482",
+   "psup:32042",
+   "psup:39126",
+   "psup:5605",
+   "psup:5469",
+   "psup:5515",
+   "psup:32116",
+   "psup:5421",
+   "psup:5492",
+   "psup:17",
+   "psup:475",
+   "psup:24659",
+   "psup:36283"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 3,
+  "qid": "MF-02-B",
+  "question": "je veux faire de l'info mais je sais pas trop quoi ni ou",
+  "args": {
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 60}",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "nb": 23,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:39597",
+   "psup:48598",
+   "psup:23814",
+   "psup:24659",
+   "psup:24660",
+   "psup:30944",
+   "psup:39001",
+   "psup:39017",
+   "psup:39026",
+   "psup:42777",
+   "psup:475",
+   "psup:476",
+   "psup:36283",
+   "psup:47587",
+   "psup:17",
+   "psup:48281",
+   "psup:213",
+   "psup:464",
+   "psup:39665",
+   "psup:47485"
+  ],
+  "designees": [
+   "psup:5482",
+   "psup:32042",
+   "psup:39126",
+   "psup:5605",
+   "psup:5469",
+   "psup:5515",
+   "psup:32116",
+   "psup:5421",
+   "psup:5492",
+   "psup:17",
+   "psup:475",
+   "psup:24659",
+   "psup:36283"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 3,
+  "qid": "MF-02-B",
+  "question": "je veux faire de l'info mais je sais pas trop quoi ni ou",
+  "args": {
+   "domaines": [
+    "info"
+   ],
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 60}",
+   "types": [
+    "titre_pro"
+   ]
+  },
+  "nb": 5,
+  "tronque": false,
+  "ids_rendus": [
+   "psup_app:46099",
+   "psup_app:46620",
+   "psup_app:46621",
+   "psup_app:46623",
+   "psup_app:46624"
+  ],
+  "designees": [
+   "psup:5482",
+   "psup:32042",
+   "psup:39126",
+   "psup:5605",
+   "psup:5469",
+   "psup:5515",
+   "psup:32116",
+   "psup:5421",
+   "psup:5492",
+   "psup:17",
+   "psup:475",
+   "psup:24659",
+   "psup:36283"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 5,
+  "qid": "MF-03-B",
+  "question": "plus tard je veux bosser dans la cyber, je fais quoi après le bac ?",
+  "args": {
+   "filieres": [
+    "Cybersécurité",
+    "Informatique",
+    "Réseaux et télécommunications"
+   ],
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}",
+   "types": [
+    "but",
+    "bts"
+   ]
+  },
+  "nb": 1,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:4345"
+  ],
+  "designees": [
+   "psup:4345",
+   "psup:4299",
+   "psup_app:28776",
+   "psup_app:47951",
+   "psup_app:42540",
+   "psup:19272",
+   "psup:19683",
+   "psup_app:19681",
+   "psup:43271"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 5,
+  "qid": "MF-03-B",
+  "question": "plus tard je veux bosser dans la cyber, je fais quoi après le bac ?",
+  "args": {
+   "filieres": [
+    "Cybersécurité"
+   ],
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+   "types": [
+    "cs"
+   ]
+  },
+  "nb": 1,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:43271"
+  ],
+  "designees": [
+   "psup:4345",
+   "psup:4299",
+   "psup_app:28776",
+   "psup_app:47951",
+   "psup_app:42540",
+   "psup:19272",
+   "psup:19683",
+   "psup_app:19681",
+   "psup:43271"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 5,
+  "qid": "MF-03-B",
+  "question": "plus tard je veux bosser dans la cyber, je fais quoi après le bac ?",
+  "args": {
+   "filieres": [
+    "Informatique",
+    "Réseaux et télécommunications",
+    "Cybersécurité"
+   ],
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+   "types": [
+    "but",
+    "bts"
+   ]
+  },
+  "nb": 1,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:4345"
+  ],
+  "designees": [
+   "psup:4345",
+   "psup:4299",
+   "psup_app:28776",
+   "psup_app:47951",
+   "psup_app:42540",
+   "psup:19272",
+   "psup:19683",
+   "psup_app:19681",
+   "psup:43271"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 5,
+  "qid": "MF-03-B",
+  "question": "plus tard je veux bosser dans la cyber, je fais quoi après le bac ?",
+  "args": {
+   "filieres": [
+    "Services informatiques aux organisations"
+   ],
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": 7,
+  "tronque": false,
+  "ids_rendus": [
+   "psup_app:47951",
+   "psup_app:42540",
+   "psup:4299",
+   "psup_app:28776",
+   "psup:19272",
+   "psup:19683",
+   "psup_app:19681"
+  ],
+  "designees": [
+   "psup:4345",
+   "psup:4299",
+   "psup_app:28776",
+   "psup_app:47951",
+   "psup_app:42540",
+   "psup:19272",
+   "psup:19683",
+   "psup_app:19681",
+   "psup:43271"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 5,
+  "qid": "MF-03-B",
+  "question": "plus tard je veux bosser dans la cyber, je fais quoi après le bac ?",
+  "args": "{\"domaines\": [\"info\"], \"pres_de\": \"{\\\"commune\\\": \\\"Bordeaux\\\", \\\"rayon_km\\\": 100}\", \"types\": [\"ecole_ingenieur\"]}",
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": null,
+  "designees": [
+   "psup:4345",
+   "psup:4299",
+   "psup_app:28776",
+   "psup_app:47951",
+   "psup_app:42540",
+   "psup:19272",
+   "psup:19683",
+   "psup_app:19681",
+   "psup:43271"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 7,
+  "qid": "MF-04-B",
+  "question": "je veux faire infirmière, je fais comment ?",
+  "args": {
+   "pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 50}",
+   "types": [
+    "ifsi"
+   ]
+  },
+  "nb": 4,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:23156",
+   "psup:34537",
+   "psup:23157",
+   "psup:38428"
+  ],
+  "designees": [
+   "psup:23157",
+   "psup:38428",
+   "psup:34537",
+   "psup:23156"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 8,
+  "qid": "MF-05-A",
+  "question": "je veux travailler dans la santé mais pas être médecin, c'est quoi mes options ?",
+  "args": {
+   "domaines": [
+    "sante"
+   ],
+   "limite": 1
+  },
+  "nb": 2036,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10039"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 9,
+  "qid": "MF-05-B",
+  "question": "je veux travailler dans la santé mais pas être médecin, c'est quoi mes options ?",
+  "args": {
+   "domaines": [
+    "sante"
+   ],
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 60}"
+  },
+  "nb": 70,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:28693",
+   "psup:31263",
+   "psup_app:34517",
+   "psup_app:42565",
+   "psup_app:43631",
+   "psup_app:43940",
+   "psup_app:46879",
+   "psup_app:46884",
+   "psup_app:50012",
+   "psup:14233",
+   "psup:45804",
+   "psup_app:36544",
+   "psup_app:44592",
+   "psup:31858",
+   "psup:31863",
+   "psup:31865",
+   "psup:31867",
+   "psup:28060",
+   "psup:19416",
+   "psup:23177",
+   "psup:28724",
+   "psup:28863",
+   "psup:28894",
+   "psup:28089",
+   "psup:31265",
+   "psup:25861",
+   "psup:28053",
+   "psup:36484",
+   "psup:23181",
+   "psup:31860",
+   "psup:31861",
+   "psup:31862",
+   "psup:31864",
+   "psup:31866",
+   "psup:31868",
+   "psup:31869",
+   "psup_app:36890",
+   "psup:29054",
+   "psup:26028",
+   "psup_app:48755",
+   "psup:15945",
+   "psup:23179",
+   "psup:4011",
+   "psup_app:33166",
+   "psup_app:45123",
+   "psup:31846",
+   "psup:31848",
+   "psup:31849",
+   "psup:31850",
+   "psup:31851"
+  ],
+  "designees": [
+   "psup:23177",
+   "psup:23181",
+   "psup:23179",
+   "psup:19416",
+   "psup:34113",
+   "psup:26028",
+   "psup:36484",
+   "psup:28060",
+   "psup:28053",
+   "psup:28089",
+   "psup:15945",
+   "psup:45804",
+   "psup:14233",
+   "psup_app:36544",
+   "psup:31265",
+   "psup:28863"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 9,
+  "qid": "MF-05-B",
+  "question": "je veux travailler dans la santé mais pas être médecin, c'est quoi mes options ?",
+  "args": {
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 60}",
+   "types": [
+    "diplome_sante",
+    "ifsi"
+   ]
+  },
+  "nb": 15,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:28060",
+   "psup:19416",
+   "psup:23177",
+   "psup:28089",
+   "psup:25861",
+   "psup:28053",
+   "psup:36484",
+   "psup:23181",
+   "psup:26028",
+   "psup:23179",
+   "psup:23175",
+   "psup:23174",
+   "psup:34113",
+   "psup:34544",
+   "psup:23178"
+  ],
+  "designees": [
+   "psup:23177",
+   "psup:23181",
+   "psup:23179",
+   "psup:19416",
+   "psup:34113",
+   "psup:26028",
+   "psup:36484",
+   "psup:28060",
+   "psup:28053",
+   "psup:28089",
+   "psup:15945",
+   "psup:45804",
+   "psup:14233",
+   "psup_app:36544",
+   "psup:31265",
+   "psup:28863"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 12,
+  "qid": "MF-07-A",
+  "question": "je déménage à Bordeaux à la rentrée, quelles écoles d'ingé là-bas ?",
+  "args": {
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 20}",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "nb": 34,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:25168",
+   "psup:48692",
+   "psup:478",
+   "psup:47193",
+   "psup:47281",
+   "psup:47322",
+   "psup:39912",
+   "psup:47580",
+   "psup:44822",
+   "psup:4459",
+   "psup:47570",
+   "psup:47591",
+   "psup:35418",
+   "psup:4328",
+   "psup:4329",
+   "psup:4452",
+   "psup:4330",
+   "psup:4468",
+   "psup:3",
+   "psup:531",
+   "psup:26027",
+   "psup:13026",
+   "psup:30957",
+   "psup:31106",
+   "psup:31226",
+   "psup:36038",
+   "psup:36041",
+   "psup:39004",
+   "psup:39661",
+   "psup:42810",
+   "psup:42811",
+   "psup:22808",
+   "psup:22909",
+   "psup:30834"
+  ],
+  "designees": [
+   "psup:25168",
+   "psup:478",
+   "psup:39912",
+   "psup:47570",
+   "psup:30957",
+   "psup:31106",
+   "psup:22808",
+   "psup:35418",
+   "psup:47281",
+   "psup:47322",
+   "psup:31226",
+   "psup:22909",
+   "psup:47580",
+   "psup:47591",
+   "psup:4329",
+   "psup:4328",
+   "psup:4452",
+   "psup:4459",
+   "psup:4468",
+   "psup:4330",
+   "psup:13026",
+   "psup:26027",
+   "psup:3",
+   "psup:44822",
+   "psup:531",
+   "psup:36038",
+   "psup:36041",
+   "psup:30834",
+   "psup:47193"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 13,
+  "qid": "MF-07-B",
+  "question": "je déménage à Bordeaux à la rentrée, quelles écoles d'ingé là-bas ?",
+  "args": {
+   "departements": [
+    "33"
+   ],
+   "limite": 50,
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "nb": 34,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:13026",
+   "psup:22808",
+   "psup:22909",
+   "psup:25168",
+   "psup:26027",
+   "psup:3",
+   "psup:30834",
+   "psup:30957",
+   "psup:31106",
+   "psup:31226",
+   "psup:35418",
+   "psup:36038",
+   "psup:36041",
+   "psup:39004",
+   "psup:39661",
+   "psup:39912",
+   "psup:42810",
+   "psup:42811",
+   "psup:4328",
+   "psup:4329",
+   "psup:4330",
+   "psup:4452",
+   "psup:4459",
+   "psup:4468",
+   "psup:44822",
+   "psup:47193",
+   "psup:47281",
+   "psup:47322",
+   "psup:47570",
+   "psup:47580",
+   "psup:47591",
+   "psup:478",
+   "psup:48692",
+   "psup:531"
+  ],
+  "designees": [
+   "psup:4329",
+   "psup:4328",
+   "psup:4452",
+   "psup:13026",
+   "psup:4459",
+   "psup:4468",
+   "psup:4330",
+   "psup:26027",
+   "psup:3",
+   "psup:44822",
+   "psup:47570",
+   "psup:25168",
+   "psup:39912",
+   "psup:30957",
+   "psup:478",
+   "psup:48692",
+   "psup:22808",
+   "psup:31106",
+   "psup:35418",
+   "psup:47281",
+   "psup:531",
+   "psup:36038",
+   "psup:36041",
+   "psup:30834",
+   "psup:47193"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 15,
+  "qid": "MF-08-A",
+  "question": "j'ai arrêté la spé NSI finalement, le BUT info c'est encore possible ?",
+  "args": {
+   "filieres": [
+    "Informatique"
+   ],
+   "limite": 5,
+   "tri": "{\"champ\": \"places\", \"sens\": \"desc\"}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 50,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10902",
+   "psup:9515",
+   "psup:10175",
+   "psup:4098",
+   "psup:6888"
+  ],
+  "designees": [
+   "psup:10902"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-15_mesure_fin/v2w__mesure_fin.jsonl",
+  "ligne": 22,
+  "qid": "MF-10-B",
+  "question": "et finalement le BTS dont on a parlé, il y a de l'alternance ?",
+  "args": {
+   "communes": [
+    "Lille"
+   ],
+   "filieres": [
+    "Services informatiques aux organisations"
+   ],
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": 8,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:33495",
+   "psup:6874",
+   "psup_app:18950",
+   "psup_app:34108",
+   "psup_app:38810",
+   "psup_app:42427",
+   "psup_app:47164",
+   "psup_app:47883"
+  ],
+  "designees": [
+   "psup_app:18950",
+   "psup_app:38810",
+   "psup_app:34108",
+   "psup_app:42427",
+   "psup_app:47164",
+   "psup_app:47883",
+   "psup_app:25559",
+   "psup_app:47661",
+   "psup:33495",
+   "psup:6874"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "communes": [
+    "Lyon"
+   ],
+   "filieres": [
+    "Économie-gestion"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": [],
+  "designees": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35454",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:16694",
+   "psup:18455",
+   "psup:36114",
+   "psup:49889"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "communes": [
+    "Lyon"
+   ],
+   "filieres": [
+    "Economie et gestion",
+    "Economie"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 5,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543"
+  ],
+  "designees": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35454",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:16694",
+   "psup:18455",
+   "psup:36114",
+   "psup:49889"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "departements": [
+    "69"
+   ],
+   "domaines": [
+    "eco_gestion"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 27,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:16694",
+   "psup:18455",
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35453",
+   "psup:35454",
+   "psup:36114",
+   "psup:39677",
+   "psup:43399",
+   "psup:43543",
+   "psup:49889",
+   "psup:8515"
+  ],
+  "designees": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35454",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:16694",
+   "psup:18455",
+   "psup:36114",
+   "psup:49889"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": "{\"departements\": [\"42\", \"38\"], \"domaines\": [\"eco_gestion\"], \"types\": [\"licence\"]}",
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": null,
+  "designees": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35454",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:16694",
+   "psup:18455",
+   "psup:36114",
+   "psup:49889"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "apprentissage": true,
+   "domaines": [
+    "transport_logistique"
+   ],
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "apprentissage": true,
+   "intitule_contient": "logistique",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "intitule_contient": "logistique",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "apprentissage": true,
+   "domaines": [
+    "transport_logistique"
+   ],
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "but",
+    "bts"
+   ]
+  },
+  "nb": 11,
+  "tronque": false,
+  "ids_rendus": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "domaines": [
+    "transport_logistique"
+   ],
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 5,
+  "qid": "Q06",
+  "question": "Après une licence de lettres, quels métiers et quel salaire ?",
+  "args": {
+   "filieres": [
+    "Lettres"
+   ],
+   "limite": 5,
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 171,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10001",
+   "psup:10365",
+   "psup:10448",
+   "psup:10552",
+   "psup:11096"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 10,
+  "qid": "Q11",
+  "question": "En PC à Lyon, quelles écoles je peux viser et combien d'élèves y entrent ?",
+  "args": {
+   "limite": 30,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "nb": 39,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:47577",
+   "psup:527",
+   "psup:29279",
+   "psup:29282",
+   "psup:39319",
+   "psup:42812",
+   "psup:42815",
+   "psup:42816",
+   "psup:42818",
+   "psup:45550",
+   "psup:126",
+   "psup:39440",
+   "psup:44412",
+   "psup:479",
+   "psup:30028",
+   "psup:30029",
+   "psup:48276",
+   "psup:48701",
+   "psup:25919",
+   "psup:25927",
+   "psup:48283",
+   "psup:29",
+   "psup:39006",
+   "psup:85",
+   "psup:86",
+   "psup:39074",
+   "psup:48602",
+   "psup:48603",
+   "psup:62",
+   "psup:67"
+  ],
+  "designees": [
+   "psup:62",
+   "psup:29",
+   "psup:85",
+   "psup:29279",
+   "psup:25919",
+   "psup:126"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 10,
+  "qid": "Q11",
+  "question": "En PC à Lyon, quelles écoles je peux viser et combien d'élèves y entrent ?",
+  "args": {
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+   "types": [
+    "cpge"
+   ]
+  },
+  "nb": 56,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:8312",
+   "psup:31313",
+   "psup:31455",
+   "psup:31571",
+   "psup:31608",
+   "psup:36347",
+   "psup:31319",
+   "psup:31477",
+   "psup:31593",
+   "psup:31630",
+   "psup:8288",
+   "psup:32114",
+   "psup:42999",
+   "psup:8291",
+   "psup:8292",
+   "psup:8293",
+   "psup:8193",
+   "psup:8194",
+   "psup:19598",
+   "psup:31315"
+  ],
+  "designees": [
+   "psup:62",
+   "psup:29",
+   "psup:85",
+   "psup:29279",
+   "psup:25919",
+   "psup:126"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 17,
+  "qid": "Q18",
+  "question": "Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?",
+  "args": {
+   "intitule_contient": "ESSEC",
+   "limite": 20
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 20,
+  "qid": "Q21",
+  "question": "BTS MCO en alternance à Nantes : où, et quel taux d'emploi ?",
+  "args": {
+   "apprentissage": true,
+   "communes": [
+    "Nantes"
+   ],
+   "filieres": [
+    "Management commercial opérationnel"
+   ],
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:41011",
+   "psup_app:5630",
+   "psup_app:44054",
+   "psup_app:49213",
+   "psup_app:33668",
+   "psup_app:36988",
+   "psup_app:40939",
+   "psup_app:38401",
+   "psup_app:40941",
+   "psup_app:43991",
+   "psup_app:48905",
+   "psup_app:44099",
+   "psup_app:33492",
+   "psup_app:41405",
+   "psup_app:49071"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 20,
+  "qid": "Q21",
+  "question": "BTS MCO en alternance à Nantes : où, et quel taux d'emploi ?",
+  "args": {
+   "apprentissage": true,
+   "communes": [
+    "Nantes"
+   ],
+   "filieres": [
+    "Management Commercial Opérationnel"
+   ],
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": 15,
+  "tronque": false,
+  "ids_rendus": [
+   "psup_app:33492",
+   "psup_app:33668",
+   "psup_app:36988",
+   "psup_app:38401",
+   "psup_app:40939",
+   "psup_app:40941",
+   "psup_app:41011",
+   "psup_app:41405",
+   "psup_app:43991",
+   "psup_app:44054",
+   "psup_app:44099",
+   "psup_app:48905",
+   "psup_app:49071",
+   "psup_app:49213",
+   "psup_app:5630"
+  ],
+  "designees": [
+   "psup_app:41011",
+   "psup_app:5630",
+   "psup_app:44054",
+   "psup_app:49213",
+   "psup_app:33668",
+   "psup_app:36988",
+   "psup_app:40939",
+   "psup_app:38401",
+   "psup_app:40941",
+   "psup_app:43991",
+   "psup_app:48905",
+   "psup_app:44099",
+   "psup_app:33492",
+   "psup_app:41405",
+   "psup_app:49071"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 21,
+  "qid": "Q22",
+  "question": "Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?",
+  "args": {
+   "communes": [
+    "Bordeaux"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup:4345"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 21,
+  "qid": "Q22",
+  "question": "Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?",
+  "args": {
+   "communes": [
+    "Bordeaux"
+   ],
+   "domaines": [
+    "info"
+   ],
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup:4345"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 21,
+  "qid": "Q22",
+  "question": "Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?",
+  "args": {
+   "filieres": [
+    "Informatique"
+   ],
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 60}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 1,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:4345"
+  ],
+  "designees": [
+   "psup:4345"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 21,
+  "qid": "Q22",
+  "question": "Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?",
+  "args": "{\"apprentissage\": true, \"filieres\": [\"Informatique\"], \"pres_de\": \"{\\\"commune\\\": \\\"Bordeaux\\\", \\\"rayon_km\\\": 60}\", \"types\": [\"but\"]}",
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": null,
+  "designees": [
+   "psup:4345"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 24,
+  "qid": "Q25",
+  "question": "Je veux devenir data scientist : quelles formations après le bac ?",
+  "args": {
+   "filieres": [
+    "Science des données"
+   ],
+   "limite": 5,
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 15,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10137",
+   "psup:10468",
+   "psup:2327",
+   "psup:2469",
+   "psup:24715"
+  ],
+  "designees": [
+   "psup:10137",
+   "psup:2469"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 25,
+  "qid": "Q26",
+  "question": "Je veux devenir ostéopathe, comment faire ?",
+  "args": {
+   "intitule_contient": "ostéopathie",
+   "limite": 20
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 26,
+  "qid": "Q27",
+  "question": "Je veux être expert-comptable, quel chemin ?",
+  "args": {
+   "limite": 1,
+   "types": [
+    "dcg"
+   ]
+  },
+  "nb": 200,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10042"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 26,
+  "qid": "Q27",
+  "question": "Je veux être expert-comptable, quel chemin ?",
+  "args": {
+   "filieres": [
+    "Comptabilité et gestion"
+   ],
+   "limite": 1,
+   "types": [
+    "bts",
+    "but"
+   ]
+  },
+  "nb": 854,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10029"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 27,
+  "qid": "Q28",
+  "question": "Après un BUT informatique, quels métiers et quel salaire ?",
+  "args": {
+   "filieres": [
+    "Informatique"
+   ],
+   "limite": 5,
+   "tri": "{\"champ\": \"places\", \"sens\": \"desc\"}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 50,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10902",
+   "psup:9515",
+   "psup:10175",
+   "psup:4098",
+   "psup:6888"
+  ],
+  "designees": [
+   "psup:6888"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-16_superieur_avant/v2w__superieur_avant.jsonl",
+  "ligne": 28,
+  "qid": "Q29",
+  "question": "Le métier de développeur recrute-t-il encore d'ici 2030 ?",
+  "args": {
+   "filieres": [
+    "Informatique"
+   ],
+   "limite": 3,
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 50,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10175",
+   "psup:10686",
+   "psup:10757"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 0,
+  "qid": "V-INF-02",
+  "question": "je suis en STI2D a Lens, 11 de moyenne, je veux faire de l'info. le BUT info de Lens c'est jouable pour moi ? ou je dois viser un BTS ?",
+  "args": {
+   "domaines": [
+    "info"
+   ],
+   "pres_de": "{\"commune\": \"Lens\", \"rayon_km\": 30}",
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": 24,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:7343",
+   "psup:7347",
+   "psup_app:38341",
+   "psup:7420",
+   "psup_app:48560",
+   "psup:33494",
+   "psup:7407",
+   "psup_app:40196",
+   "psup:6742",
+   "psup_app:16617",
+   "psup_app:34108",
+   "psup:25139",
+   "psup_app:31152",
+   "psup:6874",
+   "psup_app:18950",
+   "psup_app:38810",
+   "psup:33495",
+   "psup_app:42427",
+   "psup_app:47164",
+   "psup_app:47883"
+  ],
+  "designees": [
+   "psup:7520",
+   "psup:7347",
+   "psup:7420",
+   "psup:7407",
+   "psup:7343",
+   "psup:6742"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 2,
+  "qid": "V-INF-10",
+  "question": "je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI), 12 de moyenne. j'ai vu un bachelor cyber a l'EFREI Bordeaux, c'est mieux qu'un BUT info ?",
+  "args": {
+   "communes": [
+    "Bordeaux"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup:4345",
+   "psup:36041"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 2,
+  "qid": "V-INF-10",
+  "question": "je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI), 12 de moyenne. j'ai vu un bachelor cyber a l'EFREI Bordeaux, c'est mieux qu'un BUT info ?",
+  "args": {
+   "communes": [
+    "Bordeaux"
+   ],
+   "intitule_contient": "cyber"
+  },
+  "nb": 5,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:36041",
+   "psup_app:29735",
+   "psup_app:47463",
+   "psup_app:48107",
+   "psup_app:49188"
+  ],
+  "designees": [
+   "psup:4345",
+   "psup:36041"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 2,
+  "qid": "V-INF-10",
+  "question": "je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI), 12 de moyenne. j'ai vu un bachelor cyber a l'EFREI Bordeaux, c'est mieux qu'un BUT info ?",
+  "args": {
+   "domaines": [
+    "info"
+   ],
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 40}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 1,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:4345"
+  ],
+  "designees": [
+   "psup:4345",
+   "psup:36041"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 3,
+  "qid": "V-INF-10",
+  "question": "et le BTS CIEL c'est une bonne porte d'entrée pour la cyber ou pas ?",
+  "args": {
+   "filieres": [
+    "Cybersécurité, informatique et réseaux, électronique"
+   ],
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}",
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": [],
+  "designees": [
+   "psup:4320",
+   "psup:43392",
+   "psup_app:47794",
+   "psup_app:47463",
+   "psup_app:48107",
+   "psup_app:49188",
+   "psup_app:29735",
+   "psup_app:19359"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 3,
+  "qid": "V-INF-10",
+  "question": "et le BTS CIEL c'est une bonne porte d'entrée pour la cyber ou pas ?",
+  "args": {
+   "filieres": [
+    "Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+   ],
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}",
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": 8,
+  "tronque": false,
+  "ids_rendus": [
+   "psup_app:47794",
+   "psup_app:47463",
+   "psup_app:48107",
+   "psup_app:49188",
+   "psup_app:29735",
+   "psup_app:19359",
+   "psup:4320",
+   "psup:43392"
+  ],
+  "designees": [
+   "psup:4320",
+   "psup:43392",
+   "psup_app:47794",
+   "psup_app:47463",
+   "psup_app:48107",
+   "psup_app:49188",
+   "psup_app:29735",
+   "psup_app:19359"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 4,
+  "qid": "V-INF-13",
+  "question": "je suis a Bobigny, je vise le BUT info de Villetaneuse ou Montreuil. mon grand frère l'a eu facile il y a 2 ans, c'est toujours pareil ?",
+  "args": {
+   "communes": [
+    "Villetaneuse",
+    "Montreuil"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "session": "2025",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": [],
+  "designees": [
+   "psup:11236",
+   "psup:11349"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 4,
+  "qid": "V-INF-13",
+  "question": "je suis a Bobigny, je vise le BUT info de Villetaneuse ou Montreuil. mon grand frère l'a eu facile il y a 2 ans, c'est toujours pareil ?",
+  "args": {
+   "communes": [
+    "Villetaneuse",
+    "Montreuil"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "session": "2024",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": [],
+  "designees": [
+   "psup:11236",
+   "psup:11349"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 4,
+  "qid": "V-INF-13",
+  "question": "je suis a Bobigny, je vise le BUT info de Villetaneuse ou Montreuil. mon grand frère l'a eu facile il y a 2 ans, c'est toujours pareil ?",
+  "args": {
+   "communes": [
+    "Villetaneuse",
+    "93048"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "session": "2025",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 2,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:11236",
+   "psup:11349"
+  ],
+  "designees": [
+   "psup:11236",
+   "psup:11349"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 4,
+  "qid": "V-INF-13",
+  "question": "je suis a Bobigny, je vise le BUT info de Villetaneuse ou Montreuil. mon grand frère l'a eu facile il y a 2 ans, c'est toujours pareil ?",
+  "args": {
+   "communes": [
+    "Villetaneuse",
+    "93048"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "session": "2024",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 2,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:11236",
+   "psup:11349"
+  ],
+  "designees": [
+   "psup:11236",
+   "psup:11349"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 4,
+  "qid": "V-INF-13",
+  "question": "je suis a Bobigny, je vise le BUT info de Villetaneuse ou Montreuil. mon grand frère l'a eu facile il y a 2 ans, c'est toujours pareil ?",
+  "args": {
+   "communes": [
+    "Villetaneuse",
+    "93048"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "session": "2023",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 2,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:11236",
+   "psup:11349"
+  ],
+  "designees": [
+   "psup:11236",
+   "psup:11349"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 7,
+  "qid": "V-INF-15",
+  "question": "Terminale a Montpellier, 16 de moyenne, maths expertes. Double licence maths-info, licence info classique ou BUT ? je veux garder la porte ouverte pour une école d'ingé",
+  "args": {
+   "communes": [
+    "Montpellier"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "limite": 20,
+   "types": [
+    "licence",
+    "but"
+   ]
+  },
+  "nb": 2,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:31257",
+   "psup:4524"
+  ],
+  "designees": [
+   "psup:31726",
+   "psup:31257",
+   "psup:4524",
+   "psup:39560"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 8,
+  "qid": "V-INF-20",
+  "question": "plus tard je veux bosser dans la cyber, je fais quoi après le bac ?",
+  "args": {
+   "filieres": [
+    "Cybersécurité"
+   ],
+   "limite": 20
+  },
+  "nb": 43,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:40058",
+   "psup:42622",
+   "psup:42630",
+   "psup:42670",
+   "psup:42685",
+   "psup:42707",
+   "psup:42708",
+   "psup:42709",
+   "psup:42710",
+   "psup:42722",
+   "psup:42726",
+   "psup:43271",
+   "psup:43297",
+   "psup:43458",
+   "psup:43564",
+   "psup:44314",
+   "psup:44315",
+   "psup:44323",
+   "psup:44430",
+   "psup:45074"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 8,
+  "qid": "V-INF-20",
+  "question": "plus tard je veux bosser dans la cyber, je fais quoi après le bac ?",
+  "args": {
+   "intitule_contient": "cyber",
+   "limite": 20,
+   "types": [
+    "licence",
+    "bts",
+    "ecole_ingenieur",
+    "titre_pro"
+   ]
+  },
+  "nb": 466,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10053",
+   "psup:10056",
+   "psup:10139",
+   "psup:10191",
+   "psup:10192",
+   "psup:10239",
+   "psup:10260",
+   "psup:10263",
+   "psup:10317",
+   "psup:10334",
+   "psup:10408",
+   "psup:10422",
+   "psup:10431",
+   "psup:10432",
+   "psup:10463",
+   "psup:10493",
+   "psup:10494",
+   "psup:10546",
+   "psup:10548",
+   "psup:10591"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 9,
+  "qid": "V-INF-20",
+  "question": "je suis en bac pro CIEL près de Strasbourg, j'ai 13 de moyenne",
+  "args": {
+   "intitule_contient": "cybersécurité",
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}"
+  },
+  "nb": 6,
+  "tronque": false,
+  "ids_rendus": [
+   "psup_app:50075",
+   "psup:16148",
+   "psup:7941",
+   "psup_app:49215",
+   "psup:16146",
+   "psup:7963"
+  ],
+  "designees": [
+   "psup:16148",
+   "psup:7963",
+   "psup_app:49215",
+   "psup_app:50075",
+   "psup:7941",
+   "psup:16146",
+   "psup:7967",
+   "psup:8112",
+   "psup:10757"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 9,
+  "qid": "V-INF-20",
+  "question": "je suis en bac pro CIEL près de Strasbourg, j'ai 13 de moyenne",
+  "args": {
+   "filieres": [
+    "Réseaux et télécommunications"
+   ],
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup:16148",
+   "psup:7963",
+   "psup_app:49215",
+   "psup_app:50075",
+   "psup:7941",
+   "psup:16146",
+   "psup:7967",
+   "psup:8112",
+   "psup:10757"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 9,
+  "qid": "V-INF-20",
+  "question": "je suis en bac pro CIEL près de Strasbourg, j'ai 13 de moyenne",
+  "args": {
+   "filieres": [
+    "Informatique"
+   ],
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 1,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:7967"
+  ],
+  "designees": [
+   "psup:16148",
+   "psup:7963",
+   "psup_app:49215",
+   "psup_app:50075",
+   "psup:7941",
+   "psup:16146",
+   "psup:7967",
+   "psup:8112",
+   "psup:10757"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 9,
+  "qid": "V-INF-20",
+  "question": "je suis en bac pro CIEL près de Strasbourg, j'ai 13 de moyenne",
+  "args": {
+   "intitule_contient": "CIEL",
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": 6,
+  "tronque": false,
+  "ids_rendus": [
+   "psup_app:50075",
+   "psup:16148",
+   "psup:7941",
+   "psup_app:49215",
+   "psup:16146",
+   "psup:7963"
+  ],
+  "designees": [
+   "psup:16148",
+   "psup:7963",
+   "psup_app:49215",
+   "psup_app:50075",
+   "psup:7941",
+   "psup:16146",
+   "psup:7967",
+   "psup:8112",
+   "psup:10757"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 9,
+  "qid": "V-INF-20",
+  "question": "je suis en bac pro CIEL près de Strasbourg, j'ai 13 de moyenne",
+  "args": {
+   "filieres": [
+    "Réseaux et télécommunications"
+   ],
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 100}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 1,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:8112"
+  ],
+  "designees": [
+   "psup:16148",
+   "psup:7963",
+   "psup_app:49215",
+   "psup_app:50075",
+   "psup:7941",
+   "psup:16146",
+   "psup:7967",
+   "psup:8112",
+   "psup:10757"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 9,
+  "qid": "V-INF-20",
+  "question": "je suis en bac pro CIEL près de Strasbourg, j'ai 13 de moyenne",
+  "args": {
+   "filieres": [
+    "Informatique"
+   ],
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 100}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 2,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:7967",
+   "psup:10757"
+  ],
+  "designees": [
+   "psup:16148",
+   "psup:7963",
+   "psup_app:49215",
+   "psup_app:50075",
+   "psup:7941",
+   "psup:16146",
+   "psup:7967",
+   "psup:8112",
+   "psup:10757"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 9,
+  "qid": "V-INF-20",
+  "question": "je suis en bac pro CIEL près de Strasbourg, j'ai 13 de moyenne",
+  "args": "{\"pres_de\": \"{\\\"commune\\\": \\\"Strasbourg\\\", \\\"rayon_km\\\": 100}\", \"types\": [\"fcil\"]}",
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": null,
+  "designees": [
+   "psup:16148",
+   "psup:7963",
+   "psup_app:49215",
+   "psup_app:50075",
+   "psup:7941",
+   "psup:16146",
+   "psup:7967",
+   "psup:8112",
+   "psup:10757"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 10,
+  "qid": "V-SAN-16",
+  "question": "je suis en ST2S a Bobigny, tout le monde me dit que médecine c'est pas pour moi. c'est vrai ? y a des parcours pour les bacs techno ?",
+  "args": {
+   "pres_de": "{\"commune\": \"Bobigny\", \"rayon_km\": 15}",
+   "types": [
+    "pass"
+   ]
+  },
+  "nb": 24,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:28681",
+   "psup:28683",
+   "psup:28685",
+   "psup:28687",
+   "psup:28688",
+   "psup:28689",
+   "psup:28999",
+   "psup:29026",
+   "psup:29028",
+   "psup:29029",
+   "psup:29030",
+   "psup:28097",
+   "psup:33526",
+   "psup:33527",
+   "psup:33532",
+   "psup:33534",
+   "psup:33536",
+   "psup:33537",
+   "psup:33538",
+   "psup:33539"
+  ],
+  "designees": [
+   "psup:28681",
+   "psup:30169"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 10,
+  "qid": "V-SAN-16",
+  "question": "je suis en ST2S a Bobigny, tout le monde me dit que médecine c'est pas pour moi. c'est vrai ? y a des parcours pour les bacs techno ?",
+  "args": {
+   "pres_de": "{\"commune\": \"Bobigny\", \"rayon_km\": 15}",
+   "types": [
+    "las"
+   ]
+  },
+  "nb": 77,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:27230",
+   "psup:28409",
+   "psup:28411",
+   "psup:30169",
+   "psup:28447",
+   "psup:28439",
+   "psup:28449",
+   "psup:28335",
+   "psup:28413",
+   "psup:28416",
+   "psup:28418",
+   "psup:28381",
+   "psup:28405",
+   "psup:28407",
+   "psup:32309",
+   "psup:47327",
+   "psup:47330",
+   "psup:47333",
+   "psup:47336",
+   "psup:47349"
+  ],
+  "designees": [
+   "psup:28681",
+   "psup:30169"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 12,
+  "qid": "V-SAN-19",
+  "question": "je suis en terminale ST2S a Dijon, 13 de moyenne, je veux rester en Bourgogne",
+  "args": {
+   "departements": [
+    "21",
+    "58",
+    "71",
+    "89"
+   ],
+   "limite": 50,
+   "types": [
+    "ifsi"
+   ]
+  },
+  "nb": 11,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:23083",
+   "psup:23084",
+   "psup:23085",
+   "psup:23086",
+   "psup:23087",
+   "psup:23088",
+   "psup:23089",
+   "psup:23090",
+   "psup:23091",
+   "psup:23092",
+   "psup:23093"
+  ],
+  "designees": [
+   "psup:23084",
+   "psup:23083",
+   "psup:23085",
+   "psup:23086",
+   "psup:23088",
+   "psup:23089",
+   "psup:23091",
+   "psup:23090",
+   "psup:23092",
+   "psup:23093",
+   "psup:23087",
+   "psup:23112",
+   "psup:23113",
+   "psup:23114",
+   "psup:23115",
+   "psup:23116",
+   "psup:23393"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 12,
+  "qid": "V-SAN-19",
+  "question": "je suis en terminale ST2S a Dijon, 13 de moyenne, je veux rester en Bourgogne",
+  "args": {
+   "departements": [
+    "25",
+    "39",
+    "70",
+    "90"
+   ],
+   "limite": 50,
+   "types": [
+    "ifsi"
+   ]
+  },
+  "nb": 6,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:23112",
+   "psup:23113",
+   "psup:23114",
+   "psup:23115",
+   "psup:23116",
+   "psup:23393"
+  ],
+  "designees": [
+   "psup:23084",
+   "psup:23083",
+   "psup:23085",
+   "psup:23086",
+   "psup:23088",
+   "psup:23089",
+   "psup:23091",
+   "psup:23090",
+   "psup:23092",
+   "psup:23093",
+   "psup:23087",
+   "psup:23112",
+   "psup:23113",
+   "psup:23114",
+   "psup:23115",
+   "psup:23116",
+   "psup:23393"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2t__vertical.jsonl",
+  "ligne": 14,
+  "qid": "V-MAT-02",
+  "question": "j'adore les maths mais j'ai peur de la prépa. je suis a Rennes. la licence de maths c'est une bonne alternative ?",
+  "args": {
+   "filieres": [
+    "Mathématiques"
+   ],
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+   "types": [
+    "licence",
+    "cupge"
+   ]
+  },
+  "nb": 3,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:19164",
+   "psup:28719",
+   "psup:19305"
+  ],
+  "designees": [
+   "psup:19305",
+   "psup:19164",
+   "psup:28719"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "domaines": [
+    "eco_gestion"
+   ],
+   "intitule_contient": "L2",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "domaines": [
+    "eco_gestion"
+   ],
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 60}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 33,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:53122",
+   "psup:52804",
+   "psup:8517",
+   "psup:8524",
+   "psup:8528",
+   "psup:8518",
+   "psup:16694",
+   "psup:18455",
+   "psup:8526",
+   "psup:8520",
+   "psup:39677",
+   "psup:43399",
+   "psup:51261",
+   "psup:8515",
+   "psup:36114"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "domaines": [
+    "eco_gestion"
+   ],
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 60}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 33,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:53122",
+   "psup:52804",
+   "psup:8517",
+   "psup:8524",
+   "psup:8528",
+   "psup:8518",
+   "psup:16694",
+   "psup:18455",
+   "psup:8526",
+   "psup:8520",
+   "psup:39677",
+   "psup:43399",
+   "psup:51261",
+   "psup:8515",
+   "psup:36114",
+   "psup:35356",
+   "psup:35354",
+   "psup:35454",
+   "psup:35355",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35350",
+   "psup:51565",
+   "psup:35609",
+   "psup:35612",
+   "psup:35608",
+   "psup:39678"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "apprentissage": true,
+   "domaines": [
+    "transport_logistique"
+   ],
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence_pro"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "univ:sd75f663e51f"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "domaines": [
+    "transport_logistique"
+   ],
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence_pro"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "univ:sd75f663e51f"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "intitule_contient": "logistique",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence_pro"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [
+   "univ:sd75f663e51f"
+  ],
+  "designees": [
+   "univ:sd75f663e51f"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "intitule_contient": "logistique",
+   "types": [
+    "licence_pro"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [
+   "univ:s0264da1a276",
+   "univ:s091ad5dfffd",
+   "univ:s1d16aafd94c",
+   "univ:s369ba2bfd47",
+   "univ:s380e87d1bbc",
+   "univ:s6266e6fdb0d",
+   "univ:s6c71dd81874",
+   "univ:s6d846d39b41",
+   "univ:s85473e0d635",
+   "univ:s8bebceef956",
+   "univ:s918ffdaae0c",
+   "univ:s96eed31b0f0",
+   "univ:sd75f663e51f",
+   "univ:se107018c3b6",
+   "univ:se5fe0a4d927",
+   "univ:seb509e91a6c",
+   "univ:sf5bd7663bb7",
+   "univ:sf95dd46dd20"
+  ],
+  "designees": [
+   "univ:sd75f663e51f"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "intitule_contient": "logistique",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 100}",
+   "types": [
+    "licence_pro"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [
+   "univ:sd75f663e51f",
+   "univ:se107018c3b6"
+  ],
+  "designees": [
+   "univ:sd75f663e51f"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 5,
+  "qid": "Q06",
+  "question": "Après une licence de lettres, quels métiers et quel salaire ?",
+  "args": {
+   "filieres": [
+    "Lettres"
+   ],
+   "limite": 5,
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 162,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10001",
+   "psup:10365",
+   "psup:10448",
+   "psup:11096",
+   "psup:11259"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 10,
+  "qid": "Q11",
+  "question": "En PC à Lyon, quelles écoles je peux viser et combien d'élèves y entrent ?",
+  "args": {
+   "communes": [
+    "Lyon"
+   ],
+   "domaines": [
+    "physique_chimie"
+   ],
+   "types": [
+    "cpge",
+    "licence"
+   ]
+  },
+  "nb": 6,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:39555",
+   "psup:8183",
+   "psup:8236",
+   "psup:8292",
+   "psup:8295",
+   "psup:8551"
+  ],
+  "designees": [
+   "psup:8183",
+   "psup:8551",
+   "psup:8236",
+   "psup:8292",
+   "psup:8295",
+   "psup:39555"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 10,
+  "qid": "Q11",
+  "question": "En PC à Lyon, quelles écoles je peux viser et combien d'élèves y entrent ?",
+  "args": {
+   "communes": [
+    "Lyon"
+   ],
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "nb": 20,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:126",
+   "psup:25919",
+   "psup:25927",
+   "psup:29279",
+   "psup:29282",
+   "psup:30028",
+   "psup:30029",
+   "psup:39319",
+   "psup:39440",
+   "psup:42812",
+   "psup:42815",
+   "psup:42816",
+   "psup:42818",
+   "psup:44412",
+   "psup:47577",
+   "psup:479",
+   "psup:48276",
+   "psup:48283",
+   "psup:48701",
+   "psup:527"
+  ],
+  "designees": [
+   "psup:8183",
+   "psup:8551",
+   "psup:8236",
+   "psup:8292",
+   "psup:8295",
+   "psup:39555"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 16,
+  "qid": "Q17",
+  "question": "Epitech, c'est reconnu par l'État ?",
+  "args": {
+   "intitule_contient": "Epitech"
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 17,
+  "qid": "Q18",
+  "question": "Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?",
+  "args": {
+   "intitule_contient": "ESSEC",
+   "limite": 20
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 17,
+  "qid": "Q18",
+  "question": "Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?",
+  "args": {
+   "intitule_contient": "bachelor",
+   "limite": 30
+  },
+  "nb": 215,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:12067",
+   "psup:14770",
+   "psup:16679",
+   "psup:18079",
+   "psup:23473",
+   "psup:23476",
+   "psup:23905",
+   "psup:23906",
+   "psup:24483",
+   "psup:25069",
+   "psup:25115",
+   "psup:25368",
+   "psup:25440",
+   "psup:256",
+   "psup:25777",
+   "psup:259",
+   "psup:25942",
+   "psup:26047",
+   "psup:26096",
+   "psup:26098",
+   "psup:26145",
+   "psup:26146",
+   "psup:26147",
+   "psup:26148",
+   "psup:26149",
+   "psup:26223",
+   "psup:26268",
+   "psup:26269",
+   "psup:26270",
+   "psup:26271"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 17,
+  "qid": "Q18",
+  "question": "Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?",
+  "args": {
+   "communes": [
+    "Cergy"
+   ],
+   "intitule_contient": "bachelor",
+   "limite": 20
+  },
+  "nb": 3,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:39059",
+   "psup:39598",
+   "psup:47483"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 17,
+  "qid": "Q18",
+  "question": "Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?",
+  "args": {
+   "intitule_contient": "BBA",
+   "limite": 20
+  },
+  "nb": 10,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:39079",
+   "psup:39080",
+   "psup:39081",
+   "psup:39082",
+   "psup:39083",
+   "psup:39107",
+   "psup:43192",
+   "psup:43298",
+   "psup:48278",
+   "psup:50576"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 20,
+  "qid": "Q21",
+  "question": "BTS MCO en alternance à Nantes : où, et quel taux d'emploi ?",
+  "args": {
+   "apprentissage": true,
+   "communes": [
+    "Nantes"
+   ],
+   "filieres": [
+    "Management commercial opérationnel"
+   ],
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:41011",
+   "psup_app:51844",
+   "psup_app:5630",
+   "psup_app:49213",
+   "psup_app:44054",
+   "psup_app:33668",
+   "psup_app:36988",
+   "psup_app:38401",
+   "psup_app:43991",
+   "psup_app:48905",
+   "psup_app:33492",
+   "psup_app:41405",
+   "psup_app:49071"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 20,
+  "qid": "Q21",
+  "question": "BTS MCO en alternance à Nantes : où, et quel taux d'emploi ?",
+  "args": {
+   "apprentissage": true,
+   "communes": [
+    "Nantes"
+   ],
+   "filieres": [
+    "Management Commercial Opérationnel"
+   ],
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": 13,
+  "tronque": false,
+  "ids_rendus": [
+   "psup_app:33492",
+   "psup_app:33668",
+   "psup_app:36988",
+   "psup_app:38401",
+   "psup_app:41011",
+   "psup_app:41405",
+   "psup_app:43991",
+   "psup_app:44054",
+   "psup_app:48905",
+   "psup_app:49071",
+   "psup_app:49213",
+   "psup_app:51844",
+   "psup_app:5630"
+  ],
+  "designees": [
+   "psup_app:41011",
+   "psup_app:51844",
+   "psup_app:5630",
+   "psup_app:49213",
+   "psup_app:44054",
+   "psup_app:33668",
+   "psup_app:36988",
+   "psup_app:38401",
+   "psup_app:43991",
+   "psup_app:48905",
+   "psup_app:33492",
+   "psup_app:41405",
+   "psup_app:49071"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 21,
+  "qid": "Q22",
+  "question": "Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?",
+  "args": {
+   "departements": [
+    "33"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 1,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:4345"
+  ],
+  "designees": [
+   "psup:4345"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 21,
+  "qid": "Q22",
+  "question": "Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?",
+  "args": {
+   "apprentissage": true,
+   "filieres": [
+    "Informatique"
+   ],
+   "regions": [
+    "Nouvelle-Aquitaine"
+   ],
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup:4345"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 24,
+  "qid": "Q25",
+  "question": "Je veux devenir data scientist : quelles formations après le bac ?",
+  "args": {
+   "intitule_contient": "science des données",
+   "limite": 10,
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 3,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:44534",
+   "psup:47187",
+   "psup:48170"
+  ],
+  "designees": [
+   "psup:47187",
+   "psup:48170"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 24,
+  "qid": "Q25",
+  "question": "Je veux devenir data scientist : quelles formations après le bac ?",
+  "args": {
+   "filieres": [
+    "MPSI",
+    "MP2I"
+   ],
+   "limite": 5,
+   "types": [
+    "cpge"
+   ]
+  },
+  "nb": 166,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10021",
+   "psup:10025",
+   "psup:10043",
+   "psup:10072",
+   "psup:10150"
+  ],
+  "designees": [
+   "psup:47187",
+   "psup:48170"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 24,
+  "qid": "Q25",
+  "question": "Je veux devenir data scientist : quelles formations après le bac ?",
+  "args": {
+   "limite": 1,
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "nb": 700,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10"
+  ],
+  "designees": [
+   "psup:47187",
+   "psup:48170"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 25,
+  "qid": "Q26",
+  "question": "Je veux devenir ostéopathe, comment faire ?",
+  "args": {
+   "intitule_contient": "ostéopathie",
+   "limite": 20
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 25,
+  "qid": "Q26",
+  "question": "Je veux devenir ostéopathe, comment faire ?",
+  "args": {
+   "intitule_contient": "ostéo",
+   "limite": 20
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__superieur_avant.jsonl",
+  "ligne": 27,
+  "qid": "Q28",
+  "question": "Après un BUT informatique, quels métiers et quel salaire ?",
+  "args": {
+   "filieres": [
+    "Informatique"
+   ],
+   "limite": 10,
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 50,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10175",
+   "psup:10686",
+   "psup:10757",
+   "psup:10825",
+   "psup:10902",
+   "psup:11236",
+   "psup:11349",
+   "psup:2032",
+   "psup:2250",
+   "psup:2495"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 0,
+  "qid": "V-INF-02",
+  "question": "je suis en STI2D a Lens, 11 de moyenne, je veux faire de l'info. le BUT info de Lens c'est jouable pour moi ? ou je dois viser un BTS ?",
+  "args": {
+   "filieres": [
+    "Services informatiques aux organisations",
+    "Cybersécurité, informatique et réseaux, électronique"
+   ],
+   "pres_de": "{\"commune\": \"Lens\", \"rayon_km\": 30}",
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": [],
+  "designees": [
+   "psup:7520",
+   "psup:7420",
+   "psup:7347",
+   "psup:7407",
+   "psup:7343",
+   "psup:6742",
+   "psup:25139",
+   "psup:6874"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 0,
+  "qid": "V-INF-02",
+  "question": "je suis en STI2D a Lens, 11 de moyenne, je veux faire de l'info. le BUT info de Lens c'est jouable pour moi ? ou je dois viser un BTS ?",
+  "args": {
+   "filieres": [
+    "Services informatiques aux organisations",
+    "Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+   ],
+   "pres_de": "{\"commune\": \"Lens\", \"rayon_km\": 30}",
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": 23,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:7343",
+   "psup:7347",
+   "psup_app:38341",
+   "psup:7420",
+   "psup_app:48560",
+   "psup:33494",
+   "psup:7407",
+   "psup_app:40196",
+   "psup:6742",
+   "psup_app:16617",
+   "psup:25139",
+   "psup_app:31152",
+   "psup:6874",
+   "psup_app:18950",
+   "psup_app:53627",
+   "psup_app:53250",
+   "psup:33495",
+   "psup_app:42427",
+   "psup_app:47164",
+   "psup_app:47883"
+  ],
+  "designees": [
+   "psup:7520",
+   "psup:7420",
+   "psup:7347",
+   "psup:7407",
+   "psup:7343",
+   "psup:6742",
+   "psup:25139",
+   "psup:6874"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 2,
+  "qid": "V-INF-10",
+  "question": "je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI), 12 de moyenne. j'ai vu un bachelor cyber a l'EFREI Bordeaux, c'est mieux qu'un BUT info ?",
+  "args": {
+   "apprentissage": false,
+   "filieres": [
+    "Informatique"
+   ],
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 1,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:4345"
+  ],
+  "designees": [
+   "psup:36041",
+   "psup:4345",
+   "psup:3053",
+   "psup:7758",
+   "psup:10686",
+   "psup:5218",
+   "psup:10655",
+   "psup:3054",
+   "psup:30957"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 2,
+  "qid": "V-INF-10",
+  "question": "je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI), 12 de moyenne. j'ai vu un bachelor cyber a l'EFREI Bordeaux, c'est mieux qu'un BUT info ?",
+  "args": {
+   "filieres": [
+    "Réseaux et télécommunications"
+   ],
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup:36041",
+   "psup:4345",
+   "psup:3053",
+   "psup:7758",
+   "psup:10686",
+   "psup:5218",
+   "psup:10655",
+   "psup:3054",
+   "psup:30957"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 2,
+  "qid": "V-INF-10",
+  "question": "je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI), 12 de moyenne. j'ai vu un bachelor cyber a l'EFREI Bordeaux, c'est mieux qu'un BUT info ?",
+  "args": {
+   "filieres": [
+    "Informatique"
+   ],
+   "regions": [
+    "Nouvelle-Aquitaine"
+   ],
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 4,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:10686",
+   "psup:3053",
+   "psup:4345",
+   "psup:7758"
+  ],
+  "designees": [
+   "psup:36041",
+   "psup:4345",
+   "psup:3053",
+   "psup:7758",
+   "psup:10686",
+   "psup:5218",
+   "psup:10655",
+   "psup:3054",
+   "psup:30957"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 2,
+  "qid": "V-INF-10",
+  "question": "je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI), 12 de moyenne. j'ai vu un bachelor cyber a l'EFREI Bordeaux, c'est mieux qu'un BUT info ?",
+  "args": {
+   "filieres": [
+    "Réseaux et télécommunications"
+   ],
+   "regions": [
+    "Nouvelle-Aquitaine"
+   ],
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 3,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:10655",
+   "psup:3054",
+   "psup:5218"
+  ],
+  "designees": [
+   "psup:36041",
+   "psup:4345",
+   "psup:3053",
+   "psup:7758",
+   "psup:10686",
+   "psup:5218",
+   "psup:10655",
+   "psup:3054",
+   "psup:30957"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 2,
+  "qid": "V-INF-10",
+  "question": "je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI), 12 de moyenne. j'ai vu un bachelor cyber a l'EFREI Bordeaux, c'est mieux qu'un BUT info ?",
+  "args": "{\"intitule_contient\": \"cybersécurité\", \"pres_de\": \"{\\\"commune\\\": \\\"Bordeaux\\\", \\\"rayon_km\\\": 50}\"}",
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": null,
+  "designees": [
+   "psup:36041",
+   "psup:4345",
+   "psup:3053",
+   "psup:7758",
+   "psup:10686",
+   "psup:5218",
+   "psup:10655",
+   "psup:3054",
+   "psup:30957"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 3,
+  "qid": "V-INF-10",
+  "question": "et le BTS CIEL c'est une bonne porte d'entrée pour la cyber ou pas ?",
+  "args": {
+   "filieres": [
+    "CIEL"
+   ],
+   "limite": 20,
+   "regions": [
+    "Nouvelle-Aquitaine"
+   ],
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": 33,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10139",
+   "psup:10591",
+   "psup:10649",
+   "psup:10676",
+   "psup:17658",
+   "psup:17669",
+   "psup:18102",
+   "psup:19280",
+   "psup:3031",
+   "psup:3135",
+   "psup:4320",
+   "psup:4325",
+   "psup:43392",
+   "psup:4443",
+   "psup:48075",
+   "psup:5196",
+   "psup:5201",
+   "psup:5768",
+   "psup:7713",
+   "psup_app:10651"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 4,
+  "qid": "V-INF-13",
+  "question": "je suis a Bobigny, je vise le BUT info de Villetaneuse ou Montreuil. mon grand frère l'a eu facile il y a 2 ans, c'est toujours pareil ?",
+  "args": {
+   "communes": [
+    "Villetaneuse",
+    "Montreuil"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "session": "2024",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": [],
+  "designees": [
+   "psup:11236",
+   "psup:11349"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 7,
+  "qid": "V-INF-15",
+  "question": "Terminale a Montpellier, 16 de moyenne, maths expertes. Double licence maths-info, licence info classique ou BUT ? je veux garder la porte ouverte pour une école d'ingé",
+  "args": {
+   "communes": [
+    "Montpellier"
+   ],
+   "filieres": [
+    "Informatique",
+    "Mathématiques et informatique"
+   ],
+   "limite": 50,
+   "types": [
+    "licence",
+    "but"
+   ]
+  },
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": [],
+  "designees": [
+   "psup:31726",
+   "psup:31257",
+   "psup:4524"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 7,
+  "qid": "V-INF-15",
+  "question": "Terminale a Montpellier, 16 de moyenne, maths expertes. Double licence maths-info, licence info classique ou BUT ? je veux garder la porte ouverte pour une école d'ingé",
+  "args": {
+   "communes": [
+    "Montpellier"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "limite": 50,
+   "types": [
+    "licence",
+    "but"
+   ]
+  },
+  "nb": 2,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:31257",
+   "psup:4524"
+  ],
+  "designees": [
+   "psup:31726",
+   "psup:31257",
+   "psup:4524"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 7,
+  "qid": "V-INF-15",
+  "question": "Terminale a Montpellier, 16 de moyenne, maths expertes. Double licence maths-info, licence info classique ou BUT ? je veux garder la porte ouverte pour une école d'ingé",
+  "args": {
+   "intitule_contient": "mathématiques et informatique",
+   "limite": 50,
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 89,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:11108",
+   "psup:11477",
+   "psup:11638",
+   "psup:12610",
+   "psup:12611",
+   "psup:12758",
+   "psup:13003",
+   "psup:14836",
+   "psup:15196",
+   "psup:17961",
+   "psup:18360",
+   "psup:18405",
+   "psup:19133",
+   "psup:22026",
+   "psup:24465",
+   "psup:26957",
+   "psup:27048",
+   "psup:27055",
+   "psup:27233",
+   "psup:27640",
+   "psup:27930",
+   "psup:28494",
+   "psup:28584",
+   "psup:2874",
+   "psup:28891",
+   "psup:28894",
+   "psup:31687",
+   "psup:31726",
+   "psup:31831",
+   "psup:31939",
+   "psup:31941",
+   "psup:32005",
+   "psup:32007",
+   "psup:32559",
+   "psup:32560",
+   "psup:32593",
+   "psup:32602",
+   "psup:35316",
+   "psup:35317",
+   "psup:35318",
+   "psup:35319",
+   "psup:35420",
+   "psup:35448",
+   "psup:35541",
+   "psup:35543",
+   "psup:35602",
+   "psup:35685",
+   "psup:35715",
+   "psup:35777",
+   "psup:35779",
+   "univ:da56af67e5d",
+   "univ:df136697919"
+  ],
+  "designees": [
+   "psup:31726",
+   "psup:31257",
+   "psup:4524"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 9,
+  "qid": "V-INF-20",
+  "question": "je suis en bac pro CIEL près de Strasbourg, j'ai 13 de moyenne",
+  "args": {
+   "filieres": [
+    "Services informatiques aux organisations",
+    "Réseaux et télécommunications",
+    "Informatique",
+    "Cybersécurité, informatique et réseaux, électronique industrielle"
+   ],
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 60}",
+   "types": [
+    "bts",
+    "but"
+   ]
+  },
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": [],
+  "designees": [
+   "psup:16148",
+   "psup:7963",
+   "psup_app:49215",
+   "psup_app:50075",
+   "psup:7951",
+   "psup_app:17524",
+   "psup_app:34424",
+   "psup_app:50057",
+   "psup_app:50076",
+   "psup:7967"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 9,
+  "qid": "V-INF-20",
+  "question": "je suis en bac pro CIEL près de Strasbourg, j'ai 13 de moyenne",
+  "args": {
+   "intitule_contient": "cyber",
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 60}",
+   "types": [
+    "titre_pro",
+    "fcil",
+    "deust"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup:16148",
+   "psup:7963",
+   "psup_app:49215",
+   "psup_app:50075",
+   "psup:7951",
+   "psup_app:17524",
+   "psup_app:34424",
+   "psup_app:50057",
+   "psup_app:50076",
+   "psup:7967"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 9,
+  "qid": "V-INF-20",
+  "question": "je suis en bac pro CIEL près de Strasbourg, j'ai 13 de moyenne",
+  "args": {
+   "filieres": [
+    "Services informatiques aux organisations",
+    "Réseaux et télécommunications",
+    "Informatique",
+    "Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+   ],
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 60}",
+   "types": [
+    "bts",
+    "but"
+   ]
+  },
+  "nb": 10,
+  "tronque": false,
+  "ids_rendus": [
+   "psup_app:50075",
+   "psup_app:50076",
+   "psup:16148",
+   "psup:7951",
+   "psup_app:17524",
+   "psup:7967",
+   "psup_app:49215",
+   "psup_app:34424",
+   "psup_app:50057",
+   "psup:7963"
+  ],
+  "designees": [
+   "psup:16148",
+   "psup:7963",
+   "psup_app:49215",
+   "psup_app:50075",
+   "psup:7951",
+   "psup_app:17524",
+   "psup_app:34424",
+   "psup_app:50057",
+   "psup_app:50076",
+   "psup:7967"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 11,
+  "qid": "V-MAT-02",
+  "question": "j'adore les maths mais j'ai peur de la prépa. je suis a Rennes. la licence de maths c'est une bonne alternative ?",
+  "args": {
+   "communes": [
+    "Rennes"
+   ],
+   "filieres": [
+    "Mathématiques"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 4,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:19164",
+   "psup:19305",
+   "psup:28719",
+   "psup:51931"
+  ],
+  "designees": [
+   "psup:19305",
+   "psup:28719",
+   "psup:19164",
+   "psup:51931"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 13,
+  "qid": "V-SAN-16",
+  "question": "je suis en ST2S a Bobigny, tout le monde me dit que médecine c'est pas pour moi. c'est vrai ? y a des parcours pour les bacs techno ?",
+  "args": {
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Bobigny\", \"rayon_km\": 25}",
+   "types": [
+    "pass",
+    "las"
+   ]
+  },
+  "nb": 98,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:27230",
+   "psup:28409",
+   "psup:28411",
+   "psup:28681",
+   "psup:28683",
+   "psup:28685",
+   "psup:28687",
+   "psup:28688",
+   "psup:28689",
+   "psup:28999",
+   "psup:29026",
+   "psup:29028",
+   "psup:29029",
+   "psup:29030",
+   "psup:30169",
+   "psup:28447",
+   "psup:28439",
+   "psup:28449",
+   "psup:28335",
+   "psup:28413"
+  ],
+  "designees": [
+   "psup:28681",
+   "psup:30169",
+   "psup:33532"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 13,
+  "qid": "V-SAN-16",
+  "question": "je suis en ST2S a Bobigny, tout le monde me dit que médecine c'est pas pour moi. c'est vrai ? y a des parcours pour les bacs techno ?",
+  "args": {
+   "limite": 20,
+   "part_bac_techno_min": 1,
+   "pres_de": "{\"commune\": \"Bobigny\", \"rayon_km\": 25}",
+   "types": [
+    "pass",
+    "las"
+   ]
+  },
+  "nb": 36,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:27230",
+   "psup:28409",
+   "psup:28411",
+   "psup:28449",
+   "psup:28413",
+   "psup:28416",
+   "psup:28381",
+   "psup:28405",
+   "psup:28097",
+   "psup:33526",
+   "psup:33527",
+   "psup:33532",
+   "psup:33534",
+   "psup:33537",
+   "psup:33538",
+   "psup:33539",
+   "psup:47349",
+   "psup:47353",
+   "psup:29400",
+   "psup:29396"
+  ],
+  "designees": [
+   "psup:28681",
+   "psup:30169",
+   "psup:33532"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w__vertical.jsonl",
+  "ligne": 15,
+  "qid": "V-SAN-19",
+  "question": "je suis en terminale ST2S a Dijon, 13 de moyenne, je veux rester en Bourgogne",
+  "args": {
+   "departements": [
+    "21",
+    "58",
+    "71",
+    "89"
+   ],
+   "types": [
+    "ifsi"
+   ]
+  },
+  "nb": 11,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:23083",
+   "psup:23084",
+   "psup:23085",
+   "psup:23086",
+   "psup:23087",
+   "psup:23088",
+   "psup:23089",
+   "psup:23090",
+   "psup:23091",
+   "psup:23092",
+   "psup:23093"
+  ],
+  "designees": [
+   "psup:23084",
+   "psup:23086",
+   "psup:23083",
+   "psup:23085",
+   "psup:23087",
+   "psup:23088",
+   "psup:23092",
+   "psup:23093",
+   "psup:23091",
+   "psup:23089",
+   "psup:23090"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "communes": [
+    "Lyon"
+   ],
+   "filieres": [
+    "Économie-gestion"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": [],
+  "designees": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35454",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:16694",
+   "psup:18455",
+   "psup:36114",
+   "psup:49889"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "communes": [
+    "Lyon"
+   ],
+   "filieres": [
+    "Economie et gestion",
+    "Economie"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 5,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543"
+  ],
+  "designees": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35454",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:16694",
+   "psup:18455",
+   "psup:36114",
+   "psup:49889"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "departements": [
+    "69"
+   ],
+   "domaines": [
+    "eco_gestion"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 27,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:16694",
+   "psup:18455",
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35453",
+   "psup:35454",
+   "psup:36114",
+   "psup:39677",
+   "psup:43399",
+   "psup:43543",
+   "psup:49889",
+   "psup:8515"
+  ],
+  "designees": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35454",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:16694",
+   "psup:18455",
+   "psup:36114",
+   "psup:49889"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": "{\"departements\": [\"42\", \"38\"], \"domaines\": [\"eco_gestion\"], \"types\": [\"licence\"]}",
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": null,
+  "designees": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35454",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:16694",
+   "psup:18455",
+   "psup:36114",
+   "psup:49889"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "apprentissage": true,
+   "domaines": [
+    "transport_logistique"
+   ],
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "apprentissage": true,
+   "intitule_contient": "logistique",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "intitule_contient": "logistique",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "apprentissage": true,
+   "domaines": [
+    "transport_logistique"
+   ],
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "but",
+    "bts"
+   ]
+  },
+  "nb": 11,
+  "tronque": false,
+  "ids_rendus": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "domaines": [
+    "transport_logistique"
+   ],
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 5,
+  "qid": "Q06",
+  "question": "Après une licence de lettres, quels métiers et quel salaire ?",
+  "args": {
+   "filieres": [
+    "Lettres"
+   ],
+   "limite": 5,
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 171,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10001",
+   "psup:10365",
+   "psup:10448",
+   "psup:10552",
+   "psup:11096"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 10,
+  "qid": "Q11",
+  "question": "En PC à Lyon, quelles écoles je peux viser et combien d'élèves y entrent ?",
+  "args": {
+   "limite": 30,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "nb": 39,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:47577",
+   "psup:527",
+   "psup:29279",
+   "psup:29282",
+   "psup:39319",
+   "psup:42812",
+   "psup:42815",
+   "psup:42816",
+   "psup:42818",
+   "psup:45550",
+   "psup:126",
+   "psup:39440",
+   "psup:44412",
+   "psup:479",
+   "psup:30028",
+   "psup:30029",
+   "psup:48276",
+   "psup:48701",
+   "psup:25919",
+   "psup:25927",
+   "psup:48283",
+   "psup:29",
+   "psup:39006",
+   "psup:85",
+   "psup:86",
+   "psup:39074",
+   "psup:48602",
+   "psup:48603",
+   "psup:62",
+   "psup:67"
+  ],
+  "designees": [
+   "psup:62",
+   "psup:29",
+   "psup:85",
+   "psup:29279",
+   "psup:25919",
+   "psup:126"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 10,
+  "qid": "Q11",
+  "question": "En PC à Lyon, quelles écoles je peux viser et combien d'élèves y entrent ?",
+  "args": {
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+   "types": [
+    "cpge"
+   ]
+  },
+  "nb": 56,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:8312",
+   "psup:31313",
+   "psup:31455",
+   "psup:31571",
+   "psup:31608",
+   "psup:36347",
+   "psup:31319",
+   "psup:31477",
+   "psup:31593",
+   "psup:31630",
+   "psup:8288",
+   "psup:32114",
+   "psup:42999",
+   "psup:8291",
+   "psup:8292",
+   "psup:8293",
+   "psup:8193",
+   "psup:8194",
+   "psup:19598",
+   "psup:31315"
+  ],
+  "designees": [
+   "psup:62",
+   "psup:29",
+   "psup:85",
+   "psup:29279",
+   "psup:25919",
+   "psup:126"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 17,
+  "qid": "Q18",
+  "question": "Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?",
+  "args": {
+   "intitule_contient": "ESSEC",
+   "limite": 20
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 20,
+  "qid": "Q21",
+  "question": "BTS MCO en alternance à Nantes : où, et quel taux d'emploi ?",
+  "args": {
+   "apprentissage": true,
+   "communes": [
+    "Nantes"
+   ],
+   "filieres": [
+    "Management commercial opérationnel"
+   ],
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:41011",
+   "psup_app:5630",
+   "psup_app:44054",
+   "psup_app:49213",
+   "psup_app:33668",
+   "psup_app:36988",
+   "psup_app:40939",
+   "psup_app:38401",
+   "psup_app:40941",
+   "psup_app:43991",
+   "psup_app:48905",
+   "psup_app:44099",
+   "psup_app:33492",
+   "psup_app:41405",
+   "psup_app:49071"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 20,
+  "qid": "Q21",
+  "question": "BTS MCO en alternance à Nantes : où, et quel taux d'emploi ?",
+  "args": {
+   "apprentissage": true,
+   "communes": [
+    "Nantes"
+   ],
+   "filieres": [
+    "Management Commercial Opérationnel"
+   ],
+   "types": [
+    "bts"
+   ]
+  },
+  "nb": 15,
+  "tronque": false,
+  "ids_rendus": [
+   "psup_app:33492",
+   "psup_app:33668",
+   "psup_app:36988",
+   "psup_app:38401",
+   "psup_app:40939",
+   "psup_app:40941",
+   "psup_app:41011",
+   "psup_app:41405",
+   "psup_app:43991",
+   "psup_app:44054",
+   "psup_app:44099",
+   "psup_app:48905",
+   "psup_app:49071",
+   "psup_app:49213",
+   "psup_app:5630"
+  ],
+  "designees": [
+   "psup_app:41011",
+   "psup_app:5630",
+   "psup_app:44054",
+   "psup_app:49213",
+   "psup_app:33668",
+   "psup_app:36988",
+   "psup_app:40939",
+   "psup_app:38401",
+   "psup_app:40941",
+   "psup_app:43991",
+   "psup_app:48905",
+   "psup_app:44099",
+   "psup_app:33492",
+   "psup_app:41405",
+   "psup_app:49071"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 21,
+  "qid": "Q22",
+  "question": "Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?",
+  "args": {
+   "communes": [
+    "Bordeaux"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup:4345"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 21,
+  "qid": "Q22",
+  "question": "Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?",
+  "args": {
+   "communes": [
+    "Bordeaux"
+   ],
+   "domaines": [
+    "info"
+   ],
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup:4345"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 21,
+  "qid": "Q22",
+  "question": "Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?",
+  "args": {
+   "filieres": [
+    "Informatique"
+   ],
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 60}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 1,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:4345"
+  ],
+  "designees": [
+   "psup:4345"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 21,
+  "qid": "Q22",
+  "question": "Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?",
+  "args": "{\"apprentissage\": true, \"filieres\": [\"Informatique\"], \"pres_de\": \"{\\\"commune\\\": \\\"Bordeaux\\\", \\\"rayon_km\\\": 60}\", \"types\": [\"but\"]}",
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": null,
+  "designees": [
+   "psup:4345"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 24,
+  "qid": "Q25",
+  "question": "Je veux devenir data scientist : quelles formations après le bac ?",
+  "args": {
+   "filieres": [
+    "Science des données"
+   ],
+   "limite": 5,
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 15,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10137",
+   "psup:10468",
+   "psup:2327",
+   "psup:2469",
+   "psup:24715"
+  ],
+  "designees": [
+   "psup:10137",
+   "psup:2469"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 25,
+  "qid": "Q26",
+  "question": "Je veux devenir ostéopathe, comment faire ?",
+  "args": {
+   "intitule_contient": "ostéopathie",
+   "limite": 20
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 26,
+  "qid": "Q27",
+  "question": "Je veux être expert-comptable, quel chemin ?",
+  "args": {
+   "limite": 1,
+   "types": [
+    "dcg"
+   ]
+  },
+  "nb": 200,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10042"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 26,
+  "qid": "Q27",
+  "question": "Je veux être expert-comptable, quel chemin ?",
+  "args": {
+   "filieres": [
+    "Comptabilité et gestion"
+   ],
+   "limite": 1,
+   "types": [
+    "bts",
+    "but"
+   ]
+  },
+  "nb": 854,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10029"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 27,
+  "qid": "Q28",
+  "question": "Après un BUT informatique, quels métiers et quel salaire ?",
+  "args": {
+   "filieres": [
+    "Informatique"
+   ],
+   "limite": 5,
+   "tri": "{\"champ\": \"places\", \"sens\": \"desc\"}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 50,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10902",
+   "psup:9515",
+   "psup:10175",
+   "psup:4098",
+   "psup:6888"
+  ],
+  "designees": [
+   "psup:6888"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1/v2w_servie__superieur_avant.jsonl",
+  "ligne": 28,
+  "qid": "Q29",
+  "question": "Le métier de développeur recrute-t-il encore d'ici 2030 ?",
+  "args": {
+   "filieres": [
+    "Informatique"
+   ],
+   "limite": 3,
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 50,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10175",
+   "psup:10686",
+   "psup:10757"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2t__vertical.jsonl",
+  "ligne": 0,
+  "qid": "V-INF-15",
+  "question": "Terminale a Montpellier, 16 de moyenne, maths expertes. Double licence maths-info, licence info classique ou BUT ? je veux garder la porte ouverte pour une école d'ingé",
+  "args": {
+   "communes": [
+    "Montpellier"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "limite": 20,
+   "types": [
+    "licence",
+    "but"
+   ]
+  },
+  "nb": 2,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:31257",
+   "psup:4524"
+  ],
+  "designees": [
+   "psup:31726",
+   "psup:31257",
+   "psup:4524",
+   "psup:39560"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2t__vertical.jsonl",
+  "ligne": 1,
+  "qid": "V-MAT-02",
+  "question": "j'adore les maths mais j'ai peur de la prépa. je suis a Rennes. la licence de maths c'est une bonne alternative ?",
+  "args": {
+   "filieres": [
+    "Mathématiques"
+   ],
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+   "types": [
+    "licence",
+    "cupge"
+   ]
+  },
+  "nb": 3,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:19164",
+   "psup:28719",
+   "psup:19305"
+  ],
+  "designees": [
+   "psup:19305",
+   "psup:19164",
+   "psup:28719"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "domaines": [
+    "eco_gestion"
+   ],
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 28,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:53122",
+   "psup:52804",
+   "psup:8517",
+   "psup:8524",
+   "psup:8528",
+   "psup:8518",
+   "psup:16694",
+   "psup:18455",
+   "psup:8526",
+   "psup:8520",
+   "psup:39677",
+   "psup:43399",
+   "psup:51261",
+   "psup:8515",
+   "psup:36114"
+  ],
+  "designees": [
+   "psup:35341",
+   "psup:35343",
+   "psup:35453",
+   "psup:35342",
+   "psup:43543",
+   "psup:35454",
+   "psup:35350",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:8518",
+   "psup:36114",
+   "psup:35609",
+   "psup:35612",
+   "psup:35608",
+   "psup:5378",
+   "psup:39678",
+   "psup:31046",
+   "psup:31049",
+   "psup:8810",
+   "psup:8919",
+   "psup:51565"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "domaines": [
+    "eco_gestion"
+   ],
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 120}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 45,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:53122",
+   "psup:52804",
+   "psup:8517",
+   "psup:8524",
+   "psup:8528",
+   "psup:8518",
+   "psup:16694",
+   "psup:18455",
+   "psup:8526",
+   "psup:8520",
+   "psup:39677",
+   "psup:43399",
+   "psup:51261",
+   "psup:8515",
+   "psup:36114",
+   "psup:35356",
+   "psup:35354",
+   "psup:35454",
+   "psup:35355",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35350",
+   "psup:51565",
+   "psup:35609",
+   "psup:35612",
+   "psup:35608",
+   "psup:39678",
+   "psup:52361",
+   "psup:5378",
+   "psup:8810",
+   "psup:18560",
+   "psup:31049",
+   "psup:13933",
+   "psup:53120",
+   "psup:5040",
+   "psup:31046",
+   "psup:22073",
+   "psup:23598",
+   "psup:8919"
+  ],
+  "designees": [
+   "psup:35341",
+   "psup:35343",
+   "psup:35453",
+   "psup:35342",
+   "psup:43543",
+   "psup:35454",
+   "psup:35350",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:8518",
+   "psup:36114",
+   "psup:35609",
+   "psup:35612",
+   "psup:35608",
+   "psup:5378",
+   "psup:39678",
+   "psup:31046",
+   "psup:31049",
+   "psup:8810",
+   "psup:8919",
+   "psup:51565"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w__superieur_avant.jsonl",
+  "ligne": 1,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "apprentissage": true,
+   "domaines": [
+    "transport_logistique"
+   ],
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence_pro"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "univ:sd75f663e51f",
+   "univ:se107018c3b6"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w__superieur_avant.jsonl",
+  "ligne": 1,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "domaines": [
+    "transport_logistique"
+   ],
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence_pro"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "univ:sd75f663e51f",
+   "univ:se107018c3b6"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w__superieur_avant.jsonl",
+  "ligne": 1,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "intitule_contient": "logistique",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence_pro"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [
+   "univ:sd75f663e51f"
+  ],
+  "designees": [
+   "univ:sd75f663e51f",
+   "univ:se107018c3b6"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w__superieur_avant.jsonl",
+  "ligne": 1,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "intitule_contient": "logistique",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 100}",
+   "types": [
+    "licence_pro"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [
+   "univ:sd75f663e51f",
+   "univ:se107018c3b6"
+  ],
+  "designees": [
+   "univ:sd75f663e51f",
+   "univ:se107018c3b6"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w__superieur_avant.jsonl",
+  "ligne": 1,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": "{\"intitule_contient\": \"transport\", \"pres_de\": \"{\\\"commune\\\": \\\"Lille\\\", \\\"rayon_km\\\": 100}\", \"types\": [\"licence_pro\"]}",
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": null,
+  "designees": [
+   "univ:sd75f663e51f",
+   "univ:se107018c3b6"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q18",
+  "question": "Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?",
+  "args": {
+   "intitule_contient": "bachelor",
+   "types": [
+    "titre_pro",
+    "ecole_ingenieur",
+    "licence",
+    "but",
+    "bts",
+    "cupge"
+   ]
+  },
+  "nb": 58,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:16679",
+   "psup:25440",
+   "psup:26466",
+   "psup:26467",
+   "psup:26468",
+   "psup:33274",
+   "psup:33353",
+   "psup:33403",
+   "psup:35841",
+   "psup:36037",
+   "psup:36038",
+   "psup:36040",
+   "psup:36041",
+   "psup:39146",
+   "psup:39287",
+   "psup:39291",
+   "psup:39319",
+   "psup:39597",
+   "psup:39598",
+   "psup:39599"
+  ],
+  "designees": [
+   "psup:26156",
+   "psup:26157",
+   "psup:28455",
+   "psup:31987",
+   "psup:43117"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w__vertical.jsonl",
+  "ligne": 0,
+  "qid": "V-MAT-02",
+  "question": "j'adore les maths mais j'ai peur de la prépa. je suis a Rennes. la licence de maths c'est une bonne alternative ?",
+  "args": {
+   "communes": [
+    "Rennes"
+   ],
+   "domaines": [
+    "maths"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 4,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:19164",
+   "psup:19305",
+   "psup:4755",
+   "psup:51931"
+  ],
+  "designees": [
+   "psup:19305",
+   "psup:19164",
+   "psup:4755",
+   "psup:51931"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w__vertical.jsonl",
+  "ligne": 2,
+  "qid": "V-INF-15",
+  "question": "Terminale a Montpellier, 16 de moyenne, maths expertes. Double licence maths-info, licence info classique ou BUT ? je veux garder la porte ouverte pour une école d'ingé",
+  "args": {
+   "filieres": [
+    "Informatique"
+   ],
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 1,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:31257"
+  ],
+  "designees": [
+   "psup:31726",
+   "psup:31257",
+   "psup:4524",
+   "psup:34946"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w__vertical.jsonl",
+  "ligne": 2,
+  "qid": "V-INF-15",
+  "question": "Terminale a Montpellier, 16 de moyenne, maths expertes. Double licence maths-info, licence info classique ou BUT ? je veux garder la porte ouverte pour une école d'ingé",
+  "args": {
+   "filieres": [
+    "Informatique"
+   ],
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 2,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:4524",
+   "psup:34946"
+  ],
+  "designees": [
+   "psup:31726",
+   "psup:31257",
+   "psup:4524",
+   "psup:34946"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w__vertical.jsonl",
+  "ligne": 2,
+  "qid": "V-INF-15",
+  "question": "Terminale a Montpellier, 16 de moyenne, maths expertes. Double licence maths-info, licence info classique ou BUT ? je veux garder la porte ouverte pour une école d'ingé",
+  "args": {
+   "intitule_contient": "mathématiques et informatique",
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 3,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:31726",
+   "psup:15196",
+   "psup:28894"
+  ],
+  "designees": [
+   "psup:31726",
+   "psup:31257",
+   "psup:4524",
+   "psup:34946"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w_servie__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "communes": [
+    "Lyon"
+   ],
+   "filieres": [
+    "Économie-gestion"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": [],
+  "designees": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35454",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:16694",
+   "psup:18455",
+   "psup:36114",
+   "psup:49889"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w_servie__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "communes": [
+    "Lyon"
+   ],
+   "filieres": [
+    "Economie et gestion",
+    "Economie"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 5,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543"
+  ],
+  "designees": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35454",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:16694",
+   "psup:18455",
+   "psup:36114",
+   "psup:49889"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w_servie__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": {
+   "departements": [
+    "69"
+   ],
+   "domaines": [
+    "eco_gestion"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 27,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:16694",
+   "psup:18455",
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35453",
+   "psup:35454",
+   "psup:36114",
+   "psup:39677",
+   "psup:43399",
+   "psup:43543",
+   "psup:49889",
+   "psup:8515"
+  ],
+  "designees": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35454",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:16694",
+   "psup:18455",
+   "psup:36114",
+   "psup:49889"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w_servie__superieur_avant.jsonl",
+  "ligne": 0,
+  "qid": "Q01",
+  "question": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+  "args": "{\"departements\": [\"42\", \"38\"], \"domaines\": [\"eco_gestion\"], \"types\": [\"licence\"]}",
+  "nb": null,
+  "tronque": null,
+  "ids_rendus": null,
+  "designees": [
+   "psup:35341",
+   "psup:35342",
+   "psup:35343",
+   "psup:35453",
+   "psup:43543",
+   "psup:35350",
+   "psup:35351",
+   "psup:35352",
+   "psup:35353",
+   "psup:35354",
+   "psup:35355",
+   "psup:35356",
+   "psup:35454",
+   "psup:39677",
+   "psup:43399",
+   "psup:8515",
+   "psup:16694",
+   "psup:18455",
+   "psup:36114",
+   "psup:49889"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w_servie__superieur_avant.jsonl",
+  "ligne": 1,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "apprentissage": true,
+   "domaines": [
+    "transport_logistique"
+   ],
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w_servie__superieur_avant.jsonl",
+  "ligne": 1,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "apprentissage": true,
+   "intitule_contient": "logistique",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w_servie__superieur_avant.jsonl",
+  "ligne": 1,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "intitule_contient": "logistique",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w_servie__superieur_avant.jsonl",
+  "ligne": 1,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "apprentissage": true,
+   "domaines": [
+    "transport_logistique"
+   ],
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "but",
+    "bts"
+   ]
+  },
+  "nb": 11,
+  "tronque": false,
+  "ids_rendus": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w_servie__superieur_avant.jsonl",
+  "ligne": 1,
+  "qid": "Q03",
+  "question": "Quelles licences pro en alternance en logistique près de Lille ?",
+  "args": {
+   "domaines": [
+    "transport_logistique"
+   ],
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "but"
+   ]
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup_app:28397",
+   "psup_app:30352",
+   "psup_app:13132",
+   "psup_app:41893",
+   "psup_app:44126",
+   "psup_app:17995",
+   "psup_app:41470",
+   "psup_app:30630",
+   "psup_app:14606",
+   "psup_app:28516",
+   "psup_app:47691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-17_train1_rejeu/v2w_servie__superieur_avant.jsonl",
+  "ligne": 2,
+  "qid": "Q18",
+  "question": "Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?",
+  "args": {
+   "intitule_contient": "ESSEC",
+   "limite": 20
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-18_v3b_avant/v2w__v3b_couche1.jsonl",
+  "ligne": 1,
+  "qid": "V3B-Q02",
+  "question": "Le bachelor de l'ESSEC, il est reconnu ? Je peux faire un master après ?",
+  "args": {
+   "intitule_contient": "ESSEC",
+   "limite": 20
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": [
+   "psup:26156",
+   "psup:26157"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-18_v3b_avant/v2w__v3b_couche1.jsonl",
+  "ligne": 2,
+  "qid": "V3B-Q03",
+  "question": "Combien ça coûte une école de commerce après le bac ?",
+  "args": {
+   "domaines": [
+    "eco_gestion"
+   ],
+   "intitule_contient": "bachelor",
+   "limite": 20
+  },
+  "nb": 143,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:12067",
+   "psup:14770",
+   "psup:18079",
+   "psup:23473",
+   "psup:23476",
+   "psup:23905",
+   "psup:23906",
+   "psup:24483",
+   "psup:25069",
+   "psup:25115",
+   "psup:25368",
+   "psup:256",
+   "psup:259",
+   "psup:25942",
+   "psup:26047",
+   "psup:26096",
+   "psup:26098",
+   "psup:26145",
+   "psup:26146",
+   "psup:26147"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-18_v3b_avant/v2w__v3b_couche1.jsonl",
+  "ligne": 2,
+  "qid": "V3B-Q03",
+  "question": "Combien ça coûte une école de commerce après le bac ?",
+  "args": {
+   "intitule_contient": "gestion et de commerce",
+   "limite": 20
+  },
+  "nb": 22,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:12067",
+   "psup:12484",
+   "psup:12503",
+   "psup:16833",
+   "psup:17399",
+   "psup:24397",
+   "psup:31191",
+   "psup:31192",
+   "psup:33549",
+   "psup:39130",
+   "psup:39940",
+   "psup:46033",
+   "psup:46036",
+   "psup:47439",
+   "psup:47440",
+   "psup:47441",
+   "psup:47442",
+   "psup_app:45541",
+   "psup_app:48138",
+   "psup_app:48139"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-18_v3b_avant/v2w__v3b_couche1.jsonl",
+  "ligne": 2,
+  "qid": "V3B-Q03",
+  "question": "Combien ça coûte une école de commerce après le bac ?",
+  "args": {
+   "intitule_contient": "BBA",
+   "limite": 20
+  },
+  "nb": 10,
+  "tronque": false,
+  "ids_rendus": [
+   "psup:39079",
+   "psup:39080",
+   "psup:39081",
+   "psup:39082",
+   "psup:39083",
+   "psup:39107",
+   "psup:43192",
+   "psup:43298",
+   "psup:48278",
+   "psup:50576"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-18_v3b_avant/v2w__v3b_couche1.jsonl",
+  "ligne": 3,
+  "qid": "V3B-Q04",
+  "question": "Je veux faire une école de commerce sans passer par une prépa, c'est possible ?",
+  "args": {
+   "domaines": [
+    "eco_gestion"
+   ],
+   "limite": 20,
+   "types": [
+    "titre_pro"
+   ]
+  },
+  "nb": 167,
+  "tronque": true,
+  "ids_rendus": [
+   "psup_app:20144",
+   "psup_app:33414",
+   "psup_app:33555",
+   "psup_app:34566",
+   "psup_app:34625",
+   "psup_app:37268",
+   "psup_app:37718",
+   "psup_app:37989",
+   "psup_app:40858",
+   "psup_app:40859",
+   "psup_app:41713",
+   "psup_app:41714",
+   "psup_app:41725",
+   "psup_app:42264",
+   "psup_app:42301",
+   "psup_app:42751",
+   "psup_app:43866",
+   "psup_app:43898",
+   "psup_app:44194",
+   "psup_app:44777"
+  ],
+  "designees": [
+   "psup:31741",
+   "psup:31742",
+   "psup:31184",
+   "psup:31885",
+   "psup:31946",
+   "psup:39902"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-18_v3b_avant/v2w__v3b_couche1.jsonl",
+  "ligne": 3,
+  "qid": "V3B-Q04",
+  "question": "Je veux faire une école de commerce sans passer par une prépa, c'est possible ?",
+  "args": {
+   "intitule_contient": "business",
+   "limite": 20
+  },
+  "nb": 49,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:14770",
+   "psup:17698",
+   "psup:23905",
+   "psup:26096",
+   "psup:31184",
+   "psup:31741",
+   "psup:31742",
+   "psup:31885",
+   "psup:31887",
+   "psup:31946",
+   "psup:32466",
+   "psup:36050",
+   "psup:36409",
+   "psup:39902",
+   "psup:39903",
+   "psup:43399",
+   "psup:45550",
+   "psup:47483",
+   "psup:47820",
+   "psup:47821"
+  ],
+  "designees": [
+   "psup:31741",
+   "psup:31742",
+   "psup:31184",
+   "psup:31885",
+   "psup:31946",
+   "psup:39902"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-18_v3b_avant/v2w__v3b_couche1.jsonl",
+  "ligne": 3,
+  "qid": "V3B-Q04",
+  "question": "Je veux faire une école de commerce sans passer par une prépa, c'est possible ?",
+  "args": {
+   "intitule_contient": "commerce",
+   "limite": 20
+  },
+  "nb": 582,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10040",
+   "psup:10090",
+   "psup:10162",
+   "psup:10352",
+   "psup:10389",
+   "psup:10495",
+   "psup:10563",
+   "psup:10582",
+   "psup:10617",
+   "psup:10664",
+   "psup:10780",
+   "psup:10804",
+   "psup:10870",
+   "psup:10891",
+   "psup:10930",
+   "psup:11020",
+   "psup:11034",
+   "psup:11046",
+   "psup:11125",
+   "psup:11205"
+  ],
+  "designees": [
+   "psup:31741",
+   "psup:31742",
+   "psup:31184",
+   "psup:31885",
+   "psup:31946",
+   "psup:39902"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-18_v3b_avant/v2w__v3b_couche1.jsonl",
+  "ligne": 4,
+  "qid": "V3B-Q05",
+  "question": "C'est quoi le concours Sésame, il y a combien de places ?",
+  "args": {
+   "intitule_contient": "CESEM"
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-18_v3b_avant/v2w__v3b_couche1.jsonl",
+  "ligne": 4,
+  "qid": "V3B-Q05",
+  "question": "C'est quoi le concours Sésame, il y a combien de places ?",
+  "args": {
+   "intitule_contient": "Sésame"
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-18_v3b_avant/v2w__v3b_couche1.jsonl",
+  "ligne": 5,
+  "qid": "V3B-Q06",
+  "question": "Quelle différence entre une école de commerce après le bac et après une prépa ?",
+  "args": {
+   "intitule_contient": "commerce",
+   "limite": 20
+  },
+  "nb": 582,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10040",
+   "psup:10090",
+   "psup:10162",
+   "psup:10352",
+   "psup:10389",
+   "psup:10495",
+   "psup:10563",
+   "psup:10582",
+   "psup:10617",
+   "psup:10664",
+   "psup:10780",
+   "psup:10804",
+   "psup:10870",
+   "psup:10891",
+   "psup:10930",
+   "psup:11020",
+   "psup:11034",
+   "psup:11046",
+   "psup:11125",
+   "psup:11205"
+  ],
+  "designees": [
+   "psup:26010",
+   "psup:26011",
+   "psup:31741"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-18_v3b_avant/v2w__v3b_couche1.jsonl",
+  "ligne": 7,
+  "qid": "V3B-Q08",
+  "question": "Une école de design avec un diplôme reconnu par l'État, ça existe ?",
+  "args": {
+   "domaines": [
+    "arts"
+   ],
+   "limite": 20,
+   "types": [
+    "dn_made",
+    "dna",
+    "ecole_art"
+   ]
+  },
+  "nb": 423,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:12030",
+   "psup:12035",
+   "psup:18090",
+   "psup:19253",
+   "psup:19254",
+   "psup:19445",
+   "psup:21535",
+   "psup:21537",
+   "psup:21539",
+   "psup:21543",
+   "psup:21551",
+   "psup:21553",
+   "psup:21555",
+   "psup:21561",
+   "psup:21563",
+   "psup:21567",
+   "psup:21569",
+   "psup:21571",
+   "psup:21573",
+   "psup:21575"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-18_v3b_avant/v2w__v3b_couche1.jsonl",
+  "ligne": 9,
+  "qid": "V3B-Q10",
+  "question": "Après une école de commerce, on gagne combien en sortant ?",
+  "args": {
+   "intitule_contient": "école de commerce",
+   "limite": 20
+  },
+  "nb": 280,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:12042",
+   "psup:12043",
+   "psup:12047",
+   "psup:12048",
+   "psup:12051",
+   "psup:12052",
+   "psup:12055",
+   "psup:12056",
+   "psup:12062",
+   "psup:12064",
+   "psup:12065",
+   "psup:12066",
+   "psup:12067",
+   "psup:12483",
+   "psup:12484",
+   "psup:14770",
+   "psup:16784",
+   "psup:18079",
+   "psup:18261",
+   "psup:20801"
+  ],
+  "designees": [
+   "psup:18079",
+   "psup:16784",
+   "psup:12051"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-19_v3b_apres/v2w__v3b_couche1.jsonl",
+  "ligne": 3,
+  "qid": "V3B-Q04",
+  "question": "Je veux faire une école de commerce sans passer par une prépa, c'est possible ?",
+  "args": {
+   "domaines": [
+    "eco_gestion"
+   ],
+   "intitule_contient": "commerce",
+   "limite": 20
+  },
+  "nb": 565,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:10040",
+   "psup:10090",
+   "psup:10162",
+   "psup:10352",
+   "psup:10389",
+   "psup:10495",
+   "psup:10582",
+   "psup:10617",
+   "psup:10664",
+   "psup:10780",
+   "psup:10804",
+   "psup:10870",
+   "psup:10891",
+   "psup:10930",
+   "psup:11020",
+   "psup:11034",
+   "psup:11046",
+   "psup:11125",
+   "psup:11205",
+   "psup:11207",
+   "univ:e00ac5f1a9c",
+   "univ:e072e499cd7",
+   "univ:e080bd2417f",
+   "univ:e083453af9a",
+   "univ:e084e76a2e0",
+   "univ:e0911f92e22",
+   "univ:e120b3587cf",
+   "univ:e148556c926",
+   "univ:e14d552cad3",
+   "univ:e15ab80c1f1",
+   "univ:e15fe829648",
+   "univ:e1a598446e2",
+   "univ:e1acb0f8fb1",
+   "univ:e1f94df7210",
+   "univ:e1fc56a11bc",
+   "univ:e222e9496c8",
+   "univ:e2288a64a39",
+   "univ:e249c9cdc02",
+   "univ:e264d66baf4",
+   "univ:e2728b0400a"
+  ],
+  "designees": [
+   "psup:26098",
+   "psup:26145",
+   "psup:259",
+   "psup:26096",
+   "psup:256",
+   "univ:eb39fbd029e",
+   "univ:e1ba035d3de",
+   "univ:eb64b8ab2bc",
+   "univ:e072e499cd7",
+   "univ:e0911f92e22",
+   "univ:e15ab80c1f1",
+   "univ:e249c9cdc02",
+   "univ:e2728b0400a",
+   "univ:e080bd2417f"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-19_v3b_apres/v2w__v3b_couche1.jsonl",
+  "ligne": 3,
+  "qid": "V3B-Q04",
+  "question": "Je veux faire une école de commerce sans passer par une prépa, c'est possible ?",
+  "args": {
+   "domaines": [
+    "eco_gestion"
+   ],
+   "intitule_contient": "après le bac",
+   "limite": 20
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [
+   "univ:e00ac5f1a9c",
+   "univ:e072e499cd7",
+   "univ:e080bd2417f",
+   "univ:e083453af9a",
+   "univ:e084e76a2e0",
+   "univ:e0911f92e22",
+   "univ:e0a029fd7ce",
+   "univ:e120b3587cf",
+   "univ:e148556c926",
+   "univ:e14d552cad3",
+   "univ:e15ab80c1f1",
+   "univ:e15fe829648",
+   "univ:e1a598446e2",
+   "univ:e1acb0f8fb1",
+   "univ:e1ba035d3de",
+   "univ:e1f94df7210",
+   "univ:e1fc56a11bc",
+   "univ:e222e9496c8",
+   "univ:e2288a64a39",
+   "univ:e249c9cdc02"
+  ],
+  "designees": [
+   "psup:26098",
+   "psup:26145",
+   "psup:259",
+   "psup:26096",
+   "psup:256",
+   "univ:eb39fbd029e",
+   "univ:e1ba035d3de",
+   "univ:eb64b8ab2bc",
+   "univ:e072e499cd7",
+   "univ:e0911f92e22",
+   "univ:e15ab80c1f1",
+   "univ:e249c9cdc02",
+   "univ:e2728b0400a",
+   "univ:e080bd2417f"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-19_v3b_apres/v2w__v3b_couche1.jsonl",
+  "ligne": 3,
+  "qid": "V3B-Q04",
+  "question": "Je veux faire une école de commerce sans passer par une prépa, c'est possible ?",
+  "args": {
+   "domaines": [
+    "eco_gestion"
+   ],
+   "intitule_contient": "bachelor",
+   "limite": 20
+  },
+  "nb": 179,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:12067",
+   "psup:14770",
+   "psup:18079",
+   "psup:23473",
+   "psup:23476",
+   "psup:23905",
+   "psup:23906",
+   "psup:24483",
+   "psup:25069",
+   "psup:25115",
+   "psup:25368",
+   "psup:256",
+   "psup:259",
+   "psup:25942",
+   "psup:26047",
+   "psup:26096",
+   "psup:26098",
+   "psup:26145",
+   "psup:26146",
+   "psup:26147",
+   "univ:e1ba035d3de",
+   "univ:eb39fbd029e",
+   "univ:eb64b8ab2bc",
+   "univ:ec86957090e",
+   "univ:ed5eaf24a90"
+  ],
+  "designees": [
+   "psup:26098",
+   "psup:26145",
+   "psup:259",
+   "psup:26096",
+   "psup:256",
+   "univ:eb39fbd029e",
+   "univ:e1ba035d3de",
+   "univ:eb64b8ab2bc",
+   "univ:e072e499cd7",
+   "univ:e0911f92e22",
+   "univ:e15ab80c1f1",
+   "univ:e249c9cdc02",
+   "univ:e2728b0400a",
+   "univ:e080bd2417f"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-19_v3b_apres/v2w__v3b_couche1.jsonl",
+  "ligne": 4,
+  "qid": "V3B-Q05",
+  "question": "C'est quoi le concours Sésame, il y a combien de places ?",
+  "args": {
+   "intitule_contient": "Sésame"
+  },
+  "nb": 0,
+  "tronque": false,
+  "ids_rendus": [],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-19_v3b_apres/v2w__v3b_couche1.jsonl",
+  "ligne": 7,
+  "qid": "V3B-Q08",
+  "question": "Une école de design avec un diplôme reconnu par l'État, ça existe ?",
+  "args": {
+   "limite": 1,
+   "types": [
+    "dn_made",
+    "dna",
+    "ecole_art"
+   ]
+  },
+  "nb": 423,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:12030"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-19_v3b_apres/v2w__v3b_couche1.jsonl",
+  "ligne": 9,
+  "qid": "V3B-Q10",
+  "question": "Après une école de commerce, on gagne combien en sortant ?",
+  "args": {
+   "intitule_contient": "grande école",
+   "limite": 20
+  },
+  "nb": 59,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:19331",
+   "psup:19671",
+   "psup:19987",
+   "psup:20801",
+   "psup:21523",
+   "psup:24113",
+   "psup:26048",
+   "psup:31691",
+   "psup:32078",
+   "psup:33724",
+   "psup:35527",
+   "psup:36102",
+   "psup:39435",
+   "psup:42026",
+   "psup:43557",
+   "psup:43558",
+   "psup:44417",
+   "psup:4549",
+   "psup:4550",
+   "psup:47476",
+   "univ:d6aed7815ea",
+   "univ:e072e499cd7",
+   "univ:e084e76a2e0",
+   "univ:e0911f92e22",
+   "univ:e120b3587cf",
+   "univ:e15ab80c1f1",
+   "univ:e1acb0f8fb1",
+   "univ:e249c9cdc02",
+   "univ:e2728b0400a",
+   "univ:e27cb85d56d",
+   "univ:e287fdf7105",
+   "univ:e29ccc5fee7",
+   "univ:e2a1dc60fae",
+   "univ:e2b5fb8e8d2",
+   "univ:e2ce9d04063",
+   "univ:e391539bea1",
+   "univ:e3c8c7905e9",
+   "univ:e3ce794685a",
+   "univ:e4086abc145",
+   "univ:e41ab321f58",
+   "univ:e4d377b4651"
+  ],
+  "designees": [
+   "univ:e41ab321f58",
+   "univ:e27cb85d56d",
+   "univ:e3c8c7905e9",
+   "univ:e072e499cd7",
+   "univ:e29ccc5fee7",
+   "psup:31691"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-19_v3b_apres_rejeu_Q03/v2w__v3b_couche1.jsonl",
+  "ligne": 0,
+  "qid": "V3B-Q03",
+  "question": "Combien ça coûte une école de commerce après le bac ?",
+  "args": {
+   "intitule_contient": "école de commerce",
+   "limite": 20
+  },
+  "nb": 280,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:12042",
+   "psup:12043",
+   "psup:12047",
+   "psup:12048",
+   "psup:12051",
+   "psup:12052",
+   "psup:12055",
+   "psup:12056",
+   "psup:12062",
+   "psup:12064",
+   "psup:12065",
+   "psup:12066",
+   "psup:12067",
+   "psup:12483",
+   "psup:12484",
+   "psup:14770",
+   "psup:16784",
+   "psup:18079",
+   "psup:18261",
+   "psup:20801",
+   "univ:e00ac5f1a9c",
+   "univ:e072e499cd7",
+   "univ:e080bd2417f",
+   "univ:e083453af9a",
+   "univ:e084e76a2e0",
+   "univ:e0911f92e22",
+   "univ:e120b3587cf",
+   "univ:e148556c926",
+   "univ:e14d552cad3",
+   "univ:e15ab80c1f1",
+   "univ:e15fe829648",
+   "univ:e1a598446e2",
+   "univ:e1acb0f8fb1",
+   "univ:e1f94df7210",
+   "univ:e1fc56a11bc",
+   "univ:e222e9496c8",
+   "univ:e2288a64a39",
+   "univ:e249c9cdc02",
+   "univ:e264d66baf4",
+   "univ:e2728b0400a"
+  ],
+  "designees": [
+   "psup:24260",
+   "psup:16784",
+   "psup:18079",
+   "psup:40511"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-24_b589_q08_p1/v2w__fiches_justes.jsonl",
+  "ligne": 0,
+  "qid": "V3B-Q08",
+  "question": "Une école de design avec un diplôme reconnu par l'État, ça existe ?",
+  "args": {
+   "limite": 20,
+   "types": [
+    "dn_made",
+    "dna",
+    "ecole_art"
+   ]
+  },
+  "nb": 423,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:12030",
+   "psup:12035",
+   "psup:18090",
+   "psup:19253",
+   "psup:19254",
+   "psup:19445",
+   "psup:21535",
+   "psup:21537",
+   "psup:21539",
+   "psup:21543",
+   "psup:21551",
+   "psup:21553",
+   "psup:21555",
+   "psup:21561",
+   "psup:21563",
+   "psup:21567",
+   "psup:21569",
+   "psup:21571",
+   "psup:21573",
+   "psup:21575",
+   "psup:26291",
+   "psup:26224",
+   "psup:26204",
+   "psup:26205",
+   "psup:26163"
+  ],
+  "designees": [
+   "psup:26291",
+   "psup:26163",
+   "psup:26224"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-24_b589_q08_p2/v2w__fiches_justes.jsonl",
+  "ligne": 0,
+  "qid": "V3B-Q08",
+  "question": "Une école de design avec un diplôme reconnu par l'État, ça existe ?",
+  "args": {
+   "limite": 20,
+   "types": [
+    "dn_made",
+    "dna",
+    "ecole_art"
+   ]
+  },
+  "nb": 423,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:12030",
+   "psup:12035",
+   "psup:18090",
+   "psup:19253",
+   "psup:19254",
+   "psup:19445",
+   "psup:21535",
+   "psup:21537",
+   "psup:21539",
+   "psup:21543",
+   "psup:21551",
+   "psup:21553",
+   "psup:21555",
+   "psup:21561",
+   "psup:21563",
+   "psup:21567",
+   "psup:21569",
+   "psup:21571",
+   "psup:21573",
+   "psup:21575",
+   "psup:26291",
+   "psup:26224",
+   "psup:26204",
+   "psup:26205",
+   "psup:26163"
+  ],
+  "designees": [
+   "psup:21561",
+   "psup:21551",
+   "psup:12030",
+   "psup:26291",
+   "psup:26163",
+   "psup:26224"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-11-24_fiches_justes/v2w__fiches_justes.jsonl",
+  "ligne": 2,
+  "qid": "V3B-Q08",
+  "question": "Une école de design avec un diplôme reconnu par l'État, ça existe ?",
+  "args": {
+   "domaines": [
+    "arts"
+   ],
+   "limite": 10,
+   "types": [
+    "dn_made",
+    "dna",
+    "ecole_art",
+    "titre_pro"
+   ]
+  },
+  "nb": 430,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:12030",
+   "psup:12035",
+   "psup:18090",
+   "psup:19253",
+   "psup:19254",
+   "psup:19445",
+   "psup:21535",
+   "psup:21537",
+   "psup:21539",
+   "psup:21543"
+  ],
+  "designees": []
+ },
+ {
+  "fichier": "results/multiversion/2026-11-24_fiches_justes/v2w__fiches_justes.jsonl",
+  "ligne": 6,
+  "qid": "FJ-03",
+  "question": "Les écoles de commerce à Troyes, ça coûte combien ?",
+  "args": {
+   "communes": [
+    "Troyes"
+   ],
+   "domaines": [
+    "eco_gestion"
+   ],
+   "limite": 30
+  },
+  "nb": 34,
+  "tronque": true,
+  "ids_rendus": [
+   "psup:13420",
+   "psup:2407",
+   "psup:2408",
+   "psup:2412",
+   "psup:2413",
+   "psup:2421",
+   "psup:2425",
+   "psup:2427",
+   "psup:28974",
+   "psup:29429",
+   "psup:29740",
+   "psup:31381",
+   "psup:43261",
+   "psup:43262",
+   "psup:50525",
+   "psup_app:28031",
+   "psup_app:28032",
+   "psup_app:28033",
+   "psup_app:30281",
+   "psup_app:30282",
+   "psup_app:34876",
+   "psup_app:34878",
+   "psup_app:37724",
+   "psup_app:37728",
+   "psup_app:37732",
+   "psup_app:37733",
+   "psup_app:38028",
+   "psup_app:38497",
+   "psup_app:38499",
+   "psup_app:41265",
+   "univ:e15ab80c1f1",
+   "univ:ed326d6f471"
+  ],
+  "designees": [
+   "psup:28974",
+   "psup:29429",
+   "univ:e15ab80c1f1",
+   "univ:ed326d6f471",
+   "psup:50525"
+  ]
+ }
+]

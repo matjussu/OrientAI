@@ -145,6 +145,9 @@ def prix_court(v: dict, gratuit_apprenti: bool = False) -> str:
     return _prix_court(v)
 
 
+SUITE_PRIX = re.compile(r"^[^;]*;\s*(.+?)\s*(?:\(selon [^)]*\))?\s*$")   # B724 : ce qui suit le premier « ; »
+
+
 def _prix_court(v: dict) -> str:
     """Prix d'une ligne de liste, l'unité d'abord (relecture d'affichage du 18/11, E-09 : « entre 28 750 et 40 800 euros
     pour le cursus » à côté d'« environ 20 000 euros par an » inversait l'ordre des prix ; une fourchette n'a pas de
@@ -152,7 +155,14 @@ def _prix_court(v: dict) -> str:
     num, txt = v.get("ecole_prix", (None, None))
     avant = _sab() == "prix_unite_apres"
     if num is not None and txt and "1re année" in txt:
-        return f"prix : {_euros(num)} euros la 1re année" if avant else f"prix de la 1re année : {_euros(num)} euros"
+        if avant:
+            return f"prix : {_euros(num)} euros la 1re année"
+        # B724 (formule validée par Jarvis, 30/11) : la suite que la fiche publie après le premier « ; », jusqu'à la
+        # parenthèse de source, recopiée mot pour mot. Mesure du 30/11 (base 9956b97769a3) : 3 fiches « 1re année », les
+        # 3 publient une suite (gratuité en apprentissage, tarif selon le MSc). Sans suite, rien de plus. Levier
+        # `prix_1re_annee_seule` : la ligne d'avant.
+        suite = SUITE_PRIX.match(txt) if _sab() != "prix_1re_annee_seule" else None
+        return f"prix de la 1re année : {_euros(num)} euros" + (f" ; {suite.group(1)}" if suite else "")
     if num is not None and txt and "pour 1 an" in txt and _sab() != "prix_un_an_moyenne":
         return f"prix pour 1 an : {_euros(num)} euros"          # A4 (19/11) : publié tel quel, sans « environ »
     if num is not None:
@@ -167,6 +177,33 @@ def _prix_court(v: dict) -> str:
         return (f"prix du cursus{duree} : entre {m.group(1).strip()} et {m.group(2).strip()} euros, selon le parcours"
                 if m else "prix du cursus : " + fourchette)
     return "prix : à lire sur la fiche"
+
+
+def valeurs_prix_court(o, fid: str) -> list[dict]:
+    """B725 : les nombres que `_prix_court` écrit sur une ligne de bloc d'école, déclarés au vérificateur, sur le modèle
+    de B654 (seuls les nombres écrits). Mesure du 24/11 (banc de B589, Q08, `results/multiversion/2026-11-24_b589_q08_p1`) :
+    3 prix cités depuis la part réservée, justes, 0 adossé sur 3 ; rejoué sans modèle le 30/11 sur 4a7c37b8, même
+    résultat. Le libellé suit la forme écrite, pour que la règle de période du vérificateur (`_faute_de_libelle`) la
+    lise juste. Levier `prix_blocs_non_declares` : rien n'est déclaré."""
+    if _sab() == "prix_blocs_non_declares":
+        return []
+    v = getattr(o, "ecole_val", {}).get(fid, {})
+    num, txt = v.get("ecole_prix", (None, None))
+    src = o.base.con.execute("SELECT source_id FROM valeur WHERE id = ? AND champ = 'ecole_prix'", (fid,)).fetchone()
+    base = {"unite": "eur", "id": fid, "cle": "ecole_prix", "source_id": src[0] if src else None}
+    if num is not None:
+        if txt and "1re année" in txt:
+            lib = "Prix de la 1re année (selon l'Onisep)"
+        elif txt and "pour 1 an" in txt and _sab() != "prix_un_an_moyenne":
+            lib = "Prix pour 1 an (selon l'Onisep)"
+        else:
+            lib = "Prix par an, environ (selon l'Onisep)"
+        return [{**base, "valeur": float(num), "libelle": lib}]
+    m = re.search(r"entre ([\d\s]+) et ([\d\s]+) euros", txt or "") if (txt or "").startswith("entre") else None
+    if not m:
+        return []
+    return [{**base, "valeur": float(re.sub(r"\s", "", m.group(k))), "libelle": f"Prix du cursus, {nom} (selon l'Onisep)"}
+            for k, nom in ((1, "borne basse"), (2, "borne haute"))]
 
 
 def _euros(n) -> str:
@@ -268,6 +305,7 @@ def bloc_ecoles(o, r, p, commun: dict):
         r.texte = r.texte.replace(o.perimetre_vide, "").replace("\n\n", "\n").rstrip("\n")
     r.texte += "\n" + "\n".join(lignes)
     r.ids = list(r.ids) + gardes[:limite]
+    r.valeurs = list(r.valeurs) + [x for fid in gardes[:limite] for x in valeurs_prix_court(o, fid)]   # B725
     r.meta["ecoles"] = gardes
     return r
 
@@ -319,6 +357,7 @@ def bloc_d4(o, r, p, commun: dict, niveau: str):
         return r
     limite = getattr(p, "limite", 20)
     lignes = [_ligne(o, fid) for fid in gardes[:limite]]
+    r.valeurs = list(r.valeurs) + [x for fid in gardes[:limite] for x in valeurs_prix_court(o, fid)]   # B725
     if _sab() == "bloc_melange":
         r.texte += "\n" + "\n".join(lignes)
         return r
@@ -714,7 +753,8 @@ def classer_par_texte(o, ids: list[str], texte: str) -> list[str]:
     est inchangée, vérifié par préfixe (`test_liste_tronquee_montre_les_ecoles_a_part`, RENDUS-3.md) ; D4 (Matteo
     15706) exige seulement de ne jamais mêler les écoles aux licences ou aux masters. Levier `ecoles_liste_par_id`."""
     if _sab() == "ecoles_liste_par_id":
-        return list(ids)
+        # B722 (29/11) : l'ensemble arrive rangé par places, plus par id ; le levier trie pour garder son sens.
+        return sorted(ids)
     rang = {i: k for k, i in enumerate(_rang_bm25(o, _termes_discriminants(o, texte)))}
     return sorted(ids, key=lambda i: (rang.get(i, len(rang)), i))
 
@@ -725,8 +765,9 @@ def bloc_ecoles_de_la_liste(o, r, ids_tous: list[str], texte: str = "", limite: 
     pas dans les 10 listés). Les fiches d'école de la recherche que la liste ne montre pas viennent dans un bloc à part,
     avec leur valeur et leur prix, rangées par `classer_par_texte`. La liste principale est inchangée, vérifié par
     préfixe (`test_liste_tronquee_montre_les_ecoles_a_part`, RENDUS-3.md) ; D4 (Matteo 15706) exige seulement de ne
-    jamais mêler les écoles aux licences ou aux masters. Les ids rejoignent `r.ids` sans valeurs, comme `bloc_ecoles` :
-    une fiche citée et jamais lue est lue d'office (M5). Levier `ecoles_liste_absentes`."""
+    jamais mêler les écoles aux licences ou aux masters. Les ids rejoignent `r.ids`, comme `bloc_ecoles`, avec le seul
+    prix de leur ligne déclaré (B725, `valeurs_prix_court`) ; le reste d'une fiche citée et jamais lue est lu d'office
+    (M5). Levier `ecoles_liste_absentes`."""
     if _sab() == "ecoles_liste_absentes" or not getattr(o, "ecole_val", None):
         return r
     meta = r.meta or {}
@@ -739,6 +780,7 @@ def bloc_ecoles_de_la_liste(o, r, ids_tous: list[str], texte: str = "", limite: 
     if len(gardes) > limite:
         r.texte += f"\n... et {len(gardes) - limite} autre(s)."
     r.ids = list(r.ids) + gardes[:limite]
+    r.valeurs = list(r.valeurs) + [x for fid in gardes[:limite] for x in valeurs_prix_court(o, fid)]   # B725
     r.meta = {**(r.meta or {}), "ecoles_liste": gardes}
     return r
 

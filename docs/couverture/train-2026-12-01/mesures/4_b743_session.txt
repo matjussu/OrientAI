@@ -1,0 +1,7 @@
+places publiées par session : [('2023', 12063), ('2024', 12623), ('2025', 22684)]
+sessions déclarées du champ places : ('psup=2023,2024,2025|psup_app=2025',)
+sans session : en-tête = Ordre de la liste : du plus grand nombre de places (session 2025) au plus petit ; ce n'est pas un classement d
+sans session : filtres = Filtres appliqués : {"session": "2025", "types": ["las", "licence"], "communes":
+session 2026 demandée : parametres_invalides
+ordre_places session 2025 : sans_chiffre 0/29 ; égal à l'ordre des ids : False ; rang de psup:9272 : 2
+ordre_places session 2026 : sans_chiffre 29/29 ; égal à l'ordre des ids : True ; rang de psup:9272 : 23

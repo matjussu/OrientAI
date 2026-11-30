@@ -1,0 +1,235 @@
+{"outil": "chercher_formations", "args": {"types": ["cs"], "intitule_contient": "services numériques aux organisations", "session": "2025", "limite": 50}, "test": "tests/test_couverture_b26_b30.py::test_m2_type_cs_filtre_toutes_les_fiches", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "services numériques aux organisations", "types": ["cs"]}, "test": "tests/test_couverture_b26_b30.py::test_m2_type_cs_filtre_toutes_les_fiches", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["bts"], "intitule_contient": "services numériques aux organisations", "session": "2025", "limite": 5}, "test": "tests/test_couverture_b26_b30.py::test_m3_d2_dit_les_fiches_et_leur_unite", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["titre_pro"], "intitule_contient": "cybersécurité", "session": "2025", "limite": 20}, "test": "tests/test_couverture_b26_b30.py::test_m3_cybersecurite_seul_et_trouver", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "services numériques aux organisations", "types": ["bts"]}, "test": "tests/test_couverture_b26_b30.py::test_m3_cybersecurite_seul_et_trouver", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["bts"], "intitule_contient": "informatique", "session": "2025", "limite": 20}, "test": "tests/test_couverture_b26_b30.py::test_m3_respecte_les_autres_filtres_et_se_tait_sinon", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["cs"], "intitule_contient": "cybersécurité", "session": "2025", "limite": 20}, "test": "tests/test_couverture_b26_b30.py::test_m3_respecte_les_autres_filtres_et_se_tait_sinon", "sabotage": null}
+{"outil": "chercher_formations", "args": {"intitule_contient": "cybersécurité", "session": "2025", "limite": 20}, "test": "tests/test_couverture_b26_b30.py::test_m3_respecte_les_autres_filtres_et_se_tait_sinon", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["bts"], "intitule_contient": "services numériques aux organisations", "session": "2025", "limite": 5}, "test": "tests/test_couverture_b26_b30.py::test_m3_levier", "sabotage": "cs_voisin_tu"}
+{"outil": "trouver_formation", "args": {"texte": "CS cybersécurité"}, "test": "tests/test_couverture_b26_b30.py::test_m4_cs_cybersecurite_ne_rend_que_des_cs", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "BTS SIO Niort"}, "test": "tests/test_couverture_b26_b30.py::test_m4_un_texte_qui_ne_nomme_pas_un_cs_n_est_pas_touche", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "BTS SIO Niort"}, "test": "tests/test_couverture_b26_b30.py::test_m4_un_texte_qui_ne_nomme_pas_un_cs_n_est_pas_touche", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cybersécurité"}, "test": "tests/test_couverture_b26_b30.py::test_m4_un_texte_qui_ne_nomme_pas_un_cs_n_est_pas_touche", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cybersécurité"}, "test": "tests/test_couverture_b26_b30.py::test_m4_un_texte_qui_ne_nomme_pas_un_cs_n_est_pas_touche", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "CS SNO"}, "test": "tests/test_couverture_b26_b30.py::test_m4_un_texte_qui_ne_nomme_pas_un_cs_n_est_pas_touche", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "CS SNO"}, "test": "tests/test_couverture_b26_b30.py::test_m4_un_texte_qui_ne_nomme_pas_un_cs_n_est_pas_touche", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "CS cybersécurité"}, "test": "tests/test_couverture_b26_b30.py::test_m4_levier", "sabotage": "cs_trouver_ignore"}
+{"outil": "trouver_formation", "args": {"texte": "BUT info Aubière"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[BUT", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "licence maths-info UCA", "commune": "Clermont-Ferrand"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[licence", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "double licence maths info", "commune": "Clermont-Ferrand"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[double", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "MP2I Clemenceau", "commune": "Nantes"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[MP2I", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "licence informatique", "commune": "Nantes"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[licence", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "licence info parcours info maths", "commune": "Nantes"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[licence", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "BUT informatique Nantes"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[BUT", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "BUT info Villetaneuse"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[BUT", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "BUT info Montreuil"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[BUT", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "double licence maths info Montpellier"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[double", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "licence info Montpellier"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[licence", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "BUT info Montpellier"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[BUT", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "PASS Grenoble"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[PASS", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "LAS Grenoble santé biotechnologies"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[LAS", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "licence IMA accès santé Grenoble"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[licence", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "MPSI lycée du Parc"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[MPSI", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "MP2I lycée du Parc"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[MP2I", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "MPSI La Martinière Monplaisir"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[MPSI", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "MP2I La Martinière Monplaisir"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[MP2I", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "double licence informatique mathématiques Paris Cité"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[double", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "portail maths info Paris Cité"}, "test": "tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[portail", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "de la"}, "test": "tests/test_v2.py::test_trouver_formation_bornes_et_zero_candidat", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "zzzqqq"}, "test": "tests/test_v2.py::test_trouver_formation_bornes_et_zero_candidat", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "BTS"}, "test": "tests/test_v2.py::test_trouver_formation_bornes_et_zero_candidat", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "acse"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "acse"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "anabiotec"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "anabiotec"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "ati"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "ati"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cira"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cira"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cj"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cj"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cprp"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cprp"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "crci"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "crci"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "crsa"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "crsa"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "erpc"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "erpc"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "fed"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "fed"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gb"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gb"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gccd"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gccd"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gcgp"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gcgp"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "geii"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "geii"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gemeau"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gemeau"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gim"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gim"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gmp"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gmp"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gpme"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gpme"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gpn"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gpn"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gtla"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gtla"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "mco"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "mco"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "mec"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "mec"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "mlt"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "mlt"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "ndrc"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "ndrc"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "pec"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "pec"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "qlio"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "qlio"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "rt"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "rt"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "sgm"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "sgm"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "tsma"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "tsma"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "aes"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "aes"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "acse"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "acse"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "anabiotec"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "anabiotec"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "ati"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "ati"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cira"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cira"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cj"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cj"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cprp"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "cprp"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "crci"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "crci"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "crsa"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "crsa"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "erpc"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "erpc"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "fed"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "fed"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gb"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gb"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gccd"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gccd"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gcgp"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gcgp"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "geii"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "geii"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gemeau"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gemeau"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gim"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gim"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gmp"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gmp"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gpme"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gpme"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gpn"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gpn"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gtla"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "gtla"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "mco"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "mco"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "mec"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "mec"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "mlt"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "mlt"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "ndrc"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "ndrc"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "pec"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "pec"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "qlio"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "qlio"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "rt"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "rt"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "sgm"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "sgm"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "tsma"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "tsma"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "aes"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "aes"}, "test": "tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "[BUT] info Lens"}, "test": "tests/test_v2.py::test_objet_envoye_en_chaine_json_est_decode", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "BUT info Lens"}, "test": "tests/test_v2.py::test_arguments_encodes_deux_fois", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "licence informatique mathématiques appliquées accès santé", "commune": "Grenoble", "types": ["las", "licence"]}, "test": "tests/test_v2.py::test_trouver_formation_commune_a_20_km[args0-psup:31941]", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "PASS", "commune": "Grenoble", "types": ["pass"]}, "test": "tests/test_v2.py::test_trouver_formation_commune_a_20_km[args1-psup:30790]", "sabotage": null}
+{"outil": "chercher_formations", "args": {"intitule_contient": "LAS", "session": "2025", "limite": 20}, "test": "tests/test_pass_las.py::test_a3_las_par_intitule_trouve_les_las", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["pass"], "intitule_contient": "mathématiques", "session": "2025", "limite": 20}, "test": "tests/test_pass_las.py::test_a3_pass_option_dans_la_specialite", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "PACES", "commune": "Grenoble"}, "test": "tests/test_pass_las.py::test_a5_trouver_formation_noms_d_avant_et_medecine[PACES-Grenoble]", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "médecine", "commune": "Grenoble"}, "test": "tests/test_pass_las.py::test_a5_trouver_formation_noms_d_avant_et_medecine[m\\xe9decine-Grenoble]", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "première année de médecine"}, "test": "tests/test_pass_las.py::test_a5_trouver_formation_noms_d_avant_et_medecine[premi\\xe8re", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "licence accès santé droit", "commune": "Bordeaux"}, "test": "tests/test_pass_las.py::test_a5_las_droit_ne_rend_que_des_las", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "licence accès santé droit", "commune": "Bordeaux"}, "test": "tests/test_pass_las.py::test_a5_levier_acces_ignore_rougit", "sabotage": "sante_acces_ignore"}
+{"outil": "trouver_formation", "args": {"texte": "PASS", "commune": "Poitiers"}, "test": "tests/test_pass_las.py::test_pass_absent_mais_las_sur_place", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["bts"], "intitule_contient": "CIEL", "session": "2025", "limite": 20}, "test": "tests/test_couverture_menage.py::test_c1_comptes_justes[args0-467]", "sabotage": null}
+{"outil": "chercher_formations", "args": {"intitule_contient": "Services numériques aux organisations", "session": "2025", "limite": 50}, "test": "tests/test_couverture_menage.py::test_c1_comptes_justes[args1-37]", "sabotage": null}
+{"outil": "chercher_formations", "args": {"intitule_contient": "licence professionnelle", "session": "2025", "limite": 20}, "test": "tests/test_couverture_menage.py::test_c1_comptes_justes[args2-6]", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["cpge"], "intitule_contient": "MPSI", "session": "2025", "limite": 5}, "test": "tests/test_couverture_menage.py::test_c1_comptes_justes[args3-124]", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["bts"], "intitule_contient": "CIEL", "session": "2025", "limite": 20}, "test": "tests/test_couverture_menage.py::test_c1_compte_independant[args0-467]", "sabotage": null}
+{"outil": "chercher_formations", "args": {"intitule_contient": "Services numériques aux organisations", "session": "2025", "limite": 50}, "test": "tests/test_couverture_menage.py::test_c1_compte_independant[args1-37]", "sabotage": null}
+{"outil": "chercher_formations", "args": {"intitule_contient": "licence professionnelle", "session": "2025", "limite": 20}, "test": "tests/test_couverture_menage.py::test_c1_compte_independant[args2-6]", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["cpge"], "intitule_contient": "MPSI", "session": "2025", "limite": 5}, "test": "tests/test_couverture_menage.py::test_c1_compte_independant[args3-124]", "sabotage": null}
+{"outil": "chercher_formations", "args": {"intitule_contient": "sage-femme", "session": "2025", "limite": 50}, "test": "tests/test_couverture_menage.py::test_c1_plus_de_contradiction_zero_tronque", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["bts"], "intitule_contient": "CIEL", "session": "2025", "limite": 5}, "test": "tests/test_couverture_menage.py::test_c1_la_liste_rendue_reste_limitee", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["bts"], "intitule_contient": "CIEL", "session": "2025", "limite": 20}, "test": "tests/test_couverture_menage.py::test_c1_levier_prefiltre_plafonne", "sabotage": "prefiltre_plafonne"}
+{"outil": "chercher_formations", "args": {"intitule_contient": "Services numériques aux organisations", "session": "2025", "limite": 50}, "test": "tests/test_couverture_menage.py::test_c1_levier_prefiltre_plafonne", "sabotage": "prefiltre_plafonne"}
+{"outil": "chercher_formations", "args": {"intitule_contient": "informatique", "session": "2025", "limite": 20, "domaines": ["info"]}, "test": "tests/test_couverture_menage.py::test_c2_plus_de_compte_minimal", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "services numériques aux organisations", "types": ["ifsi"]}, "test": "tests/test_couverture_menage.py::test_c11_trouver_vide", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["titre_pro"], "intitule_contient": "cybersécurité", "session": "2025", "limite": 50}, "test": "tests/test_couverture_menage.py::test_c11_non_vide_la_ligne_reste_en_fin", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["cs"], "intitule_contient": "cybersécurité", "session": "2025", "limite": 20}, "test": "tests/test_couverture_menage.py::test_c10_pipeline_reecrit_puis_retire", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["cs"], "intitule_contient": "cybersécurité", "session": "2025", "limite": 20}, "test": "tests/test_couverture_menage.py::test_c10_pipeline_levier", "sabotage": "comptes_non_controles"}
+{"outil": "chercher_formations", "args": {"intitule_contient": "MIASHS", "departements": ["59"], "session": "2025", "limite": 20}, "test": "tests/test_fiches_non_trouvees.py::test_m2_miashs_par_sigle_dans_le_nord", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["licence"], "intitule_contient": "STAPS", "pres_de": {"commune": "Toulouse", "rayon_km": 50.0}, "session": "2025", "limite": 20}, "test": "tests/test_fiches_non_trouvees.py::test_m2_staps_rend_le_parcours_acces_kine_et_garde_le_sigle_ecrit", "sabotage": null}
+{"outil": "chercher_formations", "args": {"intitule_contient": "MIASHS", "departements": ["59"], "session": "2025", "limite": 20}, "test": "tests/test_fiches_non_trouvees.py::test_m2_falsification_sigles_ignores", "sabotage": "sigles_base_ignores"}
+{"outil": "trouver_formation", "args": {"texte": "Leconte de Lisle", "commune": "Saint-Denis de La Réunion", "types": ["cpge"]}, "test": "tests/test_fiches_non_trouvees.py::test_m3_complement_de_lieu_departage_les_homonymes", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "Leconte de Lisle", "commune": "Saint-Denis de La Réunion"}, "test": "tests/test_fiches_non_trouvees.py::test_m3_falsification_commune_stricte", "sabotage": "commune_stricte"}
+{"outil": "trouver_formation", "args": {"texte": "BTS CIEL option électronique et réseaux en apprentissage"}, "test": "tests/test_relecture_prod_moteur.py::test_m11_acces_un_bts_trouve_par_ses_mots_a_ses_poursuites", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "Licence Portail Chimie Le Mans"}, "test": "tests/test_relecture_prod_moteur.py::test_r3_la_las_et_la_reforme_sont_dites_partout", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "Licence Portail Chimie Le Mans"}, "test": "tests/test_relecture_prod_moteur.py::test_r3_levier_rend_la_correction_a_mi_chemin_et_rougit", "sabotage": "las_a_mi_chemin"}
+{"outil": "chercher_formations", "args": {"types": ["licence"], "intitule_contient": "Droit", "communes": ["72181"], "session": "2025", "limite": 20}, "test": "tests/test_relecture_prod_moteur.py::test_m6_la_ligne_dit_ce_qui_distingue", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "BUT Carrières sociales assistance sociale Paris"}, "test": "tests/test_relecture_prod_moteur.py::test_r1_marque_hors_de_la_liste_affichee_et_dans_trouver_formation", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "BUT Carrières sociales assistance sociale Paris"}, "test": "tests/test_relecture_prod_moteur.py::test_r1_levier_rend_la_marque_d_avant_et_rougit", "sabotage": "homonyme_par_liste"}
+{"outil": "trouver_formation", "args": {"texte": "PASS à Schœlcher"}, "test": "tests/test_relecture_prod_moteur.py::test_m6a_schoelcher_et_compte_local", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "PASS à Poitiers"}, "test": "tests/test_relecture_prod_moteur.py::test_m6a_schoelcher_et_compte_local", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "PASS", "commune": "Poitiers"}, "test": "tests/test_relecture_prod_moteur.py::test_m6a_schoelcher_et_compte_local", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "PASS à Schœlcher"}, "test": "tests/test_relecture_prod_moteur.py::test_m6a_leviers_rougissent[las_compte_national]", "sabotage": "las_compte_national"}
+{"outil": "trouver_formation", "args": {"texte": "PASS à Poitiers"}, "test": "tests/test_relecture_prod_moteur.py::test_m6a_leviers_rougissent[las_compte_national]", "sabotage": "las_compte_national"}
+{"outil": "trouver_formation", "args": {"texte": "PASS à Schœlcher"}, "test": "tests/test_relecture_prod_moteur.py::test_m6a_leviers_rougissent[sante_ligatures_perdues]", "sabotage": "sante_ligatures_perdues"}
+{"outil": "trouver_formation", "args": {"texte": "PASS à Poitiers"}, "test": "tests/test_relecture_prod_moteur.py::test_m6a_leviers_rougissent[sante_ligatures_perdues]", "sabotage": "sante_ligatures_perdues"}
+{"outil": "trouver_formation", "args": {"texte": "D.E Educateur Spécialisé - en apprentissage", "commune": "21231"}, "test": "tests/test_relecture_prod_moteur.py::test_m6h_intitule_exact_en_tete", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "D.E Educateur Spécialisé - en apprentissage", "commune": "21231"}, "test": "tests/test_relecture_prod_moteur.py::test_m6h_intitule_exact_en_tete", "sabotage": "intitule_exact_apres"}
+{"outil": "trouver_formation", "args": {"texte": "PASS à Lille"}, "test": "tests/test_relecture_prod_moteur.py::test_m17_phrases_sante", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "PASS à Lille"}, "test": "tests/test_relecture_prod_moteur.py::test_m17_levier_rougit", "sabotage": "sante_phrases_avant"}
+{"outil": "trouver_formation", "args": {"texte": "PASS (parcours d'accès spécifique santé) Parcours d'Accès Spécifique Santé (PASS) à Paris"}, "test": "tests/test_relecture_prod_moteur.py::test_r5_recherches_commune_du_texte_et_cout_annuel", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "PASS (parcours d'accès spécifique santé) Parcours d'Accès Spécifique Santé (PASS) à Paris"}, "test": "tests/test_relecture_prod_moteur.py::test_r5_leviers_rendent_les_recherches_d_avant_et_rougissent", "sabotage": "commune_du_texte_ignoree"}
+{"outil": "trouver_formation", "args": {"texte": "PASS (parcours d'accès spécifique santé) Parcours d'Accès Spécifique Santé (PASS) à Paris"}, "test": "tests/test_relecture_prod_moteur.py::test_r5_leviers_rendent_les_recherches_d_avant_et_rougissent", "sabotage": "commune_du_texte_ignoree"}
+{"outil": "trouver_formation", "args": {"texte": "PASS (parcours d'accès spécifique santé) Parcours d'Accès Spécifique Santé (PASS) à Paris"}, "test": "tests/test_relecture_prod_moteur.py::test_r5_leviers_rendent_les_recherches_d_avant_et_rougissent", "sabotage": "cout_borne_scolarite_seule"}
+{"outil": "trouver_formation", "args": {"texte": "Master INFORMATION, COMMUNICATION à Dijon"}, "test": "tests/test_relecture_prod_moteur.py::test_r5_type_nomme_avant_la_ville", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "Master INFORMATION, COMMUNICATION à Dijon"}, "test": "tests/test_relecture_prod_moteur.py::test_r5_type_nomme_levier_rougit", "sabotage": "type_du_texte_apres_commune"}
+{"outil": "chercher_formations", "args": {"types": ["bts"], "intitule_contient": "CIEL", "session": "2025", "limite": 20}, "test": "tests/test_v2_etape4.py::test_intitule_par_mots_pas_de_distanciel", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["bts"], "intitule_contient": "CIEL", "session": "2025", "limite": 20}, "test": "tests/test_v2_etape4.py::test_sabotage_intitule_sous_chaine_fait_rougir", "sabotage": "intitule_sous_chaine"}
+{"outil": "chercher_formations", "args": {"intitule_contient": "électroradiologie", "pres_de": {"commune": "Lyon", "rayon_km": 100.0}, "session": "2025", "limite": 20}, "test": "tests/test_v2_etape4.py::test_intitule_debut_de_mot_garde_les_prefixes", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "PASS", "commune": "Lille", "types": ["pass"]}, "test": "tests/test_v2_etape4.py::test_ex_aequo_caches_signales_et_options_montrees", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "INSA Toulouse"}, "test": "tests/test_v2_etape4.py::test_ex_aequo_caches_signales_et_options_montrees", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["but"], "intitule_contient": "informatique", "apprentissage": true, "pres_de": {"commune": "Lille", "rayon_km": 20.0}, "session": "2025", "limite": 20}, "test": "tests/test_v2_etape4.py::test_resultat_vide_dit_le_perimetre", "sabotage": null}
+{"outil": "chercher_formations", "args": {"intitule_contient": "mathématiques, physique et sciences de l'ingénieur", "session": "2025", "limite": 20}, "test": "tests/test_prepas.py::test_a3_nom_complet_et_classe_preparatoire_trouvent_des_prepas", "sabotage": null}
+{"outil": "chercher_formations", "args": {"intitule_contient": "classe préparatoire", "session": "2025", "limite": 20}, "test": "tests/test_prepas.py::test_a3_nom_complet_et_classe_preparatoire_trouvent_des_prepas", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["cpge"], "intitule_contient": "MP2I", "session": "2025", "limite": 20}, "test": "tests/test_prepas.py::test_a3_le_sigle_seul_reste_la_recherche_d_avant", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["cpge"], "intitule_contient": "MPSI", "session": "2025", "limite": 20}, "test": "tests/test_prepas.py::test_a3_le_sigle_seul_reste_la_recherche_d_avant", "sabotage": null}
+{"outil": "chercher_formations", "args": {"types": ["cpge"], "intitule_contient": "mp2i", "session": "2025", "limite": 20}, "test": "tests/test_prepas.py::test_a3_le_sigle_seul_reste_la_recherche_d_avant", "sabotage": null}
+{"outil": "chercher_formations", "args": {"intitule_contient": "mathématiques, physique et sciences de l'ingénieur", "session": "2025", "limite": 20}, "test": "tests/test_prepas.py::test_a3_levier_mentions_ignorees_rougit", "sabotage": "prepa_mentions_ignorees"}
+{"outil": "trouver_formation", "args": {"texte": "prépa université Lyon 1"}, "test": "tests/test_prepas.py::test_a5_la_prepa_de_lyon_1", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "parcours scientifique renforcé", "types": ["cupge"]}, "test": "tests/test_prepas.py::test_b31_cupge_par_intitule", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "PASS", "commune": "Lille", "types": ["pass"]}, "test": "tests/test_v2_lotC.py::test_groupe_au_meilleur_score_montre_en_entier", "sabotage": null}
+{"outil": "trouver_formation", "args": {"texte": "PASS", "commune": "Lille", "types": ["pass"]}, "test": "tests/test_v2_lotC.py::test_sabotage_ex_aequo_coupes_fait_rougir", "sabotage": "ex_aequo_coupes"}
+{"outil": "trouver_formation", "args": {"texte": "licence informatique", "types": ["licence"]}, "test": "tests/test_v2_lotC.py::test_groupe_trop_grand_garde_10_et_le_signal", "sabotage": null}

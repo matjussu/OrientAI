@@ -1,0 +1,34 @@
+base 6c6761484548, commit a8f8cbfe, 2026-11-29T16:28:23+01:00
+MF-05-A   n=1963 lim=1   cibles=-  {"domaines": ["sante"], "limite": 1}
+Q01       n=27   lim=20  cibles=[3, 4, 5, 6, 7, 8]  {"departements": ["69"], "domaines": ["eco_gestion"], "types": ["licence"]}
+Q06       n=162  lim=5   cibles=-  {"filieres": ["Lettres"], "limite": 5, "types": ["licence"]}
+Q25       n=15   lim=5   cibles=-  {"filieres": ["Science des données"], "limite": 5, "types": ["but"]}
+Q27       n=195  lim=1   cibles=-  {"limite": 1, "types": ["dcg"]}
+Q27       n=819  lim=1   cibles=-  {"filieres": ["Comptabilité et gestion"], "limite": 1, "types": ["bts", "but"]}
+Q29       n=50   lim=3   cibles=-  {"filieres": ["Informatique"], "limite": 3, "types": ["but"]}
+V-INF-20  n=50   lim=20  cibles=-  {"filieres": ["Cybersécurité"], "limite": 20}
+V-INF-20  n=477  lim=20  cibles=-  {"intitule_contient": "cyber", "limite": 20, "types": ["licence", "bts", "ecole_ingenieur"
+Q18       n=251  lim=30  cibles=[219, 220]  {"intitule_contient": "bachelor", "limite": 30}
+Q25       n=166  lim=5   cibles=-  {"filieres": ["MPSI", "MP2I"], "limite": 5, "types": ["cpge"]}
+Q25       n=700  lim=1   cibles=-  {"limite": 1, "types": ["ecole_ingenieur"]}
+Q28       n=50   lim=10  cibles=-  {"filieres": ["Informatique"], "limite": 10, "types": ["but"]}
+V-INF-10  n=33   lim=20  cibles=-  {"filieres": ["CIEL"], "limite": 20, "regions": ["Nouvelle-Aquitaine"], "types": ["bts"]}
+V-INF-15  n=89   lim=50  cibles=[9, 26, 28]  {"intitule_contient": "mathématiques et informatique", "limite": 50, "types": ["licence"]}
+Q18       n=58   lim=20  cibles=[] (aucune dans la liste) {"intitule_contient": "bachelor", "types": ["titre_pro", "ecole_ingenieur", "licence", "bu
+V3B-Q03   n=179  lim=20  cibles=[1, 2, 3, 4, 5, 6]  {"domaines": ["eco_gestion"], "intitule_contient": "bachelor", "limite": 20}
+V3B-Q03   n=67   lim=20  cibles=[1, 2, 7, 8, 9, 10]  {"intitule_contient": "gestion et de commerce", "limite": 20}
+V3B-Q04   n=167  lim=20  cibles=[] (aucune dans la liste) {"domaines": ["eco_gestion"], "limite": 20, "types": ["titre_pro"]}
+V3B-Q04   n=153  lim=20  cibles=[1, 3, 4, 5, 6, 7]  {"intitule_contient": "business", "limite": 20}
+V3B-Q04   n=582  lim=20  cibles=[35, 36, 37, 38, 39, 40]  {"intitule_contient": "commerce", "limite": 20}
+V3B-Q06   n=582  lim=20  cibles=[35, 36, 37, 38, 39, 40]  {"intitule_contient": "commerce", "limite": 20}
+V3B-Q08   n=423  lim=20  cibles=[277, 278, 309, 374]  {"domaines": ["arts"], "limite": 20, "types": ["dn_made", "dna", "ecole_art"]}
+V3B-Q10   n=280  lim=20  cibles=[1, 2, 3, 4, 5, 6]  {"intitule_contient": "école de commerce", "limite": 20}
+V3B-Q04   n=565  lim=20  cibles=[34, 35, 36, 37, 38, 39]  {"domaines": ["eco_gestion"], "intitule_contient": "commerce", "limite": 20}
+V3B-Q04   n=179  lim=20  cibles=[1, 2, 3, 4, 5, 6]  {"domaines": ["eco_gestion"], "intitule_contient": "bachelor", "limite": 20}
+V3B-Q08   n=423  lim=1   cibles=[277, 278, 309, 374]  {"limite": 1, "types": ["dn_made", "dna", "ecole_art"]}
+V3B-Q10   n=59   lim=20  cibles=[4, 6, 7, 8, 10, 11]  {"intitule_contient": "grande école", "limite": 20}
+V3B-Q03   n=280  lim=20  cibles=[1, 2, 3, 4, 5, 6]  {"intitule_contient": "école de commerce", "limite": 20}
+V3B-Q08   n=423  lim=20  cibles=[277, 278, 309, 374]  {"limite": 20, "types": ["dn_made", "dna", "ecole_art"]}
+V3B-Q08   n=430  lim=10  cibles=[277, 278, 309, 374]  {"domaines": ["arts"], "limite": 10, "types": ["dn_made", "dna", "ecole_art", "titre_pro"]
+FJ-03     n=34   lim=30  cibles=[9, 10, 15]  {"communes": ["Troyes"], "domaines": ["eco_gestion"], "limite": 30}
+B732      n=29   lim=20  cibles=[23]  {"types": ["licence"], "intitule_contient": "LLCER anglais", "communes": ["Paris"], "limit

@@ -212,27 +212,39 @@ S09 = {"types": ["licence"], "communes": ["Paris"], "intitule_contient": "Gestio
 
 
 def _cnam(o) -> list[str]:
+    """Les lignes CNAM INTEC d'une liste servie (lues aussi par le point 7)."""
     return [l for l in o.executer("chercher_formations", S09).texte.splitlines() if "CNAM INTEC" in l]
 
 
+# B733 (29/11) : le témoin d'origine, les 8 licences CNAM INTEC, est désormais séparé par le catalogue en 4 paires (le
+# nom Parcoursup nomme le lycée partenaire : Valence, Marseille, Lyon, Metz). Les témoins sont des groupes restés
+# homonymes : la sélectivité seule diffère (Sorbonne, double licence Histoire / Information et communication), le lieu
+# seul diffère (la paire CNAM de Valence). Le cas « N autres ont la même ligne que celle-ci » n'a plus d'exemple : mesure
+# du 29/11 sur la base 9956b97769a3, les 12 groupes où la sélectivité ou le lieu diffèrent ont tous 2 fiches.
+def _lignes(o, ids: list[str]) -> list[str]:
+    return [l for l in o.executer("comparer", {"ids": ids}).texte.splitlines() if l.startswith("- [")]
+
+
 def _temoin_p3(o) -> bool:
-    lignes = _cnam(o)
-    return (len(lignes) >= 2 and not any("rien ici ne les distingue" in l for l in lignes)
-            and not any("seule la sélectivité" in l for l in lignes)
-            and all("elles diffèrent par la sélectivité dite et le lieu des cours" in l for l in lignes))
+    sorbonne, cnam = _lignes(o, ["psup:35152", "psup:35166"]), _lignes(o, ["psup:53104", "psup:53120"])
+    return (len(sorbonne) == 2 and len(cnam) == 2
+            and all("elles diffèrent par la sélectivité dite" in l and "rien ici ne les distingue" not in l
+                    and "seule la sélectivité" not in l for l in sorbonne)
+            and all("elles diffèrent par le lieu des cours" in l for l in cnam))
 
 
 @base_du_train
-def test_p3_groupe_cnam_sans_contradiction(o, sabote):
+def test_p3_selectivite_et_lieu_sans_contradiction(o, sabote):
     assert _temoin_p3(o)
-    l53104 = next(l for l in _cnam(o) if "[psup:53104]" in l)
-    assert "1 autre a la même ligne que celle-ci" in l53104 and "celle-ci : formation sélective" not in l53104
+    l35152, l35166 = _lignes(o, ["psup:35152", "psup:35166"])
+    assert "celle-ci : formation sélective" in l35152 and "celle-ci :" not in l35166
 
 
 @base_du_train
 def test_p3_vrais_homonymes_inchanges(o, sabote):
-    """Lannion (R1) : deux fiches que rien ne distingue gardent leur phrase."""
-    t = o.executer("comparer", {"ids": ["psup:43557", "psup:43558"]}).texte
+    """Deux fiches que rien ne distingue gardent leur phrase (Sciences Po, double licence Histoire ; Lannion, témoin
+    d'origine, est séparé par le catalogue depuis B733)."""
+    t = o.executer("comparer", {"ids": ["psup:32552", "psup:32553"]}).texte
     assert t.count("rien ici ne les distingue") == 2
 
 

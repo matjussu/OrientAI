@@ -90,7 +90,9 @@ CREATE TABLE formation (
     domaine_regle TEXT,
     region_academique TEXT,
     lien_officiel TEXT,
-    derniere_session TEXT NOT NULL
+    derniere_session TEXT NOT NULL,
+    etablissement_parcoursup TEXT,
+    intitule_parcoursup TEXT
 );
 CREATE TABLE lieu (
     id TEXT NOT NULL REFERENCES formation(id),

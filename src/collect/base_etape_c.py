@@ -49,7 +49,7 @@ from src.collect import (controles_eco, graphe_annees_ouvertes, graphe_debouches
 from src.collect import controles_v3b, ecoles_v3b
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect import jargon, session_catalogue
-from src.collect.session_catalogue import catalogue_demande, chemin_session, paysage_par_gta
+from src.collect.session_catalogue import catalogue_demande, chemin_session, noms_parcoursup_par_gta, paysage_par_gta
 from src.collect.sources_officielles import RACINE, SOURCES, charger_verrou, chemin_verifie
 from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
 from src.collect.mentions_decidees import MentionsDecidees
@@ -448,6 +448,19 @@ def lignes_jumelles_retirees(lignes: list[dict]) -> list[dict]:
         else:
             retirees.update(vides[1:])
     return [lg for i, lg in enumerate(lignes) if i not in retirees]
+
+
+def poser_noms_parcoursup(formations: list[dict], noms: dict[str, tuple[str, str]]) -> int:
+    """B733 : chaque fiche Parcoursup (`psup`, `psup_app`) reçoit le nom que le catalogue lui donne
+    (`noms_parcoursup_par_gta`) dans `etablissement_parcoursup` et `intitule_parcoursup` ; une fiche absente du catalogue,
+    un master ou une fiche d'université n'en a pas (vides). L'intitulé ne change pas : types, domaines, LAS et recherche
+    le lisent (décision de Jarvis du 29/11). Rend le nombre de fiches nommées."""
+    n = 0
+    for f in formations:
+        nom = noms.get(f["identifiant_source"]) if f["espace"] in ("psup", "psup_app") else None
+        f["etablissement_parcoursup"], f["intitule_parcoursup"] = nom or (None, None)
+        n += nom is not None
+    return n
 
 
 def charger_doubles(chemin: Path = DOUBLES) -> dict[str, dict]:
@@ -1755,6 +1768,8 @@ def main(argv: list[str] | None = None) -> int:
                             "sha256": sha256_fichier(MANIFESTE_PAGES),
                             "empreinte_cache": c.releve_pages.get("empreinte_cache")},
     }
+    # B733 : posés une fois sur toutes les fiches, quelle que soit l'étape qui les a ajoutées.
+    lignes.compte("noms_parcoursup_poses", poser_noms_parcoursup(lignes.formation, noms_parcoursup_par_gta()))
     meta = {"commande": "python -m src.collect.base_etape_c", "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
             "sabotage": sabotage, "entrees": entrees, "comptes_construction": dict(sorted(lignes.comptes.items())),
             "exclusions": c.inclusion.exclusions_postbac, "fil_maths": fil.meta(),

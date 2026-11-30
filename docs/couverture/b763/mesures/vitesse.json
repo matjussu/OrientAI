@@ -1,0 +1,2 @@
+{"avant": {"n": 200, "total_s": 29.07, "mediane_ms": 99.6, "p90_ms": 264.7, "max_ms": 1409.8}, "apres": {"n": 200, "total_s": 30.51, "mediane_ms": 105.8, "p90_ms": 279.6, "max_ms": 1100.0}, "ouverture_s": {"avant": 8.6, "apres": 12.9}}
+{"indexer_s": {"apres": [3.6, 3.22, 4.76], "nom_parcoursup_non_lu": [3.01, 3.03, 3.47]}, "note": "Outils._indexer seul, 3 passes alternées, même processus, 30/11 ~10h25"}

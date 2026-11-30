@@ -256,3 +256,19 @@ def test_delivre_par_v3_chaque_phrase_de_la_base_suit_le_gabarit(con):
     for i, _ in phrases:
         b = _ecole(con, i)
         assert b["delivre_par"] and b["titre"]["libelle"].lower().endswith(f"délivré par {b['delivre_par']['nom']}".lower()), i
+
+
+# ── B733 (29/11) : la référence suit la base que le code attend ───────────────────────────────────────────────────────
+def _suit_la_base(origine: dict, attendu: dict) -> bool:
+    return origine.get("base_sha_fichier") == attendu["base_sha256"][:12]
+
+
+def test_reference_et_vecteurs_tires_de_la_base_attendue_par_le_code():
+    """Mesure du 29/11 (lot B733) : la base neuve 9956b97769a3 servie avec une référence tirée de 6c6761484548 éteint la
+    fiche d'école sans erreur (`fiche_ecole._entree`) et fait SAUTER 40 tests de ce fichier ; rien ne comparait la
+    référence à `ATTENDU`, l'empreinte que le code exige de la base servie. Ce test ne dépend d'aucune base locale."""
+    from src.api import v2 as sv2
+    ref = json.loads(FE.REF.read_text(encoding="utf-8"))
+    assert _suit_la_base(ref["_origine"], sv2.ATTENDU) and _suit_la_base(VECTEURS["_origine"], sv2.ATTENDU)
+    # Le contrôle sait échouer : une référence tirée d'une autre base est refusée.
+    assert not _suit_la_base({**ref["_origine"], "base_sha_fichier": "6c6761484548"}, sv2.ATTENDU)
