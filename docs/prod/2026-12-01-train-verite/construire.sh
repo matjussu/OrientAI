@@ -54,7 +54,11 @@ prep)
   mkdir -p "$CODE" "$CODE_PROD" "$W/processed"
   git -C "$WT" archive "$SHA" src docs data/reference data/procedures results/concordance results/donnee_etape_c | tar -x -C "$CODE"
   git -C "$WT" archive "$SHA_PROD" src docs data/reference data/procedures results/concordance results/donnee_etape_c | tar -x -C "$CODE_PROD"
-  git -C "$WT" archive "$SHA_PROD" data/processed | tar -x -C "$W/processed" --strip-components=2
+  # data/processed : un lien par fichier suivi par git (inchangés entre la prod et le train : git diff vide le 30/11), plus
+  # formations.json ; liés en lecture, pas copiés (189 Mo de marge disque, relevé du 30/11 à 11,6 Go). Les étapes
+  # écrivent dans --sortie, jamais ici.
+  git -C "$WT" diff --quiet "$SHA_PROD" "$SHA" -- data/processed || { echo "ARRÊT : data/processed diffère" >&2; exit 2; }
+  git -C "$WT" ls-tree --name-only "$SHA_PROD" data/processed/ | while read -r f; do ln -s "$WT/$f" "$W/processed/"; done
   ln -s "$CLAIRIERE/moteur/data/processed/formations.json" "$W/processed/formations.json"     # lu, jamais écrit
   for d in "$CODE" "$CODE_PROD"; do ln -s "$RAW" "$d/data/raw"; ln -s "$W/processed" "$d/data/processed"; done
   echo "code $SHA ; prod $SHA_PROD" > "$OUT/code.txt" ;;
