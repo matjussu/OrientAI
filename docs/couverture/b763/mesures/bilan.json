@@ -1,0 +1,3738 @@
+{
+ "R0": {
+  "fiches_touchees": 0,
+  "mots_distincts": 0,
+  "programmes": {
+   "A/banal/filtre_ok": 6,
+   "A/banal/intrus": 0,
+   "A/banal/n": 38,
+   "A/banal/ok": 3,
+   "A/programme/filtre_ok": 6,
+   "A/programme/intrus": 0,
+   "A/programme/n": 345,
+   "A/programme/ok": 23,
+   "B/banal/intrus": 0,
+   "B/banal/n": 58,
+   "B/banal/ok": 14,
+   "B/programme/intrus": 0,
+   "B/programme/n": 378,
+   "B/programme/ok": 113,
+   "fixe/programme/filtre_ok": 0,
+   "fixe/programme/intrus": 0,
+   "fixe/programme/n": 3,
+   "fixe/programme/ok": 0
+  },
+  "fixes": {
+   "EDC International track": null,
+   "Global BBA": null,
+   "emlyon Global BBA": null
+  },
+  "temoin_n": 179,
+  "temoin_bouge_top5": 0,
+  "temoin_bouge_top10": 0,
+  "temoin_detail": [],
+  "intrus_exemples": []
+ },
+ "R1": {
+  "fiches_touchees": 24106,
+  "mots_distincts": 1222,
+  "programmes": {
+   "A/banal/filtre_ok": 6,
+   "A/banal/intrus": 3,
+   "A/banal/n": 38,
+   "A/banal/ok": 3,
+   "A/programme/filtre_ok": 6,
+   "A/programme/intrus": 405,
+   "A/programme/n": 345,
+   "A/programme/ok": 289,
+   "B/banal/intrus": 36,
+   "B/banal/n": 58,
+   "B/banal/ok": 41,
+   "B/programme/intrus": 563,
+   "B/programme/n": 378,
+   "B/programme/ok": 372,
+   "fixe/programme/filtre_ok": 0,
+   "fixe/programme/intrus": 7,
+   "fixe/programme/n": 3,
+   "fixe/programme/ok": 3
+  },
+  "fixes": {
+   "EDC International track": 1,
+   "Global BBA": 8,
+   "emlyon Global BBA": 1
+  },
+  "temoin_n": 179,
+  "temoin_bouge_top5": 8,
+  "temoin_bouge_top10": 9,
+  "temoin_detail": [
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "Bachelor ESSEC"
+     },
+     "source": "banc:2026-11-16_superieur_avant:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "EFREI Bordeaux bachelor cybersécurité"
+     },
+     "source": "banc:2026-11-17_train1:V-INF-10"
+    },
+    "avant": [
+     "psup:36041",
+     "psup:36034",
+     "psup:36038",
+     "psup:36040",
+     "psup:13843"
+    ],
+    "apres": [
+     "psup:36041",
+     "psup:36034",
+     "psup:36038",
+     "psup:36040",
+     "psup:30824"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "bachelor ESSEC"
+     },
+     "source": "banc:2026-11-17_train1:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC"
+     },
+     "source": "banc:2026-11-17_train1_rejeu:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "commune": "Rennes",
+      "texte": "Mathématiques parcours DEFI"
+     },
+     "source": "banc:2026-11-17_train1_rejeu:V-MAT-02"
+    },
+    "avant": [
+     "psup:19164",
+     "psup:19166",
+     "psup:27361",
+     "psup:39288",
+     "mm:1302893NJSZC"
+    ],
+    "apres": [
+     "psup:19164",
+     "psup:19166",
+     "psup:27361",
+     "psup:39288",
+     "psup:29189"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC Bachelor"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "Global BBA ESSEC Cergy"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "univ:e503246ef39",
+     "univ:ec482b62dcc",
+     "univ:ed51e2fcf34"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC BBA bachelor"
+     },
+     "source": "banc:2026-11-19_v3b_apres:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39079",
+     "psup:39080",
+     "psup:39081"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:26125",
+     "psup:26126",
+     "psup:26131"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "CS SNO"
+     },
+     "source": "test:tests/test_couverture_b26_b30.py::test_m4_un_texte_qui_ne_nomme_pas_un_cs_n_est_pas_touche"
+    },
+    "avant": [],
+    "apres": [
+     "psup_app:48633",
+     "psup_app:48634",
+     "psup_app:49645"
+    ]
+   }
+  ],
+  "intrus_exemples": [
+   {
+    "requete": "rentrée en septembre",
+    "forme": "A",
+    "intrus": [
+     "psup:23015",
+     "psup:23016",
+     "psup:23018"
+    ]
+   },
+   {
+    "requete": "A distance depuis le site de l'université des Antilles",
+    "forme": "A",
+    "intrus": [
+     "psup:39284"
+    ]
+   },
+   {
+    "requete": "Antenne de Châtenay-Malabry",
+    "forme": "A",
+    "intrus": [
+     "psup:21356",
+     "psup:27143",
+     "psup:52850"
+    ]
+   },
+   {
+    "requete": "Bachelor Cybersécurité et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:39599"
+    ]
+   },
+   {
+    "requete": "Bachelor Développement IA",
+    "forme": "A",
+    "intrus": [
+     "psup:36409"
+    ]
+   },
+   {
+    "requete": "Bachelor Informatique et Cybersécurité pour la santé",
+    "forme": "A",
+    "intrus": [
+     "psup:26467",
+     "psup:47595"
+    ]
+   },
+   {
+    "requete": "Bachelor Informatique et Projets Numériques",
+    "forme": "A",
+    "intrus": [
+     "psup:47193"
+    ]
+   },
+   {
+    "requete": "Bachelor Mutations technologiques et industrielles",
+    "forme": "A",
+    "intrus": [
+     "psup:42996",
+     "psup:42997"
+    ]
+   },
+   {
+    "requete": "Bachelor smart Tech et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:48277"
+    ]
+   },
+   {
+    "requete": "CFA AFRA BTP",
+    "forme": "A",
+    "intrus": [
+     "psup_app:16340",
+     "psup_app:16342",
+     "psup_app:16383",
+     "psup_app:17012",
+     "psup_app:17024"
+    ]
+   },
+   {
+    "requete": "CFA Gustave Eiffel",
+    "forme": "A",
+    "intrus": [
+     "psup_app:17349",
+     "psup_app:17497",
+     "psup_app:28960"
+    ]
+   },
+   {
+    "requete": "CFA INTERFORA IFAIP",
+    "forme": "A",
+    "intrus": [
+     "psup_app:17101",
+     "psup_app:19648"
+    ]
+   },
+   {
+    "requete": "CFA Métiers des énergies",
+    "forme": "A",
+    "intrus": [
+     "psup_app:22790"
+    ]
+   },
+   {
+    "requete": "CFA Schneider Electric",
+    "forme": "A",
+    "intrus": [
+     "psup_app:32642",
+     "psup_app:43724"
+    ]
+   },
+   {
+    "requete": "CFA académique de Paris",
+    "forme": "A",
+    "intrus": [
+     "psup:13050",
+     "psup:9120",
+     "psup_app:22065"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Africa Minor.",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Mineure Afrique",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, North America Minor",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Cergy (95) / ISAE-Supméca (93)",
+    "forme": "A",
+    "intrus": [
+     "psup:33148"
+    ]
+   },
+   {
+    "requete": "Chimie et Biotechnologies",
+    "forme": "A",
+    "intrus": [
+     "psup:31244"
+    ]
+   },
+   {
+    "requete": "Classic Track",
+    "forme": "A",
+    "intrus": [
+     "psup:39080"
+    ]
+   },
+   {
+    "requete": "Concours ART",
+    "forme": "A",
+    "intrus": [
+     "psup:25236"
+    ]
+   },
+   {
+    "requete": "Concours DESIGN",
+    "forme": "A",
+    "intrus": [
+     "psup:19253",
+     "psup:19254",
+     "psup:25232"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Data et IA",
+    "forme": "A",
+    "intrus": [
+     "psup:50783",
+     "psup:50784"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Section internationale",
+    "forme": "A",
+    "intrus": [
+     "psup:172",
+     "psup:173",
+     "psup:22903"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Systèmes Numériques et Sécurité",
+    "forme": "A",
+    "intrus": [
+     "psup:22903",
+     "psup:22904"
+    ]
+   },
+   {
+    "requete": "Droit – Histoire de l’Art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35333"
+    ]
+   },
+   {
+    "requete": "Etudes germaniques / Mineure Anglais (non débutants)",
+    "forme": "A",
+    "intrus": [
+     "psup:47914",
+     "psup:47611",
+     "psup:47612"
+    ]
+   },
+   {
+    "requete": "European track",
+    "forme": "A",
+    "intrus": [
+     "psup:26105"
+    ]
+   },
+   {
+    "requete": "GRETA Savoie",
+    "forme": "A",
+    "intrus": [
+     "psup_app:15661",
+     "psup_app:22083",
+     "psup_app:25497",
+     "psup_app:28403"
+    ]
+   },
+   {
+    "requete": "GRETA-CFA GPI2D",
+    "forme": "A",
+    "intrus": [
+     "psup_app:32607",
+     "psup_app:32642",
+     "psup_app:48562"
+    ]
+   },
+   {
+    "requete": "Global BBA",
+    "forme": "A",
+    "intrus": [
+     "psup:26131"
+    ]
+   },
+   {
+    "requete": "Global Business Track (100% English)",
+    "forme": "A",
+    "intrus": [
+     "psup:26156",
+     "psup:26157"
+    ]
+   },
+   {
+    "requete": "Généraliste MPSI/PSI, associée au lycée La Cordeille",
+    "forme": "A",
+    "intrus": [
+     "psup:29272",
+     "psup:16964",
+     "psup:25860",
+     "psup:39321"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Arts du spectacle",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35330"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Droit",
+    "forme": "A",
+    "intrus": [
+     "psup:35346"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres classiques",
+    "forme": "A",
+    "intrus": [
+     "psup:35247",
+     "psup:35335",
+     "psup:35431"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres modernes et appliquées",
+    "forme": "A",
+    "intrus": [
+     "psup:35431",
+     "psup:35247",
+     "psup:35336"
+    ]
+   },
+   {
+    "requete": "Histoire – Histoire de l’art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35333",
+     "psup:35334"
+    ]
+   },
+   {
+    "requete": "Informatique et Technologies Numériques",
+    "forme": "A",
+    "intrus": [
+     "psup:42808"
+    ]
+   }
+  ]
+ },
+ "R1L": {
+  "fiches_touchees": 3737,
+  "mots_distincts": 1084,
+  "programmes": {
+   "A/banal/filtre_ok": 6,
+   "A/banal/intrus": 3,
+   "A/banal/n": 38,
+   "A/banal/ok": 3,
+   "A/programme/filtre_ok": 6,
+   "A/programme/intrus": 391,
+   "A/programme/n": 345,
+   "A/programme/ok": 282,
+   "B/banal/intrus": 36,
+   "B/banal/n": 58,
+   "B/banal/ok": 41,
+   "B/programme/intrus": 545,
+   "B/programme/n": 378,
+   "B/programme/ok": 372,
+   "fixe/programme/filtre_ok": 0,
+   "fixe/programme/intrus": 7,
+   "fixe/programme/n": 3,
+   "fixe/programme/ok": 3
+  },
+  "fixes": {
+   "EDC International track": 1,
+   "Global BBA": 8,
+   "emlyon Global BBA": 1
+  },
+  "temoin_n": 179,
+  "temoin_bouge_top5": 8,
+  "temoin_bouge_top10": 9,
+  "temoin_detail": [
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "Bachelor ESSEC"
+     },
+     "source": "banc:2026-11-16_superieur_avant:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "EFREI Bordeaux bachelor cybersécurité"
+     },
+     "source": "banc:2026-11-17_train1:V-INF-10"
+    },
+    "avant": [
+     "psup:36041",
+     "psup:36034",
+     "psup:36038",
+     "psup:36040",
+     "psup:13843"
+    ],
+    "apres": [
+     "psup:36041",
+     "psup:36034",
+     "psup:36038",
+     "psup:36040",
+     "psup:30824"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "bachelor ESSEC"
+     },
+     "source": "banc:2026-11-17_train1:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC"
+     },
+     "source": "banc:2026-11-17_train1_rejeu:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "commune": "Rennes",
+      "texte": "Mathématiques parcours DEFI"
+     },
+     "source": "banc:2026-11-17_train1_rejeu:V-MAT-02"
+    },
+    "avant": [
+     "psup:19164",
+     "psup:19166",
+     "psup:27361",
+     "psup:39288",
+     "mm:1302893NJSZC"
+    ],
+    "apres": [
+     "psup:19164",
+     "psup:19166",
+     "psup:27361",
+     "psup:39288",
+     "psup:29189"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC Bachelor"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "Global BBA ESSEC Cergy"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "univ:e503246ef39",
+     "univ:ec482b62dcc",
+     "univ:ed51e2fcf34"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC BBA bachelor"
+     },
+     "source": "banc:2026-11-19_v3b_apres:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39079",
+     "psup:39080",
+     "psup:39081"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:26125",
+     "psup:26126",
+     "psup:26131"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "CS SNO"
+     },
+     "source": "test:tests/test_couverture_b26_b30.py::test_m4_un_texte_qui_ne_nomme_pas_un_cs_n_est_pas_touche"
+    },
+    "avant": [],
+    "apres": [
+     "psup_app:48633",
+     "psup_app:48634",
+     "psup_app:49645"
+    ]
+   }
+  ],
+  "intrus_exemples": [
+   {
+    "requete": "rentrée en septembre",
+    "forme": "A",
+    "intrus": [
+     "psup:23015",
+     "psup:23016",
+     "psup:23018"
+    ]
+   },
+   {
+    "requete": "A distance depuis le site de l'université des Antilles",
+    "forme": "A",
+    "intrus": [
+     "psup:39284"
+    ]
+   },
+   {
+    "requete": "Antenne de Châtenay-Malabry",
+    "forme": "A",
+    "intrus": [
+     "psup:21356",
+     "psup:27143",
+     "psup:52850"
+    ]
+   },
+   {
+    "requete": "Bachelor Cybersécurité et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:39599"
+    ]
+   },
+   {
+    "requete": "Bachelor Développement IA",
+    "forme": "A",
+    "intrus": [
+     "psup:36409"
+    ]
+   },
+   {
+    "requete": "Bachelor Informatique et Cybersécurité pour la santé",
+    "forme": "A",
+    "intrus": [
+     "psup:26467",
+     "psup:47595"
+    ]
+   },
+   {
+    "requete": "Bachelor Informatique et Projets Numériques",
+    "forme": "A",
+    "intrus": [
+     "psup:47193"
+    ]
+   },
+   {
+    "requete": "Bachelor Mutations technologiques et industrielles",
+    "forme": "A",
+    "intrus": [
+     "psup:42996",
+     "psup:42997"
+    ]
+   },
+   {
+    "requete": "Bachelor smart Tech et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:48277"
+    ]
+   },
+   {
+    "requete": "CFA AFRA BTP",
+    "forme": "A",
+    "intrus": [
+     "psup_app:16340",
+     "psup_app:16342",
+     "psup_app:16383",
+     "psup_app:17012",
+     "psup_app:17024"
+    ]
+   },
+   {
+    "requete": "CFA Gustave Eiffel",
+    "forme": "A",
+    "intrus": [
+     "psup_app:17349",
+     "psup_app:17497",
+     "psup_app:28960"
+    ]
+   },
+   {
+    "requete": "CFA INTERFORA IFAIP",
+    "forme": "A",
+    "intrus": [
+     "psup_app:17101",
+     "psup_app:19648"
+    ]
+   },
+   {
+    "requete": "CFA Métiers des énergies",
+    "forme": "A",
+    "intrus": [
+     "psup_app:22790"
+    ]
+   },
+   {
+    "requete": "CFA Schneider Electric",
+    "forme": "A",
+    "intrus": [
+     "psup_app:32642",
+     "psup_app:43724"
+    ]
+   },
+   {
+    "requete": "CFA académique de Paris",
+    "forme": "A",
+    "intrus": [
+     "psup:13050",
+     "psup:9120",
+     "psup_app:22065"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Africa Minor.",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Mineure Afrique",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, North America Minor",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Cergy (95) / ISAE-Supméca (93)",
+    "forme": "A",
+    "intrus": [
+     "psup:33148"
+    ]
+   },
+   {
+    "requete": "Chimie et Biotechnologies",
+    "forme": "A",
+    "intrus": [
+     "psup:31244"
+    ]
+   },
+   {
+    "requete": "Classic Track",
+    "forme": "A",
+    "intrus": [
+     "psup:39080"
+    ]
+   },
+   {
+    "requete": "Concours ART",
+    "forme": "A",
+    "intrus": [
+     "psup:25236"
+    ]
+   },
+   {
+    "requete": "Concours DESIGN",
+    "forme": "A",
+    "intrus": [
+     "psup:19253",
+     "psup:19254",
+     "psup:25232"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Data et IA",
+    "forme": "A",
+    "intrus": [
+     "psup:50783",
+     "psup:50784"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Section internationale",
+    "forme": "A",
+    "intrus": [
+     "psup:172",
+     "psup:173",
+     "psup:22903"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Systèmes Numériques et Sécurité",
+    "forme": "A",
+    "intrus": [
+     "psup:22903",
+     "psup:22904"
+    ]
+   },
+   {
+    "requete": "Droit – Histoire de l’Art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35333"
+    ]
+   },
+   {
+    "requete": "Etudes germaniques / Mineure Anglais (non débutants)",
+    "forme": "A",
+    "intrus": [
+     "psup:47914",
+     "psup:47611",
+     "psup:47612"
+    ]
+   },
+   {
+    "requete": "European track",
+    "forme": "A",
+    "intrus": [
+     "psup:26105"
+    ]
+   },
+   {
+    "requete": "GRETA Savoie",
+    "forme": "A",
+    "intrus": [
+     "psup_app:15661",
+     "psup_app:22083",
+     "psup_app:25497",
+     "psup_app:28403"
+    ]
+   },
+   {
+    "requete": "GRETA-CFA GPI2D",
+    "forme": "A",
+    "intrus": [
+     "psup_app:32607",
+     "psup_app:32642",
+     "psup_app:48562"
+    ]
+   },
+   {
+    "requete": "Global BBA",
+    "forme": "A",
+    "intrus": [
+     "psup:26131"
+    ]
+   },
+   {
+    "requete": "Global Business Track (100% English)",
+    "forme": "A",
+    "intrus": [
+     "psup:26156",
+     "psup:26157"
+    ]
+   },
+   {
+    "requete": "Généraliste MPSI/PSI, associée au lycée La Cordeille",
+    "forme": "A",
+    "intrus": [
+     "psup:29272",
+     "psup:16964",
+     "psup:25860",
+     "psup:39321"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Arts du spectacle",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35330"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Droit",
+    "forme": "A",
+    "intrus": [
+     "psup:35346"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres classiques",
+    "forme": "A",
+    "intrus": [
+     "psup:35247",
+     "psup:35335",
+     "psup:35431"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres modernes et appliquées",
+    "forme": "A",
+    "intrus": [
+     "psup:35431",
+     "psup:35247",
+     "psup:35336"
+    ]
+   },
+   {
+    "requete": "Histoire – Histoire de l’art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35333",
+     "psup:35334"
+    ]
+   },
+   {
+    "requete": "Informatique et Technologies Numériques",
+    "forme": "A",
+    "intrus": [
+     "psup:42808"
+    ]
+   }
+  ]
+ },
+ "R1L-f50+filtre": {
+  "fiches_touchees": 2417,
+  "mots_distincts": 1045,
+  "programmes": {
+   "A/banal/filtre_ok": 13,
+   "A/banal/intrus": 0,
+   "A/banal/n": 38,
+   "A/banal/ok": 3,
+   "A/programme/filtre_ok": 134,
+   "A/programme/intrus": 268,
+   "A/programme/n": 345,
+   "A/programme/ok": 223,
+   "B/banal/intrus": 12,
+   "B/banal/n": 58,
+   "B/banal/ok": 32,
+   "B/programme/intrus": 393,
+   "B/programme/n": 378,
+   "B/programme/ok": 329,
+   "fixe/programme/filtre_ok": 3,
+   "fixe/programme/intrus": 7,
+   "fixe/programme/n": 3,
+   "fixe/programme/ok": 3
+  },
+  "fixes": {
+   "EDC International track": 1,
+   "Global BBA": 8,
+   "emlyon Global BBA": 1
+  },
+  "temoin_n": 179,
+  "temoin_bouge_top5": 9,
+  "temoin_bouge_top10": 11,
+  "temoin_detail": [
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "Bachelor ESSEC"
+     },
+     "source": "banc:2026-11-16_superieur_avant:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "chercher_formations",
+     "args": {
+      "intitule_contient": "ESSEC",
+      "limite": 20
+     },
+     "source": "banc:2026-11-16_superieur_avant:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:40511",
+     "univ:e503246ef39",
+     "univ:ec482b62dcc"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:40511",
+     "univ:e503246ef39"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "EFREI Bordeaux bachelor cybersécurité"
+     },
+     "source": "banc:2026-11-17_train1:V-INF-10"
+    },
+    "avant": [
+     "psup:36041",
+     "psup:36034",
+     "psup:36038",
+     "psup:36040",
+     "psup:13843"
+    ],
+    "apres": [
+     "psup:36041",
+     "psup:36034",
+     "psup:36038",
+     "psup:36040",
+     "psup:30824"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "bachelor ESSEC"
+     },
+     "source": "banc:2026-11-17_train1:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC"
+     },
+     "source": "banc:2026-11-17_train1_rejeu:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC Bachelor"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "Global BBA ESSEC Cergy"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "univ:e503246ef39",
+     "univ:ec482b62dcc",
+     "univ:ed51e2fcf34"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "chercher_formations",
+     "args": {
+      "intitule_contient": "CESEM"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q05"
+    },
+    "avant": [],
+    "apres": [
+     "psup:47219"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC BBA bachelor"
+     },
+     "source": "banc:2026-11-19_v3b_apres:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39079",
+     "psup:39080",
+     "psup:39081"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:26125",
+     "psup:26126",
+     "psup:26131"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "CS SNO"
+     },
+     "source": "test:tests/test_couverture_b26_b30.py::test_m4_un_texte_qui_ne_nomme_pas_un_cs_n_est_pas_touche"
+    },
+    "avant": [],
+    "apres": [
+     "psup_app:48633",
+     "psup_app:48634",
+     "psup_app:49645"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "chercher_formations",
+     "args": {
+      "intitule_contient": "licence professionnelle",
+      "session": "2025",
+      "limite": 20
+     },
+     "source": "test:tests/test_couverture_menage.py::test_c1_comptes_justes[args2-6]"
+    },
+    "avant": [
+     "psup:36278",
+     "psup:39961",
+     "psup:43129",
+     "psup:43168",
+     "psup:49420"
+    ],
+    "apres": [
+     "psup:36278",
+     "psup:39961",
+     "psup:43129",
+     "psup:43168",
+     "psup:49420"
+    ]
+   }
+  ],
+  "intrus_exemples": [
+   {
+    "requete": "A distance depuis le site de l'université des Antilles",
+    "forme": "A",
+    "intrus": [
+     "psup:39284"
+    ]
+   },
+   {
+    "requete": "Antenne de Châtenay-Malabry",
+    "forme": "A",
+    "intrus": [
+     "psup:21356",
+     "psup:27143",
+     "psup:52850"
+    ]
+   },
+   {
+    "requete": "Bachelor Cybersécurité et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:39599"
+    ]
+   },
+   {
+    "requete": "Bachelor Développement IA",
+    "forme": "A",
+    "intrus": [
+     "psup:36409"
+    ]
+   },
+   {
+    "requete": "Bachelor Informatique et Projets Numériques",
+    "forme": "A",
+    "intrus": [
+     "psup:47193"
+    ]
+   },
+   {
+    "requete": "Bachelor Mutations technologiques et industrielles",
+    "forme": "A",
+    "intrus": [
+     "psup:42996",
+     "psup:42997"
+    ]
+   },
+   {
+    "requete": "Bachelor smart Tech et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:48277"
+    ]
+   },
+   {
+    "requete": "CFA INTERFORA IFAIP",
+    "forme": "A",
+    "intrus": [
+     "psup_app:17101"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Africa Minor.",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Mineure Afrique",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, North America Minor",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Cergy (95) / ISAE-Supméca (93)",
+    "forme": "A",
+    "intrus": [
+     "psup:33148"
+    ]
+   },
+   {
+    "requete": "Chimie et Biotechnologies",
+    "forme": "A",
+    "intrus": [
+     "psup:31244"
+    ]
+   },
+   {
+    "requete": "Classic Track",
+    "forme": "A",
+    "intrus": [
+     "psup:39080"
+    ]
+   },
+   {
+    "requete": "Concours ART",
+    "forme": "A",
+    "intrus": [
+     "psup:25236"
+    ]
+   },
+   {
+    "requete": "Concours DESIGN",
+    "forme": "A",
+    "intrus": [
+     "psup:19253",
+     "psup:19254",
+     "psup:25232"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Data et IA",
+    "forme": "A",
+    "intrus": [
+     "psup:50783",
+     "psup:50784"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Systèmes Numériques et Sécurité",
+    "forme": "A",
+    "intrus": [
+     "psup:22903",
+     "psup:22904"
+    ]
+   },
+   {
+    "requete": "Droit – Histoire de l’Art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35333"
+    ]
+   },
+   {
+    "requete": "Etudes germaniques / Mineure Anglais (non débutants)",
+    "forme": "A",
+    "intrus": [
+     "psup:47914"
+    ]
+   },
+   {
+    "requete": "European track",
+    "forme": "A",
+    "intrus": [
+     "psup:26105"
+    ]
+   },
+   {
+    "requete": "Global BBA",
+    "forme": "A",
+    "intrus": [
+     "psup:26131"
+    ]
+   },
+   {
+    "requete": "Global Business Track (100% English)",
+    "forme": "A",
+    "intrus": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455"
+    ]
+   },
+   {
+    "requete": "Généraliste MPSI/PSI, associée au lycée La Cordeille",
+    "forme": "A",
+    "intrus": [
+     "psup:29272",
+     "psup:39321",
+     "psup:50615",
+     "psup:78"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Arts du spectacle",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35330"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Droit",
+    "forme": "A",
+    "intrus": [
+     "psup:35346"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres classiques",
+    "forme": "A",
+    "intrus": [
+     "psup:35247",
+     "psup:35335",
+     "psup:35431"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres modernes et appliquées",
+    "forme": "A",
+    "intrus": [
+     "psup:35431",
+     "psup:35247",
+     "psup:35336"
+    ]
+   },
+   {
+    "requete": "Histoire – Histoire de l’art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35333",
+     "psup:35334"
+    ]
+   },
+   {
+    "requete": "Ingénieur Généraliste / ECAM LaSalle / cycle préparatoire",
+    "forme": "A",
+    "intrus": [
+     "psup:29298",
+     "psup:30810",
+     "psup:35417"
+    ]
+   },
+   {
+    "requete": "Ingénieur en Biotechnologies et Chimie",
+    "forme": "A",
+    "intrus": [
+     "psup:50776",
+     "psup:50852",
+     "psup:86"
+    ]
+   },
+   {
+    "requete": "Ingénieur en Génie Civil",
+    "forme": "A",
+    "intrus": [
+     "psup:31243",
+     "psup:39000"
+    ]
+   },
+   {
+    "requete": "Ingénieur en Mathématiques et Informatique option Physiques",
+    "forme": "A",
+    "intrus": [
+     "psup:31237"
+    ]
+   },
+   {
+    "requete": "Ingénieur généraliste HEI avec prépa intégrée en anglais",
+    "forme": "A",
+    "intrus": [
+     "psup:50770"
+    ]
+   },
+   {
+    "requete": "Ingénieur généraliste HEI en prépa associée par projets (Adimaker), au lycée Saint Joseph",
+    "forme": "A",
+    "intrus": [
+     "psup:50773",
+     "psup:50840"
+    ]
+   },
+   {
+    "requete": "Ingénieur généraliste HEI en prépa intégrée par projets (Adimaker)",
+    "forme": "A",
+    "intrus": [
+     "psup:47205"
+    ]
+   },
+   {
+    "requete": "Ingénieur numérique ISEN en Prépa associée au Lycée Ozanam",
+    "forme": "A",
+    "intrus": [
+     "psup:24653",
+     "psup:24656"
+    ]
+   },
+   {
+    "requete": "Ingénieur numérique ISEN en prépa associée par projets (Adimaker), au lycée Saint Joseph",
+    "forme": "A",
+    "intrus": [
+     "psup:50769",
+     "psup:50791"
+    ]
+   },
+   {
+    "requete": "International Bachelor in Management (English Track)",
+    "forme": "A",
+    "intrus": [
+     "psup:35526",
+     "psup:39079"
+    ]
+   },
+   {
+    "requete": "LEA Anglais Arabe – Administration économique et sociale",
+    "forme": "A",
+    "intrus": [
+     "psup:35353",
+     "psup:35351",
+     "psup:35352",
+     "psup:35354"
+    ]
+   }
+  ]
+ },
+ "R1L3": {
+  "fiches_touchees": 3662,
+  "mots_distincts": 1036,
+  "programmes": {
+   "A/banal/filtre_ok": 6,
+   "A/banal/intrus": 3,
+   "A/banal/n": 38,
+   "A/banal/ok": 3,
+   "A/programme/filtre_ok": 6,
+   "A/programme/intrus": 390,
+   "A/programme/n": 345,
+   "A/programme/ok": 278,
+   "B/banal/intrus": 35,
+   "B/banal/n": 58,
+   "B/banal/ok": 41,
+   "B/programme/intrus": 543,
+   "B/programme/n": 378,
+   "B/programme/ok": 371,
+   "fixe/programme/filtre_ok": 0,
+   "fixe/programme/intrus": 7,
+   "fixe/programme/n": 3,
+   "fixe/programme/ok": 3
+  },
+  "fixes": {
+   "EDC International track": 1,
+   "Global BBA": 8,
+   "emlyon Global BBA": 1
+  },
+  "temoin_n": 179,
+  "temoin_bouge_top5": 7,
+  "temoin_bouge_top10": 8,
+  "temoin_detail": [
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "Bachelor ESSEC"
+     },
+     "source": "banc:2026-11-16_superieur_avant:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "EFREI Bordeaux bachelor cybersécurité"
+     },
+     "source": "banc:2026-11-17_train1:V-INF-10"
+    },
+    "avant": [
+     "psup:36041",
+     "psup:36034",
+     "psup:36038",
+     "psup:36040",
+     "psup:13843"
+    ],
+    "apres": [
+     "psup:36041",
+     "psup:36034",
+     "psup:36038",
+     "psup:36040",
+     "psup:30824"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "bachelor ESSEC"
+     },
+     "source": "banc:2026-11-17_train1:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC"
+     },
+     "source": "banc:2026-11-17_train1_rejeu:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "commune": "Rennes",
+      "texte": "Mathématiques parcours DEFI"
+     },
+     "source": "banc:2026-11-17_train1_rejeu:V-MAT-02"
+    },
+    "avant": [
+     "psup:19164",
+     "psup:19166",
+     "psup:27361",
+     "psup:39288",
+     "mm:1302893NJSZC"
+    ],
+    "apres": [
+     "psup:19164",
+     "psup:19166",
+     "psup:27361",
+     "psup:39288",
+     "psup:29189"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC Bachelor"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "Global BBA ESSEC Cergy"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "univ:e503246ef39",
+     "univ:ec482b62dcc",
+     "univ:ed51e2fcf34"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC BBA bachelor"
+     },
+     "source": "banc:2026-11-19_v3b_apres:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39079",
+     "psup:39080",
+     "psup:39081"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:26125",
+     "psup:26126",
+     "psup:26131"
+    ]
+   }
+  ],
+  "intrus_exemples": [
+   {
+    "requete": "rentrée en septembre",
+    "forme": "A",
+    "intrus": [
+     "psup:23015",
+     "psup:23016",
+     "psup:23018"
+    ]
+   },
+   {
+    "requete": "A distance depuis le site de l'université des Antilles",
+    "forme": "A",
+    "intrus": [
+     "psup:39284"
+    ]
+   },
+   {
+    "requete": "Antenne de Châtenay-Malabry",
+    "forme": "A",
+    "intrus": [
+     "psup:21356",
+     "psup:27143",
+     "psup:52850"
+    ]
+   },
+   {
+    "requete": "Bachelor Cybersécurité et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:39599"
+    ]
+   },
+   {
+    "requete": "Bachelor Informatique et Cybersécurité pour la santé",
+    "forme": "A",
+    "intrus": [
+     "psup:26467",
+     "psup:47595"
+    ]
+   },
+   {
+    "requete": "Bachelor Informatique et Projets Numériques",
+    "forme": "A",
+    "intrus": [
+     "psup:47193"
+    ]
+   },
+   {
+    "requete": "Bachelor Mutations technologiques et industrielles",
+    "forme": "A",
+    "intrus": [
+     "psup:42996",
+     "psup:42997"
+    ]
+   },
+   {
+    "requete": "Bachelor smart Tech et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:48277"
+    ]
+   },
+   {
+    "requete": "CFA AFRA BTP",
+    "forme": "A",
+    "intrus": [
+     "psup_app:16340",
+     "psup_app:16342",
+     "psup_app:16383",
+     "psup_app:17012",
+     "psup_app:17024"
+    ]
+   },
+   {
+    "requete": "CFA Gustave Eiffel",
+    "forme": "A",
+    "intrus": [
+     "psup_app:17349",
+     "psup_app:17497",
+     "psup_app:28960"
+    ]
+   },
+   {
+    "requete": "CFA INTERFORA IFAIP",
+    "forme": "A",
+    "intrus": [
+     "psup_app:17101",
+     "psup_app:19648"
+    ]
+   },
+   {
+    "requete": "CFA Métiers des énergies",
+    "forme": "A",
+    "intrus": [
+     "psup_app:22790"
+    ]
+   },
+   {
+    "requete": "CFA Schneider Electric",
+    "forme": "A",
+    "intrus": [
+     "psup_app:32642",
+     "psup_app:43724"
+    ]
+   },
+   {
+    "requete": "CFA académique de Paris",
+    "forme": "A",
+    "intrus": [
+     "psup:13050",
+     "psup:9120",
+     "psup_app:22065"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Africa Minor.",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Mineure Afrique",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, North America Minor",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Cergy (95) / ISAE-Supméca (93)",
+    "forme": "A",
+    "intrus": [
+     "psup:33148"
+    ]
+   },
+   {
+    "requete": "Chimie et Biotechnologies",
+    "forme": "A",
+    "intrus": [
+     "psup:31244"
+    ]
+   },
+   {
+    "requete": "Classic Track",
+    "forme": "A",
+    "intrus": [
+     "psup:39080"
+    ]
+   },
+   {
+    "requete": "Concours ART",
+    "forme": "A",
+    "intrus": [
+     "psup:25236"
+    ]
+   },
+   {
+    "requete": "Concours DESIGN",
+    "forme": "A",
+    "intrus": [
+     "psup:19253",
+     "psup:19254",
+     "psup:25232"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Data et IA",
+    "forme": "A",
+    "intrus": [
+     "psup:50783",
+     "psup:50784"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Section internationale",
+    "forme": "A",
+    "intrus": [
+     "psup:172",
+     "psup:173",
+     "psup:22903"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Systèmes Numériques et Sécurité",
+    "forme": "A",
+    "intrus": [
+     "psup:22903",
+     "psup:22904"
+    ]
+   },
+   {
+    "requete": "Droit – Histoire de l’Art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35333"
+    ]
+   },
+   {
+    "requete": "Etudes germaniques / Mineure Anglais (non débutants)",
+    "forme": "A",
+    "intrus": [
+     "psup:47914",
+     "psup:47611",
+     "psup:47612"
+    ]
+   },
+   {
+    "requete": "European track",
+    "forme": "A",
+    "intrus": [
+     "psup:26105"
+    ]
+   },
+   {
+    "requete": "GRETA Savoie",
+    "forme": "A",
+    "intrus": [
+     "psup_app:15661",
+     "psup_app:22083",
+     "psup_app:25497",
+     "psup_app:28403"
+    ]
+   },
+   {
+    "requete": "GRETA-CFA GPI2D",
+    "forme": "A",
+    "intrus": [
+     "psup_app:32607",
+     "psup_app:32642",
+     "psup_app:48562"
+    ]
+   },
+   {
+    "requete": "Global BBA",
+    "forme": "A",
+    "intrus": [
+     "psup:26131"
+    ]
+   },
+   {
+    "requete": "Global Business Track (100% English)",
+    "forme": "A",
+    "intrus": [
+     "psup:26156",
+     "psup:26157"
+    ]
+   },
+   {
+    "requete": "Généraliste MPSI/PSI, associée au lycée La Cordeille",
+    "forme": "A",
+    "intrus": [
+     "psup:29272",
+     "psup:16964",
+     "psup:25860",
+     "psup:39321"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Arts du spectacle",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35330"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Droit",
+    "forme": "A",
+    "intrus": [
+     "psup:35346"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres classiques",
+    "forme": "A",
+    "intrus": [
+     "psup:35247",
+     "psup:35335",
+     "psup:35431"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres modernes et appliquées",
+    "forme": "A",
+    "intrus": [
+     "psup:35431",
+     "psup:35247",
+     "psup:35336"
+    ]
+   },
+   {
+    "requete": "Histoire – Histoire de l’art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35333",
+     "psup:35334"
+    ]
+   },
+   {
+    "requete": "Informatique et Technologies Numériques",
+    "forme": "A",
+    "intrus": [
+     "psup:42808"
+    ]
+   },
+   {
+    "requete": "Informatique – Information et communication",
+    "forme": "A",
+    "intrus": [
+     "psup:35324"
+    ]
+   }
+  ]
+ },
+ "R1L3-f200": {
+  "fiches_touchees": 3331,
+  "mots_distincts": 1032,
+  "programmes": {
+   "A/banal/filtre_ok": 6,
+   "A/banal/intrus": 0,
+   "A/banal/n": 38,
+   "A/banal/ok": 3,
+   "A/programme/filtre_ok": 6,
+   "A/programme/intrus": 364,
+   "A/programme/n": 345,
+   "A/programme/ok": 271,
+   "B/banal/intrus": 33,
+   "B/banal/n": 58,
+   "B/banal/ok": 41,
+   "B/programme/intrus": 524,
+   "B/programme/n": 378,
+   "B/programme/ok": 369,
+   "fixe/programme/filtre_ok": 0,
+   "fixe/programme/intrus": 7,
+   "fixe/programme/n": 3,
+   "fixe/programme/ok": 3
+  },
+  "fixes": {
+   "EDC International track": 1,
+   "Global BBA": 8,
+   "emlyon Global BBA": 1
+  },
+  "temoin_n": 179,
+  "temoin_bouge_top5": 7,
+  "temoin_bouge_top10": 8,
+  "temoin_detail": [
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "Bachelor ESSEC"
+     },
+     "source": "banc:2026-11-16_superieur_avant:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "EFREI Bordeaux bachelor cybersécurité"
+     },
+     "source": "banc:2026-11-17_train1:V-INF-10"
+    },
+    "avant": [
+     "psup:36041",
+     "psup:36034",
+     "psup:36038",
+     "psup:36040",
+     "psup:13843"
+    ],
+    "apres": [
+     "psup:36041",
+     "psup:36034",
+     "psup:36038",
+     "psup:36040",
+     "psup:30824"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "bachelor ESSEC"
+     },
+     "source": "banc:2026-11-17_train1:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC"
+     },
+     "source": "banc:2026-11-17_train1_rejeu:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "commune": "Rennes",
+      "texte": "Mathématiques parcours DEFI"
+     },
+     "source": "banc:2026-11-17_train1_rejeu:V-MAT-02"
+    },
+    "avant": [
+     "psup:19164",
+     "psup:19166",
+     "psup:27361",
+     "psup:39288",
+     "mm:1302893NJSZC"
+    ],
+    "apres": [
+     "psup:19164",
+     "psup:19166",
+     "psup:27361",
+     "psup:39288",
+     "psup:29189"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC Bachelor"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "Global BBA ESSEC Cergy"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "univ:e503246ef39",
+     "univ:ec482b62dcc",
+     "univ:ed51e2fcf34"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC BBA bachelor"
+     },
+     "source": "banc:2026-11-19_v3b_apres:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39079",
+     "psup:39080",
+     "psup:39081"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:26125",
+     "psup:26126",
+     "psup:26131"
+    ]
+   }
+  ],
+  "intrus_exemples": [
+   {
+    "requete": "A distance depuis le site de l'université des Antilles",
+    "forme": "A",
+    "intrus": [
+     "psup:39284"
+    ]
+   },
+   {
+    "requete": "Antenne de Châtenay-Malabry",
+    "forme": "A",
+    "intrus": [
+     "psup:21356",
+     "psup:27143",
+     "psup:52850"
+    ]
+   },
+   {
+    "requete": "Bachelor Cybersécurité et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:39599"
+    ]
+   },
+   {
+    "requete": "Bachelor Informatique et Cybersécurité pour la santé",
+    "forme": "A",
+    "intrus": [
+     "psup:26467",
+     "psup:47595"
+    ]
+   },
+   {
+    "requete": "Bachelor Informatique et Projets Numériques",
+    "forme": "A",
+    "intrus": [
+     "psup:47193"
+    ]
+   },
+   {
+    "requete": "Bachelor Mutations technologiques et industrielles",
+    "forme": "A",
+    "intrus": [
+     "psup:42996",
+     "psup:42997"
+    ]
+   },
+   {
+    "requete": "Bachelor smart Tech et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:48277"
+    ]
+   },
+   {
+    "requete": "CFA INTERFORA IFAIP",
+    "forme": "A",
+    "intrus": [
+     "psup_app:17101"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Africa Minor.",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Mineure Afrique",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, North America Minor",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Cergy (95) / ISAE-Supméca (93)",
+    "forme": "A",
+    "intrus": [
+     "psup:33148"
+    ]
+   },
+   {
+    "requete": "Chimie et Biotechnologies",
+    "forme": "A",
+    "intrus": [
+     "psup:31244"
+    ]
+   },
+   {
+    "requete": "Classic Track",
+    "forme": "A",
+    "intrus": [
+     "psup:39080"
+    ]
+   },
+   {
+    "requete": "Concours ART",
+    "forme": "A",
+    "intrus": [
+     "psup:25236"
+    ]
+   },
+   {
+    "requete": "Concours DESIGN",
+    "forme": "A",
+    "intrus": [
+     "psup:19253",
+     "psup:19254",
+     "psup:25232"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Data et IA",
+    "forme": "A",
+    "intrus": [
+     "psup:50783",
+     "psup:50784"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Section internationale",
+    "forme": "A",
+    "intrus": [
+     "psup:172",
+     "psup:173",
+     "psup:22903"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Systèmes Numériques et Sécurité",
+    "forme": "A",
+    "intrus": [
+     "psup:22903",
+     "psup:22904"
+    ]
+   },
+   {
+    "requete": "Droit – Histoire de l’Art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35333"
+    ]
+   },
+   {
+    "requete": "Etudes germaniques / Mineure Anglais (non débutants)",
+    "forme": "A",
+    "intrus": [
+     "psup:47914",
+     "psup:47611",
+     "psup:47612"
+    ]
+   },
+   {
+    "requete": "European track",
+    "forme": "A",
+    "intrus": [
+     "psup:26105"
+    ]
+   },
+   {
+    "requete": "Global BBA",
+    "forme": "A",
+    "intrus": [
+     "psup:26131"
+    ]
+   },
+   {
+    "requete": "Global Business Track (100% English)",
+    "forme": "A",
+    "intrus": [
+     "psup:26156",
+     "psup:26157"
+    ]
+   },
+   {
+    "requete": "Généraliste MPSI/PSI, associée au lycée La Cordeille",
+    "forme": "A",
+    "intrus": [
+     "psup:29272",
+     "psup:16964",
+     "psup:25860",
+     "psup:39321"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Arts du spectacle",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35330"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Droit",
+    "forme": "A",
+    "intrus": [
+     "psup:35346"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres classiques",
+    "forme": "A",
+    "intrus": [
+     "psup:35247",
+     "psup:35335",
+     "psup:35431"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres modernes et appliquées",
+    "forme": "A",
+    "intrus": [
+     "psup:35431",
+     "psup:35247",
+     "psup:35336"
+    ]
+   },
+   {
+    "requete": "Histoire – Histoire de l’art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35333",
+     "psup:35334"
+    ]
+   },
+   {
+    "requete": "Informatique et Technologies Numériques",
+    "forme": "A",
+    "intrus": [
+     "psup:42808"
+    ]
+   },
+   {
+    "requete": "Informatique – Information et communication",
+    "forme": "A",
+    "intrus": [
+     "psup:35324"
+    ]
+   },
+   {
+    "requete": "Ingénieur Généraliste / ECAM LaSalle / cycle préparatoire",
+    "forme": "A",
+    "intrus": [
+     "psup:29298",
+     "psup:30810",
+     "psup:35417",
+     "psup:35418"
+    ]
+   },
+   {
+    "requete": "Ingénieur Mathématiques Informatique option Économie Finance",
+    "forme": "A",
+    "intrus": [
+     "psup:31236"
+    ]
+   },
+   {
+    "requete": "Ingénieur en Biotechnologies et Chimie",
+    "forme": "A",
+    "intrus": [
+     "psup:50776",
+     "psup:50852",
+     "psup:86"
+    ]
+   },
+   {
+    "requete": "Ingénieur en Génie Civil",
+    "forme": "A",
+    "intrus": [
+     "psup:31243",
+     "psup:39000"
+    ]
+   },
+   {
+    "requete": "Ingénieur en Mathématiques et Informatique option Physiques",
+    "forme": "A",
+    "intrus": [
+     "psup:31237",
+     "psup:31239"
+    ]
+   },
+   {
+    "requete": "Ingénieur généraliste HEI avec prépa intégrée",
+    "forme": "A",
+    "intrus": [
+     "psup:50792"
+    ]
+   },
+   {
+    "requete": "Ingénieur généraliste HEI avec prépa intégrée en anglais",
+    "forme": "A",
+    "intrus": [
+     "psup:50770",
+     "psup:50792",
+     "psup:50872"
+    ]
+   },
+   {
+    "requete": "Ingénieur généraliste HEI en Prépa associée au lycée La Salle",
+    "forme": "A",
+    "intrus": [
+     "psup:25860",
+     "psup:42786"
+    ]
+   }
+  ]
+ },
+ "R1L3-f50": {
+  "fiches_touchees": 2354,
+  "mots_distincts": 1003,
+  "programmes": {
+   "A/banal/filtre_ok": 6,
+   "A/banal/intrus": 0,
+   "A/banal/n": 38,
+   "A/banal/ok": 3,
+   "A/programme/filtre_ok": 6,
+   "A/programme/intrus": 267,
+   "A/programme/n": 345,
+   "A/programme/ok": 220,
+   "B/banal/intrus": 11,
+   "B/banal/n": 58,
+   "B/banal/ok": 32,
+   "B/programme/intrus": 392,
+   "B/programme/n": 378,
+   "B/programme/ok": 327,
+   "fixe/programme/filtre_ok": 0,
+   "fixe/programme/intrus": 7,
+   "fixe/programme/n": 3,
+   "fixe/programme/ok": 3
+  },
+  "fixes": {
+   "EDC International track": 1,
+   "Global BBA": 8,
+   "emlyon Global BBA": 1
+  },
+  "temoin_n": 179,
+  "temoin_bouge_top5": 6,
+  "temoin_bouge_top10": 7,
+  "temoin_detail": [
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "Bachelor ESSEC"
+     },
+     "source": "banc:2026-11-16_superieur_avant:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "EFREI Bordeaux bachelor cybersécurité"
+     },
+     "source": "banc:2026-11-17_train1:V-INF-10"
+    },
+    "avant": [
+     "psup:36041",
+     "psup:36034",
+     "psup:36038",
+     "psup:36040",
+     "psup:13843"
+    ],
+    "apres": [
+     "psup:36041",
+     "psup:36034",
+     "psup:36038",
+     "psup:36040",
+     "psup:30824"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "bachelor ESSEC"
+     },
+     "source": "banc:2026-11-17_train1:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC"
+     },
+     "source": "banc:2026-11-17_train1_rejeu:Q18"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC Bachelor"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:10011",
+     "psup:10012",
+     "psup:10014"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39059",
+     "psup:10011",
+     "psup:10012"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "Global BBA ESSEC Cergy"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "univ:e503246ef39",
+     "univ:ec482b62dcc",
+     "univ:ed51e2fcf34"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455",
+     "psup:31987",
+     "psup:43117"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "ESSEC BBA bachelor"
+     },
+     "source": "banc:2026-11-19_v3b_apres:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "psup:39079",
+     "psup:39080",
+     "psup:39081"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "psup:26125",
+     "psup:26126",
+     "psup:26131"
+    ]
+   }
+  ],
+  "intrus_exemples": [
+   {
+    "requete": "A distance depuis le site de l'université des Antilles",
+    "forme": "A",
+    "intrus": [
+     "psup:39284"
+    ]
+   },
+   {
+    "requete": "Antenne de Châtenay-Malabry",
+    "forme": "A",
+    "intrus": [
+     "psup:21356",
+     "psup:27143",
+     "psup:52850"
+    ]
+   },
+   {
+    "requete": "Bachelor Cybersécurité et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:39599"
+    ]
+   },
+   {
+    "requete": "Bachelor Informatique et Projets Numériques",
+    "forme": "A",
+    "intrus": [
+     "psup:47193"
+    ]
+   },
+   {
+    "requete": "Bachelor Mutations technologiques et industrielles",
+    "forme": "A",
+    "intrus": [
+     "psup:42996",
+     "psup:42997"
+    ]
+   },
+   {
+    "requete": "Bachelor smart Tech et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:48277"
+    ]
+   },
+   {
+    "requete": "CFA INTERFORA IFAIP",
+    "forme": "A",
+    "intrus": [
+     "psup_app:17101"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Africa Minor.",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Mineure Afrique",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, North America Minor",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Cergy (95) / ISAE-Supméca (93)",
+    "forme": "A",
+    "intrus": [
+     "psup:33148"
+    ]
+   },
+   {
+    "requete": "Chimie et Biotechnologies",
+    "forme": "A",
+    "intrus": [
+     "psup:31244"
+    ]
+   },
+   {
+    "requete": "Classic Track",
+    "forme": "A",
+    "intrus": [
+     "psup:39080"
+    ]
+   },
+   {
+    "requete": "Concours ART",
+    "forme": "A",
+    "intrus": [
+     "psup:25236"
+    ]
+   },
+   {
+    "requete": "Concours DESIGN",
+    "forme": "A",
+    "intrus": [
+     "psup:19253",
+     "psup:19254",
+     "psup:25232"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Data et IA",
+    "forme": "A",
+    "intrus": [
+     "psup:50783",
+     "psup:50784"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Systèmes Numériques et Sécurité",
+    "forme": "A",
+    "intrus": [
+     "psup:22903",
+     "psup:22904"
+    ]
+   },
+   {
+    "requete": "Droit – Histoire de l’Art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35333"
+    ]
+   },
+   {
+    "requete": "Etudes germaniques / Mineure Anglais (non débutants)",
+    "forme": "A",
+    "intrus": [
+     "psup:47914"
+    ]
+   },
+   {
+    "requete": "European track",
+    "forme": "A",
+    "intrus": [
+     "psup:26105"
+    ]
+   },
+   {
+    "requete": "Global BBA",
+    "forme": "A",
+    "intrus": [
+     "psup:26131"
+    ]
+   },
+   {
+    "requete": "Global Business Track (100% English)",
+    "forme": "A",
+    "intrus": [
+     "psup:26156",
+     "psup:26157",
+     "psup:28455"
+    ]
+   },
+   {
+    "requete": "Généraliste MPSI/PSI, associée au lycée La Cordeille",
+    "forme": "A",
+    "intrus": [
+     "psup:29272",
+     "psup:39321",
+     "psup:50615",
+     "psup:78"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Arts du spectacle",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35330"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Droit",
+    "forme": "A",
+    "intrus": [
+     "psup:35346"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres classiques",
+    "forme": "A",
+    "intrus": [
+     "psup:35247",
+     "psup:35335",
+     "psup:35431"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres modernes et appliquées",
+    "forme": "A",
+    "intrus": [
+     "psup:35431",
+     "psup:35247",
+     "psup:35336"
+    ]
+   },
+   {
+    "requete": "Histoire – Histoire de l’art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35333",
+     "psup:35334"
+    ]
+   },
+   {
+    "requete": "Ingénieur Généraliste / ECAM LaSalle / cycle préparatoire",
+    "forme": "A",
+    "intrus": [
+     "psup:29298",
+     "psup:30810",
+     "psup:35417"
+    ]
+   },
+   {
+    "requete": "Ingénieur en Biotechnologies et Chimie",
+    "forme": "A",
+    "intrus": [
+     "psup:50776",
+     "psup:50852",
+     "psup:86"
+    ]
+   },
+   {
+    "requete": "Ingénieur en Génie Civil",
+    "forme": "A",
+    "intrus": [
+     "psup:31243",
+     "psup:39000"
+    ]
+   },
+   {
+    "requete": "Ingénieur en Mathématiques et Informatique option Physiques",
+    "forme": "A",
+    "intrus": [
+     "psup:31237"
+    ]
+   },
+   {
+    "requete": "Ingénieur généraliste HEI avec prépa intégrée en anglais",
+    "forme": "A",
+    "intrus": [
+     "psup:50770"
+    ]
+   },
+   {
+    "requete": "Ingénieur généraliste HEI en prépa associée par projets (Adimaker), au lycée Saint Joseph",
+    "forme": "A",
+    "intrus": [
+     "psup:50773",
+     "psup:50840"
+    ]
+   },
+   {
+    "requete": "Ingénieur généraliste HEI en prépa intégrée par projets (Adimaker)",
+    "forme": "A",
+    "intrus": [
+     "psup:47205"
+    ]
+   },
+   {
+    "requete": "Ingénieur numérique ISEN en Prépa associée au Lycée Ozanam",
+    "forme": "A",
+    "intrus": [
+     "psup:24653",
+     "psup:24656"
+    ]
+   },
+   {
+    "requete": "Ingénieur numérique ISEN en prépa associée par projets (Adimaker), au lycée Saint Joseph",
+    "forme": "A",
+    "intrus": [
+     "psup:50769",
+     "psup:50791"
+    ]
+   },
+   {
+    "requete": "International Bachelor in Management (English Track)",
+    "forme": "A",
+    "intrus": [
+     "psup:35526",
+     "psup:39079"
+    ]
+   },
+   {
+    "requete": "LEA Anglais Arabe – Administration économique et sociale",
+    "forme": "A",
+    "intrus": [
+     "psup:35353",
+     "psup:35351",
+     "psup:35352",
+     "psup:35354"
+    ]
+   },
+   {
+    "requete": "LEA Anglais Arabe – Sciences du langage",
+    "forme": "A",
+    "intrus": [
+     "psup:35256"
+    ]
+   }
+  ]
+ },
+ "R1i": {
+  "fiches_touchees": 777,
+  "mots_distincts": 452,
+  "programmes": {
+   "A/banal/filtre_ok": 6,
+   "A/banal/intrus": 1,
+   "A/banal/n": 38,
+   "A/banal/ok": 3,
+   "A/programme/filtre_ok": 6,
+   "A/programme/intrus": 286,
+   "A/programme/n": 345,
+   "A/programme/ok": 196,
+   "B/banal/intrus": 4,
+   "B/banal/n": 58,
+   "B/banal/ok": 19,
+   "B/programme/intrus": 375,
+   "B/programme/n": 378,
+   "B/programme/ok": 275,
+   "fixe/programme/filtre_ok": 0,
+   "fixe/programme/intrus": 4,
+   "fixe/programme/n": 3,
+   "fixe/programme/ok": 0
+  },
+  "fixes": {
+   "EDC International track": null,
+   "Global BBA": null,
+   "emlyon Global BBA": null
+  },
+  "temoin_n": 179,
+  "temoin_bouge_top5": 1,
+  "temoin_bouge_top10": 2,
+  "temoin_detail": [
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "commune": "Rennes",
+      "texte": "Mathématiques parcours DEFI"
+     },
+     "source": "banc:2026-11-17_train1_rejeu:V-MAT-02"
+    },
+    "avant": [
+     "psup:19164",
+     "psup:19166",
+     "psup:27361",
+     "psup:39288",
+     "mm:1302893NJSZC"
+    ],
+    "apres": [
+     "psup:19164",
+     "psup:19166",
+     "psup:27361",
+     "psup:39288",
+     "psup:29189"
+    ]
+   },
+   {
+    "appel": {
+     "outil": "trouver_formation",
+     "args": {
+      "texte": "Global BBA ESSEC Cergy"
+     },
+     "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+    },
+    "avant": [
+     "psup:26156",
+     "psup:26157",
+     "univ:e503246ef39",
+     "univ:ec482b62dcc",
+     "univ:ed51e2fcf34"
+    ],
+    "apres": [
+     "psup:26156",
+     "psup:26157",
+     "univ:e503246ef39",
+     "univ:ec482b62dcc",
+     "univ:ed51e2fcf34"
+    ]
+   }
+  ],
+  "intrus_exemples": [
+   {
+    "requete": "rentrée en septembre",
+    "forme": "A",
+    "intrus": [
+     "psup:36501"
+    ]
+   },
+   {
+    "requete": "A distance depuis le site de l'université des Antilles",
+    "forme": "A",
+    "intrus": [
+     "psup:39284"
+    ]
+   },
+   {
+    "requete": "Bachelor Cybersécurité et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:39599"
+    ]
+   },
+   {
+    "requete": "Bachelor Développement IA",
+    "forme": "A",
+    "intrus": [
+     "psup:36409"
+    ]
+   },
+   {
+    "requete": "Bachelor Informatique et Cybersécurité pour la santé",
+    "forme": "A",
+    "intrus": [
+     "psup:26467",
+     "psup:47595"
+    ]
+   },
+   {
+    "requete": "Bachelor Mutations technologiques et industrielles",
+    "forme": "A",
+    "intrus": [
+     "psup:42996",
+     "psup:42997"
+    ]
+   },
+   {
+    "requete": "Bachelor smart Tech et objets connectés",
+    "forme": "A",
+    "intrus": [
+     "psup:48277"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Africa Minor.",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, Mineure Afrique",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Campus de Reims, Bachelor de Sciences Po, North America Minor",
+    "forme": "A",
+    "intrus": [
+     "psup:48346"
+    ]
+   },
+   {
+    "requete": "Chimie et Biotechnologies",
+    "forme": "A",
+    "intrus": [
+     "psup:31244"
+    ]
+   },
+   {
+    "requete": "Classic Track",
+    "forme": "A",
+    "intrus": [
+     "psup:39080"
+    ]
+   },
+   {
+    "requete": "Concours ART",
+    "forme": "A",
+    "intrus": [
+     "psup:25236"
+    ]
+   },
+   {
+    "requete": "Concours DESIGN",
+    "forme": "A",
+    "intrus": [
+     "psup:19253",
+     "psup:19254",
+     "psup:25232"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Data et IA",
+    "forme": "A",
+    "intrus": [
+     "psup:36409"
+    ]
+   },
+   {
+    "requete": "Diplôme ingénieur avec prépa intégrée Section internationale",
+    "forme": "A",
+    "intrus": [
+     "psup:35527"
+    ]
+   },
+   {
+    "requete": "Droit – Histoire de l’Art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35333"
+    ]
+   },
+   {
+    "requete": "Etudes germaniques / Mineure Anglais (non débutants)",
+    "forme": "A",
+    "intrus": [
+     "psup:47914",
+     "psup:47611",
+     "psup:47612"
+    ]
+   },
+   {
+    "requete": "Global BBA",
+    "forme": "A",
+    "intrus": [
+     "psup:39082",
+     "psup:48278"
+    ]
+   },
+   {
+    "requete": "Global Business Track (100% English)",
+    "forme": "A",
+    "intrus": [
+     "psup:35508",
+     "psup:39079"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Arts du spectacle",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35330"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Droit",
+    "forme": "A",
+    "intrus": [
+     "psup:35346"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres classiques",
+    "forme": "A",
+    "intrus": [
+     "psup:35247",
+     "psup:35335",
+     "psup:35431"
+    ]
+   },
+   {
+    "requete": "Histoire de l’art et archéologie – Lettres modernes et appliquées",
+    "forme": "A",
+    "intrus": [
+     "psup:35431",
+     "psup:35247",
+     "psup:35336"
+    ]
+   },
+   {
+    "requete": "Histoire – Histoire de l’art et archéologie",
+    "forme": "A",
+    "intrus": [
+     "psup:35239",
+     "psup:35247",
+     "psup:35333",
+     "psup:35334"
+    ]
+   },
+   {
+    "requete": "Informatique – Information et communication",
+    "forme": "A",
+    "intrus": [
+     "psup:35324"
+    ]
+   },
+   {
+    "requete": "Ingénieur Mathématiques Informatique option Économie Finance",
+    "forme": "A",
+    "intrus": [
+     "psup:31236"
+    ]
+   },
+   {
+    "requete": "Ingénieur en Génie Civil",
+    "forme": "A",
+    "intrus": [
+     "psup:31243",
+     "psup:42997"
+    ]
+   },
+   {
+    "requete": "Ingénieur en Mathématiques et Informatique option Physiques",
+    "forme": "A",
+    "intrus": [
+     "psup:31237",
+     "psup:31239"
+    ]
+   },
+   {
+    "requete": "International Bachelor in Management (English Track)",
+    "forme": "A",
+    "intrus": [
+     "psup:35526",
+     "psup:39079"
+    ]
+   },
+   {
+    "requete": "LEA Anglais Arabe – Administration économique et sociale",
+    "forme": "A",
+    "intrus": [
+     "psup:35353",
+     "psup:35351",
+     "psup:35352",
+     "psup:35354"
+    ]
+   },
+   {
+    "requete": "LEA Anglais Arabe – Sciences du langage",
+    "forme": "A",
+    "intrus": [
+     "psup:35256",
+     "psup:35254",
+     "psup:35255",
+     "psup:35257"
+    ]
+   },
+   {
+    "requete": "LEA Anglais Chinois – Administration économique et sociale",
+    "forme": "A",
+    "intrus": [
+     "psup:35354",
+     "psup:35351",
+     "psup:35352",
+     "psup:35353"
+    ]
+   },
+   {
+    "requete": "LEA Anglais Chinois – Sciences du langage",
+    "forme": "A",
+    "intrus": [
+     "psup:35257",
+     "psup:35254",
+     "psup:35255",
+     "psup:35256"
+    ]
+   },
+   {
+    "requete": "LEA Anglais Espagnol – Administration économique et sociale",
+    "forme": "A",
+    "intrus": [
+     "psup:35352",
+     "psup:35351",
+     "psup:35353",
+     "psup:35354"
+    ]
+   },
+   {
+    "requete": "LEA Anglais Espagnol – Sciences du langage",
+    "forme": "A",
+    "intrus": [
+     "psup:35255"
+    ]
+   },
+   {
+    "requete": "LEA Anglais Italien – Administration économique et sociale",
+    "forme": "A",
+    "intrus": [
+     "psup:35355",
+     "psup:35351",
+     "psup:35352",
+     "psup:35353"
+    ]
+   },
+   {
+    "requete": "LEA Anglais Italien – Sciences du langage",
+    "forme": "A",
+    "intrus": [
+     "psup:35258",
+     "psup:35254",
+     "psup:35255",
+     "psup:35256"
+    ]
+   },
+   {
+    "requete": "LEA Anglais Portugais – Administration économique et sociale",
+    "forme": "A",
+    "intrus": [
+     "psup:35356",
+     "psup:35351",
+     "psup:35352",
+     "psup:35353"
+    ]
+   },
+   {
+    "requete": "LEA Anglais Portugais – Sciences du langage",
+    "forme": "A",
+    "intrus": [
+     "psup:35259",
+     "psup:35254",
+     "psup:35255",
+     "psup:35256"
+    ]
+   }
+  ]
+ }
+}
