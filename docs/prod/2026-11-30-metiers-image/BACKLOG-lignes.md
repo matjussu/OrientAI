@@ -1,0 +1,8 @@
+# Lignes de backlog de l'ordre 2026-11-30-1855 (à reporter dans BACKLOG.md après la restructuration de la PR #366)
+
+| N° | Statut | Ligne |
+|---|---|---|
+| B749 | CORRIGÉ (PR du correctif, en prod sur go de Matteo 16141) | **`metiers` sur une fiche plantait en prod** : `FileNotFoundError` sur `data/reference/domaines/inclusion.csv`, aucune réponse servie (banc vérité de Claudette 2, 30/11 vers 18h45 ; journaux Railway du déploiement 64c51df1). Cause : `src/v2/metiers.py` importait à l'appel quatre marques de `graphe_metiers`, dont l'import charge `graphe_fil_maths`, qui lit `inclusion.csv` et `affiche_comme.csv` à l'import ; le Dockerfile ne copie pas `data/reference/`. Correctif : marques dans `src/collect/marques_lot4.py`, sans lecture de fichier. Garde : `tests/api/test_image_outils_servis.py` (rouge sur main f66bcd1d sur ces deux fichiers, et sur eux seuls). **Non établi : depuis quand.** L'import à l'appel date du 08/10 (0da40995), la lecture à l'import du 27/10 (f6aeb43c) : défaut supposé présent en prod depuis le train P1 du 28/10, non mesuré (journaux de l'ancre ec99a5ef illisibles ; aucune trace d'un appel `metiers` réussi sur une fiche en prod après le 28/10, relevé de Jarvis ; le témoin du 15/11 rendait « aucun métier relié » avant l'import). Non couvert par la garde : lectures dans une branche que ses appels ne prennent pas, imports dans les fonctions de `src.collect`, routes à modèle et `/health` (détail : `docs/prod/2026-11-30-metiers-image/PROCEDURE.md`, section 3). |
+
+Numéro : B749, libre le 30/11 vers 20h sur main, sur toutes les branches de origin et dans tous les worktrees
+(B740 à B748 et B759 à B770, B779 pris). À vérifier contre la numérotation de Claudette 2 avant report.

@@ -311,7 +311,11 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # main a8f8cbfe rend ce6cfdaf490a, l'empreinte servie) ; base 9956b97769a3 de B733, prompt et corpus inchangés. Avant
 # lui 5dbdc299bdc3 (a039f6c2), changé par une docstring seule (AST sans docstrings identique) ; les relevés de B722
 # (248e8941337d) et de B733 seul (673597207c53) sont caducs.
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "5948278ef695", "prompt_fichier_sha": "b76f2e49189e",
+# Correctif métiers, image de prod (ordre 2026-11-30-1855, docs/prod/2026-11-30-metiers-image/) : src_v2_sha cc1b698171e1
+# relevé sur git archive de e871344f (témoin : la même mesure sur main f66bcd1d rend 5948278ef695, l'empreinte servie) ;
+# seul src/v2/metiers.py change (marques du lot 4 lues dans src/collect/marques_lot4.py) ; base, prompt et corpus
+# inchangés. Code seul : merger = mettre en prod, seulement sur go de Matteo.
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cc1b698171e1", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "1c66a8112920", "base_sha256": "9956b97769a318af47e045b14d452d46e0bc3fe120d5d4d14897f144337bcaa0"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code

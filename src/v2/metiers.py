@@ -1574,7 +1574,9 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
     enrs: dict[str, dict] = {}
     lignes, deja = [], set()
     if fid:
-        from src.collect.graphe_metiers import OPTION_NON_DITE, PARCOURS_LU, PARCOURS_NON_PUBLIES, REGLE_LOT4
+        # Module sans lecture de fichier (ordre 2026-11-30-1855) : `graphe_metiers` ouvrait à l'import des tables absentes
+        # de l'image (inclusion.csv), et chaque appel sur une fiche plantait en prod.
+        from src.collect.marques_lot4 import OPTION_NON_DITE, PARCOURS_LU, PARCOURS_NON_PUBLIES, REGLE_LOT4
         preuves = " | ".join(p or "" for (p,) in con.execute(
             "SELECT preuve FROM lien_lu WHERE de = ? AND nature = 'releve_de' AND regle_id = ?", (fid, REGLE_LOT4)))
         for marque, ligne in ((OPTION_NON_DITE, V06_OPTION_NON_DITE), (PARCOURS_NON_PUBLIES, V06_PARCOURS_NON_PUBLIES),
