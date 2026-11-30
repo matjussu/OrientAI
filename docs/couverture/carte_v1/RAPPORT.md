@@ -48,8 +48,8 @@ dans `mesures/sondes_*.json`. Les tableaux complets sont générés par `mesures
 
 1. **Le catalogue 2027** (toutes les formations de l'année où l'élève candidate) : ouverture le jeudi 17/12, date
    imposée. Au plan (V1b du 17 au 19/12, train 2 visé le 22/12).
-2. **Le salaire après un BTS** : aucun pour les 14 625 BTS. Aucune source ouverte connue ne le publie par formation.
-   Pas au plan.
+2. **Le salaire après un BTS** : aucun pour les 14 625 BTS. Les jeux InserJeunes lus le 12/10 n'en portent pas ;
+   aucune autre source n'a été cherchée. Pas au plan.
 3. **L'alternance** : le rythme n'est connu pour aucune formation, et l'insertion pour 1 467 des 11 235 formations en
    apprentissage. Pas au plan.
 4. **MonMaster 2026** : les 8 167 masters servis sont ceux de la session 2025. Au plan « s'il paraît » ; la date de
