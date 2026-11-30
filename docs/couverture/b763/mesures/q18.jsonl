@@ -1,0 +1,4 @@
+{"appel": ["chercher_formations", {"intitule_contient": "bachelor", "limite": 30}], "texte_identique": true, "lignes": 40, "rangs_essec_avant": [], "rangs_essec_apres": []}
+{"appel": ["chercher_formations", {"intitule_contient": "ESSEC", "limite": 20}], "texte_identique": true, "lignes": 7, "rangs_essec_avant": [1, 2, 3, 4, 5, 6, 7], "rangs_essec_apres": [1, 2, 3, 4, 5, 6, 7]}
+{"appel": ["chercher_formations", {"intitule_contient": "BBA", "limite": 20}], "texte_identique": true, "lignes": 10, "rangs_essec_avant": [], "rangs_essec_apres": []}
+{"appel": ["trouver_formation", {"texte": "ESSEC Bachelor"}], "texte_identique": false, "lignes": 10, "rangs_essec_avant": [1, 2], "rangs_essec_apres": [1, 2, 3]}

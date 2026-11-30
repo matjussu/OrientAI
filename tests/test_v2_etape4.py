@@ -83,7 +83,10 @@ def test_ex_aequo_caches_signales_et_options_montrees(outils):
     # Toulouse (lieu, établissement ou intitulé) : 963 -> 1 015 (49 sorties, 59 neuves, 42 fiches nées de SISE).
     # Train V3b (base finale 6c6761484548, 20/11) : 1 030 = 1 026 + 4 fiches neuves d'école liées à Toulouse (TBS x2, ISG,
     # Brassart Toulouse), lues dans la base.
-    assert r.meta["ex_aequo_caches"] == 1030 and "non montrés" in r.texte
+    # B763 (30/11, base 9956b97769a3) : 1 031 = 1 030 + psup:39075, premier cycle INSA Martinique-Caraïbe, que la base
+    # range sous « Lycée Victor Schoelcher » (Fort-de-France) et dont seul le nom Parcoursup dit « INSA » ; relevé avec
+    # le levier nom_parcoursup_non_lu (1 030) et sans (1 031), seule fiche qui gagne « insa » ou « toulouse ».
+    assert r.meta["ex_aequo_caches"] == 1031 and "non montrés" in r.texte
 
 
 @base_requise
