@@ -242,3 +242,37 @@ def test_prix_court_un_an(monkeypatch):
     assert ec.prix_court(v) == "prix pour 1 an : 12 500 euros"
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_un_an_moyenne")
     assert "environ" in ec.prix_court(v)
+
+
+# B765 (ordre 2026-11-30-2035) : places de univ:ef185526a77 (Clermont School of Business), relues dans la base
+# 9956b97769a3 le 30/11. La ligne 7 du document court sur les pages 3 et 4 : c'est UNE ligne du document.
+CLERMONT = [{"n": 7, "page": 3, "colonne": "prepa", "libelle": "BCE (campus Clermont)", "nombre": 40, "annexe": 2,
+             "debut_programme": 2, "sortie_programme": 5, "campus": "Clermont-Ferrand"},
+            {"n": 7, "page": 3, "colonne": "ast_1re_annee", "libelle": "Concours propre AST 1", "nombre": 40, "annexe": 2,
+             "debut_programme": 2, "sortie_programme": 5},
+            {"n": 7, "page": 4, "colonne": "ast_1re_annee", "libelle": "Admissions internationales", "nombre": 10,
+             "annexe": 2, "debut_programme": 2, "sortie_programme": 5},
+            {"n": 7, "page": 3, "colonne": "ast_2e_annee", "libelle": "Concours propre AST 2", "nombre": 400, "annexe": 2,
+             "debut_programme": 2, "sortie_programme": 5},
+            {"n": 7, "page": 4, "colonne": "ast_2e_annee", "libelle": "Admissions internationales", "nombre": 190,
+             "annexe": 2, "debut_programme": 2, "sortie_programme": 5}]
+
+
+def test_b765_une_ligne_du_document_sur_deux_pages_est_dite_une_fois(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    t = R.ligne_places(CLERMONT, porte_fiche="L3")
+    assert "Ligne de la page" not in t and "lignes" not in t, t
+    for n in ("BCE (campus Clermont) : 40 places", "Concours propre AST 1 : 40 places", "190 places", "400 places"):
+        assert t.count(n) == 1, (n, t)
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "ligne_par_page")           # l'ancien compte par (page, n)
+    assert "Ligne de la page 3" in R.ligne_places(CLERMONT, porte_fiche="L3")
+
+
+def test_b765_deux_lignes_dont_une_sur_deux_pages(monkeypatch):
+    """Une ligne à cheval reste UNE ligne quand le document donne aussi le programme sur une autre ligne."""
+    autre = {"n": 9, "page": 5, "colonne": "principale", "libelle": "Concours propre", "nombre": 12, "annexe": 2,
+             "debut_programme": 2, "sortie_programme": 5}
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    t = R.ligne_places(CLERMONT + [autre], porte_fiche="L3")
+    assert "sur 2 lignes" in t and "Ligne des pages 3 et 4 : " in t and "Ligne de la page 5 : " in t, t
+    assert t.count("190 places") == 1 and t.count("12 places") == 1, t

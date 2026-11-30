@@ -210,7 +210,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # B724 (30/11) : le prix de la 1re année sans la suite que la fiche publie.
              "prix_1re_annee_seule",
              # B763 (30/11) : trouver_formation sans les mots du nom Parcoursup (recherche d'avant).
-             "nom_parcoursup_non_lu")
+             "nom_parcoursup_non_lu",
+             # B765 (ordre 2026-11-30-2035) : les lignes du document comptées par (page, n), comme avant.
+             "ligne_par_page")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:

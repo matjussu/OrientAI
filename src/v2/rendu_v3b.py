@@ -296,15 +296,28 @@ def ligne_places(places: list[dict], max_voies: int | None = None, entree: int |
         return ("Places offertes en 2026 (ministère) : " + phrase_porte) if phrase_porte else None
     if any(p.get("incoherent") for p in places):
         return next(p["texte"] for p in places if p.get("incoherent"))
-    lignes_doc = sorted({(p.get("page") or 0, p["n"]) for p in places})
+    if _sab() == "ligne_par_page":                     # B765 : l'ancien compte, une ligne par (page, n)
+        lignes_doc = [(n, [pg]) for pg, n in sorted({(p.get("page") or 0, p["n"]) for p in places})]
+    else:
+        # B765 (ordre 2026-11-30-2035) : une ligne du document est un `n`, qu'elle tienne sur une page ou deux. Compter par
+        # (page, n) faisait de la ligne 7 de Clermont School of Business (pages 3 et 4, base 9956b97769a3) « 2 lignes »,
+        # chacune rendue avec toutes les places : les mêmes places dites deux fois. Mesure du 30/11 sur la base : 1 fiche
+        # sur 346 à places 2026 a un `n` sur deux pages (univ:ef185526a77). Levier `ligne_par_page`.
+        pages: dict = {}
+        for p in places:
+            pages.setdefault(p["n"], set()).add(p.get("page") or 0)
+        lignes_doc = sorted(((n, sorted(pg)) for n, pg in pages.items()), key=lambda x: (x[1][0], x[0]))
     if len(lignes_doc) > 1 and _sab() != "lignes_confondues":
         # A3 de la vérification bornée du 19/11 (T-07, T-09), relu sur l'image : le document donne le même programme sur
         # deux lignes (SKEMA et Centrale Lille ITEEM, pages 38 et 51 : 65 et 64 ; EGC Nouvelle-Calédonie, pages 13 et 18 :
         # « entrée décalée » 40 et 25) ; rendues ensemble, « Concours propre : 65 places ; Concours propre : 64 places »
         # ne disait rien de ce qui les distingue. Chaque ligne est dite par sa page. Levier `lignes_confondues`.
-        corps = " ".join(f"Ligne de la page {pg} : " + " ; ".join(_morceaux([p for p in places if p["n"] == n], max_voies,
-                                                                             entree, duree)) + "."
-                         for pg, n in lignes_doc)
+        def _ou(pg: list) -> str:
+            return f"de la page {pg[0]}" if len(pg) == 1 else (
+                "des pages " + ", ".join(str(x) for x in pg[:-1]) + f" et {pg[-1]}")
+        corps = " ".join(f"Ligne {_ou(pg)} : " + " ; ".join(_morceaux([p for p in places if p["n"] == n], max_voies,
+                                                                      entree, duree)) + "."
+                         for n, pg in lignes_doc)
         texte = (f"Places offertes en 2026 (ministère), le document donnant ce programme sur {len(lignes_doc)} lignes "
                  f"sans dire en quoi elles diffèrent : " + corps)
     else:
