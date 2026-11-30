@@ -318,7 +318,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # B496/B543 (même ordre) : deux lignes InserJeunes de même libellé, sans la ligne qui le dit.
              "insertion_deux_lignes_muette",
              # Taux d'accès (même ordre) : la définition « en clair » de la base, commune à Parcoursup et aux masters.
-             "taux_acces_definition_avant")
+             "taux_acces_definition_avant",
+             # Lot rendu vérité 2 (ordre 2026-11-30-2105) : B772, la réserve d'absence
+             "absence_sans_reserve")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:
@@ -1165,6 +1167,32 @@ ENRICHISSEMENT = _enrichissement()
 
 
 # ── Les outils ─────────────────────────────────────────────────────────────────────────────
+# B772 (banc vérité du 30/11, Q5) : « Coût : non disponible (aucune formation de ce lieu d'enseignement dans les données de
+# l'Onisep) » est devenu « l'Institut Catholique ne publie pas le sien ». Un « non disponible » sur une chose que
+# l'établissement publie lui-même porte la même réserve que l'alternance (« ce n'est pas la preuve que... »). Mesure du
+# 30/11 sur la base servie 9956b97769a3, champ par champ et raison par raison (ordre 2026-11-30-2105) : `cout`, 11 554
+# valeurs non disponibles, 10 raisons, toutes un manque de nos sources (Onisep, masters non renseignés, doubles
+# diplômes) ; `sante.capacites_universite` et `sante.passage_universite`, 522 chacun « université hors des 10 dont les
+# places publiées sont reprises ici ». Laissés de côté : une raison qui dit déjà ce qui a été consulté (« sur les pages
+# consultées » : 9 et 223), les champs publiés par Parcoursup, MonMaster, InserSup ou InserJeunes (places, taux,
+# candidats, insertion), et ceux dont la raison dit déjà que le chiffre est publié ailleurs (« chiffre publié sur la page
+# officielle de la formation, pas encore repris ici »). Levier `absence_sans_reserve` : la ligne d'avant.
+RESERVE_ABSENCE = {"cout": "ce n'est pas la preuve que l'établissement ne publie pas son coût",
+                   "sante.capacites_universite": "ce n'est pas la preuve que l'université ne publie pas ses places",
+                   "sante.passage_universite": "ce n'est pas la preuve que l'université ne publie pas de taux de passage"}
+
+
+def reserve_absence(champ: str, entrees: list, ligne: str) -> str:
+    r = RESERVE_ABSENCE.get(champ)
+    if not r or sabotage() == "absence_sans_reserve":
+        return ligne
+    for _, v in entrees:
+        raison = v.get("raison") or ""
+        if v.get("statut") != "disponible" and raison and "pages consultées" not in raison:
+            ligne = ligne.replace(f"{raison})", f"{raison} ; {r})", 1)
+    return ligne
+
+
 def _non_selective_sous_100(fiche: dict) -> bool:
     """« formation non sélective » dont le taux d'accès de la session la plus récente est inférieur à 100 %."""
     if fiche["formation"].get("selectivite") != "formation non sélective":
@@ -2698,7 +2726,8 @@ class Outils:
                 alt = ligne_taux_acces(f, entrees, sources, definir, fiche["formation"]["espace"])
                 if definir:
                     definies.add(cle_def)
-            lignes.append(alt or f._ligne_champ(champ, entrees, sources, avec_definition=definir))
+            lignes.append(reserve_absence(champ, entrees, alt or f._ligne_champ(champ, entrees, sources,
+                                                                                avec_definition=definir)))
             lignes += self._textes_site(fiche["formation"]["id"], champ, entrees)
             definies.add(champ)
         valeurs = _valeurs_structurees(fiche["formation"]["id"],

@@ -131,3 +131,36 @@ def test_libelle_2e_annee_garde_la_condition(srv):
 def test_levier_libelle_2e_absent_rougit(srv, levier):
     levier("prepa_libelle_2e_absent")
     assert not any("Libellé à reprendre pour la 2e année" in lg for lg in _bloc_2e(srv, "MPSI"))
+
+
+# ── B772 : un « non disponible » sur un coût n'est pas la preuve que l'établissement ne le publie pas ─────────────────
+
+def _ligne(x, fid: str, debut: str) -> str:
+    return next(lg for lg in _appel(x, "lire_fiche", ids=[fid], detail=True).splitlines() if lg.startswith(debut))
+
+
+@avec_base
+def test_cout_non_disponible_porte_la_reserve(srv):
+    """B772 (banc vérité du 30/11, Q5) : « Coût : non disponible (aucune formation de ce lieu d'enseignement dans les
+    données de l'Onisep) » rendu « l'Institut Catholique ne publie pas le sien ». Même réserve que l'alternance."""
+    assert _ligne(srv, "psup:27793", "- Coût : ").startswith(
+        "- Coût : non disponible (aucune formation de ce lieu d'enseignement dans les données de l'Onisep ; ce n'est pas "
+        "la preuve que l'établissement ne publie pas son coût)")
+
+
+@avec_base
+def test_sante_hors_des_10_porte_la_reserve_et_pages_consultees_non(srv):
+    """Les deux champs santé dont l'absence vient de notre couverture (« université hors des 10 dont les places publiées
+    sont reprises ici », 522 fiches chacun, mesure du 30/11) ; une raison qui dit déjà ce qui a été consulté (« sur les
+    pages consultées ») ne la reçoit pas."""
+    assert "ce n'est pas la preuve que l'université ne publie pas de taux de passage)" in _ligne(
+        srv, "psup:26472", "- Passage en MMOPK publié par l'université : ")
+    assert "ce n'est pas la preuve que l'université ne publie pas ses places)" in _appel(
+        srv, "lire_fiche", ids=["psup:26472"], detail=True)
+    assert "ce n'est pas la preuve" not in _ligne(srv, "psup:26607", "- Passage en MMOPK publié par l'université : ")
+
+
+@avec_base
+def test_levier_absence_sans_reserve_rougit(srv, levier):
+    levier("absence_sans_reserve")
+    assert "ce n'est pas la preuve" not in _ligne(srv, "psup:27793", "- Coût : ")
