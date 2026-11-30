@@ -1,0 +1,110 @@
+tête 161cca18a08c31a565aa5f6b6b596736ce91bb31 ; état 0 fichiers suivis modifiés ; base 9956b97769a3 ; 30/11 09:25
+rc=0 tests/api/test_alerte_402.py | 19 passed in 1.22s | C: 17216 Mo, mémoire 2646 Mo
+rc=0 tests/api/test_cerveau.py | 79 passed in 3.80s | C: 17216 Mo, mémoire 2682 Mo
+rc=0 tests/api/test_clairiere.py | 22 passed in 1.28s | C: 17216 Mo, mémoire 2702 Mo
+rc=1 tests/api/test_comptes_l1.py | 1 failed, 150 passed in 7.30s | C: 17216 Mo, mémoire 2753 Mo
+FAILED tests/api/test_comptes_l1.py::test_src_v2_inchange - AssertionError: a...
+rc=0 tests/api/test_controle_cle.py | 5 passed in 0.64s | C: 17216 Mo, mémoire 2755 Mo
+rc=0 tests/api/test_debit_par_sujet_fiches.py | 6 passed in 1.03s | C: 17216 Mo, mémoire 2766 Mo
+rc=0 tests/api/test_fiche_ecole_b.py | 43 passed in 16.65s | C: 17216 Mo, mémoire 2767 Mo
+rc=1 tests/api/test_fiches_c5_base.py | 1 failed, 2 passed, 6 skipped in 0.66s | C: 17216 Mo, mémoire 2767 Mo
+FAILED tests/api/test_fiches_c5_base.py::test_gc5_4_src_v2_intact - Assertion...
+rc=0 tests/api/test_fiches_route.py | 18 passed in 1.28s | C: 17216 Mo, mémoire 2771 Mo
+rc=0 tests/api/test_fiches_v3b.py | 1 passed, 6 skipped in 0.48s | C: 17216 Mo, mémoire 2772 Mo
+rc=0 tests/api/test_flux_mistral.py | 44 passed in 6.21s | C: 17216 Mo, mémoire 2773 Mo
+rc=0 tests/api/test_flux_scaleway.py | 21 passed in 9.50s | C: 17216 Mo, mémoire 2766 Mo
+rc=0 tests/api/test_forme_route.py | 31 passed in 1.19s | C: 17216 Mo, mémoire 2758 Mo
+rc=0 tests/api/test_garde_rendu.py | 17 passed in 0.82s | C: 17216 Mo, mémoire 2758 Mo
+rc=0 tests/api/test_garde_version.py | 13 passed in 4.11s | C: 17216 Mo, mémoire 2753 Mo
+rc=0 tests/api/test_image_fichiers.py | 2 passed in 0.77s | C: 17216 Mo, mémoire 2746 Mo
+rc=0 tests/api/test_image_prompts.py | 3 passed in 0.52s | C: 17216 Mo, mémoire 2748 Mo
+rc=0 tests/api/test_journal_par_appel.py | 13 passed in 3.55s | C: 17216 Mo, mémoire 2754 Mo
+rc=0 tests/api/test_limite_tour.py | 24 passed in 1.33s | C: 17216 Mo, mémoire 2748 Mo
+rc=0 tests/api/test_lot3_retrait_v1.py | 15 passed in 4.59s | C: 17216 Mo, mémoire 2778 Mo
+rc=0 tests/api/test_memoire_health.py | 6 passed in 0.67s | C: 17215 Mo, mémoire 2769 Mo
+rc=0 tests/api/test_mode_verificateur.py | 11 passed in 1.18s | C: 17215 Mo, mémoire 2762 Mo
+rc=1 tests/api/test_recherche_route.py | 22 passed, 11 errors in 4.40s | C: 17215 Mo, mémoire 2756 Mo
+ERROR tests/api/test_recherche_route.py::test_reel_la_route_rend_ce_que_l_outil_rend_au_modele[params0-appel0]
+ERROR tests/api/test_recherche_route.py::test_reel_la_route_rend_ce_que_l_outil_rend_au_modele[params1-appel1]
+ERROR tests/api/test_recherche_route.py::test_reel_la_route_rend_ce_que_l_outil_rend_au_modele[params2-appel2]
+ERROR tests/api/test_recherche_route.py::test_reel_la_route_rend_ce_que_l_outil_rend_au_modele[params3-appel3]
+ERROR tests/api/test_recherche_route.py::test_reel_but_informatique_nomme - s...
+ERROR tests/api/test_recherche_route.py::test_reel_recherche_par_filtres - sr...
+ERROR tests/api/test_recherche_route.py::test_reel_parametre_invalide_400[params0-PARAMETRES_INVALIDES]
+ERROR tests/api/test_recherche_route.py::test_reel_parametre_invalide_400[params1-FILTRE_INVALIDE]
+ERROR tests/api/test_recherche_route.py::test_reel_parametre_invalide_400[params2-FILTRE_INVALIDE]
+ERROR tests/api/test_recherche_route.py::test_reel_aucun_appel_au_modele - sr...
+ERROR tests/api/test_recherche_route.py::test_reel_schema_lu_par_la_route_est_celui_du_catalogue_du_modele
+rc=0 tests/api/test_reprise.py | 40 passed, 1 skipped in 1.23s | C: 17215 Mo, mémoire 2765 Mo
+rc=0 tests/api/test_revue_froid.py | 22 passed in 1.00s | C: 17215 Mo, mémoire 2758 Mo
+rc=0 tests/api/test_signalements.py | 20 passed in 0.66s | C: 17215 Mo, mémoire 2761 Mo
+rc=1 tests/api/test_v2_route.py | 2 failed, 22 passed in 4.71s | C: 17215 Mo, mémoire 2758 Mo
+FAILED tests/api/test_v2_route.py::test_sha_src_v2_egal_a_celui_du_lanceur - ...
+FAILED tests/api/test_v2_route.py::test_vraie_base_acceptee - src.api.v2.V2In...
+rc=1 tests/api/test_v2g_instance.py | 2 failed, 3 passed in 2.11s | C: 17215 Mo, mémoire 2758 Mo
+FAILED tests/api/test_v2g_instance.py::test_seule_la_v2w_demarre_sur_ce_code
+FAILED tests/api/test_v2g_instance.py::test_canary_exige_les_empreintes_de_la_version_par_defaut
+rc=0 tests/relecture/test_bancs_relecture.py | 56 passed in 10.25s | C: 17215 Mo, mémoire 2751 Mo
+rc=0 tests/relecture/test_relecture_reelle_2026_11_13.py | 23 passed in 0.62s | C: 17215 Mo, mémoire 2747 Mo
+rc=0 tests/test_absence_lecture_v2l.py | 11 passed in 0.12s | C: 17215 Mo, mémoire 2747 Mo
+rc=0 tests/test_acces_couverture.py | 9 passed in 0.65s | C: 17215 Mo, mémoire 2742 Mo
+rc=0 tests/test_b183_recherche.py | 8 passed in 13.65s | C: 17215 Mo, mémoire 2750 Mo
+rc=0 tests/test_b23_correctif1.py | 6 passed in 12.26s | C: 17215 Mo, mémoire 2755 Mo
+rc=0 tests/test_b415_secours_insertion.py | 5 passed in 0.63s | C: 17215 Mo, mémoire 2754 Mo
+rc=0 tests/test_b589_fiches_recherche.py | 11 passed in 15.72s | C: 17214 Mo, mémoire 2748 Mo
+rc=0 tests/test_b704_borne_cout_publiques.py | 5 passed in 11.32s | C: 17214 Mo, mémoire 2748 Mo
+rc=0 tests/test_b722_ordre_places.py | 15 passed in 16.41s | C: 17212 Mo, mémoire 2767 Mo
+rc=0 tests/test_b724_prix_1re_annee_suite.py | 5 passed in 0.10s | C: 17212 Mo, mémoire 2764 Mo
+rc=0 tests/test_b725_prix_blocs_declares.py | 5 passed in 12.40s | C: 17213 Mo, mémoire 2770 Mo
+rc=0 tests/test_b72_enrichissement.py | 29 passed in 18.71s | C: 17213 Mo, mémoire 2764 Mo
+rc=0 tests/test_b733_noms_parcoursup.py | 8 passed in 12.08s | C: 17213 Mo, mémoire 2761 Mo
+rc=0 tests/test_couverture_b16_b17.py | 42 passed in 588.58s (0:09:48) | C: 17358 Mo, mémoire 2482 Mo
+rc=0 tests/test_couverture_b26_b30.py | 15 passed in 232.11s (0:03:52) | C: 17354 Mo, mémoire 2459 Mo
+rc=0 tests/test_couverture_lot4.py | 31 passed in 449.26s (0:07:29) | C: 17213 Mo, mémoire 2710 Mo
+rc=0 tests/test_couverture_menage.py | 44 passed in 369.14s (0:06:09) | C: 16828 Mo, mémoire 3440 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_controles_eco_verts_sur_la_base_du_lot | 1 passed in 14.66s | C: 17252 Mo, mémoire 3445 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_chaque_levier_eco_rougit_son_controle[eco_perimetre_dcg_absent-T-ECO-PERIMETRE] | 1 passed in 15.53s | C: 17252 Mo, mémoire 3442 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_chaque_levier_eco_rougit_son_controle[eco_perimetre_hors_liste-T-ECO-PERIMETRE] | 1 passed in 12.05s | C: 17252 Mo, mémoire 3440 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_chaque_levier_eco_rougit_son_controle[eco_recouvrement-T-ECO-RECOUVREMENT] | 1 passed in 11.57s | C: 17252 Mo, mémoire 3447 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_chaque_levier_eco_rougit_son_controle[eco_affichage_hors_domaine-T-ECO-AFFICHAGE] | 1 passed in 10.95s | C: 17252 Mo, mémoire 3446 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_chaque_levier_eco_rougit_son_controle[eco_metier_rejete_expose-T-ECO-METIER] | 1 passed in 11.18s | C: 17252 Mo, mémoire 3444 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_rangements_etendus_au_domaine_rougissent_sur_une_fiche_eco[rangement_eco_sans_principal-T-PRINCIPAL] | 1 passed in 1.84s | C: 17252 Mo, mémoire 3442 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_rangements_etendus_au_domaine_rougissent_sur_une_fiche_eco[rangement_eco_orphelin-T-HIERARCHIE] | 1 passed in 1.59s | C: 17252 Mo, mémoire 3440 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_rangements_etendus_au_domaine_rougissent_sur_une_fiche_eco[rangement_eco_sans_affichage-T-AFFICHAGE] | 1 passed in 2.14s | C: 17252 Mo, mémoire 3457 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_references_du_perimetre_non_vides_et_egales_a_la_mesure | 1 passed in 0.28s | C: 17252 Mo, mémoire 3462 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_vecteurs_dauphine | 1 passed in 0.28s | C: 17252 Mo, mémoire 3461 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_vecteurs_inchanges_maths_las_miashs | 1 passed in 0.28s | C: 17252 Mo, mémoire 3469 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_vecteur_jarvis_47248_vie_et_eco_10451_eco_seul | 1 passed in 43.00s | C: 16837 Mo, mémoire 3468 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_vecteurs_requetes | 1 passed in 8.46s | C: 17205 Mo, mémoire 3470 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_perimetre_calcule_et_ses_leviers | 1 passed in 7.61s | C: 17205 Mo, mémoire 3470 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_perimetre_non_couvert_mecanisme_garde | 1 passed in 0.26s | C: 17205 Mo, mémoire 3472 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_b132_ecoles_d_ingenieurs_rattachees_par_la_base | 1 passed in 7.62s | C: 17205 Mo, mémoire 3478 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_prompt_v8_rempli_par_le_perimetre | 1 passed in 6.53s | C: 17205 Mo, mémoire 3477 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_b118_prepa_eco_sans_les_voies_scientifiques_et_son_temoin | 1 passed in 7.00s | C: 17205 Mo, mémoire 3476 Mo
+rc=0 tests/test_eco_gestion_lot1.py::test_dcg_et_but_eco_reconnus_par_metiers | 1 passed in 7.62s | C: 17205 Mo, mémoire 3477 Mo
+rc=0 tests/test_ecoles_moteur.py | 22 passed in 10.66s | C: 17205 Mo, mémoire 3472 Mo
+rc=0 tests/test_etape_c.py | 57 passed in 7.20s | C: 17192 Mo, mémoire 3468 Mo
+rc=0 tests/test_fiches_non_trouvees.py | 16 passed in 23.02s | C: 17204 Mo, mémoire 3477 Mo
+rc=0 tests/test_format_d.py | 14 passed in 15.51s | C: 17204 Mo, mémoire 3464 Mo
+rc=0 tests/test_forme_pipeline.py | 37 passed in 3.46s | C: 17204 Mo, mémoire 3466 Mo
+rc=0 tests/test_geo_coherence.py | 18 passed in 0.07s | C: 17203 Mo, mémoire 3465 Mo
+rc=0 tests/test_juge_d.py | 5 passed in 0.07s | C: 17203 Mo, mémoire 3464 Mo
+rc=0 tests/test_juge_e.py | 4 passed in 0.06s | C: 17203 Mo, mémoire 3464 Mo
+rc=0 tests/test_lecture_office_v2j.py | 7 passed in 0.31s | C: 17203 Mo, mémoire 3464 Mo
+rc=0 tests/test_licence_pro_moteur.py | 5 passed in 0.39s | C: 17203 Mo, mémoire 3460 Mo
+rc=0 tests/test_metiers_v05.py | 70 passed, 1 skipped in 21.94s | C: 17203 Mo, mémoire 3470 Mo
+rc=0 tests/test_pass_las.py | 63 passed, 2 skipped in 10.70s | C: 17203 Mo, mémoire 3474 Mo
+rc=0 tests/test_prepas.py | 42 passed in 7.83s | C: 17203 Mo, mémoire 3469 Mo
+rc=0 tests/test_relecture_prod_moteur.py | 61 passed in 11.44s | C: 17203 Mo, mémoire 3465 Mo
+rc=0 tests/test_relecture_v3b.py | 26 passed in 9.74s | C: 17203 Mo, mémoire 3468 Mo
+rc=0 tests/test_v2.py | 79 passed in 22.18s | C: 17204 Mo, mémoire 3778 Mo
+rc=0 tests/test_v2_etape4.py | 24 passed in 14.17s | C: 17203 Mo, mémoire 3771 Mo
+rc=0 tests/test_v2_etape5.py | 24 passed in 10.49s | C: 17203 Mo, mémoire 3784 Mo
+rc=0 tests/test_v2_fil.py | 25 passed in 62.28s (0:01:02) | C: 17226 Mo, mémoire 3756 Mo
+rc=0 tests/test_v2_poursuites.py | 4 passed in 0.07s | C: 17226 Mo, mémoire 3756 Mo
+rc=0 tests/test_v2r_p1.py | 38 passed in 21.37s | C: 17222 Mo, mémoire 3740 Mo
+rc=0 tests/test_v2s_p2.py | 37 passed in 126.65s (0:02:06) | C: 17220 Mo, mémoire 3747 Mo
+rc=0 tests/test_verificateur_observation.py | 11 passed in 0.40s | C: 17220 Mo, mémoire 3743 Mo
+rc=0 tests/test_vitesse_lot1.py | 19 passed in 1.07s | C: 17220 Mo, mémoire 3741 Mo
+rc=0 tests/universites/test_v2t_outils.py | 21 passed in 140.08s (0:02:20) | C: 17220 Mo, mémoire 3745 Mo
+TOTAL : 91 unités, 1751 verts, 16 sautés, 17 échecs
