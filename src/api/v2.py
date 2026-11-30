@@ -89,11 +89,11 @@ RACINE = Path(__file__).resolve().parents[2]
 # (Jarvis, point d'étape du 02/11) : les bancs et les journaux comparent par version, deux codes ne portent pas le même
 # nom. Base, prompt v10 et corpus de la v2t ; seul `src_v2_sha` change. Ce code sert la v2v, et elle seule : la v2t
 # refuse de démarrer (`src_v2_sha`). Le mode, lui, ne change pas l'étiquette : /health et le journal le disent.
-VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
-VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2w"
+VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w", "v2x")
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2x"
 # Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423). v2j : v7 (Matteo 12313).
 PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1", "v2n": "v8", "v2o": "v7.1", "v2p": "v8", "v2r": "v8", "v2s": "v8",
-           "v2t": "v10", "v2v": "v10", "v2w": "v11"}
+           "v2t": "v10", "v2v": "v10", "v2w": "v11", "v2x": "v12"}
 
 
 def prompt_version() -> str:
@@ -315,9 +315,16 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # relevé sur git archive de e871344f (témoin : la même mesure sur main f66bcd1d rend 5948278ef695, l'empreinte servie) ;
 # seul src/v2/metiers.py change (marques du lot 4 lues dans src/collect/marques_lot4.py) ; base, prompt et corpus
 # inchangés. Code seul : merger = mettre en prod, seulement sur go de Matteo.
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "fdb1268abb43", "prompt_fichier_sha": "b76f2e49189e",
-               "corpus_sha": "1c66a8112920", "base_sha256": "06178b961537b7092955fea730f485aa1fdb39925ad8c3a7da847f9977d9ee7e"}
-ATTENDU = ATTENDU_V2W   # la version servie par ce code
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cc1b698171e1", "prompt_fichier_sha": "b76f2e49189e",
+               "corpus_sha": "1c66a8112920", "base_sha256": "9956b97769a318af47e045b14d452d46e0bc3fe120d5d4d14897f144337bcaa0"}
+# v2x (consigne v12, ordre 2026-11-30-1950, Claudette 2 ; PROPOSITION, rien de servi sans la validation par Matteo du
+# texte exact) : la v2w dont la consigne passe à la v12 (l.7, 24, 47) et la consigne du résumé porte B418 ; corpus de la
+# v2w. Assemblée au train « vérité » (ordre 2026-11-30-2035, décision de Jarvis du 30/11) : rendu du train, rendu
+# vérité 2 et base NEUVE 06178b961537 / ca11f5e2d50d ; src_v2_sha relevé sur git archive de l'arbre final (C6 de
+# l'ensemble). Ce code sert la v2x, et elle seule : la v2w refuse de démarrer (`src_v2_sha`, prompt et base changés).
+ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "a1db3e94d7d1", "prompt_fichier_sha": "b426e2d6aa04",
+               "base_sha256": "06178b961537b7092955fea730f485aa1fdb39925ad8c3a7da847f9977d9ee7e"}
+ATTENDU = ATTENDU_V2X   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
 # refuse de démarrer ici (B1). Gardées pour la trace et pour que le refus nomme ce qu'il attendait.
@@ -326,49 +333,49 @@ ATTENDU_V2H = {**ATTENDU_V2I, "src_v2_sha": "1bcaad534375", "prompt_fichier_sha"
 
 def avec_memoire() -> bool:
     """v2w (CONTRAT-memoire v1.4) : profil de départ, proposition et oui écrit, `ma_liste`, bloc de mémoire, consigne v11."""
-    return VERSION == "v2w"
+    return VERSION in ("v2w", "v2x")
 
 
 def avec_fil() -> bool:
     """Filtre domaines, suites, C4 : v2g à v2j. Lu à l'appel (une version changée en test doit être vue)."""
-    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
+    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w", "v2x")
 
 
 def avec_metiers() -> bool:
     """Outil metiers : v2h à v2j."""
-    return VERSION in ("v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
+    return VERSION in ("v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w", "v2x")
 
 
 def avec_sources_par_lien() -> bool:
     """Contrat Métiers v0.6 : enregistrements cités [[id]], rendus par le code, contrôles de fait : v2i et v2j."""
-    return VERSION in ("v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
+    return VERSION in ("v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w", "v2x")
 
 
 def avec_lot_v2() -> bool:
     """Lot v2 : routeur à trois niveaux et aide ajoutée par le code (12275, 12305), lecture d'office (M5) : v2j."""
-    return VERSION in ("v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
+    return VERSION in ("v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w", "v2x")
 
 
 def avec_perimetre() -> bool:
     """v2n, v2p, v2r et v2s (lot 1 éco-gestion, B119) : phrase de périmètre calculée depuis la base, prompt v8."""
-    return VERSION in ("v2n", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
+    return VERSION in ("v2n", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w", "v2x")
 
 
 def avec_l4() -> bool:
     """v2s (train P2, B221) : types du lot L4 filtrables."""
-    return VERSION in ("v2s", "v2t", "v2v", "v2w")
+    return VERSION in ("v2s", "v2t", "v2v", "v2w", "v2x")
 
 
 def avec_vitesse() -> bool:
     """v2o, v2p et v2r (lot vitesse) : liste d'outils compactée (L2) ; le plafond avec repli (L3) seulement si
     `PLAFOND_ACTIF` (éteint depuis le banc du 26/10)."""
-    return VERSION in ("v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
+    return VERSION in ("v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w", "v2x")
 
 
 def horloge_date():
     """v2l, C1 : l'horloge de la note de date (None avant la v2l : pas de note). La date du jour à Paris ; figée par
     ORIENTIA_DATE_FIGEE (AAAA-MM-JJ) pour un banc, qui l'écrit dans sa REGLE. Jamais posée en prod."""
-    if VERSION not in ("v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w"):
+    if VERSION not in ("v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w", "v2x"):
         return None
     from datetime import date
 
@@ -384,7 +391,7 @@ def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return {"v2w": ATTENDU_V2W, "v2v": ATTENDU_V2V, "v2t": ATTENDU_V2T, "v2s": ATTENDU_V2S, "v2r": ATTENDU_V2R, "v2p": ATTENDU_V2P, "v2o": ATTENDU_V2O, "v2n": ATTENDU_V2N, "v2l": ATTENDU_V2L, "v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
+    return {"v2x": ATTENDU_V2X, "v2w": ATTENDU_V2W, "v2v": ATTENDU_V2V, "v2t": ATTENDU_V2T, "v2s": ATTENDU_V2S, "v2r": ATTENDU_V2R, "v2p": ATTENDU_V2P, "v2o": ATTENDU_V2O, "v2n": ATTENDU_V2N, "v2l": ATTENDU_V2L, "v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
