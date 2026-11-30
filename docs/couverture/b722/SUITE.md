@@ -18,6 +18,6 @@ suivent e5a90090 ne touchent que `docs/couverture/b722/` et `docs/couverture/BAC
 rendu dans la PR.
 
 Les passes 1 à 6 (`suite/passe*_en_route.log`) sont celles qui ont trouvé les tests réalignés et la C6
-(`CONCEPTION.md`, section 7). Tous les fichiers qu'elles avaient joués ont été rejoués sur e5a90090.
+(`CONCEPTION.md`, section 7). Tous les fichiers qu'elles avaient joués ont été rejoués sur e5a90090. Le journal de la passe 1 a été perdu : un listage (`V3B_SUITE_LISTE_SEULE=1`), lancé avant que je renomme le journal, l'a vidé, car le script recommence son journal à chaque appel. Il n'en reste que l'en-tête. Son résultat (20 fichiers, 283 verts, arrêt sur `tests/test_b183_recherche.py`) n'est écrit que dans mon message à Jarvis du 29/11.
 
 Disque C: : 21 Go libres au départ du rejeu et de la passe 7, 21 Go à la fin.
