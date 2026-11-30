@@ -41,17 +41,18 @@ D'où viennent ces étiquettes :
 - B766 à B770 : lignes F2 proposées par Claudette 1 (carte de couverture v1, PR #367, L1 à L5), renumérotées ici ; ses mises à jour de lignes existantes (B423, B424…) ne sont pas reportées.
 - Le banc vérité du 30/11 sur la prod (une passe, `results/demo/2026-11-30-banc-verite/LECTURE.md`) : B38 et B49 passent ouverts, B771 à B773 sont neufs ; les groupes à 0 vu restent à confirmer (« 0 sur N occasions, une passe » ci-dessous).
 - B774 à B779 : état des lieux des métiers du 30/11 (`~/projets/clairiere/ref/etat-des-lieux-metiers-2026-11-30.md`) et ligne 47 de la consigne ; B749 : panne de metiers du 30/11, corrigée (ligne de Claudette 1) ; U10 : collecte des sites d'établissements (Matteo, 16141).
+- B780 : fait faux neuf du rejeu du banc vérité (30/11 au soir), numéroté par Jarvis (ordre 2026-11-30-1950 ; plage de Claudette 2 : B780 à B799).
 
 ### Comptes
 
 | Famille | ouvert | à confirmer | non revérifié | fermé | Total |
 |---|---|---|---|---|---|
-| F1 | 38 | 35 | 2 | 15 | 90 |
+| F1 | 39 | 35 | 2 | 15 | 91 |
 | F2 | 108 | 0 | 13 | 0 | 121 |
 | F3 | 101 | 0 | 10 | 1 | 112 |
 | F4 | 94 | 0 | 27 | 0 | 121 |
 | sans famille | 0 | 0 | 0 | 195 | 195 |
-| **Total** | 341 | 35 | 52 | 211 | 639 |
+| **Total** | 342 | 35 | 52 | 211 | 640 |
 
 ### F1 ouverts (encore vrais à la passe du 30/11)
 
@@ -93,6 +94,7 @@ D'où viennent ces étiquettes :
 - B772 : neuf (banc du 30/11) : « ne publie pas » pour « je ne l'ai pas », 1 sur 3 occasions ; 0 absence affirmée alors que la chose est en base, sur 38
 - B773 : neuf (banc du 30/11) : comparaison entre fiches contredite par les chiffres servis (chimie)
 - B779 : neuf : la consigne v11, ligne 47, dit que metiers ne rend aucun salaire de métier ; il en rend pour 885 métiers
+- B780 : neuf : « tu paies pour entrer sans sélection » dit de l'EPITA et de l'EFREI, que leurs fiches disent sélectives (rejeu du banc vérité, 30/11 au soir)
 
 ### F1 à confirmer (non tranchés le 30/11)
 
@@ -1298,3 +1300,4 @@ Numéros B760 à B779 réservés à ce lot (B740 à B759 : Claudette 1). Mesures
 | B777 · F2 · ouvert | Le métier est relié au diplôme, pas à la formation | État des lieux du 30/11 (`~/projets/clairiere/ref/etat-des-lieux-metiers-2026-11-30.md`, section 8.2) : 34 fiches seulement ont des métiers propres ; deux licences de psychologie rendent la même liste ; un BTS de commerce rend « génie climatique » (psup:10032, section 4.2, sortie 7) | Aucune source ouverte connue du métier exercé par formation (même état des lieux, 8.4, n° 4) ; à chercher |
 | B778 · F2 · ouvert | Aucune page métier sur le site | État des lieux du 30/11 (`~/projets/clairiere/ref/etat-des-lieux-metiers-2026-11-30.md`, section 5 ; site `main` 5e0bf94) : aucune page, carte ou composant « métier » côté front | Côté site (OrientAI_Platform), à décider avec B774 |
 | B779 · F1 · ouvert | La consigne dit que `metiers` ne rend aucun salaire de métier | Consigne servie v11, ligne 47 (`docs/cerveau/v2/prompt_conseiller_v11.txt`, lue le 30/11) : « Les seuls montants que rend metiers sont la rémunération d'une formation : cite-les comme tels, jamais comme un salaire de métier. » Or `metiers` rejoué hors ligne sur la base 9956b97769a3 rend « salaire du débutant selon l'Onisep [...] : « A partir de 1890 euros brut par mois, dans la fonction publique » » (infirmier) ; 885 faits `salaire_debutant_onisep` en base (requête du 30/11) | Ligne 47 à réécrire avec la consigne v12 (ordre à venir) ; texte validé par Matteo |
+| B780 · F1 · ouvert | Fait faux sur la sélection d'une école : « tu paies pour entrer sans sélection » | Rejeu du banc vérité du 30/11 au soir sur la prod (`results/demo/2026-11-30-banc-verite/LECTURE.md`, branche docs/banc-verite-2026-11-30, dba6d760), V-INF-05 tour 2 (« et niveau prix ça donne quoi sur 5 ans ? », après « Epita ou Efrei ou la fac ? »), prod `src_v2_sha` cc1b698171e1 : « L'écart entre ces ~1 570 € et le tarif des écoles, c'est littéralement le prix de la porte ouverte : tu paies pour entrer sans sélection. » Les deux fiches lues au tour disent « formation sélective », taux d'accès 83 % (EPITA, psup:130) et 85 % (EFREI, psup:167) (`preuves_rejeu/V-INF-05__t2.txt:79`, `:113`). Hors de tout groupe du banc ; 1 cas, une passe | Origine et place du correctif : note de la consigne v12 (`docs/cerveau/v2/CONCEPTION-v12-texte-du-modele.md`, ordre 2026-11-30-1950) |
