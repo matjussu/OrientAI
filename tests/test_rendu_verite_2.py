@@ -164,3 +164,40 @@ def test_sante_hors_des_10_porte_la_reserve_et_pages_consultees_non(srv):
 def test_levier_absence_sans_reserve_rougit(srv, levier):
     levier("absence_sans_reserve")
     assert "ce n'est pas la preuve" not in _ligne(srv, "psup:27793", "- Coût : ")
+
+
+# ── B780 : une définition de « formation sélective », sources lues avant d'écrire ─────────────────────────────────
+
+def test_definition_selective_cite_ses_copies_mot_pour_mot():
+    """Les deux citations de la définition sont dans les copies du corpus de procédures, et ces copies sont celles que
+    `data/procedures/sources.json` enregistre (sha256). Une citation retouchée ou une copie changée rougit."""
+    import hashlib
+    sources = json.loads((RACINE / "data/procedures/sources.json").read_text(encoding="utf-8"))
+    items = sources if isinstance(sources, list) else sources.get("sources", sources)
+    items = items if isinstance(items, list) else list(items.values())
+    vus = 0
+    for c in o.CITATIONS_SELECTIVE:
+        src = next(x for x in items if x.get("source_id") == c["source_id"])
+        copie = (RACINE / src["copie"]).read_bytes()
+        assert hashlib.sha256(copie).hexdigest() == src["sha256_copie"]
+        assert src["sha256_copie"].startswith(c["sha"])
+        assert c["citation"] in copie.decode("utf-8")
+        assert f"« {c['citation']} »" in o.definition_selective()
+        vus += 1
+    assert vus == 2     # une preuve sur zéro citation ne passe pas
+
+
+@avec_base
+def test_fiche_selective_avec_taux_recoit_la_definition_une_fois(srv):
+    """B780 (banc vérité du 30/11, V-INF-05 t2) : « tu paies pour entrer sans sélection » sur deux fiches « formation
+    sélective » à taux d'accès 83 % et 85 % ; la non sélective avait une définition, la sélective aucune."""
+    t = _appel(srv, "lire_fiche", ids=["psup:130", "psup:167", "psup:23855", "psup:14836"], detail=True)
+    assert t.count("- Définition, formation sélective : ") == 1
+    # une fiche non sélective seule ne la reçoit pas
+    assert "Définition, formation sélective" not in _appel(srv, "lire_fiche", ids=["psup:23855"], detail=True)
+
+
+@avec_base
+def test_levier_selective_sans_definition_rougit(srv, levier):
+    levier("selective_sans_definition")
+    assert "Définition, formation sélective" not in _appel(srv, "lire_fiche", ids=["psup:130"], detail=True)

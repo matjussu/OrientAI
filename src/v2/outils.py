@@ -319,8 +319,8 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "insertion_deux_lignes_muette",
              # Taux d'accès (même ordre) : la définition « en clair » de la base, commune à Parcoursup et aux masters.
              "taux_acces_definition_avant",
-             # Lot rendu vérité 2 (ordre 2026-11-30-2105) : B772, la réserve d'absence
-             "absence_sans_reserve")
+             # Lot rendu vérité 2 (ordre 2026-11-30-2105) : B772, la réserve d'absence ; B780, la définition de la sélective
+             "absence_sans_reserve", "selective_sans_definition")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:
@@ -1191,6 +1191,43 @@ def reserve_absence(champ: str, entrees: list, ligne: str) -> str:
         if v.get("statut") != "disponible" and raison and "pages consultées" not in raison:
             ligne = ligne.replace(f"{raison})", f"{raison} ; {r})", 1)
     return ligne
+
+
+# B780 (banc vérité du 30/11, V-INF-05 t2) : « tu paies pour entrer sans sélection », sur deux fiches dont l'en-tête dit
+# « formation sélective », taux d'accès 83 % et 85 % ; la non sélective a une définition (src/v2/sante.py,
+# `definition_non_selective`), la sélective n'en avait aucune. Sources LUES le 30/11 dans le corpus de procédures, hors
+# ligne (copies de data/procedures/copies/, empreintes de data/procedures/sources.json, relevés de Jarvis du 27/09/2026) :
+# la page de Parcoursup qui dit comment les formations examinent les candidatures (l. 72) et l'art. D612-1-14 du code de
+# l'éducation (l. 79 de la copie). Les citations sont posées ici, dans src/v2 (sous src_v2_sha), et un test les relit
+# dans les copies. Texte à valider par Matteo : la phrase de tête et sa dernière proposition (le taux d'accès), qui
+# s'appuie sur la définition du taux d'accès de la base (« la part des candidats classés jusqu'au rang du dernier
+# appelé »). Mesure du 30/11 sur la base servie : 10 233 fiches Parcoursup sélectives ont un taux d'accès disponible.
+# Levier `selective_sans_definition` : rien (la forme d'avant).
+CITATIONS_SELECTIVE = (
+    {"source_id": "psup-examen-candidatures", "sha": "7274f1fadf43",
+     "reference": "Parcoursup, « Comment les formations examinent les candidatures ? »",
+     "citation": "Pour les autres formations, dites sélectives : la commission d’examen des vœux ou jury examine et classe "
+                 "les candidatures à partir des critères préalablement définis et affichés aux candidats."},
+    {"source_id": "legi-d612-1-phase-principale", "sha": "7bda981fb01d",
+     "reference": "Code de l'éducation, art. D612-1-14, I",
+     "citation": "Lorsque la formation demandée est sélective, la décision du chef d'établissement dispensant cette "
+                 "formation peut être négative."})
+
+
+def definition_selective() -> str:
+    cites = " ".join(f"{c['reference']} : « {c['citation']} »" for c in CITATIONS_SELECTIVE)
+    copies = " ; ".join(f"{c['source_id']} (copie du 27/09/2026, sha256 {c['sha']})" for c in CITATIONS_SELECTIVE)
+    return ("- Définition, formation sélective : la commission d'examen des vœux ou le jury examine et classe les "
+            "candidatures, et la décision de l'établissement peut être négative ; un taux d'accès, même élevé, dit jusqu'où "
+            "le classement a été appelé, pas que la formation prend sans sélection. "
+            f"{cites} Sources : {copies}.")
+
+
+def _selective_avec_taux(fiche: dict) -> bool:
+    """« formation sélective » qui a un taux d'accès disponible (B780)."""
+    return fiche["formation"].get("selectivite") == "formation sélective" and any(
+        k.startswith("taux_acces@") and isinstance(e, dict) and e.get("statut") == "disponible"
+        for k, e in fiche["valeurs"].items())
 
 
 def _non_selective_sous_100(fiche: dict) -> bool:
@@ -2707,6 +2744,9 @@ class Outils:
             from src.v2 import sante as st
             lignes.append(st.definition_non_selective())
             definies.add("non_selective")
+        if "selective" not in definies and sabotage() != "selective_sans_definition" and _selective_avec_taux(fiche):
+            lignes.append(definition_selective())      # B780 : une fois par appel, comme la non sélective
+            definies.add("selective")
         nationales = None if sabotage() == "national_taux_seul" else parts_nationales(gardees)
         petit, parts_dites = ligne_petit_effectif(self.base.con, fiche["formation"]["id"]), False
         for champ, entrees in f._par_champ(gardees).items():
