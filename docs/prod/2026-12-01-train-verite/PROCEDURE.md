@@ -1,0 +1,85 @@
+# Train « vérité » : procédure de prod (ordre 2026-11-30-2035)
+
+AUCUN geste de prod sans le go de Matteo relayé par Jarvis. Ce document est prêt avant le go ; les valeurs marquées
+« À RELEVER » se remplissent à la construction de la base et au C6, jamais de mémoire.
+
+Projet Railway `a6e661aa-c18b-4338-ba91-a4bbcd6a899c`, environnement `production`, service `orientia-api`, volume
+`orientia-api-volume`. Aucun secret affiché, aucune variable listée par valeur.
+
+## 0. Ce qui part
+
+| Item | Où | Effet en prod |
+|---|---|---|
+| B765, B711, B490/B577, B496/B543, taux d'accès | `src/v2` (rendu de `lire_fiche`) | `src_v2_sha` change |
+| Taux d'accès, définition du champ | `data/reference/champs_etape_c.csv` | table `champ` de la base neuve |
+| B510 | `src/collect/couts.py` (étape B du corpus) | base neuve |
+| B647 | `src/collect/ecoles_v3b.py`, `controles_v3b.py` (étape C) | base neuve |
+
+Donc : code ET base neuve, ensemble. Le code du train tourne sur l'ancienne base (rendu juste, B510 et B647 absents) ;
+l'ancien code tourne sur la nouvelle base (aucune colonne neuve). Les empreintes épinglées (`ATTENDU_V2W`,
+`src/api/v2.py:318`) imposent pourtant le couple : la base et la variable d'abord, la fusion ensuite, jamais l'inverse.
+
+Empreintes attendues après la mise en prod :
+
+| Empreinte | Avant (prod du 30/11, 3d937b1a) | Après |
+|---|---|---|
+| `src_v2_sha` | cc1b698171e1 | À RELEVER au C6 sur `git archive` de la tête (fdb1268abb43 sur b3d9b3e3, avant C6) |
+| `base_sha_fichier` | 9956b97769a3 | À RELEVER à la construction |
+| `base_empreinte` | fa27712ecab1 | À RELEVER à la construction |
+| `prompt_fichier_sha` | b76f2e49189e | inchangé (la consigne v12 n'est pas dans ce train, sauf décision de Jarvis) |
+| `corpus_sha` | 1c66a8112920 | inchangé |
+| version | v2w | inchangée |
+
+## 1. Avant le go (hors prod)
+
+1. Base construite par `construire.sh` (témoin d'instrument vert, écarts table par table expliqués) et promue dans
+   `clairiere/ref/train-verite-2026-12-01/base/`.
+2. C6 sur la branche : `ATTENDU_V2W` (`src_v2_sha` et `base_sha256` complet), `docs/prod/empreintes_attendues.json`
+   (bloc `v2` et la note), statut du CLAUDE.md. Une suite complète sous le verrou sur la tête finale.
+3. Copie de secours de la base neuve et de son manifeste dans `clairiere/bases/` (comme le 30/11 pour 9956b97769a3).
+4. Export de la fusion prêt (`preparer_export.sh`, comme le 30/11), `sha_src_v2` imprimé égal au C6.
+5. Export de retour arrière : `clairiere/ref/metiers-image-2026-11-30/export_71c8bdff` (code servi depuis 19h24 le
+   30/11). Relu le 30/11 vers 21h : 480 fichiers, `sha_src_v2` recalculé sur son `src/v2` : cc1b698171e1. À relire
+   juste avant le go.
+
+## 2. Gestes (sur le go)
+
+1. **Avant** : `/health` relu (attendu : la ligne « Avant » du tableau). Témoins « avant » joués sur la prod elle-même
+   (section 3), qui doivent être ROUGES : c'est la preuve qu'ils discriminent.
+2. Envoi au volume, dans un DOSSIER NEUF : `railway volume files --volume orientia-api-volume upload <base>
+   /base_c_20261201_verite/base_etape_c.sqlite`, puis le manifeste à côté (nom fixe). Retéléchargement et comparaison
+   des empreintes ; `base_c_20261201_train/` (servie) intacte ; aucun déploiement parti.
+3. `railway variables --set ORIENTIA_BASE_C_PATH=data/embeddings/base_c_20261201_verite/base_etape_c.sqlite
+   --skip-deploys`. Valeur relue (nom seul affiché).
+4. Fusion de la PR par `gh pr merge --merge --match-head-commit <tête>` (merge-approval de Jarvis). Le déploiement
+   GitHub qui part seul est SKIPPED ou remplacé : la source de vérité est `railway deployment list`.
+5. `railway up` depuis l'export de la fusion (dossier neuf, rien d'autre ne s'y lance).
+6. Déploiement SUCCESS ; lignes de démarrage sans garde ni erreur ; `/health` = colonne « Après » ; canary local
+   (`scripts/prod/canary_health.py`).
+7. Témoins « après » (section 3) : tous VERTS.
+8. `moteur/` : `git pull --ff-only`, lien de la base vers la base neuve et son manifeste, `rev-parse HEAD` égal au
+   commit de fusion, `run_api.sh --comme-prod` sans écart d'empreinte (règle « moteur = prod »).
+
+## 3. Témoins discriminants (gratuits, hors modèle)
+
+Joués par `/v2/recherche` et `/v2/fiches` quand la route porte l'information, sinon par `lire_fiche` sous `railway run`
+avec le code de la prod (aucun appel de modèle). Chacun est faux sur la prod d'avant et vrai après :
+
+| Item | Témoin | Avant | Après |
+|---|---|---|---|
+| B765 | `lire_fiche univ:ef185526a77` | « Ligne de la page 3 » et « Ligne de la page 4 » | une seule liste, « 190 places » une fois |
+| B711 | `lire_fiche psup:43298` | « … Compiègne (Oise) \| Public \| … » | plus de « Public » dans l'en-tête |
+| B490 | `lire_fiche psup:30821 detail` | aucune ligne « Ces parts portent » | « Ces parts portent sur 3 admis en 2025 … » |
+| B496 | `lire_fiche psup:10270` | deux lignes InserJeunes, rien d'autre | la ligne « La source (InserJeunes) publie deux lignes … » |
+| Taux | `lire_fiche psup:35520` | « rang du dernier appelé » | « Sur tous les candidats qui ont postulé … 44 % … » |
+| B510 | `lire_fiche psup:31191 detail` (SKEMA) | « Frais de scolarité par an : 11000 euros » | plus de « par an » seul ; total et texte de la source |
+| B647 | `lire_fiche psup:26128` (NEOMA Reims) | aucun devenir de l'école | devenir InserSup, « chiffres de l'école, tous campus confondus » |
+
+Le témoin B510 et le témoin B647 dépendent de la base : ils ne sont verts qu'avec la base neuve ET le code du train.
+
+## 4. Retour arrière
+
+Dans cet ordre : variable `ORIENTIA_BASE_C_PATH` remise à `data/embeddings/base_c_20261201_train/base_etape_c.sqlite`
+(`--skip-deploys`), puis `railway up` depuis l'export de 71c8bdff (section 1, point 5), puis revert de la fusion sur
+`main`. Les deux bases restent sur le volume ; rien n'est supprimé. Le retour arrière remet les sept défauts, et
+seulement eux.
