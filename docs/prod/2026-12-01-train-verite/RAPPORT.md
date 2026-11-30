@@ -15,10 +15,11 @@ Traces : `clairiere/ref/train-verite-2026-12-01/bruts/`. Aucun appel payant, auc
 | B490, B577 | f60a6865 | fait, mesuré |
 | B496, B543 | b1417b1d | fait, mesuré (texte retenu par Jarvis) |
 | Taux d'accès | 0b79d2c0 | fait, mesuré ; **phrase master à valider par Matteo** |
-| B510 | 64a2a70b | code fait ; **effet en fiches à mesurer sur la base neuve** |
-| B647 | 38b8f4fd | code fait ; **effet à mesurer sur la base neuve** |
-| Base neuve | lanceur b3d9b3e3 | **NON CONSTRUITE** : disque et mémoire insuffisants (section 9) |
-| C6, suite complète | | après la base |
+| B510 | 64a2a70b | fait, mesuré sur la base neuve (8 fiches) |
+| B647 | 38b8f4fd | fait, mesuré sur la base neuve (5 fiches) |
+| Base neuve | lanceur b3d9b3e3, 5df9cac3 | construite le 30/11 à 21h17 : 06178b961537 / ca11f5e2d50d (section 9) |
+| C6 | 8b16ec43 | fait |
+| Suite complète | | **en attente** : décision de Jarvis sur la consigne v12 (une seule suite, sur la tête finale) |
 
 `src_v2_sha` de la tête b3d9b3e3 : fdb1268abb43 (`git archive`, calcul de `src/api/v2.py:sha_src_v2` ; le même calcul
 redonne cc1b698171e1 sur 71c8bdff, la prod). Prompt et corpus inchangés.
@@ -137,7 +138,15 @@ des années nommées (« en 1re et 2e années », « les 3 premières années »
 **Mesure sur la source** (sha 8be533eb71b0) : 4 667 textes, 2 103 avec un « par an » lu, 88 ne le sont plus, relus un par
 un (`bruts/b510_textes.out`). Trois faux positifs d'une première version (un second « par an » restreint plus loin)
 corrigés et gardés en contre-exemples. Trois textes où le « par an » couvre en fait tout le cursus perdent le champ
-structuré sans rien dire de faux (ligne F3). **Compte en fiches : à la construction.**
+structuré sans rien dire de faux (ligne F3).
+**Base neuve** : 8 fiches perdent `cout.scolarite_annuel_eur` (et leur compte de détails du coût baisse de 1) :
+SKEMA psup:31191, 31192, 31193, ESIEA psup:30818, et psup:29429, 31886, 31891, 47995 ; corpus du train : ces 8 fiches
+sur 64 767 changent, sur ce champ seul. Après, `lire_fiche psup:31191 detail` :
+> - Frais de scolarité selon l'Onisep, période non précisée par ce chiffre : 37000 euros (2026, S4). […]
+> - Texte publié par la source : 37000 euros en 2026 (11000 euros par an en 1re année et en 2e années, 15000 euros en
+>   3e année) (2026, S4). […]
+
+Avant : « Frais de scolarité par an : 11000 euros (2026, S4) ». Plus aucun « par an » seul.
 
 ## 7. B647 : devenir pris aux sœurs du même RNCP
 
@@ -158,7 +167,15 @@ neuf à l'écran (arbitrage de Jarvis). Provenance en base, contrôlée par `t_e
 | UTC psup:43298, Sports Management School univ:eb64b8ab2bc | écartées : D6 (diplômes EDHEC et EDC) |
 | BSB Lyon univ:e1acb0f8fb1 | écartée : SA ligne est relue et InserSup ne la publie pas (effectif sous 20, même cumulé) |
 
-5 fiches, et non 6 comme annoncé à Jarvis avant d'avoir vu BSB Lyon. **Effet : à mesurer sur la base neuve.**
+5 fiches, et non 6 comme annoncé à Jarvis avant d'avoir vu BSB Lyon. **Base neuve** : exactement ces 5 fiches gagnent
+`ecole_devenir_12m`, rien d'autre. Après, `lire_fiche psup:26128` (NEOMA Reims), au lieu de « Insertion
+professionnelle : non disponible (aucune statistique d'insertion publiée n'est rattachée à cette formation) » :
+> - Que deviennent les 57 diplômés suivis (InserSup, promotion 2024 ; chiffres de l'école, tous campus confondus), 12
+>   mois après : 60 % ont un emploi salarié en France ; 10 % continuent leurs études en France ; 30 % sont dans une autre
+>   situation que la source ne détaille pas. Salaire net mensuel médian des salariés en France : 2 640 euros (promotion
+>   2022, la plus récente publiée).
+
+EMLV psup:26110 : la même phrase, 848 diplômés, sans mention (même UAI que le lieu).
 
 ## 8. Ce que Claire affiche après, par type de fiche
 
@@ -198,19 +215,25 @@ une autre, psup:43298** (UTC, diplôme EDHEC) : en-tête sans « Public » (sect
 > - Taux d'accès : 33 % (session 2025, S4) ; […] Définition : Sur tous les candidats qui ont postulé à cette formation,
 >   33 % ont reçu une proposition d'admission, ou en auraient reçu une s'ils n'étaient pas déjà partis ailleurs. […]
 
-## 9. Base neuve : pourquoi elle n'est pas construite
+## 9. Base neuve
 
-Le corpus d'entrée de 9956b97769a3 (b2.json, 4c4e1dd5) n'existe plus (brouillon de session supprimé) : il faut la chaîne
-entière, A, B, B2, C, avec d'abord un témoin d'instrument (le code de la prod doit redonner ce corpus à l'octet). Lanceur
-prêt : `construire.sh` (étapes prep, temoin, corpus, reelle, controles, ecarts), même verrou et même garde que la
-construction V3b ; comparateurs `ecarts_corpus.py` et `ecarts_base.py`, vérifiés sur données jetables (un écart vu,
-l'identique silencieux, une lecture à zéro fiche arrêtée). Les 7 bruts absents de `moteur/data/raw` sont dans
-`ref/v3b-construction-2026-11-19/code/data/raw`, conformes au verrou ET au manifeste de 9956b97769a3 (vérifié fichier
-par fichier).
+Le corpus d'entrée de 9956b97769a3 (b2.json, 4c4e1dd5) n'existait plus (brouillon de session supprimé) : chaîne entière,
+A, B, B2, C, par `construire.sh`, sous le verrou et la garde de la construction V3b, après le ménage du disque fait par
+Jarvis sur l'accord de Matteo (16159). Bruts : `ref/v3b-construction-2026-11-19/code/data/raw`, conformes au verrou ET au
+manifeste de 9956b97769a3 (vérifié fichier par fichier). Comparateurs vérifiés sur données jetables avant usage.
 
-Relevé du 30/11 vers 20h40 : C: 11 223 Mo libres, mémoire disponible 2 153 Mo. La chaîne demande ~1,3 Go de disque au
-pic (bruts liés, pas copiés) et ~3 Go de mémoire à l'étape C ; la garde coupe à 10 752 Mo et 300 Mo. Non lancée, Jarvis
-prévenu. Le ménage de mes deux worktrees finis (2,7 Go) a été refusé par le classifieur de mon harnais ; non contourné.
+| Étape | Résultat |
+|---|---|
+| Témoin (code 71c8bdff) | catalogue d1d1264f et corpus b2 4c4e1dd5 redonnés à l'octet (a.json f799e727, comme le 29/11) : l'instrument tient |
+| Corpus du train | 64 767 fiches de chaque côté, mêmes noms aux mêmes positions ; 8 différentes, `scolarite_annuel_eur` seul (B510) |
+| Étape C | 417 s, pic 3,0 Go ; mémoire jamais sous 531 Mo, C: jamais sous 18 077 Mo |
+| Contrôles | verts ; base promue en lecture seule : fichier 06178b961537, empreinte canonique ca11f5e2d50d |
+| Écarts avec 9956b97769a3 | `champ` 1 ligne (définition du taux d'accès) ; `valeur` 16 avant, 13 après (B510 : 8 × `cout.scolarite_annuel_eur` retiré et 8 × compte du coût baissé de 1 ; B647 : 5 × `ecole_devenir_12m`) ; `meta` 2 lignes (empreintes d'entrée : corpus, table des champs, chemins de travail ; compte des valeurs d'école 3 656 → 3 661) ; 15 tables identiques |
+
+Traces : `clairiere/ref/train-verite-2026-12-01/base/` (base, manifeste, `base_sha.txt`, journaux, `ecarts_*.txt`).
+Défaut de mon lanceur, vu après coup : la copie des journaux du témoin écrasait le `sha.txt` de la base ; corrigé
+(préfixe `prod_`), et le fichier mal nommé renommé `corpus_prod_sha.txt`, l'empreinte de la base recalculée sur le
+fichier.
 
 ## 10. Tests
 
@@ -225,5 +248,14 @@ Chaque test de correctif a été joué rouge sur la version fautive avant le cor
 quand la base est liée dans `data/processed/` du worktree : la sonde compte alors la base et son manifeste comme lus hors
 de l'image ; ce sont les seuls fichiers signalés, et toute version du service les ouvre. Montage, pas code (ligne F4).
 
-Pas encore joués : la suite complète (sous le verrou, sur la tête finale, après la base et le C6 ; message à Jarvis avant).
-`test_v2_route.py` (empreintes) rougira tant que le C6 n'est pas fait : `ATTENDU_V2W` épingle encore cc1b698171e1.
+Après le C6, sur la base neuve (réseau coupé) : les tests d'empreintes, du canary et de l'image
+(`test_v2_route.py`, `test_mode_verificateur.py`, `test_v2g_instance.py`, `test_fiches_c5_base.py`, `test_limite_tour.py`,
+`test_comptes_l1.py`, `test_image_outils_servis.py`, `relecture/test_empreintes_relecture.py`, `test_classement.py`,
+`test_jouer_v05.py`, `test_ab_appels_v05.py`, `test_relecture_prod_base.py`) : 300 réussis, 6 sautés ; `test_metiers.py`,
+`test_train_verite.py`, `api/test_fiche_ecole_b.py` : 157 réussis. Deux préalables d'environnement pour `test_metiers.py`,
+le même échec qu'on aurait sur main : les bruts métiers et la cartographie Parcoursup liés en lecture dans `data/raw` du
+worktree depuis `ref/`. Deux fichiers épinglés à l'ancienne base régénérés par leur script (`fiche_ecole_ref.json`,
+`vecteurs.json`) : seule l'empreinte de la base change dans chacun.
+
+Pas encore jouée : la suite complète (une seule, sous le verrou, sur la tête finale) : Jarvis dit si la consigne v12
+rejoint le train ; dans ce cas, elle se joue après, sur le train avec la consigne.

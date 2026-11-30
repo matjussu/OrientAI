@@ -32,7 +32,9 @@ B2_SERVIE=4c4e1dd50528bc9d1a820ea07d0c3e8e2c68cfb5c1223a02554e254ad09cee14
 CATALOGUE=d1d1264f41d935112e1f36672e96f1a58da9d82b955ec5d94776d3faba9f808d
 mkdir -p "$OUT" "$AV" "$DURABLE"
 echo "$(date +%H:%M:%S) étape $ETAPE : C: $(df -BM --output=avail /mnt/c | tail -1 | tr -dc 0-9) Mo, mémoire $(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo) Mo" >> "$OUT/disque.txt"
-garder() { cp -p "$OUT"/*.log "$OUT"/*.txt "$DURABLE"/ 2>/dev/null || true; cp -p "$AV"/*.log "$AV"/*.txt "$DURABLE"/ 2>/dev/null || true; }
+# Les journaux de la prod (témoin) sont préfixés : sans préfixe, leur sha.txt écrasait celui de la base (vu le 30/11).
+garder() { cp -p "$OUT"/*.log "$OUT"/*.txt "$DURABLE"/ 2>/dev/null || true
+           for f in "$AV"/*.log "$AV"/*.txt; do [ -e "$f" ] && cp -p "$f" "$DURABLE/prod_$(basename "$f")"; done; true; }
 trap garder EXIT
 lourd() {   # lourd <nom> <seuil_memoire_Mo> <commande...>
   local nom=$1 mem=$2; shift 2
@@ -88,7 +90,7 @@ controles)
   if [ "${code:-0}" = 0 ]; then
     rm -f "$OUT/b2.json" "$OUT/base_etape_c.explorateur.json" "$OUT/base_etape_c_formations.csv"
     mv "$OUT/base_etape_c.sqlite" "$OUT/base_etape_c.manifest.json" "$DURABLE"/; chmod a-w "$DURABLE/base_etape_c.sqlite"
-    sha256sum "$DURABLE/base_etape_c.sqlite" > "$DURABLE/sha.txt"
+    sha256sum "$DURABLE/base_etape_c.sqlite" "$DURABLE/base_etape_c.manifest.json" > "$DURABLE/base_sha.txt"
   fi
   exit "${code:-0}" ;;
 ecarts)

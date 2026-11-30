@@ -12,8 +12,8 @@ Les numéros des lignes neuves sont à poser par Claudette 2 (« B? » ici).
 | B490, B577 | F1 | CORRIGÉ dans le train (f60a6865) | « Ces parts portent sur N admis en 2025… » en tête des parts. 1 501 fiches. |
 | B496, B543 | F1 | CORRIGÉ dans le train (b1417b1d), cause non établie | Les deux lignes InserJeunes de même libellé sont dites. 66 fiches, 68 groupes. Ce qui distingue les deux codes reste à lire dans la nomenclature MEFSTAT (vrai correctif, base). |
 | B484 (définition) | F1 | CORRIGÉ dans le train (0b79d2c0), phrase master À VALIDER par Matteo | Taux d'accès expliqué par la phrase de Matteo (16149) ; une définition par espace. La consigne v11, ligne 24, reste chez Claudette 2. |
-| B510 | F1 | CORRIGÉ dans le train (64a2a70b), base neuve à construire | « Par an » limité à des années nommées non lu comme coût annuel. 88 textes Onisep sur 4 667 ; compte en fiches à la construction. |
-| B647 | F2 | CORRIGÉ dans le train (38b8f4fd), base neuve à construire | Devenir unique des sœurs du même RNCP. 5 fiches sur les 9 relevées ; 4 écartées, lignes ci-dessous. |
+| B510 | F1 | CORRIGÉ dans le train (64a2a70b), base neuve 06178b961537 | « Par an » limité à des années nommées non lu comme coût annuel. 88 textes Onisep sur 4 667 ; 8 fiches de la base (SKEMA x3, ESIEA, psup:29429, 31886, 31891, 47995). |
+| B647 | F2 | CORRIGÉ dans le train (38b8f4fd), base neuve 06178b961537 | Devenir unique des sœurs du même RNCP. 5 fiches sur les 9 relevées, mesurées dans la base ; 4 écartées, lignes ci-dessous. |
 
 ## Lignes neuves
 

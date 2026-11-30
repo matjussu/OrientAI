@@ -23,19 +23,20 @@ Empreintes attendues après la mise en prod :
 
 | Empreinte | Avant (prod du 30/11, 3d937b1a) | Après |
 |---|---|---|
-| `src_v2_sha` | cc1b698171e1 | À RELEVER au C6 sur `git archive` de la tête (fdb1268abb43 sur b3d9b3e3, avant C6) |
-| `base_sha_fichier` | 9956b97769a3 | À RELEVER à la construction |
-| `base_empreinte` | fa27712ecab1 | À RELEVER à la construction |
+| `src_v2_sha` | cc1b698171e1 | fdb1268abb43 (C6 8b16ec43, `git archive` de b3d9b3e3 ; `src/v2` inchangé depuis) |
+| `base_sha_fichier` | 9956b97769a3 | 06178b961537 (sha256 complet dans `ref/train-verite-2026-12-01/base/base_sha.txt`) |
+| `base_empreinte` | fa27712ecab1 | ca11f5e2d50d (manifeste 5b3179da27b0) |
 | `prompt_fichier_sha` | b76f2e49189e | inchangé (la consigne v12 n'est pas dans ce train, sauf décision de Jarvis) |
 | `corpus_sha` | 1c66a8112920 | inchangé |
 | version | v2w | inchangée |
 
 ## 1. Avant le go (hors prod)
 
-1. Base construite par `construire.sh` (témoin d'instrument vert, écarts table par table expliqués) et promue dans
-   `clairiere/ref/train-verite-2026-12-01/base/`.
-2. C6 sur la branche : `ATTENDU_V2W` (`src_v2_sha` et `base_sha256` complet), `docs/prod/empreintes_attendues.json`
-   (bloc `v2` et la note), statut du CLAUDE.md. Une suite complète sous le verrou sur la tête finale.
+1. FAIT le 30/11 (21h01-21h17) : base construite par `construire.sh`, témoin d'instrument vert, écarts table par
+   table expliqués (rapport, section 9), promue dans `clairiere/ref/train-verite-2026-12-01/base/` (lecture seule).
+2. FAIT (8b16ec43) : C6, `ATTENDU_V2W`, `docs/prod/empreintes_attendues.json`, `src/api/fiche_ecole_ref.json` et
+   `docs/catalogue/v3b/fiche_ecole_b/vecteurs.json` régénérés. RESTE : statut du CLAUDE.md (à la mise en prod) et une
+   suite complète sous le verrou sur la tête finale (après la décision de Jarvis sur la consigne v12).
 3. Copie de secours de la base neuve et de son manifeste dans `clairiere/bases/` (comme le 30/11 pour 9956b97769a3).
 4. Export de la fusion prêt (`preparer_export.sh`, comme le 30/11), `sha_src_v2` imprimé égal au C6.
 5. Export de retour arrière : `clairiere/ref/metiers-image-2026-11-30/export_71c8bdff` (code servi depuis 19h24 le
