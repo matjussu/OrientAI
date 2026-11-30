@@ -46,12 +46,12 @@ D'où viennent ces étiquettes :
 
 | Famille | ouvert | à confirmer | non revérifié | fermé | Total |
 |---|---|---|---|---|---|
-| F1 | 37 | 36 | 2 | 15 | 90 |
+| F1 | 38 | 35 | 2 | 15 | 90 |
 | F2 | 108 | 0 | 13 | 0 | 121 |
 | F3 | 101 | 0 | 10 | 1 | 112 |
 | F4 | 94 | 0 | 27 | 0 | 121 |
 | sans famille | 0 | 0 | 0 | 195 | 195 |
-| **Total** | 340 | 36 | 52 | 211 | 639 |
+| **Total** | 341 | 35 | 52 | 211 | 639 |
 
 ### F1 ouverts (encore vrais à la passe du 30/11)
 
@@ -59,6 +59,7 @@ D'où viennent ces étiquettes :
 - B25 : « N formation(s) » sans dire que ce sont des fiches, voies confondues
 - B38 : banc vérité du 30/11 sur la prod : vu 3 fois sur 31 occasions, dans 2 tours de prépa sur 7 (« la voie principale est la même pour tous », « rarement », condition des art. 4 et 18 omise)
 - B49 : banc vérité du 30/11 : 1 généralité contredite par un chiffre servi (B773) ; « la mention au bac pèse lourd » revu mot pour mot, non prouvable avec les preuves du banc
+- B96 : rejeu du 30/11 au soir sur la prod : 12 chiffres dérivés servis sur 12 occasions (fractions, totaux de coût), dont 1 faux (« 1 sur 2 » et « 1 sur 10 sans mention » dits pour l'EFREI, qui est à 40 % et 22 %) et 2 arrondis à 2 points ; défaut que seul le vérificateur retirait
 - B142 : une mention de master listée sous deux graphies
 - B151 : la réponse de secours n'a toujours pas de note « non couvert »
 - B175 : l'historique garde le texte du modèle, pas le texte servi
@@ -95,13 +96,15 @@ D'où viennent ces étiquettes :
 
 ### F1 à confirmer (non tranchés le 30/11)
 
-B12, B18, B19, B35, B36, B42, B50, B54, B56, B59, B62, B63, B66, B90, B93, B96, B111, B112, B161, B279, B325, B337, B339, B371, B415, B440, B574, B590, B622, B639, B650, B651, B694, B703, B726, U7.
+B12, B18, B19, B35, B36, B42, B50, B54, B56, B59, B62, B63, B66, B90, B93, B111, B112, B161, B279, B325, B337, B339, B371, B415, B440, B574, B590, B622, B639, B650, B651, B694, B703, B726, U7.
 
-Au banc vérité du 30/11 (une passe, sur la prod) :
+Au banc vérité du 30/11 et à son rejeu du soir (une passe chacun, sur la prod) :
 - B93 et B111 (chiffre prêté à une autre formation) : 0 sur 40 occasions.
+- B36 (CS après un BTS) : 0 sur 3 (rejeu, metiers corrigé ; 1 tour non mesuré faute d'appel par identifiant).
+- B415 (taux d'emploi rapporté à tous les diplômés) : 0 sur 1 (rejeu).
 - B161 (alternance affirmée sans lecture) : 0 sur 1.
 - B279 (fourchette) : aucune occasion.
-- Non joués : B36 (panne de metiers), B415 (requête refusée, erreur du lanceur), B96 et B703 (plafond coupé à tort par le lanceur) ; rejeu prévu.
+- Non joués : B703 et V-SAN-20 tour 2 (plafond du rejeu atteint).
 Ces items restent à confirmer : une passe sans le défaut ne le ferme pas.
 
 ### F1 non revérifiés
@@ -240,7 +243,7 @@ donc **v2** selon la règle de gel (`docs/LIMITES-v1.md`, section 3).
 | B93 · F1 · à confirmer | Fraction dite pour plusieurs formations, adossée par une seule | Banc v2l, V-SAN-19.1 (erreur de fait relevée par le juge, P2 « erreur ») : « à Semur-en-Auxois et Beaune, plus d'un admis sur 3 venait d'un bac techno » ; Beaune 31 % (psup:23083), Semur 40 % (psup:23085). Le vérificateur adosse la fraction dès qu'une valeur la porte (40 %), sans voir qu'elle est dite aussi pour Beaune. Banc de recette v2p du 26/10, V-INF-11.0 (erreur classée) : « Marseille Saint-Charles [...] taux d'accès 47 % » ; la sortie du tour donne 44 % pour Saint-Charles (psup:39214), 47 % est le site d'Aix (psup:39213) dans la même sortie : un pourcentage est adossé dès qu'une valeur de la sortie le porte, quelle que soit la fiche. Sujet de fond nommé par Matteo (13581, 26/10) à la mise en prod de la v2p malgré l'échec sur D1a (`results/multiversion/2026-10-26_recette_v2p/RAPPORT.md`, section 6). | Une fraction dont la phrase désigne plusieurs formations doit être portée par la valeur de chacune ; à concevoir et rejouer sur les archives avant le code. |
 | B94 · F3 · non revérifié | Encart d'aide de la v2l affiché en texte simple par le front en prod | Front fb1ca08 (sonde de rendu du 13/10, `results/demo/2026-10-13-v2l-prod-temoins/front_fb1ca08/`) : les 12 encarts du banc v2l sont visibles en entier, en tête ou en fin selon le niveau ; mais hors du cadre de crise, le 3114 et SOS Amitié ne sont pas des liens `tel:`, et le champ `done.aide` est ignoré (schéma `done` non strict : sans effet sur le flux). Non bloquant pour la prod (l'aide se voit). | Lot front du 14/10 : afficher l'encart depuis `done.aide` (cadre, numéros cliquables), sans le dupliquer avec le texte. |
 | B95 · F3 · non revérifié | Le front reconnaît une crise au contenu (« 3114 » ET « détresse ») | `src/lib/crisis.ts` du front : une réponse d'orientation avec l'encart complet (qui porte le 3114) dans laquelle le modèle écrirait « détresse » s'afficherait dans le cadre « Soutien immédiat », blocs de formations sautés (le texte reste entier). Mesure du 13/10 : 0 sur 12 encarts au banc v2l, les 22 crises dans le cadre comme attendu. | Lot front du 14/10 : décider sur `done.court_circuit` et `done.aide`, plus sur le contenu. |
-| B96 · F1 · à confirmer | **v2m, D1** : totaux et proportions calculés par le code | V-INF-05.1, 1er brouillon v2l : « environ 850 € pour les 3 ans », écarts de 25 000 € et 30 000 € relevés non adossés puis retirés à la réécriture ; la consigne les interdit (`prompt_conseiller_v7_1.txt:22`). 1ers brouillons v2l : 18 montants et 15 effectifs non adossés (`docs/v2/mesures/latence_v2l.txt`). | Outil `calculer` sur des valeurs déjà rendues, ou table fermée de dérivations dans `lire_fiche`/`comparer` ; le résultat entre dans `etat.valeurs`, adossé sans toucher au vérificateur ; libellé qui dit l'hypothèse. `docs/v2/FAISABILITE-v2m-clarte.md`, section 1. |
+| B96 · F1 · ouvert | **v2m, D1** : totaux et proportions calculés par le code | V-INF-05.1, 1er brouillon v2l : « environ 850 € pour les 3 ans », écarts de 25 000 € et 30 000 € relevés non adossés puis retirés à la réécriture ; la consigne les interdit (`prompt_conseiller_v7_1.txt:22`). 1ers brouillons v2l : 18 montants et 15 effectifs non adossés (`docs/v2/mesures/latence_v2l.txt`). | Outil `calculer` sur des valeurs déjà rendues, ou table fermée de dérivations dans `lire_fiche`/`comparer` ; le résultat entre dans `etat.valeurs`, adossé sans toucher au vérificateur ; libellé qui dit l'hypothèse. `docs/v2/FAISABILITE-v2m-clarte.md`, section 1. |
 | B97 · F3 · ouvert | **v2m, D2** : aucune comparaison en tableau | 0 tableau sur 79 réponses v2l (v2i 10, ChatGPT 3 sur 34 ; `docs/v2/mesures/clarte_v2m.json`, témoins verts). Bloc du code : forme `tableau` à partir de 6 formations seulement (`src/api/forme.py:30`) ; v2l : 18 blocs tableau, 30 listes, 11 fiches, 21 sans bloc. | Choisir entre consigne de tableau (vérifié ligne à ligne) et seuil de forme abaissé quand la question compare. Section 2. |
 | B98 · F3 · ouvert | **v2m, D2, front** : une table markdown déborde sur téléphone | Aucun `overflow-x` autour d'une table de `MarkdownTexte` à fb1ca08 (seul `FormationsBlocs.tsx:220-226` en a un) ; déduit du CSS, non vérifié en rendu. | Conteneur défilant focusable pour `table` dans `Message.tsx:241`. |
 | B99 · F3 · ouvert | **v2m, D6** : sources dans le texte, en double avec le pied | v2l : citations entre parenthèses dans 40 réponses sur 79, bloc « Sources : » dans 57 (`clarte_v2m.json`) ; le front affiche le texte tel quel ET la trame `sources` en pied (`TextesOfficiels.tsx:24-78`) ; `done.citations` ignoré (`schemas.ts:153-157`). | Marqueurs numérotés rendus par `rendre_citations`, liste dans une trame, pastilles côté front ; back et front livrés ensemble. Section 3. |
