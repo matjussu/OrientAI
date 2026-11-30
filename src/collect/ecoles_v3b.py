@@ -125,6 +125,7 @@ SABOTAGES = {
     "incoherent_affiche": "V3b T-V3B-INCOHERENT : nombres d'une ligne qui se contredit affichés",
     "places_portee_tue": "V3b T-V3B-PORTEE : places pour toute l'école sans le dire",
     "entree_absente": "V3b T-V3B-ENTREE : fiche sans « après quoi on y entre »",
+    "devenir_soeur_ignore": "B647 : fiche sans ligne relue laissée sans le devenir de ses sœurs du même RNCP (comme avant)",
     "concours_compte_large": "V3b T-V3B-CONCOURS : porte comptée dans la banque sans la nommer",
     "tiers_par_siren": "V3b T-V3B-TIERS : « délivré par » tiré du SIREN",
     "taux_brut_seul": "V3b T-V3B-EMPLOI : taux d'emploi brut seul",
@@ -389,6 +390,13 @@ class EcolesV3b:
 
     def _devenir(self, cle: str, a: dict) -> dict | None:
         c, v = C.couple_insersup(self.t, cle), self.t["tiers"].get(cle)
+        provenance = None
+        if c is None and self.sabotage != "devenir_soeur_ignore":
+            # B647 (ordre 2026-11-30-2035) : sans ligne relue pour la fiche, la ligne unique de ses sœurs du même RNCP
+            # (controles_v3b.couple_soeur, qui écarte D6 et les sœurs à lignes différentes). Levier `devenir_soeur_ignore`.
+            s = C.couple_soeur(self.t, cle)
+            if s is not None:
+                c, provenance = s[:3], {"rncp": a["rncp"], "cle": s[3]}
         if c is None or (v and v["verdict"] == "autre_ecole"):
             return None                       # pas de ligne relue ; ou une autre école délivre (D6)
         e = self.t["insersup"][f"{c[1]}|{c[2]}"]
@@ -402,6 +410,8 @@ class EcolesV3b:
             d["salaire_median_12"] = e["salaire_median_12"]
         if e["uai"] != a["uai"]:
             d["mention"] = C.MENTION_TOUS_CAMPUS        # B523, Matteo 15724, option A
+        if provenance:
+            d["provenance"] = provenance
         return d
 
     def _ecrire(self, id_: str, cle: str, a: dict) -> None:

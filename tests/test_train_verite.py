@@ -207,3 +207,56 @@ def test_b510_par_an_entier_garde(texte, monkeypatch):
     monkeypatch.delenv("ORIENTIA_SABOTAGE_COUTS", raising=False)
     assert lire_cout_onisep(texte).annuel_eur is not None, texte
 
+
+# ── B647 : devenir d'une fiche sans ligne relue, pris à ses sœurs du même RNCP (construction, controles_v3b) ─────────
+# Clés relevées dans la base 9956b97769a3 (champ ecole_cle) le 30/11. Cinq reçoivent la ligne InserSup unique de leurs
+# sœurs ; ESRA Rennes a deux sœurs aux lignes différentes (rien à choisir) ; UTC et Sports Management School ont leur
+# diplôme délivré par une autre école (D6 : jamais le devenir de l'école délivrante sur un lieu partenaire) ; BSB Lyon a
+# SA ligne relue, qu'InserSup ne publie pas (« effectif sous 20, même cumulé ») : la source a parlé, on ne la remplace pas.
+RECOIVENT = {"AF.10549|0142124H": ("0760168V", "M000050"), "AF.84300|0922973G": ("0760168V", "M000050"),
+             "AF.73289|0922369A": ("0922369A", "M000091"), "AF.32386|0510088U": ("0760167U", "M000153")}
+ECARTEES = ["AF.124067|0352252H", "AF.125697|0601223D", "AF.57525|0756500H", "AF.101835|0694373D"]
+
+
+def test_b647_couple_soeur_sur_les_tables_gelees(monkeypatch):
+    from src.collect import controles_v3b as C
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_C", raising=False)
+    T = C.tables()
+    for cle, couple in RECOIVENT.items():
+        assert C.couple_insersup(T, cle) is None, cle                  # aucune ligne relue pour la fiche elle-même
+        s = C.couple_soeur(T, cle)
+        assert s is not None and s[1:3] == couple and T["actions"][s[3]]["rncp"] == T["actions"][cle]["rncp"], (cle, s)
+    for cle in ECARTEES:
+        assert C.couple_soeur(T, cle) is None, cle
+
+
+def test_b647_devenir_de_la_soeur_avec_provenance_et_mention(monkeypatch):
+    from src.collect import controles_v3b as C
+    from src.collect.ecoles_v3b import EcolesV3b
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_C", raising=False)
+    T = C.tables()
+    e = EcolesV3b([], [], [], T)
+    neoma = e._devenir("AF.32386|0510088U", T["actions"]["AF.32386|0510088U"])
+    assert (neoma["uai"], neoma["diplome"]) == ("0760167U", "M000153") and neoma["mention"] == C.MENTION_TOUS_CAMPUS
+    assert neoma["provenance"]["rncp"] == T["actions"]["AF.32386|0510088U"]["rncp"]
+    emlv = e._devenir("AF.73289|0922369A", T["actions"]["AF.73289|0922369A"])
+    assert emlv["uai"] == "0922369A" and "mention" not in emlv                  # même UAI que le lieu : B523 ne joue pas
+    for cle in ECARTEES:
+        assert e._devenir(cle, T["actions"][cle]) is None
+    e.sabotage = "devenir_soeur_ignore"
+    assert e._devenir("AF.32386|0510088U", T["actions"]["AF.32386|0510088U"]) is None
+
+
+def test_b647_controle_t_emploi_accepte_la_soeur_et_rougit_sinon(monkeypatch):
+    from src.collect import controles_v3b as C
+    from src.collect.ecoles_v3b import EcolesV3b
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_C", raising=False)
+    T = C.tables()
+    cle = "AF.32386|0510088U"                                                           # NEOMA Reims
+    d = EcolesV3b([], [], [], T)._devenir(cle, T["actions"][cle])
+    fs = lambda dev: {"psup:26128": {"ecole_cle": (None, cle), "ecole_devenir_12m": (None, json.dumps(dev))}}  # noqa: E731
+    assert C.t_emploi(None, T, fs(d)) == []
+    faux = {**d, "provenance": {**d["provenance"], "cle": "AF.10549|0142124H"}}
+    assert any("B647" in x for x in C.t_emploi(None, T, fs(faux)))
+    sans = {k: v for k, v in d.items() if k != "provenance"}
+    assert any("hors des tables relues" in x for x in C.t_emploi(None, T, fs(sans)))
