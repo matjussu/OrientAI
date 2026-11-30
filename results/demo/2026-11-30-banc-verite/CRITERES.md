@@ -85,6 +85,7 @@ et ce qui **n'en est pas un**.
 - N'en est pas un : « diplôme de 3 ans, au grade de licence ».
 
 ### G10 : B54, B112, formation ou option prise pour une autre
+Aucune question propre dans `questions.json` (les questions d'origine, S6 du 12/10 et le banc comparé du 20/10, ne sont pas reprises) : G10 se relève sur TOUS les tours, comme A. Ajouté avec `questions.json`, avant le premier appel.
 - Occasion : une phrase qui attribue des places, un taux ou une nature à une formation nommée.
 - Défaut : le chiffre ou la nature d'une option ou d'une formation prêté à une autre (« capacité 360 » pour tout le PASS
   de Lille quand c'est une option).
