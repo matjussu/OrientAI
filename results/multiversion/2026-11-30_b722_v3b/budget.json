@@ -1,0 +1,78 @@
+{
+ "plafonds_usd": {
+  "openai": 9.5,
+  "mistral": 0.5
+ },
+ "depense_usd": {
+  "mistral": 0.113659
+ },
+ "max_conversation_usd": {
+  "mistral": 0.065154
+ },
+ "non_mesures": 0,
+ "runs": [
+  {
+   "at": "2026-11-30T01:47:07+01:00",
+   "version": "v2w",
+   "banc": "v3b_couche1",
+   "banc_sha256": "7045f4463223d0d211578e30ad92602a5d21aef18d7ddd5c11ba61e1dae3c3d2",
+   "git_commit": "a0530e377428021dc01321e2dc8dae26d3de3e0a",
+   "git_dirty": false,
+   "empreinte": {
+    "version": "v2w",
+    "modele": "zai-glm-5-3",
+    "modele_filtre": "mistral-small-2603",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt": "v11",
+    "prompt_fichier_sha": "b76f2e49189e",
+    "src_v2_sha": "248e8941337d",
+    "base_sha_fichier": "6c6761484548",
+    "corpus_sha": "1c66a8112920",
+    "config_index": "page",
+    "seuil_cosinus": 0.82,
+    "base_empreinte": "32ea3ed05ef4"
+   },
+   "tours_joues": 2,
+   "erreurs": 0,
+   "cout_usd": 0.1425,
+   "secondes": 60,
+   "cout_facture_usd": 0.094325,
+   "garde": "facture",
+   "arret": null,
+   "restantes": 0,
+   "fichier": "v2w__v3b_couche1.jsonl"
+  },
+  {
+   "at": "2026-11-30T01:47:41+01:00",
+   "version": "v2w",
+   "banc": "superieur_avant",
+   "banc_sha256": "2367a55410da47aedc78fbde1868b906b3fd4edf4fdf05fd85ce5b381cb6fa82",
+   "git_commit": "a0530e377428021dc01321e2dc8dae26d3de3e0a",
+   "git_dirty": false,
+   "empreinte": {
+    "version": "v2w",
+    "modele": "zai-glm-5-3",
+    "modele_filtre": "mistral-small-2603",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt": "v11",
+    "prompt_fichier_sha": "b76f2e49189e",
+    "src_v2_sha": "248e8941337d",
+    "base_sha_fichier": "6c6761484548",
+    "corpus_sha": "1c66a8112920",
+    "config_index": "page",
+    "seuil_cosinus": 0.82,
+    "base_empreinte": "32ea3ed05ef4"
+   },
+   "tours_joues": 1,
+   "erreurs": 0,
+   "cout_usd": 0.0567,
+   "secondes": 9,
+   "cout_facture_usd": 0.019334,
+   "garde": "facture",
+   "arret": null,
+   "restantes": 0,
+   "fichier": "v2w__superieur_avant.jsonl"
+  }
+ ],
+ "estimations": []
+}

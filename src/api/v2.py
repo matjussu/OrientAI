@@ -306,6 +306,8 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # 673597207c53 sur git archive de c51b37b3 (même mesure sur main a8f8cbfe : ce6cfdaf490a) ; base NEUVE 9956b97769a3,
 # empreinte canonique fa27712ecab1 (avant 6c6761484548, 32ea3ed05ef4 : deux colonnes du nom Parcoursup dans formation,
 # rien d'autre). À merger avec l'envoi de la base sur le volume et la variable ORIENTIA_BASE_C_PATH, jamais avant.
+# Train 2026-12-01 (B733 puis B722 par merge, ordre 2026-11-30-0815) : le relevé B722 (248e8941337d, base 6c6761484548)
+# est caduc ; src_v2_sha ci-dessous est celui de B733 SEUL, NON RELEVÉ pour l'ensemble. C6 à refaire à la fin du train.
 ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "673597207c53", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "1c66a8112920", "base_sha256": "9956b97769a318af47e045b14d452d46e0bc3fe120d5d4d14897f144337bcaa0"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code

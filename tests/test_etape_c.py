@@ -99,7 +99,8 @@ def test_pres_de_inclusif_distance_exactement_egale_au_rayon(base):
 
 
 def test_part_bac_pro_min_inclusif(base):
-    assert _ids(outils.chercher_formations(base, part_bac_pro_min=20)) == ["psup:2", "psup:3"]
+    # B722 : sans tri, places décroissantes (psup:3 a 40 places, psup:2 en a 30) ; le seuil garde les deux.
+    assert _ids(outils.chercher_formations(base, part_bac_pro_min=20)) == ["psup:3", "psup:2"]
 
 
 def test_licence_inclut_las_mais_las_n_inclut_pas_licence(base):

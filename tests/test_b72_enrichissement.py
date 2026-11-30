@@ -135,7 +135,10 @@ def test_litteral_avant_enrichissement_chercher(v2i, levier):
     r = _chercher(v2i, intitule_contient="orthophonie")
     assert r.meta["nb_resultats"] == 24 and r.ids[0] == "psup:4591"   # 23 sur la v2t ; train 1 : + 1 CCO neuve (17/11)
     levier("litteral_apres")
-    assert "psup:4591" not in _chercher(v2i, intitule_contient="orthophonie").ids
+    # B722 (29/11) : la liste est rangée par places ; sans le départage littéral, psup:4591 (45 places) n'est plus en
+    # tête (le CCO psup:26345, 136 places, y passe ; relevé du 29/11 sur la base servie). Avant B722, le témoin était
+    # « absente des 20 », vrai par l'ordre des ids seul (« psup:4591 » rangé après les « psup:2... » en chaîne).
+    assert _chercher(v2i, intitule_contient="orthophonie").ids[0] != "psup:4591"
 
 
 @sur_base

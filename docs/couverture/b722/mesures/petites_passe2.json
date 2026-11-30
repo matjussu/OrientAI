@@ -1,0 +1,221 @@
+{
+ "cas": [
+  {
+   "id": "psup_app:44127",
+   "intitule": "BTS - Services - Comptabilité et gestion - en apprentissage",
+   "args": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "Comptabilité et gestion",
+    "regions": [
+     "Hauts-de-France"
+    ],
+    "limite": 20
+   },
+   "n": 73,
+   "rang_avant": 67,
+   "rang_r1": 63,
+   "vue_avant": false,
+   "vue_r1": false
+  },
+  {
+   "id": "psup_app:45176",
+   "intitule": "BTS - Production - Maintenance des systèmes - option A Systèmes de production - en apprentissage",
+   "args": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "option A Systèmes de production",
+    "regions": [
+     "Auvergne-Rhône-Alpes"
+    ],
+    "limite": 20
+   },
+   "n": 62,
+   "rang_avant": 53,
+   "rang_r1": 40,
+   "vue_avant": false,
+   "vue_r1": false
+  },
+  {
+   "id": "psup_app:40601",
+   "intitule": "BTS - Services - Comptabilité et gestion - en apprentissage",
+   "args": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "Comptabilité et gestion",
+    "regions": [
+     "Grand Est"
+    ],
+    "limite": 20
+   },
+   "n": 86,
+   "rang_avant": 54,
+   "rang_r1": 54,
+   "vue_avant": false,
+   "vue_r1": false
+  },
+  {
+   "id": "psup_app:26420",
+   "intitule": "BTS - Production - Electrotechnique - en apprentissage",
+   "args": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "Electrotechnique",
+    "regions": [
+     "Auvergne-Rhône-Alpes"
+    ],
+    "limite": 20
+   },
+   "n": 49,
+   "rang_avant": 32,
+   "rang_r1": 28,
+   "vue_avant": false,
+   "vue_r1": false
+  },
+  {
+   "id": "psup:35609",
+   "intitule": "Licence - Economie",
+   "args": {
+    "types": [
+     "licence"
+    ],
+    "intitule_contient": "Economie",
+    "regions": [
+     "Auvergne-Rhône-Alpes"
+    ],
+    "limite": 20
+   },
+   "n": 23,
+   "rang_avant": 15,
+   "rang_r1": 11,
+   "vue_avant": true,
+   "vue_r1": true
+  },
+  {
+   "id": "psup:35440",
+   "intitule": "Licence - Langues, littératures et civilisations étrangères et régionales",
+   "args": {
+    "types": [
+     "licence"
+    ],
+    "intitule_contient": "Langues, littératures et civilisations étrangères et régionales",
+    "regions": [
+     "Auvergne-Rhône-Alpes"
+    ],
+    "limite": 20
+   },
+   "n": 51,
+   "rang_avant": 14,
+   "rang_r1": 40,
+   "vue_avant": true,
+   "vue_r1": false
+  },
+  {
+   "id": "psup_app:10969",
+   "intitule": "BUT - Gestion des entreprises et des administrations - en apprentissage",
+   "args": {
+    "types": [
+     "but"
+    ],
+    "intitule_contient": "Gestion des entreprises et des administrations",
+    "regions": [
+     "Île-de-France"
+    ],
+    "limite": 20
+   },
+   "n": 23,
+   "rang_avant": 14,
+   "rang_r1": 19,
+   "vue_avant": true,
+   "vue_r1": true
+  },
+  {
+   "id": "psup_app:9892",
+   "intitule": "BUT - Gestion des entreprises et des administrations - en apprentissage",
+   "args": {
+    "types": [
+     "but"
+    ],
+    "intitule_contient": "Gestion des entreprises et des administrations",
+    "regions": [
+     "Île-de-France"
+    ],
+    "limite": 20
+   },
+   "n": 23,
+   "rang_avant": 22,
+   "rang_r1": 20,
+   "vue_avant": false,
+   "vue_r1": true
+  },
+  {
+   "id": "psup:31659",
+   "intitule": "CPGE - ECG",
+   "args": {
+    "types": [
+     "cpge"
+    ],
+    "intitule_contient": "ECG",
+    "regions": [
+     "Île-de-France"
+    ],
+    "limite": 20
+   },
+   "n": 80,
+   "rang_avant": 71,
+   "rang_r1": 32,
+   "vue_avant": false,
+   "vue_r1": false
+  },
+  {
+   "id": "psup:2221",
+   "intitule": "CPGE - ECT - Option technologique",
+   "args": {
+    "types": [
+     "cpge"
+    ],
+    "intitule_contient": "Option technologique",
+    "regions": [
+     "Provence-Alpes-Côte d'Azur"
+    ],
+    "limite": 20
+   },
+   "n": 66,
+   "rang_avant": 16,
+   "rang_r1": 42,
+   "vue_avant": true,
+   "vue_r1": false
+  },
+  {
+   "id": "psup:21945",
+   "intitule": "DN MADE - Graphisme",
+   "args": {
+    "types": [
+     "dn_made"
+    ],
+    "intitule_contient": "Graphisme",
+    "regions": [
+     "Île-de-France"
+    ],
+    "limite": 20
+   },
+   "n": 26,
+   "rang_avant": 13,
+   "rang_r1": 24,
+   "vue_avant": true,
+   "vue_r1": false
+  }
+ ],
+ "ecartes": {
+  "bts": 0,
+  "licence": 4,
+  "but": 107,
+  "cpge": 2,
+  "dn_made": 32,
+  "autre": 578
+ }
+}

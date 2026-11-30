@@ -43,9 +43,15 @@ def test_filiere_sigle_depliee(outils):
 
 
 def _intitule_par_mots(outils) -> bool:
+    """« CIEL » se lit comme un mot (sigle déplié), jamais comme la sous-chaîne de « distanCIEL ». B722 (29/11) : la
+    liste rangée par places met en tête psup:20780, un vrai BTS CIEL (« Cybersécurité, Informatique et réseaux,
+    ELectronique ») « entièrement en distanciel » ; l'ancien prédicat refusait tout intitulé contenant « distanciel » et ne
+    tenait que par l'ordre des ids. La propriété : chaque fiche rendue est un BTS CIEL ; et, pour que le levier
+    `intitule_sous_chaine` soit vu, aucune fiche « distanciel » qui ne l'est pas."""
     r = outils.executer("chercher_formations", {"types": ["bts"], "intitule_contient": "CIEL"})
     textes = [outils.par_id[i]["intitule_norm"] for i in r.ids]
-    return bool(textes) and all("cybersecurite" in t for t in textes) and not any("distanciel" in t for t in textes)
+    return bool(textes) and all("cybersecurite" in t for t in textes) and \
+        not any("distanciel" in t and "cybersecurite" not in t for t in textes)
 
 
 @base_requise

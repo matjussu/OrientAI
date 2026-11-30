@@ -1,0 +1,13 @@
+bts      psup_app:44127 n=73   avant=  67      R1=  63      Comptabilité et gestion / Hauts-de-France
+bts      psup_app:45176 n=62   avant=  53      R1=  40      option A Systèmes de production / Auvergne-Rhône-Alpes
+bts      psup_app:40601 n=86   avant=  54      R1=  54      Comptabilité et gestion / Grand Est
+bts      psup_app:26420 n=49   avant=  32      R1=  28      Electrotechnique / Auvergne-Rhône-Alpes
+licence  psup:35609   n=23   avant=  15 vue  R1=  11 vue  Economie / Auvergne-Rhône-Alpes
+licence  psup:35440   n=51   avant=  14 vue  R1=  40      Langues, littératures et civilisations é / Auvergne-Rhône-Alpes
+but      psup_app:10969 n=23   avant=  14 vue  R1=  19 vue  Gestion des entreprises et des administr / Île-de-France
+but      psup_app:9892 n=23   avant=  22      R1=  20 vue  Gestion des entreprises et des administr / Île-de-France
+cpge     psup:31659   n=80   avant=  71      R1=  32      ECG / Île-de-France
+cpge     psup:2221    n=66   avant=  16 vue  R1=  42      Option technologique / Provence-Alpes-Côte d'Azur
+dn_made  psup:21945   n=26   avant=  13 vue  R1=  24      Graphisme / Île-de-France
+
+11 cas ; attendue vue : avant 5, R1 3 ; tirages écartés (liste non coupée) : {'bts': 0, 'licence': 4, 'but': 107, 'cpge': 2, 'dn_made': 32, 'autre': 578}

@@ -217,9 +217,46 @@ def _cle(champ: str, session: str | None) -> str:
     return champ if session in (None, SANS_SESSION) else f"{champ}@{session}"
 
 
+# B722 (ordre 2026-11-29-1625, GO de Matteo 16077) : sans tri ni pres_de, la liste post-bac sort des places les plus
+# nombreuses aux plus petites (session de l'appel), puis par id ; les fiches sans chiffre de places publié à la fin.
+# Rejeu gratuit du 29/11 sur la base servie 6c6761484548 : la fiche attendue est visible dans 18 cas sur 18, contre 10
+# avec l'ordre des ids (docs/couverture/b722/CONCEPTION.md, mesures/2_regles.txt). Les masters gardent l'ordre des ids
+# (B740, non mesuré). Levier ORIENTIA_SABOTAGE_V2=ordre_par_id : l'ordre d'avant, sans résumé, donc l'en-tête d'avant.
+CHAMP_ORDRE = "places"
+# Raison écrite par la construction pour 2 560 des 2 645 fiches post-bac sans places 2025 (relevé du 29/11, même base).
+RAISON_NOUVELLE = "nouvelle au catalogue 2026"
+
+
+def _ordre_par_id() -> bool:
+    import os
+    return os.environ.get("ORIENTIA_SABOTAGE_V2") == "ordre_par_id"
+
+
+def _ordre_de(vals: dict[str, dict[str, dict]], ids: list[str], session: str) -> tuple[dict[str, tuple], dict]:
+    cle_v, cles, sans, nouvelles = _cle(CHAMP_ORDRE, session), {}, 0, 0
+    for i in ids:
+        x = vals.get(i, {}).get(cle_v)
+        v = x["valeur"] if x and x["statut"] == "disponible" else None
+        cles[i] = (v is None, -(v or 0), i)
+        if v is None:
+            sans += 1
+            nouvelles += bool(x and RAISON_NOUVELLE in (x["raison"] or ""))
+    return cles, {"champ": CHAMP_ORDRE, "session": session, "sans_chiffre": sans, "nouvelles_2026": nouvelles}
+
+
+def ordre_places(base: Base, ids: list[str], session: str) -> tuple[dict[str, tuple], dict] | None:
+    """Clé de rang de chaque id (places décroissantes, sans chiffre à la fin, puis id) et résumé pour l'en-tête. La
+    couche v2 l'applique à ses fusions de plusieurs appels, pour que la base et elle rangent par la même clé. None sous
+    le levier `ordre_par_id`."""
+    if _ordre_par_id():
+        return None
+    return _ordre_de(_valeurs(base, ids, [(CHAMP_ORDRE, session)]), ids, session)
+
+
 def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitule_contient, apprentissage, statut,
                 communes, departements, regions, regions_academiques, pres_de, seuils, session, champs, tri, limite,
-                champs_defaut, tris_admis, secteurs=None, domaines=None, types_en_plus=None) -> dict:
+                champs_defaut, tris_admis, secteurs=None, domaines=None, types_en_plus=None,
+                ordre_places: bool = False) -> dict:
     if limite is not None and (limite < 1 or limite > LIMITE_MAX):
         raise FiltreInvalide(f"limite {limite} hors de [1, {LIMITE_MAX}]")
     appliques: dict = {"session": session}
@@ -350,6 +387,13 @@ def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitu
         appliques["tri"] = {"champ": tri["champ"], "sens": "desc" if desc else "asc"}
     elif pres_de:
         lignes.sort(key=lambda r: (distances.get(r["id"]) is None, distances.get(r["id"]) or 0, r["id"]))
+    resume_ordre = None
+    if ordre_places and not tri and not pres_de and not _ordre_par_id():
+        # B722 : `vals` porte déjà les places de la session (CHAMPS_DEFAUT_POSTBAC) ; à défaut, _ordre_de les lit absentes.
+        if (CHAMP_ORDRE, session) not in a_rendre:
+            vals = {i: {**vals[i], **v} for i, v in _valeurs(base, list(vals), [(CHAMP_ORDRE, session)]).items()}
+        cles, resume_ordre = _ordre_de(vals, [r["id"] for r in lignes], session)
+        lignes.sort(key=lambda r: cles[r["id"]])
 
     total = len(lignes)
     par_type = dict(sorted(Counter(r["type"] for r in lignes).items(), key=lambda x: (-x[1], x[0])))
@@ -375,6 +419,8 @@ def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitu
            "ecartees_non_disponible": ecartees, "resultats": resultats, "sources": sources}
     if domaines:
         res["par_type"] = par_type   # décompte avant la troncature : rendu seulement avec le filtre domaines
+    if resume_ordre:
+        res["ordre"] = resume_ordre  # décompte avant la troncature : la ligne d'en-tête de la v2 (B722)
     return res
 
 
@@ -403,7 +449,7 @@ def chercher_formations(base: Base, *, types: list[str] | None = None, filieres:
                        communes=communes, departements=departements, regions=regions, regions_academiques=None,
                        pres_de=pres_de, seuils=seuils, session=session, champs=champs, tri=tri, limite=limite,
                        champs_defaut=CHAMPS_DEFAUT_POSTBAC, tris_admis=TRIS_POSTBAC, domaines=domaines,
-                       types_en_plus=types_en_plus)
+                       types_en_plus=types_en_plus, ordre_places=True)
 
 
 def chercher_masters(base: Base, *, mention_contient: str | None = None, secteurs: list[str] | None = None,

@@ -1,0 +1,25 @@
+tête 1eec42b2b9716fda1b012d8934f4dfaf18ec6a64 ; base 6c6761484548 ; catalogue /home/matteo_linux/projets/clairiere/ref/v3b-construction-2026-11-19/out ; 30/11 00:00
+rc=0 tests/test_v2_etape4.py (garde 1024 Mo) | 24 passed in 14.58s | minimum vu : mémoire 3549 Mo, C: 20592 Mo | C: 20592 Mo, mémoire 3829 Mo
+rc=0 tests/test_v2_etape5.py (garde 1024 Mo) | 24 passed in 13.68s | minimum vu : mémoire 2961 Mo, C: 20585 Mo | C: 20587 Mo, mémoire 3855 Mo
+rc=0 tests/test_v2_etape6.py (garde 1024 Mo) | 47 passed in 3.58s | minimum vu : mémoire 3794 Mo, C: 20586 Mo | C: 20586 Mo, mémoire 3844 Mo
+rc=0 tests/test_v2_fil.py (garde 1024 Mo) | 25 passed in 54.33s | minimum vu : mémoire 3157 Mo, C: 20220 Mo | C: 20618 Mo, mémoire 3849 Mo
+rc=0 tests/test_v2_poursuites.py (garde 1024 Mo) | 4 passed in 0.08s | minimum vu : mémoire 3843 Mo, C: 20618 Mo | C: 20618 Mo, mémoire 3847 Mo
+rc=0 tests/test_v2r_p1.py (garde 1024 Mo) | 38 passed in 21.49s | minimum vu : mémoire 3557 Mo, C: 20616 Mo | C: 20618 Mo, mémoire 3864 Mo
+rc=0 tests/test_v2s_p2.py (garde 1024 Mo) | 37 passed in 105.56s (0:01:45) | minimum vu : mémoire 3310 Mo, C: 20617 Mo | C: 20619 Mo, mémoire 3903 Mo
+rc=0 tests/test_v3b_controles_globaux.py (garde 1024 Mo) | 1 passed, 6 skipped in 0.10s | minimum vu : mémoire 3901 Mo, C: 20619 Mo | C: 20619 Mo, mémoire 3904 Mo
+rc=0 tests/test_v3b_ecarts_construction.py (garde 1024 Mo) | 9 passed in 0.11s | minimum vu : mémoire 3890 Mo, C: 20619 Mo | C: 20619 Mo, mémoire 3894 Mo
+rc=0 tests/test_verificateur_observation.py (garde 1024 Mo) | 11 passed in 0.43s | minimum vu : mémoire 3886 Mo, C: 20619 Mo | C: 20620 Mo, mémoire 3890 Mo
+rc=0 tests/test_verificateur_periode_v2l.py (garde 1024 Mo) | 11 passed in 0.09s | minimum vu : mémoire 3886 Mo, C: 20620 Mo | C: 20619 Mo, mémoire 3890 Mo
+rc=0 tests/test_verificateur_voix_a.py (garde 1024 Mo) | 20 passed in 0.10s | minimum vu : mémoire 3883 Mo, C: 20619 Mo | C: 20619 Mo, mémoire 3884 Mo
+rc=0 tests/test_visite_de_la_base.py (garde 1024 Mo) | 4 passed in 482.46s (0:08:02) | minimum vu : mémoire 1944 Mo, C: 19676 Mo | C: 19676 Mo, mémoire 3998 Mo
+rc=0 tests/test_vitesse_lot1.py (garde 1024 Mo) | 19 passed in 1.28s | minimum vu : mémoire 3956 Mo, C: 19676 Mo | C: 19683 Mo, mémoire 4006 Mo
+rc=0 tests/api/test_alerte_402.py (garde 1024 Mo) | 19 passed in 0.48s | minimum vu : mémoire 4001 Mo, C: 19768 Mo | C: 20561 Mo, mémoire 4007 Mo
+rc=0 tests/api/test_cerveau.py (garde 1024 Mo) | 79 passed in 1.55s | minimum vu : mémoire 3939 Mo, C: 20561 Mo | C: 20561 Mo, mémoire 4006 Mo
+rc=0 tests/api/test_clairiere.py (garde 1024 Mo) | 22 passed in 0.47s | minimum vu : mémoire 4002 Mo, C: 20561 Mo | C: 20561 Mo, mémoire 4005 Mo
+rc=0 tests/api/test_comptes_l1.py (garde 1024 Mo) | 151 passed in 5.84s | minimum vu : mémoire 3948 Mo, C: 20561 Mo | C: 20561 Mo, mémoire 4005 Mo
+rc=0 tests/api/test_controle_cle.py (garde 1024 Mo) | 5 passed in 0.38s | minimum vu : mémoire 4000 Mo, C: 20561 Mo | C: 20561 Mo, mémoire 4005 Mo
+rc=0 tests/api/test_debit_par_sujet_fiches.py (garde 1024 Mo) | 6 passed in 0.84s | minimum vu : mémoire 4001 Mo, C: 20561 Mo | C: 20561 Mo, mémoire 4008 Mo
+rc=0 tests/api/test_fiche_ecole_b.py (garde 1024 Mo) | 42 passed in 9.66s | minimum vu : mémoire 3950 Mo, C: 20561 Mo | C: 20561 Mo, mémoire 4002 Mo
+rc=1 tests/api/test_fiches_c5_base.py (garde 1024 Mo) | 1 failed, 2 passed, 6 skipped in 0.48s | minimum vu : mémoire 3999 Mo, C: 20561 Mo | C: 20561 Mo, mémoire 4003 Mo
+FAILED tests/api/test_fiches_c5_base.py::test_gc5_4_src_v2_intact - Assertion...
+ARRÊT au fichier tests/api/test_fiches_c5_base.py (rc=1 ; 99 = garde, 124 = délai, 1 = échec) après 22 fichiers, 600 verts
