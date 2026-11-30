@@ -1,0 +1,306 @@
+   852 | admis_bilan_final | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    35 | admis_bilan_final | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | admis_bilan_final | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | admis_bilan_final | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+   857 | alternance | formation absente de la session 2025 : les données d'apprentissage de cette session ne disent pas si elle existe en alternance
+   966 | candidats_classes | la page publique n'affiche pas ce chiffre pour cette formation
+   852 | candidats_classes | formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats
+    35 | candidats_classes | chiffre publié sur la page officielle de la formation, pas encore repris ici
+    19 | candidats_classes | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | candidats_classes | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+ 10412 | candidats_ont_choisi_d_integrer | chiffre publié sur la page officielle de la formation, pas encore repris ici
+   852 | candidats_ont_choisi_d_integrer | formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats
+    19 | candidats_ont_choisi_d_integrer | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+    16 | candidats_ont_choisi_d_integrer | la page publique n'affiche pas ce chiffre pour cette formation
+     7 | candidats_ont_choisi_d_integrer | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+   852 | candidats_ont_postule | formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats
+    35 | candidats_ont_postule | chiffre publié sur la page officielle de la formation, pas encore repris ici
+    19 | candidats_ont_postule | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | candidats_ont_postule | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+     4 | candidats_ont_postule | la page publique n'affiche pas ce chiffre pour cette formation
+ 10412 | candidats_ont_pu_recevoir_une_proposition | chiffre publié sur la page officielle de la formation, pas encore repris ici
+   852 | candidats_ont_pu_recevoir_une_proposition | formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats
+    19 | candidats_ont_pu_recevoir_une_proposition | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | candidats_ont_pu_recevoir_une_proposition | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+     4 | candidats_ont_pu_recevoir_une_proposition | la page publique n'affiche pas ce chiffre pour cette formation
+    17 | candidatures_campagne_precedente | données ouvertes 2025 incomplètes pour ce master
+     9 | candidatures_campagne_precedente | la fiche publique n'affiche pas ce chiffre pour ce master
+  7687 | capacite_accueil | chiffre publié sur la page officielle de la formation, pas encore repris ici
+   398 | capacite_accueil | la fiche publique affiche la capacité de la campagne en cours (2026)
+    82 | capacite_accueil | master absent de MonMaster 2026 : capacité de la campagne 2025 (open data) en 2025
+   852 | classes_phase_principale | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    35 | classes_phase_principale | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | classes_phase_principale | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | classes_phase_principale | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+  8167 | cout | coût des masters non renseigné
+  1369 | cout | aucune formation Onisep de ce lieu ne correspond à cet intitulé
+  1014 | cout | l'Onisep ne publie pas de coût lisible pour cette formation
+   416 | cout | aucune formation de ce lieu d'enseignement dans les données de l'Onisep
+   247 | cout | double licence : deux inscriptions en licence ; le coût d'une double inscription n'est pas dans nos sources
+   119 | cout | double diplôme : la licence et un autre diplôme qui n'est pas une licence ; le coût de cet autre diplôme n'est pas dans nos sources
+    88 | cout | plusieurs formations Onisep de même intitulé à ce lieu, avec des coûts différents
+    82 | cout | l'Onisep ne publie pas de coût pour les formations de ce type à ce lieu
+    50 | cout | coûts différents selon les formations de ce type à ce lieu (Onisep)
+     2 | cout | double diplôme non relu : le coût de la double inscription n'est pas dans nos sources
+     2 | ecole_prix | Prix : non publié par l'Onisep pour ce lieu
+ 29826 | fiche_publique_annee_en_cours | page officielle de la formation pas encore reprise ici
+  5832 | insertion | InserJeunes ne publie aucun chiffre d'apprentissage pour cet établissement
+  1960 | insertion | l'insertion des formations en apprentissage n'est pas dans les données ouvertes utilisées (InserJeunes lycée ne couvre que la voie scolaire)
+  1826 | insertion | aucune ligne InserJeunes trouvée pour ce BTS dans ce lycée
+  1793 | insertion | aucune statistique d'insertion publiée n'est rattachée à cette formation
+  1590 | insertion | InserSup ne publie pas cette mention de master pour cet établissement
+  1105 | insertion | InserJeunes publie ce CFA en apprentissage, mais pas ce BTS
+   977 | insertion | une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre
+   756 | insertion | InserJeunes ne diffuse aucun taux pour ce BTS dans ce CFA, en apprentissage
+   570 | insertion | établissement de la formation non identifié dans les données Parcoursup
+   523 | insertion | aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales
+   463 | insertion | l'insertion d'une LAS n'est pas mesurée en tant que telle : elle ouvre l'accès aux études de santé, et InserSup ne distingue pas la licence suivie avec l'option santé
+   444 | insertion | InserJeunes ne diffuse aucun taux pour ce BTS dans ce lycée
+   350 | insertion | aucune ligne InserSup trouvée pour ce diplôme sous l'identifiant de cet établissement
+   282 | insertion | l'insertion professionnelle n'est pas mesurée pour une première année d'accès aux études de santé
+   195 | insertion | rattachement de cette formation à la ligne de la source en cours de relecture
+   184 | insertion | InserJeunes ne publie pas encore ce BTS (première session en 2025), ni le BTS systèmes numériques (SN), son prédécesseur, de la même option dans ce CFA, en apprentissage
+    93 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (6 diplômés sortis des études)
+    90 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (9 diplômés sortis des études)
+    88 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (10 diplômés sortis des études)
+    87 | insertion | 10 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+    84 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (11 diplômés sortis des études)
+    75 | insertion | le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)
+    73 | insertion | InserJeunes ne publie pas encore ce BTS (première session en 2025), et ne diffuse aucun taux pour le BTS systèmes numériques (SN), son prédécesseur, de la même option dans ce lycée
+    71 | insertion | InserSup ne publie aucune ligne de master sous l'identifiant (Paysage) de cet établissement
+    71 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (8 diplômés sortis des études)
+    71 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (7 diplômés sortis des études)
+    71 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (5 diplômés sortis des études)
+    68 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (4 diplômés sortis des études)
+    67 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (12 diplômés sortis des études)
+    64 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (14 diplômés sortis des études)
+    63 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (3 diplômés sortis des études)
+    63 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (2 diplômés sortis des études)
+    62 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (15 diplômés sortis des études)
+    61 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (16 diplômés sortis des études)
+    56 | insertion | 4 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+    55 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (19 diplômés sortis des études)
+    53 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (17 diplômés sortis des études)
+    50 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (1 diplômé sorti des études)
+    48 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (13 diplômés sortis des études)
+    45 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (18 diplômés sortis des études)
+    34 | insertion | InserJeunes ne publie pas encore ce BTS (première session en 2027), ni le BTS diététique, son prédécesseur dans ce CFA, en apprentissage
+    31 | insertion | 3 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+    31 | insertion | 2 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+    28 | insertion | 8 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+    26 | insertion | aucun diplôme d'ingénieur de cette école dans InserSup
+    25 | insertion | InserJeunes ne publie pas encore ce BTS (première session en 2027), ni le BTS analyses de biologie médicale, son prédécesseur dans ce CFA, en apprentissage
+    24 | insertion | InserJeunes ne publie pas encore ce BTS (première session en 2025), ni le BTS systèmes numériques (SN), son prédécesseur, de la même option dans ce lycée
+    23 | insertion | 5 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+    20 | insertion | InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (0 diplômé sorti des études)
+    16 | insertion | InserSup publie ce diplôme pour cet établissement en 2 lignes, une par secteur disciplinaire, sans dire laquelle correspond à cette formation
+    15 | insertion | aucune source nationale ne publie l'insertion de cette formation
+    15 | insertion | InserSup publie ce diplôme pour cet établissement en 3 lignes, une par secteur disciplinaire, sans dire laquelle correspond à cette formation
+    14 | insertion | pas de chiffre officiel publié pour ce double diplôme
+    11 | insertion | 7 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+    10 | insertion | InserJeunes ne publie pas encore ce BTS (première session en 2027), ni le BTS diététique, son prédécesseur dans ce lycée
+     8 | insertion | 6 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+     6 | insertion | 20 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+     5 | insertion | InserJeunes ne publie pas encore ce BTS (première session en 2025), et ne diffuse aucun taux pour le BTS systèmes numériques (SN), son prédécesseur, de la même option dans ce CFA, en apprentissage
+     4 | insertion | InserJeunes ne publie pas encore ce BTS (première session en 2027), et ne diffuse aucun taux pour le BTS diététique, son prédécesseur dans ce CFA, en apprentissage
+     3 | insertion | 9 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+     3 | insertion | 16 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+     3 | insertion | 13 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+     3 | insertion | 12 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+     2 | insertion | InserJeunes ne publie pas encore ce BTS (première session en 2027), ni le BTS analyses de biologie médicale, son prédécesseur dans ce lycée
+     2 | insertion | 25 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+     1 | insertion | le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'une formation en bac + 4
+     1 | insertion | InserJeunes ne publie pas encore ce BTS (première session en 2027), et ne diffuse aucun taux pour le BTS diététique, son prédécesseur dans ce lycée
+     1 | insertion | InserJeunes ne publie pas encore ce BTS (première session en 2027), et ne diffuse aucun taux pour le BTS analyses de biologie médicale, son prédécesseur dans ce lycée
+     1 | insertion | InserJeunes ne publie pas encore ce BTS (première session en 2027), et ne diffuse aucun taux pour le BTS analyses de biologie médicale, son prédécesseur dans ce CFA, en apprentissage
+     1 | insertion | 14 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac
+   481 | part_acceptes_but | la source ne publie pas cette valeur pour ce master (champ vide)
+   481 | part_acceptes_femmes | la source ne publie pas cette valeur pour ce master (champ vide)
+   481 | part_acceptes_licence_generale | la source ne publie pas cette valeur pour ce master (champ vide)
+   481 | part_acceptes_licence_pro | la source ne publie pas cette valeur pour ce master (champ vide)
+   481 | part_acceptes_meme_etablissement | la source ne publie pas cette valeur pour ce master (champ vide)
+   852 | part_acces_general | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    58 | part_acces_general | les trois parts de terminale publiées valent 0 en 2025 (elles font 100 quand il y a des candidats) : aucun candidat de terminale en position de recevoir une proposition
+    35 | part_acces_general | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_acces_general | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_acces_general | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+   852 | part_acces_pro | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    58 | part_acces_pro | les trois parts de terminale publiées valent 0 en 2025 (elles font 100 quand il y a des candidats) : aucun candidat de terminale en position de recevoir une proposition
+    35 | part_acces_pro | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_acces_pro | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_acces_pro | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+   852 | part_acces_techno | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    58 | part_acces_techno | les trois parts de terminale publiées valent 0 en 2025 (elles font 100 quand il y a des candidats) : aucun candidat de terminale en position de recevoir une proposition
+    35 | part_acces_techno | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_acces_techno | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_acces_techno | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+   852 | part_admis_debut_pp | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    82 | part_admis_debut_pp | aucun admis en 2025 : cette part n'a pas de dénominateur
+    35 | part_admis_debut_pp | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_admis_debut_pp | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_admis_debut_pp | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+  2031 | part_bac_general_neobacheliers_bilan_final | formation absente des données Parcoursup 2023
+  1471 | part_bac_general_neobacheliers_bilan_final | formation absente des données Parcoursup 2024
+   852 | part_bac_general_neobacheliers_bilan_final | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    94 | part_bac_general_neobacheliers_bilan_final | aucun admis néo-bachelier en 2025 : cette part n'a pas de dénominateur
+    82 | part_bac_general_neobacheliers_bilan_final | aucun admis en 2025 : cette part n'a pas de dénominateur
+    35 | part_bac_general_neobacheliers_bilan_final | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_bac_general_neobacheliers_bilan_final | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_bac_general_neobacheliers_bilan_final | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+  2031 | part_bac_pro_neobacheliers_bilan_final | formation absente des données Parcoursup 2023
+  1471 | part_bac_pro_neobacheliers_bilan_final | formation absente des données Parcoursup 2024
+   852 | part_bac_pro_neobacheliers_bilan_final | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    94 | part_bac_pro_neobacheliers_bilan_final | aucun admis néo-bachelier en 2025 : cette part n'a pas de dénominateur
+    82 | part_bac_pro_neobacheliers_bilan_final | aucun admis en 2025 : cette part n'a pas de dénominateur
+    35 | part_bac_pro_neobacheliers_bilan_final | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_bac_pro_neobacheliers_bilan_final | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_bac_pro_neobacheliers_bilan_final | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+  2031 | part_bac_techno_neobacheliers_bilan_final | formation absente des données Parcoursup 2023
+  1471 | part_bac_techno_neobacheliers_bilan_final | formation absente des données Parcoursup 2024
+   852 | part_bac_techno_neobacheliers_bilan_final | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    94 | part_bac_techno_neobacheliers_bilan_final | aucun admis néo-bachelier en 2025 : cette part n'a pas de dénominateur
+    82 | part_bac_techno_neobacheliers_bilan_final | aucun admis en 2025 : cette part n'a pas de dénominateur
+    35 | part_bac_techno_neobacheliers_bilan_final | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_bac_techno_neobacheliers_bilan_final | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_bac_techno_neobacheliers_bilan_final | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+  2031 | part_boursiers | formation absente des données Parcoursup 2023
+  1471 | part_boursiers | formation absente des données Parcoursup 2024
+   852 | part_boursiers | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    94 | part_boursiers | aucun admis néo-bachelier en 2025 : cette part n'a pas de dénominateur
+    82 | part_boursiers | aucun admis en 2025 : cette part n'a pas de dénominateur
+    35 | part_boursiers | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_boursiers | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_boursiers | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+  2031 | part_femmes | formation absente des données Parcoursup 2023
+  1471 | part_femmes | formation absente des données Parcoursup 2024
+   852 | part_femmes | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    82 | part_femmes | aucun admis en 2025 : cette part n'a pas de dénominateur
+    35 | part_femmes | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_femmes | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_femmes | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+   852 | part_meme_academie | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    94 | part_meme_academie | aucun admis néo-bachelier en 2025 : cette part n'a pas de dénominateur
+    82 | part_meme_academie | aucun admis en 2025 : cette part n'a pas de dénominateur
+    35 | part_meme_academie | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_meme_academie | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_meme_academie | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+   852 | part_mention_ab | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    94 | part_mention_ab | aucun admis néo-bachelier en 2025 : cette part n'a pas de dénominateur
+    82 | part_mention_ab | aucun admis en 2025 : cette part n'a pas de dénominateur
+    35 | part_mention_ab | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_mention_ab | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_mention_ab | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+  2031 | part_mention_b | formation absente des données Parcoursup 2023
+  1471 | part_mention_b | formation absente des données Parcoursup 2024
+   852 | part_mention_b | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    94 | part_mention_b | aucun admis néo-bachelier en 2025 : cette part n'a pas de dénominateur
+    82 | part_mention_b | aucun admis en 2025 : cette part n'a pas de dénominateur
+    35 | part_mention_b | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_mention_b | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_mention_b | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+   852 | part_mention_sans_mention | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    94 | part_mention_sans_mention | aucun admis néo-bachelier en 2025 : cette part n'a pas de dénominateur
+    82 | part_mention_sans_mention | aucun admis en 2025 : cette part n'a pas de dénominateur
+    35 | part_mention_sans_mention | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_mention_sans_mention | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_mention_sans_mention | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+  2031 | part_mention_tb | formation absente des données Parcoursup 2023
+  1471 | part_mention_tb | formation absente des données Parcoursup 2024
+   852 | part_mention_tb | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    94 | part_mention_tb | aucun admis néo-bachelier en 2025 : cette part n'a pas de dénominateur
+    82 | part_mention_tb | aucun admis en 2025 : cette part n'a pas de dénominateur
+    35 | part_mention_tb | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_mention_tb | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_mention_tb | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+   852 | part_mention_tbf | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    94 | part_mention_tbf | aucun admis néo-bachelier en 2025 : cette part n'a pas de dénominateur
+    82 | part_mention_tbf | aucun admis en 2025 : cette part n'a pas de dénominateur
+    35 | part_mention_tbf | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_mention_tbf | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_mention_tbf | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+   852 | part_neobacheliers | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    82 | part_neobacheliers | aucun admis en 2025 : cette part n'a pas de dénominateur
+    35 | part_neobacheliers | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | part_neobacheliers | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | part_neobacheliers | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+  2560 | places | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+  2031 | places | formation absente des données Parcoursup 2023
+  1471 | places | formation absente des données Parcoursup 2024
+    59 | places | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | places | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | places | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+ 22139 | places_annee_en_cours | chiffre publié sur la page officielle de la formation, pas encore repris ici
+   852 | places_open_data | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    35 | places_open_data | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | places_open_data | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | places_open_data | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+  2560 | propositions_envoyees_bilan_final | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    59 | propositions_envoyees_bilan_final | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | propositions_envoyees_bilan_final | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | propositions_envoyees_bilan_final | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+   222 | rang_dernier_appele | données ouvertes 2025 incomplètes pour ce master
+    77 | rang_dernier_appele | la fiche publique n'affiche pas ce chiffre pour ce master
+     9 | rang_dernier_appele | master absent de MonMaster 2026 et open data 2025 incomplète
+   260 | rang_dernier_appele_pp_open_data | la source ne publie pas cette valeur pour ce master (champ vide)
+  1708 | refus_apres_examen | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    24 | refus_apres_examen | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+  1708 | refus_faute_de_place | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    24 | refus_faute_de_place | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+ 10412 | repartition_admis_autres | chiffre publié sur la page officielle de la formation, pas encore repris ici
+   852 | repartition_admis_autres | formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats
+    19 | repartition_admis_autres | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+    16 | repartition_admis_autres | la page publique n'affiche pas ce chiffre pour cette formation
+     7 | repartition_admis_autres | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+ 10412 | repartition_admis_bac_general | chiffre publié sur la page officielle de la formation, pas encore repris ici
+   852 | repartition_admis_bac_general | formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats
+    19 | repartition_admis_bac_general | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+    16 | repartition_admis_bac_general | la page publique n'affiche pas ce chiffre pour cette formation
+     7 | repartition_admis_bac_general | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+ 10412 | repartition_admis_bac_pro | chiffre publié sur la page officielle de la formation, pas encore repris ici
+   852 | repartition_admis_bac_pro | formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats
+    19 | repartition_admis_bac_pro | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+    16 | repartition_admis_bac_pro | la page publique n'affiche pas ce chiffre pour cette formation
+     7 | repartition_admis_bac_pro | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+ 10412 | repartition_admis_bac_techno | chiffre publié sur la page officielle de la formation, pas encore repris ici
+   852 | repartition_admis_bac_techno | formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats
+    19 | repartition_admis_bac_techno | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+    16 | repartition_admis_bac_techno | la page publique n'affiche pas ce chiffre pour cette formation
+     7 | repartition_admis_bac_techno | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+   522 | sante.capacites_universite | université hors des 10 dont les places publiées sont reprises ici
+     9 | sante.capacites_universite | l'université ne publie pas ses capacités MMOPK sur les pages consultées
+    25 | sante.filieres_candidatables | page officielle de la formation pas encore reprise ici
+    25 | sante.lien_places_mmopk | page officielle de la formation pas encore reprise ici
+   522 | sante.passage_universite | université hors des 10 dont les places publiées sont reprises ici
+   223 | sante.passage_universite | l'université ne publie pas de taux de passage sur les pages consultées
+  2031 | taux_acces | formation absente des données Parcoursup 2023
+  1471 | taux_acces | formation absente des données Parcoursup 2024
+  1083 | taux_acces | taux d'accès non affiché pour un master en alternance (règle de la page)
+   852 | taux_acces | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+   129 | taux_acces | données ouvertes 2025 incomplètes pour ce master
+    77 | taux_acces | la fiche publique n'affiche pas ce chiffre pour ce master
+    48 | taux_acces | la source ne publie pas cette valeur pour cette formation (champ vide)
+    35 | taux_acces | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | taux_acces | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | taux_acces | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+     1 | taux_acces | master absent de MonMaster 2026 et open data 2025 incomplète
+  6686 | taux_candidatures_classees | taux propre aux masters en alternance
+   330 | taux_candidatures_classees | la fiche publique n'affiche pas ce chiffre pour ce master
+  6686 | taux_propositions_parmi_classes | taux propre aux masters en alternance
+   330 | taux_propositions_parmi_classes | la fiche publique n'affiche pas ce chiffre pour ce master
+     9 | taux_propositions_parmi_classes | données ouvertes 2025 incomplètes pour ce master
+     1 | taux_propositions_parmi_classes | master absent de MonMaster 2026 et open data 2025 incomplète
+ 11290 | voeux_confirmes_annee_en_cours | chiffre publié sur la page officielle de la formation, pas encore repris ici
+  2031 | voeux_phase_principale | formation absente des données Parcoursup 2023
+  1471 | voeux_phase_principale | formation absente des données Parcoursup 2024
+   852 | voeux_phase_principale | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    35 | voeux_phase_principale | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | voeux_phase_principale | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | voeux_phase_principale | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025
+  1708 | voeux_recherche_contrat | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+    24 | voeux_recherche_contrat | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+  2560 | voeux_toutes_phases_bilan_final | formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés
+  2031 | voeux_toutes_phases_bilan_final | formation absente des données Parcoursup 2023
+  1471 | voeux_toutes_phases_bilan_final | formation absente des données Parcoursup 2024
+    59 | voeux_toutes_phases_bilan_final | formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation
+    19 | voeux_toutes_phases_bilan_final | formation absente des données Parcoursup 2025, présente dans celles de 2024 : pas de chiffres de la session 2025
+     7 | voeux_toutes_phases_bilan_final | formation absente des données Parcoursup 2025, présente dans celles de 2023 et 2024 : pas de chiffres de la session 2025

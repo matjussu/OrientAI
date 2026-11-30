@@ -318,7 +318,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # B496/B543 (même ordre) : deux lignes InserJeunes de même libellé, sans la ligne qui le dit.
              "insertion_deux_lignes_muette",
              # Taux d'accès (même ordre) : la définition « en clair » de la base, commune à Parcoursup et aux masters.
-             "taux_acces_definition_avant")
+             "taux_acces_definition_avant",
+             # Lot rendu vérité 2 (ordre 2026-11-30-2105) : B772, la réserve d'absence ; B780, la définition de la sélective
+             "absence_sans_reserve", "selective_sans_definition")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:
@@ -1165,6 +1167,77 @@ ENRICHISSEMENT = _enrichissement()
 
 
 # ── Les outils ─────────────────────────────────────────────────────────────────────────────
+# B772 (banc vérité du 30/11, Q5) : « Coût : non disponible (aucune formation de ce lieu d'enseignement dans les données de
+# l'Onisep) » est devenu « l'Institut Catholique ne publie pas le sien ». Un « non disponible » sur une chose que
+# l'établissement publie lui-même porte la même réserve que l'alternance (« ce n'est pas la preuve que... »). Mesure du
+# 30/11 sur la base servie 9956b97769a3, champ par champ et raison par raison (ordre 2026-11-30-2105) : `cout`, 11 554
+# valeurs non disponibles, 10 raisons, toutes un manque de nos sources (Onisep, masters non renseignés, doubles
+# diplômes) ; `sante.capacites_universite` et `sante.passage_universite`, 522 chacun « université hors des 10 dont les
+# places publiées sont reprises ici ». Laissés de côté : une raison qui dit déjà ce qui a été consulté (« sur les pages
+# consultées » : 9 et 223), les champs publiés par Parcoursup, MonMaster, InserSup ou InserJeunes (places, taux,
+# candidats, insertion), et ceux dont la raison dit déjà que le chiffre est publié ailleurs (« chiffre publié sur la page
+# officielle de la formation, pas encore repris ici »). Levier `absence_sans_reserve` : la ligne d'avant.
+RESERVE_ABSENCE = {"cout": "ce n'est pas la preuve que l'établissement ne publie pas son coût",
+                   "sante.capacites_universite": "ce n'est pas la preuve que l'université ne publie pas ses places",
+                   "sante.passage_universite": "ce n'est pas la preuve que l'université ne publie pas de taux de passage"}
+
+
+def reserve_absence(champ: str, entrees: list, ligne: str) -> str:
+    r = RESERVE_ABSENCE.get(champ)
+    if not r or sabotage() == "absence_sans_reserve":
+        return ligne
+    for _, v in entrees:
+        raison = v.get("raison") or ""
+        if v.get("statut") != "disponible" and raison and "pages consultées" not in raison:
+            ligne = ligne.replace(f"{raison})", f"{raison} ; {r})", 1)
+    return ligne
+
+
+# B780 (banc vérité du 30/11, V-INF-05 t2) : « tu paies pour entrer sans sélection », sur deux fiches dont l'en-tête dit
+# « formation sélective », taux d'accès 83 % et 85 % ; la non sélective a une définition (src/v2/sante.py,
+# `definition_non_selective`), la sélective n'en avait aucune. Sources LUES le 30/11 dans le corpus de procédures, hors
+# ligne (copies de data/procedures/copies/, empreintes de data/procedures/sources.json, relevés de Jarvis du 27/09/2026) :
+# la page de Parcoursup qui dit comment les formations examinent les candidatures (l. 72) et l'art. D612-1-14 du code de
+# l'éducation (l. 79 de la copie). Les citations sont posées ici, dans src/v2 (sous src_v2_sha), et un test les relit
+# dans les copies. Texte à valider par Matteo : la phrase de tête et sa dernière proposition (le taux d'accès), qui
+# s'appuie sur la définition du taux d'accès de la base (« la part des candidats classés jusqu'au rang du dernier
+# appelé »). Mesure du 30/11 sur la base servie : 10 233 fiches Parcoursup sélectives ont un taux d'accès disponible.
+# Levier `selective_sans_definition` : rien (la forme d'avant).
+CITATIONS_SELECTIVE = (
+    {"source_id": "psup-examen-candidatures", "sha": "7274f1fadf43",
+     "reference": "Parcoursup, « Comment les formations examinent les candidatures ? »",
+     "citation": "Pour les autres formations, dites sélectives : la commission d’examen des vœux ou jury examine et classe "
+                 "les candidatures à partir des critères préalablement définis et affichés aux candidats."},
+    {"source_id": "legi-d612-1-phase-principale", "sha": "7bda981fb01d",
+     "reference": "Code de l'éducation, art. D612-1-14, I",
+     "citation": "Lorsque la formation demandée est sélective, la décision du chef d'établissement dispensant cette "
+                 "formation peut être négative."})
+
+
+# La phrase de tête, seul texte de la définition qui n'est pas une citation : c'est elle que Matteo valide ou réécrit
+# (demande de Jarvis du 30/11). Servie : DEFINITION_SELECTIVE_TETE. Variante proposée par Jarvis, non servie, à
+# présenter à Matteo : DEFINITION_SELECTIVE_TETE_SIMPLE (même tête, fin dans ses mots).
+DEFINITION_SELECTIVE_TETE = ("la commission d'examen des vœux ou le jury examine et classe les candidatures, et la décision "
+                             "de l'établissement peut être négative ; un taux d'accès, même élevé, dit jusqu'où le "
+                             "classement a été appelé, pas que la formation prend sans sélection.")
+DEFINITION_SELECTIVE_TETE_SIMPLE = ("la commission d'examen des vœux ou le jury examine et classe les candidatures, et la "
+                                    "décision de l'établissement peut être négative ; un taux d'accès, même élevé, ne veut "
+                                    "pas dire que la formation prend sans sélection.")
+
+
+def definition_selective(tete: str = DEFINITION_SELECTIVE_TETE) -> str:
+    cites = " ".join(f"{c['reference']} : « {c['citation']} »" for c in CITATIONS_SELECTIVE)
+    copies = " ; ".join(f"{c['source_id']} (copie du 27/09/2026, sha256 {c['sha']})" for c in CITATIONS_SELECTIVE)
+    return f"- Définition, formation sélective : {tete} {cites} Sources : {copies}."
+
+
+def _selective_avec_taux(fiche: dict) -> bool:
+    """« formation sélective » qui a un taux d'accès disponible (B780)."""
+    return fiche["formation"].get("selectivite") == "formation sélective" and any(
+        k.startswith("taux_acces@") and isinstance(e, dict) and e.get("statut") == "disponible"
+        for k, e in fiche["valeurs"].items())
+
+
 def _non_selective_sous_100(fiche: dict) -> bool:
     """« formation non sélective » dont le taux d'accès de la session la plus récente est inférieur à 100 %."""
     if fiche["formation"].get("selectivite") != "formation non sélective":
@@ -2679,6 +2752,9 @@ class Outils:
             from src.v2 import sante as st
             lignes.append(st.definition_non_selective())
             definies.add("non_selective")
+        if "selective" not in definies and sabotage() != "selective_sans_definition" and _selective_avec_taux(fiche):
+            lignes.append(definition_selective())      # B780 : une fois par appel, comme la non sélective
+            definies.add("selective")
         nationales = None if sabotage() == "national_taux_seul" else parts_nationales(gardees)
         petit, parts_dites = ligne_petit_effectif(self.base.con, fiche["formation"]["id"]), False
         for champ, entrees in f._par_champ(gardees).items():
@@ -2698,7 +2774,8 @@ class Outils:
                 alt = ligne_taux_acces(f, entrees, sources, definir, fiche["formation"]["espace"])
                 if definir:
                     definies.add(cle_def)
-            lignes.append(alt or f._ligne_champ(champ, entrees, sources, avec_definition=definir))
+            lignes.append(reserve_absence(champ, entrees, alt or f._ligne_champ(champ, entrees, sources,
+                                                                                avec_definition=definir)))
             lignes += self._textes_site(fiche["formation"]["id"], champ, entrees)
             definies.add(champ)
         valeurs = _valeurs_structurees(fiche["formation"]["id"],
