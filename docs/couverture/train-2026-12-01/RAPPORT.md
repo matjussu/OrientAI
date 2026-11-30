@@ -12,12 +12,15 @@ fusion, aucun appel payant. Base de toutes les mesures : `~/projets/clairiere/re
 | afe5c36d | B725 : prix des lignes de blocs d'école déclarés au vérificateur |
 | 4ea03ca0 | B704 : la borne de coût compte les publiques sans coût renseigné, et plus deux fois une école |
 | 161cca18 | B724 : le prix de la 1re année garde la suite que la fiche publie |
+| 135cc1dd, 32864a77 | rapport ; test B743, 17 sur 18 reporté, B746 et B747 |
+| a039f6c2 | merge de `origin/feat/b763-recherche-nom-parcoursup` (79207194, Claudette 2) |
+| b64c77e6 | C6 : 5dbdc299bdc3 |
+| 97192b25 | deux commentaires alignés sur leurs mesures (relecture de Jarvis) |
+| 512cad91 | C6 refaite : 5948278ef695 |
 
-**`src_v2_sha` n'est pas relevé pour l'ensemble.** `ATTENDU_V2W` et `docs/prod/empreintes_attendues.json` portent
-celui de B733 seul (673597207c53), avec une note qui le dit. La C6 se fait une fois, à la fin du train, avant toute
-fusion (avenant de Jarvis, 30/11). D'ici là, les tests qui comparent cette empreinte au code sont rouges pour
-cette seule raison : 17 dans la série ciblée, tous dans `tests/api/` (section 8.1), plus `tests/test_metiers.py`. Aucun
-n'est compté comme vert.
+**État final (section 11) : tête 512cad91, `src_v2_sha` 5948278ef695, base 9956b97769a3 / fa27712ecab1, suite complète
+verte (6 940 tests, 0 échec).** Les sections 1 à 8 décrivent l'état du matin, avant B763 et la C6 : les 17 rouges
+d'empreinte de la section 8.1 sont levés par la C6 (section 11).
 
 ## 1. Assemblage : conflits
 
@@ -254,6 +257,97 @@ ici, et doit être reporté sur B722 s'il est retenu.
 
 ## 10. Ce qui n'est pas fait
 
-- C6, suite complète, PR, fusion, prod : à la fin du train, sur ton signal puis sur go de Matteo.
+- PR, fusion, prod : sur message de Jarvis puis go de Matteo (section 12).
 - `comparer` écrit aussi le prix d'une école (`ecoles.apres_outil`), hors des trois blocs de B725. Je n'ai pas mesuré
   s'il le déclare.
+
+## 11. Fin du train (30/11, de 11h à 12h45)
+
+**Merge de B763** (a039f6c2) : un seul conflit, le tuple `SABOTAGES` de `src/v2/outils.py`. Les deux côtés sont
+gardés : les leviers du train (B725, B704, B724), puis `nom_parcoursup_non_lu`. Le backlog fusionne sans conflit. B745 y
+est réconcilié avec la mesure de B763 : la sortie porte « Global BBA » sur la base neuve, effet de B733. Ce que le modèle
+en tire n'est pas vérifié, faute de banc.
+
+**C6.** Relevé sur `git archive` de `src`, témoin sur `origin/main` a8f8cbfe, qui rend ce6cfdaf490a, l'empreinte
+servie :
+- 5dbdc299bdc3 sur a039f6c2 ;
+- puis **5948278ef695 sur 97192b25**, après une retouche de docstring dans `src/v2/outils.py`. L'AST des deux fichiers
+  retouchés est identique une fois les docstrings retirées ; témoin : un seuil changé en mémoire, de 3 à 4, est vu
+  comme différent.
+
+Base 9956b97769a3 / fa27712ecab1, prompt b76f2e49189e, corpus 1c66a8112920, version v2w, posés dans `ATTENDU_V2W` et
+`docs/prod/empreintes_attendues.json`. Les références de la fiche d'école ont été régénérées hors de l'arbre avec le
+code de a039f6c2 sur la base neuve : `src/api/fiche_ecole_ref.json` et `docs/catalogue/v3b/fiche_ecole_b/vecteurs.json`
+sont identiques à l'octet, donc non modifiées.
+
+**Passe de contrôle** avant la suite (14 fichiers : tests neufs des cinq lots, `test_fiches_c5_base`, les quatre
+fichiers d'empreinte de `tests/api`, `test_fiche_ecole_b`, `test_v2_etape4`) : 330 verts, 6 sautés, 0 rouge.
+Rejouée sur 512cad91 avec `test_metiers.py` : 412 verts, 6 sautés, 0 rouge.
+
+**Suite complète** (`suite_locale.sh`, sous `/tmp/clairiere-lourd.lock`, de 11h10 à 12h41, tête b64c77e6, base
+9956b97769a3, catalogue 2026) : **348 unités (329 fichiers, dont `test_eco_gestion_lot1.py` en 20 tests),
+6 940 tests verts, 67 sautés, 0 échec** (`mesures/8_suite_complete_b64c77e6.log`).
+- `test_domaines.py` : 30 verts en 3 min 33 ; point bas de C: à 14,1 Go, au-dessus de la garde de 10 Go.
+- `test_metiers.py` : 82 verts. `test_v2_lotC.py` : 22 verts en 27 min.
+
+Pourquoi la suite n'est pas rejouée sur 512cad91 : entre b64c77e6 et 512cad91, seuls changent deux commentaires (AST
+identique), l'empreinte attendue et sa note. Les tests qui lisent l'empreinte sont rejoués et verts (ci-dessus).
+
+Décor ajouté au worktree avant la suite (liens, chemins ignorés par git) :
+- `data/raw/couverture_l4` vers `sauvegardes/worktrees-2026-11-05/couv` ;
+- `data/raw/pass_las` vers `ref/sources-pass-las-2026-10-10` ;
+- `data/raw/prepas/scei2026` vers `ref/apres-prepa-lot-a-2026-11-21/sources/scei2026`.
+
+Ils lèvent 4 sauts (`test_chaines_l4`, `test_pass_las`, `test_prepas_lot_a`).
+
+**Les 67 sautés, par raison** (raisons relues avec `-rs` le 30/11, sauf `test_v3b_controles_globaux`, relue par B733
+le 29/11) :
+
+| Raison | Tests | Fichiers |
+|---|---|---|
+| Bruts absents du disque, introuvables (recherche dans `clairiere/`, `ref/`, `sauvegardes/`) | 31 | base de C5 8f1827b322de (`test_fiches_c5_base` 6) ; corpus France compétences et ROME (`test_fact_card_multi_domain` 11) ; ZIP RNCP (`test_textualize_formations` 5, `test_rncp` 1) ; `rome_4_0.zip` (`test_rome` 4, `test_rome_mobilite` 1) ; `formations_v5.json` (`test_bm25_index` 3) |
+| Adhésion lourde | 14 | `V3B_BASE_CONSTRUITE` (`test_v3b_controles_globaux` 6, `test_fiches_v3b` 6) ; `RUN_FULL_MERGE_V3` (`test_run_merge_v3` 2) |
+| Adhésion réseau, payante | 9 | Haiku (`test_judge_faithfulness` 8) ; Mistral (`test_golden_ci` 1) |
+| Voulus par le test ou ses données | 10 | règles retirées du prompt le 05/05 (`test_system_prompt_tier2` 5) ; un cas par test qui n'a pas d'objet ici (`test_data_integrity`, `test_metiers_v05`, `test_reprise`, `test_fact_card_multi_domain`, `test_scenario_reel`, 1 chacun) |
+| Base locale autre que celle d'un banc mesuré (v2s, v2r) | 2 | `test_corpus_v2`, `test_v2i_recette` |
+| Module absent (`langchain_mistralai`) | 1 | `test_observability_usage_combine` (rc 5, aucun test collecté) |
+
+## 12. Ce que la mise en prod demandera (rien n'est fait)
+
+Calquée sur `docs/catalogue/v3b/PROCEDURE-prod-v3b.md` (dernier changement de base, 20/11), à réécrire en procédure
+datée si Jarvis le demande. **Base et code partent ensemble** : le code exige la base 9956b97769a3
+(`verifier_empreintes`), l'ancien code refuse la nouvelle base. Une seule fusion côté back, une PR `train/2026-12-01`
+vers `main`, ouverte sur message de Jarvis. Aucun geste sans la phrase de Matteo.
+
+1. **Relevé, en lecture seule** :
+   - `/health` de prod (empreintes de `main` : `src_v2_sha` ce6cfdaf490a, base 6c6761484548) ;
+   - id complet du déploiement actif, qui sert d'**ancre de retour** ;
+   - valeur de `ORIENTIA_BASE_C_PATH`, qui sert de valeur de retour ;
+   - au moins 500 Mo libres sur le volume, et C: local au-dessus du seuil de la copie de secours ;
+   - aucun tour en cours ; hors des minutes :15 à :35 (canary).
+2. **Front** : aucun changement requis d'après le diff. La route `/v2/fiches` (`src/api/fiches.py`) n'est pas
+   touchée, et `fiche_ecole_ref.json` ne change que son empreinte de base. Non vérifié côté site.
+3. **Base sur le volume, sans déploiement** :
+   - Fichier et manifeste de `~/projets/clairiere/ref/b733-construction-2026-11-29/` (`sha256sum` relu : 9956b97769a3).
+   - Copie de secours dans `~/projets/clairiere/bases/`.
+   - Envoi dans un dossier neuf :
+     `railway volume $P files --volume orientia-api-volume upload <f> /base_c_20261201_train/base_etape_c.sqlite`,
+     et le manifeste à côté.
+   - Témoins : tailles listées, empreinte des fichiers retéléchargés, aucun déploiement nouveau.
+4. **Variable** :
+   `railway variables $P --set ORIENTIA_BASE_C_PATH=data/embeddings/base_c_20261201_train/base_etape_c.sqlite --skip-deploys`.
+   Témoins : variable relue, aucun déploiement, `/health` inchangé.
+5. **Fusion de la PR** à sa tête vérifiée (`--match-head-commit`), puis `railway up` depuis le commit de fusion. La voie
+   du 20/11 était un `git archive` des chemins du Dockerfile, après avoir vérifié que `sha_src_v2` vaut 5948278ef695.
+   Suivre jusqu'à SUCCESS.
+6. **Témoins après déploiement** :
+   - `/health` = `src_v2_sha` 5948278ef695, `base_sha_fichier` 9956b97769a3, `base_empreinte` fa27712ecab1, `ok` vrai,
+     `fiche_ecole.actif` vrai ;
+   - canary local (`scripts/prod/canary_health.py`) ;
+   - une liste qui porte l'en-tête de B722 et une ligne « (sur Parcoursup : ...) » ;
+   - `trouver_formation` « emlyon Global BBA » ;
+   - un tour réel seulement sur go, car payant.
+7. **Retour arrière, un déploiement** : remettre la variable à sa valeur notée (`--skip-deploys`), puis « Redeploy » de
+   l'ancre au tableau de bord. Base et code reviennent ensemble. Ensuite, revert de la fusion.
+8. **Après** : `clairiere/moteur` en `git pull --ff-only`, sa base pointée vers la neuve avec son manifeste, puis
+   comparaison des cinq empreintes du `/health` local et du commit déployé (règle « moteur = prod »).
