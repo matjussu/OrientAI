@@ -55,9 +55,15 @@ seule ne les porte pas : Matteo choisit.
 
 **(3) Rien** : aucun des six. Le plus rare (B780, 1 cas) est couvert par le principe de (2) sans ligne à lui.
 
-## Ce que cette note n'établit pas
+## Ce que l'éclaireur en dit (une passe, `results/demo/2026-12-01-eclaireur-consigne-v12/LECTURE.md`)
 
-- Que les principes de la v12b changent le texte du modèle : c'est l'objet de l'éclaireur (même dossier de résultats),
-  une passe, plafond 2,50 USD. Un principe de consigne s'est montré fragile dans ce projet : la l.22 interdit déjà les
-  chiffres calculés, et B96 en sert 12 sur 12 occasions.
+- Les principes de la v12b n'ont pas réduit les jugements sans source : aussi nombreux qu'en v12, dont une chaîne de
+  concours fausse (P9, PSI) et un « meilleur levier » prêté à Service-public (S11). Ma recommandation : **la v12 seule**,
+  et les mécanismes de la section (1). Un principe de consigne s'est montré fragile ailleurs dans ce projet : la l.22
+  interdit déjà les chiffres calculés, et B96 en sert 12 sur 12 occasions.
+- Le défaut du taux d'accès (B484) ne revient dans aucune des deux variantes ; en revanche la l.24, écrite en modèle à
+  trou, a été recopiée avec la lettre « N % » dans 2 réponses sur 3 en v12b (0 sur 3 en v12). Voir la décision 1 de la
+  lecture.
+
+## Ce que cette note n'établit pas
 - Les fréquences : une passe de 25 questions, choisies là où les défauts avaient été vus.

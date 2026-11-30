@@ -23,6 +23,12 @@ vide).
   la phrase validée parle de candidats qui ont postulé à une formation de Parcoursup. À trancher par Matteo : garder
   cette réserve, ou une phrase de master à lui.
 - Plus aucune occurrence de « la part des candidats qui ont reçu une proposition » dans la v12 (contrôle : 0).
+- **Vu à l'éclaireur** (`results/demo/2026-12-01-eclaireur-consigne-v12/LECTURE.md`) : la lecture fautive de la v11 ne
+  revient pas (Q5 v11 : « Le taux d'accès est la part des candidats qui ont reçu une proposition. ») ; mais la phrase
+  à trou a été recopiée avec la lettre « N % » dans 2 réponses sur 3 de la v12b (0 sur 3 en v12, même l.24).
+- **Variante proposée, si la v12 part avec le rendu de Claudette 1** (où `lire_fiche` écrit la phrase avec le taux de la
+  fiche), non jouée : « - Le taux d'accès n'est pas une chance d'être admis. Explique-le avec la phrase que sa fiche te
+  donne, telle quelle, avec son chiffre. Ne le transforme jamais en « tes chances ». »
 
 ## Ligne 47 (B779) : les montants que rend metiers
 
