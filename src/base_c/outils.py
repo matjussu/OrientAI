@@ -219,8 +219,10 @@ def _cle(champ: str, session: str | None) -> str:
 
 # B722 (ordre 2026-11-29-1625, GO de Matteo 16077) : sans tri ni pres_de, la liste post-bac sort des places les plus
 # nombreuses aux plus petites (session de l'appel), puis par id ; les fiches sans chiffre de places publié à la fin.
-# Rejeu gratuit du 29/11 sur la base servie 6c6761484548 : la fiche attendue est visible dans 18 cas sur 18, contre 10
-# avec l'ordre des ids (docs/couverture/b722/CONCEPTION.md, mesures/2_regles.txt). Les masters gardent l'ordre des ids
+# Rejeu gratuit sur la base servie 6c6761484548 : 18 cas sur 18 en simulation (29/11, docs/couverture/b722/CONCEPTION.md,
+# mesures/2_regles.txt), 17 sur 18 sur ce code contre 10 avec l'ordre des ids (30/11, docs/couverture/train-2026-12-01/
+# RAPPORT.md, section 2) : la recherche par intitulé range le bloc enrichi après le littéral, et la fiche attendue de Q18
+# (ESSEC, sans « bachelor » dans l'intitulé) y tombe au rang 222 (B746). Les masters gardent l'ordre des ids
 # (B740, non mesuré). Levier ORIENTIA_SABOTAGE_V2=ordre_par_id : l'ordre d'avant, sans résumé, donc l'en-tête d'avant.
 CHAMP_ORDRE = "places"
 # Raison écrite par la construction pour 2 560 des 2 645 fiches post-bac sans places 2025 (relevé du 29/11, même base).

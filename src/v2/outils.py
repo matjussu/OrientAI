@@ -1018,8 +1018,9 @@ def mots_nom_parcoursup(etablissement: str | None, intitule: str | None, mots: s
 
     Mesure (docs/couverture/b763/CONCEPTION.md, base 9956b97769a3, 30/11) : 371 requêtes « école + programme » sur 378
     retrouvées dans les 5 premières lignes, contre 113 ; 7 recherches témoins sur 179 qui bougent, aucun faux voisin.
-    Sans la parenthèse de lieu ni les nombres : 3 737 fiches touchées au lieu de 24 106, même rappel (372 et 372). Mots
-    de 3 lettres au moins : « cs2i », coupé « cs 2 i », faisait sortir trois fiches sur « CS SNO » (seul faux voisin).
+    Étapes de la conception (même table) : sans la parenthèse de lieu ni les nombres (R1L), 3 737 fiches touchées au lieu
+    de 24 106 (R1), même rappel (372 et 372 sur 378) ; puis mots de 3 lettres au moins (R1L3, la règle codée), 3 662 fiches
+    et 371 sur 378 : « cs2i », coupé « cs 2 i », faisait sortir trois fiches sur « CS SNO » (seul faux voisin).
     Pas de filtre de fréquence : il coupait d'abord le nom de l'école (efrei, isen, insa ; 44 requêtes perdues à 50)."""
     texte = f"{_LIEU_PARCOURSUP.sub('', etablissement or '')} {intitule or ''}"
     return {w for w in normaliser(texte).split() if len(w) >= 3 and not w.isdigit() and w not in mots}
