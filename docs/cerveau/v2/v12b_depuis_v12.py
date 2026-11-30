@@ -18,7 +18,7 @@ import hashlib
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
-V12_SHA = "65ea546222a44bb09999c44eac7eac63843627ef1f5369765b06543c3dd269d0"
+V12_SHA = "b426e2d6aa04711600f98a1f94ade753f8667000fd4d153af30653ddb525a293"
 
 L25_V12 = ("- Un chiffre national se dit national, jamais comme celui d'une université. Un chiffre non publié n'est jamais "
            "un zéro : dis qu'il n'est pas publié, et pourquoi si l'outil le dit.\n")

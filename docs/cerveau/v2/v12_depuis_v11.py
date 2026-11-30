@@ -4,11 +4,16 @@ sans la validation par Matteo du texte exact.
 Trois lignes changent, et elles seules :
 - l.7 (B484, demande de Jarvis du 30/11) : l'exemple « 1 candidat sur 2 a reçu une proposition » est la lecture
   du taux d'accès que B484 corrige ; récrit dans les mots de la phrase validée. Variante proposée à Matteo : le
-  supprimer et garder le seul exemple des diplômés.
-- l.24 (B484) : le taux d'accès s'explique avec la phrase validée par Matteo le 30/11 (Telegram 16149, relayée par
-  Jarvis dans l'ordre 2026-11-30-1950), recopiée ci-dessous dans PHRASE_TAUX. La v11 disait « c'est la part des
-  candidats qui ont reçu une proposition » : 9 352 taux sur 13 170 à 5 points ou plus de cette lecture
-  (`docs/catalogue/revue/relecture-prod/M9.md`, cité par B484).
+  supprimer et garder le seul exemple des diplômés (variante nommée L7_V12_SANS_EXEMPLE, `--l7 sans_exemple`).
+- l.24 (B484) : la v11 disait « c'est la part des candidats qui ont reçu une proposition » : 9 352 taux sur 13 170 à
+  5 points ou plus de cette lecture (`docs/catalogue/revue/relecture-prod/M9.md`, cité par B484). Servie (demande de
+  Jarvis du 30/11, 21h40) : L24_V12, « explique-le avec la phrase que sa fiche te donne, telle quelle, avec son
+  chiffre ». Elle suppose le rendu du train « vérité » (commit 0b79d2c0 de Claudette 1), où `lire_fiche` écrit la phrase
+  validée par Matteo le 30/11 (Telegram 16149) remplie du taux de la fiche, une pour Parcoursup (TAUX_ACCES_PSUP) et une
+  pour les masters (TAUX_ACCES_MASTER) : la réserve « pour un master » de la version à trou n'a donc plus d'objet.
+  Variante nommée, au choix de Matteo : L24_V12_A_TROU (la phrase validée recopiée avec « N % », PHRASE_TAUX) ; à
+  l'éclaireur v12b, la lettre « N % » a été recopiée telle quelle dans 2 réponses sur 3
+  (`results/demo/2026-12-01-eclaireur-consigne-v12/LECTURE.md`).
 - l.47 (B779) : la v11 dit que les seuls montants de metiers sont la rémunération d'une formation ; metiers rend aussi
   le salaire du débutant selon l'Onisep (gabarit `V06_SALAIRE`, `src/v2/metiers.py`), 885 métiers en portent un dans la
   base 9956b97769a3 (requête sur `fait_metier_lu`, indicateur `salaire_debutant_onisep`, 30/11).
@@ -18,7 +23,9 @@ clé `resume`), pas dans la consigne du conseiller. Voir `docs/memoire/textes_va
 
 Contrôle de recopie : `--verifier <note d'ordre>` exige que PHRASE_TAUX figure telle quelle dans la note d'ordre du vault.
 
-Usage : python docs/cerveau/v2/v12_depuis_v11.py [--verifier <chemin de la note d'ordre>]
+Usage : python docs/cerveau/v2/v12_depuis_v11.py [--l24 fiche|a_trou] [--l7 recrite|sans_exemple]
+        [--verifier <chemin de la note d'ordre>]
+Par défaut, la proposition servie : --l24 fiche --l7 recrite.
 """
 from __future__ import annotations
 
@@ -35,9 +42,11 @@ PHRASE_TAUX = ("Sur tous les candidats qui ont postulé à cette formation, N % 
 
 L24_V11 = ("- Le taux d'accès n'est pas une chance d'être admis : c'est la part des candidats qui ont reçu une "
            "proposition. Ne le transforme jamais en « tes chances ».\n")
-L24_V12 = ("- Le taux d'accès n'est pas une chance d'être admis. Pour une formation de Parcoursup, explique-le avec ces "
-           f"mots, N étant le taux de sa fiche : « {PHRASE_TAUX} » Pour un master, reprends la définition que donne sa "
-           "fiche. Ne le transforme jamais en « tes chances ».\n")
+L24_V12 = ("- Le taux d'accès n'est pas une chance d'être admis. Explique-le avec la phrase que sa fiche te donne, telle "
+           "quelle, avec son chiffre. Ne le transforme jamais en « tes chances ».\n")
+L24_V12_A_TROU = ("- Le taux d'accès n'est pas une chance d'être admis. Pour une formation de Parcoursup, explique-le avec "
+                  f"ces mots, N étant le taux de sa fiche : « {PHRASE_TAUX} » Pour un master, reprends la définition que "
+                  "donne sa fiche. Ne le transforme jamais en « tes chances ».\n")
 
 L47_V11 = ("- Termine chaque phrase qui donne un fait rendu par metiers par son identifiant entre doubles crochets, tel "
            "que l'outil l'écrit, par exemple [[m-3f2a91c0]]. Les seuls montants que rend metiers sont la rémunération "
@@ -54,13 +63,18 @@ L7_V12 = ("- Dis les chiffres comme on les dit à l'oral : « 1 candidat sur 2 a
           "aurait reçu une », « 7 diplômés sur 10 ont un emploi salarié un an après », ou le pourcentage arrondi à "
           "l'unité. N'arrondis qu'un pourcentage rendu par un outil, vers une fraction de 2, 3, 4, 5 ou 10, sans t'en "
           "écarter de plus de 2 points et demi.\n")
+L7_V12_SANS_EXEMPLE = ("- Dis les chiffres comme on les dit à l'oral : « 7 diplômés sur 10 ont un emploi salarié un an "
+                       "après », ou le pourcentage arrondi à l'unité. N'arrondis qu'un pourcentage rendu par un outil, vers "
+                       "une fraction de 2, 3, 4, 5 ou 10, sans t'en écarter de plus de 2 points et demi.\n")
 
-REMPLACEMENTS = ((7, L7_V11, L7_V12), (24, L24_V11, L24_V12), (47, L47_V11, L47_V12))
+VARIANTES_L24 = {"fiche": L24_V12, "a_trou": L24_V12_A_TROU}
+VARIANTES_L7 = {"recrite": L7_V12, "sans_exemple": L7_V12_SANS_EXEMPLE}
 
 
-def v12_depuis(texte_v11: str) -> str:
+def v12_depuis(texte_v11: str, l24: str = "fiche", l7: str = "recrite") -> str:
     lignes = texte_v11.splitlines(keepends=True)
-    for numero, avant, apres in REMPLACEMENTS:
+    for numero, avant, apres in ((7, L7_V11, VARIANTES_L7[l7]), (24, L24_V11, VARIANTES_L24[l24]),
+                                 (47, L47_V11, L47_V12)):
         if lignes[numero - 1] != avant:
             raise SystemExit(f"v11, ligne {numero} : texte inattendu")
         lignes[numero - 1] = apres
@@ -70,6 +84,8 @@ def v12_depuis(texte_v11: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--verifier")
+    ap.add_argument("--l24", choices=sorted(VARIANTES_L24), default="fiche")
+    ap.add_argument("--l7", choices=sorted(VARIANTES_L7), default="recrite")
     a = ap.parse_args()
     if a.verifier:
         note = Path(a.verifier).read_text(encoding="utf-8")
@@ -80,7 +96,7 @@ def main() -> None:
     if hashlib.sha256(octets).hexdigest() != V11_SHA:
         raise SystemExit("v11 modifiée : sha256 attendu " + V11_SHA[:12])
     cible = ICI / "prompt_conseiller_v12.txt"
-    cible.write_bytes(v12_depuis(octets.decode("utf-8")).encode("utf-8"))
+    cible.write_bytes(v12_depuis(octets.decode("utf-8"), a.l24, a.l7).encode("utf-8"))
     print(cible, hashlib.sha256(cible.read_bytes()).hexdigest())
 
 

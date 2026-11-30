@@ -320,7 +320,7 @@ ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cc1b698171e1", "prompt_fichier_sha"
 # v2x (consigne v12, ordre 2026-11-30-1950, Claudette 2 ; PROPOSITION, rien de servi sans la validation par Matteo du
 # texte exact) : la v2w dont la consigne passe à la v12 (l.7, 24, 47) et la consigne du résumé porte B418 ; base et corpus
 # de la v2w. Ce code sert la v2x, et elle seule : la v2w refuse de démarrer (`src_v2_sha` et prompt changés).
-ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "4f1fc01aa51b", "prompt_fichier_sha": "65ea546222a4"}
+ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "1f4c6f65b1e5", "prompt_fichier_sha": "b426e2d6aa04"}
 ATTENDU = ATTENDU_V2X   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
