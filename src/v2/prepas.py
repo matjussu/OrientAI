@@ -444,12 +444,9 @@ def _bloc_scei(fil: str, enrs: dict, valeurs: list, concours: str | None, deja: 
 SEUIL_PARTS = 100
 
 # B771 (banc vérité du 30/11, P2) : « ECOLE POLYTECHNIQUE Info. 89 » a été rendu « École Polytechnique (89) » par le
-# modèle, comme le total de l'école ; « Info. » est une abréviation de SCEI que rien ne définit, et l'avertissement
-# (« une école peut avoir plusieurs lignes ») était en tête de liste. Chaque ligne servie dont l'école a d'autres lignes
-# dans la 2e année le dit désormais sur place. Mesure du 30/11 sur prepas_scei_2026.json (ordre 2026-11-30-2105) :
-# 56 lignes servies dans les 9 distributions, dont 2 portent une abréviation de voie (« Info. », « Mat. »), et 25
-# appartiennent à une clé d'école qui a plusieurs lignes dans sa 2e année. La clé ne prouve pas l'identité d'une école :
-# elle regroupe les lignes qui commencent par le même nom, et c'est ce que la phrase dit (« lignes « X » de SCEI »).
+# modèle, comme le total de l'école ; « Info. » est une abréviation de SCEI que rien ne définit. La marque posée à côté
+# de la ligne n'a pas tenu (B794, ci-dessous). La clé ne prouve pas l'identité d'une école : elle regroupe les lignes qui
+# commencent par le même nom.
 _FILIERES_SCEI = frozenset({"MP", "MPI", "PSI", "PC", "PT", "TSI", "TPC", "BCPST", "TB"})
 
 
@@ -484,13 +481,25 @@ def _lignes_par_ecole(f: dict) -> tuple[Counter, dict[str, str]]:
     return n, affiche
 
 
-def _marque_ecole(nom: str, fil: str, n: Counter, affiche: dict[str, str]) -> str:
-    """B771 : « [1 des N lignes « X » de SCEI en MP : pas son total] » quand l'école a d'autres lignes. Levier
-    `prepa_distribution_lignes_nues` : rien (la forme d'avant)."""
+# B794 (B771 rouvert ; éclaireur du train complet du 01/12, P2, `results/demo/2026-12-01-eclaireur-train-verite/
+# LECTURE.md` de la branche feat/consigne-v12) : la marque « [1 des 3 lignes ... : pas son total] » était servie, et le
+# modèle l'a retirée en résumant (« École Polytechnique (89) »). L'information tient désormais dans le nom de la ligne :
+# quand SCEI donne la voie par une abréviation collée au nom de l'école (« ECOLE POLYTECHNIQUE Info. »), la ligne
+# s'appelle « ECOLE POLYTECHNIQUE, voie Info. ». Mesure du 01/12 sur prepas_scei_2026.json (ordre 2026-12-01-0010) :
+# des 56 lignes servies dans les 9 distributions, 31 appartiennent à une école qui a d'autres lignes ; une seule porte
+# une abréviation de voie (l'X en MP, 89 sur 166 intégrés de ses lignes) ; 24 ont déjà leur libellé distinctif dans le
+# nom (après un tiret ou entre parenthèses) et le gardent ; 6 ont le nom nu de l'école, sans libellé à donner, et
+# pèsent de 92 % à 100 % des intégrés des lignes de leur école (Centrale Lyon en MP : 109 sur 118). Levier
+# `prepa_distribution_lignes_nues` : le nom de SCEI tel quel, sans voie ni marque.
+def _nom_de_ligne(nom: str, n: Counter) -> str:
     k = cle_ecole(nom)
     if n[k] < 2 or sabotage() == "prepa_distribution_lignes_nues":
-        return ""
-    return f" [1 des {n[k]} lignes « {affiche[k]} » de SCEI en {fil} : pas son total]"
+        return nom
+    mots, n_ecole = nom.split(), len(k.split())
+    tete = re.sub(r"\s*\([^)]*\)\s*$", "", re.split(r"\s+[-–]\s+", nom.strip(), maxsplit=1)[0])
+    if len(tete.split()) <= n_ecole:        # pas d'abréviation de voie collée au nom de l'école
+        return nom
+    return f"{' '.join(mots[:n_ecole])}, voie {' '.join(mots[n_ecole:])}"
 
 
 def _distribution(fil: str, f: dict, enrs: dict, valeurs: list) -> list[str]:
@@ -514,9 +523,9 @@ def _distribution(fil: str, f: dict, enrs: dict, valeurs: list) -> list[str]:
     else:
         tete = (f"{_n(total)} intégrés seulement, répartis sur {f['lignes_avec_integre']} écoles ou voies d'école : pas de "
                 "pourcentage sur si peu d'élèves. ")
-    n_ecole, affiche = _lignes_par_ecole(f)
-    premieres = " ; ".join(f"{x['ecole']} {x['integres']}" + (f" ({_pct(x['part'])})" if parts else "")
-                           + _marque_ecole(x["ecole"], fil, n_ecole, affiche) for x in tete_l)
+    n_ecole, _ = _lignes_par_ecole(f)
+    premieres = " ; ".join(f"{_nom_de_ligne(x['ecole'], n_ecole)} : {x['integres']}"
+                           + (f" ({_pct(x['part'])})" if parts else "") for x in tete_l)
     egalite = ""
     if not avant and len(tete_l) > 5:
         # R4 (21/11) : compter TOUTES les lignes à la valeur du 5e rang (en TPC, l'égalité commence au 4e : 7 lignes à 2)
