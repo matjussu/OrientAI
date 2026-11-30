@@ -554,6 +554,27 @@ def _sans_scei(enrs: dict) -> list[str]:
             f"{m['banques_filiere']} »"]
 
 
+def _en(fils: list[str]) -> str:
+    x = [f"en {d}" for d in fils]
+    return x[0] if len(x) == 1 else ", ".join(x[:-1]) + " ou " + x[-1]
+
+
+def _libelle_2e_annee(voie: str, a: dict) -> str | None:
+    """B38, condition omise (banc vérité du 30/11, P8) : « MPSI [...] conduit en seconde année en MP, MPI ou PSI » ; la
+    citation de l'art. 2 porte « dans les conditions fixées aux articles 4 et 18 », que le modèle perdait en résumant :
+    la sortie ne donnait aucun libellé court. Celui-ci garde la condition, tiré des champs de l'arrêté
+    (`deuxiemes_annees`, `conditionnees`, `conditions_articles`), jamais tapé. Seulement pour une phrase de l'art. 2
+    qui pose des conditions. Levier `prepa_libelle_2e_absent` : pas de libellé (la forme d'avant)."""
+    cond = a.get("conditionnees") or []
+    if a.get("article") != "2" or not cond or sabotage() == "prepa_libelle_2e_absent":
+        return None
+    libres = [d for d in a["deuxiemes_annees"] if d not in cond]
+    sous = [d for d in a["deuxiemes_annees"] if d in cond]
+    arts = (a.get("conditions_articles") or [""])[0]
+    t = (f"{_en(libres)} ; " if libres else "") + f"{_en(sous)}, dans les conditions des articles {arts} de l'arrêté du 10/02/1995"
+    return f"   Libellé à reprendre pour la 2e année : « la {voie} conduit en 2e année {t} »"
+
+
 def _bloc_arrete(voie: str, enrs: dict) -> tuple[list[str], list[str]]:
     """La 2e année d'une voie scientifique, citée de sa source (arrêté, ou page du ministère pour la TB)."""
     a = CHAINE["arrete"]["voies"][voie]
@@ -567,6 +588,9 @@ def _bloc_arrete(voie: str, enrs: dict) -> tuple[list[str], list[str]]:
         ou = f"arrêté du 10/02/1995, art. {a['article']}" if src == "arrete_1995" else "page des CPGE du ministère"
         lignes = [f"1. 2e année : {', '.join(fils)}, du même nom que la 1re année. Source [[{e['id']}]] ({ou}) : "
                   f"« {a['phrase']} »"]
+    libelle = _libelle_2e_annee(voie, a)
+    if libelle:
+        lignes.append(libelle)
     c = a.get("complement")
     if c:
         k = _enr(f"{c['source']}|{voie}|seconde_annee", "deuxieme_annee", c["source"], c["phrase"])

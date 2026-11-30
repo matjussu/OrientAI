@@ -96,3 +96,38 @@ def test_levier_lignes_nues_rougit(srv, levier):
     levier("prepa_distribution_lignes_nues")
     ligne = _distribution(srv, "MP", "MPSI")
     assert "ECOLE POLYTECHNIQUE Info. 89 (1,9 %) ;" in ligne and "pas son total" not in ligne
+
+
+# ── B38 (condition omise) : le libellé court de la 2e année garde la condition de l'arrêté ───────────────────────────
+
+def _bloc_2e(x, mention: str) -> list[str]:
+    t = _appel(x, "suites", mention=mention).splitlines()
+    i = next(k for k, lg in enumerate(t) if lg.startswith("1. 2e année"))
+    j = next(k for k, lg in enumerate(t) if k > i and not lg.startswith("   "))
+    return t[i:j]
+
+
+@avec_base
+def test_libelle_2e_annee_garde_la_condition(srv):
+    """B38 (banc vérité du 30/11, P8) : « MPSI [...] conduit en seconde année en MP, MPI ou PSI », la condition des
+    art. 4 et 18 perdue en résumant ; la sortie ne donnait que la citation entière. La citation reste, mot pour mot."""
+    b = _bloc_2e(srv, "MPSI")
+    assert b[0].startswith("1. 2e année [[") and "« La classe de mathématique, physique et sciences de l'ingénieur (MPSI) " \
+        "conduit en seconde année à la classe de mathématique et physique (MP) ou, dans les conditions fixées aux articles 4 " \
+        "et 18 ci-dessous," in b[0]
+    assert ("   Libellé à reprendre pour la 2e année : « la MPSI conduit en 2e année en MP ; en PSI ou en MPI, dans les "
+            "conditions des articles 4 et 18 de l'arrêté du 10/02/1995 »") in b
+    assert ("   Libellé à reprendre pour la 2e année : « la PCSI conduit en 2e année en PC ou en PSI, dans les conditions des "
+            "articles 5 et 18 de l'arrêté du 10/02/1995 »") in _bloc_2e(srv, "PCSI")
+    assert ("   Libellé à reprendre pour la 2e année : « la PTSI conduit en 2e année en PT ; en PSI, dans les conditions des "
+            "articles 4 et 18 de l'arrêté du 10/02/1995 »") in _bloc_2e(srv, "PTSI")
+    assert ("   Libellé à reprendre pour la 2e année : « la MP2I conduit en 2e année en MP, en MPI ou en PSI, dans les "
+            "conditions des articles 4-1 et 18 de l'arrêté du 10/02/1995 »") in _bloc_2e(srv, "MP2I")
+    # une voie sans condition (même nom en 2e année) ne reçoit pas de libellé
+    assert not any("Libellé à reprendre pour la 2e année" in lg for lg in _bloc_2e(srv, "TSI"))
+
+
+@avec_base
+def test_levier_libelle_2e_absent_rougit(srv, levier):
+    levier("prepa_libelle_2e_absent")
+    assert not any("Libellé à reprendre pour la 2e année" in lg for lg in _bloc_2e(srv, "MPSI"))
