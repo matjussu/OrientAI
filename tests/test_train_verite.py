@@ -123,7 +123,8 @@ def test_taux_acces_phrase_parcoursup_avec_la_valeur_de_la_ligne(o, monkeypatch)
     assert "Définition : " + PSUP.format(n=44) + " Ne dit pas : " in l, l
     assert "dernier appelé" not in l and "N %" not in l and "Pour un master" not in l, l
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "taux_acces_definition_avant")
-    assert "rang du dernier appelé" in ligne_taux(lire(o, "psup:35520"))
+    avant = ligne_taux(lire(o, "psup:35520"))     # la définition de la base, commune aux deux espaces (ancienne ou neuve)
+    assert "Pour un master" in avant and PSUP.format(n=44) not in avant, avant
 
 
 @sur_base

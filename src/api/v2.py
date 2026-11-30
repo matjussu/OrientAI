@@ -315,8 +315,8 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # relevé sur git archive de e871344f (témoin : la même mesure sur main f66bcd1d rend 5948278ef695, l'empreinte servie) ;
 # seul src/v2/metiers.py change (marques du lot 4 lues dans src/collect/marques_lot4.py) ; base, prompt et corpus
 # inchangés. Code seul : merger = mettre en prod, seulement sur go de Matteo.
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cc1b698171e1", "prompt_fichier_sha": "b76f2e49189e",
-               "corpus_sha": "1c66a8112920", "base_sha256": "9956b97769a318af47e045b14d452d46e0bc3fe120d5d4d14897f144337bcaa0"}
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "fdb1268abb43", "prompt_fichier_sha": "b76f2e49189e",
+               "corpus_sha": "1c66a8112920", "base_sha256": "06178b961537b7092955fea730f485aa1fdb39925ad8c3a7da847f9977d9ee7e"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
