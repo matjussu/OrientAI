@@ -4,9 +4,14 @@
 `error` (relevé de Claudette 2 le 30/11 vers 18h45 : FileNotFoundError sur inclusion.csv, code INTERNAL, après 4 s).
 « apres » se joue une fois le déploiement en ligne (cc1b698171e1) : attendu VERT.
 
-Critère (texte et sources ENTIERS) : un événement `done`, aucun événement `error`, et au moins un identifiant de métier
-`m-xxxxxxxx`. Ces identifiants ne sortent que de l'outil `metiers` (mesure du 30/11 : sa sortie sur psup:20780 en cite
-11, aucun autre outil n'en produit). Discriminance : sur la prod actuelle, le tour n'a pas de `done`.
+Critère, réécrit après le 1er tour « avant » du 30/11 (trace `avant_tour_metiers_q1_mention.json`) : le critère d'abord
+écrit (un identifiant `m-…` dans le texte ou les sources) était faux des deux côtés, le rendu ne garde pas ces
+identifiants ; et ce tour, sur la question du banc, n'avait appelé `metiers` que par mention, chemin qui ne plante pas.
+Le défaut est sur l'appel PAR IDENTIFIANT. Verdict, lu dans `done.metiers.appels` (arguments réels des appels) :
+- VERT : un `done`, aucun événement `error`, et au moins un appel `metiers` avec `id` ;
+- ROUGE : un événement `error`, ou pas de `done` ;
+- NON MESURÉ : `done` sans aucun appel `metiers` par `id` (le chemin en défaut n'a pas été pris ; jamais vert).
+La question nomme la fiche (psup:20780) pour orienter le modèle vers l'appel par identifiant.
 
 Plafond 0,30 USD pour les deux phases ensemble (cumul lu dans `cumul.json`) ; arrêt avant le tour si le cumul plus le
 majorant le dépasse, ou si /health n'a pas l'empreinte attendue de la phase. La clé vient de `railway run`, jamais
@@ -18,7 +23,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import sys
 import time
 import uuid
@@ -30,11 +34,11 @@ ICI = Path(__file__).resolve().parent
 URL = "https://orientia-api-production.up.railway.app"
 PLAFOND_USD = 0.30
 MAJORANT_USD = 0.12
-QUESTION = "Le BTS cybersécurité, ça mène à quels métiers ?"
+QUESTION = ("Le BTS CIEL option A informatique et réseaux en distanciel (psup:20780), ça mène à quels métiers ? "
+            "Prends cette fiche précise.")
 COMMUN = {"version": "v2w", "base_sha_fichier": "9956b97769a3", "prompt_fichier_sha": "b76f2e49189e",
           "corpus_sha": "1c66a8112920"}
 ATTENDU = {"avant": {**COMMUN, "src_v2_sha": "5948278ef695"}, "apres": {**COMMUN, "src_v2_sha": "cc1b698171e1"}}
-METIER = re.compile(r"\bm-[0-9a-f]{8}\b")
 
 
 def main() -> int:
@@ -61,19 +65,26 @@ def main() -> int:
     erreurs = [e for e in ev if e.get("type") == "error"]
     texte = "".join(e.get("content") or "" for e in ev if e.get("type") == "token")
     ids = [s.get("id") or "" for e in ev if e.get("type") == "sources" for s in e.get("sources") or []]
-    metiers = sorted(set(METIER.findall(texte + " " + " ".join(ids))))
-    vert = res.get("statut") == 200 and bool(fin) and not erreurs and bool(metiers)
+    appels = (fin.get("metiers") or {}).get("appels") or []
+    par_id = [a.get("arguments") for a in appels if (a.get("arguments") or {}).get("id")]
+    if erreurs or not fin or res.get("statut") != 200:
+        verdict = "ROUGE"
+    else:
+        verdict = "VERT" if par_id else "NON MESURÉ"
+    vert = verdict == "VERT"
+    metiers = (fin.get("metiers") or {}).get("metiers_rendus") or []
     cout = fin.get("cout_usd") if fin else None
     cumul += cout if cout is not None else MAJORANT_USD     # sans `done`, le majorant est compté
     sortie = {"phase": phase, "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "question": QUESTION,
-              "health_v2": v2, "statut": res.get("statut"), "latence_s": res.get("latence_s"), "vert": vert,
+              "health_v2": v2, "statut": res.get("statut"), "latence_s": res.get("latence_s"), "verdict": verdict,
+              "appels_metiers": [a.get("arguments") for a in appels],
               "erreurs": erreurs, "metiers_cites": metiers, "cout_usd": cout, "sources": ids, "reponse": texte,
               "evenements": ev}
     (ICI / f"{phase}_tour_metiers.json").write_text(json.dumps(sortie, ensure_ascii=False, indent=1), encoding="utf-8")
     cumul_f.write_text(json.dumps({"total_usd": round(cumul, 6)}))
     print(f"{phase} : statut {res.get('statut')} {res.get('latence_s')} s ; done {bool(fin)} ; erreurs "
           f"{[(e.get('code'), (e.get('error') or '')[:120]) for e in erreurs]} ; métiers cités {len(metiers)} ; "
-          f"{cout} USD ; cumul {cumul:.6f} USD ; {'VERT' if vert else 'ROUGE'}")
+          f"appels metiers {[a.get('arguments') for a in appels]} ; {cout} USD ; cumul {cumul:.6f} USD ; {verdict}")
     return 0 if vert else 1
 
 

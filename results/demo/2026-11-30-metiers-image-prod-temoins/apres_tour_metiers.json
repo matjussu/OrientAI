@@ -1,0 +1,446 @@
+{
+ "phase": "apres",
+ "date": "2026-11-30T18:24:46Z",
+ "question": "Le BTS CIEL option A informatique et réseaux en distanciel (psup:20780), ça mène à quels métiers ? Prends cette fiche précise.",
+ "health_v2": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "cc1b698171e1",
+  "base_sha_fichier": "9956b97769a3",
+  "corpus_sha": "1c66a8112920",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "fa27712ecab1",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "mistral",
+   "modele": "zai-glm-5-3",
+   "serveur": "https://api.eu.mistral.ai",
+   "secours": {
+    "fournisseur": "scaleway",
+    "modele": "glm-5.3",
+    "serveur": "https://api.scaleway.ai",
+    "silence_s": 15.0
+   },
+   "silence_s": 15.0,
+   "debit": {
+    "jetons_s": 20.0,
+    "fenetre_s": 20.0,
+    "caracteres_min": 1548,
+    "reel": {
+     "jetons_s": 10.0,
+     "fenetre_s": 60.0,
+     "caracteres_min": 2322
+    }
+   },
+   "demande": "mistral",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "statut": 200,
+ "latence_s": 10.59,
+ "verdict": "VERT",
+ "appels_metiers": [
+  {
+   "id": "psup:20780"
+  }
+ ],
+ "erreurs": [],
+ "metiers_cites": [
+  "administrateur/trice de réseaux",
+  "hotliner/euse (téléassistant/e en informatique)",
+  "informaticien/ne industriel/le",
+  "technicien/ne de maintenance en informatique",
+  "technicien/ne télécoms et réseaux"
+ ],
+ "cout_usd": 0.034061,
+ "sources": [
+  "onisep_ideo_fiches_metiers",
+  "onisep_ideo_fiches_metiers",
+  "onisep_ideo_fiches_metiers",
+  "onisep_ideo_fiches_metiers",
+  "onisep_ideo_fiches_metiers"
+ ],
+ "reponse": "D'après l'Onisep, ce BTS CIEL option A (informatique et réseaux) du CNED est une formation minimale pour 5 métiers, la plupart accessibles dès le bac + 2.\n\n**Les métiers accessibles**\n- Administrateur/trice de réseaux — niveau d'accès bac + 2\n- Technicien/ne télécoms et réseaux — bac + 2\n- Informaticien/ne industriel/le — bac + 2\n- Hotliner/euse (téléassistant/e en informatique) — bac + 2\n- Technicien/ne de maintenance en informatique — bac ou équivalent\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**À savoir**\n- Ce sont les conditions d'accès officielles : ce BTS te donne accès à ces métiers, mais ce n'est pas un relevé de ce que deviennent les diplômés.\n- Je n'ai pas de données d'insertion pour cette formation précise : InserJeunes ne publie pas encore ce BTS (première session en 2025).\n\nTu veux le salaire de début de l'un de ces métiers ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+ "evenements": [
+  {
+   "type": "etape",
+   "texte": "je lis la fiche BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - Entièrement en distanciel, CNED",
+   "n": 1,
+   "outil": "lire_fiche"
+  },
+  {
+   "type": "etape_fin",
+   "n": 1,
+   "trouve": 1,
+   "erreur": null,
+   "texte": "1 fiche lue"
+  },
+  {
+   "type": "etape",
+   "texte": "je cherche les métiers de cette formation",
+   "n": 2,
+   "outil": "metiers"
+  },
+  {
+   "type": "etape_fin",
+   "n": 2,
+   "trouve": 5,
+   "erreur": null,
+   "texte": "5 métiers trouvés"
+  },
+  {
+   "type": "sources",
+   "sources": [
+    {
+     "source": "procedure",
+     "id": "onisep_ideo_fiches_metiers",
+     "nom": "Onisep",
+     "titre": "fiche métier « administrateur/trice de réseaux »",
+     "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.665"
+    },
+    {
+     "source": "procedure",
+     "id": "onisep_ideo_fiches_metiers",
+     "nom": "Onisep",
+     "titre": "fiche métier « technicien/ne télécoms et réseaux »",
+     "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.470"
+    },
+    {
+     "source": "procedure",
+     "id": "onisep_ideo_fiches_metiers",
+     "nom": "Onisep",
+     "titre": "fiche métier « informaticien/ne industriel/le »",
+     "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.57"
+    },
+    {
+     "source": "procedure",
+     "id": "onisep_ideo_fiches_metiers",
+     "nom": "Onisep",
+     "titre": "fiche métier « hotliner/euse (téléassistant/e en informatique) »",
+     "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.799"
+    },
+    {
+     "source": "procedure",
+     "id": "onisep_ideo_fiches_metiers",
+     "nom": "Onisep",
+     "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+     "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+    }
+   ]
+  },
+  {
+   "type": "formations",
+   "blocs": [
+    {
+     "plateforme": "parcoursup",
+     "forme": "fiche",
+     "groupe_par_etablissement": false,
+     "formations": [
+      {
+       "id": "psup:20780",
+       "espace": "psup",
+       "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - Entièrement en distanciel",
+       "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+       "etablissement": "CNED",
+       "commune": "Grenoble",
+       "apprentissage": false,
+       "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=20780&typeBac=0&originePc=0",
+       "type": "bts",
+       "type_libelle": "BTS (brevet de technicien supérieur)",
+       "domaine": "informatique",
+       "domaines": {
+        "principaux": [
+         {
+          "cle": "ingenieur",
+          "libelle": "Sciences de l'ingénieur"
+         },
+         {
+          "cle": "info",
+          "libelle": "Informatique"
+         }
+        ],
+        "secondaires": [],
+        "double_diplome": false
+       },
+       "selectivite": "selective",
+       "cout": [
+        {
+         "champ": "cout.droits_inscription_eur",
+         "libelle": "Droits d'inscription annuels",
+         "session": null,
+         "valeur": 0,
+         "unite": "EUR",
+         "source": {
+          "id": "service_public_f36520",
+          "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+         }
+        }
+       ],
+       "chiffres": [
+        {
+         "champ": "taux_acces",
+         "libelle": "Taux d'accès",
+         "session": "2025",
+         "valeur": 100,
+         "unite": "pct",
+         "source": {
+          "id": "parcoursup_2025",
+          "libelle": "Parcoursup 2025 (MESR)",
+          "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+         }
+        },
+        {
+         "champ": "places",
+         "libelle": "Places",
+         "session": "2025",
+         "valeur": 1500,
+         "unite": "places",
+         "source": {
+          "id": "page_publique_parcoursup",
+          "libelle": "fiche Parcoursup",
+          "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=20780&typeBac=0&originePc=0"
+         }
+        },
+        {
+         "champ": "candidats_ont_postule",
+         "libelle": "Candidats ayant postulé",
+         "session": "2025",
+         "valeur": 703,
+         "unite": "effectif",
+         "source": {
+          "id": "page_publique_parcoursup",
+          "libelle": "fiche Parcoursup",
+          "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=20780&typeBac=0&originePc=0"
+         }
+        },
+        {
+         "champ": "repartition_admis_bac_general",
+         "libelle": "Répartition des admis, bac général",
+         "session": "2025",
+         "valeur": 67,
+         "unite": "pct",
+         "source": {
+          "id": "page_publique_parcoursup",
+          "libelle": "fiche Parcoursup",
+          "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=20780&typeBac=0&originePc=0"
+         }
+        },
+        {
+         "champ": "repartition_admis_bac_techno",
+         "libelle": "Répartition des admis, bac technologique",
+         "session": "2025",
+         "valeur": 18,
+         "unite": "pct",
+         "source": {
+          "id": "page_publique_parcoursup",
+          "libelle": "fiche Parcoursup",
+          "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=20780&typeBac=0&originePc=0"
+         }
+        },
+        {
+         "champ": "repartition_admis_bac_pro",
+         "libelle": "Répartition des admis, bac professionnel",
+         "session": "2025",
+         "valeur": 13,
+         "unite": "pct",
+         "source": {
+          "id": "page_publique_parcoursup",
+          "libelle": "fiche Parcoursup",
+          "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=20780&typeBac=0&originePc=0"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tableaux_remplaces": []
+  },
+  {
+   "type": "token",
+   "content": "D'après l'Onisep, ce BTS CIEL option A (informatique et réseaux) du CNED est une formation minimale pour 5 métiers, la plupart accessibles dès le bac + 2.\n\n**Les métiers accessibles**\n- Administrateur/trice de réseaux — niveau d'accès bac + 2\n- Technicien/ne télécoms et réseaux — bac + 2\n- Informaticien/ne industriel/le — bac + 2\n- Hotliner/euse (téléassistant/e en informatique) — bac + 2\n- Technicien/ne de maintenance en informatique — bac ou équivalent\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**À savoir**\n- Ce sont les conditions d'accès officielles : ce BTS te donne accès à ces métiers, mais ce n'est pas un relevé de ce que deviennent les diplômés.\n- Je n'ai pas de données d'insertion pour cette formation précise : InserJeunes ne publie pas encore ce BTS (première session en 2025).\n\nTu veux le salaire de début de l'un de ces métiers ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+  },
+  {
+   "type": "done",
+   "latency_ms": 11206.9,
+   "conversation_id": "prod-metiers-image-apres-247ee98f",
+   "version": "v2w",
+   "secours": "aucun",
+   "court_circuit": false,
+   "verification": {
+    "etapes": [
+     {
+      "n": 1,
+      "outil": "lire_fiche",
+      "texte": "je lis la fiche BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - Entièrement en distanciel, CNED",
+      "trouve": 1,
+      "erreur": null,
+      "texte_fin": "1 fiche lue"
+     },
+     {
+      "n": 2,
+      "outil": "metiers",
+      "texte": "je cherche les métiers de cette formation",
+      "trouve": 5,
+      "erreur": null,
+      "texte_fin": "5 métiers trouvés"
+     }
+    ],
+    "chiffres_verifies": 0,
+    "fiches": 1,
+    "pages_procedure": 0,
+    "ouvrir": false,
+    "fiches_lues": [
+     {
+      "id": "psup:20780",
+      "etablissement": "CNED",
+      "formation": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - Entièrement en distanciel",
+      "commune": "Grenoble",
+      "session": "Parcoursup 2025"
+     }
+    ],
+    "pages": [],
+    "recherches_vides": []
+   },
+   "aide": null,
+   "tour_id": "fumee-7b873bb970ed4cffa550b88a",
+   "sensible": false,
+   "memoire": {
+    "v": 1,
+    "lue": false,
+    "blocs_ecartes": [
+     {
+      "bloc": "memoire",
+      "motif": "absente"
+     }
+    ],
+    "a_change": false,
+    "liste_ajouts": [],
+    "liste_retraits": [],
+    "propositions": []
+   },
+   "cout_usd": 0.034061,
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "mistral",
+     "secondes": 1.28,
+     "entree": 9312,
+     "cache": 9216,
+     "sortie": 149,
+     "raisonnement": 117,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.503,
+     "silence_max_s": 0.503,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 7.8,
+     "entree": 11023,
+     "cache": 9216,
+     "sortie": 1048,
+     "raisonnement": 760,
+     "fin": "stop",
+     "premier_octet_s": 1.56,
+     "silence_max_s": 1.855,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    }
+   ],
+   "profil_champs": [
+    "formations_citees"
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "fil": {
+    "garantie_suites": true,
+    "c4_declenche": false,
+    "c4_seul": false,
+    "suites_nommees": [],
+    "phrases_retirees": [],
+    "appels": [
+     {
+      "nom": "lire_fiche",
+      "arguments": {
+       "id": "psup:20780"
+      },
+      "erreur": null
+     },
+     {
+      "nom": "metiers",
+      "arguments": {
+       "id": "psup:20780"
+      },
+      "erreur": null
+     }
+    ]
+   },
+   "metiers": {
+    "garantie_metiers": true,
+    "c5_declenche": false,
+    "metiers_nommes": [
+     "administrateur/trice de réseaux",
+     "technicien/ne télécoms et réseaux",
+     "informaticien/ne industriel/le",
+     "hotliner/euse (téléassistant/e en informatique)",
+     "technicien/ne de maintenance en informatique"
+    ],
+    "metiers_rendus": [
+     "administrateur/trice de réseaux",
+     "hotliner/euse (téléassistant/e en informatique)",
+     "informaticien/ne industriel/le",
+     "technicien/ne de maintenance en informatique",
+     "technicien/ne télécoms et réseaux"
+    ],
+    "appels": [
+     {
+      "arguments": {
+       "id": "psup:20780"
+      },
+      "nb": 5,
+      "candidats": null,
+      "caracteres": 1260,
+      "erreur": null
+     }
+    ],
+    "f06_declenche": [],
+    "fausses_absences": [],
+    "attribution_ajoutee": false,
+    "sens_ajoute": false,
+    "attribution_fautive": []
+   }
+  }
+ ]
+}

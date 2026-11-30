@@ -1,0 +1,167 @@
+{
+ "outil": "trouver_formation",
+ "arguments": {
+  "texte": "emlyon Global BBA"
+ },
+ "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:26203] Formation des écoles de commerce et de management (sur Parcoursup : emlyon business school - Global BBA - Campus de Lyon (Lyon 7e Arrondissement - 69) ; Formation des écoles de commerce et de management Bac + 4) | ECOLE DE MANAGEMENT DE LYON | Lyon (score 1.0)\n- [psup:31992] Formation des écoles de commerce et de management (sur Parcoursup : emlyon business school - Global BBA - Parcours Talents - (Distanciel) (Lyon 7e Arrondissement - 69) ; Formation des écoles de commerce et de management Bac + 4 - Entièrement en distanciel) | ECOLE DE MANAGEMENT DE LYON | Lyon (score 1.0)\n- [psup:31997] Formation des écoles de commerce et de management Bac + 4 | ECOLE DE MANAGEMENT DE LYON | Lyon (score 1.0)\n- [psup:39326] Formation des écoles de commerce et de management Bac + 4 - Entièrement en distanciel (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres et sa fiche officielle (lien dans lire_fiche)) | ECOLE DE MANAGEMENT DE LYON | Lyon (score 1.0)\n- [psup:39327] Formation des écoles de commerce et de management Bac + 4 - Entièrement en distanciel (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres et sa fiche officielle (lien dans lire_fiche)) | ECOLE DE MANAGEMENT DE LYON | Lyon (score 1.0)\n- [psup:50576] Formation des écoles de commerce et de management Bac + 4 - Global BBA | AUDENCIA - SAINT-OUEN | Saint-Ouen-sur-Seine (score 0.67)\n- [psup:26122] Formation des écoles de commerce et de management (sur Parcoursup : NEOMA Business School - Global BBA - Voie Générale - Campus de Paris (Paris 13e Arrondissement - 75) ; Formation des écoles de commerce et de management Bac + 4) | NEOMA Business School - Campus de Paris | Paris (score 0.67)\n- [psup:26125] Formation des écoles de commerce et de management (sur Parcoursup : NEOMA Business School - Global BBA - Voie générale - Campus de Reims (51) ; Formation des écoles de commerce et de management Bac + 4) | NEOMA Business School - Campus de Reims | Reims (score 0.67)\n- [psup:26126] Formation des écoles de commerce et de management (sur Parcoursup : NEOMA Business School - Global BBA - Voie générale - Campus de Rouen (Mont-Saint-Aignan - 76) ; Formation des écoles de commerce et de management Bac + 4) | NEOMA Business School - Campus de Rouen | Mont-Saint-Aignan (score 0.67)\n- [psup:26131] Formation des écoles de commerce et de management | SKEMA Business School - Campus de Sophia Antipolis | Valbonne (score 0.67)\n22 candidats ont le même score que le 10e, dont 17 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé).\nMême diplôme, plusieurs fiches de cette liste : [psup:26125] entrée après le bac, 4 ans, lieu de la formation : NEOMA Business School - Campus de Reims ; [psup:26126] entrée après le bac, 4 ans, lieu de la formation : NEOMA Business School - Campus de Rouen. Ce sont des entrées ou des lieux d'un même diplôme, pas des diplômes différents ; le prix publié peut différer d'une entrée ou d'un lieu à l'autre.",
+ "valeurs": [],
+ "ids": [
+  "psup:26203",
+  "psup:31992",
+  "psup:31997",
+  "psup:39326",
+  "psup:39327",
+  "psup:50576",
+  "psup:26122",
+  "psup:26125",
+  "psup:26126",
+  "psup:26131"
+ ],
+ "meta": {
+  "requete_normalisee": "emlyon global bba",
+  "nb_candidats": 72,
+  "tronque": true,
+  "montres": 10,
+  "groupe_meilleur_score": 5,
+  "ex_aequo_caches": 17,
+  "candidats": [
+   {
+    "id": "psup:26203",
+    "intitule": "Formation des écoles de commerce et de management",
+    "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+    "commune": "Lyon",
+    "type": "autre",
+    "score": 1.0,
+    "distance_km": null,
+    "termes_trouves": [
+     "emlyon",
+     "global",
+     "bba"
+    ]
+   },
+   {
+    "id": "psup:31992",
+    "intitule": "Formation des écoles de commerce et de management",
+    "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+    "commune": "Lyon",
+    "type": "autre",
+    "score": 1.0,
+    "distance_km": null,
+    "termes_trouves": [
+     "emlyon",
+     "global",
+     "bba"
+    ]
+   },
+   {
+    "id": "psup:31997",
+    "intitule": "Formation des écoles de commerce et de management Bac + 4",
+    "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+    "commune": "Lyon",
+    "type": "autre",
+    "score": 1.0,
+    "distance_km": null,
+    "termes_trouves": [
+     "emlyon",
+     "global",
+     "bba"
+    ]
+   },
+   {
+    "id": "psup:39326",
+    "intitule": "Formation des écoles de commerce et de management Bac + 4 - Entièrement en distanciel",
+    "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+    "commune": "Lyon",
+    "type": "autre",
+    "score": 1.0,
+    "distance_km": null,
+    "termes_trouves": [
+     "emlyon",
+     "global",
+     "bba"
+    ]
+   },
+   {
+    "id": "psup:39327",
+    "intitule": "Formation des écoles de commerce et de management Bac + 4 - Entièrement en distanciel",
+    "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+    "commune": "Lyon",
+    "type": "autre",
+    "score": 1.0,
+    "distance_km": null,
+    "termes_trouves": [
+     "emlyon",
+     "global",
+     "bba"
+    ]
+   },
+   {
+    "id": "psup:50576",
+    "intitule": "Formation des écoles de commerce et de management Bac + 4 - Global BBA",
+    "etablissement": "AUDENCIA - SAINT-OUEN",
+    "commune": "Saint-Ouen-sur-Seine",
+    "type": "autre",
+    "score": 0.67,
+    "distance_km": null,
+    "termes_trouves": [
+     "global",
+     "bba"
+    ]
+   },
+   {
+    "id": "psup:26122",
+    "intitule": "Formation des écoles de commerce et de management",
+    "etablissement": "NEOMA Business School - Campus de Paris",
+    "commune": "Paris",
+    "type": "autre",
+    "score": 0.67,
+    "distance_km": null,
+    "termes_trouves": [
+     "global",
+     "bba"
+    ]
+   },
+   {
+    "id": "psup:26125",
+    "intitule": "Formation des écoles de commerce et de management",
+    "etablissement": "NEOMA Business School - Campus de Reims",
+    "commune": "Reims",
+    "type": "autre",
+    "score": 0.67,
+    "distance_km": null,
+    "termes_trouves": [
+     "global",
+     "bba"
+    ]
+   },
+   {
+    "id": "psup:26126",
+    "intitule": "Formation des écoles de commerce et de management",
+    "etablissement": "NEOMA Business School - Campus de Rouen",
+    "commune": "Mont-Saint-Aignan",
+    "type": "autre",
+    "score": 0.67,
+    "distance_km": null,
+    "termes_trouves": [
+     "global",
+     "bba"
+    ]
+   },
+   {
+    "id": "psup:26131",
+    "intitule": "Formation des écoles de commerce et de management",
+    "etablissement": "SKEMA Business School - Campus de Sophia Antipolis",
+    "commune": "Valbonne",
+    "type": "autre",
+    "score": 0.67,
+    "distance_km": null,
+    "termes_trouves": [
+     "global",
+     "bba"
+    ]
+   }
+  ]
+ },
+ "erreur": null,
+ "base_sha_fichier": "9956b97769a3"
+}

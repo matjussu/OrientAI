@@ -5,7 +5,14 @@ FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3)
 20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/clairiere/site`, dépôt GitHub `OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (30/11/2026, 13h37)
+## 1. Statut (30/11/2026, 19h24)
+
+- **Correctif métiers en prod depuis le 30/11 à 19h24 Paris** (`docs/prod/2026-11-30-metiers-image/`, ordre
+  2026-11-30-1855, go de Matteo 16141 ; fusion de #368 `71c8bdff`, déploiement Railway `3d937b1a` par `railway up`,
+  `src_v2_sha` cc1b698171e1, base, prompt et corpus du train) : `metiers` appelé sur une fiche plantait
+  (`inclusion.csv` absent de l'image, B749). Garde : `tests/api/test_image_outils_servis.py` (fichiers lus par le code
+  servi contre l'image). Témoins : `results/demo/2026-11-30-metiers-image-prod-temoins/RAPPORT.md`. Retour arrière :
+  `railway up` de `ref/train-2026-12-01-prod/retour/export_ca577030/`, puis revert de `71c8bdff`.
 
 - **Train du 01/12 en prod depuis le 30/11 à 13h37 Paris** (`docs/couverture/train-2026-12-01/RAPPORT.md`, ordre
   2026-11-30-1300, go de Matteo 16121 ; fusion de #364 `ca577030`, déploiement Railway `64c51df1` par `railway up`,
