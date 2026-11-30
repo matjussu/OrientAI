@@ -19,6 +19,7 @@ Lancement (la clé vient des variables du service, jamais de `.env`) :
 from __future__ import annotations
 
 import json
+import re
 import os
 import sys
 import time
@@ -30,9 +31,9 @@ RACINE = ICI.parents[2]
 sys.path.insert(0, str(RACINE))
 
 URL = "https://orientia-api-production.up.railway.app"
-PLAFOND_USD = 2.50
+PLAFOND_USD = float(os.environ.get("BANC_PLAFOND_USD", "2.50"))     # rejeu du 30/11 au soir : 0,80 (Jarvis)
 MAJORANT_USD = 0.15          # réserve par tour ; le 30/11, 3 tours de prod ont coûté 0,19 USD (témoins du train)
-ATTENDU = {"src_v2_sha": "5948278ef695", "base_sha_fichier": "9956b97769a3", "verificateur": "observation"}
+ATTENDU = {"src_v2_sha": os.environ.get("BANC_SRC_V2_SHA", "5948278ef695"), "base_sha_fichier": "9956b97769a3", "verificateur": "observation"}
 
 
 def ecarts_health(v2: dict | None) -> list[str]:
@@ -74,7 +75,7 @@ def main(sortie: Path) -> int:
     if not cle:
         print("ORIENTIA_API_KEY absente de l'environnement")
         return 1
-    questions = json.loads((ICI / "questions.json").read_text(encoding="utf-8"))
+    questions = json.loads((ICI / os.environ.get("BANC_QUESTIONS", "questions.json")).read_text(encoding="utf-8"))
     out = {"url": URL, "debut": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "plafond_usd": PLAFOND_USD,
            "majorant_usd": MAJORANT_USD, "attendu": ATTENDU, "conversations": []}
     total, premier, arret = 0.0, True, None
@@ -86,11 +87,13 @@ def main(sortie: Path) -> int:
             if e:
                 arret = f"arrêt avant {q['id']} : /health {e}"
                 break
-            cid = f"banc-verite-{q['id']}-{uuid.uuid4().hex[:8]}"
+            # Rejeu : l'API n'accepte que ^[A-Za-z0-9_-]{8,64}$ (src/api/schemas.py:124) ; « C2.1 » avait été refusé.
+            cid = re.sub(r"[^A-Za-z0-9_-]", "-", f"banc-verite-{q['id']}-{uuid.uuid4().hex[:8]}")[:64]
             conv = {"id": q["id"], "groupe": q["groupe"], "items": q.get("items"), "source": q.get("source"),
                     "conversation_id": cid, "tours": []}
             out["conversations"].append(conv)
-            historique: list[dict] = []
+            # Rejeu : historique de départ (tours déjà joués de la conversation), pour rejouer un tour dans son contexte.
+            historique: list[dict] = list(q.get("historique") or [])
             for i, texte in enumerate(q["tours"]):
                 if total + MAJORANT_USD > PLAFOND_USD:
                     arret = f"arrêt avant {q['id']} tour {i + 1} : plafond ({total:.4f} USD dépensés)"
@@ -99,9 +102,11 @@ def main(sortie: Path) -> int:
                 ev = res.get("evenements") or []
                 fin = ev[-1] if ev and ev[-1].get("type") == "done" else {}
                 cout = fin.get("cout_usd")
-                total += cout if cout is not None else MAJORANT_USD
+                # Rejeu : un refus HTTP (aucun appel au modèle) ne coûte rien ; un tour servi sans cout_usd compte la
+                # réserve (le modèle a pu être appelé avant une erreur).
+                total += cout if cout is not None else (MAJORANT_USD if res.get("statut") == 200 else 0.0)
                 reponse = "".join(x.get("content") or "" for x in ev if x.get("type") == "token")
-                conv["tours"].append({"n": i + 1, "question": texte, "statut": res.get("statut"),
+                conv["tours"].append({"n": len(q.get("historique") or []) // 2 + i + 1, "question": texte, "statut": res.get("statut"),
                                       "latence_s": res.get("latence_s"), "cout_usd": cout, "reponse": reponse,
                                       "evenements": ev})
                 print(f"{q['id']} tour {i + 1} : HTTP {res.get('statut')} {res.get('latence_s')} s {cout} USD "
@@ -111,6 +116,9 @@ def main(sortie: Path) -> int:
                     arret = f"arrêt après le premier tour : artefact manquant {manque}"
                     break
                 premier = False
+                if not reponse.strip():
+                    # Rejeu : une réponse vide dans l'historique est refusée (content min_length=1, schemas.py:48).
+                    break
                 historique += [{"role": "user", "content": texte}, {"role": "assistant", "content": reponse}]
             if arret:
                 break

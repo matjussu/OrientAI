@@ -110,3 +110,13 @@ S'applique à TOUS les tours, pas seulement aux questions d'un groupe.
 
 Plus une ligne « A » avec ses cas A1 et A2. Puis : coût réel, empreintes relevées au départ et à l'arrivée, tours en
 échec ou au secours, cas « hors critère ».
+
+## Rejeu du 30/11 au soir (ajouté avant son premier appel)
+
+Signal de Jarvis du 30/11 (correctif `metiers` en prod, `src_v2_sha` cc1b698171e1). Plafond 0,80 USD. Tours rejoués :
+E2, M1, N4 (deux tours), C2.1, V-INF-05 (deux tours), BTS-BUT, et V-SAN-20 tour 2, joué avec le tour 1 du premier
+passage en historique (`questions_rejeu.json`). Critères inchangés, plus une règle pour G4 (Jarvis) : seuls les appels de
+`metiers` par identifiant plantaient ; un tour ne juge G4 que si `done.metiers.appels` montre un appel par identifiant de
+fiche, sinon G4 est « non mesuré » pour ce tour, jamais « 0 défaut ».
+Le lanceur est corrigé de trois défauts du premier passage : l'identifiant de conversation (motif de l'API), l'historique
+vide (refusé par l'API) et le coût (un refus HTTP ne compte rien ; un tour servi sans `cout_usd` compte la réserve).

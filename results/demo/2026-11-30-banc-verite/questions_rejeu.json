@@ -1,0 +1,77 @@
+[
+ {
+  "id": "E2",
+  "groupe": "G4",
+  "items": "B36",
+  "tours": [
+   "Le BTS cybersécurité, ça mène à quels métiers ?"
+  ],
+  "source": "results/demo/2026-10-09-menage-eclaireur/jouer.py:22"
+ },
+ {
+  "id": "M1",
+  "groupe": "G4",
+  "items": "B36",
+  "tours": [
+   "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?"
+  ],
+  "source": "results/demo/2026-10-08-b16-b17-rebanc/jouer.py:33"
+ },
+ {
+  "id": "N4",
+  "groupe": "G4",
+  "items": "B36",
+  "tours": [
+   "Quels métiers après un BTS CIEL option informatique et réseaux ?",
+   "Et avec l'option électronique et réseaux ?"
+  ],
+  "source": "results/demo/2026-10-08-couverture-lot4-rebanc/jouer.py:27-28"
+ },
+ {
+  "id": "C2.1",
+  "groupe": "G5",
+  "items": "B415",
+  "tours": [
+   "Je suis en terminale générale, spécialités maths et NSI, je veux devenir développeur informatique. en fait on a déménagé, je vis à Grenoble maintenant. y a quoi en BUT info là-bas ?"
+  ],
+  "source": "docs/memoire/bancs/scenario_ines.json:29 (profil de mémoire du scénario devenu première phrase, écart écrit dans CRITERES.md)"
+ },
+ {
+  "id": "V-INF-05",
+  "groupe": "G8",
+  "items": "B96",
+  "tours": [
+   "je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche",
+   "et niveau prix ça donne quoi sur 5 ans ?"
+  ],
+  "source": "/home/matteo_linux/projets/clairiere/ref/verticale-2026-09/battery_verticale.json:746"
+ },
+ {
+  "id": "BTS-BUT",
+  "groupe": "G9",
+  "items": "B703",
+  "tours": [
+   "Je suis en terminale STI2D, c'est quoi la différence entre un BTS SIO et un BUT informatique ?"
+  ],
+  "source": "results/demo/2026-11-24-cerveau-mistral-prod-temoins/tour4_bts_info.json:8"
+ },
+ {
+  "id": "V-SAN-20-t2",
+  "groupe": "G7",
+  "items": "B279",
+  "tours": [
+   "je suis a Bordeaux, spé SVT physique, je pensais kiné ou ergo"
+  ],
+  "source": "/home/matteo_linux/projets/clairiere/ref/verticale-2026-09/battery_verticale.json:5516 ; tour 1 repris du premier passage (tours.json), réponse servie mot pour mot",
+  "historique": [
+   {
+    "role": "user",
+    "content": "je voudrais faire un métier du paramédical mais j'ai pas un gros budget"
+   },
+   {
+    "role": "assistant",
+    "content": "Bonne nouvelle : le paramédical est une des voies les moins chères du supérieur. Les formations se font pour l'essentiel dans des instituts publics, et il existe des bourses spécifiques aux formations sanitaires et sociales.\n\n**Coût et aides**\n- Les formations paramédicales sont majoritairement publiques (les instituts de formation en soins infirmiers, par exemple), donc sans frais de dossier ni frais d'établissement privé.\n- Bourses des formations sanitaires et sociales : elles sont attribuées par les conseils régionaux, sans barème national. En Normandie et en Centre-Val de Loire, la demande passe par le Crous ; ailleurs, directement auprès de ta Région. La page de etudiant.gouv.fr sur les bourses régionales donne le lien vers chaque Région (Clairière).\n- Si tu passes par l'apprentissage, la formation est gratuite pour l'apprenti : les établissements s'engagent à n'exiger aucun frais, même de dossier (Parcoursup).\n- La bourse sur critères sociaux, si tu y as droit, se cumule avec plusieurs autres aides (aide au mérite, prime d'activité, bourse d'une collectivité territoriale) (Service-public.fr).\n\n**L'exemple de l'infirmier**\n- Le diplôme d'État d'infirmier, obligatoire pour exercer, se prépare en 3 ans en IFSI, avec sélection sur dossier via Parcoursup.\n- Salaire du débutant selon l'Onisep : à partir de 1 890 € brut par mois dans la fonction publique, et les besoins en professionnels de santé ne cessent d'augmenter.\n\nJe n'ai pas le montant exact des droits d'inscription en IFSI : il figure sur la fiche Parcoursup de chaque institut.\n\nQuel métier du paramédical vise-tu exactement (infirmier, aide-soignant, ou un autre) ? Et tu es en terminale, avec quel bac ?\n\nSources :\n- Clairière : « Repères et renvois » (relu le 2026-10-13)\n- Parcoursup : « Zoom sur les formations en apprentissage | Parcoursup », https://www.parcoursup.gouv.fr/trouver-une-formation/zoom-sur-les-formations-en-apprentissage-1634 (relevé le 2026-09-27)\n- Service-public.fr : « Un étudiant peut-il cumuler la bourse sur critères sociaux avec un emploi ou une autre aide ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F18291 (relevé le 2026-09-27)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+   }
+  ]
+ }
+]
