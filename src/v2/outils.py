@@ -160,6 +160,41 @@ def ligne_petit_effectif(con, fid: str) -> str | None:
     return PHRASE_PETIT_EFFECTIF.format(n=_fr(r[0]))
 
 
+# B496/B543 (ordre 2026-11-30-2035, texte retenu par Jarvis le 30/11) : InserJeunes publie pour certains BTS d'un lycée deux
+# lignes de même libellé (dispositif, promotion, régime, établissement, diplôme), sous deux codes de formation (MEFSTAT11 en
+# voie scolaire, code apprentissage), aux chiffres différents ; ce qui les distingue n'est pas établi (« diplôme rénové »
+# reste une hypothèse, arbitrage du 18/11). Relevé du 30/11 sur la base 9956b97769a3 (M15 rejoué) : 66 fiches, 68 groupes,
+# tous InserJeunes, BTS, exactement deux lignes, 34 en voie scolaire et 34 en apprentissage. La ligne ne sort que sous
+# cette forme mesurée. Levier `insertion_deux_lignes_muette`.
+PHRASE_DEUX_LIGNES = ("- La source (InserJeunes) publie deux lignes pour ce BTS en {regime} dans cet établissement, sous "
+                      "deux codes de formation qu'elle ne nomme pas, avec des chiffres différents (les deux lignes "
+                      "ci-dessus) : rien ne dit ce qui les distingue.")
+CODES_INSERJEUNES = ("code_formation_mefstat11", "code_formation_apprentissage")
+
+
+def deux_lignes_insertion(rendues: list[tuple[int, dict]], type_formation: str | None) -> list[tuple[int, dict]]:
+    """Les groupes de B496 parmi les lignes d'insertion rendues : rend (index de la seconde ligne, ligne) par groupe dont les
+    deux lignes sont rendues l'une sous l'autre."""
+    if sabotage() == "insertion_deux_lignes_muette" or type_formation != "bts":
+        return []
+    groupes: dict[tuple, list[tuple[int, dict]]] = {}
+    for i, lg in rendues:
+        groupes.setdefault(tuple(lg.get(k) for k in ("dispositif", "promotion", "regime", "etablissement", "diplome")),
+                           []).append((i, lg))
+    out = []
+    for cle, g in groupes.items():
+        if cle[0] != "InserJeunes" or cle[2] not in ("voie scolaire", "apprentissage") or len(g) != 2 \
+                or g[1][0] != g[0][0] + 1:
+            continue
+        codes = [json.loads(lg.get("perimetre_json") or "{}") for _, lg in g]
+        cle_code = next((c for c in CODES_INSERJEUNES if all(c in x for x in codes)), None)
+        chiffres = [tuple(lg.get(c) for c in ("taux_emploi_6m", "taux_emploi_12m", "taux_poursuite_etudes",
+                                              "taux_emploi_salarie_fr_12m")) for _, lg in g]
+        if cle_code and codes[0][cle_code] != codes[1][cle_code] and chiffres[0] != chiffres[1]:
+            out.append(g[1])
+    return out
+
+
 SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclue",   # licence pro à part (17/11)
              # Relecture d'affichage V3b (18/11), points 2 à 5 et 7.
              "national_taux_seul", "homonyme_avant", "lien_places_sans_reserve", "session_sans_millesime",
@@ -246,7 +281,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # B711 (même ordre) : l'en-tête de lire_fiche garde le statut du lieu quand une autre école délivre.
              "statut_du_lieu_garde",
              # B490/B577 (même ordre) : les parts sans la ligne du petit effectif.
-             "parts_sans_effectif")
+             "parts_sans_effectif",
+             # B496/B543 (même ordre) : deux lignes InserJeunes de même libellé, sans la ligne qui le dit.
+             "insertion_deux_lignes_muette")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:
@@ -2637,6 +2674,7 @@ class Outils:
                             "portee": "nationale", "libelle": "Diplômés de la mention suivis en France (chiffre national)"})
         valeurs += v_ecole
         if detail or "insertion" in gardees:
+            rendues: list[tuple[int, dict]] = []          # B496 : (index de la ligne rendue, ligne d'insertion)
             for lg in fiche["insertion"]:
                 master_du_fil = self.fil and fiche["formation"]["espace"] == "mm"
                 chiffres = _chiffres_insertion(lg, dire_sans_taux=not master_du_fil, detail=detail)
@@ -2646,6 +2684,7 @@ class Outils:
                     if self.fil and fiche["formation"]["espace"] == "mm":
                         ligne += _portee_insertion_master(lg)
                     lignes.append(ligne)
+                    rendues.append((len(lignes) - 1, lg))
                 # Libellé lisible (lot C, palier 0 : la réponse de secours affichait « insertion.taux_emploi_... »).
                 # Aucun ne dit « du cycle », « par an » ni « annuel » : le vérificateur de libellé n'en est pas changé.
                 # B17 : un taux du BTS SN, prédécesseur d'un CIEL, porte sa portée (le vérificateur exige que la
@@ -2669,6 +2708,9 @@ class Outils:
                 # Point 2, grain de l'établissement : les trois parts écrites sont déclarées au vérificateur des chiffres,
                 # comme les taux (qui restent déclarés : le secours recalcule les parts depuis eux).
                 valeurs += valeurs_parts_insersup(lg, fiche["formation"]["id"], pred)
+            for i in sorted((i for i, _ in deux_lignes_insertion(rendues, fiche["formation"]["type"])), reverse=True):
+                lignes.insert(i + 1, PHRASE_DEUX_LIGNES.format(regime=next(
+                    lg["regime"] for j, lg in rendues if j == i)))
         if detail:
             marquer = sabotage() != "alternance_critere_tu"
             for al in fiche["alternance_liens"]:

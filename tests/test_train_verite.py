@@ -75,3 +75,24 @@ def test_b490_pas_de_phrase_sans_part_2025(o):
     t = lire(o, fid, detail=True)
     assert "- Part de filles" in t and "Ces parts portent" not in t, (fid, t)
 
+
+# ── B496/B543 : deux lignes InserJeunes de même libellé ──────────────────────────────────────────
+# Texte retenu par Jarvis (order-unblock du 30/11, structure de LOT-VERITE-1.md). psup:10270 : BTS opticien lunetier,
+# voie scolaire, codes MEFSTAT11 32211033107 et 32221033107, chiffres différents (base 9956b97769a3).
+DEUX = ("- La source (InserJeunes) publie deux lignes pour ce BTS en {regime} dans cet établissement, sous deux codes de "
+        "formation qu'elle ne nomme pas, avec des chiffres différents (les deux lignes ci-dessus) : rien ne dit ce qui les "
+        "distingue.")
+
+
+@sur_base
+@pytest.mark.parametrize("detail", [False, True])
+def test_b496_deux_lignes_dites(o, monkeypatch, detail):
+    lignes = lire(o, "psup:10270", detail=detail).split("\n")
+    phrase = DEUX.format(regime="voie scolaire")
+    assert lignes.count(phrase) == 1, lignes
+    i = lignes.index(phrase)
+    assert lignes[i - 1].startswith("- Insertion (InserJeunes") and lignes[i - 2].startswith("- Insertion (InserJeunes")
+    assert lignes[i - 1].split(" : ")[0] == lignes[i - 2].split(" : ")[0]          # même libellé, chiffres différents
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "insertion_deux_lignes_muette")
+    assert "rien ne dit ce qui les distingue" not in lire(o, "psup:10270", detail=detail)
+
