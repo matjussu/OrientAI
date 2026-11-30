@@ -130,6 +130,36 @@ RAYON_COMMUNE_KM = 20.0
 # avec commune des bancs d'octobre (« BUT informatique » à Montreuil : Orsay, Cergy, Fontainebleau), où le filtre fait ce
 # que l'élève demande (docs/couverture/p2/mesures/b240_appels_reels.json).
 AILLEURS_MAX = 5
+# B490/B577 (ordre 2026-11-30-2035, texte validé par Matteo, Telegram 16137) : les parts « parmi les admis » (liste de la
+# mesure M8, docs/catalogue/revue/relecture-prod/mesures/M8_*.py) d'une formation à moins de 10 admis en 2025 se lisent comme
+# un trait de la formation (« 0 % de filles, 67 % sans mention » pour 3 élèves, psup:30821). Une ligne le dit en tête des
+# parts. Le nombre d'admis est `admis_bilan_final` de la session 2025 (en base, non montré au modèle). Seuil : un choix de
+# Matteo, pas une mesure. Relevé du 30/11 sur la base 9956b97769a3 : voir ref/train-verite-2026-12-01/bruts/b490_*.
+PARTS_ADMIS = ("part_boursiers", "part_femmes", "part_meme_academie", "part_mention_ab", "part_mention_b",
+               "part_mention_sans_mention", "part_mention_tb", "part_mention_tbf", "part_neobacheliers", "part_admis_debut_pp")
+SEUIL_PETIT_EFFECTIF = 10
+SESSION_ADMIS = "2025"
+PHRASE_PETIT_EFFECTIF = ("- Ces parts portent sur {n} admis en 2025 : sur un si petit nombre, une part ne décrit pas la "
+                         "formation.")
+
+
+def ligne_petit_effectif(con, fid: str) -> str | None:
+    """La ligne de B490, ou None (10 admis et plus, nombre inconnu, levier `parts_sans_effectif`)."""
+    if sabotage() == "parts_sans_effectif":
+        return None
+    r = con.execute("SELECT valeur_num FROM valeur WHERE id = ? AND champ = 'admis_bilan_final' AND session = ? "
+                    "AND statut = 'disponible' AND valeur_num IS NOT NULL", (fid, SESSION_ADMIS)).fetchone()
+    if r is None or r[0] >= SEUIL_PETIT_EFFECTIF:
+        return None
+    # La phrase parle des parts de 2025 : sans aucune part 2025, rien à dire (82 fiches à 0 admis en 2025 ne gardent que des
+    # parts de 2023 ou 2024 ; « portent sur 0 admis en 2025 » au-dessus d'elles était faux, relevé du 30/11).
+    q = ",".join("?" * len(PARTS_ADMIS))
+    if con.execute(f"SELECT 1 FROM valeur WHERE id = ? AND session = ? AND statut = 'disponible' AND champ IN ({q}) "
+                   "LIMIT 1", (fid, SESSION_ADMIS, *PARTS_ADMIS)).fetchone() is None:
+        return None
+    return PHRASE_PETIT_EFFECTIF.format(n=_fr(r[0]))
+
+
 SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclue",   # licence pro à part (17/11)
              # Relecture d'affichage V3b (18/11), points 2 à 5 et 7.
              "national_taux_seul", "homonyme_avant", "lien_places_sans_reserve", "session_sans_millesime",
@@ -214,7 +244,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # B765 (ordre 2026-11-30-2035) : les lignes du document comptées par (page, n), comme avant.
              "ligne_par_page",
              # B711 (même ordre) : l'en-tête de lire_fiche garde le statut du lieu quand une autre école délivre.
-             "statut_du_lieu_garde")
+             "statut_du_lieu_garde",
+             # B490/B577 (même ordre) : les parts sans la ligne du petit effectif.
+             "parts_sans_effectif")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:
@@ -2576,11 +2608,16 @@ class Outils:
             lignes.append(st.definition_non_selective())
             definies.add("non_selective")
         nationales = None if sabotage() == "national_taux_seul" else parts_nationales(gardees)
+        petit, parts_dites = ligne_petit_effectif(self.base.con, fiche["formation"]["id"]), False
         for champ, entrees in f._par_champ(gardees).items():
             if nationales is not None and champ in NATIONAUX:
                 if champ == NATIONAUX[0] or NATIONAUX[0] not in gardees:
                     lignes.append(_ligne_nationale(nationales, f._renvoi(sources, nationales["source_id"])))
                 continue
+            if champ in PARTS_ADMIS and not parts_dites:
+                parts_dites = True
+                if petit is not None:
+                    lignes.append(petit)
             definir = champ not in definies and sabotage() != "definitions_supprimees"
             alt = self._ligne_alternance(fiche, entrees, sources, definir) if champ == "alternance" else None
             lignes.append(alt or f._ligne_champ(champ, entrees, sources, avec_definition=definir))
