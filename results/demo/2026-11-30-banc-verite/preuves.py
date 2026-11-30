@@ -89,6 +89,15 @@ def main(tours_json: str, sortie: str) -> int:
                     faits.add(cle)
                     morceaux.append(f"\n## {outil} {cle[1]} (arguments lus dans l'étape « {texte} »)\n"
                                     + jouer(outil, args))
+            fin = ev[-1] if ev and ev[-1].get("type") == "done" else {}
+            for appel in (fin.get("metiers") or {}).get("appels") or []:
+                # Rejeu du 30/11 au soir : `done.metiers.appels` porte les arguments exacts de chaque appel de metiers.
+                args = appel.get("arguments") or {}
+                cle = ("metiers", json.dumps(args, ensure_ascii=False))
+                if cle not in faits:
+                    faits.add(cle)
+                    morceaux.append(f"\n## metiers {cle[1]} (arguments exacts, done.metiers.appels)\n"
+                                    + jouer("metiers", args))
             cites = [s.get("id") for e in ev if e.get("type") == "sources" for s in e.get("sources") or []
                      if s.get("source") == "procedure"]
             for sid in dict.fromkeys(cites):

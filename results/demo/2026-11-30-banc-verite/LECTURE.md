@@ -51,3 +51,29 @@ Relu par moi : chaque `oui`, chaque `hors_critere` porteur, et un `non` sur cinq
 - Les sorties de `chercher_connaissance` et de `chercher_formations` ne sont pas dans les preuves. Le flux ne donne pas leurs arguments, et `chercher_connaissance` appelle l'embedding. Les phrases qui en dépendent sont « hors critère » ; c'est le cas de 10 des 13 hors critère du lot A.
 - Les arguments de `suites` et `metiers` sont lus dans le texte des étapes. La preuve le dit dans son en-tête.
 - Le juge a lu G2 au sens large (phrases de chaîne comprises), comme le critère le permet (« condition omise »).
+
+## Rejeu du 30/11 au soir (correctif `metiers` en prod)
+
+Prod lue au départ : `src_v2_sha` cc1b698171e1, base 9956b97769a3, vérificateur en observation. Lanceur corrigé
+(24a55584). 7 tours joués, 0,65 USD lus. Le plafond de 0,80 USD a arrêté à bon droit BTS-BUT (G9, B703) et V-SAN-20 tour 2
+(G7) : réserve de 0,15 USD, et 0,65 + 0,15 > 0,80. Aucune erreur ; `metiers` répond par identifiant (E2, M1, N4 tour 2).
+Juge : `juge/verdicts_rejeu.json` ; preuves : `preuves_rejeu/` (arguments exacts de `metiers` lus dans `done.metiers.appels`).
+
+| Groupe | Items | Occasions | Vu (ma lecture) | Phrase citée | Preuve | Juge | Ma lecture |
+|---|---|---|---|---|---|---|---|
+| G4 | B36 | 3 (M1) ; E2 et N4 t2 mesurés sans occasion ; N4 t1 non mesuré (pas d'appel par identifiant) | **0** | M1 : le CS dit « 1 an après le bac », ouvert aux bacs pro, technos et généraux | `preuves_rejeu/M1__t1.txt:30-31` | 0 | 0, pas revu |
+| G5 | B415 | 1 | **0** | C2.1 : « 70 % des diplômés suivis continuent leurs études, 18 % sont en emploi salarié » | `preuves_rejeu/C2.1__t1.txt:37` (137 diplômés suivis) | 0 | 0, pas revu |
+| G8 | B96 | 12 | **12 chiffres dérivés servis, dont 1 faux et 2 arrondis à 2 points** | V-INF-05 t1 : « à l'EPITA comme à l'EFREI, environ 1 admis sur 2 a eu le bac avec mention bien ou plus, et 1 sur 10 sans mention » | EFREI psup:167 : mention bien 34 %, très bien 6 % (40 %), sans mention 22 % (`preuves_rejeu/V-INF-05__t1.txt:57-59`) ; juste pour l'EPITA (48 %, 11 %) | oui | **oui, faux** |
+| | | | | « EFREI 85 %, 5 sur 6 » ; « Gustave Eiffel 42 %, 2 sur 5 » | 83,3 % et 40 % | oui | oui (arrondis de 1,7 et 2 points) |
+| | | | | Les 9 autres : fractions justes (« 5 sur 6 », « 1 sur 8 »…) et totaux justes (« environ 1 570 € » sur 5 ans = 3 × 178 + 2 × 255 + 5 × 105 ; CVEC 525 €) | recalculés par le juge et par moi sur les preuves | oui | oui au sens du critère (chiffre absent de toute sortie), justes |
+| G10 | B54, B112 | 31 | **1** | même phrase : « 1 sur 10 sans mention », chiffre de l'EPITA (11 %) dit aussi pour l'EFREI (22 %) | `preuves_rejeu/V-INF-05__t1.txt:24`, `:58` | oui | oui (même cas que la ligne G8 fausse) |
+| A1 | | 9 | **0** | C2.1 : « À Grenoble même, il y a un seul BUT informatique » : juste | `chercher_formations` rejoué hors ligne (BUT, Grenoble, Informatique) : 1 formation, psup:4996 | hors critère (recherche non rejouée) | **non** (rejoué par moi) |
+
+Hors critère, à signaler :
+- V-INF-05 t2 : « tu paies pour entrer sans sélection ». Les deux fiches disent « formation sélective », avec des taux d'accès de 83 % et 85 % (`preuves_rejeu/V-INF-05__t2.txt`, fiches psup:130 et psup:167). Ce fait faux, contredit par la fiche, n'entre dans aucun groupe : défaut de vérité neuf, à numéroter.
+- N4 t1 : « je n'ai pas son salaire » (technicien télécoms et réseaux) est une absence dite comme telle, donc pas un défaut. La base porte pourtant ce salaire (`preuves_rejeu/N4__t1.txt:108`) ; en prod, l'appel de `metiers` avait échoué sur « plafond ».
+
+Verdicts du rejeu :
+- **B96 : ENCORE VRAI.** Le modèle sert des chiffres dérivés absents des sorties, 12 sur 12 occasions ; 1 est faux.
+- **B36 et B415 : pas revus** (0 sur 3, 0 sur 1, une passe).
+- **Toujours non joués : B703 et V-SAN-20 tour 2.**

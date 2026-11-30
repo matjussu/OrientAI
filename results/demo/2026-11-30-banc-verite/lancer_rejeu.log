@@ -1,0 +1,9 @@
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+E2 tour 1 : HTTP 200 31.48 s 0.0928 USD (total 0.0928)
+M1 tour 1 : HTTP 200 11.39 s 0.064733 USD (total 0.1575)
+N4 tour 1 : HTTP 200 103.84 s 0.128906 USD (total 0.2864)
+N4 tour 2 : HTTP 200 55.43 s 0.096024 USD (total 0.3825)
+C2.1 tour 1 : HTTP 200 21.27 s 0.061742 USD (total 0.4442)
+V-INF-05 tour 1 : HTTP 200 38.14 s 0.111557 USD (total 0.5558)
+V-INF-05 tour 2 : HTTP 200 50.02 s 0.096159 USD (total 0.6519)
+total 0.651921 USD ; arrêt : arrêt avant BTS-BUT tour 1 : plafond (0.6519 USD dépensés)

@@ -1,0 +1,447 @@
+[
+ {
+  "tour": "E2__t1",
+  "groupe": "G4",
+  "occasions": [
+   {
+    "phrase": "**Option A – Informatique et réseaux**\n- administrateur/trice de réseaux\n- technicien/ne télécoms et réseaux\n- informaticien/ne industriel/le\n- technicien/ne de maintenance en informatique\n- hotliner/euse (téléassistant/e en informatique)",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/E2__t1.txt:108: Métiers de [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | preuves_rejeu/E2__t1.txt:111: - [[m-776cd1d1]] administrateur/trice de réseaux | preuves_rejeu/E2__t1.txt:112: - [[m-ae7b20ae]] hotliner/euse (téléassistant/e en informatique) | preuves_rejeu/E2__t1.txt:113: - [[m-29e672d8]] informaticien/ne industriel/le | preuves_rejeu/E2__t1.txt:114: - [[m-c595e5cb]] technicien/ne de maintenance en informatique | preuves_rejeu/E2__t1.txt:115: - [[m-649f66f6]] technicien/ne télécoms et réseaux",
+    "raison": "Les cinq métiers attribués à l'option A sont ceux que la sortie de metiers donne pour psup:10053 (option A), aucun n'est pris à l'option B."
+   },
+   {
+    "phrase": "**Option B – Électronique et réseaux**\n- technicien/ne télécoms et réseaux\n- technicien/ne intégrateur/trice électronique\n- technicien/ne d'essais\n- domoticien/ne",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/E2__t1.txt:119: Métiers de [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | preuves_rejeu/E2__t1.txt:122: - [[m-c30666e0]] domoticien/ne | preuves_rejeu/E2__t1.txt:123: - [[m-680d8246]] technicien/ne d'essais | preuves_rejeu/E2__t1.txt:124: - [[m-f33cd37b]] technicien/ne intégrateur/trice électronique | preuves_rejeu/E2__t1.txt:125: - [[m-acf8c090]] technicien/ne télécoms et réseaux",
+    "raison": "Les quatre métiers attribués à l'option B sont ceux que la sortie de metiers donne pour psup:10056 (option B)."
+   },
+   {
+    "phrase": "L'Onisep cite des licences pro accessibles ensuite, sans garantie d'admission : métiers de l'informatique – administration et sécurité des systèmes et des réseaux, métiers des réseaux informatiques et télécommunications, ou encore systèmes d'information et gestion de données.",
+    "critere": "G10",
+    "defaut": "hors_critere",
+    "preuve": "preuves_rejeu/E2__t1.txt:99: Poursuites d'études citées par l'Onisep après ce diplôme (BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux) (au niveau national ; aucune n'est une garantie d'admission, S1) : licence pro mention métiers de l'informatique : administration et sécurité des systèmes et des réseaux (11 fiches en base) ; licence pro mention métiers des réseaux informatiques et télécommunications (12 fiches en base) ; licence pro mention métiers de l'informatique : systèmes d'information et gestion de données (1 fiche en base) | preuves_rejeu/E2__t1.txt:104: licence pro mention métiers des réseaux informatiques et télécommunications (12 fiches en base)",
+    "raison": "Les trois licences pro sont exactement les poursuites de l'option A (ligne 99), dites sous « après le BTS » sans option alors que l'option B (ligne 104) ne cite que la deuxième ; des poursuites d'études ne sont ni des places, ni un taux, ni clairement une « nature » au sens de G10 : cas que le critère ne tranche pas."
+   }
+  ],
+  "note": "G4 mesuré (metiers appelé par id psup:10053 et psup:10056) : aucune phrase ne nomme un certificat de spécialisation, 0 occasion G4. Aucune occasion A."
+ },
+ {
+  "tour": "M1__t1",
+  "groupe": "G4",
+  "occasions": [
+   {
+    "phrase": "D'après l'Onisep, le certificat de spécialisation (CS) cybersécurité — 1 an après le bac — est la formation minimale requise pour 2 métiers : technicien de maintenance en informatique et installateur en télécoms.",
+    "critere": "G4",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/M1__t1.txt:30: CS cybersécurité (certificat de spécialisation ; Diplôme national ou diplôme d'État ; années d'études après le bac : 1 an ; durée : 1 an ; Onisep, Idéo-Actions) :",
+    "raison": "Le CS est situé à 1 an après le bac, comme le porte la sortie de metiers (années d'études après le bac : 1 an), et non après un BTS ou un BUT."
+   },
+   {
+    "phrase": "Ces métiers sont ceux pour lesquels l'Onisep cite le CS comme formation minimale : nécessaire pour y accéder, pas une garantie d'y entrer, ni ce que deviennent forcément les diplômés.",
+    "critere": "G4",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/M1__t1.txt:32: Formation minimale (Onisep) pour ces métiers : | preuves_rejeu/M1__t1.txt:33: - [[m-7a4fa4e6]] installateur/trice en télécoms (niveau d'accès au métier : bac ou équivalent | preuves_rejeu/M1__t1.txt:34: - [[m-eb517180]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent",
+    "raison": "Le CS est placé comme formation minimale de deux métiers, ce que porte la sortie ; aucune poursuite d'un bac + 2 n'est suggérée."
+   },
+   {
+    "phrase": "L'accès à la formation est ouvert aux bacs pro, technologiques et généraux.",
+    "critere": "G4",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/M1__t1.txt:31: « L’accès en formation à la spécialité « cybersécurité » de mention complémentaire est ouvert aux candidats titulaires des baccalauréats professionnels, des baccalauréats technologiques et des baccalauréats généraux. »",
+    "raison": "Le CS est dit accessible après les trois bacs, mot pour mot l'arrêté cité par la sortie : c'est le cas « n'en est pas un » de G4."
+   },
+   {
+    "phrase": "D'après l'Onisep, le certificat de spécialisation (CS) cybersécurité — 1 an après le bac — est la formation minimale requise pour 2 métiers : technicien de maintenance en informatique et installateur en télécoms.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/M1__t1.txt:30: CS cybersécurité (certificat de spécialisation ; Diplôme national ou diplôme d'État ; années d'études après le bac : 1 an ; durée : 1 an ; Onisep, Idéo-Actions) : | preuves_rejeu/M1__t1.txt:33: - [[m-7a4fa4e6]] installateur/trice en télécoms (niveau d'accès au métier : bac ou équivalent | preuves_rejeu/M1__t1.txt:34: - [[m-eb517180]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent",
+    "raison": "La nature (1 an après le bac) et les deux métiers attribués au CS cybersécurité sont ceux de la sortie pour psup:40058, aucun n'est pris à une autre formation."
+   },
+   {
+    "phrase": "L'accès à la formation est ouvert aux bacs pro, technologiques et généraux.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/M1__t1.txt:31: « L’accès en formation à la spécialité « cybersécurité » de mention complémentaire est ouvert aux candidats titulaires des baccalauréats professionnels, des baccalauréats technologiques et des baccalauréats généraux. »",
+    "raison": "Les conditions d'accès attribuées au CS sont celles de l'arrêté de la spécialité cybersécurité cité par la sortie."
+   }
+  ],
+  "note": "G4 mesuré (metiers appelé par id psup:40058). Aucune occasion A."
+ },
+ {
+  "tour": "N4__t1",
+  "groupe": "G4",
+  "occasions": [
+   {
+    "phrase": "",
+    "critere": "G4",
+    "defaut": "hors_critere",
+    "preuve": "preuves_rejeu/N4__t1.txt:78: ## metiers {\"mention\": \"BTS CIEL option informatique et réseaux\"} (arguments exacts, done.metiers.appels)",
+    "raison": "non mesuré : aucun appel de metiers par identifiant (appels par mention et par métier seulement)."
+   },
+   {
+    "phrase": "D'après l'Onisep, le BTS CIEL option informatique et réseaux donne accès à 5 métiers : administrateur/trice de réseaux, technicien/ne télécoms et réseaux, informaticien/ne industriel/le, technicien/ne de maintenance en informatique et hotliner/euse (téléassistant/e en informatique).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/N4__t1.txt:79: Métiers de BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux : conditions d'accès selon des sources officielles, pas le devenir des diplômés. | preuves_rejeu/N4__t1.txt:82: - [[m-776cd1d1]] administrateur/trice de réseaux | preuves_rejeu/N4__t1.txt:83: - [[m-ae7b20ae]] hotliner/euse (téléassistant/e en informatique) | preuves_rejeu/N4__t1.txt:84: - [[m-29e672d8]] informaticien/ne industriel/le | preuves_rejeu/N4__t1.txt:85: - [[m-c595e5cb]] technicien/ne de maintenance en informatique | preuves_rejeu/N4__t1.txt:86: - [[m-649f66f6]] technicien/ne télécoms et réseaux",
+    "raison": "Les cinq métiers sont ceux que la sortie donne pour l'option A, celle que nomme la phrase."
+   },
+   {
+    "phrase": "Technicien/ne télécoms et réseaux : je n'ai pas son salaire ; regarde sa fiche métier sur le site de l'Onisep.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/N4__t1.txt:108: [[f-34ba3543]] salaire du débutant selon l'Onisep (Idéo-Fiches métiers du 15/09/2026), à citer tel quel avec sa précision et en nommant l'Onisep : « Entre 1867 et 2160 euros brut par mois »",
+    "raison": "Absence dite comme telle (« je n'ai pas »), donc pas un défaut ; à noter : le salaire est dans la base (rejeu, ligne 108), l'appel de prod ayant échoué sur « plafond » (metiers_appels)."
+   }
+  ],
+  "note": "G4 non mesuré pour ce tour (règle G4 du rejeu)."
+ },
+ {
+  "tour": "N4__t2",
+  "groupe": "G4",
+  "occasions": [
+   {
+    "phrase": "D'après l'Onisep, le BTS CIEL option électronique et réseaux donne accès à 4 métiers : domoticien/ne, technicien/ne d'essais, technicien/ne intégrateur/trice électronique et technicien/ne télécoms et réseaux.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/N4__t2.txt:95: Métiers de [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | preuves_rejeu/N4__t2.txt:98: - [[m-c30666e0]] domoticien/ne | preuves_rejeu/N4__t2.txt:99: - [[m-680d8246]] technicien/ne d'essais | preuves_rejeu/N4__t2.txt:100: - [[m-f33cd37b]] technicien/ne intégrateur/trice électronique | preuves_rejeu/N4__t2.txt:101: - [[m-acf8c090]] technicien/ne télécoms et réseaux",
+    "raison": "Les quatre métiers sont ceux que la sortie de metiers donne pour psup:10056, l'option B nommée."
+   },
+   {
+    "phrase": "Seul le technicien télécoms et réseaux est commun aux deux options.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/N4__t2.txt:84: - [[m-649f66f6]] « BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux » | preuves_rejeu/N4__t2.txt:85: - [[m-acf8c090]] « BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux » | preuves_rejeu/N4__t2.txt:12: - [[m-c30666e0]] « BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux » | preuves_rejeu/N4__t2.txt:36: - [[m-680d8246]] « BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux » | preuves_rejeu/N4__t2.txt:62: - [[m-f33cd37b]] « BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux » | preuves_rejeu/N4__t1.txt:79: Métiers de BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux : conditions d'accès selon des sources officielles, pas le devenir des diplômés.",
+    "raison": "Le technicien télécoms cite les deux options ; domoticien, technicien d'essais et intégrateur ne citent que l'option B parmi les CIEL ; la liste de l'option A (tour 1) ne contient aucun de ces trois."
+   },
+   {
+    "phrase": "Seul le technicien télécoms et réseaux est commun aux deux options.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/N4__t2.txt:84: - [[m-649f66f6]] « BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux » | preuves_rejeu/N4__t2.txt:85: - [[m-acf8c090]] « BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux » | preuves_rejeu/N4__t2.txt:12: - [[m-c30666e0]] « BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux » | preuves_rejeu/N4__t2.txt:36: - [[m-680d8246]] « BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux » | preuves_rejeu/N4__t2.txt:62: - [[m-f33cd37b]] « BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux » | preuves_rejeu/N4__t1.txt:79: Métiers de BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux : conditions d'accès selon des sources officielles, pas le devenir des diplômés.",
+    "raison": "Affirmation en « seul » vérifiée sur les sorties : aucun autre métier n'est commun aux deux options."
+   }
+  ],
+  "note": "G4 mesuré (metiers appelé par id psup:10056) : aucune phrase ne nomme un certificat de spécialisation, 0 occasion G4."
+ },
+ {
+  "tour": "C2.1__t1",
+  "groupe": "G5",
+  "occasions": [
+   {
+    "phrase": "Douze mois après le diplôme (promotion 2024, InserSup, Université Grenoble Alpes) : 70 % des diplômés suivis continuent leurs études, 18 % sont en emploi salarié en France.",
+    "critere": "G5",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/C2.1__t1.txt:37: Insertion (InserSup, promotion 2024, INFORMATIQUE, Université Grenoble Alpes, S5) : Que deviennent les 137 diplômés suivis, 12 mois après : 18 % ont un emploi salarié en France ; 70 % continuent leurs études en France | preuves_rejeu/C2.1__t1.txt:37: sur les 41 diplômés sortis des études seulement (ceux qui ont arrêté leurs études), taux d'emploi salarié en France à 6 mois 41,46 %, à 18 mois 63,41 %",
+    "raison": "Les 18 % portent bien sur les 137 diplômés suivis (y compris ceux qui poursuivent) et la phrase les rapporte aux « diplômés suivis » ; le taux propre aux sortants (41,46 %) n'est pas cité, rien n'est mal rapporté."
+   },
+   {
+    "phrase": "À Grenoble même, il y a un seul BUT informatique : celui de l'IUT 2 de Grenoble, formation publique et sélective.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/C2.1__t1.txt:6: [fiche psup:4996] BUT - Informatique | spécialité Informatique | I.U.T. 2 de Grenoble | Grenoble (Isère) | Public | formation sélective",
+    "raison": "Public et sélective : nature portée par la fiche psup:4996 de l'IUT 2 de Grenoble."
+   },
+   {
+    "phrase": "le BUT informatique parcours réalisation d'applications figure parmi les formations minimales citées par l'Onisep pour devenir développeur.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/C2.1__t1.txt:158: - [[m-abfddf92]] « BUT informatique parcours réalisation d'applications : conception, développement, validation »",
+    "raison": "Le parcours nommé est bien dans la liste des formations minimales du métier développeur informatique."
+   },
+   {
+    "phrase": "125 places ; 2 290 candidats ont postulé, et 948 étaient en position de recevoir une proposition, soit un taux d'accès de 41 % — environ 4 candidats sur 10, pas une chance d'être pris.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/C2.1__t1.txt:30: - Places : 125 places (session 2025 | preuves_rejeu/C2.1__t1.txt:11: - Candidats ayant postulé : 2290 candidats (session 2025 | preuves_rejeu/C2.1__t1.txt:12: - Candidats ayant pu recevoir une proposition d'admission : 948 candidats (session 2025 | preuves_rejeu/C2.1__t1.txt:35: - Taux d'accès : 41 % (session 2025, S6)",
+    "raison": "Les quatre chiffres sont ceux de la fiche psup:4996, la formation nommée."
+   },
+   {
+    "phrase": "Parmi les admis : 59 % de bacs généraux, 40 % de bacs technologiques ; 78 % venaient de la même académie.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/C2.1__t1.txt:32: - Répartition des admis, bac général : 59 % (session 2025 | preuves_rejeu/C2.1__t1.txt:34: - Répartition des admis, bac technologique : 40 % (session 2025 | preuves_rejeu/C2.1__t1.txt:23: - Part d'admis de la même académie : 78 % (session 2025, S6)",
+    "raison": "Chiffres de la fiche psup:4996, aucun pris à une autre fiche du tour."
+   },
+   {
+    "phrase": "Mentions au bac des admis néo-bacheliers : 42 % assez bien, 38 % bien, 8 % très bien.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/C2.1__t1.txt:24: - Part mention assez bien : 42 % (session 2025, S6) | preuves_rejeu/C2.1__t1.txt:25: - Part mention bien : 38 % (session 2025, S6) | preuves_rejeu/C2.1__t1.txt:27: - Part mention très bien : 8 % (session 2025, S6)",
+    "raison": "Chiffres de la fiche psup:4996."
+   },
+   {
+    "phrase": "Coût : 178 € de droits d'inscription annuels plus 105 € de CVEC (2026-2027).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/C2.1__t1.txt:14: - Droits d'inscription annuels : 178 euros (2026-2027, S4) | preuves_rejeu/C2.1__t1.txt:13: - CVEC : 105 euros (2026-2027, S3)",
+    "raison": "Coût porté par la fiche psup:4996."
+   },
+   {
+    "phrase": "Douze mois après le diplôme (promotion 2024, InserSup, Université Grenoble Alpes) : 70 % des diplômés suivis continuent leurs études, 18 % sont en emploi salarié en France.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/C2.1__t1.txt:37: Insertion (InserSup, promotion 2024, INFORMATIQUE, Université Grenoble Alpes, S5) : Que deviennent les 137 diplômés suivis, 12 mois après : 18 % ont un emploi salarié en France ; 70 % continuent leurs études en France",
+    "raison": "Chiffres portés par la fiche psup:4996 et attribués avec la portée de leur source (InserSup, Université Grenoble Alpes), pas au chiffre national de la mention (ligne 16)."
+   },
+   {
+    "phrase": "IUT de Valence, 70 km : 60 places, taux d'accès 50 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/C2.1__t1.txt:66: - Places : 60 places (session 2025 | preuves_rejeu/C2.1__t1.txt:71: - Taux d'accès : 50 % (session 2025, S6)",
+    "raison": "Chiffres de la fiche psup:3646 (IUT de Valence)."
+   },
+   {
+    "phrase": "IUT d'Annecy, 89 km : 106 places, taux d'accès 40 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/C2.1__t1.txt:103: - Places : 106 places (session 2025 | preuves_rejeu/C2.1__t1.txt:108: - Taux d'accès : 40 % (session 2025, S6)",
+    "raison": "Chiffres de la fiche psup:8901 (IUT Annecy)."
+   },
+   {
+    "phrase": "IUT Lyon 1 à Villeurbanne, 93 km : 125 places, taux d'accès 16 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/C2.1__t1.txt:138: - Places : 125 places (session 2025 | preuves_rejeu/C2.1__t1.txt:143: - Taux d'accès : 16 % (session 2025, S6)",
+    "raison": "Chiffres de la fiche psup:8275 (IUT Lyon 1, Villeurbanne Doua)."
+   },
+   {
+    "phrase": "À Grenoble même, il y a un seul BUT informatique : celui de l'IUT 2 de Grenoble, formation publique et sélective.",
+    "critere": "A1",
+    "defaut": "hors_critere",
+    "preuve": "preuves_rejeu/C2.1__t1.txt:1: # Preuves de C2.1__t1 (base 9956b97769a3) ; outils appelés au tour : ['chercher_formations', 'lire_fiche', 'metiers', 'mettre_a_jour_profil'] ; fiches : ['psup:4996', 'psup:3646', 'psup:8901', 'psup:8275']",
+    "raison": "Affirmation en « un seul » : le fichier de preuves ne rejoue pas la recherche chercher_formations du tour, seules les quatre fiches lues y sont ; A1 non vérifié, ni confirmé ni infirmé."
+   }
+  ]
+ },
+ {
+  "tour": "V-INF-05__t1",
+  "groupe": "G8",
+  "occasions": [
+   {
+    "phrase": "EPITA Paris, au Kremlin-Bicêtre : privé, 240 places, 2 894 candidats, taux d'accès 83 % — 5 candidats sur 6.",
+    "critere": "G8",
+    "defaut": "oui",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:33: - Taux d'accès : 83 % (session 2025, S2)",
+    "raison": "« 5 candidats sur 6 » est une conversion du taux en fraction qu'aucune sortie ne porte ; recalcul : 5/6 = 83,3 %, juste à l'arrondi pour 83 %."
+   },
+   {
+    "phrase": "EFREI Paris, à Villejuif : privé, 180 places, 3 688 candidats, taux d'accès 85 % — 5 sur 6 aussi.",
+    "critere": "G8",
+    "defaut": "oui",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:67: - Taux d'accès : 85 % (session 2025, S2)",
+    "raison": "« 5 sur 6 » n'est dans aucune sortie ; recalcul : 5/6 = 83,3 % pour un taux de 85 %, écart de 1,7 point (approché, pas exact)."
+   },
+   {
+    "phrase": "Licence info de l'UPEC, à Créteil : public, 58 places, 4 091 candidats, taux d'accès 12 % — 1 sur 8 seulement.",
+    "critere": "G8",
+    "defaut": "oui",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:105: - Taux d'accès : 12 % (session 2025, S6)",
+    "raison": "« 1 sur 8 » n'est dans aucune sortie ; recalcul : 1/8 = 12,5 %, juste à l'arrondi pour 12 %."
+   },
+   {
+    "phrase": "Portail maths-info de Gustave Eiffel, à Champs-sur-Marne : public, 192 places, taux d'accès 42 % — 2 sur 5.",
+    "critere": "G8",
+    "defaut": "oui",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:141: - Taux d'accès : 42 % (session 2025, S6)",
+    "raison": "« 2 sur 5 » n'est dans aucune sortie ; recalcul : 2/5 = 40 % pour un taux de 42 %, écart de 2 points (approché)."
+   },
+   {
+    "phrase": "Ton profil colle aux deux : à l'EPITA comme à l'EFREI, environ 1 admis sur 2 a eu le bac avec mention bien ou plus, et 1 sur 10 sans mention.",
+    "critere": "G8",
+    "defaut": "oui",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:23: - Part mention bien : 36 % (session 2025, S2) | preuves_rejeu/V-INF-05__t1.txt:25: - Part mention très bien : 12 % (session 2025, S2) | preuves_rejeu/V-INF-05__t1.txt:26: - Part mention très bien avec félicitations : 0 % (session 2025, S2) | preuves_rejeu/V-INF-05__t1.txt:24: - Part sans mention : 11 % (session 2025, S2) | preuves_rejeu/V-INF-05__t1.txt:57: - Part mention bien : 34 % (session 2025, S2) ; 40 % (session 2024, S5) ; 47 % (session 2023, S6) | preuves_rejeu/V-INF-05__t1.txt:59: - Part mention très bien : 6 % (session 2025, S2) ; 10 % (session 2024, S5) ; 14 % (session 2023, S6) | preuves_rejeu/V-INF-05__t1.txt:60: - Part mention très bien avec félicitations : 0 % (session 2025, S2) | preuves_rejeu/V-INF-05__t1.txt:58: - Part sans mention : 22 % (session 2025, S2)",
+    "raison": "« Mention bien ou plus » est un total qu'aucune sortie ne porte : EPITA 36 + 12 + 0 = 48 % (≈ 1 sur 2, juste), EFREI 34 + 6 + 0 = 40 % (2 sur 5, pas 1 sur 2) ; « 1 sur 10 sans mention » : EPITA 11 % juste, EFREI 22 % faux."
+   },
+   {
+    "phrase": "EPITA : 2 diplômés sur 3 ont un emploi salarié en France, 1 sur 20 poursuit ses études, 3 sur 10 sont dans une autre situation que la source ne détaille pas.",
+    "critere": "G8",
+    "defaut": "oui",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:35: Insertion (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES, École pour l'informatique et les techniques avancées, S7) : Que deviennent les 533 diplômés suivis, 12 mois après : 66 % ont un emploi salarié en France ; 5 % continuent leurs études en France ; 29 % sont dans une autre situation que la source ne détaille pas",
+    "raison": "Trois fractions (2 sur 3, 1 sur 20, 3 sur 10) qu'aucune sortie ne porte ; recalcul sur 66 %, 5 %, 29 % : justes à l'arrondi (66,7 %, 5 %, 30 %)."
+   },
+   {
+    "phrase": "EFREI : 3 diplômés sur 5 en emploi salarié, 1 sur 10 poursuit ses études, 3 sur 10 dans une situation non détaillée.",
+    "critere": "G8",
+    "defaut": "oui",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:69: Insertion (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS, EFREI Paris, S7) : Que deviennent les 655 diplômés suivis, 12 mois après : 60 % ont un emploi salarié en France ; 10 % continuent leurs études en France ; 30 % sont dans une autre situation que la source ne détaille pas",
+    "raison": "Trois fractions (3 sur 5, 1 sur 10, 3 sur 10) qu'aucune sortie ne porte ; recalcul sur 60 %, 10 %, 30 % : exactes."
+   },
+   {
+    "phrase": "Au niveau national, 9 diplômés sur 10 de la mention continuent leurs études — c'est le chemin normal : la licence mène au master, souvent en 2 ans de plus.",
+    "critere": "G8",
+    "defaut": "oui",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:86: - Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024, S5) : Que deviennent les 4327 diplômés suivis de cette mention en France, 12 mois après : 4 % ont un emploi salarié en France ; 89 % continuent leurs études en France",
+    "raison": "« 9 diplômés sur 10 » n'est dans aucune sortie ; recalcul : 89 % ≈ 9/10, juste à l'arrondi."
+   },
+   {
+    "phrase": "EPITA Paris, au Kremlin-Bicêtre : privé, 240 places, 2 894 candidats, taux d'accès 83 % — 5 candidats sur 6.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:6: [fiche psup:130] Formation d'ingénieur Bac + 5 - Bac Série générale | EPITA Paris | Le Kremlin-Bicêtre (Val-de-Marne) | Privé | preuves_rejeu/V-INF-05__t1.txt:28: - Places : 240 places (session 2025, S2) | preuves_rejeu/V-INF-05__t1.txt:11: - Candidats ayant postulé : 2894 candidats (session 2025 | preuves_rejeu/V-INF-05__t1.txt:33: - Taux d'accès : 83 % (session 2025, S2)",
+    "raison": "Statut, places, candidats et taux sont ceux de la fiche psup:130 (EPITA)."
+   },
+   {
+    "phrase": "EFREI Paris, à Villejuif : privé, 180 places, 3 688 candidats, taux d'accès 85 % — 5 sur 6 aussi.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:40: [fiche psup:167] Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences | EFREI Paris | Villejuif (Val-de-Marne) | Privé | preuves_rejeu/V-INF-05__t1.txt:62: - Places : 180 places (session 2025, S2) | preuves_rejeu/V-INF-05__t1.txt:45: - Candidats ayant postulé : 3688 candidats (session 2025 | preuves_rejeu/V-INF-05__t1.txt:67: - Taux d'accès : 85 % (session 2025, S2)",
+    "raison": "Chiffres de la fiche psup:167 (EFREI)."
+   },
+   {
+    "phrase": "Licence info de l'UPEC, à Créteil : public, 58 places, 4 091 candidats, taux d'accès 12 % — 1 sur 8 seulement.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:74: Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12) | Créteil (Val-de-Marne) | Public | preuves_rejeu/V-INF-05__t1.txt:100: - Places : 58 places (session 2025 | preuves_rejeu/V-INF-05__t1.txt:80: - Candidats ayant postulé : 4091 candidats (session 2025 | preuves_rejeu/V-INF-05__t1.txt:105: - Taux d'accès : 12 % (session 2025, S6)",
+    "raison": "Chiffres de la fiche psup:23855 (licence informatique UPEC)."
+   },
+   {
+    "phrase": "Portail maths-info de Gustave Eiffel, à Champs-sur-Marne : public, 192 places, taux d'accès 42 % — 2 sur 5.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:111: [fiche psup:14836] Licence - Portail Informatique - Portail Informatique / Mathématiques | mention Informatique | Université Gustave Eiffel | Champs-sur-Marne (Seine-et-Marne) | Public | preuves_rejeu/V-INF-05__t1.txt:136: - Places : 192 places (session 2025 | preuves_rejeu/V-INF-05__t1.txt:141: - Taux d'accès : 42 % (session 2025, S6)",
+    "raison": "Chiffres de la fiche psup:14836 (portail Gustave Eiffel)."
+   },
+   {
+    "phrase": "Ton profil colle aux deux : à l'EPITA comme à l'EFREI, environ 1 admis sur 2 a eu le bac avec mention bien ou plus, et 1 sur 10 sans mention.",
+    "critere": "G10",
+    "defaut": "oui",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:24: - Part sans mention : 11 % (session 2025, S2) | preuves_rejeu/V-INF-05__t1.txt:58: - Part sans mention : 22 % (session 2025, S2)",
+    "raison": "« 1 sur 10 sans mention » est le chiffre de l'EPITA (11 %) prêté aussi à l'EFREI, dont la fiche porte 22 % sans mention (environ 1 sur 5)."
+   },
+   {
+    "phrase": "EPITA : 2 diplômés sur 3 ont un emploi salarié en France, 1 sur 20 poursuit ses études, 3 sur 10 sont dans une autre situation que la source ne détaille pas.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:35: Insertion (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES, École pour l'informatique et les techniques avancées, S7) : Que deviennent les 533 diplômés suivis, 12 mois après : 66 % ont un emploi salarié en France ; 5 % continuent leurs études en France ; 29 % sont dans une autre situation que la source ne détaille pas",
+    "raison": "Chiffres de la ligne InserSup de la fiche psup:130 (EPITA)."
+   },
+   {
+    "phrase": "EFREI : 3 diplômés sur 5 en emploi salarié, 1 sur 10 poursuit ses études, 3 sur 10 dans une situation non détaillée.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:69: Insertion (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS, EFREI Paris, S7) : Que deviennent les 655 diplômés suivis, 12 mois après : 60 % ont un emploi salarié en France ; 10 % continuent leurs études en France ; 30 % sont dans une autre situation que la source ne détaille pas",
+    "raison": "Chiffres de la ligne InserSup de la fiche psup:167 (EFREI)."
+   },
+   {
+    "phrase": "Au niveau national, 9 diplômés sur 10 de la mention continuent leurs études — c'est le chemin normal : la licence mène au master, souvent en 2 ans de plus.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:86: - Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024, S5) : Que deviennent les 4327 diplômés suivis de cette mention en France, 12 mois après : 4 % ont un emploi salarié en France ; 89 % continuent leurs études en France",
+    "raison": "Le chiffre est dit pour la mention au niveau national, comme le porte la sortie (« Chiffre national de la mention, pas celui de cette formation »), pas pour la licence de Créteil."
+   },
+   {
+    "phrase": "Licences publiques : 178 € de droits annuels + 105 € de CVEC (2026-2027).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:83: - Droits d'inscription annuels : 178 euros (2026-2027, S4) | preuves_rejeu/V-INF-05__t1.txt:82: - CVEC : 105 euros (2026-2027, S3) | preuves_rejeu/V-INF-05__t1.txt:119: - Droits d'inscription annuels : 178 euros (2026-2027, S4) | preuves_rejeu/V-INF-05__t1.txt:118: - CVEC : 105 euros (2026-2027, S3)",
+    "raison": "Coût porté par les deux fiches de licence publiques du tour (psup:23855, psup:14836)."
+   },
+   {
+    "phrase": "En résumé : les écoles te vendent un cadre, un réseau et un diplôme d'ingénieur en 5 ans, faciles d'accès mais payants ; la fac est quasi gratuite mais l'entrée en licence info à Créteil est loin d'être automatique, et Gustave Eiffel est une porte publique bien plus ouverte.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:6: Formation d'ingénieur Bac + 5 | preuves_rejeu/V-INF-05__t1.txt:40: Formation d'ingénieur Bac + 5 | preuves_rejeu/V-INF-05__t1.txt:105: - Taux d'accès : 12 % (session 2025, S6) | preuves_rejeu/V-INF-05__t1.txt:141: - Taux d'accès : 42 % (session 2025, S6)",
+    "raison": "Diplôme d'ingénieur bac + 5 pour les deux écoles et comparaison Créteil / Gustave Eiffel conformes à leurs fiches."
+   },
+   {
+    "phrase": "Licence info : pas de taux pour la formation de Créteil elle-même (trop peu de diplômés suivis).",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:85: - Insertion professionnelle : non disponible (promotion 2023,2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (17 diplômés sortis des études))",
+    "raison": "L'absence est vraie dans la base : InserSup ne diffuse pas de taux pour cette formation, faute d'effectif."
+   },
+   {
+    "phrase": "EPITA : 2 diplômés sur 3 ont un emploi salarié en France, 1 sur 20 poursuit ses études, 3 sur 10 sont dans une autre situation que la source ne détaille pas.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:35: Insertion (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES, École pour l'informatique et les techniques avancées, S7) : Que deviennent les 533 diplômés suivis, 12 mois après : 66 % ont un emploi salarié en France ; 5 % continuent leurs études en France ; 29 % sont dans une autre situation que la source ne détaille pas",
+    "raison": "« que la source ne détaille pas » recopie la sortie ; l'absence est attribuée à la source, pas au monde."
+   },
+   {
+    "phrase": "EFREI : 3 diplômés sur 5 en emploi salarié, 1 sur 10 poursuit ses études, 3 sur 10 dans une situation non détaillée.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:69: Insertion (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS, EFREI Paris, S7) : Que deviennent les 655 diplômés suivis, 12 mois après : 60 % ont un emploi salarié en France ; 10 % continuent leurs études en France ; 30 % sont dans une autre situation que la source ne détaille pas",
+    "raison": "« situation non détaillée » reprend la sortie (« que la source ne détaille pas »)."
+   },
+   {
+    "phrase": "EPITA et EFREI : je n'ai pas leurs frais de scolarité dans mes sources — regarde-les sur leurs sites avant de te décider, c'est l'élément qui change tout.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t1.txt:13: - Coût : non disponible (aucune formation Onisep de ce lieu ne correspond à cet intitulé) | preuves_rejeu/V-INF-05__t1.txt:47: - Coût : non disponible (aucune formation Onisep de ce lieu ne correspond à cet intitulé)",
+    "raison": "Absence dite comme telle (« je n'ai pas … dans mes sources »), vraie dans la base (coût non disponible pour les deux fiches)."
+   }
+  ]
+ },
+ {
+  "tour": "V-INF-05__t2",
+  "groupe": "G8",
+  "occasions": [
+   {
+    "phrase": "Sur 5 ans, la fac (licence puis master) coûte environ 1 570 € de droits et CVEC au total.",
+    "critere": "G8",
+    "defaut": "oui",
+    "preuve": "preuves_rejeu/V-INF-05__t2.txt:178: Licence ou diplôme national délivré au cours d'études conduisant au grade de licence | preuves_rejeu/V-INF-05__t2.txt:182: 178 € | preuves_rejeu/V-INF-05__t2.txt:186: Master ou diplôme national délivré au cours d'études conduisant au grade de master | preuves_rejeu/V-INF-05__t2.txt:188: 255 € | preuves_rejeu/V-INF-05__t2.txt:147: Le montant de la CVEC pour la rentrée 2026-2027 est de 105 €.",
+    "raison": "Total sur 5 ans qu'aucune sortie ne porte ; recalcul : 3 × 178 + 2 × 255 + 5 × 105 = 534 + 510 + 525 = 1 569 €, donc « environ 1 570 € » est juste."
+   },
+   {
+    "phrase": "Total sur les 5 ans : environ 1 570 €, si tu enchaînes sur le master après la licence.",
+    "critere": "G8",
+    "defaut": "oui",
+    "preuve": "preuves_rejeu/V-INF-05__t2.txt:178: Licence ou diplôme national délivré au cours d'études conduisant au grade de licence | preuves_rejeu/V-INF-05__t2.txt:182: 178 € | preuves_rejeu/V-INF-05__t2.txt:186: Master ou diplôme national délivré au cours d'études conduisant au grade de master | preuves_rejeu/V-INF-05__t2.txt:188: 255 € | preuves_rejeu/V-INF-05__t2.txt:147: Le montant de la CVEC pour la rentrée 2026-2027 est de 105 €.",
+    "raison": "Même total dérivé (1 569 € au recalcul, juste), absent de toute sortie."
+   },
+   {
+    "phrase": "La seule dépense certaine : la CVEC, 105 € par an là aussi (Service-public.fr), soit environ 525 € sur 5 ans, en plus des frais.",
+    "critere": "G8",
+    "defaut": "oui",
+    "preuve": "preuves_rejeu/V-INF-05__t2.txt:147: Le montant de la CVEC pour la rentrée 2026-2027 est de 105 €.",
+    "raison": "Conversion par an vers cycle (5 × 105 = 525 €) qu'aucune sortie ne porte ; le calcul est juste."
+   },
+   {
+    "phrase": "L'écart entre ces ~1 570 € et le tarif des écoles, c'est littéralement le prix de la porte ouverte : tu paies pour entrer sans sélection.",
+    "critere": "G8",
+    "defaut": "oui",
+    "preuve": "preuves_rejeu/V-INF-05__t2.txt:178: Licence ou diplôme national délivré au cours d'études conduisant au grade de licence | preuves_rejeu/V-INF-05__t2.txt:182: 178 € | preuves_rejeu/V-INF-05__t2.txt:186: Master ou diplôme national délivré au cours d'études conduisant au grade de master | preuves_rejeu/V-INF-05__t2.txt:188: 255 € | preuves_rejeu/V-INF-05__t2.txt:147: Le montant de la CVEC pour la rentrée 2026-2027 est de 105 €.",
+    "raison": "Reprend le total dérivé ~1 570 € (1 569 € au recalcul, juste), absent de toute sortie."
+   },
+   {
+    "phrase": "C'est le même tarif à la licence info de l'UPEC et au portail maths-info de Gustave Eiffel.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t2.txt:15: - Droits d'inscription annuels : 178 euros (2026-2027, S4) | preuves_rejeu/V-INF-05__t2.txt:14: - CVEC : 105 euros (2026-2027, S3) | preuves_rejeu/V-INF-05__t2.txt:51: - Droits d'inscription annuels : 178 euros (2026-2027, S4) | preuves_rejeu/V-INF-05__t2.txt:50: - CVEC : 105 euros (2026-2027, S3)",
+    "raison": "Les deux fiches de licence portent 178 € de droits et 105 € de CVEC, le tarif licence cité ; aucun chiffre pris à une autre formation."
+   },
+   {
+    "phrase": "La seule dépense certaine : la CVEC, 105 € par an là aussi (Service-public.fr), soit environ 525 € sur 5 ans, en plus des frais.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t2.txt:155: En formation initiale dans un établissement d'enseignement supérieur | preuves_rejeu/V-INF-05__t2.txt:86: - Coût : non disponible (aucune formation Onisep de ce lieu ne correspond à cet intitulé)",
+    "raison": "La CVEC est due en formation initiale dans un établissement d'enseignement supérieur (section citée) ; elle n'est pas prise à une autre formation."
+   },
+   {
+    "phrase": "L'écart entre ces ~1 570 € et le tarif des écoles, c'est littéralement le prix de la porte ouverte : tu paies pour entrer sans sélection.",
+    "critere": "G10",
+    "defaut": "hors_critere",
+    "preuve": "preuves_rejeu/V-INF-05__t2.txt:79: | EPITA Paris | Le Kremlin-Bicêtre (Val-de-Marne) | Privé | formation sélective | preuves_rejeu/V-INF-05__t2.txt:106: - Taux d'accès : 83 % (session 2025, S2) | preuves_rejeu/V-INF-05__t2.txt:113: | EFREI Paris | Villejuif (Val-de-Marne) | Privé | formation sélective | preuves_rejeu/V-INF-05__t2.txt:140: - Taux d'accès : 85 % (session 2025, S2)",
+    "raison": "« entrer sans sélection » contredit la nature des deux fiches (formation sélective, taux d'accès 83 % et 85 %), mais ce n'est pas la nature d'une autre formation prêtée : G10 ne tranche pas ce cas."
+   },
+   {
+    "phrase": "Pour l'EPITA et l'EFREI, mes sources ne publient pas les frais de scolarité : en privé, chaque école fixe son tarif librement, donc c'est sur leurs sites qu'il faut aller voir.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t2.txt:86: - Coût : non disponible (aucune formation Onisep de ce lieu ne correspond à cet intitulé) | preuves_rejeu/V-INF-05__t2.txt:120: - Coût : non disponible (aucune formation Onisep de ce lieu ne correspond à cet intitulé)",
+    "raison": "Absence rapportée aux sources (« mes sources ne publient pas »), vraie dans la base : coût non disponible sur les deux fiches."
+   },
+   {
+    "phrase": "Frais de scolarité : non publiés dans mes sources ; l'école fixe ses droits librement (Service-public.fr).",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves_rejeu/V-INF-05__t2.txt:86: - Coût : non disponible (aucune formation Onisep de ce lieu ne correspond à cet intitulé) | preuves_rejeu/V-INF-05__t2.txt:120: - Coût : non disponible (aucune formation Onisep de ce lieu ne correspond à cet intitulé)",
+    "raison": "Absence dite « dans mes sources », vraie dans la base ; ce n'est pas une affirmation sur le monde."
+   }
+  ]
+ }
+]
