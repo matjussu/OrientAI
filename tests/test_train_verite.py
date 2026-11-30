@@ -162,3 +162,48 @@ def test_taux_acces_definition_de_la_base_porte_les_deux_phrases():
     clair = _definition_courte({"definition": d})
     assert O.TAUX_ACCES_PSUP in clair and O.TAUX_ACCES_MASTER in clair and "dernier appelé" not in clair, clair
 
+
+# ── B510 : « par an » restreint à des années nommées (construction, src/collect/couts.py) ───────────────────────────
+# Textes recopiés de la source Onisep (data/raw/onisep/ideo_actions_es.csv, sha 8be533eb71b0, relevé du 30/11).
+RESTREINTS = [
+    "37000 euros en 2026 (11000 euros par an en 1re année et en 2e années, 15000 euros en 3e année)",      # SKEMA
+    "37000 euros en 2026 (11000 euros par an en 1ère et 2e année, 15000 euros en 3e année)",
+    "23751 euros en 2025 (7917 euros par an en 1re et 2e années)",
+    "13700 euros en 2024 (6850 euros par an les 1re et 2e années)",
+    "23175 euros en 2026 (6075 euros par an les 3 premières années et 4950 euros la 4e année)",
+    "24000 euros en 2025 (8000 euros par an de la 1re à la 3e année)",
+    "16240 euros en 2026 (8120 euros par an en 4e et 5e année)",
+    "36700 euros en 2026 (4250 euros par an en années 1 et 2, puis 9400 euros par an en années 3, 4 et 5, gratuit en apprentissage)",
+    "13500 euros en 2026 (6750 euros par an pour la 1er et 2e année, gratuit en apprentissage)",
+    "25000 euros en 2026 (8000 euros par an les deux premières années, 9000 euros en 3e année)",
+]
+NON_RESTREINTS = [
+    "22500 euros en 2024 (7500 euros par an en cycle ingénieur de 3 ans)",
+    "1202 euros en 2024 (601 euros par an pour les 2 années à l'école d'architecture)",
+    "24000 euros en 2026 (8000 euros par an. Les années en apprentissage sont gratuites)",
+    "10000 euros en 2026 (5000 euros par an, gratuit en apprentissage)",
+    "42450 euros en 2025 (8490 euros par an, à partir de la 4e année gratuit si apprentissage)",
+    # Un second « par an », plus loin, restreint : le premier, celui qui est lu, ne l'est pas (faux positifs du 30/11).
+    "45300 euros en 2026 (15100 euros par an, 15500 euros par an pour une admission en 2e ou 3e année)",
+    "de 29240 euros jusqu'à 42630 euros en 2026 (12900 euros par an en admission principale et 2430 euros de frais de "
+    "service aux étudiants, et 27300 euros en deuxième année. 27000 euros par an en admission parallèle en 2e année et "
+    "2240 euros de frais de service aux étudiants.)",
+]
+
+
+@pytest.mark.parametrize("texte", RESTREINTS)
+def test_b510_par_an_restreint_non_lu_comme_annuel(texte, monkeypatch):
+    from src.collect.couts import lire_cout_onisep
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_COUTS", raising=False)
+    lu = lire_cout_onisep(texte)
+    assert lu.annuel_eur is None and lu.total_eur is not None, texte
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_COUTS", "par_an_restreint_garde")
+    assert lire_cout_onisep(texte).annuel_eur is not None
+
+
+@pytest.mark.parametrize("texte", NON_RESTREINTS)
+def test_b510_par_an_entier_garde(texte, monkeypatch):
+    from src.collect.couts import lire_cout_onisep
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_COUTS", raising=False)
+    assert lire_cout_onisep(texte).annuel_eur is not None, texte
+

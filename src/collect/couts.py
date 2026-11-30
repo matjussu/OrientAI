@@ -116,6 +116,15 @@ _N = r"(\d[\d  ]*)"
 _TOTAL = re.compile(rf"^{_N} euros en (\d{{4}})(?:\s*\((.*)\))?\.?$", re.S)
 _FOURCHETTE = re.compile(rf"^de {_N} euros jusqu'à {_N} euros en (\d{{4}})(?:\s*\((.*)\))?\.?$", re.S)
 _ANNUEL = re.compile(rf"^{_N}\s*(?:euros)?\s*par (?:ans?|année)\b")
+# B510 (ordre 2026-11-30-2035) : un « par an » que la proposition suivante limite à des années nommées (« 11000 euros par
+# an en 1re et 2e années, 15000 euros en 3e année », SKEMA) n'est pas un coût annuel du cursus : il n'entre pas dans
+# `scolarite_annuel_eur` ; le total et le texte de la source restent. Années nommées : un ordinal (1re, 2e, 1ère, 1er,
+# 4e…), « années 1 et 2 », « N premières / dernières années ». Le reste de la phrase après la première virgule ou le
+# premier point n'est pas lu (« gratuit en apprentissage » ne restreint pas le par an, écarté le 19/11). Relevé du 30/11
+# sur la source (sha 8be533eb71b0) : tests/test_train_verite.py, cas réels. Levier ORIENTIA_SABOTAGE_COUTS=par_an_restreint_garde.
+_PAR_AN_RESTREINT = re.compile(
+    r"par (?:ans?|année)\s+(?:en|pour|les|de|du)\b[^,.;]*?(?:\b\d+\s*(?:re|er|e|ère|ème)\b|\bannées? \d|\b(?:\d+|deux|trois|quatre)"
+    r" (?:premières|dernières) années)", re.I)
 _APPRENTISSAGE = re.compile(r"gratuite? en apprentissage", re.I)
 _BOURSIERS = re.compile(r"gratuite? pour les boursiers", re.I)
 # M5 de la relecture de la prod (17/11) : une précision qui soumet le montant à une prise en charge ou à un public
@@ -157,6 +166,10 @@ def lire_cout_onisep(texte: str | None) -> CoutOnisep | None:
     else:
         return None
     annuel = _ANNUEL.match(precision.strip())
+    premier = re.search(r"par (?:ans?|année)\b", precision) if annuel else None     # le « par an » que _ANNUEL a lu
+    if premier and _PAR_AN_RESTREINT.match(precision, premier.start()) \
+            and os.environ.get("ORIENTIA_SABOTAGE_COUTS") != "par_an_restreint_garde":
+        annuel = None
     return CoutOnisep(
         total_eur=total,
         fourchette_eur=fourchette,
