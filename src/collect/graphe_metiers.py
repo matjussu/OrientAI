@@ -42,6 +42,9 @@ from pathlib import Path
 
 from src.collect.graphe_fil_maths import EXPOSES, id_mention
 from src.collect.insertion import norme_libelle
+# Marques du lot 4, lues aussi par le code servi : définies dans un module sans lecture de fichier (ordre
+# 2026-11-30-1855). Réexportées ici pour les lecteurs de `graphe_metiers` (tests, scripts).
+from src.collect.marques_lot4 import OPTION_NON_DITE, PARCOURS_LU, PARCOURS_NON_PUBLIES, REGLE_LOT4  # noqa: F401
 from src.collect.metiers_vm import INDICATEURS_VM
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -57,7 +60,6 @@ TYPES_SANTE = ("ifsi", "diplome_sante", "bts")
 REGLE_SANTE = "correspondance_for_sante_2026"
 # Couverture, lot 4 (ordre 2026-10-08-0820) : BTS et BUT d'informatique vers leurs options et parcours
 # (correspondance_lot4.py). Raisons écrites dans la preuve du lien, lues par l'outil `metiers`.
-REGLE_LOT4 = "correspondance_for_lot4_2026"
 REGLE_AJOUT = "programme_national_metier"
 TYPES_LOT4 = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre",), "dcg": ("autre",),
               # B225 (train P2) : formations spécifiques du lot L4, par leur type stocké (correspondance proposée le 28/10).
@@ -68,9 +70,6 @@ TYPES_LOT4 = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre",), "dcg":
 INTITULE_CS = "Certificat de Spécialisation"
 ACTIONS_ATTRIBUTS = {"type": "FOR type", "nature": "FOR nature du certificat", "niveau_sortie": "FOR niveau de sortie",
                      "duree": "AF durée cycle standard"}
-OPTION_NON_DITE = "la fiche Parcoursup ne précise pas l'option"
-PARCOURS_NON_PUBLIES = "parcours ouverts non publiés par la cartographie Parcoursup 2025"
-PARCOURS_LU = "parcours lu dans la cartographie Parcoursup 2025"
 # v0.3 : les trois étapes génériques ont un type de noeud à elles, `etape` (un fait n'a qu'un type de portée, T-PORTEE ;
 # et une étape générique n'est pas une mention qui porte des fiches). `nature` dit ce qu'est l'étape.
 ETAPES = {"concours": "etape:capes_externe:mathematiques",
