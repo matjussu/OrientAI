@@ -212,7 +212,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # B763 (30/11) : trouver_formation sans les mots du nom Parcoursup (recherche d'avant).
              "nom_parcoursup_non_lu",
              # B765 (ordre 2026-11-30-2035) : les lignes du document comptées par (page, n), comme avant.
-             "ligne_par_page")
+             "ligne_par_page",
+             # B711 (même ordre) : l'en-tête de lire_fiche garde le statut du lieu quand une autre école délivre.
+             "statut_du_lieu_garde")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:
@@ -2561,7 +2563,9 @@ class Outils:
         l_ecole, v_ecole = ec.lignes_ecole(self, fiche)
         # B571 : dans lire_fiche, la délivrance est dite par la ligne « Diplôme délivré par X » (lignes_ecole) ; l'en-tête ne
         # la répète pas (contre-relecture R2 du 24/11). Les listes, sans cette ligne, gardent la marque (_designation).
-        entete = f._entete({**fiche, "formation": {**fiche["formation"], "intitule": intitule_lisible(fiche["formation"])}})
+        entete = f._entete({**fiche, "formation": {**fiche["formation"], "intitule": intitule_lisible(fiche["formation"]),
+                                                   "statut": ec.statut_entete(self, fiche["formation"]["id"],
+                                                                              fiche["formation"].get("statut"))}})
         lignes = ([entete] + ligne_nom_parcoursup(fiche["formation"]) + l_ecole + self._nature_diplome(fiche["formation"]["id"])
                   + self._ligne_prepa(fiche["formation"]["id"]) + self._ligne_sante(fiche["formation"]["id"]))
         definies = set() if definies is None else definies

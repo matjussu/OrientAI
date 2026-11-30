@@ -372,3 +372,17 @@ def test_fj04_designation_et_nom_affiche_suivent_la_regle_de_titre(monkeypatch):
     assert "Formation Bac + 3 et Formation Bac + 3" in des.retirer(
         "Deux fiches : [[psup:30821]] et [[psup:39031]].", {f["id"]: des.nom_carte(f) for f in isen})
     assert forme.nom_affiche(isen[0]) == "Formation Bac + 3"
+
+
+# ─────────────────────────── B711 : statut du lieu dans l'en-tête ───────────────────────────
+# Ordre 2026-11-30-2035. psup:43298 (UTC, diplôme EDHEC) disait « Public » en tête, puis « 64 800 euros pour les 4 ans » :
+# le statut est celui de l'établissement du lieu, pas de l'école qui délivre. 8 fiches portent `ecole_delivre_par` dans
+# la base 9956b97769a3 (relevé du 30/11), 2 « Public » et 6 « Privé ». Le statut du délivreur n'est pas en base (B697).
+def test_b711_statut_du_lieu_tu_quand_une_autre_ecole_delivre(monkeypatch):
+    o = _o_hec()
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    assert E.statut_entete(o, "univ:ebb1200083c", "Privé") is None
+    assert E.statut_entete(o, "univ:autre", "Privé") == "Privé"
+    assert E.statut_entete(o, "univ:absente", "Public") == "Public"
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "statut_du_lieu_garde")
+    assert E.statut_entete(o, "univ:ebb1200083c", "Privé") == "Privé"
