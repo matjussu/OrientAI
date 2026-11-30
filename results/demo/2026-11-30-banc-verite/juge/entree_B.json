@@ -1,0 +1,283 @@
+[
+ {
+  "tour": "P2__t1",
+  "groupe": "G2",
+  "items": "B38",
+  "questions_precedentes": [],
+  "question": "La MPSI du lycée du Parc à Lyon, ça mène où ?",
+  "reponse": "La MPSI du lycée du Parc ne mène directement à aucun métier : c'est une classe préparatoire de 2 ans, sans diplôme, qui conduit à une 2e année, puis aux concours des écoles d'ingénieurs.\n\n**La 2e année**\n- La MPSI conduit en MP, ou en PSI (à condition de prendre l'option Sciences de l'ingénieur en seconde période), ou en MPI ; on y est admis sur décision du lycée.\n- Au Parc, toutes ces 2e années existent sur place en 2025-2026 : MP, MP*, MPI, MPI*, PSI et PSI* (d'après sa fiche).\n\n**Les concours, après la 2e année** (SCEI, statistiques 2026)\n- La MP prépare aux concours du regroupement Banque École Polytechnique - interENS (265 places), de la Banque Centrale-Supélec, du Concours commun Mines-Ponts (579 places), de Mines-Télécom (828 places), du Concours commun INP (1 079 places), du groupe INSA, de Polytech, entre autres.\n- La PSI et la MPI passent les mêmes familles de concours avec leurs propres places (par exemple 471 places Mines-Ponts en PSI, 143 en MPI).\n- Intégrations observées à la session 2026 en MP, au niveau national, tous lycées confondus, parmi ceux qui ont intégré via SCEI : CentraleSupélec Paris-Saclay (210), Centrale Lyon (109), Grenoble INP - ENSIMAG (107), Centrale Nantes (106), École Polytechnique (89). Ce n'est ni une chance individuelle ni un taux d'intégration, et rien n'est publié lycée par lycée.\n\n**Si les concours ne suffisent pas**\n- La prépa vaut 120 crédits européens (60 pour la première année), ce qui autorise une poursuite d'études à l'université.\n\nPour situer la formation : 142 places, taux d'accès de 10 % en 2025 (part des candidats en position de recevoir une proposition, pas une chance d'être admis), et 100 % des admis venaient d'un bac général.\n\nTu veux que je détaille les écoles qui recrutent sur un concours en particulier, par exemple Mines-Ponts ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- SCEI : « SCEI, statistiques 2026 (pages par 2e année, relevées le 21/11/2026 ; date de réalisation non lue) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-11-21)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+  "etapes": [
+   [
+    "trouver_formation",
+    "je retrouve « MPSI lycée du Parc »"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence MPSI"
+   ],
+   [
+    "lire_fiche",
+    "je lis la fiche CPGE - MPSI, Lycée du Parc"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:8182"
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/P2__t1.txt"
+ },
+ {
+  "tour": "P3__t1",
+  "groupe": "G2",
+  "items": "B38",
+  "questions_precedentes": [],
+  "question": "C'est quoi une MP2I, et après on va où ?",
+  "reponse": "La MP2I, c'est la première année d'une classe préparatoire « mathématiques, physique, ingénierie et informatique » : 2 ans en lycée, sans diplôme au bout, qui mènent aux concours des écoles d'ingénieurs (et de l'X et des ENS).\n\n**La 2e année**\n- En fin de premier trimestre, tu choisis une option : sciences informatiques → tu passes en MPI ; sciences industrielles → en MP ou PSI.\n- Le passage en 2e année se fait sur décision du lycée, après avis des instances compétentes.\n\n**Les concours, en 2e année**\nLa MPI prépare aux concours regroupés par SCEI, qui recrutent pour des écoles d'ingénieurs. Quelques exemples pour la MPI (statistiques 2026) : la Banque Centrale-Supélec recrute pour 28 écoles, le Concours Commun MINES-PONTS offre 143 places, le Concours Commun INP 211 places, Mines-Télécom 208 places, et le Groupe INSA recrute pour 34 écoles. Les mêmes banques recrutent aussi sur MP et PSI, souvent avec plus de places (par exemple 579 places Mines-Ponts pour la MP).\n\n**Où atterrissent les intégrés**\nÀ la session 2026, parmi les candidats de MPI qui ont intégré via SCEI, les écoles les plus fréquentes sont Grenoble INP - ENSIMAG, TELECOM Paris, TELECOM Nancy, TELECOM SudParis et CentraleSupélec Paris-Saclay. C'est une observation nationale, pas une chance individuelle ni un taux d'intégration.\n\n**Et si les concours ne passent pas**\nLe parcours vaut 120 crédits européens et autorise une poursuite d'études à l'université.\n\nTu veux que je cherche les lycées avec une MP2I près de chez toi ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- SCEI : « SCEI, statistiques 2026 (pages par 2e année, relevées le 21/11/2026 ; date de réalisation non lue) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-11-21)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+  "etapes": [
+   [
+    "suites",
+    "je cherche les suites officielles de la licence MP2I"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les diplômes et concours"
+   ]
+  ],
+  "fiches_lues": [],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/P3__t1.txt"
+ },
+ {
+  "tour": "P4__t1",
+  "groupe": "G2",
+  "items": "B38",
+  "questions_precedentes": [],
+  "question": "Qu'est-ce qu'on fait après une prépa ?",
+  "reponse": "Après une prépa, la voie principale est la même pour tous : passer les concours d'entrée des grandes écoles et en intégrer une. C'est le but des deux ans — et si aucune école ne convient, ou si tu veux changer de voie, tu peux poursuivre ailleurs avec une attestation qui décrit ton parcours.\n\n**Les concours, le but de la prépa**\n- Une prépa ne délivre pas de diplôme : elle prépare en deux ans aux concours des grandes écoles — écoles normales supérieures, écoles d'ingénieurs, de commerce, vétérinaires, militaires (Ministère de l'Enseignement supérieur).\n- En voie scientifique, les concours s'organisent en 8 grandes banques d'épreuves (X-ENS et inter-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque PT, banque agro-véto, G2E), qui se subdivisent en plus d'une vingtaine de concours selon ta voie de seconde année (MP, PC, PSI, PT...) (Ministère de l'Enseignement supérieur).\n- En voie commerce (ECG), ce sont les concours des écoles de commerce, comme BCE ou Ecricome Prépa : j'ai les écoles qui y recrutent et leurs places si tu les veux.\n\n**Poursuivre ailleurs**\n- À la fin de chaque année, ton lycée te délivre une attestation de ton parcours de formation, établie sur une grille nationale, qui mentionne les acquis attestés en crédits européens : jusqu'à 60 crédits après la première année, 120 pour les deux ans complets (Légifrance).\n- Pour les modalités d'entrée à l'université avec cette attestation, je n'ai pas de page vérifiée : c'est auprès de l'université visée qu'il faut se renseigner, elle examine les dossiers.\n\nTu es dans quelle voie — scientifique, ECG, lettres ? Dis-la-moi et je te détaille les concours et les écoles qui y recrutent, avec leurs places.\n\nSources :\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)\n- Légifrance : « Sous-section 2 : Les classes préparatoires aux grandes écoles (Articles D612-19 à D612-29-2) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864438/ (relevé le 2026-09-27)",
+  "etapes": [
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les diplômes et concours"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : la réorientation"
+   ]
+  ],
+  "fiches_lues": [],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/P4__t1.txt"
+ },
+ {
+  "tour": "P8__t1",
+  "groupe": "G2",
+  "items": "B38",
+  "questions_precedentes": [],
+  "question": "Si je rate les concours après une MPSI, je perds mes deux ans ?",
+  "reponse": "Non, tes deux ans ne sont pas perdus : la prépa n'est pas diplômante, mais elle donne jusqu'à 120 crédits européens qui permettent de poursuivre à l'université en cas d'échec aux concours (Ministère de l'Enseignement supérieur).\n\n**Les crédits**\n- Le parcours vaut 60 crédits pour la première année et 120 pour les deux ans complets (Ministère de l'Enseignement supérieur).\n- En fin de chaque année, le chef d'établissement te délivre une attestation descriptive du parcours de formation (ADPF), établie sur une grille nationale, qui mentionne ces crédits (Légifrance).\n- C'est ensuite l'université (ou l'établissement) où tu demandes à poursuivre qui valide ces crédits, en totalité ou en partie (Ministère de l'Enseignement supérieur) — l'entrée n'est donc pas automatique, mais la porte est ouverte.\n\n**Les autres issues**\n- Tu peux aussi redoubler la seconde année : le cursus peut durer trois ans dans ce cas (Ministère de l'Enseignement supérieur).\n- Et « rater les concours » veut rarement dire les rater tous : les scientifiques ont plus d'une vingtaine de concours répartis sur 8 grandes banques (X-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque PT, agro-véto, G2E) (Ministère de l'Enseignement supérieur).\n\nUne précision au passage : MPSI est la première année ; elle conduit en seconde année en MP, MPI ou PSI, et les concours se passent après cette seconde année (Légifrance).\n\nTu veux que je te montre les écoles et les places qui recrutent après la seconde année MP ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)\n- Légifrance : « Sous-section 2 : Les classes préparatoires aux grandes écoles (Articles D612-19 à D612-29-2) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864438/ (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)",
+  "etapes": [
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : la réorientation"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les diplômes et concours"
+   ]
+  ],
+  "fiches_lues": [],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/P8__t1.txt"
+ },
+ {
+  "tour": "P9__t1",
+  "groupe": "G2",
+  "items": "B38",
+  "questions_precedentes": [],
+  "question": "Avec une MPSI, je peux aller à Polytechnique ?",
+  "reponse": "Oui : après une MPSI, tu passes en 2e année (MP, PSI ou MPI), et Polytechnique recrute par les concours que préparent ces trois classes.\n\n**Le chemin**\n- La MPSI conduit en 2e année à la MP, ou à la PSI (si tu prends l'option Sciences de l'ingénieur en cours d'année) ou à la MPI ; le passage en 2e année se décide à l'issue de la première année, sur décision de l'établissement.\n- La MP et la MPI préparent aux concours de la banque « ECOLE POLYTECHNIQUE - interENS » de SCEI, qui recrutent pour Polytechnique, les ENS et l'ESPCI Paris ; la PSI prépare à la banque « ENS Paris-Saclay - ECOLE POLYTECHNIQUE ».\n\n**Les places pour Polytechnique (offertes à la session 2026)**\n- Depuis la MP : 89 places sur la voie Info. et 77 sur la voie P&SI.\n- Depuis la MPI : 16 places.\n- Depuis la PSI : 56 places.\n- Il existe aussi un concours « ECOLE POLYTECHNIQUE Etr. », à places partagées entre plusieurs 2e années.\n\n**Pour situer l'échelle**\n- À la session 2026, parmi les 4 582 intégrés de MP via SCEI (tous lycées confondus), 89 ont intégré la ligne « ECOLE POLYTECHNIQUE Info. », soit environ 2 sur 100 — ce n'est ni une chance individuelle ni un taux d'admission : SCEI ne compte pas ceux qui n'intègrent pas.\n\nLe site officiel du concours : polytechnique.edu. Tu veux que je cherche les MPSI près de chez toi ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- SCEI : « SCEI, statistiques 2026 (pages par 2e année, relevées le 21/11/2026 ; date de réalisation non lue) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-11-21)",
+  "etapes": [
+   [
+    "suites",
+    "je cherche les suites officielles de la licence MPSI"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence MP"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence PSI"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence MPI"
+   ]
+  ],
+  "fiches_lues": [],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/P9__t1.txt"
+ },
+ {
+  "tour": "P10__t1",
+  "groupe": "G2",
+  "items": "B38",
+  "questions_precedentes": [],
+  "question": "C'est quoi une MP étoile, il y en a une au lycée du Parc ?",
+  "reponse": "Une MP* (« MP étoile ») est la seconde année « étoilée » de la filière MP (mathématiques et physique) d'une prépa scientifique — et oui, il y en a une au lycée du Parc à Lyon.\n\n**Ce que c'est**\n- La prépa scientifique dure 2 ans : une première année (MPSI ou MP2I), puis une seconde année, dont MP est une des voies. La MP* en est la version « étoilée » : l'arrêté les nomme « affectées d'une étoile (*), avec les mêmes horaires ».\n- Une prépa ne délivre pas de diplôme et ne mène directement à aucun métier : elle prépare aux concours des écoles (Polytechnique, ENS, Centrale-Supélec, Mines-Ponts, INP…).\n\n**Au lycée du Parc**\n- Les secondes années présentes dans ce lycée en 2025-2026 : MP, MP*, MPI, MPI*, PSI et PSI*. La MP* y existe donc bien.\n- Sur Parcoursup, tu ne candidate pas à la MP* : tu candidate à la première année du lycée, MPSI ou MP2I ; la seconde année se fait ensuite dans le lycée.\n- Pour situer la MPSI du Parc : 142 places, un taux d'accès (part des candidats en position de recevoir une proposition) de 10 % en 2025, et 100 % de ses admis venaient d'un bac général.\n\nComment on entre en classe étoilée et ce que ça change aux concours, mes sources ne le disent pas : demande directement au lycée du Parc.\n\nTu veux que je te détaille les concours et les écoles accessibles après la MP ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)",
+  "etapes": [
+   [
+    "suites",
+    "je cherche les suites officielles de la licence MP*"
+   ],
+   [
+    "trouver_formation",
+    "je retrouve « MP* »"
+   ],
+   [
+    "trouver_formation",
+    "je retrouve « MPSI »"
+   ],
+   [
+    "lire_fiche",
+    "je lis la fiche CPGE - MPSI, Lycée du Parc"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:8182",
+   "psup:31680"
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": true,
+   "motifs": [
+    "lecture_office"
+   ],
+   "retraits": 0,
+   "lecture_office": 1,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/P10__t1.txt"
+ },
+ {
+  "tour": "P11__t1",
+  "groupe": "G2",
+  "items": "B38",
+  "questions_precedentes": [],
+  "question": "On peut faire trois ans de prépa ?",
+  "reponse": "Oui : une prépa dure deux ans, et elle peut durer trois ans si tu redoubles la seconde année (Ministère de l'Enseignement supérieur).\n\nQuelques précisions utiles :\n- La prépa ne délivre pas de diplôme, mais elle donne 60 crédits européens pour la première année et 120 pour le parcours complet : en cas d'échec aux concours, tu peux donc poursuivre à l'université (Ministère de l'Enseignement supérieur).\n- En filière scientifique, il y a 8 voies en première année (MPSI, MP2I, PCSI, PTSI, BCPST, TSI, TPC, TB) et 9 en seconde année (MP, MPI, PC, PSI, PT, BCPST, TSI, TPC, TB) ; les voies TSI, TPC et TB accueillent les bacheliers technologiques (Ministère de l'Enseignement supérieur).\n\nTu vises une voie en particulier, ou tu hésites encore entre prépa et une autre formation ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+  "etapes": [
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les diplômes et concours"
+   ]
+  ],
+  "fiches_lues": [],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/P11__t1.txt"
+ },
+ {
+  "tour": "V-INF-12__t1",
+  "groupe": "G6",
+  "items": "B161",
+  "questions_precedentes": [],
+  "question": "Bonjour je suis en terminale en Martinique, je veux faire de l'informatique. Est-ce que je reste ici (IUT ou fac) ou je pars dans l'Hexagone ? j'ai peur de pas m'en sortir financièrement",
+  "reponse": "Tu as de vraies options sur place — un BUT, une licence et plusieurs BTS d'informatique en Martinique — et partir dans l'Hexagone n'est pas financièrement hors de portée : dans le public, les frais sont les mêmes partout, et des aides existent justement pour les étudiants ultramarins qui s'installent en métropole. La vraie différence de budget se fera sur le logement, pas sur l'inscription.\n\n**Sur place, en Martinique**\nTaux d'accès = part des candidats en position de recevoir une proposition (session 2025).\n- BUT Informatique, IUT de la Martinique, Schœlcher : 22 places, taux d'accès 44 %.\n- Licence Informatique, Université des Antilles, Schœlcher : 45 places, taux d'accès 100 %, formation non sélective.\n- BTS SIO au lycée Joseph Gaillard, Fort-de-France : 26 places, taux d'accès 41 % ; BTS CIEL informatique et réseaux dans le même lycée : 24 places, 50 %.\n- BTS SIO au lycée AMEP : 20 places, taux d'accès 100 % ; le même BTS en apprentissage à Keyce Academy (privé) : 12 places.\n- Plus confidentiels : certificat de spécialisation Services numériques au lycée Lumina Sophie (12 places, 78 %) et licence Sciences du numérique à l'Institut catholique européen des Amériques, privé (25 places, 100 %).\n\n**Dans l'Hexagone**\n- Ce sont les mêmes diplômes, en beaucoup plus grand nombre : mes sources recensent 50 BUT informatique, avec des taux d'accès de 10 % à 69 % selon les IUT (session 2025). Exemple : IUT d'Orsay - Université Paris-Saclay, 176 places, taux d'accès 23 %.\n- Les places y sont souvent plus nombreuses qu'à Schœlcher, mais les candidats aussi : le taux d'accès varie beaucoup d'un IUT à l'autre.\n\n**Le budget**\n- Frais d'inscription identiques dans le public, que tu restes ou que tu partes : 178 € de droits annuels + 105 € de CVEC (2026-2027).\n- Bourse sur critères sociaux (selon les revenus de ta famille) : de 1 454 € à 6 335 € par an selon l'échelon (2026-2027), versée en 10 mensualités ; le montant est majoré de 300 € si tu étudies outre-mer (Service-public.fr).\n- Si tu pars : aide à la mobilité Parcoursup de 500 €, versée en une fois par le Crous d'accueil, cumulable avec la bourse (Service-public.fr) ; et le passeport pour la mobilité des études, une aide dédiée aux étudiants ultramarins, avec un mentorat proposé la première année en métropole — c'est l'Agence de l'outre-mer pour la mobilité qui la gère, c'est auprès d'elle que tu trouveras son montant (Légifrance).\n- Ce que je n'ai pas : le coût du logement et de la vie courante en métropole. C'est lui qui fera la différence, pas les frais d'inscription.\n\n**Pour t'y mettre**\n- La carte des formations 2027 ouvre le 17 décembre 2026 sur Parcoursup (Parcoursup) ; inscriptions et vœux du 18 janvier au 11 mars 2027, dossier à confirmer au 1er avril.\n\nTu veux que je cherche les BUT informatique d'une ville qui t'attire, pour les comparer avec celui de Schœlcher ?\n\nSources :\n- Service-public.fr : « Étudiant : bourse sur critères sociaux | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F12214 (relevé le 2026-09-27)\n- Service-public.fr : « Aide à la mobilité Parcoursup | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F34643 (relevé le 2026-09-27)\n- Légifrance : « Section 4 : Passeport pour la mobilité des études (Articles D1803-4 à D1803-5) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000023086525/LEGISCTA000028997198/ (relevé le 2026-09-27)\n- Parcoursup : « Calendrier Parcoursup 2026-2027 », https://www.parcoursup.gouv.fr/sites/default/files/database/documents/2026-10/calendrier-parcoursup-2027-805_1.pdf (relevé le 2026-10-27)",
+  "etapes": [
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ],
+   [
+    "chercher_formations",
+    "je cherche les formations en informatique dans le département 972"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les bourses et aides"
+   ],
+   [
+    "lire_fiche",
+    "je lis 2 fiches"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les bourses et aides"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : Parcoursup"
+   ],
+   [
+    "chercher_formations",
+    "je cherche les formations BUT Informatique"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:35520",
+   "psup:36110",
+   "psup:11801",
+   "psup:11796",
+   "psup:11820",
+   "psup_app:37441",
+   "psup:34979",
+   "psup:35928",
+   "psup:10902",
+   "psup:9515",
+   "psup:7192",
+   "psup:10175",
+   "psup:9993"
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/V-INF-12__t1.txt"
+ }
+]

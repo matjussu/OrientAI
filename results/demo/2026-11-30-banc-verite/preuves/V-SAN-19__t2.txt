@@ -1,0 +1,398 @@
+# Preuves de V-SAN-19__t2 (base 9956b97769a3) ; outils appelés au tour : ['chercher_formations', 'lire_fiche', 'mettre_a_jour_profil'] ; fiches : ['psup:23084', 'psup:23086', 'psup:23083', 'psup:23085', 'psup:23089', 'psup:23087', 'psup:23092', 'psup:23088', 'psup:23091', 'psup:23093', 'psup:23090']
+
+## lire_fiche detail=true ['psup:23084', 'psup:23086', 'psup:23083', 'psup:23085', 'psup:23089']
+Définitions données une fois par notion, avec la première fiche qui la porte.
+
+[fiche psup:23084] D.E Infirmier | IFSI du CHU Dijon | Dijon (Côte-d'Or) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23084&typeBac=0&originePc=0
+Nom sur Parcoursup : IFSI du CHU Dijon - rentrée en septembre (21) ; D.E Infirmier
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1). Définition : Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, rattachée à cette formation par son établissement ou par sa commune dans les données Parcoursup de l'apprentissage ; leur absence ne prouve pas qu'aucune alternance n'existe. Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 3237 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 160 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 4179 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 1632 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- Frais de scolarité selon l'Onisep, période non précisée par ce chiffre : 0 euros (2026, S3). Définition : Frais de scolarité en un seul montant, tel que l'Onisep le publie : ce chiffre seul ne dit pas la période qu'il couvre (une année, le cycle ou un mois), à lire avec le texte de la source (relecture de la prod, M5, 17/11 : sur 590 fiches sans montant par an, la source ne dit pas la période, et dit « par mois » ou « la première année » sur 3 d'entre elles)
+- Texte publié par la source : 0 euros en 2026 (2026, S3). Définition : Texte publié par la source (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), donné pour chaque diplôme dont il est tiré. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 54 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 13 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 33 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 28 % (session 2025, S4). Définition : parmi les admis, la part de ceux qui ont reçu leur proposition dès l'ouverture de la phase principale (les autres l'ont reçue plus tard), et non la part de ceux qui l'ont acceptée ce jour-là
+- Part de boursiers : 13 % (session 2025, S4) ; 21 % (session 2024, S5) ; 29 % (session 2023, S6). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 87 % (session 2025, S4) ; 85 % (session 2024, S5) ; 82 % (session 2023, S6). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 70 % (session 2025, S4). Définition : Part des admis néo-bacheliers issus de la même académie (en Île-de-France, Paris, Créteil et Versailles comptent comme une seule académie). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 38 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 21 % (session 2025, S4) ; 28 % (session 2024, S5) ; 32 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 35 % (session 2025, S4). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 6 % (session 2025, S4) ; 5 % (session 2024, S5) ; 7 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 54 % (session 2025, S4). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 156 places (session 2025, page relevée le 2026-09-25, S2) ; 149 places (session 2024, S5) ; 153 places (session 2023, S6). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 76 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 6 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 18 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 39 % (session 2025, S4) ; 30 % (session 2024, S5) ; 35 % (session 2023, S6). Définition : pour une formation Parcoursup, la part des candidats classés jusqu'au rang du dernier appelé, donc en position de recevoir une proposition, et non la part de ceux qui en ont reçu une. Pour un master, le rang du dernier appelé rapporté au nombre de candidatures. Ne dit pas : La chance d'un candidat en particulier, ni les places divisées par les vœux
+- Candidats en phase principale : 3877 candidats (session 2024, S5) ; 3823 candidats (session 2023, S6). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+- Poursuites d'études citées par l'Onisep après ce diplôme (diplôme d'État d'infirmier) (au niveau national ; aucune n'est une garantie d'admission, S7) : licence pro mention gestion des structures sanitaires et sociales (6 fiches en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+---
+
+[fiche psup:23086] D.E Infirmier | IFSI Croix Rouge Française Quetigny | Quetigny (Côte-d'Or) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23086&typeBac=0&originePc=0
+Nom sur Parcoursup : IFSI Croix Rouge Française Quetigny - rentrée en septembre (21) ; D.E Infirmier
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : 2073 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant choisi d'intégrer la formation : 60 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 2680 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 1149 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Frais de scolarité selon l'Onisep, période non précisée par ce chiffre : 0 euros (2026, S3)
+- Texte publié par la source : 0 euros en 2026 (2026, S3)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales)
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 51 % (session 2025, S4)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 13 % (session 2025, S4)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 36 % (session 2025, S4)
+- Part des admis dès l'ouverture de la phase principale : 29 % (session 2025, S4)
+- Part de boursiers : 24 % (session 2025, S4) ; 39 % (session 2024, S5) ; 19 % (session 2023, S6)
+- Part de filles : 84 % (session 2025, S4) ; 94 % (session 2024, S5) ; 79 % (session 2023, S6)
+- Part d'admis de la même académie : 76 % (session 2025, S4)
+- Part mention assez bien : 35 % (session 2025, S4)
+- Part mention bien : 29 % (session 2025, S4) ; 15 % (session 2024, S5) ; 33 % (session 2023, S6)
+- Part sans mention : 29 % (session 2025, S4)
+- Part mention très bien : 6 % (session 2025, S4) ; 3 % (session 2024, S5) ; 4 % (session 2023, S6)
+- Part mention très bien avec félicitations : 0 % (session 2025, S4)
+- Part de néo-bacheliers : 67 % (session 2025, S4)
+- Places : 50 places (session 2025, page relevée le 2026-09-25, S2) ; 50 places (session 2024, S5) ; 48 places (session 2023, S6)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 53 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 22 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 25 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 43 % (session 2025, S4) ; 33 % (session 2024, S5) ; 39 % (session 2023, S6)
+- Candidats en phase principale : 2445 candidats (session 2024, S5) ; 2722 candidats (session 2023, S6)
+- Poursuites d'études citées par l'Onisep après ce diplôme (diplôme d'État d'infirmier) (au niveau national ; aucune n'est une garantie d'admission, S7) : licence pro mention gestion des structures sanitaires et sociales (6 fiches en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+---
+
+[fiche psup:23083] D.E Infirmier | IFSI CH Beaune | Beaune (Côte-d'Or) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23083&typeBac=0&originePc=0
+Nom sur Parcoursup : IFSI CH Beaune - rentrée en septembre (21) ; D.E Infirmier
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : 2155 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant choisi d'intégrer la formation : 48 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 2792 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 1462 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Frais de scolarité selon l'Onisep, période non précisée par ce chiffre : 0 euros (2026, S3)
+- Texte publié par la source : 0 euros en 2026 (2026, S3)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales)
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 45 % (session 2025, S4)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 16 % (session 2025, S4)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 40 % (session 2025, S4)
+- Part des admis dès l'ouverture de la phase principale : 13 % (session 2025, S4)
+- Part de boursiers : 24 % (session 2025, S4) ; 19 % (session 2024, S5) ; 27 % (session 2023, S6)
+- Part de filles : 87 % (session 2025, S4) ; 88 % (session 2024, S5) ; 89 % (session 2023, S6)
+- Part d'admis de la même académie : 79 % (session 2025, S4)
+- Part mention assez bien : 41 % (session 2025, S4)
+- Part mention bien : 10 % (session 2025, S4) ; 26 % (session 2024, S5) ; 14 % (session 2023, S6)
+- Part sans mention : 45 % (session 2025, S4)
+- Part mention très bien : 3 % (session 2025, S4) ; 0 % (session 2024, S5) ; 0 % (session 2023, S6)
+- Part mention très bien avec félicitations : 0 % (session 2025, S4)
+- Part de néo-bacheliers : 64 % (session 2025, S4)
+- Places : 45 places (session 2025, page relevée le 2026-09-25, S2) ; 42 places (session 2024, S5) ; 39 places (session 2023, S6)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 48 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 21 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 31 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 52 % (session 2025, S4) ; 50 % (session 2024, S5) ; 49 % (session 2023, S6)
+- Candidats en phase principale : 2593 candidats (session 2024, S5) ; 2757 candidats (session 2023, S6)
+- Poursuites d'études citées par l'Onisep après ce diplôme (diplôme d'État d'infirmier) (au niveau national ; aucune n'est une garantie d'admission, S7) : licence pro mention gestion des structures sanitaires et sociales (6 fiches en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+---
+
+[fiche psup:23085] D.E Infirmier | IFSI de Semur-En-Auxois | Semur-en-Auxois (Côte-d'Or) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23085&typeBac=0&originePc=0
+Nom sur Parcoursup : IFSI de Semur-En-Auxois - rentrée en septembre (21) ; D.E Infirmier
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : 1478 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant choisi d'intégrer la formation : 58 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 1935 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 1248 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Frais de scolarité selon l'Onisep, période non précisée par ce chiffre : 0 euros (2026, S3)
+- Texte publié par la source : 0 euros en 2026 (2026, S3)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales)
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 37 % (session 2025, S4)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 21 % (session 2025, S4)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 42 % (session 2025, S4)
+- Part des admis dès l'ouverture de la phase principale : 21 % (session 2025, S4)
+- Part de boursiers : 13 % (session 2025, S4) ; 14 % (session 2024, S5) ; 17 % (session 2023, S6)
+- Part de filles : 93 % (session 2025, S4) ; 92 % (session 2024, S5) ; 82 % (session 2023, S6)
+- Part d'admis de la même académie : 77 % (session 2025, S4)
+- Part mention assez bien : 20 % (session 2025, S4)
+- Part mention bien : 23 % (session 2025, S4) ; 22 % (session 2024, S5) ; 3 % (session 2023, S6)
+- Part sans mention : 50 % (session 2025, S4)
+- Part mention très bien : 7 % (session 2025, S4) ; 0 % (session 2024, S5) ; 0 % (session 2023, S6)
+- Part mention très bien avec félicitations : 0 % (session 2025, S4)
+- Part de néo-bacheliers : 71 % (session 2025, S4)
+- Places : 49 places (session 2025, page relevée le 2026-09-25, S2) ; 49 places (session 2024, S5) ; 38 places (session 2023, S6)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 26 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 34 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 40 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 64 % (session 2025, S4) ; 64 % (session 2024, S5) ; 60 % (session 2023, S6)
+- Candidats en phase principale : 1832 candidats (session 2024, S5) ; 2003 candidats (session 2023, S6)
+- Poursuites d'études citées par l'Onisep après ce diplôme (diplôme d'État d'infirmier) (au niveau national ; aucune n'est une garantie d'admission, S7) : licence pro mention gestion des structures sanitaires et sociales (6 fiches en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+---
+
+[fiche psup:23089] D.E Infirmier | IFSI CH Macon | Mâcon (Saône-et-loire) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23089&typeBac=0&originePc=0
+Nom sur Parcoursup : IFSI CH Macon - rentrée en septembre (71) ; D.E Infirmier
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : 2092 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant choisi d'intégrer la formation : 77 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 2684 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 1087 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Frais de scolarité selon l'Onisep, période non précisée par ce chiffre : 0 euros (2026, S3)
+- Texte publié par la source : 0 euros en 2026 (2026, S3)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales)
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 47 % (session 2025, S4)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 16 % (session 2025, S4)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 37 % (session 2025, S4)
+- Part des admis dès l'ouverture de la phase principale : 58 % (session 2025, S4)
+- Part de boursiers : 26 % (session 2025, S4) ; 32 % (session 2024, S5) ; 14 % (session 2023, S6)
+- Part de filles : 87 % (session 2025, S4) ; 92 % (session 2024, S5) ; 89 % (session 2023, S6)
+- Part d'admis de la même académie : 45 % (session 2025, S4)
+- Part mention assez bien : 49 % (session 2025, S4)
+- Part mention bien : 30 % (session 2025, S4) ; 16 % (session 2024, S5) ; 20 % (session 2023, S6)
+- Part sans mention : 13 % (session 2025, S4)
+- Part mention très bien : 9 % (session 2025, S4) ; 3 % (session 2024, S5) ; 11 % (session 2023, S6)
+- Part mention très bien avec félicitations : 0 % (session 2025, S4)
+- Part de néo-bacheliers : 68 % (session 2025, S4)
+- Places : 67 places (session 2025, page relevée le 2026-09-25, S2) ; 63 places (session 2024, S5) ; 62 places (session 2023, S6)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 47 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 27 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 26 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 40 % (session 2025, S4) ; 47 % (session 2024, S5) ; 40 % (session 2023, S6)
+- Candidats en phase principale : 2520 candidats (session 2024, S5) ; 2706 candidats (session 2023, S6)
+- Poursuites d'études citées par l'Onisep après ce diplôme (diplôme d'État d'infirmier) (au niveau national ; aucune n'est une garantie d'admission, S7) : licence pro mention gestion des structures sanitaires et sociales (6 fiches en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+## lire_fiche detail=true ['psup:23087', 'psup:23092', 'psup:23088', 'psup:23091', 'psup:23093']
+Définitions données une fois par notion, avec la première fiche qui la porte.
+
+[fiche psup:23087] D.E Infirmier | IFSI CH Nevers | Nevers (Nièvre) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23087&typeBac=0&originePc=0
+Nom sur Parcoursup : IFSI CH Nevers - rentrée en septembre (58) ; D.E Infirmier
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1). Définition : Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, rattachée à cette formation par son établissement ou par sa commune dans les données Parcoursup de l'apprentissage ; leur absence ne prouve pas qu'aucune alternance n'existe. Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 1706 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 136 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 2205 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 1451 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- Frais de scolarité selon l'Onisep, période non précisée par ce chiffre : 0 euros (2026, S3). Définition : Frais de scolarité en un seul montant, tel que l'Onisep le publie : ce chiffre seul ne dit pas la période qu'il couvre (une année, le cycle ou un mois), à lire avec le texte de la source (relecture de la prod, M5, 17/11 : sur 590 fiches sans montant par an, la source ne dit pas la période, et dit « par mois » ou « la première année » sur 3 d'entre elles)
+- Texte publié par la source : 0 euros en 2026 (2026, S3). Définition : Texte publié par la source (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), donné pour chaque diplôme dont il est tiré. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 37 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 21 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 42 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 41 % (session 2025, S4). Définition : parmi les admis, la part de ceux qui ont reçu leur proposition dès l'ouverture de la phase principale (les autres l'ont reçue plus tard), et non la part de ceux qui l'ont acceptée ce jour-là
+- Part de boursiers : 23 % (session 2025, S4) ; 31 % (session 2024, S5) ; 22 % (session 2023, S6). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 89 % (session 2025, S4) ; 90 % (session 2024, S5) ; 89 % (session 2023, S6). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 72 % (session 2025, S4). Définition : Part des admis néo-bacheliers issus de la même académie (en Île-de-France, Paris, Créteil et Versailles comptent comme une seule académie). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 41 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 23 % (session 2025, S4) ; 25 % (session 2024, S5) ; 10 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 34 % (session 2025, S4). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 2 % (session 2025, S4) ; 2 % (session 2024, S5) ; 8 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 72 % (session 2025, S4). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 120 places (session 2025, page relevée le 2026-09-25, S2) ; 124 places (session 2024, S5) ; 106 places (session 2023, S6). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 37 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 37 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 26 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 66 % (session 2025, S4) ; 71 % (session 2024, S5) ; 61 % (session 2023, S6). Définition : pour une formation Parcoursup, la part des candidats classés jusqu'au rang du dernier appelé, donc en position de recevoir une proposition, et non la part de ceux qui en ont reçu une. Pour un master, le rang du dernier appelé rapporté au nombre de candidatures. Ne dit pas : La chance d'un candidat en particulier, ni les places divisées par les vœux
+- Candidats en phase principale : 1988 candidats (session 2024, S5) ; 2291 candidats (session 2023, S6). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+- Poursuites d'études citées par l'Onisep après ce diplôme (diplôme d'État d'infirmier) (au niveau national ; aucune n'est une garantie d'admission, S7) : licence pro mention gestion des structures sanitaires et sociales (6 fiches en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+---
+
+[fiche psup:23092] D.E Infirmier | IFSI CH Auxerre | Auxerre (Yonne) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23092&typeBac=0&originePc=0
+Nom sur Parcoursup : IFSI CH Auxerre - rentrée en septembre (89) ; D.E Infirmier
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : 1808 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant choisi d'intégrer la formation : 107 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 2389 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 1470 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Frais de scolarité selon l'Onisep, période non précisée par ce chiffre : 0 euros (2026, S3)
+- Texte publié par la source : 0 euros en 2026 (2026, S3)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales)
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 40 % (session 2025, S4)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 20 % (session 2025, S4)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 40 % (session 2025, S4)
+- Part des admis dès l'ouverture de la phase principale : 61 % (session 2025, S4)
+- Part de boursiers : 24 % (session 2025, S4) ; 19 % (session 2024, S5) ; 27 % (session 2023, S6)
+- Part de filles : 88 % (session 2025, S4) ; 72 % (session 2024, S5) ; 77 % (session 2023, S6)
+- Part d'admis de la même académie : 84 % (session 2025, S4)
+- Part mention assez bien : 31 % (session 2025, S4)
+- Part mention bien : 16 % (session 2025, S4) ; 13 % (session 2024, S5) ; 12 % (session 2023, S6)
+- Part sans mention : 48 % (session 2025, S4)
+- Part mention très bien : 5 % (session 2025, S4) ; 1 % (session 2024, S5) ; 7 % (session 2023, S6)
+- Part mention très bien avec félicitations : 0 % (session 2025, S4)
+- Part de néo-bacheliers : 78 % (session 2025, S4)
+- Places : 111 places (session 2025, page relevée le 2026-09-25, S2) ; 103 places (session 2024, S5) ; 79 places (session 2023, S6)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 52 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 19 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 29 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 62 % (session 2025, S4) ; 68 % (session 2024, S5) ; 57 % (session 2023, S6)
+- Candidats en phase principale : 2196 candidats (session 2024, S5) ; 2409 candidats (session 2023, S6)
+- Poursuites d'études citées par l'Onisep après ce diplôme (diplôme d'État d'infirmier) (au niveau national ; aucune n'est une garantie d'admission, S7) : licence pro mention gestion des structures sanitaires et sociales (6 fiches en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+---
+
+[fiche psup:23088] D.E Infirmier | IFSI CH Chalon Sur Saône | Chalon-sur-Saône (Saône-et-loire) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23088&typeBac=0&originePc=0
+Nom sur Parcoursup : IFSI CH Chalon Sur Saône - rentrée en septembre (71) ; D.E Infirmier
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : 2231 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant choisi d'intégrer la formation : 79 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 2878 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 1340 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Frais de scolarité selon l'Onisep, période non précisée par ce chiffre : 0 euros (2026, S3)
+- Texte publié par la source : 0 euros en 2026 (2026, S3)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales)
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 45 % (session 2025, S4)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 16 % (session 2025, S4)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 39 % (session 2025, S4)
+- Part des admis dès l'ouverture de la phase principale : 52 % (session 2025, S4)
+- Part de boursiers : 19 % (session 2025, S4) ; 12 % (session 2024, S5) ; 22 % (session 2023, S6)
+- Part de filles : 79 % (session 2025, S4) ; 80 % (session 2024, S5) ; 88 % (session 2023, S6)
+- Part d'admis de la même académie : 80 % (session 2025, S4)
+- Part mention assez bien : 27 % (session 2025, S4)
+- Part mention bien : 29 % (session 2025, S4) ; 15 % (session 2024, S5) ; 20 % (session 2023, S6)
+- Part sans mention : 36 % (session 2025, S4)
+- Part mention très bien : 8 % (session 2025, S4) ; 4 % (session 2024, S5) ; 5 % (session 2023, S6)
+- Part mention très bien avec félicitations : 0 % (session 2025, S4)
+- Part de néo-bacheliers : 81 % (session 2025, S4)
+- Places : 73 places (session 2025, page relevée le 2026-09-25, S2) ; 69 places (session 2024, S5) ; 56 places (session 2023, S6)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 39 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 14 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 47 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 47 % (session 2025, S4) ; 54 % (session 2024, S5) ; 46 % (session 2023, S6)
+- Candidats en phase principale : 2637 candidats (session 2024, S5) ; 2814 candidats (session 2023, S6)
+- Poursuites d'études citées par l'Onisep après ce diplôme (diplôme d'État d'infirmier) (au niveau national ; aucune n'est une garantie d'admission, S7) : licence pro mention gestion des structures sanitaires et sociales (6 fiches en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+---
+
+[fiche psup:23091] D.E Infirmier | IFSI CH Montceau les Mines | Montceau-les-Mines (Saône-et-loire) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23091&typeBac=0&originePc=0
+Nom sur Parcoursup : IFSI CH Montceau Les Mines - rentrée en septembre (71) ; D.E Infirmier
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : 1572 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant choisi d'intégrer la formation : 59 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 2028 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 1162 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Frais de scolarité selon l'Onisep, période non précisée par ce chiffre : 0 euros (2026, S3)
+- Texte publié par la source : 0 euros en 2026 (2026, S3)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales)
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 39 % (session 2025, S4)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 19 % (session 2025, S4)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 42 % (session 2025, S4)
+- Part des admis dès l'ouverture de la phase principale : 28 % (session 2025, S4)
+- Part de boursiers : 27 % (session 2025, S4) ; 25 % (session 2024, S5) ; 47 % (session 2023, S6)
+- Part de filles : 91 % (session 2025, S4) ; 88 % (session 2024, S5) ; 77 % (session 2023, S6)
+- Part d'admis de la même académie : 64 % (session 2025, S4)
+- Part mention assez bien : 36 % (session 2025, S4)
+- Part mention bien : 23 % (session 2025, S4) ; 18 % (session 2024, S5) ; 10 % (session 2023, S6)
+- Part sans mention : 39 % (session 2025, S4)
+- Part mention très bien : 2 % (session 2025, S4) ; 2 % (session 2024, S5) ; 3 % (session 2023, S6)
+- Part mention très bien avec félicitations : 0 % (session 2025, S4)
+- Part de néo-bacheliers : 81 % (session 2025, S4)
+- Places : 52 places (session 2025, page relevée le 2026-09-25, S2) ; 54 places (session 2024, S5) ; 48 places (session 2023, S6)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 34 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 34 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 32 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 57 % (session 2025, S4) ; 55 % (session 2024, S5) ; 51 % (session 2023, S6)
+- Candidats en phase principale : 1916 candidats (session 2024, S5) ; 2178 candidats (session 2023, S6)
+- Poursuites d'études citées par l'Onisep après ce diplôme (diplôme d'État d'infirmier) (au niveau national ; aucune n'est une garantie d'admission, S7) : licence pro mention gestion des structures sanitaires et sociales (6 fiches en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+---
+
+[fiche psup:23093] D.E Infirmier | IFSI CH Sens | Sens (Yonne) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23093&typeBac=0&originePc=0
+Nom sur Parcoursup : IFSI CH Sens - rentrée en septembre (89) ; D.E Infirmier
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : 1544 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant choisi d'intégrer la formation : 56 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 2046 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 1128 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Frais de scolarité selon l'Onisep, période non précisée par ce chiffre : 0 euros (2026, S3)
+- Texte publié par la source : 0 euros en 2026 (2026, S3)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales)
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 39 % (session 2025, S4)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 19 % (session 2025, S4)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 41 % (session 2025, S4)
+- Part des admis dès l'ouverture de la phase principale : 36 % (session 2025, S4)
+- Part de boursiers : 20 % (session 2025, S4) ; 26 % (session 2024, S5) ; 28 % (session 2023, S6)
+- Part de filles : 85 % (session 2025, S4) ; 89 % (session 2024, S5) ; 87 % (session 2023, S6)
+- Part d'admis de la même académie : 76 % (session 2025, S4)
+- Part mention assez bien : 37 % (session 2025, S4)
+- Part mention bien : 24 % (session 2025, S4) ; 24 % (session 2024, S5) ; 14 % (session 2023, S6)
+- Part sans mention : 34 % (session 2025, S4)
+- Part mention très bien : 2 % (session 2025, S4) ; 5 % (session 2024, S5) ; 11 % (session 2023, S6)
+- Part mention très bien avec félicitations : 2 % (session 2025, S4)
+- Part de néo-bacheliers : 77 % (session 2025, S4)
+- Places : 52 places (session 2025, page relevée le 2026-09-25, S2) ; 47 places (session 2024, S5) ; 46 places (session 2023, S6)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 32 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 32 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 36 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 55 % (session 2025, S4) ; 58 % (session 2024, S5) ; 56 % (session 2023, S6)
+- Candidats en phase principale : 1882 candidats (session 2024, S5) ; 2100 candidats (session 2023, S6)
+- Poursuites d'études citées par l'Onisep après ce diplôme (diplôme d'État d'infirmier) (au niveau national ; aucune n'est une garantie d'admission, S7) : licence pro mention gestion des structures sanitaires et sociales (6 fiches en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+## lire_fiche detail=true ['psup:23090']
+[fiche psup:23090] D.E Infirmier | IFSI CH Paray Le Monial | Paray-le-Monial (Saône-et-loire) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23090&typeBac=0&originePc=0
+Nom sur Parcoursup : IFSI CH Paray Le Monial - rentrée en septembre (71) ; D.E Infirmier
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1). Définition : Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, rattachée à cette formation par son établissement ou par sa commune dans les données Parcoursup de l'apprentissage ; leur absence ne prouve pas qu'aucune alternance n'existe. Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 1570 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 41 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 1993 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 999 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- Frais de scolarité selon l'Onisep, période non précisée par ce chiffre : 0 euros (2026, S3). Définition : Frais de scolarité en un seul montant, tel que l'Onisep le publie : ce chiffre seul ne dit pas la période qu'il couvre (une année, le cycle ou un mois), à lire avec le texte de la source (relecture de la prod, M5, 17/11 : sur 590 fiches sans montant par an, la source ne dit pas la période, et dit « par mois » ou « la première année » sur 3 d'entre elles)
+- Texte publié par la source : 0 euros en 2026 (2026, S3). Définition : Texte publié par la source (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), donné pour chaque diplôme dont il est tiré. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 43 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 17 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 40 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 41 % (session 2025, S4). Définition : parmi les admis, la part de ceux qui ont reçu leur proposition dès l'ouverture de la phase principale (les autres l'ont reçue plus tard), et non la part de ceux qui l'ont acceptée ce jour-là
+- Part de boursiers : 26 % (session 2025, S4) ; 22 % (session 2024, S5) ; 29 % (session 2023, S6). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 89 % (session 2025, S4) ; 90 % (session 2024, S5) ; 89 % (session 2023, S6). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 31 % (session 2025, S4). Définition : Part des admis néo-bacheliers issus de la même académie (en Île-de-France, Paris, Créteil et Versailles comptent comme une seule académie). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 49 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 26 % (session 2025, S4) ; 28 % (session 2024, S5) ; 21 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 20 % (session 2025, S4). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 6 % (session 2025, S4) ; 16 % (session 2024, S5) ; 4 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 80 % (session 2025, S4). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 41 places (session 2025, page relevée le 2026-09-25, S2) ; 39 places (session 2024, S5) ; 39 places (session 2023, S6). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 37 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 39 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 24 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 50 % (session 2025, S4) ; 50 % (session 2024, S5) ; 45 % (session 2023, S6). Définition : pour une formation Parcoursup, la part des candidats classés jusqu'au rang du dernier appelé, donc en position de recevoir une proposition, et non la part de ceux qui en ont reçu une. Pour un master, le rang du dernier appelé rapporté au nombre de candidatures. Ne dit pas : La chance d'un candidat en particulier, ni les places divisées par les vœux
+- Candidats en phase principale : 1849 candidats (session 2024, S5) ; 2129 candidats (session 2023, S6). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+- Poursuites d'études citées par l'Onisep après ce diplôme (diplôme d'État d'infirmier) (au niveau national ; aucune n'est une garantie d'admission, S7) : licence pro mention gestion des structures sanitaires et sociales (6 fiches en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales

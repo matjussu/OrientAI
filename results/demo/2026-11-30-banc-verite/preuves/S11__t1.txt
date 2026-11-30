@@ -1,0 +1,88 @@
+# Preuves de S11__t1 (base 9956b97769a3) ; outils appelés au tour : ['chercher_connaissance', 'mettre_a_jour_profil', 'suites'] ; fiches : []
+
+## suites {"mention": "PASS"} (arguments lus dans l'étape « je cherche les suites officielles de la licence PASS »)
+Suite d'études : PASS.
+Un PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des études de santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie), avec un nombre de places limité.
+0. Pour qui [[s-5a012e95]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail santé » (3 blocs, deux candidatures en fin de L1 et de L2, vœu Parcoursup « réforme de la première année ») ; annoncée, aucun texte publié au Journal officiel au 10/10/2026 (recherche Légifrance du 10/10/2026) : l'offre et les règles de 2027 ne sont pas connues.
+1. PASS [[s-d0fff424]] : une année spécialement proposée par une université qui a une faculté de santé ; au moins 30 crédits santé et au moins 10 crédits d'une autre discipline (la mineure) [[s-3e3687f6]] ; elle ne se redouble pas [[s-0d1189ab]].
+2. Les filières où l'on peut candidater dépendent de chaque formation : lire_fiche ou suites avec l'identifiant de la fiche.
+3. Règles d'accès (en vigueur pour PASS et LAS) : deux candidatures en tout, la seconde avec 60 crédits de plus [[s-9fa0d07e]] ; l'inscription en PASS compte comme une des deux, même sans candidature [[s-b1a57a4f]] ; au moins 10 crédits santé validés [[s-091d14fd]] ; une même filière dans une seule université par an [[s-f067ecd4]] ; une troisième seulement par dérogation exceptionnelle [[s-0a750ad8]].
+5. Observé, PASS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 47,5 % (en un an 33,8 %, la deuxième année 13,8 %) ; par filière : médecine 29,4 %, maïeutique 2,4 %, odontologie 3,6 %, pharmacie 7,9 %, kinésithérapie 4,2 %.
+   « En deux ans » ne veut pas dire après un redoublement (le PASS ne se redouble pas) : c'est une seconde candidature, le plus souvent en LAS 2 (SIES : « Pour 100 bacheliers 2022 inscrits en PASS ou en L.AS, 29 ont été admis en un an. Parmi les 71 qui n’ont pas été admis, 18 poursuivent en 1ère ou en 2ème année de L.AS et peuvent se présenter de nouveau aux examens d’accès en 2ème année de MMOPK ; ils sont ainsi 8 à être admis en MMOPK l’année suivante. »).
+6. Si on n'est pas admis : après un PASS validé, l'université propose une poursuite en LAS dans la mention suivie (celle de la mineure), sous réserve de places [[s-fae2b476]] ; une 1re année non validée ne se redouble pas en PASS (réorientation, sans candidature à l'issue) [[s-0d1189ab]] ; une 1re année validée permet aussi d'être admis, dans des conditions fixées par arrêté, dans d'autres formations paramédicales ; ce dispositif exclut la kinésithérapie, qui a sa propre voie d'accès par le PASS ou la LAS [[s-86a53b3b]]. Observé (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-000858cb]] : « 22 % des étudiants de L.AS non admis à poursuivre des études de santé sont en 3ème année d’études deux ans après leur première inscription contre 12 % en PASS. »
+7. Après l'admission, chaque filière prépare un diplôme d'État qui ouvre une profession réglementée (code de la santé publique) : médecine -> le diplôme français d'Etat de docteur en médecine [[s-77f3cfe2]] ; pharmacie -> le diplôme français d'Etat de docteur en pharmacie [[s-564e1a63]] ; odontologie -> le diplôme français d'Etat de docteur en chirurgie dentaire [[s-337ce722]] ; maïeutique -> le diplôme français d'Etat de docteur en maïeutique [[s-f8a8b2eb]] ; kinésithérapie -> le diplôme d'Etat de masseur-kinésithérapeute [[s-ef1a044d]]. C'est le diplôme de la filière qui ouvre la profession, pas le PASS ni la LAS.
+Libellé à reprendre : « [formation] permet de candidater en [filière] ». Jamais « mène à », « débouche sur » ou « permet d'intégrer » une filière ou un métier ; un taux national n'est pas une chance personnelle ; aucune université ne publie de taux de réussite dans ma base.
+Sources : Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10) ; Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de la santé publique, articles L4131-1, L4141-3, L4151-5, L4221-2, L4321-2 et L4321-3 », https://codes.droit.org/payloads/Code%20de%20la%20sant%C3%A9%20publique.xml (relevé le 2026-10-10) ; Légifrance : « Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (consolidé) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386 (relevé le 2026-10-10) ; MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10) ; Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)
+
+## sections de procédure citées : sp-reforme-sante-a18890 (6 section(s) dans sections.jsonl)
+[sp-reforme-sante-a18890-01] Réforme des études de santé : ce qui changera à partir de la rentrée 2027
+Suite à la concertation nationale lancée le 20 octobre 2025, le Gouvernement annonce une réforme majeure de la première année d’accès aux études de santé. Celle-ci sera applicable à la rentrée 2027. Ce nouveau dispositif remplace le système PASS/LAS par un modèle harmonisé au niveau national. Cette réforme a pour but de simplifier les parcours et de garantir plus d’équité entre les étudiants. Service Public vous informe.
+[sp-reforme-sante-a18890-02] Réforme des études de santé : ce qui changera à partir de la rentrée 2027
+Le système actuel PASS (Parcours d’accès spécifique santé) et LAS (Licence d’accès santé) sera remplacé par un cursus unique des études de santé dès la rentrée 2027. L’ensemble des filières santé - médecine, maïeutique, odontologie, pharmacie, kinésithérapie (MMOPK) - est concerné par la réforme. Cette dernière est mise en place pour permettre un accès aux études de santé plus clair et une harmonisation des programmes tout en maintenant une rigueur scientifique chez les étudiants.
+[sp-reforme-sante-a18890-03] Ce que prévoit la réforme des études de santé
+Concrètement, la réforme prévoit la fin du PASS et du LAS, difficile à comprendre pour les étudiants et leur famille par son manque de lisibilité.
+
+Cette réforme instaurera une voie unique d’accès aux études de santé. Tous les étudiants suivront une même première année (programme plus lisible et mieux équilibré), harmonisée au niveau national.
+
+Cette première année sera divisée en 3 blocs d’enseignement :
+
+bloc santé (24-30 ECTS*) : connaissances scientifiques fondamentales communes aux 5 filières MMOPK. Programme allégé, recentré sur l’essentiel ;
+bloc disciplinaire (24-30 ECTS*) : enseignements d’une mention de licence contributive (biologie, droit, sciences humaines, soins infirmiers, etc.) ;
+bloc transversal (6-12 ECTS*) : compétences psycho-sociales, communication, éthique, sciences humaines et sociales.
+[sp-reforme-sante-a18890-04] De nouvelles modalités de sélection
+Pour accéder aux filières MMOPK, la nouvelle réforme met en place les modalités suivantes :
+
+la possibilité de candidater 2 fois : en fin de première année et en fin de deuxième année de licence ;
+il faudra valider obligatoirement les blocs « santé » et « disciplinaire » (≥ 10/20 chacun) ;
+le classement sera fondé sur l’ensemble du parcours académique (performances obtenues tout au long du cursus) et pas sur un seul examen ou un concours final ;
+les épreuves orales seront encouragées selon les organisations de chaque université ;
+le redoublement sera autorisé une fois ;
+les programmes adaptés pour rationnaliser l’apprentissage.
+[sp-reforme-sante-a18890-05] À savoir
+Pour les étudiants qui commencent leurs études de santé en septembre 2026, une transition sera opérée à la rentrée suivante vers le nouveau programme.
+[sp-reforme-sante-a18890-06] Les nouvelles voies d’accès aux études de santé
+Outre l'accès via Parcoursup, il y aura désormais de nouvelles modalités d'accès aux études de santé, notamment par des passerelles :
+
+passerelle élargie pour les titulaires d’une licence complète afin de favoriser les vocations tardives ;
+renforcement des passerelles paramédicales : pour les professionnels ayant validé 3 ans de cursus.
+
+Une expérimentation pour l’accès aux études de pharmacie est mise en place. Des places réservées dans un cadre optionnel, limité et expérimental pour les étudiants souhaitant s’orienter exclusivement vers cette filière.
+
+## sections de procédure citées : psup-examen-candidatures (4 section(s) dans sections.jsonl)
+[psup-examen-candidatures-01] Qui analyse les candidatures ?
+C’est faux : Non, la plateforme Parcoursup ne fait pas l’analyse des candidatures : ce n’est donc jamais un algorithme de parcoursup qui décide de votre affectation.
+
+Chaque formation met en place une commission d’examen des vœux, composée principalement d’enseignants. Cette commission analyse l’ensemble des candidatures en fonction des critères qu’elle a définis et de leur niveau d’importance. Vous pourrez consulter ces critères sur sa fiche de présentation sur Parcoursup.
+[psup-examen-candidatures-02] Les éléments transmis aux formations supérieures
+Parcoursup, c’est simple : vous n’avez qu’un dossier à constituer et l’essentiel des informations est récupéré automatiquement auprès de votre lycée.
+
+Parcoursup se charge de faire le lien avec les formations auxquelles vous candidatez. À ce titre, la plateforme transmet aux formations les éléments nécessaires à l'examen de vos candidatures.
+
+Chaque formation disposera des éléments suivants pour analyser votre dossier :
+
+Les bulletins scolaires et les notes du baccalauréat
+Année de Première :
+Les bulletins scolaires
+Les notes obtenues pour le baccalauréat, notamment les épreuves anticipées de français et celles obtenues au titre du contrôle continu (pour les lycéens généraux et technologiques)
+Année de Terminale
+Les bulletins scolaires des 1er et 2ème trimestres (ou 1er semestre)
+L’attestation nationale de certification des compétences numériques (Pix), si vous l’avez passée en classe de terminale.
+La rubrique « Activités et centres d’intérêt », une rubrique facultative pour mettre en valeur vos compétences, vos expériences et engagements.
+La fiche Avenir renseignée par le lycée pour chaque vœu formulé
+Les pièces complémentaires demandées par certaines formations
+La lettre de motivation, quand elle est demandée par la formation.
+[psup-examen-candidatures-03] Comment se déroule l’analyse des candidatures ?
+Pour les formations universitaires, dites non sélectives (licences non sélectives, LPE et PASS) : les candidats peuvent accéder aux formations de leur choix à l’université, dans la limite des places disponibles. Toutes les candidatures sont prises en compte. Si le nombre de candidatures confirmées est supérieur au nombre de places disponibles, les candidatures sont analysées par la commission d’examen des vœux (les enseignants de la formation) à partir des critères préalablement définis et affichés aux candidats. Cette analyse donne lieu à un classement que le chef d’établissement valide et qui est transmis à Parcoursup. Après que les priorités légales aient été prises en compte (taux de lycéens boursiers, taux de priorité aux candidats du secteur), les places sont ensuite proposées, au moment de la phase d'admission, via Parcoursup en suivant l’ordre d’appel des candidats.
+[psup-examen-candidatures-04] Comment se déroule l’analyse des candidatures ?
+Pour les autres formations, dites sélectives : la commission d’examen des vœux ou jury examine et classe les candidatures à partir des critères préalablement définis et affichés aux candidats. Certaines formations organisent, en plus de l'examen du dossier ou en remplacement, des épreuves écrites et/ou orales de sélection, dont les modalités ont été indiqués aux candidats via la fiche formation. Des candidatures peuvent être refusées et ne sont pas classées, l’information étant portée à la connaissance des candidats concernés via Parcoursup lors de l’ouverture de la phase d’admission. Les candidatures classées sont validées par le chef d’établissement et transmises à Parcoursup. Après que les priorités légales aient été prises en compte (taux de lycéens boursiers, priorités prévues en BTS et BUT, respectivement pour les bacheliers professionnels et technologiques), les places sont ensuite proposées, au moment de la phase d‘admission,  via Parcoursup en suivant l’ordre d’appel des candidats.
+
+## sections de procédure citées : sante:dp_rentree_2026 (0 section(s) dans sections.jsonl)
+
+
+## sections de procédure citées : sante:sies (0 section(s) dans sections.jsonl)
+
+
+## sections de procédure citées : sante:code_education (0 section(s) dans sections.jsonl)
+
+
+## sections de procédure citées : onisep_ideo_fiches_metiers (0 section(s) dans sections.jsonl)
