@@ -75,6 +75,8 @@ Simulées sur l'ordre complet de chaque appel, avant la coupure (`mesures/regles
 | R1c candidats décroissants | 15 | 2 | 102 | 1 | 2 | Strate hors liste |
 | R2 mots de l'élève, puis places | 15 | 2 | 24 | 10 | 1 | Q01 3 → 12, Strate hors liste |
 
+**Correction du 30/11 (train 2026-12-01, `docs/couverture/train-2026-12-01/RAPPORT.md`, section 2) : remesuré sur le code livré, R1 rend 17 cas sur 18, pas 18.** Le code garde le bloc littéral avant le bloc enrichi (section 7), la simulation triait l'ensemble d'un bloc. Q18 « bachelor » : l'ESSEC est au rang 222 sur 251 (limite 30), pas 9 ; aucune de ses 9 fiches n'a « bachelor » dans l'intitulé, toutes viennent du bloc enrichi. Item ouvert : B746.
+
 B732 sur **toutes** les paires (`mesures/paires.py`, sortie `4_paires_b732.txt`). Paire : même intitulé, même
 établissement, types licence et las ; 406 paires sur la base servie (388 LAS, 397 licences ; Jarvis comptait 387 le
 28/11, définition à rapprocher). Liste « licences » de la commune de la licence, limite 20 :
@@ -106,7 +108,7 @@ lot B589 (`docs/couverture/fiches_recherche/MESURES.md`, sections 7 et 8). Je ne
 session 2025), puis par id ; les formations sans chiffre de places à la fin, et l'en-tête le dit.** Un mécanisme, sans
 cas par intitulé, sans prompt. Le `tri` explicite et `pres_de` (distance) gardent la main, comme aujourd'hui.
 
-Pourquoi : 18 cas sur 18 contre 10 ; B732 réglé dans son cas et à 4 près sur 406 paires ; la règle tient en une
+Pourquoi : 18 cas sur 18 contre 10 en simulation (17 sur 18 sur le code livré, correction du 30/11 plus haut) ; B732 réglé dans son cas et à 4 près sur 406 paires ; la règle tient en une
 phrase pour l'élève (« les plus grandes d'abord ») et le modèle peut la dire, ce qu'aucun ordre d'ids ne permet.
 
 Ce qu'il faut écrire avec, au temps 2 :
@@ -203,7 +205,7 @@ deux ordres. Le type « autre » n'a donné aucun cas : sur 578 tirages, aucune 
 
 **Lecture** : c'est le biais nommé en section 3, maintenant mesuré. Quand la fiche attendue est petite, R1 fait moins
 bien que l'ordre des ids, qui n'avait aucun rapport avec la pertinence mais la montrait parfois. Sur le jeu du temps 1
-(grandes fiches attendues), R1 passe de 10 à 18 cas sur 18. Sur celui-ci (petites fiches), il passe de 5 à 3 cas sur
+(grandes fiches attendues), R1 passe de 10 à 18 cas sur 18 en simulation, 17 sur le code (section 3, correction du 30/11). Sur celui-ci (petites fiches), il passe de 5 à 3 cas sur
 11. L'en-tête le compense en partie, sans que ce soit mesuré ici : il dit au modèle que la liste est incomplète et
 qu'il faut affiner avec l'élève, et un filtre de ville ou de spécialité ramène une petite fiche dans une liste courte.
 Le banc éclaireur dira ce que le modèle en fait.
