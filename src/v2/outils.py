@@ -206,7 +206,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # B725 (30/11) : les prix des lignes des blocs d'école ne sont pas déclarés au vérificateur.
              "prix_blocs_non_declares",
              # B704 (30/11) : la borne de coût tait les formations publiques sans coût renseigné.
-             "publiques_muettes", "ecoles_comptees_deux_fois")
+             "publiques_muettes", "ecoles_comptees_deux_fois",
+             # B724 (30/11) : le prix de la 1re année sans la suite que la fiche publie.
+             "prix_1re_annee_seule")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:

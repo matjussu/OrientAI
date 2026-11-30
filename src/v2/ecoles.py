@@ -145,6 +145,9 @@ def prix_court(v: dict, gratuit_apprenti: bool = False) -> str:
     return _prix_court(v)
 
 
+SUITE_PRIX = re.compile(r"^[^;]*;\s*(.+?)\s*(?:\(selon [^)]*\))?\s*$")   # B724 : ce qui suit le premier « ; »
+
+
 def _prix_court(v: dict) -> str:
     """Prix d'une ligne de liste, l'unité d'abord (relecture d'affichage du 18/11, E-09 : « entre 28 750 et 40 800 euros
     pour le cursus » à côté d'« environ 20 000 euros par an » inversait l'ordre des prix ; une fourchette n'a pas de
@@ -152,7 +155,14 @@ def _prix_court(v: dict) -> str:
     num, txt = v.get("ecole_prix", (None, None))
     avant = _sab() == "prix_unite_apres"
     if num is not None and txt and "1re année" in txt:
-        return f"prix : {_euros(num)} euros la 1re année" if avant else f"prix de la 1re année : {_euros(num)} euros"
+        if avant:
+            return f"prix : {_euros(num)} euros la 1re année"
+        # B724 (formule validée par Jarvis, 30/11) : la suite que la fiche publie après le premier « ; », jusqu'à la
+        # parenthèse de source, recopiée mot pour mot. Mesure du 30/11 (base 9956b97769a3) : 3 fiches « 1re année », les
+        # 3 publient une suite (gratuité en apprentissage, tarif selon le MSc). Sans suite, rien de plus. Levier
+        # `prix_1re_annee_seule` : la ligne d'avant.
+        suite = SUITE_PRIX.match(txt) if _sab() != "prix_1re_annee_seule" else None
+        return f"prix de la 1re année : {_euros(num)} euros" + (f" ; {suite.group(1)}" if suite else "")
     if num is not None and txt and "pour 1 an" in txt and _sab() != "prix_un_an_moyenne":
         return f"prix pour 1 an : {_euros(num)} euros"          # A4 (19/11) : publié tel quel, sans « environ »
     if num is not None:
