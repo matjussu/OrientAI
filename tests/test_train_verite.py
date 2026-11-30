@@ -96,3 +96,69 @@ def test_b496_deux_lignes_dites(o, monkeypatch, detail):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "insertion_deux_lignes_muette")
     assert "rien ne dit ce qui les distingue" not in lire(o, "psup:10270", detail=detail)
 
+
+# ── Taux d'accès : la phrase validée par Matteo (Telegram 16149), N = valeur de la session la plus récente ─────────────
+# Choix (a) + (b) arbitré par Jarvis le 30/11 : une définition par espace, jamais « N % » littéral, rien sans taux.
+PSUP = ("Sur tous les candidats qui ont postulé à cette formation, {n} % ont reçu une proposition d'admission, ou en "
+        "auraient reçu une s'ils n'étaient pas déjà partis ailleurs. Certains l'ont acceptée, d'autres l'ont refusée.")
+MASTER = ("Sur toutes les candidatures reçues par cette formation, {n} % ont reçu une proposition d'admission, ou en "
+          "auraient reçu une si le candidat n'était pas déjà parti ailleurs. Certains l'ont acceptée, d'autres l'ont "
+          "refusée.")
+
+
+def ligne_taux(t: str) -> str:
+    (l,) = [x for x in t.split("\n") if x.startswith("- Taux d'accès : ")]
+    return l
+
+
+def test_phrases_du_code_sont_celles_du_test():
+    from src.v2 import outils as O
+    assert O.TAUX_ACCES_PSUP == PSUP.format(n="N") and O.TAUX_ACCES_MASTER == MASTER.format(n="N")
+
+
+@sur_base
+def test_taux_acces_phrase_parcoursup_avec_la_valeur_de_la_ligne(o, monkeypatch):
+    l = ligne_taux(lire(o, "psup:35520"))              # 44 % (2025) ; 53 % (2024) ; 47 % (2023), base 9956b97769a3
+    assert l.startswith("- Taux d'accès : 44 % (session 2025"), l
+    assert "Définition : " + PSUP.format(n=44) + " Ne dit pas : " in l, l
+    assert "dernier appelé" not in l and "N %" not in l and "Pour un master" not in l, l
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "taux_acces_definition_avant")
+    assert "rang du dernier appelé" in ligne_taux(lire(o, "psup:35520"))
+
+
+@sur_base
+def test_taux_acces_phrase_master(o):
+    l = ligne_taux(lire(o, "mm:0900816NWNGL"))         # 56 % (session 2025)
+    assert l.startswith("- Taux d'accès : 56 % (session 2025"), l
+    assert "Définition : " + MASTER.format(n=56) + " Ne dit pas : " in l, l
+    assert "dernier appelé" not in l and "Parcoursup" not in l.split("Définition : ")[1], l
+
+
+@sur_base
+def test_taux_acces_une_definition_par_espace(o):
+    from src.v2.pipeline import EtatConversation
+    t = o.executer("lire_fiche", json.dumps({"ids": ["psup:35520", "psup:30821", "mm:0900816NWNGL"]}),
+                   EtatConversation()).texte
+    assert t.count("Sur tous les candidats qui ont postulé") == 1 and PSUP.format(n=44) in t, t
+    assert t.count("Sur toutes les candidatures reçues") == 1 and MASTER.format(n=56) in t, t
+
+
+@sur_base
+@pytest.mark.parametrize("fid", ["psup:28143", "mm:0900816N1CXR"])
+def test_taux_acces_sans_valeur_pas_de_phrase(o, fid):
+    t = lire(o, fid, detail=True)
+    assert "Sur tous les candidats" not in t and "Sur toutes les candidatures" not in t and "N %" not in t, t
+
+
+def test_taux_acces_definition_de_la_base_porte_les_deux_phrases():
+    """La définition du champ (construction de la base) porte les phrases du code, avec leur « N % » de gabarit ; le
+    libellé officiel reste avant « En clair : » (non rendu à Claire)."""
+    import csv
+    from src.v2 import outils as O
+    from src.eval.format_d import _definition_courte
+    with open(RACINE / "data/reference/champs_etape_c.csv", encoding="utf-8") as fh:
+        (d,) = [r["definition"] for r in csv.DictReader(fh, delimiter=";") if r["champ"] == "taux_acces"]
+    assert d.startswith("Libellé officiel Parcoursup : rapport entre le nombre de candidats"), d
+    clair = _definition_courte({"definition": d})
+    assert O.TAUX_ACCES_PSUP in clair and O.TAUX_ACCES_MASTER in clair and "dernier appelé" not in clair, clair
+

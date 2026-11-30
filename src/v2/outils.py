@@ -195,6 +195,39 @@ def deux_lignes_insertion(rendues: list[tuple[int, dict]], type_formation: str |
     return out
 
 
+# Taux d'accès (ordre 2026-11-30-2035). Les testeurs de Matteo ne comprenaient pas l'explication « en clair » de la base
+# (« la part des candidats classés jusqu'au rang du dernier appelé… », champ `taux_acces`). Phrase Parcoursup validée par
+# Matteo (Telegram 16149), au mot près ; seul N change : la valeur de la session la plus récente de la fiche, écrite comme
+# sur la ligne (arbitrage de Jarvis du 30/11 : jamais « N % » littéral, une définition par espace, rien sans valeur).
+TAUX_ACCES_PSUP = ("Sur tous les candidats qui ont postulé à cette formation, N % ont reçu une proposition d'admission, ou "
+                   "en auraient reçu une s'ils n'étaient pas déjà partis ailleurs. Certains l'ont acceptée, d'autres l'ont "
+                   "refusée.")
+# Master (MonMaster : rang du dernier appelé rapporté aux candidatures) : PROPOSITION de Claudette 1, acceptée par Jarvis
+# comme proposition le 30/11, À VALIDER PAR MATTEO. Texte neuf pour l'élève : à changer ici seul (et dans
+# data/reference/champs_etape_c.csv, que tests/test_train_verite.py compare).
+TAUX_ACCES_MASTER = ("Sur toutes les candidatures reçues par cette formation, N % ont reçu une proposition d'admission, ou "
+                     "en auraient reçu une si le candidat n'était pas déjà parti ailleurs. Certains l'ont acceptée, d'autres "
+                     "l'ont refusée.")
+
+
+def ligne_taux_acces(f, entrees: list[tuple[str, dict]], sources: list[str], definir: bool, espace: str) -> str:
+    """La ligne du taux d'accès, avec la définition de son espace en place de celle de la base. Levier
+    `taux_acces_definition_avant` (la définition « en clair » de la base, commune aux deux espaces)."""
+    from src.eval.format_d import _definition_courte
+    ligne = f._ligne_champ("taux_acces", entrees, sources, avec_definition=definir)
+    if not definir:
+        return ligne
+    ancienne = _definition_courte(f.champs.get("taux_acces", {})).rstrip(".")
+    recente = next((v for _, v in entrees if v["statut"] == "disponible" and v.get("valeur") is not None), None)
+    phrase = {"psup": TAUX_ACCES_PSUP, "mm": TAUX_ACCES_MASTER}.get(espace)
+    if not ancienne or f". Définition : {ancienne}" not in ligne:
+        return ligne
+    if recente is None or phrase is None:
+        return ligne.replace(f". Définition : {ancienne}", "", 1)        # rien à expliquer sans valeur
+    return ligne.replace(f". Définition : {ancienne}",
+                         ". Définition : " + phrase.replace("N %", f._valeur_lisible(recente)).rstrip("."), 1)
+
+
 SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclue",   # licence pro à part (17/11)
              # Relecture d'affichage V3b (18/11), points 2 à 5 et 7.
              "national_taux_seul", "homonyme_avant", "lien_places_sans_reserve", "session_sans_millesime",
@@ -283,7 +316,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # B490/B577 (même ordre) : les parts sans la ligne du petit effectif.
              "parts_sans_effectif",
              # B496/B543 (même ordre) : deux lignes InserJeunes de même libellé, sans la ligne qui le dit.
-             "insertion_deux_lignes_muette")
+             "insertion_deux_lignes_muette",
+             # Taux d'accès (même ordre) : la définition « en clair » de la base, commune à Parcoursup et aux masters.
+             "taux_acces_definition_avant")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:
@@ -2657,6 +2692,12 @@ class Outils:
                     lignes.append(petit)
             definir = champ not in definies and sabotage() != "definitions_supprimees"
             alt = self._ligne_alternance(fiche, entrees, sources, definir) if champ == "alternance" else None
+            if champ == "taux_acces" and sabotage() != "taux_acces_definition_avant":
+                cle_def = f"taux_acces@{fiche['formation']['espace']}"     # une définition par espace (Parcoursup, master)
+                definir = cle_def not in definies and sabotage() != "definitions_supprimees"
+                alt = ligne_taux_acces(f, entrees, sources, definir, fiche["formation"]["espace"])
+                if definir:
+                    definies.add(cle_def)
             lignes.append(alt or f._ligne_champ(champ, entrees, sources, avec_definition=definir))
             lignes += self._textes_site(fiche["formation"]["id"], champ, entrees)
             definies.add(champ)
