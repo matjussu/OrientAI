@@ -21,7 +21,7 @@ Traces : `clairiere/ref/train-verite-2026-12-01/bruts/`. Aucun appel payant, auc
 | C6 | 8b16ec43 | fait |
 | Rendu vérité 2 (Claudette 2) | fusion b0cec8dc | B771, B38, B772, B780 ; **B780 à valider par Matteo** (section 11) |
 | Consigne v12 et B418 (Claudette 2) | fusion 8cc336a3 | **PROPOSITION à valider par Matteo** ; version v2x (section 11) |
-| Suite complète | | sur la tête assemblée 8cc336a3 (section 11) |
+| Suite complète | | **verte** sur la tête assemblée 2acd03af : 352 unités, 6 968 tests verts, 89 sautés, 0 échec (section 11) |
 
 `src_v2_sha` de la tête assemblée 8cc336a3 : a1db3e94d7d1 (`git archive`, calcul de `src/api/v2.py:sha_src_v2` ; le
 même calcul redonne cc1b698171e1 sur 71c8bdff, la prod ; fdb1268abb43 sur le train seul, b3d9b3e3). Prompt v12
@@ -289,3 +289,26 @@ Passe de contrôle sur l'arbre assemblé, avant la suite complète (base neuve) 
 
 Si Matteo change un mot de la consigne : constante dans le script de Claudette 2 (`v12_depuis_v11.py`), script relancé,
 sha reporté dans `prompt.py`, ATTENDU_V2X et `empreintes_attendues.json`, puis tests de consigne et d'empreinte rejoués.
+
+### Suite complète (30/11, 22h18-23h50)
+
+Par le lanceur du dépôt (`docs/catalogue/v3b/construction/suite_locale.sh` : un fichier par processus, garde 10 240 Mo
+et 1 Go, `test_eco_gestion_lot1.py` test par test, `test_v2_lotC.py` en dernier), sous le verrou, base 06178b961537,
+catalogue 2026 de la construction. **352 unités sur 352, 6 968 tests verts, 89 sautés, 0 échec au dernier passage de
+chaque fichier.** `test_v2_lotC.py` : 22 verts en 26 min 25 ; mémoire jamais sous 3 216 Mo, C: jamais sous 17 706 Mo.
+Traces : `clairiere/ref/train-verite-2026-12-01/suite/`.
+
+Trois segments, deux arrêts expliqués :
+1. 127 fichiers verts, puis arrêt sur `tests/test_fumee_v2.py` (4 `httpx.ConnectError`) : je jouais la suite dans
+   `unshare -rn`, où l'interface locale est éteinte, et ce test parle à un serveur local. Le même fichier : 5 sur 5 hors de
+   l'espace coupé, 4 rouges dedans. Montage, pas code ; la suite reprise sans `unshare` (hors ligne par défaut,
+   `test_hors_ligne.py` le garde).
+2. 165 fichiers verts, puis arrêt sur `tests/api/test_forme_route.py` (6 échecs) : les vecteurs SSE figés
+   (`docs/prod/vecteurs_sse_v2.json`) portaient « v2w » ; la consigne sert la v2x. Champ version seul, en texte, comme
+   1ba885c6 pour la v2t (75064612) ; ensuite `test_forme_route.py` et `test_v2_route.py` : 55 sur 55.
+3. Les 60 unités restantes, sur la tête finale 2acd03af : vertes. Seuls `test_v2_route.py` et `test_forme_route.py` lisent
+   les vecteurs changés entre les segments, et ils sont dans ce dernier.
+
+Avant le lanceur, un premier essai en un seul processus avait été coupé par la garde (mémoire 979 Mo à 37 %, le processus
+grossit en accumulant outils et bases), avec 8 échecs non nommés (résumé non écrit). Le passage complet par le lanceur,
+qui joue chaque fichier, en tient lieu ; leur cause n'est pas établie (hypothèse : le catalogue 2026 non posé).

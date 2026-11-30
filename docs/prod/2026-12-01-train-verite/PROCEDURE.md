@@ -37,8 +37,8 @@ Empreintes attendues après la mise en prod :
 1. FAIT le 30/11 (21h01-21h17) : base construite par `construire.sh`, témoin d'instrument vert, écarts table par
    table expliqués (rapport, section 9), promue dans `clairiere/ref/train-verite-2026-12-01/base/` (lecture seule).
 2. FAIT (8b16ec43) : C6, `ATTENDU_V2W`, `docs/prod/empreintes_attendues.json`, `src/api/fiche_ecole_ref.json` et
-   `docs/catalogue/v3b/fiche_ecole_b/vecteurs.json` régénérés. RESTE : statut du CLAUDE.md (à la mise en prod) et une
-   suite complète sous le verrou sur la tête finale (après la décision de Jarvis sur la consigne v12).
+   `docs/catalogue/v3b/fiche_ecole_b/vecteurs.json` régénérés. Suite complète FAITE sur la tête assemblée 2acd03af (rapport,
+   section 11) : 352 unités, 6 968 verts, 0 échec. RESTE : statut du CLAUDE.md, à la mise en prod.
 3. Copie de secours de la base neuve et de son manifeste dans `clairiere/bases/` (comme le 30/11 pour 9956b97769a3).
 4. Export de la fusion prêt (`preparer_export.sh`, comme le 30/11), `sha_src_v2` imprimé égal au C6.
 5. Export de retour arrière : `clairiere/ref/metiers-image-2026-11-30/export_71c8bdff` (code servi depuis 19h24 le
