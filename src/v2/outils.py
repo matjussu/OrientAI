@@ -204,7 +204,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # B733 (29/11) : regroupement et ligne de liste sans les noms Parcoursup (comportement d'avant).
              "homonyme_sans_parcoursup",
              # B725 (30/11) : les prix des lignes des blocs d'école ne sont pas déclarés au vérificateur.
-             "prix_blocs_non_declares")
+             "prix_blocs_non_declares",
+             # B704 (30/11) : la borne de coût tait les formations publiques sans coût renseigné.
+             "publiques_muettes", "ecoles_comptees_deux_fois")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:
@@ -1849,16 +1851,31 @@ class Outils:
                 # publié : la borne se lisait comme le coût de toute licence. Les fiches privées sans coût sont
                 # comptées et dites hors du compte. Levier `borne_privees_muettes`.
                 vus = {x[0] for x in lus}
-                privees = 0
+                # B704 (24/11, BTS SIO : 409 = 130 renseignées + 244 privées + 35 publiques que la phrase taisait) : les
+                # publiques sans coût renseigné sont comptées aussi, hors des écoles déjà dites. Levier `publiques_muettes`.
+                # Le même compte a montré (30/11, dn_made + dna + ecole_art : 57 + 5 + 60 + 306 = 428 pour 423) qu'une
+                # école sans prix annuel, déjà dite, était aussi comptée parmi les privées : elle ne l'est plus. Levier
+                # `ecoles_comptees_deux_fois` : le compte des privées d'avant.
+                ecoles_dites = set(getattr(self, "ecole_val", {})) if hors_ecoles else set()
+                double = sabotage() == "ecoles_comptees_deux_fois"
+                privees = publiques = 0
                 for k in range(0, len(ids), 900):
                     lot = [i for i in ids[k:k + 900] if i not in vus]
                     if lot:
-                        privees += self.base.con.execute(
-                            f"SELECT count(*) FROM formation WHERE statut LIKE 'Priv%' AND id IN ({','.join('?' * len(lot))})",
-                            lot).fetchone()[0]
+                        for i, st in self.base.con.execute(
+                                f"SELECT id, statut FROM formation WHERE id IN ({','.join('?' * len(lot))})", lot):
+                            if i in ecoles_dites and not double:
+                                continue
+                            if (st or "").startswith("Priv"):
+                                privees += 1
+                            elif st == "Public" and i not in ecoles_dites:
+                                publiques += 1
                 if privees:
                     hors += (f" ; {privees} formation{'s' if privees > 1 else ''} privée{'s' if privees > 1 else ''} "
                              f"sans coût publié, hors du compte : ces montants ne sont pas leur coût")
+                if publiques and sabotage() != "publiques_muettes":
+                    hors += (f" ; {publiques} formation{'s' if publiques > 1 else ''} publique{'s' if publiques > 1 else ''}"
+                             f" sans coût renseigné, hors du compte")
             morceaux.append(f"{lib_ens} de {_fr(bas[1])} {symbole} [{bas[0]}]{self._marque_borne(bas[0])} à "
                             f"{_fr(haut[1])} {symbole} [{haut[0]}]{self._marque_borne(haut[0])} ({n} renseignées{hors})")
             cle = champ if session is None else f"{champ}@{session}"
