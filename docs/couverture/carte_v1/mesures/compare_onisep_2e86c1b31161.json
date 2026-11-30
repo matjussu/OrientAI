@@ -1,0 +1,575 @@
+{
+ "onisep": {
+  "chemin": "/home/matteo_linux/projets/clairiere/ref/carte-v0-2026-11-16/bruts/ideo_es_2026-10-20.csv",
+  "sha256": "a0aa9c8070aa",
+  "lignes": 28499
+ },
+ "base_sha_fichier": "2e86c1b31161",
+ "total": {
+  "actions": 28499,
+  "en_base": 18697
+ },
+ "par_famille": {
+  "BTS": {
+   "actions": 7160,
+   "en_base": 6748,
+   "statut:privé": 957,
+   "niveau:bac + 2": 7151,
+   "statut:privé hors contrat": 481,
+   "statut:privé sous contrat": 1410,
+   "statut:public": 4312,
+   "niveau:bac + 3": 9
+  },
+  "master": {
+   "actions": 4168,
+   "en_base": 3242,
+   "statut:public": 4005,
+   "niveau:bac + 5": 4168,
+   "statut:privé": 162,
+   "statut:privé sous contrat": 1
+  },
+  "école spécialisée, titre RNCP": {
+   "actions": 2821,
+   "en_base": 0,
+   "statut:privé": 2464,
+   "niveau:bac + 3": 1314,
+   "niveau:bac + 2": 144,
+   "niveau:bac + 5": 1336,
+   "statut:privé hors contrat": 303,
+   "statut:privé sous contrat": 43,
+   "niveau:bac + 4": 8,
+   "niveau:bac + 1": 19,
+   "statut:public": 11
+  },
+  "CPGE et CUPGE": {
+   "actions": 2724,
+   "en_base": 2636,
+   "statut:public": 2419,
+   "niveau:bac + 2": 1668,
+   "niveau:bac + 1": 975,
+   "niveau:bac + 3": 81,
+   "statut:privé sous contrat": 298,
+   "statut:privé hors contrat": 7
+  },
+  "licence": {
+   "actions": 2108,
+   "en_base": 1660,
+   "statut:public": 1917,
+   "niveau:bac + 3": 2108,
+   "statut:privé": 187,
+   "statut:privé sous contrat": 4
+  },
+  "BUT": {
+   "actions": 1644,
+   "en_base": 1568,
+   "statut:public": 1643,
+   "niveau:bac + 3": 1644,
+   "statut:privé sous contrat": 1
+  },
+  "école spécialisée, certificat d'école (non reconnu)": {
+   "actions": 930,
+   "en_base": 0,
+   "statut:privé": 711,
+   "niveau:bac + 2": 156,
+   "niveau:bac + 3": 468,
+   "niveau:bac + 4": 64,
+   "statut:privé hors contrat": 66,
+   "statut:privé sous contrat": 53,
+   "niveau:bac + 5": 166,
+   "statut:public": 100,
+   "niveau:bac + 1": 64,
+   "niveau:bac + 6": 8,
+   "niveau:bac + 7": 3,
+   "niveau:bac + 8": 1
+  },
+  "santé (PASS, LAS, IFSI, autres)": {
+   "actions": 926,
+   "en_base": 663,
+   "statut:public": 741,
+   "niveau:bac + 9 et plus": 38,
+   "statut:privé sous contrat": 13,
+   "niveau:bac + 3": 518,
+   "statut:privé": 171,
+   "niveau:bac + 1": 70,
+   "niveau:bac + 6": 86,
+   "niveau:bac + 5": 178,
+   "niveau:bac + 4": 36,
+   "statut:privé hors contrat": 1
+  },
+  "école d'ingénieurs": {
+   "actions": 876,
+   "en_base": 608,
+   "statut:privé": 290,
+   "niveau:bac + 2": 292,
+   "statut:public": 567,
+   "niveau:bac + 6": 5,
+   "statut:privé sous contrat": 19,
+   "niveau:bac + 3": 29,
+   "niveau:bac + 5": 550
+  },
+  "licence professionnelle": {
+   "actions": 810,
+   "en_base": 1,
+   "statut:public": 762,
+   "niveau:bac + 3": 810,
+   "statut:privé": 36,
+   "statut:privé sous contrat": 12
+  },
+  "concours et fonction publique": {
+   "actions": 592,
+   "en_base": 0,
+   "statut:public": 588,
+   "niveau:bac + 4": 129,
+   "niveau:bac + 5": 385,
+   "niveau:bac + 3": 12,
+   "niveau:bac + 1": 41,
+   "niveau:bac + 6": 17,
+   "niveau:bac + 2": 4,
+   "statut:privé sous contrat": 2,
+   "niveau:bac + 7": 4,
+   "statut:privé": 2
+  },
+  "art et design": {
+   "actions": 561,
+   "en_base": 389,
+   "statut:public": 448,
+   "niveau:bac + 3": 424,
+   "statut:privé": 63,
+   "niveau:bac + 5": 132,
+   "statut:privé sous contrat": 48,
+   "statut:privé hors contrat": 2,
+   "niveau:bac + 4": 1,
+   "niveau:bac + 2": 4
+  },
+  "classe de mise à niveau": {
+   "actions": 443,
+   "en_base": 78,
+   "statut:privé hors contrat": 19,
+   "niveau:bac + 1": 443,
+   "statut:privé": 162,
+   "statut:public": 203,
+   "statut:privé sous contrat": 59
+  },
+  "label CGE (MS, MSc)": {
+   "actions": 415,
+   "en_base": 0,
+   "statut:privé": 204,
+   "niveau:bac + 6": 315,
+   "niveau:bac + 5": 100,
+   "statut:public": 203,
+   "statut:privé sous contrat": 7,
+   "statut:privé hors contrat": 1
+  },
+  "autre (CS, divers)": {
+   "actions": 399,
+   "en_base": 341,
+   "statut:public": 336,
+   "niveau:bac + 1": 399,
+   "statut:privé sous contrat": 61,
+   "statut:privé": 2
+  },
+  "travail social": {
+   "actions": 378,
+   "en_base": 289,
+   "statut:privé": 291,
+   "niveau:bac + 3": 341,
+   "statut:privé sous contrat": 42,
+   "statut:public": 45,
+   "niveau:bac + 5": 20,
+   "niveau:bac + 4": 17
+  },
+  "école de commerce": {
+   "actions": 284,
+   "en_base": 239,
+   "statut:privé": 273,
+   "niveau:bac + 3": 125,
+   "niveau:bac + 5": 138,
+   "niveau:bac + 4": 21,
+   "statut:public": 6,
+   "statut:privé hors contrat": 4,
+   "statut:privé sous contrat": 1
+  },
+  "autre diplôme d'État": {
+   "actions": 275,
+   "en_base": 30,
+   "statut:public": 128,
+   "niveau:bac + 3": 166,
+   "niveau:bac + 5": 67,
+   "statut:privé": 90,
+   "statut:privé sous contrat": 39,
+   "niveau:bac + 7": 32,
+   "statut:privé hors contrat": 18,
+   "niveau:bac + 6": 5,
+   "niveau:bac + 2": 5
+  },
+  "diplôme d'université (DU)": {
+   "actions": 237,
+   "en_base": 0,
+   "statut:public": 211,
+   "niveau:bac + 1": 83,
+   "niveau:bac + 5": 60,
+   "niveau:bac + 3": 30,
+   "niveau:bac + 4": 28,
+   "statut:privé": 25,
+   "niveau:bac + 2": 27,
+   "niveau:bac + 7": 4,
+   "niveau:bac + 8": 3,
+   "niveau:bac + 6": 2,
+   "statut:privé sous contrat": 1
+  },
+  "FCIL": {
+   "actions": 159,
+   "en_base": 86,
+   "statut:public": 133,
+   "niveau:bac + 1": 141,
+   "statut:privé sous contrat": 24,
+   "niveau:bac + 3": 16,
+   "statut:privé": 2,
+   "niveau:bac + 2": 2
+  },
+  "architecture": {
+   "actions": 111,
+   "en_base": 0,
+   "statut:public": 103,
+   "niveau:bac + 5": 56,
+   "niveau:bac + 3": 22,
+   "niveau:bac + 6": 25,
+   "statut:privé": 6,
+   "niveau:bac + 7": 8,
+   "statut:privé sous contrat": 2
+  },
+  "bachelor (grade de licence ou visa)": {
+   "actions": 108,
+   "en_base": 61,
+   "statut:privé": 50,
+   "niveau:bac + 3": 107,
+   "statut:public": 51,
+   "statut:privé sous contrat": 7,
+   "niveau:bac + 4": 1
+  },
+  "sport (BPJEPS, DEJEPS)": {
+   "actions": 77,
+   "en_base": 37,
+   "statut:public": 45,
+   "niveau:bac + 2": 68,
+   "statut:privé": 24,
+   "niveau:bac + 3": 9,
+   "statut:privé sous contrat": 8
+  },
+  "école spécialisée, diplôme visé": {
+   "actions": 76,
+   "en_base": 0,
+   "statut:privé": 69,
+   "niveau:bac + 5": 39,
+   "niveau:bac + 3": 33,
+   "statut:public": 4,
+   "niveau:bac + 4": 4,
+   "statut:privé hors contrat": 2,
+   "statut:privé sous contrat": 1
+  },
+  "école spécialisée, grade de licence": {
+   "actions": 75,
+   "en_base": 0,
+   "statut:public": 69,
+   "niveau:bac + 3": 73,
+   "niveau:bac + 4": 2,
+   "statut:privé": 5,
+   "statut:privé sous contrat": 1
+  },
+  "DEUST": {
+   "actions": 51,
+   "en_base": 8,
+   "statut:public": 50,
+   "niveau:bac + 2": 51,
+   "statut:privé": 1
+  },
+  "magistère": {
+   "actions": 40,
+   "en_base": 0,
+   "statut:public": 40,
+   "niveau:bac + 5": 40
+  },
+  "école spécialisée, grade de master": {
+   "actions": 32,
+   "en_base": 0,
+   "statut:public": 29,
+   "niveau:bac + 5": 31,
+   "niveau:bac + 7": 1,
+   "statut:privé": 3
+  },
+  "IEP": {
+   "actions": 13,
+   "en_base": 11,
+   "statut:public": 13,
+   "niveau:bac + 5": 13
+  },
+  "titre professionnel": {
+   "actions": 5,
+   "en_base": 2,
+   "statut:privé": 5,
+   "niveau:bac + 3": 5
+  },
+  "école spécialisée, Diplôme d'université (DU)": {
+   "actions": 1,
+   "en_base": 0,
+   "statut:public": 1,
+   "niveau:bac + 5": 1
+  }
+ },
+ "par_reconnaissance": {
+  "diplôme d'université (non national)": {
+   "actions": 229,
+   "en_base": 0
+  },
+  "reconnu (diplôme national, d'État, visé, grade, CTI, RNCP)": {
+   "actions": 25682,
+   "en_base": 18363
+  },
+  "non reconnu (certificat d'école)": {
+   "actions": 2159,
+   "en_base": 334
+  },
+  "label (CGE, DSP), pas un diplôme d'État": {
+   "actions": 429,
+   "en_base": 0
+  }
+ },
+ "exemples_manque": {
+  "diplôme d'université (DU)": [
+   "diplôme universitaire de français langue étrangère et de spécialité (niveau licence) | IUT de Cachan | 0940609B",
+   "diplôme de grand établissement mention management des ressources humaines | Université Paris Sciences et Lettres | 0756036D",
+   "assistant communication digitale | Conservatoire national des arts et métiers - site de Paris | 0753471R",
+   "diplôme de juriste conseil d'entreprise | UFR Droit, sciences économiques et gestion | 0541668V",
+   "préparation aux grandes écoles d'économie et de management | École universitaire de recherche en économie et management - | 0062078B",
+   "diplôme universitaire de français langue étrangère et de spécialité (niveau master) | Centre de français langue étrangère et universitaire en régi | 0631994A"
+  ],
+  "école spécialisée, titre RNCP": [
+   "designer en communication graphique éco-responsable | École de design de Nouvelle-Aquitaine | 0861146D",
+   "auxiliaire spécialisé vétérinaire (IMFA) | Institut Bonaparte | 0062389P",
+   "manager de la stratégie marketing  (IDRAC) | IDRAC Business School | 0597329W",
+   "manager du développement commercial (IPAC) | École Pigier Aix en Provence (Cours Messidoro) | 0134038U",
+   "manager marketing et communicationl (IPAC) | École Pigier Metz | 0571998M",
+   "expert en architecture des systèmes d'information  | Lille Ynov Campus | 0597284X"
+  ],
+  "master": [
+   "master mention enseignement et éducation - professorat des écoles | Institut national supérieur du professorat et de l'éducation | 0011277H",
+   "master mention sciences et techniques des activités physiques et sportives  : activité phy | UFR des sciences et techniques des activités physiques et sp | 0763027C",
+   "master mention métiers de l'enseignement, de l'éducation et de la formation - pratiques et | Institut national supérieur du professorat et de l'éducation | 0512146F",
+   "master mention enseignement et éducation - professorat du second degré | UFR 04 École des arts de la Sorbonne | 0751955T",
+   "master mention enseignement et éducation - professorat du second degré | UFR Langues et cultures étrangères | 0932008C",
+   "master mention théologie protestante | Institut protestant de théologie - Faculté de Montpellier | 0340139S"
+  ],
+  "concours et fonction publique": [
+   "préparation au concours externe de commissaire de police | École de droit | 0632008R",
+   "préparation au concours d'entrée à l'École nationale de la magistrature | École universitaire de recherche en droit et science politiq | 0062240C",
+   "préparation à l'agrégation d'éducation physique et sportive | UFR Sciences et techniques des activités physiques et sporti | 0753386Y",
+   "préparation au concours de conseiller de tribunal administratif et de cour administrative  | Formation continue Panthéon-Sorbonne | 0754654B",
+   "préparation à l'agrégation d'économie et gestion option C marketing | UFR de sciences économiques et de gestion | 0692201T",
+   "préparation à l'agrégation de mathématiques | École normale supérieure Paris-Saclay | 0912423P"
+  ],
+  "licence professionnelle": [
+   "licence pro mention métiers de l'informatique : conception, développement et test de logic | Institut national supérieur du professorat et de l'éducation | 0673068W",
+   "licence pro mention industries agroalimentaires : gestion, production et valorisation | Lycée Biotech | 0593255T",
+   "licence pro mention protection et valorisation du patrimoine historique et culturel | UFR d'histoire et de géographie | 0801507D",
+   "licence pro mention métiers de la médiation scientifique et technique | Faculté des lettres et sciences humaines | 0870070D",
+   "licence pro mention activités juridiques : métiers du droit social | UFR de droit | 0830872X",
+   "licence pro mention productions animales | LEGTA La Germinière | 0720010V"
+  ],
+  "label CGE (MS, MSc)": [
+   "mastère spé. management global des achats et de la Supply Chain | Audencia | 0440112H",
+   "mastère spé. marketing, communication et ingénierie des produits agroalimentaires (UniLaSa | Institut polytechnique UniLaSalle - campus de Rouen | 0763400H",
+   "MSc Luxury and Innovation Management | École de management Léonard de Vinci | 0922369A",
+   "mastère spé. TEC XX : transformation écologique des constructions du XXè siècle | École nationale supérieure d'architecture de Versailles | 0780412Z",
+   "mastère spé. management des marchés de l'énergie | CentraleSupélec - campus de Paris-Saclay | 0912341A",
+   "MSc Cyber-Resilience and Crisis Leadership | École supérieure d'ingénieurs Léonard de Vinci - campus de P | 0922563L"
+  ],
+  "licence": [
+   "licence mention sciences et techniques des activités physiques et sportives entrainement s | UFR Sciences et techniques des activités physiques et sporti | 0831550J",
+   "licence mention professorat des écoles | Institut national supérieur du professorat et de l'éducation | 0221838D",
+   "licence mention sciences et techniques des activités physiques et sportives éducation et m | UFR Sciences et techniques des activités physiques et sporti | 0381651N",
+   "licence mention administration publique | Institut de préparation à l'administration générale | 0870992F",
+   "licence mention mathématiques et informatique appliquées aux sciences humaines et sociales | UFR des sciences et techniques | 9830707B",
+   "licence mention information-communication | UFR Histoire, arts et archéologie | 0311520J"
+  ],
+  "école spécialisée, grade de licence": [
+   "bachelor de Sciences-Po | Sciences Po, campus de Reims | 0512131P",
+   "cycle pluridisciplinaire d'études supérieures - sciences | Université Paris Sciences et Lettres | 0756036D",
+   "bachelor science des données pour une entreprise responsable (École centrale de Lyon - eml | École centrale de Lyon | 0690187D",
+   "Esdhem licence droit | SKEMA Business School | 0590346F",
+   "cycle pluridisciplinaire d'études supérieures - mobilités douces, développement durable et | Lycée Montesquieu | 0720029R",
+   "cycle pluridisciplinaire d'études supérieures - sciences des données, environnement et ges | Observatoire des sciences de l'Univers en région Centre | 0451688R"
+  ],
+  "autre diplôme d'État": [
+   "ingénierie des systèmes électroniques de la sécurité aérienne | École nationale de l'aviation civile - campus de Toulouse | 0311256X",
+   "diplôme de comptabilité et de gestion | Institut des hautes études comptables et financières | 0352354U",
+   "diplôme de comptabilité et de gestion | Lycée Jules Uhry | 0600021X",
+   "diplôme de comptabilité et de gestion | École supérieure de comptabilité et de gestion - ESCG Nice | 0062187V",
+   "diplôme supérieur de comptabilité et de gestion | École supérieure de gestion et finance - Pôle ESG | 0923088G",
+   "diplôme d'État de paysagiste | École nationale supérieure de paysage site de Versailles | 0782019W"
+  ],
+  "classe de mise à niveau": [
+   "année préparatoire design et/ou métiers d'art | Bellecour école | 0693401X",
+   "année préparatoire privée aux concours des écoles supérieures d'art et design | Atelier de Sèvres | 0754562B",
+   "année préparatoire à un certificat d'école d'art | Brassart Tours | 0370760A",
+   "classe de mise à niveau pour entrer en BTS management hôtellerie restauration | Lycée général et technologique Saint-Pierre | 0622110G",
+   "préparation aux études scientifiques | École universitaire de physique et d'ingénierie | 0632045F",
+   "classe préparatoire aux études supérieures - Classe d'approfondissement en arts plastiques | Lycée polyvalent Georges Clemenceau | 6200043C"
+  ],
+  "école spécialisée, certificat d'école (non reconnu)": [
+   "informatique (My Digital School) | My Digital School Lyon | 0694424J",
+   "bachelor communication visuelle | École Intuit-lab | 0133880X",
+   "bachelor tourisme | Cours Diderot | 0342092P",
+   "arts graphiques illustration | Brassart Paris | 0756441U",
+   "bachelor design de mode (Condé) | Condé Toulouse | 0312690F",
+   "bachelor marketing et communication | Cours Diderot | 0312863U"
+  ],
+  "santé (PASS, LAS, IFSI, autres)": [
+   "diplôme d'État d'infirmier | UFR des sciences et techniques | 9830707B",
+   "parcours d'accès spécifique santé | Centre de gestion universitaire de la Citadelle | 0595873N",
+   "diplôme d'État de docteur en pharmacie | UFR des sciences de la santé et du sport - Faculté de pharma | 0597242B",
+   "diplôme d'État de docteur en médecine | UFR de médecine et de maïeutique | 0511380Y",
+   "diplôme d'État de docteur en pharmacie | Faculté de pharmacie de Paris | 0752017K",
+   "diplôme d'État de pédicure-podologue | UFR Médecine - Pôle paramédical | 0756084F"
+  ],
+  "art et design": [
+   "diplôme d'État de professeur de musique | Pôle supérieur musique et danse Nouvelle-Aquitaine - site de | 0333012V",
+   "diplôme de pédagogie et formation à l'enseignement de la musique du CNSMD de Paris | Conservatoire national supérieur de musique et de danse de P | 0753495S",
+   "DN MADE mention objet | Centre des métiers d'art | ",
+   "diplôme de l'École nationale supérieure des métiers de l'image et du son (FEMIS) spécialit | La Fémis - École nationale supérieure des métiers de l'image | 0753457A",
+   "diplôme arts et techniques du théâtre parcours conception costume | École nationale supérieure des arts et techniques du théâtre | 0693735K",
+   "diplôme de 2nd cycle supérieur de notation du mouvement du CNSMD de Paris | Conservatoire national supérieur de musique et de danse de P | 0753495S"
+  ],
+  "BTS": [
+   "BTS métiers de l'audiovisuel option techniques d'ingénierie et exploitation des équipement | Lycée privé Saint-Genès La Salle | 0331493U",
+   "BTS négociation et digitalisation de la relation client | Campus Sainte Marguerite | 0371860W",
+   "BTS comptabilité et gestion | AFTEC | 0352719R",
+   "BTS diététique et nutrition | Lycée polyvalent Louise Michel | 0940112L",
+   "BTS métiers de l'audiovisuel option métiers de l'image | CIFACOM | 0756043L",
+   "BTS communication | ADONIS IESCA Rose Carmin Toulouse | 0312717K"
+  ],
+  "école de commerce": [
+   "diplôme d'études spécialisées en management international (SKEMA) | SKEMA Business School | 0922672E",
+   "diplôme supérieur en management  | PPA Business School | 0755237K",
+   "diplôme d'études supérieures spécialisées en développement des entreprises et transformati | Sports Management School | 0756500H",
+   "diplôme du programme grande école d'HEC Paris | École des Hautes Études Commerciales de Paris | 0783054W",
+   "diplôme en management international (ISG) | Institut Supérieur de Gestion | 0312932U",
+   "bachelor en sciences et ingénierie et management - Technologie et management (EMLV - ESILV | École supérieure d'ingénieurs Léonard de Vinci - campus de P | 0922563L"
+  ],
+  "DEUST": [
+   "DEUST animation et gestion des activités physiques, sportives ou culturelles | UFR des sciences et techniques des activités physiques et sp | 0801916Y",
+   "DEUST activités physiques et sportives et inadaptations sociales | Faculté des sciences du sport | 0672070L",
+   "DEUST préparateur technicien en pharmacie | Faculté de pharmacie de Paris | 0752017K",
+   "DEUST pratique et gestion des activités physiques et sportives et de loisirs : publics sen | UFR des sciences exactes et expérimentales | 0660524L",
+   "DEUST webmaster et métiers de l'internet | Faculté des sciences et techniques | 0870064X",
+   "DEUST animation et gestion des activités physiques, sportives ou culturelles | UFR Sciences et techniques des activités physiques et sporti | 0210082A"
+  ],
+  "école d'ingénieurs": [
+   "diplôme d'ingénieur spécialisé en modélisation complexe des infrastructures de la construc | Campus Supérieur de Marseille - ISBA TP | 0130238N",
+   "cycle préparatoire intégré de l'ISA BTP spécialité informatique | Institut supérieur aquitain du bâtiment et des travaux publi | 0642090Z",
+   "cycle préparatoire intégré de l'École spéciale de mécanique et d'électricité - cycle anglo | ESME - campus de Paris | 0755714D",
+   "cycle préparatoire intégré de l'École nationale supérieure d'ingénieurs de Reims | École nationale supérieure d'ingénieurs de Reims | 0511933Z",
+   "cycle préparatoire intégré de l'École spéciale de mécanique et d'électricité | ESME - campus de Paris | 0755714D",
+   "cycle préparatoire intégré à l'ISEN Méditerranée - prépa ingénieur biologie et e-santé | Institut supérieur de l'électronique et du numérique Yncréa  | 0134415D"
+  ],
+  "école spécialisée, grade de master": [
+   "International Master Electrical Engineering Systems (pour étudiants internationaux) | ENS d'électrotechnique, électronique, informatique, hydrauli | 0310120M",
+   "International Master Degree in Plant Health in Sustainable Cropping Systems (Erasmus Mundu | Institut Agro Rennes-Angers - campus de Rennes | 0352692L",
+   "Master of Science in Nuclear Energy Production (pour étudiants internationaux) | École nationale supérieure Mines-Télécom Atlantique Bretagne | 0442852L",
+   "Master of Science in Advance Nuclear Waste Management (pour étudiants internationaux) | École nationale supérieure Mines-Télécom Atlantique Bretagne | 0442852L",
+   "International Master Fluids Engineering for Industrial Processes | École nationale supérieure des ingénieurs en arts chimiques  | 0312589W",
+   "Master in BioMedical Engineering | Institut supérieur d'ingénieurs de Franche-Comté | 0251900E"
+  ],
+  "travail social": [
+   "diplôme d'État de conseiller en économie sociale familiale | Campus Sup'Arcades | 0211091X",
+   "diplôme d'État de conseiller en économie sociale familiale | Lycée Aliénor d'Aquitaine | 0860038Z",
+   "diplôme d'État d'ingénierie sociale | IAE Caen, école universitaire de management - pôle social -  | 0140107R",
+   "diplôme d'État de conseiller en économie sociale familiale | Lycée Bernart de Ventadour | 0190038N",
+   "diplôme d'État de conseiller en économie sociale familiale | Lycée Gustave Flaubert | 0760096S",
+   "diplôme d'État d'éducateur spécialisé | Institut de formation, recherche, animation, sanitaire et so | 0312895D"
+  ],
+  "école spécialisée, diplôme visé": [
+   "diplôme supérieur en immobilier | École supérieure des professions immobilières - campus de Ly | 0694533C",
+   "expert en conception, réalisation et animation 3D | Brassart Toulouse | 0312830H",
+   "designer graphique (École supérieure de design de Troyes) | École Supérieure de Design - Y SCHOOLS TROYES | 0100744E",
+   "diplôme arts culinaires et entrepreneuriat | École Ferrandi Paris - campus de Bordeaux | 0333364C",
+   "diplôme en management international de la pâtisserie | Institut Lyfe (ex Institut Paul Bocuse) | 0693453D",
+   "dessinateur praticien | École Émile Cohl | 0693178E"
+  ],
+  "bachelor (grade de licence ou visa)": [
+   "bachelor agro génie agronomique et transitions | LEGTA Croix-Rivail | 9720616M",
+   "bachelor agro génie agronomique et transitions | VetAgro Sup - campus agronomique de Clermont | 0631786Z",
+   "bachelor agro génie agronomique et transitions | MFR d'Anneyron | 0261097B",
+   "bachelor agro génie agronomique et transitions | VetAgro Sup - campus agronomique de Clermont | 0631786Z",
+   "bachelor agro systèmes robotiques et numériques pour l'agriculture | Lycée agricole Armand Fallières | 0470662P",
+   "bachelor agro entreprendre, accompagner et manager en agriculture | Lycée agricole public de Sées | 0610790C"
+  ],
+  "BUT": [
+   "BUT mesures physiques parcours matériaux et contrôles physico-chimiques | IUT 1 (site Grenoble - Martyrs) | ",
+   "BUT chimie parcours synthèse | IUT Lyon 1 (site de Villeurbanne Doua) | 0694121E",
+   "BUT techniques de commercialisation parcours marketing digital, e-business et entrepreneur | IUT Toulouse Auch Castres - site de Castres | 0811330F",
+   "BUT génie chimique, génie des procédés parcours conception des procédés et innovation tech | IUT Lyon 1 (site de Villeurbanne Doua) | 0694121E",
+   "BUT génie chimique, génie des procédés parcours contrôle, pilotage et optimisation des pro | IUT Lyon 1 (site de Villeurbanne Doua) | 0694121E",
+   "BUT techniques de commercialisation parcours business développement et management de la re | IUT Toulouse Auch Castres - site de Castres | 0811330F"
+  ],
+  "sport (BPJEPS, DEJEPS)": [
+   "DEJEPS spécialité animation socio-éducative ou culturelle mention coordination de projets | Institut breton du sport et de l'animation | 0561986E",
+   "diplôme d'État de ski - moniteur national de ski nordique et ses activités dérivées | Centre national de ski nordique et de moyenne montagne | 0391045Z",
+   "DEJEPS spécialité perfectionnement sportif mention activités du cyclisme option C : vélo t | Centre régional de formation de canoë-kayak | 0050678K",
+   "DEJEPS spécialité perfectionnement sportif mention natation et disciplines associées optio | École régionale de formation aux activités de la natation | 0142421F",
+   "DEJEPS spécialité animation socio-éducative ou culturelle mention coordination de projets | Les Francas d'Occitanie | 0342239Z",
+   "DESJEPS spécialité animation socio-éducative, culturelle et/ou sportive mention direction  | Trajectoire formation | 0251990C"
+  ],
+  "architecture": [
+   "diplôme d'État d'architecte | École nationale supérieure d'architecture de Montpellier | 0340132J",
+   "diplôme d'études en architecture | École nationale supérieure d'architecture de la ville & des  | 0772551E",
+   "habilitation à l'exercice de la maîtrise d'oeuvre en son nom propre | École nationale supérieure d'architecture et de paysage de B | 0330199M",
+   "diplôme d'études en architecture | École nationale supérieure d'architecture de Nancy | 0540135D",
+   "diplôme d'État d'architecte | École nationale supérieure d'architecture Paris La Villette | 0751875F",
+   "habilitation à l'exercice de la maîtrise d'oeuvre en son nom propre | École nationale supérieure d'architecture de la ville & des  | 0772551E"
+  ],
+  "CPGE et CUPGE": [
+   "classe préparatoire économique et commerciale générale (2e année) | Lycée Dick Ukeiwé | 9830557N",
+   "classe préparatoire ATS génie civil | Lycée du bâtiment et des travaux publics | 0750697A",
+   "classe préparatoire ENS Paris-Saclay 2e année section C arts et design (concours design) | Lycée polyvalent Ernest Hemingway | 0300027S",
+   "classe préparatoire ATS ingénierie industrielle | Lycée Henri Bergson (enseignement supérieur) | 0750711R",
+   "classe préparatoire économique et commerciale générale (2e année) | IPESUP | 0753144K",
+   "classe préparatoire économique et commerciale générale (1re année) | Lycée Antoine de Saint-Exupéry | 0171418Z"
+  ],
+  "magistère": [
+   "magistère physique fondamentale | Faculté de physique et ingénierie | 0673024Y",
+   "magistère économie | UFR 02 École d'économie de la Sorbonne | 0751967F",
+   "magistère juriste d'affaires | Département de droit et de sciences politiques - Centre Vaug | 0751968G",
+   "magistère droit des techniques de l'information et de la communication | Faculté de droit et sciences sociales | 0860994N",
+   "magistère banque-finance | Département d'économie, gestion (centre Charcot) | 0751976R",
+   "magistère ingénieur économiste | Faculté d'économie et de gestion - Campus Marseille, site Co | 0133661J"
+  ],
+  "IEP": [
+   "diplôme de l'Institut d'études politiques de Rennes | Campus de Caen de l'Institut d'études politiques de Rennes | 0142383P",
+   "diplôme de l'Institut d'études politiques de l'université Paris XII | Institut d'études politiques de Fontainebleau | 0772910V"
+  ],
+  "titre professionnel": [
+   "TP responsable d'établissement marchand | Institut européen de formation en ingénierie informatique (S | 0942169X",
+   "TP concepteur développeur d'applications | Fonderie de l'image | 0933051L",
+   "TP responsable d'établissement marchand | Institut de langues et de commerce international | 0755329K"
+  ],
+  "école spécialisée, Diplôme d'université (DU)": [
+   "DHET nouvelles technologies de l'énergie | École nationale supérieure des ingénieurs en arts chimiques  | 0312589W"
+  ],
+  "FCIL": [
+   "FCIL robotique industrielle | Lycée polyvalent d'Estournelles de Constant | 0720021G",
+   "FCIL prototypiste mécanicien en maroquinerie | Cité scolaire de Mazamet - Lycée polyvalent Marie-Antoinette | 0811324Z",
+   "FCIL préparation aux concours de la sécurité civile et publique | Lycée polyvalent Édouard Branly | 0850028U",
+   "FCIL peinture sur verre | Lycée polyvalent Lucas de Nehou | 0750463W",
+   "FCIL chargé de projet en production industrielle connectée, collaborative et responsable | Lycée polyvalent Vauvenargues | 0130003H",
+   "FCIL technicien de maintenance en parc éolien | Lycée polyvalent François Bazin | 0080008R"
+  ],
+  "autre (CS, divers)": [
+   "CS assistance, conseil, vente à distance | Lycée professionnel privé Saint-Pierre Chanel | 9830401U",
+   "CS maquettes et prototypes | Lycée professionnel Pierre Latécoère | 0132276D",
+   "CS maquettes et prototypes | Lycée général et technologique privé La Salle Godefroy de Bo | 0631068U",
+   "CS encadrement secteur sportif option multi-activités physiques ou sportives pour tous | Lycée professionnel Rosa Parks | 0220186H",
+   "CS encadrement secteur sportif option multi-activités physiques ou sportives pour tous | Lycée professionnel Stéphane Hessel | 0310091F",
+   "CS vendeur-conseil en produits techniques pour l'habitat | Lycée polyvalent Carnot | 0620056Z"
+  ]
+ }
+}

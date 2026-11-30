@@ -1,0 +1,105 @@
+{
+ "base_sha_fichier": "9956b97769a3",
+ "onisep_sha": "a0aa9c8070aa",
+ "publics": {
+  "lyceen": {
+   "fiches_parcoursup": 25329,
+   "avec_taux_acces": 20074,
+   "avec_places": 22712,
+   "avec_cout": 21942,
+   "session_servie": "2026"
+  },
+  "licence": {
+   "entrees_L1_en_base": 3172,
+   "entrees_L2_L3_en_base": 0,
+   "licences_pro_onisep": 810,
+   "licences_pro_en_base": 653,
+   "insertion_ou_poursuite_L1": 2633,
+   "poursuite_nommee": 2335,
+   "metier_par_diplome_national": 2315
+  },
+  "master": {
+   "entrees_M1_monmaster": 8167,
+   "entrees_M2_SISE_en_base": 181,
+   "entrees_M2_en_base": 212,
+   "insertion": 6957,
+   "salaire": 6506,
+   "metier_par_diplome_national": 5966,
+   "admis_par_origine (part venant de licence, BUT...)": 7686
+  },
+  "prepa_grandes_ecoles": {
+   "fiches_cpge_cupge": 1009,
+   "filieres_avec_integrations_par_ecole (SCEI)": [
+    "BCPST",
+    "MP",
+    "MPI",
+    "PC",
+    "PSI",
+    "PT",
+    "TB",
+    "TPC",
+    "TSI"
+   ],
+   "lignes_ecole_par_filiere": {
+    "MP": 427,
+    "MPI": 264,
+    "PSI": 419,
+    "PC": 425,
+    "PT": 284,
+    "TSI": 224,
+    "TPC": 46,
+    "BCPST": 95,
+    "TB": 37
+   },
+   "fiches_entree_apres_prepa_ou_bac2_en_base": {
+    "École de commerce, admission après le bac": 6,
+    "École de commerce, admission après un bac+1": 1,
+    "École de commerce, admission après un bac+3": 75,
+    "École de commerce, admission après un bac+4": 2,
+    "École de commerce, admission après une prépa ou un bac+2": 39
+   },
+   "actions_onisep_diplome_ingenieur": 536,
+   "actions_onisep_ecole_commerce_visee_bac4_5": 161
+  },
+  "admissions_paralleles": {
+   "champs_de_la_base_qui_en_parlent": [
+    "capacites_mmopk_kinesitherapie_passerelles",
+    "capacites_mmopk_maieutique_passerelles",
+    "capacites_mmopk_medecine_passerelles",
+    "capacites_mmopk_odontologie_passerelles",
+    "capacites_mmopk_pharmacie_passerelles"
+   ],
+   "note": "capacites_mmopk_*_passerelles (santé) seulement ; rien pour les écoles de commerce ou d'ingénieurs"
+  },
+  "ecoles_reconnues": {
+   "bachelor (grade de licence ou visa) : actions": 108,
+   "bachelor (grade de licence ou visa) : en base": 65,
+   "bachelor (grade de licence ou visa) : privé": 57,
+   "école d'ingénieurs : actions": 876,
+   "école d'ingénieurs : en base": 633,
+   "école d'ingénieurs : privé": 309,
+   "école de commerce : actions": 284,
+   "école de commerce : en base": 276,
+   "école de commerce : privé": 278,
+   "école spécialisée, diplôme visé : actions": 76,
+   "école spécialisée, diplôme visé : en base": 38,
+   "école spécialisée, diplôme visé : privé": 72,
+   "école spécialisée, grade de licence : actions": 75,
+   "école spécialisée, grade de licence : en base": 5,
+   "école spécialisée, grade de licence : privé": 6,
+   "école spécialisée, grade de master : actions": 32,
+   "école spécialisée, grade de master : en base": 4,
+   "école spécialisée, grade de master : privé": 3,
+   "école spécialisée, titre RNCP : actions": 2821,
+   "école spécialisée, titre RNCP : en base": 0,
+   "école spécialisée, titre RNCP : privé": 2810
+  },
+  "alternance": {
+   "fiches_apprentissage_parcoursup": 11235,
+   "masters_ouverts_en_apprentissage": 1158,
+   "liens_formation_vers_version_apprentissage": 9923,
+   "fiches_apprentissage_avec_insertion": 1467,
+   "reference_onisep_apprentissage": "absente du fichier lu (temps plein seulement)"
+  }
+ }
+}
