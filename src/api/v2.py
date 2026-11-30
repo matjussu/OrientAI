@@ -307,10 +307,11 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # empreinte canonique fa27712ecab1 (avant 6c6761484548, 32ea3ed05ef4 : deux colonnes du nom Parcoursup dans formation,
 # rien d'autre). À merger avec l'envoi de la base sur le volume et la variable ORIENTIA_BASE_C_PATH, jamais avant.
 # Train 2026-12-01 (B733, B722, B725, B704, B724, B763 ; ordres 2026-11-30-0815 et 0820, docs/couverture/train-2026-12-01/
-# RAPPORT.md) : C6 de l'ensemble, src_v2_sha 5dbdc299bdc3 relevé sur git archive de a039f6c2 (témoin : la même mesure sur
-# main a8f8cbfe rend ce6cfdaf490a, l'empreinte servie) ; base 9956b97769a3 de B733, prompt et corpus inchangés. Les
-# relevés de B722 (248e8941337d) et de B733 seul (673597207c53) sont caducs.
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "5dbdc299bdc3", "prompt_fichier_sha": "b76f2e49189e",
+# RAPPORT.md) : C6 de l'ensemble, src_v2_sha 5948278ef695 relevé sur git archive de 97192b25 (témoin : la même mesure sur
+# main a8f8cbfe rend ce6cfdaf490a, l'empreinte servie) ; base 9956b97769a3 de B733, prompt et corpus inchangés. Avant
+# lui 5dbdc299bdc3 (a039f6c2), changé par une docstring seule (AST sans docstrings identique) ; les relevés de B722
+# (248e8941337d) et de B733 seul (673597207c53) sont caducs.
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "5948278ef695", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "1c66a8112920", "base_sha256": "9956b97769a318af47e045b14d452d46e0bc3fe120d5d4d14897f144337bcaa0"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
