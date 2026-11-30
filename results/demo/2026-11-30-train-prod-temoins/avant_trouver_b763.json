@@ -1,0 +1,153 @@
+{
+ "outil": "trouver_formation",
+ "arguments": {
+  "texte": "emlyon Global BBA"
+ },
+ "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:50576] Formation des écoles de commerce et de management Bac + 4 - Global BBA | AUDENCIA - SAINT-OUEN | Saint-Ouen-sur-Seine (score 0.67)\n- [mm:1105262VPK1Z] GEOGRAPHIE, AMENAGEMENT, ENVIRONNEMENT ET DEVELOPPEMENT - Territoires et dynamiques du Sud global | Université Paris Cité | Paris (score 0.33)\n- [mm:1502087D83F5] SOCIOLOGIE - M1 Gouvernances des innovations sociales et environnementales du local au global (PR1128) | Université Paris-Saclay | EVRY (score 0.33)\n- [mm:1502675TQ8M1] GESTION DE PRODUCTION, LOGISTIQUE, ACHATS - M1 Gestion de production logistique et achats - parcours management global des achats et chaîne logistique (PR1136) | Université Paris-Saclay | EVRY (score 0.33)\n- [mm:1502909XCRUG] SCIENCES DE LA TERRE ET DES PLANETES, ENVIRONNEMENT - Earth and Water Under Global Change - Earth (AWARE -Earth) (Parcours IDIL) | Université de Montpellier | Montpellier (score 0.33)\n- [mm:1503180SLG4D] SCIENCES DE L'EAU - Earth and Water Global Change - Water (AWARE- Water) (Parcours IDIL) | Université de Montpellier | Montpellier (score 0.33)\n- [mm:1603310D7H8U] DROIT EUROPEEN - DROIT GLOBAL DU CHANGEMENT CLIMATIQUE | Université Jean Moulin - Lyon 3 | Lyon (score 0.33)\n- [mm:1604346Z2LTF] HISTOIRE DE L'ART - Global History of Contemporary Art (GHCA) | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.33)\n- [mm:1800165E48L5] GESTION DE PRODUCTION, LOGISTIQUE, ACHATS - Management global des achats internationaux (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université de Lorraine | Metz (score 0.33)\n- [mm:1800165EKSQM] GESTION DE PRODUCTION, LOGISTIQUE, ACHATS - Management global des achats internationaux (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université de Lorraine | Metz (score 0.33)\n44 candidats ont le même score que le 10e, dont 35 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé).",
+ "valeurs": [],
+ "ids": [
+  "psup:50576",
+  "mm:1105262VPK1Z",
+  "mm:1502087D83F5",
+  "mm:1502675TQ8M1",
+  "mm:1502909XCRUG",
+  "mm:1503180SLG4D",
+  "mm:1603310D7H8U",
+  "mm:1604346Z2LTF",
+  "mm:1800165E48L5",
+  "mm:1800165EKSQM"
+ ],
+ "meta": {
+  "requete_normalisee": "emlyon global bba",
+  "nb_candidats": 45,
+  "tronque": true,
+  "montres": 10,
+  "groupe_meilleur_score": 1,
+  "ex_aequo_caches": 35,
+  "candidats": [
+   {
+    "id": "psup:50576",
+    "intitule": "Formation des écoles de commerce et de management Bac + 4 - Global BBA",
+    "etablissement": "AUDENCIA - SAINT-OUEN",
+    "commune": "Saint-Ouen-sur-Seine",
+    "type": "autre",
+    "score": 0.67,
+    "distance_km": null,
+    "termes_trouves": [
+     "global",
+     "bba"
+    ]
+   },
+   {
+    "id": "mm:1105262VPK1Z",
+    "intitule": "GEOGRAPHIE, AMENAGEMENT, ENVIRONNEMENT ET DEVELOPPEMENT - Territoires et dynamiques du Sud global",
+    "etablissement": "Université Paris Cité",
+    "commune": "Paris",
+    "type": "master",
+    "score": 0.33,
+    "distance_km": null,
+    "termes_trouves": [
+     "global"
+    ]
+   },
+   {
+    "id": "mm:1502087D83F5",
+    "intitule": "SOCIOLOGIE - M1 Gouvernances des innovations sociales et environnementales du local au global (PR1128)",
+    "etablissement": "Université Paris-Saclay",
+    "commune": "EVRY",
+    "type": "master",
+    "score": 0.33,
+    "distance_km": null,
+    "termes_trouves": [
+     "global"
+    ]
+   },
+   {
+    "id": "mm:1502675TQ8M1",
+    "intitule": "GESTION DE PRODUCTION, LOGISTIQUE, ACHATS - M1 Gestion de production logistique et achats - parcours management global des achats et chaîne logistique (PR1136)",
+    "etablissement": "Université Paris-Saclay",
+    "commune": "EVRY",
+    "type": "master",
+    "score": 0.33,
+    "distance_km": null,
+    "termes_trouves": [
+     "global"
+    ]
+   },
+   {
+    "id": "mm:1502909XCRUG",
+    "intitule": "SCIENCES DE LA TERRE ET DES PLANETES, ENVIRONNEMENT - Earth and Water Under Global Change - Earth (AWARE -Earth) (Parcours IDIL)",
+    "etablissement": "Université de Montpellier",
+    "commune": "Montpellier",
+    "type": "master",
+    "score": 0.33,
+    "distance_km": null,
+    "termes_trouves": [
+     "global"
+    ]
+   },
+   {
+    "id": "mm:1503180SLG4D",
+    "intitule": "SCIENCES DE L'EAU - Earth and Water Global Change - Water (AWARE- Water) (Parcours IDIL)",
+    "etablissement": "Université de Montpellier",
+    "commune": "Montpellier",
+    "type": "master",
+    "score": 0.33,
+    "distance_km": null,
+    "termes_trouves": [
+     "global"
+    ]
+   },
+   {
+    "id": "mm:1603310D7H8U",
+    "intitule": "DROIT EUROPEEN - DROIT GLOBAL DU CHANGEMENT CLIMATIQUE",
+    "etablissement": "Université Jean Moulin - Lyon 3",
+    "commune": "Lyon",
+    "type": "master",
+    "score": 0.33,
+    "distance_km": null,
+    "termes_trouves": [
+     "global"
+    ]
+   },
+   {
+    "id": "mm:1604346Z2LTF",
+    "intitule": "HISTOIRE DE L'ART - Global History of Contemporary Art (GHCA)",
+    "etablissement": "Université Paris 1 - Panthéon Sorbonne",
+    "commune": "Paris",
+    "type": "master",
+    "score": 0.33,
+    "distance_km": null,
+    "termes_trouves": [
+     "global"
+    ]
+   },
+   {
+    "id": "mm:1800165E48L5",
+    "intitule": "GESTION DE PRODUCTION, LOGISTIQUE, ACHATS - Management global des achats internationaux",
+    "etablissement": "Université de Lorraine",
+    "commune": "Metz",
+    "type": "master",
+    "score": 0.33,
+    "distance_km": null,
+    "termes_trouves": [
+     "global"
+    ]
+   },
+   {
+    "id": "mm:1800165EKSQM",
+    "intitule": "GESTION DE PRODUCTION, LOGISTIQUE, ACHATS - Management global des achats internationaux",
+    "etablissement": "Université de Lorraine",
+    "commune": "Metz",
+    "type": "master",
+    "score": 0.33,
+    "distance_km": null,
+    "termes_trouves": [
+     "global"
+    ]
+   }
+  ]
+ },
+ "erreur": null,
+ "base_sha_fichier": "6c6761484548"
+}

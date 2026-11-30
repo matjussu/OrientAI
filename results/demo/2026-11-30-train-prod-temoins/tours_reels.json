@@ -1,0 +1,3039 @@
+{
+ "debut": "2026-11-30T12:38:12Z",
+ "plafond_usd": 0.5,
+ "tours": [
+  {
+   "nom": "b722_liste",
+   "question": "Je cherche une licence LLCER anglais à Paris : tu peux me montrer les formations possibles ?",
+   "critere": "psup:9328 dans les sources",
+   "vert": true,
+   "statut": 200,
+   "latence_s": 59.8,
+   "cout_usd": 0.062418,
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "mistral",
+     "secondes": 15.75,
+     "entree": 9294,
+     "cache": 0,
+     "sortie": 523,
+     "raisonnement": 467,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.806,
+     "silence_max_s": 1.668,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 7.2,
+     "entree": 9404,
+     "cache": 9216,
+     "sortie": 80,
+     "raisonnement": 42,
+     "fin": "tool_calls",
+     "premier_octet_s": 6.948,
+     "silence_max_s": 6.948,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 38.31,
+     "entree": 12191,
+     "cache": 9280,
+     "sortie": 3682,
+     "raisonnement": 2952,
+     "fin": "stop",
+     "premier_octet_s": 7.784,
+     "silence_max_s": 7.784,
+     "fenetre_min_car": 6214,
+     "fenetre_reelle_min_car": null
+    }
+   ],
+   "version": "v2w",
+   "sources": [
+    "psup:9328",
+    "psup:9272",
+    "psup:47919",
+    "psup:48019",
+    "psup:48020",
+    "psup:48022",
+    "psup:9231",
+    "psup:9302",
+    "psup:47913",
+    "psup:47914",
+    "psup:47911",
+    "psup:47315",
+    "psup:47912",
+    "psup:47917",
+    "psup:9304",
+    "psup:48017",
+    "psup:48268",
+    "psup:48269",
+    "psup:9453",
+    "psup:9456",
+    "ens:fa5e15b4",
+    "psup:28335"
+   ],
+   "reponse": "Il y a 29 licences LLCER anglais à Paris d'après Parcoursup (session 2025) ; en voici 20, des portails classiques aux doubles licences.\n\nPlaces et taux d'accès (part des candidats qui ont reçu une proposition, session 2025) :\n\n**Portails classiques**\n- Portail LLCER Anglais, Université Paris Cité : 200 places, 47 %\n- Portail LLCER Anglais, Sorbonne université : 145 places, 44 %\n- LLCER Anglais renforcé ou mineures (non débutants), Sorbonne Nouvelle : 130 places, 46 %\n- La même, entièrement en distanciel : 85 places, 45 %\n- Parcours Anglais – Culture économique, Sorbonne Nouvelle : 65 places, 30 %\n\n**Anglais + mineure, à la Sorbonne Nouvelle**\n- Mineure Espagnol : 50 places, 49 %\n- Mineure Études européennes et internationales : 50 places, 22 %\n- Mineure Didactique du français langue étrangère et seconde : 40 places, 52 %\n- Mineure Lettres : 36 places, 64 %\n- Mineure Sciences du langage : 20 places, 49 %\n- Deux de ces mineures existent aussi en distanciel : Didactique du FLES (35 places, 46 %) et Lettres (20 places, 46 %)\n\n**Doubles licences**\n- Histoire / LLCER Anglais, Sorbonne université : 65 places, 31 %\n- Lettres / LLCER Anglais, Sorbonne université : 40 places, 33 %\n- LLCER Anglais / Philosophie, Sorbonne Nouvelle avec Paris 1 : 30 places, 48 %\n- LLCER Anglais / Allemand, Sorbonne université : 20 places, 64 %\n\n**Privé**\n- Institut Catholique de Paris, parcours Anglais – Arts et cultures du monde anglophone : 110 places, 100 %\n- Institut Catholique de Paris, parcours Anglais – Espagnol : 110 places, 100 %\n\nLa Sorbonne Nouvelle propose aussi deux licences Allemand avec mineure Anglais (30 places chacune, 94 % et 97 %). Les 9 formations restantes ne sont pas listées ici ; il y a notamment une LAS (licence avec option accès santé) anglais. En public, compte 178 € de droits d'inscription par an ; le coût de l'ICP n'est pas publié dans mes sources.\n\nTu veux que je compare en détail celles qui t'intéressent ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les formations licences LLCER anglais à Paris",
+     "n": 1,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": null,
+     "erreur": "filtre_invalide",
+     "texte": "recherche refusée, je la reformule"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 2,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les formations licences LLCER anglais à Paris",
+     "n": 3,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 29,
+     "erreur": null,
+     "texte": "29 formations trouvées"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:9328",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - LLCER Anglais",
+       "etablissement": "Université Paris Cité",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025",
+        "tableau_droits_2026_2027"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:9272",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - LLCER :  ANGLAIS",
+       "etablissement": "Sorbonne université",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:47919",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+       "etablissement": "Université Sorbonne Nouvelle Paris 3",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:48019",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures) - Entièrement en distanciel",
+       "etablissement": "Université Sorbonne Nouvelle Paris 3",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:48020",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures) - Entièrement en distanciel",
+       "etablissement": "Université Sorbonne Nouvelle Paris 3",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:48022",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures) - Entièrement en distanciel",
+       "etablissement": "Université Sorbonne Nouvelle Paris 3",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:9231",
+       "nom": "Licence - Langues, littératures et civilisations étrangères et régionales - Parcours Anglais Culture Economique",
+       "etablissement": "Université Sorbonne Nouvelle Paris 3",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:9302",
+       "nom": "Double licence - Histoire / Langues, littératures et civilisations étrangères et régionales - HISTOIRE - LLCER ANGLAIS",
+       "etablissement": "Sorbonne université",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:47913",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+       "etablissement": "Université Sorbonne Nouvelle Paris 3",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:47914",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+       "etablissement": "Université Sorbonne Nouvelle Paris 3",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:47911",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+       "etablissement": "Université Sorbonne Nouvelle Paris 3",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:47315",
+       "nom": "Double licence - Lettres / Langues, littératures et civilisations étrangères et régionales - Lettres - LLCER Anglais",
+       "etablissement": "Sorbonne université",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:47912",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+       "etablissement": "Université Sorbonne Nouvelle Paris 3",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:47917",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+       "etablissement": "Université Sorbonne Nouvelle Paris 3",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:9304",
+       "nom": "Double licence - Langues, littératures et civilisations étrangères et régionales / Langues, littératures et civilisations étrangères et régionales - LLCER ANGLAIS - LLCER ALLEMAND NON DEBUTANT",
+       "etablissement": "Sorbonne université",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:48017",
+       "nom": "Double licence - Langues, littératures et civilisations étrangères et régionales / Philosophie - Double licence 1 LLCER Anglais / Philosophie (avec Université Paris 1 - Panthéon Sorbonne)",
+       "etablissement": "Université Sorbonne Nouvelle Paris 3",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:48268",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence  Allemand - Spécialisation Etudes germaniques/ Enseignement  OU mineure Anglais",
+       "etablissement": "Université Sorbonne Nouvelle Paris 3",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:48269",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence  Allemand - Spécialisation Etudes germaniques/ Enseignement  OU mineure Anglais",
+       "etablissement": "Université Sorbonne Nouvelle Paris 3",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:9453",
+       "nom": "Licence - Langues, littératures et civilisations étrangères et régionales - Parcours Anglais - Arts et cultures du monde anglophone",
+       "etablissement": "Institut Catholique de Paris (ICP)- Campus de Paris",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:9456",
+       "nom": "Licence - Langues, littératures et civilisations étrangères et régionales - Parcours Anglais - Espagnol",
+       "etablissement": "Institut Catholique de Paris (ICP)- Campus de Paris",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "ens:fa5e15b4",
+       "nom": "ens:fa5e15b4",
+       "sources_ids": [
+        "parcoursup_2025",
+        "tableau_droits_2026_2027"
+       ]
+      },
+      {
+       "source": "tableau_droits_2026_2027",
+       "id": "psup:28335",
+       "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - LLCER :  ANGLAIS",
+       "etablissement": "Sorbonne université",
+       "ville": "Paris",
+       "sources_ids": [
+        "tableau_droits_2026_2027"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "tableau",
+       "groupe_par_etablissement": true,
+       "formations": [
+        {
+         "id": "psup:9328",
+         "espace": "psup",
+         "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - LLCER Anglais",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Université Paris Cité",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9328&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 47,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 200,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:9272",
+         "espace": "psup",
+         "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - LLCER :  ANGLAIS",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Sorbonne université",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9272&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 44,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 145,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:47919",
+         "espace": "psup",
+         "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Université Sorbonne Nouvelle Paris 3",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47919&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 46,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 130,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:48022",
+         "espace": "psup",
+         "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures) - Entièrement en distanciel",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Université Sorbonne Nouvelle Paris 3",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=48022&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 45,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 85,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:9231",
+         "espace": "psup",
+         "nom": "Licence - Langues, littératures et civilisations étrangères et régionales - Parcours Anglais Culture Economique",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Université Sorbonne Nouvelle Paris 3",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9231&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 65,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:47913",
+         "espace": "psup",
+         "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Université Sorbonne Nouvelle Paris 3",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47913&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 49,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 50,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:47914",
+         "espace": "psup",
+         "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Université Sorbonne Nouvelle Paris 3",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47914&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 22,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 50,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:47912",
+         "espace": "psup",
+         "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Université Sorbonne Nouvelle Paris 3",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47912&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 52,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 40,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:47917",
+         "espace": "psup",
+         "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Université Sorbonne Nouvelle Paris 3",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47917&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 64,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 36,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:47911",
+         "espace": "psup",
+         "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Université Sorbonne Nouvelle Paris 3",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47911&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 49,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:48019",
+         "espace": "psup",
+         "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures) - Entièrement en distanciel",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Université Sorbonne Nouvelle Paris 3",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=48019&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 46,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 35,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:48020",
+         "espace": "psup",
+         "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures) - Entièrement en distanciel",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Université Sorbonne Nouvelle Paris 3",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=48020&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 46,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:9302",
+         "espace": "psup",
+         "nom": "Double licence - Histoire / Langues, littératures et civilisations étrangères et régionales - HISTOIRE - LLCER ANGLAIS",
+         "specialite": "mentions Histoire et Langues, littératures et civilisations étrangères et régionales (double licence)",
+         "etablissement": "Sorbonne université",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9302&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "sciences_humaines",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sciences_humaines",
+            "libelle": "Sciences humaines"
+           },
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": true
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 31,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 65,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:47315",
+         "espace": "psup",
+         "nom": "Double licence - Lettres / Langues, littératures et civilisations étrangères et régionales - Lettres - LLCER Anglais",
+         "specialite": "mentions Lettres et Langues, littératures et civilisations étrangères et régionales (double licence)",
+         "etablissement": "Sorbonne université",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47315&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": true
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 33,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 40,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:48017",
+         "espace": "psup",
+         "nom": "Double licence - Langues, littératures et civilisations étrangères et régionales / Philosophie - Double licence 1 LLCER Anglais / Philosophie (avec Université Paris 1 - Panthéon Sorbonne)",
+         "specialite": "mentions Langues, littératures et civilisations étrangères et régionales et Philosophie (double licence)",
+         "etablissement": "Université Sorbonne Nouvelle Paris 3",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=48017&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           },
+           {
+            "cle": "sciences_humaines",
+            "libelle": "Sciences humaines"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": true
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 48,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:9304",
+         "espace": "psup",
+         "nom": "Double licence - Langues, littératures et civilisations étrangères et régionales / Langues, littératures et civilisations étrangères et régionales - LLCER ANGLAIS - LLCER ALLEMAND NON DEBUTANT",
+         "specialite": "mentions Langues, littératures et civilisations étrangères et régionales et Langues, littératures et civilisations étrangères et régionales (double licence)",
+         "etablissement": "Sorbonne université",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9304&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 64,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:9453",
+         "espace": "psup",
+         "nom": "Licence - Langues, littératures et civilisations étrangères et régionales - Parcours Anglais - Arts et cultures du monde anglophone",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Institut Catholique de Paris (ICP)- Campus de Paris",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9453&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité selon l'Onisep, période non précisée par ce chiffre",
+           "session": null,
+           "valeur": 10020,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "10020 euros en 2025 (de 3340 euros à 7800 euros par an selon les revenus)",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 110,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:9456",
+         "espace": "psup",
+         "nom": "Licence - Langues, littératures et civilisations étrangères et régionales - Parcours Anglais - Espagnol",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Institut Catholique de Paris (ICP)- Campus de Paris",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9456&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité selon l'Onisep, période non précisée par ce chiffre",
+           "session": null,
+           "valeur": 10020,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "10020 euros en 2025 (de 3340 euros à 7800 euros par an selon les revenus)",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 110,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:48268",
+         "espace": "psup",
+         "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence  Allemand - Spécialisation Etudes germaniques/ Enseignement  OU mineure Anglais",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Université Sorbonne Nouvelle Paris 3",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=48268&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 94,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:48269",
+         "espace": "psup",
+         "nom": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence  Allemand - Spécialisation Etudes germaniques/ Enseignement  OU mineure Anglais",
+         "specialite": "mention Langues, littératures et civilisations étrangères et régionales",
+         "etablissement": "Université Sorbonne Nouvelle Paris 3",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=48269&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "lettres_com",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 97,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Il y a 29 licences LLCER anglais à Paris d'après Parcoursup (session 2025) ; en voici 20, des portails classiques aux doubles licences.\n\nPlaces et taux d'accès (part des candidats qui ont reçu une proposition, session 2025) :\n\n**Portails classiques**\n- Portail LLCER Anglais, Université Paris Cité : 200 places, 47 %\n- Portail LLCER Anglais, Sorbonne université : 145 places, 44 %\n- LLCER Anglais renforcé ou mineures (non débutants), Sorbonne Nouvelle : 130 places, 46 %\n- La même, entièrement en distanciel : 85 places, 45 %\n- Parcours Anglais – Culture économique, Sorbonne Nouvelle : 65 places, 30 %\n\n**Anglais + mineure, à la Sorbonne Nouvelle**\n- Mineure Espagnol : 50 places, 49 %\n- Mineure Études européennes et internationales : 50 places, 22 %\n- Mineure Didactique du français langue étrangère et seconde : 40 places, 52 %\n- Mineure Lettres : 36 places, 64 %\n- Mineure Sciences du langage : 20 places, 49 %\n- Deux de ces mineures existent aussi en distanciel : Didactique du FLES (35 places, 46 %) et Lettres (20 places, 46 %)\n\n**Doubles licences**\n- Histoire / LLCER Anglais, Sorbonne université : 65 places, 31 %\n- Lettres / LLCER Anglais, Sorbonne université : 40 places, 33 %\n- LLCER Anglais / Philosophie, Sorbonne Nouvelle avec Paris 1 : 30 places, 48 %\n- LLCER Anglais / Allemand, Sorbonne université : 20 places, 64 %\n\n**Privé**\n- Institut Catholique de Paris, parcours Anglais – Arts et cultures du monde anglophone : 110 places, 100 %\n- Institut Catholique de Paris, parcours Anglais – Espagnol : 110 places, 100 %\n\nLa Sorbonne Nouvelle propose aussi deux licences Allemand avec mineure Anglais (30 places chacune, 94 % et 97 %). Les 9 formations restantes ne sont pas listées ici ; il y a notamment une LAS (licence avec option accès santé) anglais. En public, compte 178 € de droits d'inscription par an ; le coût de l'ICP n'est pas publié dans mes sources.\n\nTu veux que je compare en détail celles qui t'intéressent ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 63717.9,
+     "conversation_id": "prod-train-1201-b722_liste-9cc775d6",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations licences LLCER anglais à Paris",
+        "trouve": null,
+        "erreur": "filtre_invalide",
+        "texte_fin": "recherche refusée, je la reformule"
+       },
+       {
+        "n": 2,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       },
+       {
+        "n": 3,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations licences LLCER anglais à Paris",
+        "trouve": 29,
+        "erreur": null,
+        "texte_fin": "29 formations trouvées"
+       }
+      ],
+      "chiffres_verifies": 40,
+      "fiches": 22,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:9328",
+        "etablissement": "Université Paris Cité",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - LLCER Anglais",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:9272",
+        "etablissement": "Sorbonne université",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - LLCER :  ANGLAIS",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:47919",
+        "etablissement": "Université Sorbonne Nouvelle Paris 3",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:48022",
+        "etablissement": "Université Sorbonne Nouvelle Paris 3",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures) - Entièrement en distanciel",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:9231",
+        "etablissement": "Université Sorbonne Nouvelle Paris 3",
+        "formation": "Licence - Langues, littératures et civilisations étrangères et régionales - Parcours Anglais Culture Economique",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:47913",
+        "etablissement": "Université Sorbonne Nouvelle Paris 3",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:47914",
+        "etablissement": "Université Sorbonne Nouvelle Paris 3",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:47912",
+        "etablissement": "Université Sorbonne Nouvelle Paris 3",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:47917",
+        "etablissement": "Université Sorbonne Nouvelle Paris 3",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:47911",
+        "etablissement": "Université Sorbonne Nouvelle Paris 3",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures)",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:48019",
+        "etablissement": "Université Sorbonne Nouvelle Paris 3",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures) - Entièrement en distanciel",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:48020",
+        "etablissement": "Université Sorbonne Nouvelle Paris 3",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence LLCER Anglais (renforcé ou mineures) - Entièrement en distanciel",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:9302",
+        "etablissement": "Sorbonne université",
+        "formation": "Double licence - Histoire / Langues, littératures et civilisations étrangères et régionales - HISTOIRE - LLCER ANGLAIS",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:47315",
+        "etablissement": "Sorbonne université",
+        "formation": "Double licence - Lettres / Langues, littératures et civilisations étrangères et régionales - Lettres - LLCER Anglais",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:48017",
+        "etablissement": "Université Sorbonne Nouvelle Paris 3",
+        "formation": "Double licence - Langues, littératures et civilisations étrangères et régionales / Philosophie - Double licence 1 LLCER Anglais / Philosophie (avec Université Paris 1 - Panthéon Sorbonne)",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:9304",
+        "etablissement": "Sorbonne université",
+        "formation": "Double licence - Langues, littératures et civilisations étrangères et régionales / Langues, littératures et civilisations étrangères et régionales - LLCER ANGLAIS - LLCER ALLEMAND NON DEBUTANT",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:9453",
+        "etablissement": "Institut Catholique de Paris (ICP)- Campus de Paris",
+        "formation": "Licence - Langues, littératures et civilisations étrangères et régionales - Parcours Anglais - Arts et cultures du monde anglophone",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:9456",
+        "etablissement": "Institut Catholique de Paris (ICP)- Campus de Paris",
+        "formation": "Licence - Langues, littératures et civilisations étrangères et régionales - Parcours Anglais - Espagnol",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:48268",
+        "etablissement": "Université Sorbonne Nouvelle Paris 3",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence  Allemand - Spécialisation Etudes germaniques/ Enseignement  OU mineure Anglais",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:48269",
+        "etablissement": "Université Sorbonne Nouvelle Paris 3",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - Licence  Allemand - Spécialisation Etudes germaniques/ Enseignement  OU mineure Anglais",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:28335",
+        "etablissement": "Sorbonne université",
+        "formation": "Licence - Portail Langues, littératures et civilisations étrangères et régionales - LLCER :  ANGLAIS",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-cde9556672de4e9480013635",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": true,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.062418,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "mistral",
+       "secondes": 15.75,
+       "entree": 9294,
+       "cache": 0,
+       "sortie": 523,
+       "raisonnement": 467,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.806,
+       "silence_max_s": 1.668,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 7.2,
+       "entree": 9404,
+       "cache": 9216,
+       "sortie": 80,
+       "raisonnement": 42,
+       "fin": "tool_calls",
+       "premier_octet_s": 6.948,
+       "silence_max_s": 6.948,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 38.31,
+       "entree": 12191,
+       "cache": 9280,
+       "sortie": 3682,
+       "raisonnement": 2952,
+       "fin": "stop",
+       "premier_octet_s": 7.784,
+       "silence_max_s": 7.784,
+       "fenetre_min_car": 6214,
+       "fenetre_reelle_min_car": null
+      }
+     ],
+     "profil_champs": [
+      "zone_visee"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "communes": [
+          "Paris"
+         ],
+         "filieres": [
+          "LLCER anglais"
+         ],
+         "types": [
+          "licence"
+         ]
+        },
+        "erreur": "filtre_invalide"
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "zone_visee": [
+          "Paris"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "communes": [
+          "Paris"
+         ],
+         "intitule_contient": "LLCER anglais",
+         "types": [
+          "licence"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "b763_emlyon",
+   "question": "Le Global BBA d'emlyon, c'est combien de places sur Parcoursup et quel taux d'accès ?",
+   "critere": "psup:26203 ou psup:31992 dans les sources",
+   "vert": true,
+   "statut": 200,
+   "latence_s": 11.58,
+   "cout_usd": 0.053366,
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "mistral",
+     "secondes": 0.94,
+     "entree": 9300,
+     "cache": 9152,
+     "sortie": 80,
+     "raisonnement": 60,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.559,
+     "silence_max_s": 0.559,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 1.98,
+     "entree": 10271,
+     "cache": 9216,
+     "sortie": 320,
+     "raisonnement": 267,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.64,
+     "silence_max_s": 0.64,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 8.1,
+     "entree": 14701,
+     "cache": 10176,
+     "sortie": 751,
+     "raisonnement": 366,
+     "fin": "stop",
+     "premier_octet_s": 1.981,
+     "silence_max_s": 1.981,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    }
+   ],
+   "version": "v2w",
+   "sources": [
+    "psup:26203",
+    "psup:31992"
+   ],
+   "reponse": "Le Global BBA d'emlyon sur le campus de Lyon offrait **556 places** sur Parcoursup en 2025, avec un **taux d'accès de 32 %** — c'est-à-dire qu'environ 1 candidat sur 3 a été classé en position de recevoir une proposition.\n\n**Campus de Lyon (présentiel)**\n- Places : 556 en 2025, 505 en 2024, 480 en 2023 (capacité affichée, pas le nombre d'admis réels)\n- Taux d'accès : 32 % en 2025, 40 % en 2024, 49 % en 2023\n- 7 617 candidats avaient postulé en 2025\n\n**Parcours Talents, entièrement à distance**\n- Places : 28 en 2025\n- Taux d'accès : 3 % en 2025 (contre 35 % en 2024), pour 1 540 candidats\n\nÀ savoir : le taux d'accès mesure la part des candidats classés jusqu'au rang du dernier appelé, pas ta chance personnelle d'être pris. Et l'école recrute aussi hors Parcoursup : 1 072 places en tout pour la 1re année en 2026, dont 584 via le concours SESAME et 300 par admission sur titres — pour les épreuves et les dates, vois l'école ou le concours Sésame.\n\nTu veux que je regarde le détail de la formation sur le campus de Lyon (coût, alternance, profils des admis) ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « Global BBA emlyon »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 5 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:26203",
+       "nom": "Formation des écoles de commerce et de management",
+       "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+       "ville": "Lyon",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2024",
+        "parcoursup_2023",
+        "mesr_places_concours_2026"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:31992",
+       "nom": "Formation des écoles de commerce et de management",
+       "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+       "ville": "Lyon",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2024"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:26203",
+         "espace": "psup",
+         "nom": "Formation des écoles de commerce et de management",
+         "specialite": null,
+         "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+         "commune": "Lyon",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26203&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "École de commerce, recrutement post-bac",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 32,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 556,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 7617,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:31992",
+         "espace": "psup",
+         "nom": "Formation des écoles de commerce et de management",
+         "specialite": null,
+         "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+         "commune": "Lyon",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31992&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "École de commerce, recrutement post-bac",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 3,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 28,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 1540,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Le Global BBA d'emlyon sur le campus de Lyon offrait **556 places** sur Parcoursup en 2025, avec un **taux d'accès de 32 %** — c'est-à-dire qu'environ 1 candidat sur 3 a été classé en position de recevoir une proposition.\n\n**Campus de Lyon (présentiel)**\n- Places : 556 en 2025, 505 en 2024, 480 en 2023 (capacité affichée, pas le nombre d'admis réels)\n- Taux d'accès : 32 % en 2025, 40 % en 2024, 49 % en 2023\n- 7 617 candidats avaient postulé en 2025\n\n**Parcours Talents, entièrement à distance**\n- Places : 28 en 2025\n- Taux d'accès : 3 % en 2025 (contre 35 % en 2024), pour 1 540 candidats\n\nÀ savoir : le taux d'accès mesure la part des candidats classés jusqu'au rang du dernier appelé, pas ta chance personnelle d'être pris. Et l'école recrute aussi hors Parcoursup : 1 072 places en tout pour la 1re année en 2026, dont 584 via le concours SESAME et 300 par admission sur titres — pour les épreuves et les dates, vois l'école ou le concours Sésame.\n\nTu veux que je regarde le détail de la formation sur le campus de Lyon (coût, alternance, profils des admis) ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 12236.3,
+     "conversation_id": "prod-train-1201-b763_emlyon-37ab1664",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « Global BBA emlyon »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 5 fiches",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 11,
+      "fiches": 2,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:26203",
+        "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+        "formation": "Formation des écoles de commerce et de management",
+        "commune": "Lyon",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:31992",
+        "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+        "formation": "Formation des écoles de commerce et de management",
+        "commune": "Lyon",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-f965939cbbd24d6b99d5b414",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.053366,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "mistral",
+       "secondes": 0.94,
+       "entree": 9300,
+       "cache": 9152,
+       "sortie": 80,
+       "raisonnement": 60,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.559,
+       "silence_max_s": 0.559,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 1.98,
+       "entree": 10271,
+       "cache": 9216,
+       "sortie": 320,
+       "raisonnement": 267,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.64,
+       "silence_max_s": 0.64,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 8.1,
+       "entree": 14701,
+       "cache": 10176,
+       "sortie": 751,
+       "raisonnement": 366,
+       "fin": "stop",
+       "premier_octet_s": 1.981,
+       "silence_max_s": 1.981,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "Global BBA emlyon"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:26203",
+          "psup:31992",
+          "psup:31997",
+          "psup:39326",
+          "psup:39327"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "b733_homonymes",
+   "question": "Chez emlyon, quelle différence entre le Global BBA sur le campus de Lyon et le Global BBA Parcours Talents à distance ? Donne les places de chacun.",
+   "critere": "26203 ET 31992 dans les sources, sans « rien ici ne les distingue »",
+   "vert": true,
+   "statut": 200,
+   "latence_s": 21.48,
+   "cout_usd": 0.075077,
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "mistral",
+     "secondes": 1.67,
+     "entree": 9310,
+     "cache": 9152,
+     "sortie": 194,
+     "raisonnement": 152,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.534,
+     "silence_max_s": 0.534,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 1.91,
+     "entree": 11096,
+     "cache": 9216,
+     "sortie": 277,
+     "raisonnement": 218,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.629,
+     "silence_max_s": 0.629,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 17.67,
+     "entree": 20434,
+     "cache": 11008,
+     "sortie": 3524,
+     "raisonnement": 2900,
+     "fin": "stop",
+     "premier_octet_s": 0.816,
+     "silence_max_s": 0.816,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    }
+   ],
+   "version": "v2w",
+   "sources": [
+    "psup:26203",
+    "psup:31992"
+   ],
+   "reponse": "La différence essentielle est le format : le Global BBA du campus de Lyon se suit en présentiel sur le campus d'emlyon (Lyon 7e), le Parcours Talents se suit entièrement à distance. L'écart de taille est aussi très grand : 556 places d'un côté, 28 de l'autre (capacité publiée, session 2025).\n\n**Les places**\n- Campus de Lyon : 556 places en 2025 (505 en 2024, 480 en 2023).\n- Parcours Talents à distance : 28 places en 2025 (25 en 2024, 20 en 2023).\n- Pour 2026, le ministère liste 1 072 places toutes voies confondues pour le programme du campus (dont 584 via le concours SESAME et 300 en admission sur titres internationale) ; le Parcours Talents y apparaît avec 28 places en 1re année.\n\n**Ce qui les distingue encore**\n- Même famille de formation (école de commerce et management, bac+4, privée, sélective), mais le diplôme du campus est visé avec le grade de licence ; pour le parcours à distance, la fiche ne publie pas cette information.\n- Profils d'admis différents : 93 % de néo-bacheliers sur le campus, 75 % à distance (session 2025).\n\n**Sélectivité (session 2025)**\n- Campus : 7 617 candidats ont postulé, 3 000 classés, taux d'accès 32 % (40 % en 2024).\n- Distance : 1 540 candidats, 42 classés, taux d'accès 3 % (35 % en 2024, 41 % en 2023). C'est la part des candidats en position de recevoir une proposition, pas une chance d'être admis.\n\n**Coût et insertion**\n- Campus : entre 32 600 et 60 400 € pour le cursus selon le parcours (selon l'Onisep, tarif 2026). Sur 491 diplômés suivis (promotion 2024), 12 mois après : 65 % continuent leurs études en France, 7 % sont en emploi salarié en France ; salaire net mensuel médian 2 360 € (promotion 2022).\n- Distance : le coût et l'insertion ne sont pas publiés dans mes sources ; regarde la fiche officielle Parcoursup ou le site d'emlyon.\n\nemlyon a aussi d'autres fiches au même nom, sans chiffres publiés ; tout ce qui précède vient de celles qui en publient.\n\nTu veux que je compare ces deux parcours avec un autre Global BBA (NEOMA, Audencia) ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « Global BBA emlyon »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je retrouve « Global BBA Parcours Talents emlyon »",
+     "n": 2,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 5 fiches",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:26203",
+       "nom": "Formation des écoles de commerce et de management",
+       "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+       "ville": "Lyon",
+       "sources_ids": [
+        "parcoursup_2025",
+        "mesr_places_concours_2026",
+        "parcoursup_2024",
+        "parcoursup_2023",
+        "insersup_vises_2026_11_18"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:31992",
+       "nom": "Formation des écoles de commerce et de management",
+       "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+       "ville": "Lyon",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2024",
+        "parcoursup_2023"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:26203",
+         "espace": "psup",
+         "nom": "Formation des écoles de commerce et de management",
+         "specialite": null,
+         "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+         "commune": "Lyon",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26203&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "École de commerce, recrutement post-bac",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 32,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 556,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 7617,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:31992",
+         "espace": "psup",
+         "nom": "Formation des écoles de commerce et de management",
+         "specialite": null,
+         "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+         "commune": "Lyon",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31992&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "École de commerce, recrutement post-bac",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 3,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 28,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 1540,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "La différence essentielle est le format : le Global BBA du campus de Lyon se suit en présentiel sur le campus d'emlyon (Lyon 7e), le Parcours Talents se suit entièrement à distance. L'écart de taille est aussi très grand : 556 places d'un côté, 28 de l'autre (capacité publiée, session 2025).\n\n**Les places**\n- Campus de Lyon : 556 places en 2025 (505 en 2024, 480 en 2023).\n- Parcours Talents à distance : 28 places en 2025 (25 en 2024, 20 en 2023).\n- Pour 2026, le ministère liste 1 072 places toutes voies confondues pour le programme du campus (dont 584 via le concours SESAME et 300 en admission sur titres internationale) ; le Parcours Talents y apparaît avec 28 places en 1re année.\n\n**Ce qui les distingue encore**\n- Même famille de formation (école de commerce et management, bac+4, privée, sélective), mais le diplôme du campus est visé avec le grade de licence ; pour le parcours à distance, la fiche ne publie pas cette information.\n- Profils d'admis différents : 93 % de néo-bacheliers sur le campus, 75 % à distance (session 2025).\n\n**Sélectivité (session 2025)**\n- Campus : 7 617 candidats ont postulé, 3 000 classés, taux d'accès 32 % (40 % en 2024).\n- Distance : 1 540 candidats, 42 classés, taux d'accès 3 % (35 % en 2024, 41 % en 2023). C'est la part des candidats en position de recevoir une proposition, pas une chance d'être admis.\n\n**Coût et insertion**\n- Campus : entre 32 600 et 60 400 € pour le cursus selon le parcours (selon l'Onisep, tarif 2026). Sur 491 diplômés suivis (promotion 2024), 12 mois après : 65 % continuent leurs études en France, 7 % sont en emploi salarié en France ; salaire net mensuel médian 2 360 € (promotion 2022).\n- Distance : le coût et l'insertion ne sont pas publiés dans mes sources ; regarde la fiche officielle Parcoursup ou le site d'emlyon.\n\nemlyon a aussi d'autres fiches au même nom, sans chiffres publiés ; tout ce qui précède vient de celles qui en publient.\n\nTu veux que je compare ces deux parcours avec un autre Global BBA (NEOMA, Audencia) ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 22733.7,
+     "conversation_id": "prod-train-1201-b733_homonymes-a86582da",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « Global BBA emlyon »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « Global BBA Parcours Talents emlyon »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis 5 fiches",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 18,
+      "fiches": 2,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:26203",
+        "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+        "formation": "Formation des écoles de commerce et de management",
+        "commune": "Lyon",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:31992",
+        "etablissement": "ECOLE DE MANAGEMENT DE LYON",
+        "formation": "Formation des écoles de commerce et de management",
+        "commune": "Lyon",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-ea21dd890ed54055b7512c97",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.075077,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "mistral",
+       "secondes": 1.67,
+       "entree": 9310,
+       "cache": 9152,
+       "sortie": 194,
+       "raisonnement": 152,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.534,
+       "silence_max_s": 0.534,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 1.91,
+       "entree": 11096,
+       "cache": 9216,
+       "sortie": 277,
+       "raisonnement": 218,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.629,
+       "silence_max_s": 0.629,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 17.67,
+       "entree": 20434,
+       "cache": 11008,
+       "sortie": 3524,
+       "raisonnement": 2900,
+       "fin": "stop",
+       "premier_octet_s": 0.816,
+       "silence_max_s": 0.816,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": false,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": true,
+      "motifs": [
+       "chiffres_non_adosses"
+      ],
+      "retraits": 1,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "Global BBA emlyon"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "Global BBA Parcours Talents emlyon"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "ids": [
+          "psup:26203",
+          "psup:31992",
+          "psup:31997",
+          "psup:39326",
+          "psup:39327"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_apres": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "5948278ef695",
+  "base_sha_fichier": "9956b97769a3",
+  "corpus_sha": "1c66a8112920",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "fa27712ecab1",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 3,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "mistral",
+   "modele": "zai-glm-5-3",
+   "serveur": "https://api.eu.mistral.ai",
+   "secours": {
+    "fournisseur": "scaleway",
+    "modele": "glm-5.3",
+    "serveur": "https://api.scaleway.ai",
+    "silence_s": 15.0
+   },
+   "silence_s": 15.0,
+   "debit": {
+    "jetons_s": 20.0,
+    "fenetre_s": 20.0,
+    "caracteres_min": 1548,
+    "reel": {
+     "jetons_s": 10.0,
+     "fenetre_s": 60.0,
+     "caracteres_min": 2322
+    }
+   },
+   "demande": "mistral",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "total_usd": 0.190861,
+ "fin": "2026-11-30T12:39:51Z"
+}
