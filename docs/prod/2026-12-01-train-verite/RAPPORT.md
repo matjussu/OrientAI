@@ -19,10 +19,13 @@ Traces : `clairiere/ref/train-verite-2026-12-01/bruts/`. Aucun appel payant, auc
 | B647 | 38b8f4fd | fait, mesuré sur la base neuve (5 fiches) |
 | Base neuve | lanceur b3d9b3e3, 5df9cac3 | construite le 30/11 à 21h17 : 06178b961537 / ca11f5e2d50d (section 9) |
 | C6 | 8b16ec43 | fait |
-| Suite complète | | **en attente** : décision de Jarvis sur la consigne v12 (une seule suite, sur la tête finale) |
+| Rendu vérité 2 (Claudette 2) | fusion b0cec8dc | B771, B38, B772, B780 ; **B780 à valider par Matteo** (section 11) |
+| Consigne v12 et B418 (Claudette 2) | fusion 8cc336a3 | **PROPOSITION à valider par Matteo** ; version v2x (section 11) |
+| Suite complète | | sur la tête assemblée 8cc336a3 (section 11) |
 
-`src_v2_sha` de la tête b3d9b3e3 : fdb1268abb43 (`git archive`, calcul de `src/api/v2.py:sha_src_v2` ; le même calcul
-redonne cc1b698171e1 sur 71c8bdff, la prod). Prompt et corpus inchangés.
+`src_v2_sha` de la tête assemblée 8cc336a3 : a1db3e94d7d1 (`git archive`, calcul de `src/api/v2.py:sha_src_v2` ; le
+même calcul redonne cc1b698171e1 sur 71c8bdff, la prod ; fdb1268abb43 sur le train seul, b3d9b3e3). Prompt v12
+b426e2d6aa04, corpus inchangé, base 06178b961537.
 
 ## 1. B765 : une ligne du document sur deux pages, dite deux fois
 
@@ -259,3 +262,30 @@ worktree depuis `ref/`. Deux fichiers épinglés à l'ancienne base régénéré
 
 Pas encore jouée : la suite complète (une seule, sous le verrou, sur la tête finale) : Jarvis dit si la consigne v12
 rejoint le train ; dans ce cas, elle se joue après, sur le train avec la consigne.
+
+## 11. Assemblage du train (décision de Jarvis du 30/11 au soir)
+
+Pour que Matteo juge demain un train complet, testé et essayé, deux branches de Claudette 2 entrent dans le train comme
+PROPOSITIONS (fusions, pas de rebase) :
+
+1. `feat/rendu-verite-2` (81299a5d), fusion b0cec8dc, sans conflit : B771 (une ligne d'école à plusieurs lignes dit
+   qu'elle n'est pas le total), B38 (libellé de 2e année avec la condition des art. 4 et 18), B772 (réserve sur un coût non
+   disponible), B780 (définition de « formation sélective », phrase de tête en constante, **à valider par Matteo**). Le
+   registre des leviers fusionné porte les deux séries (146, aucun en double). Rapport : `results/demo/2026-12-01-rendu-verite-2/`.
+   Un témoin cassé par mon B510, pas par ce lot : M7 comparait à SKEMA « 11 000 euros par an » ; remplacé par psup:12503
+   (« 4620 euros par an », entier), rejoué vrai sans levier et faux sous `comparer_cout_sans_objet` (e2e347ec).
+2. `feat/consigne-v12` (a654649b), fusion 8cc336a3 : consigne v12 b426e2d6aa04 (lignes 7, 24 et 47 ; ligne 24 :
+   « Explique-le avec la phrase que sa fiche te donne, telle quelle, avec son chiffre. », qui renvoie à la phrase du taux
+   d'accès de ce train), B418 dans la consigne du résumé, version v2x. **PROPOSITION à valider par Matteo.** Deux
+   conflits : `src/api/v2.py` (ATTENDU_V2W reste la prod, comme l'exigent les tests de la consigne ; ATTENDU_V2X porte la
+   consigne, la base neuve et le `src_v2_sha` de l'arbre final) ; `docs/prod/empreintes_attendues.json` (la note garde les
+   deux ajouts ; bloc v2 = v2x et ces empreintes). Aucune empreinte recopiée d'une branche. Le prompt v12 est dans l'image
+   (`Dockerfile`, `.dockerignore`).
+
+Passe de contrôle sur l'arbre assemblé, avant la suite complète (base neuve) : tests de la consigne
+(`test_consigne_v12.py`, `test_lot3_retrait_v1.py`, `test_v2_route.py`, `test_v2g_instance.py`,
+`memoire/test_memoire_m3_court.py`, `test_metiers.py`), de l'image (`test_image_prompts.py`, `test_image_fichiers.py`,
+`test_image_outils_servis.py`), des deux rendus, M7, fiche école, vérificateur : 375 réussis.
+
+Si Matteo change un mot de la consigne : constante dans le script de Claudette 2 (`v12_depuis_v11.py`), script relancé,
+sha reporté dans `prompt.py`, ATTENDU_V2X et `empreintes_attendues.json`, puis tests de consigne et d'empreinte rejoués.

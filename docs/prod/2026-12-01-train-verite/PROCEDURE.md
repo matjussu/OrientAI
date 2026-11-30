@@ -12,10 +12,12 @@ Projet Railway `a6e661aa-c18b-4338-ba91-a4bbcd6a899c`, environnement `production
 |---|---|---|
 | B765, B711, B490/B577, B496/B543, taux d'accès | `src/v2` (rendu de `lire_fiche`) | `src_v2_sha` change |
 | Taux d'accès, définition du champ | `data/reference/champs_etape_c.csv` | table `champ` de la base neuve |
+| Rendu vérité 2 : B771, B38, B772, B780 (Claudette 2, fusion b0cec8dc ; B780 à valider par Matteo) | `src/v2` | `src_v2_sha` change |
+| Consigne v12 (l. 7, 24, 47) et résumé B418 (Claudette 2, fusion 8cc336a3, PROPOSITION) | `docs/cerveau/v2/prompt_conseiller_v12.txt`, `src/v2` | version v2x, prompt b426e2d6aa04 |
 | B510 | `src/collect/couts.py` (étape B du corpus) | base neuve |
 | B647 | `src/collect/ecoles_v3b.py`, `controles_v3b.py` (étape C) | base neuve |
 
-Donc : code ET base neuve, ensemble. Le code du train tourne sur l'ancienne base (rendu juste, B510 et B647 absents) ;
+Donc : code, consigne ET base neuve, ensemble. Le prompt v12 est dans l'image (`Dockerfile:54`, `.dockerignore:66`) ; la variable `ORIENTIA_V2_VERSION`, si elle est posée en prod, doit valoir v2x ou être absente (À RELIRE avant le go, nom seul). Le code du train tourne sur l'ancienne base (rendu juste, B510 et B647 absents) ;
 l'ancien code tourne sur la nouvelle base (aucune colonne neuve). Les empreintes épinglées (`ATTENDU_V2W`,
 `src/api/v2.py:318`) imposent pourtant le couple : la base et la variable d'abord, la fusion ensuite, jamais l'inverse.
 
@@ -23,12 +25,12 @@ Empreintes attendues après la mise en prod :
 
 | Empreinte | Avant (prod du 30/11, 3d937b1a) | Après |
 |---|---|---|
-| `src_v2_sha` | cc1b698171e1 | fdb1268abb43 (C6 8b16ec43, `git archive` de b3d9b3e3 ; `src/v2` inchangé depuis) |
+| `src_v2_sha` | cc1b698171e1 | a1db3e94d7d1 (arbre assemblé 8cc336a3, `git archive` ; avant l'assemblage : fdb1268abb43) |
 | `base_sha_fichier` | 9956b97769a3 | 06178b961537 (sha256 complet dans `ref/train-verite-2026-12-01/base/base_sha.txt`) |
 | `base_empreinte` | fa27712ecab1 | ca11f5e2d50d (manifeste 5b3179da27b0) |
-| `prompt_fichier_sha` | b76f2e49189e | inchangé (la consigne v12 n'est pas dans ce train, sauf décision de Jarvis) |
+| `prompt_fichier_sha` | b76f2e49189e | b426e2d6aa04 (consigne v12, PROPOSITION de Claudette 2, assemblée sur décision de Jarvis) |
 | `corpus_sha` | 1c66a8112920 | inchangé |
-| version | v2w | inchangée |
+| version | v2w | v2x (ce code ne sert qu'elle : la v2w refuse de démarrer) |
 
 ## 1. Avant le go (hors prod)
 
@@ -82,5 +84,5 @@ Le témoin B510 et le témoin B647 dépendent de la base : ils ne sont verts qu'
 
 Dans cet ordre : variable `ORIENTIA_BASE_C_PATH` remise à `data/embeddings/base_c_20261201_train/base_etape_c.sqlite`
 (`--skip-deploys`), puis `railway up` depuis l'export de 71c8bdff (section 1, point 5), puis revert de la fusion sur
-`main`. Les deux bases restent sur le volume ; rien n'est supprimé. Le retour arrière remet les sept défauts, et
+`main`. Les deux bases restent sur le volume ; rien n'est supprimé. Le retour arrière remet les défauts du train et l'ancienne consigne, et
 seulement eux.
