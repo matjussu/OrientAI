@@ -1,0 +1,1588 @@
+{
+ "bancs": 68,
+ "tests": 111,
+ "appels": [
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Lille",
+    "texte": "BTS SIO",
+    "types": [
+     "bts"
+    ]
+   },
+   "source": "banc:2026-11-15_mesure_fin:MF-10-B"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "apprentissage": true,
+    "intitule_contient": "logistique",
+    "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+    "types": [
+     "licence"
+    ]
+   },
+   "source": "banc:2026-11-16_superieur_avant:Q03"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "logistique",
+    "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+    "types": [
+     "licence"
+    ]
+   },
+   "source": "banc:2026-11-16_superieur_avant:Q03"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "licence de droit Assas",
+    "types": [
+     "licence"
+    ]
+   },
+   "source": "banc:2026-11-16_superieur_avant:Q05"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "Epitech"
+   },
+   "source": "banc:2026-11-16_superieur_avant:Q17"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "Bachelor ESSEC"
+   },
+   "source": "banc:2026-11-16_superieur_avant:Q18"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "ESSEC",
+    "limite": 20
+   },
+   "source": "banc:2026-11-16_superieur_avant:Q18"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Bordeaux",
+    "texte": "BUT informatique",
+    "types": [
+     "but"
+    ]
+   },
+   "source": "banc:2026-11-16_superieur_avant:Q22"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "ostéopathie",
+    "limite": 20
+   },
+   "source": "banc:2026-11-16_superieur_avant:Q26"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Lens",
+    "texte": "BUT informatique",
+    "types": [
+     "but"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-INF-02"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "licence informatique Artois",
+    "types": [
+     "licence"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-INF-02"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "EFREI Bordeaux bachelor cybersécurité"
+   },
+   "source": "banc:2026-11-17_train1:V-INF-10"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "communes": [
+     "Bordeaux"
+    ],
+    "intitule_contient": "cyber"
+   },
+   "source": "banc:2026-11-17_train1:V-INF-10"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Montpellier",
+    "texte": "double licence mathématiques informatique"
+   },
+   "source": "banc:2026-11-17_train1:V-INF-15"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "cyber",
+    "limite": 20,
+    "types": [
+     "licence",
+     "bts",
+     "ecole_ingenieur",
+     "titre_pro"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-INF-20"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "cybersécurité",
+    "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}"
+   },
+   "source": "banc:2026-11-17_train1:V-INF-20"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "CIEL",
+    "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+    "types": [
+     "bts"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-INF-20"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Lyon",
+    "texte": "MPSI lycée du Parc",
+    "types": [
+     "cpge"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-MAT-01"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Lyon",
+    "texte": "MP2I lycée du Parc",
+    "types": [
+     "cpge"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-MAT-01"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "domaines": [
+     "eco_gestion"
+    ],
+    "intitule_contient": "L2",
+    "types": [
+     "licence"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:Q01"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "logistique",
+    "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+    "types": [
+     "licence_pro"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:Q03"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "logistique",
+    "types": [
+     "licence_pro"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:Q03"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "logistique",
+    "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 100}",
+    "types": [
+     "licence_pro"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:Q03"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "Epitech"
+   },
+   "source": "banc:2026-11-17_train1:Q17"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "bachelor ESSEC"
+   },
+   "source": "banc:2026-11-17_train1:Q18"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "bachelor",
+    "limite": 30
+   },
+   "source": "banc:2026-11-17_train1:Q18"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "communes": [
+     "Cergy"
+    ],
+    "intitule_contient": "bachelor",
+    "limite": 20
+   },
+   "source": "banc:2026-11-17_train1:Q18"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "BBA",
+    "limite": 20
+   },
+   "source": "banc:2026-11-17_train1:Q18"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "science des données",
+    "limite": 10,
+    "types": [
+     "licence"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:Q25"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "ostéo",
+    "limite": 20
+   },
+   "source": "banc:2026-11-17_train1:Q26"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Lens",
+    "texte": "BUT Informatique",
+    "types": [
+     "but"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-INF-02"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Lens",
+    "texte": "licence informatique Artois",
+    "types": [
+     "licence"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-INF-02"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Bordeaux",
+    "texte": "EFREI bachelor cybersécurité"
+   },
+   "source": "banc:2026-11-17_train1:V-INF-10"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "cybersécurité",
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}"
+   },
+   "source": "banc:2026-11-17_train1:V-INF-10"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Villetaneuse",
+    "texte": "BUT informatique",
+    "types": [
+     "but"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-INF-13"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Montreuil",
+    "texte": "BUT informatique",
+    "types": [
+     "but"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-INF-13"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "mathématiques et informatique",
+    "limite": 50,
+    "types": [
+     "licence"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-INF-15"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "cyber",
+    "limite": 50,
+    "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 60}",
+    "types": [
+     "titre_pro",
+     "fcil",
+     "deust"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-INF-20"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Lyon",
+    "texte": "MPSI Parc",
+    "types": [
+     "cpge"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-MAT-01"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Lyon",
+    "texte": "MP2I Parc",
+    "types": [
+     "cpge"
+    ]
+   },
+   "source": "banc:2026-11-17_train1:V-MAT-01"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Rennes",
+    "texte": "DEFI Mathématiques"
+   },
+   "source": "banc:2026-11-17_train1:V-MAT-02"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "transport",
+    "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 100}",
+    "types": [
+     "licence_pro"
+    ]
+   },
+   "source": "banc:2026-11-17_train1_rejeu:Q03"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "ESSEC"
+   },
+   "source": "banc:2026-11-17_train1_rejeu:Q18"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "bachelor",
+    "types": [
+     "titre_pro",
+     "ecole_ingenieur",
+     "licence",
+     "but",
+     "bts",
+     "cupge"
+    ]
+   },
+   "source": "banc:2026-11-17_train1_rejeu:Q18"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Rennes",
+    "texte": "Mathématiques parcours DEFI"
+   },
+   "source": "banc:2026-11-17_train1_rejeu:V-MAT-02"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "mathématiques et informatique",
+    "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+    "types": [
+     "licence"
+    ]
+   },
+   "source": "banc:2026-11-17_train1_rejeu:V-INF-15"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "ESSEC Bachelor"
+   },
+   "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "Global BBA ESSEC Cergy"
+   },
+   "source": "banc:2026-11-18_v3b_avant:V3B-Q02"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "domaines": [
+     "eco_gestion"
+    ],
+    "intitule_contient": "bachelor",
+    "limite": 20
+   },
+   "source": "banc:2026-11-18_v3b_avant:V3B-Q03"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "gestion et de commerce",
+    "limite": 20
+   },
+   "source": "banc:2026-11-18_v3b_avant:V3B-Q03"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "business",
+    "limite": 20
+   },
+   "source": "banc:2026-11-18_v3b_avant:V3B-Q04"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "commerce",
+    "limite": 20
+   },
+   "source": "banc:2026-11-18_v3b_avant:V3B-Q04"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "CESEM"
+   },
+   "source": "banc:2026-11-18_v3b_avant:V3B-Q05"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "Sésame"
+   },
+   "source": "banc:2026-11-18_v3b_avant:V3B-Q05"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "IESEG école de commerce post-bac"
+   },
+   "source": "banc:2026-11-18_v3b_avant:V3B-Q06"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "ESSCA école de commerce post-bac"
+   },
+   "source": "banc:2026-11-18_v3b_avant:V3B-Q06"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "école de commerce",
+    "limite": 20
+   },
+   "source": "banc:2026-11-18_v3b_avant:V3B-Q10"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "ESSEC BBA bachelor"
+   },
+   "source": "banc:2026-11-19_v3b_apres:V3B-Q02"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "domaines": [
+     "eco_gestion"
+    ],
+    "intitule_contient": "commerce",
+    "limite": 20
+   },
+   "source": "banc:2026-11-19_v3b_apres:V3B-Q04"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "domaines": [
+     "eco_gestion"
+    ],
+    "intitule_contient": "après le bac",
+    "limite": 20
+   },
+   "source": "banc:2026-11-19_v3b_apres:V3B-Q04"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "école de commerce"
+   },
+   "source": "banc:2026-11-19_v3b_apres:V3B-Q10"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "grande école",
+    "limite": 20
+   },
+   "source": "banc:2026-11-19_v3b_apres:V3B-Q10"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "BUT Génie électrique et informatique industrielle",
+    "types": [
+     "but"
+    ]
+   },
+   "source": "banc:2026-11-21_apres_prepa_lot_a:APL-H2"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Troyes",
+    "texte": "école de commerce"
+   },
+   "source": "banc:2026-11-24_fiches_justes:FJ-03"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "ISEN Toulon bachelor"
+   },
+   "source": "banc:2026-11-24_fiches_justes:FJ-04"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Dax",
+    "texte": "BTS Bioqualité",
+    "types": [
+     "bts"
+    ]
+   },
+   "source": "banc:2026-11-24_fiches_justes:FJ-05"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "commune": "Paris",
+    "texte": "prépa ECG Stanislas",
+    "types": [
+     "cpge"
+    ]
+   },
+   "source": "banc:2026-11-24_fiches_justes:FJ-06"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "Master of Science and Technology"
+   },
+   "source": "banc:2026-11-24_fiches_justes_rejeu:FJ-02"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "cs"
+    ],
+    "intitule_contient": "services numériques aux organisations",
+    "session": "2025",
+    "limite": 50
+   },
+   "source": "test:tests/test_couverture_b26_b30.py::test_m2_type_cs_filtre_toutes_les_fiches"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "services numériques aux organisations",
+    "types": [
+     "cs"
+    ]
+   },
+   "source": "test:tests/test_couverture_b26_b30.py::test_m2_type_cs_filtre_toutes_les_fiches"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "services numériques aux organisations",
+    "session": "2025",
+    "limite": 5
+   },
+   "source": "test:tests/test_couverture_b26_b30.py::test_m3_d2_dit_les_fiches_et_leur_unite"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "titre_pro"
+    ],
+    "intitule_contient": "cybersécurité",
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_couverture_b26_b30.py::test_m3_cybersecurite_seul_et_trouver"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "services numériques aux organisations",
+    "types": [
+     "bts"
+    ]
+   },
+   "source": "test:tests/test_couverture_b26_b30.py::test_m3_cybersecurite_seul_et_trouver"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "informatique",
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_couverture_b26_b30.py::test_m3_respecte_les_autres_filtres_et_se_tait_sinon"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "cs"
+    ],
+    "intitule_contient": "cybersécurité",
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_couverture_b26_b30.py::test_m3_respecte_les_autres_filtres_et_se_tait_sinon"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "cybersécurité",
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_couverture_b26_b30.py::test_m3_respecte_les_autres_filtres_et_se_tait_sinon"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "CS cybersécurité"
+   },
+   "source": "test:tests/test_couverture_b26_b30.py::test_m4_cs_cybersecurite_ne_rend_que_des_cs"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "BTS SIO Niort"
+   },
+   "source": "test:tests/test_couverture_b26_b30.py::test_m4_un_texte_qui_ne_nomme_pas_un_cs_n_est_pas_touche"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "cybersécurité"
+   },
+   "source": "test:tests/test_couverture_b26_b30.py::test_m4_un_texte_qui_ne_nomme_pas_un_cs_n_est_pas_touche"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "CS SNO"
+   },
+   "source": "test:tests/test_couverture_b26_b30.py::test_m4_un_texte_qui_ne_nomme_pas_un_cs_n_est_pas_touche"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "BUT info Aubière"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[BUT"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "licence maths-info UCA",
+    "commune": "Clermont-Ferrand"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[licence"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "double licence maths info",
+    "commune": "Clermont-Ferrand"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[double"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "MP2I Clemenceau",
+    "commune": "Nantes"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[MP2I"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "licence informatique",
+    "commune": "Nantes"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[licence"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "licence info parcours info maths",
+    "commune": "Nantes"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[licence"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "BUT informatique Nantes"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[BUT"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "BUT info Villetaneuse"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[BUT"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "BUT info Montreuil"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[BUT"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "double licence maths info Montpellier"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[double"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "licence info Montpellier"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[licence"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "BUT info Montpellier"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[BUT"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "PASS Grenoble"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[PASS"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "LAS Grenoble santé biotechnologies"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[LAS"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "licence IMA accès santé Grenoble"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[licence"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "MPSI lycée du Parc"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[MPSI"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "MP2I lycée du Parc"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[MP2I"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "MPSI La Martinière Monplaisir"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[MPSI"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "MP2I La Martinière Monplaisir"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[MP2I"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "double licence informatique mathématiques Paris Cité"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[double"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "portail maths info Paris Cité"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_famille_nom_du_gate_f[portail"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "de la"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_bornes_et_zero_candidat"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "zzzqqq"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_bornes_et_zero_candidat"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "BTS"
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_bornes_et_zero_candidat"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "acse"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "anabiotec"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "ati"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "cira"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "cj"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "cprp"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "crci"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "crsa"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "erpc"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "fed"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "gb"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "gccd"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "gcgp"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "geii"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "gemeau"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "gim"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "gmp"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "gpme"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "gpn"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "gtla"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "mco"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "mec"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "mlt"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "ndrc"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "pec"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "qlio"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "rt"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "sgm"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "tsma"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "aes"
+   },
+   "source": "test:tests/test_v2.py::test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "[BUT] info Lens"
+   },
+   "source": "test:tests/test_v2.py::test_objet_envoye_en_chaine_json_est_decode"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "BUT info Lens"
+   },
+   "source": "test:tests/test_v2.py::test_arguments_encodes_deux_fois"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "licence informatique mathématiques appliquées accès santé",
+    "commune": "Grenoble",
+    "types": [
+     "las",
+     "licence"
+    ]
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_commune_a_20_km[args0-psup:31941]"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "PASS",
+    "commune": "Grenoble",
+    "types": [
+     "pass"
+    ]
+   },
+   "source": "test:tests/test_v2.py::test_trouver_formation_commune_a_20_km[args1-psup:30790]"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "LAS",
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_pass_las.py::test_a3_las_par_intitule_trouve_les_las"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "pass"
+    ],
+    "intitule_contient": "mathématiques",
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_pass_las.py::test_a3_pass_option_dans_la_specialite"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "PACES",
+    "commune": "Grenoble"
+   },
+   "source": "test:tests/test_pass_las.py::test_a5_trouver_formation_noms_d_avant_et_medecine[PACES-Grenoble]"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "médecine",
+    "commune": "Grenoble"
+   },
+   "source": "test:tests/test_pass_las.py::test_a5_trouver_formation_noms_d_avant_et_medecine[m\\xe9decine-Grenoble]"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "première année de médecine"
+   },
+   "source": "test:tests/test_pass_las.py::test_a5_trouver_formation_noms_d_avant_et_medecine[premi\\xe8re"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "licence accès santé droit",
+    "commune": "Bordeaux"
+   },
+   "source": "test:tests/test_pass_las.py::test_a5_las_droit_ne_rend_que_des_las"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "PASS",
+    "commune": "Poitiers"
+   },
+   "source": "test:tests/test_pass_las.py::test_pass_absent_mais_las_sur_place"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "CIEL",
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_couverture_menage.py::test_c1_comptes_justes[args0-467]"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "Services numériques aux organisations",
+    "session": "2025",
+    "limite": 50
+   },
+   "source": "test:tests/test_couverture_menage.py::test_c1_comptes_justes[args1-37]"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "licence professionnelle",
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_couverture_menage.py::test_c1_comptes_justes[args2-6]"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "cpge"
+    ],
+    "intitule_contient": "MPSI",
+    "session": "2025",
+    "limite": 5
+   },
+   "source": "test:tests/test_couverture_menage.py::test_c1_comptes_justes[args3-124]"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "sage-femme",
+    "session": "2025",
+    "limite": 50
+   },
+   "source": "test:tests/test_couverture_menage.py::test_c1_plus_de_contradiction_zero_tronque"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "CIEL",
+    "session": "2025",
+    "limite": 5
+   },
+   "source": "test:tests/test_couverture_menage.py::test_c1_la_liste_rendue_reste_limitee"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "informatique",
+    "session": "2025",
+    "limite": 20,
+    "domaines": [
+     "info"
+    ]
+   },
+   "source": "test:tests/test_couverture_menage.py::test_c2_plus_de_compte_minimal"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "services numériques aux organisations",
+    "types": [
+     "ifsi"
+    ]
+   },
+   "source": "test:tests/test_couverture_menage.py::test_c11_trouver_vide"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "titre_pro"
+    ],
+    "intitule_contient": "cybersécurité",
+    "session": "2025",
+    "limite": 50
+   },
+   "source": "test:tests/test_couverture_menage.py::test_c11_non_vide_la_ligne_reste_en_fin"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "MIASHS",
+    "departements": [
+     "59"
+    ],
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_fiches_non_trouvees.py::test_m2_miashs_par_sigle_dans_le_nord"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "licence"
+    ],
+    "intitule_contient": "STAPS",
+    "pres_de": {
+     "commune": "Toulouse",
+     "rayon_km": 50.0
+    },
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_fiches_non_trouvees.py::test_m2_staps_rend_le_parcours_acces_kine_et_garde_le_sigle_ecrit"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "Leconte de Lisle",
+    "commune": "Saint-Denis de La Réunion",
+    "types": [
+     "cpge"
+    ]
+   },
+   "source": "test:tests/test_fiches_non_trouvees.py::test_m3_complement_de_lieu_departage_les_homonymes"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "BTS CIEL option électronique et réseaux en apprentissage"
+   },
+   "source": "test:tests/test_relecture_prod_moteur.py::test_m11_acces_un_bts_trouve_par_ses_mots_a_ses_poursuites"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "Licence Portail Chimie Le Mans"
+   },
+   "source": "test:tests/test_relecture_prod_moteur.py::test_r3_la_las_et_la_reforme_sont_dites_partout"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "licence"
+    ],
+    "intitule_contient": "Droit",
+    "communes": [
+     "72181"
+    ],
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_relecture_prod_moteur.py::test_m6_la_ligne_dit_ce_qui_distingue"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "BUT Carrières sociales assistance sociale Paris"
+   },
+   "source": "test:tests/test_relecture_prod_moteur.py::test_r1_marque_hors_de_la_liste_affichee_et_dans_trouver_formation"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "PASS à Schœlcher"
+   },
+   "source": "test:tests/test_relecture_prod_moteur.py::test_m6a_schoelcher_et_compte_local"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "PASS à Poitiers"
+   },
+   "source": "test:tests/test_relecture_prod_moteur.py::test_m6a_schoelcher_et_compte_local"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "D.E Educateur Spécialisé - en apprentissage",
+    "commune": "21231"
+   },
+   "source": "test:tests/test_relecture_prod_moteur.py::test_m6h_intitule_exact_en_tete"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "PASS à Lille"
+   },
+   "source": "test:tests/test_relecture_prod_moteur.py::test_m17_phrases_sante"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "PASS (parcours d'accès spécifique santé) Parcours d'Accès Spécifique Santé (PASS) à Paris"
+   },
+   "source": "test:tests/test_relecture_prod_moteur.py::test_r5_recherches_commune_du_texte_et_cout_annuel"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "Master INFORMATION, COMMUNICATION à Dijon"
+   },
+   "source": "test:tests/test_relecture_prod_moteur.py::test_r5_type_nomme_avant_la_ville"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "électroradiologie",
+    "pres_de": {
+     "commune": "Lyon",
+     "rayon_km": 100.0
+    },
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_v2_etape4.py::test_intitule_debut_de_mot_garde_les_prefixes"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "PASS",
+    "commune": "Lille",
+    "types": [
+     "pass"
+    ]
+   },
+   "source": "test:tests/test_v2_etape4.py::test_ex_aequo_caches_signales_et_options_montrees"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "INSA Toulouse"
+   },
+   "source": "test:tests/test_v2_etape4.py::test_ex_aequo_caches_signales_et_options_montrees"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "but"
+    ],
+    "intitule_contient": "informatique",
+    "apprentissage": true,
+    "pres_de": {
+     "commune": "Lille",
+     "rayon_km": 20.0
+    },
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_v2_etape4.py::test_resultat_vide_dit_le_perimetre"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "mathématiques, physique et sciences de l'ingénieur",
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_prepas.py::test_a3_nom_complet_et_classe_preparatoire_trouvent_des_prepas"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "intitule_contient": "classe préparatoire",
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_prepas.py::test_a3_nom_complet_et_classe_preparatoire_trouvent_des_prepas"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "cpge"
+    ],
+    "intitule_contient": "MP2I",
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_prepas.py::test_a3_le_sigle_seul_reste_la_recherche_d_avant"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "cpge"
+    ],
+    "intitule_contient": "MPSI",
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_prepas.py::test_a3_le_sigle_seul_reste_la_recherche_d_avant"
+  },
+  {
+   "outil": "chercher_formations",
+   "args": {
+    "types": [
+     "cpge"
+    ],
+    "intitule_contient": "mp2i",
+    "session": "2025",
+    "limite": 20
+   },
+   "source": "test:tests/test_prepas.py::test_a3_le_sigle_seul_reste_la_recherche_d_avant"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "prépa université Lyon 1"
+   },
+   "source": "test:tests/test_prepas.py::test_a5_la_prepa_de_lyon_1"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "parcours scientifique renforcé",
+    "types": [
+     "cupge"
+    ]
+   },
+   "source": "test:tests/test_prepas.py::test_b31_cupge_par_intitule"
+  },
+  {
+   "outil": "trouver_formation",
+   "args": {
+    "texte": "licence informatique",
+    "types": [
+     "licence"
+    ]
+   },
+   "source": "test:tests/test_v2_lotC.py::test_groupe_trop_grand_garde_10_et_le_signal"
+  }
+ ]
+}

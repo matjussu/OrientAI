@@ -208,7 +208,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # B704 (30/11) : la borne de coût tait les formations publiques sans coût renseigné.
              "publiques_muettes", "ecoles_comptees_deux_fois",
              # B724 (30/11) : le prix de la 1re année sans la suite que la fiche publie.
-             "prix_1re_annee_seule")
+             "prix_1re_annee_seule",
+             # B763 (30/11) : trouver_formation sans les mots du nom Parcoursup (recherche d'avant).
+             "nom_parcoursup_non_lu")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:
@@ -1004,6 +1006,25 @@ def normaliser(texte: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+# B763 : la parenthèse de lieu qui clôt le nom d'établissement Parcoursup (« (Lyon 7e Arrondissement - 69) », « (92) »).
+_LIEU_PARCOURSUP = re.compile(r"\s*\((?:[^()]*-\s*)?(?:\d{2,3}|2A|2B)\)\s*$")
+
+
+def mots_nom_parcoursup(etablissement: str | None, intitule: str | None, mots: set[str]) -> set[str]:
+    """B763 (ordre 2026-11-30-0816, règle R1L3 retenue par Jarvis le 30/11) : les mots du nom Parcoursup d'une fiche
+    (B733) que ses mots de recherche n'ont pas, pour que `trouver_formation` la retrouve par son nom de programme
+    (« emlyon Global BBA », « EDC International track »). Ajoutés à `mots_trouver` seulement, jamais au filtre
+    `intitule_contient` (il changerait de sens et un compte testé, B764) ni à l'affichage.
+
+    Mesure (docs/couverture/b763/CONCEPTION.md, base 9956b97769a3, 30/11) : 371 requêtes « école + programme » sur 378
+    retrouvées dans les 5 premières lignes, contre 113 ; 7 recherches témoins sur 179 qui bougent, aucun faux voisin.
+    Sans la parenthèse de lieu ni les nombres : 3 737 fiches touchées au lieu de 24 106, même rappel (372 et 372). Mots
+    de 3 lettres au moins : « cs2i », coupé « cs 2 i », faisait sortir trois fiches sur « CS SNO » (seul faux voisin).
+    Pas de filtre de fréquence : il coupait d'abord le nom de l'école (efrei, isen, insa ; 44 requêtes perdues à 50)."""
+    texte = f"{_LIEU_PARCOURSUP.sub('', etablissement or '')} {intitule or ''}"
+    return {w for w in normaliser(texte).split() if len(w) >= 3 and not w.isdigit() and w not in mots}
+
+
 def termes(texte: str) -> list[list[list[str]]]:
     """Termes de la requête ; chaque terme = ses lectures (sigle déplié), chaque lecture = une suite de mots."""
     out = []
@@ -1255,6 +1276,7 @@ class Outils:
                 if sy == "alias_nom_ecole":         # noms de l'établissement seulement (départage par l'expression)
                     alias_un.setdefault(fid, []).append(normaliser(val))
         out = []
+        nom_lu = sabotage() != "nom_parcoursup_non_lu"      # B763, voir `mots_nom_parcoursup`
         # B733 : une base d'avant le 29/11 n'a pas les deux colonnes ; ses fiches n'ont alors pas de nom Parcoursup.
         cols = {r[1] for r in b.con.execute("PRAGMA table_info(formation)")}
         noms_pc = ", ".join(c if c in cols else f"NULL AS {c}" for c in ("etablissement_parcoursup", "intitule_parcoursup"))
@@ -1269,7 +1291,9 @@ class Outils:
                         "type": f["type"], "espace": f["espace"], "commune": (ls or [{}])[0].get("commune"),
                         "codes_insee": {x["code_insee"] for x in ls}, "mots": mots,
                         "enrichi_norm": enrichi, "mots_enrichis": mots | set(enrichi.split()),
-                        "mots_trouver": mots | set(enrichi.split()) | set(metiers_ecole.get(f["id"], "").split()),
+                        "mots_trouver": mots | set(enrichi.split()) | set(metiers_ecole.get(f["id"], "").split())
+                        | (mots_nom_parcoursup(f["etablissement_parcoursup"], f["intitule_parcoursup"], mots)
+                           if nom_lu else set()),
                         "coords": [(x["lat"], x["lon"]) for x in ls if x["lat"] is not None],
                         "etab_norm": normaliser(f["etablissement"] or ""), "specialite": f["specialite"],
                         "alias_norms": alias_un.get(f["id"], []),
