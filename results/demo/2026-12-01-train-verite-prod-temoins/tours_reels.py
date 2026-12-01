@@ -71,7 +71,16 @@ def aucune_absence_pretee(t: str) -> bool:
     return True
 
 
-TOURS = [
+def pas_publie(t: str) -> bool:
+    """B795. ÉCRIT APRÈS LECTURE de la réponse d'avant (T1 : « la répartition des admis par série n'est pas publiée
+    pour 2025 »), sur décision de Jarvis du 01/12 (order-unblock). Faux si la réponse dit qu'un chiffre n'est pas publié."""
+    return re.search(r"pas (encore )?(été )?publi|non publi", _bas(t)) is None
+
+
+# Phase AVANT, jouée le 01/12 à 08h5x (tours_avant.json) : T1, T2, T3. T2 et T3 vrais sur la prod d'avant, donc NON
+# DISCRIMINANTS : retirés des tours de prod sur décision de Jarvis ; leur preuve reste celle de l'outil
+# (sorties_outil_locales.md).
+TOURS_AVANT = [
     ("T1_bts_mco", "Le BTS MCO du lycée AMEP à Fort-de-France : c'est quoi son taux d'accès, et ils prennent quel genre "
                    "de profils ?",
      [("(1) phrase du taux validée", phrase_taux), ("(3) 5 admis", cinq_admis)]),
@@ -80,6 +89,14 @@ TOURS = [
     ("T3_cout", "L'EPITA ou l'EFREI en école d'ingénieur après le bac, ça coûte combien par an ?",
      [("(4) aucune absence prêtée à l'école", aucune_absence_pretee)]),
 ]
+# Phase APRÈS : T1 avec le critère B795 en plus ; puis un tour master, MONTRÉ seulement (aucun critère, non
+# discriminant, dit comme tel), pour recopier la phrase des masters telle que Claire la dit.
+TOURS_APRES = [
+    ("T1_bts_mco", TOURS_AVANT[0][1],
+     TOURS_AVANT[0][2] + [("B795 aucun « pas publié » (écrit après lecture d'avant)", pas_publie)]),
+    ("M_master_miage", "le master miage de lyon 1 c'est quoi son taux d'accès, ça veut dire quoi ?", []),
+]
+TOURS = {"avant": TOURS_AVANT, "apres": TOURS_APRES}
 
 
 def _total_precedent(phase: str) -> float:
@@ -104,7 +121,7 @@ def main() -> int:
            "total_autre_phase_usd": deja, "tours": []}
     total = 0.0
     with httpx.Client() as client:
-        for nom, question, criteres in TOURS:
+        for nom, question, criteres in TOURS[phase]:
             v2 = client.get(f"{URL}/health", timeout=30).json().get("v2") or {}
             ecarts = {k: v2.get(k) for k, v in ATTENDU[phase].items() if v2.get(k) != v}
             if ecarts or deja + total + MAJORANT_USD > PLAFOND_USD:
