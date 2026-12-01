@@ -15,7 +15,7 @@ tout code, banc éclaireur avant le grand banc. Texte : `METHODE.md`.
 
 ## Sommaire par famille et statut (30/11/2026, mis à jour le 01/12)
 
-**État au 01/12 après le train vérité** (en prod le 01/12 à 09h03, #371 c9ede76b, déploiement fedc95b9) : 12 items F1 fermés par le train ; B38, B484, B647, B772 et B795 restent ouverts pour ce que le train ne couvre pas ; B800 neuf (témoin de prod). Comptes recalculés par script sur les étiquettes des cellules (témoin : le même script redonne à l'identique la table publiée sur `main` c9ede76b, et rougit sur une étiquette changée exprès).
+**État au 01/12 après le train vérité** (en prod le 01/12 à 09h03, #371 c9ede76b, déploiement fedc95b9) : 13 items F1 fermés par le train (dont B647, tranché par Jarvis) ; B38, B484, B772 et B795 restent ouverts pour ce que le train ne couvre pas ; B800 (F1) et B801 (F2) neufs. Comptes recalculés par script sur les étiquettes des cellules (témoin : le même script redonne à l'identique la table publiée sur `main` c9ede76b, et rougit sur une étiquette changée exprès).
 
 **Règle (décision de Matteo du 30/11, 16114 à 16135) : tout nouvel item reçoit sa famille à l'ouverture.** La famille et
 le statut s'écrivent dans la cellule du numéro (« B123 · F2 · ouvert »). Aucune ligne n'a été réécrite : seule la cellule
@@ -46,18 +46,18 @@ D'où viennent ces étiquettes :
 - B780 : fait faux neuf du rejeu du banc vérité (30/11 au soir), numéroté par Jarvis (ordre 2026-11-30-1950 ; plage de Claudette 2 : B780 à B799).
 - Nuit du 30/11 au 01/12 : B781 à B791, lignes neuves du train « vérité » de Claudette 1 (`docs/prod/2026-12-01-train-verite/BACKLOG-lignes.md`, branche train/verite-2026-12-01), numérotées ici ; B792 et B793, lot rendu vérité 2 (Claudette 2, ordre 2026-11-30-2105).
 - 01/12 : B794 à B797, éclaireur du train complet (Claudette 2, ordre 2026-12-01-0010 de Jarvis) ; l'éclaireur est reporté sur les items qu'il exerce (B38, B49, B96, B484, B490, B771, B772, B780), statut inchangé. B798 et B799 : rejeu de B794 et B795 sur la variante b (01/12 nuit) ; le rejeu est reporté sur B38, B490, B794, B795.
-- 01/12, train « vérité » EN PROD (#371 c9ede76b, déploiement fedc95b9 ; variante b, consigne v12 au texte validé, B780 à la fin simple ; décisions de Matteo 16166 à 16179) : fermés B765, B711, B490, B577, B496, B543, B510, B418, B779, B771, B794, B780 ; restent ouverts pour leur reste B38, B484, B647, B772, B795. Chaque ligne dit sa mesure : témoin de prod quand il existe (T1, psup:11817), sinon la sortie de l'outil en local ou l'éclaireur, dite comme telle. B800 : neuf, témoin de prod (plage de Claudette 2 : B800 à B819). Les 11 lignes neuves du train (`docs/prod/2026-12-01-train-verite/BACKLOG-lignes.md`) étaient déjà reportées (B781 à B791, contrôle : fichier identique sur 099e6ff8 et sur `main`).
+- 01/12, train « vérité » EN PROD (#371 c9ede76b, déploiement fedc95b9 ; variante b, consigne v12 au texte validé, B780 à la fin simple ; décisions de Matteo 16166 à 16179) : fermés B765, B711, B490, B577, B496, B543, B510, B418, B779, B771, B794, B780, et B647 (F1 tranché par Jarvis, le reste en B781) ; restent ouverts pour leur reste B38, B484, B772, B795. Chaque ligne dit sa mesure : témoin de prod quand il existe (T1, psup:11817), sinon la sortie de l'outil en local ou l'éclaireur, dite comme telle. B800 : neuf, témoin de prod ; B801 (F2) : codes MEFSTAT de B496 et B543, ouvert par Jarvis (plage de Claudette 2 : B800 à B819). Les 11 lignes neuves du train (`docs/prod/2026-12-01-train-verite/BACKLOG-lignes.md`) étaient déjà reportées (B781 à B791, contrôle : fichier identique sur 099e6ff8 et sur `main`).
 
 ### Comptes
 
 | Famille | ouvert | à confirmer | non revérifié | fermé | Total |
 |---|---|---|---|---|---|
-| F1 | 36 | 35 | 2 | 27 | 100 |
-| F2 | 110 | 0 | 13 | 2 | 125 |
+| F1 | 35 | 35 | 2 | 28 | 100 |
+| F2 | 111 | 0 | 13 | 2 | 126 |
 | F3 | 104 | 0 | 10 | 1 | 115 |
 | F4 | 98 | 0 | 27 | 0 | 125 |
 | sans famille | 0 | 0 | 0 | 195 | 195 |
-| **Total** | 348 | 35 | 52 | 225 | 660 |
+| **Total** | 348 | 35 | 52 | 226 | 661 |
 
 ### F1 ouverts (au 01/12, après le train vérité)
 
@@ -83,7 +83,6 @@ D'où viennent ces étiquettes :
 - B597 : Marrakech jamais nommé ; voir B765
 - B606 : même défaut que B597
 - B628 : EDHEC et TBS sans « toute l'école »
-- B647 : 5 fiches sur 9 corrigées en prod (01/12) ; reste ESRA Rennes (B781)
 - B714 : 976 libellés « recrutement post-bac (bac + N) » en base ; lire_fiche reformule
 - B716 : psup:30821 toujours à Toulon
 - B762 : psup:39326 toujours « Lyon »
@@ -100,13 +99,16 @@ D'où viennent ces étiquettes :
 
 ### Ce qui reste en F1, par nature (01/12, avant le test avec de vrais élèves)
 
-36 F1 ouverts, 35 à confirmer, 2 non revérifiés (comptes du script ci-dessus) :
+35 F1 ouverts, 35 à confirmer, 2 non revérifiés (comptes du script ci-dessus) :
 - (a) Ce que le modèle ajoute de lui-même, qu'aucune sortie ne dit (jugements, généralités, chiffres dérivés) : B38, B49, B96, B773, B796, B797, B798, B799, B800. Le rendu ne les corrige pas : consigne, vérificateur ou contrôle à concevoir, et à mesurer sur plusieurs passes. B799 : supposé tenir à la place de la ligne dans la sortie, donc peut-être du rendu.
 - (b) Ce qui attend une décision de Matteo : B96 (faire calculer les cumuls par le code plutôt que par le modèle), B488 (comptes N des liens sous bac).
 - (c) Ce qui attend une donnée ou une lecture : les 35 non tranchés, dont B694 (B12, B18, B19, B35, B36, B42, B50, B54, B56, B59, B62, B63, B66, B90, B93, B111, B112, B161, B279, B325, B337, B339, B371, B415, B440, B574, B590, B622, B639, B650, B651, B694, B703, B726, U7), plus B326, B592 non revérifiés.
 - (d) Le site : le taux d'accès dit encore « ont reçu une proposition » (B484, ligne B787).
-- (e) Défauts du rendu ou de la base encore ouverts, corrigeables sans le modèle : B13, B25, B142, B151, B175, B176, B335, B361, B450, B455, B465, B498, B526, B591, B597, B606, B628, B647, B714, B716, B762, B772, B784, B792, B795.
-Les classes (a), (b), (d) et (e) couvrent les 36 ouverts, contrôlé par script ; B96 est en (a) et en (b).
+- (e) Défauts du rendu ou de la base encore ouverts, corrigeables sans le modèle (24), en trois paquets (tri de lecture sur le texte des lignes, Claudette 2, 01/12, à relire) :
+  - (e1) Faux ou trompeur lisible aujourd'hui par un élève, avec l'ampleur que dit la ligne, à sa date, non remesurée le 01/12 (13) : B25 (« 416 BTS SIO », ni fiches ni établissements, 3 passes sur 3 (08/10)) ; B142 (une mention de master listée deux fois, 1 cas) ; B151 (réponse de secours sans la note « non couvert », 1 cas (26/10)) ; B335 (« la seule LAS de Nancy », 1 cas) ; B498 (ville contredite par les coordonnées, 42 fiches (25 hors outre-mer)) ; B591 (HEC dans le bloc d'une recherche « DCG », 1 requête) ; B597 (60 places de Clermont avec Marrakech sans le dire, 1 cas) ; B606 (même cas que B597) ; B628 (« toute l'école » non dit, 2 programmes) ; B714 (« bac + N » lu comme entrée, 976 fiches) ; B716 (psup:30821 à Toulon au lieu de Marseille, 1 fiche) ; B762 (« Lyon » pour Paris et Saint-Étienne, 4 fiches) ; B784 (parts de 2023 et 2024 sans effectif, 82 fiches sans part de 2025).
+  - (e2) Structurel ou non observé : défaut possible, jamais vu (10) : B13, B175, B176, B361, B450, B455, B465, B772, B792, B795. B772 et B795 n'ont plus que leur reste, B792 (`comparer` et prix d'école), non vu au banc ; B361 est une mesure à faire plutôt qu'un défaut (à mon avis F4, non reclassé).
+  - (e3) Donnée mal rangée, sans effet de vérité direct (1) : B526 (47 BTS mode rangés au domaine « ingénieur ») ; à mon avis F3, non reclassé.
+Les classes (a), (b), (d) et (e) couvrent les 35 ouverts, et e1, e2 et e3 couvrent (e) : contrôlé par script ; B96 est en (a) et en (b).
 
 ### F1 à confirmer (non tranchés le 30/11)
 
@@ -131,7 +133,7 @@ B55, B140, B265, B463, B482, B486, B489, B493, B494, B497, B507, B573, B575, B69
 
 ### F1 fermés par le train vérité (en prod le 01/12, #371 c9ede76b)
 
-B418, B490, B496, B510, B543, B577, B711, B765, B771, B779, B780, B794.
+B418, B490, B496, B510, B543, B577, B647, B711, B765, B771, B779, B780, B794.
 
 ### F2 : ce qui manque, par ordre de poids pour un élève
 
@@ -1162,7 +1164,7 @@ Constats corrigés dans la version 2 (B1 à B5, C1 à C11 de Jarvis) : voir le c
 
 | # | Sujet | Mesure | Proposition |
 |---|---|---|---|
-| B647 · F1 · ouvert | TEMA de Reims (psup:26128) « Non publié » alors que la fiche sœur a un devenir | Même RNCP42260 que univ:e00ac5f1a9c (devenir publié) ; clés d'école différentes (AF.32386 contre AF.36207) ; psup:26128 n'a pas de `ecole_devenir_12m` en base (relecture E1 N4) | Moyenne : rattachement InserSup par diplôme et RNCP à la construction, au train du 17/12 ; mesurer combien de fiches sœurs sont dans ce cas **30/11 nuit, train « vérité » (Claudette 1, ordre 2026-11-30-2035) : corrigé sur train/verite-2026-12-01 (38b8f4fd), non servi, base neuve à construire** : devenir unique des sœurs du même RNCP ; 5 fiches sur les 9 relevées, 4 écartées (B781 à B783). La ligne de Claudette 1 classe B647 en F2 ; la famille de la cellule (F1) n'est pas changée ici, à trancher. **01/12 : EN PROD le 01/12 à 09h03, #371 c9ede76b (déploiement Railway fedc95b9, `src_v2_sha` b9a222bd037c, consigne v12 4e8134864012, base 06178b961537)** pour 5 fiches sur les 9 relevées (`docs/prod/2026-12-01-train-verite/RAPPORT.md`, section 7, base neuve, en local ; aucun témoin de prod sur cet item). **Reste ouvert** : ESRA Rennes (B781), sans devenir tant qu'InserSup ne publie pas le diplôme à Rennes. |
+| B647 · F1 · fermé | TEMA de Reims (psup:26128) « Non publié » alors que la fiche sœur a un devenir | Même RNCP42260 que univ:e00ac5f1a9c (devenir publié) ; clés d'école différentes (AF.32386 contre AF.36207) ; psup:26128 n'a pas de `ecole_devenir_12m` en base (relecture E1 N4) | Moyenne : rattachement InserSup par diplôme et RNCP à la construction, au train du 17/12 ; mesurer combien de fiches sœurs sont dans ce cas **30/11 nuit, train « vérité » (Claudette 1, ordre 2026-11-30-2035) : corrigé sur train/verite-2026-12-01 (38b8f4fd), non servi, base neuve à construire** : devenir unique des sœurs du même RNCP ; 5 fiches sur les 9 relevées, 4 écartées (B781 à B783). La ligne de Claudette 1 classait B647 en F2 ; tranché par Jarvis le 01/12 : F1, fermé, le reste en B781 (F2). **01/12 : EN PROD le 01/12 à 09h03, #371 c9ede76b (déploiement Railway fedc95b9, `src_v2_sha` b9a222bd037c, consigne v12 4e8134864012, base 06178b961537)** pour 5 fiches sur les 9 relevées (`docs/prod/2026-12-01-train-verite/RAPPORT.md`, section 7, base neuve, en local ; aucun témoin de prod sur cet item). Reste à part : ESRA Rennes (B781, F2), sans devenir tant qu'InserSup ne publie pas le diplôme à Rennes. |
 | B648 · F3 · ouvert | Libellés bruts du ministère dans les lignes de places | « par Internationaux », « Voie de la diversité », « Post Bac International », « Bac+ 2 International », « AST One Year Intensive Track » (E2 N5) | Basse : table de libellés relue, avec B640 |
 | B649 · F3 · ouvert | Portes réservées comptées comme portes d'entrée | « Formation continue », « Accords de partenariat (5ème année) », « ENS Paris-Saclay », « Institut de l'Engagement » (E1 N1) : depuis la version 3, elles ne sont plus additionnées (« Plusieurs voies ») mais restent des portes | Basse : marquer les portes réservées à la construction |
 | B660 · F2 · ouvert | Places : 56 fiches en « Plusieurs voies », 51 en « Non publié » | Version 3, sur 379 (oracle) : 193 Parcoursup, 79 une porte, 56 plusieurs voies, 51 non publié | À relire avec Matteo : une tuile « Plusieurs voies » est vraie mais peu utile |
@@ -1337,3 +1339,4 @@ Numéros B760 à B779 réservés à ce lot (B740 à B759 : Claudette 1). Mesures
 | B798 · F1 · ouvert | Une part rendue « N sur 10 » sur un effectif plus petit | Rejeu sur la variante b (`results/demo/2026-12-01-rejeu-variante-b/LECTURE.md` (branche feat/rendu-verite-3, c0059253)), T-B490 (psup:11817) : « 8 admis sur 10 avaient eu leur bac sans mention, 2 sur 10 avec mention assez bien » pour 80 % et 20 % de 5 admis (`preuves_variante_b/T-B490__t1.txt:24`, `:26`), dans une réponse qui dit « 5 admis ». Au train, le même tour disait « 4 sur 5 ». Modèle seul (lignes identiques). 1 cas, une passe | À rapprocher de B96 (dérivés) ; mesurer d'abord **01/12, revu en prod** (témoin de prod T1, psup:11817, avant sur 71c8bdff et après sur fedc95b9 (`results/demo/2026-12-01-train-verite-prod-temoins/RAPPORT.md`, section 3, PR #372 343452c2), hors critère) : « 8 admis sur 10 sans mention, 2 sur 10 avec mention assez bien » pour 80 % et 20 % de 5 admis. Pas dans le train. |
 | B799 · F1 · ouvert | La ligne de B490 servie après les parts de candidats, rattachée à elles par le modèle | Rejeu sur la variante b (`results/demo/2026-12-01-rejeu-variante-b/LECTURE.md` (branche feat/rendu-verite-3, c0059253)), T-B490 : « Parmi les candidats en position de recevoir une proposition : 38 % [...]. Mais ces parts ne portent que sur 5 admis » ; dans `lire_fiche`, « Ces parts portent sur 5 admis en 2025 » suit les trois parts de candidats (l. 16 à 19) et précède les parts d'admis qu'elle vise. Au train, le même tour l'avait bien rattachée. Supposé : la place de la ligne ; 1 cas, une passe | Placer la ligne au-dessus des seules parts d'admis, ou nommer les parts qu'elle vise (train, Claudette 1) **01/12, revu en prod** (témoin de prod T1, psup:11817, avant sur 71c8bdff et après sur fedc95b9 (`results/demo/2026-12-01-train-verite-prod-temoins/RAPPORT.md`, section 3, PR #372 343452c2), hors critère) : la réserve des 5 admis rattachée aux parts des candidats de terminale. Pas dans le train. |
 | B800 · F1 · ouvert | Jugement sans source sur les chances d'un candidat en master : « un bon profil peut avoir une bien meilleure probabilité que 18 % » | Témoin de prod du train « vérité » (01/12, déploiement fedc95b9, `results/demo/2026-12-01-train-verite-prod-temoins/RAPPORT.md`, section 3, PR #372), tour M, master MIAGE Lyon 1 (mm:1601172E28DP) : « Un candidat avec un bon profil peut avoir une bien meilleure probabilité que 18 % », juste après la phrase des masters recopiée telle quelle. Aucune sortie ne dit la chance d'un profil ; la consigne v12 (l. 24) interdit de faire du taux d'accès « tes chances ». Modèle seul ; 1 cas, une passe | Même famille que B38 et B49 (jugement du modèle sans source) ; mesurer d'abord sur d'autres tours de master |
+| B801 · F2 · ouvert | Ce qui distingue les deux codes InserJeunes de même libellé n'est pas lu (B496, B543) | Train « vérité » en prod le 01/12 (#371 c9ede76b) : les deux lignes sont dites, et la phrase servie dit qu'on ne sait pas ce qui les distingue ; 66 fiches, 68 groupes (`docs/prod/2026-12-01-train-verite/RAPPORT.md`, section 4). L'hypothèse « diplôme rénové » n'est pas établie (B543) | Lire la nomenclature MEFSTAT, puis dire ce qui distingue les codes ou n'en garder qu'un (base) ; ouvert par Jarvis le 01/12 |
