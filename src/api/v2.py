@@ -322,7 +322,11 @@ ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cc1b698171e1", "prompt_fichier_sha"
 # v2w. Assemblée au train « vérité » (ordre 2026-11-30-2035, décision de Jarvis du 30/11) : rendu du train, rendu
 # vérité 2 et base NEUVE 06178b961537 / ca11f5e2d50d ; src_v2_sha relevé sur git archive de l'arbre final (C6 de
 # l'ensemble). Ce code sert la v2x, et elle seule : la v2w refuse de démarrer (`src_v2_sha`, prompt et base changés).
-ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "a1db3e94d7d1", "prompt_fichier_sha": "b426e2d6aa04",
+# Variante b du train (ordre 2026-12-01-0110, branche train/verite-2026-12-01-b) : le train plus le rendu vérité 3 de
+# Claudette 2 (B794, B795 ; fusion de feat/rendu-verite-3 13458d39) ; src_v2_sha 065efc7eb2ae relevé sur git archive
+# de la fusion 4debd465 (témoin : la même mesure sur le train 099e6ff8 rend a1db3e94d7d1) ; consigne, base et corpus
+# de la v2x inchangés.
+ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "065efc7eb2ae", "prompt_fichier_sha": "b426e2d6aa04",
                "base_sha256": "06178b961537b7092955fea730f485aa1fdb39925ad8c3a7da847f9977d9ee7e"}
 ATTENDU = ATTENDU_V2X   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
