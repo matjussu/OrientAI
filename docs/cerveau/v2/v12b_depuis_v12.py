@@ -1,5 +1,6 @@
-"""Écrit la consigne v12b depuis la v12, à l'octet (ordre 2026-11-30-1950, Claudette 2). PROPOSITION, à part : Matteo
-peut choisir la v12 seule. Raisons et mesures : `docs/cerveau/v2/CONCEPTION-v12-texte-du-modele.md`.
+"""Écrit la consigne v12b depuis la v12, à l'octet (ordre 2026-11-30-1950, Claudette 2). ÉCARTÉE par Matteo le 01/12
+(16166 à 16170, pas de principes généraux) ; gardée pour la trace. Elle part de la v12 proposée du 30/11 (b426e2d6aa04,
+`v12_depuis_v11.py --l24 fiche --l7 recrite`) et refuse la v12 validée. Raisons et mesures : `docs/cerveau/v2/CONCEPTION-v12-texte-du-modele.md`.
 
 Deux principes, et eux seuls :
 - l.25 réécrite (B772) : une absence se dit comme une absence de nos sources ; « non publié » seulement quand l'outil

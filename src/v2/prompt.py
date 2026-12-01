@@ -41,7 +41,9 @@
 - v12 : version v2x, ordre 2026-11-30-1950 (`docs/cerveau/v2/prompt_conseiller_v12.txt`, écrit par
   `docs/cerveau/v2/v12_depuis_v11.py` depuis la v11 à l'octet : l.7 et l.24, le taux d'accès dans les mots de la phrase
   validée par Matteo le 30/11 (16149, B484) ; l.47, le salaire du débutant selon l'Onisep que rend metiers (B779)).
-  PROPOSITION : figée ici pour être jouée et relue ; à servir seulement après la validation par Matteo du texte exact.
+  Texte VALIDÉ par Matteo le 01/12 (Telegram 16166 à 16170, ordre 2026-12-01-0825) : l.24, la définition du taux
+  d'accès dans la consigne, mot pour mot ; l.7 sans l'exemple du taux d'accès ; l.47 telle que proposée. Avant : la
+  proposition servie du 30/11, b426e2d6aa04, reste écrite par `--l24 fiche --l7 recrite`.
 """
 from __future__ import annotations
 
@@ -69,7 +71,7 @@ VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e023
            "v8": "6cc3df7891b47eb46a9f7409395549301f383bd70462cebb685cee483184eec1",
            "v10": "8c50fd5d24421a0c44b8979fb21acfe588c21c4dac5da62f23d7b3dac7c192b6",
            "v11": "b76f2e49189ea79747a4d71368e0ce15714f223e36652d6bea65345c2e961ee3",
-           "v12": "b426e2d6aa04711600f98a1f94ade753f8667000fd4d153af30653ddb525a293"}
+           "v12": "4e813486401206b23627221e6eb645f04948f59c2e7ac5a9e8d69780beab51b7"}
 
 
 class PromptModifie(RuntimeError):

@@ -1,5 +1,5 @@
-"""Écrit la consigne v12 depuis la v11, à l'octet (ordre 2026-11-30-1950, Claudette 2). PROPOSITION : rien n'est servi
-sans la validation par Matteo du texte exact.
+"""Écrit la consigne v12 depuis la v11, à l'octet (ordre 2026-11-30-1950, Claudette 2). Texte VALIDÉ par Matteo
+le 01/12 (voir plus bas).
 
 Trois lignes changent, et elles seules :
 - l.7 (B484, demande de Jarvis du 30/11) : l'exemple « 1 candidat sur 2 a reçu une proposition » est la lecture
@@ -23,9 +23,14 @@ clé `resume`), pas dans la consigne du conseiller. Voir `docs/memoire/textes_va
 
 Contrôle de recopie : `--verifier <note d'ordre>` exige que PHRASE_TAUX figure telle quelle dans la note d'ordre du vault.
 
-Usage : python docs/cerveau/v2/v12_depuis_v11.py [--l24 fiche|a_trou] [--l7 recrite|sans_exemple]
-        [--verifier <chemin de la note d'ordre>]
-Par défaut, la proposition servie : --l24 fiche --l7 recrite.
+VALIDÉE par Matteo le 01/12 (Telegram 16166 à 16170, note d'ordre 2026-12-01-0825) : l.24 au texte validé
+(L24_V12_VALIDEE, la définition dans la consigne), l.7 sans l'exemple du taux d'accès (L7_V12_SANS_EXEMPLE), l.47 telle
+que proposée. Les variantes d'avant restent nommées : --l24 fiche (proposition servie du 30/11, b426e2d6aa04),
+--l24 a_trou, --l7 recrite. La v12b (principes généraux) est écartée.
+
+Usage : python docs/cerveau/v2/v12_depuis_v11.py [--l24 validee|fiche|a_trou] [--l7 sans_exemple|recrite]
+        [--verifier <note d'ordre du 30/11>] [--verifier-validee <note d'ordre du 01/12>]
+Par défaut, la version validée : --l24 validee --l7 sans_exemple.
 """
 from __future__ import annotations
 
@@ -67,11 +72,20 @@ L7_V12_SANS_EXEMPLE = ("- Dis les chiffres comme on les dit à l'oral : « 7 dip
                        "après », ou le pourcentage arrondi à l'unité. N'arrondis qu'un pourcentage rendu par un outil, vers "
                        "une fraction de 2, 3, 4, 5 ou 10, sans t'en écarter de plus de 2 points et demi.\n")
 
-VARIANTES_L24 = {"fiche": L24_V12, "a_trou": L24_V12_A_TROU}
-VARIANTES_L7 = {"recrite": L7_V12, "sans_exemple": L7_V12_SANS_EXEMPLE}
+# Ligne 24 VALIDÉE par Matteo le 01/12 (Telegram 16166 à 16170, note d'ordre 2026-12-01-0825) : la définition dans la
+# consigne, car un élève peut demander « c'est quoi le taux d'accès » sans fiche lue. Recopiée de la note d'ordre et
+# contrôlée contre elle à l'octet (`--verifier-validee`).
+L24_V12_VALIDEE = ("- Le taux d'accès n'est pas une chance d'être admis. C'est, sur tous les candidats qui ont postulé à "
+                   "une formation, la part de ceux qui ont reçu une proposition d'admission, ou qui en auraient reçu une "
+                   "s'ils n'étaient pas déjà partis ailleurs. Certains l'acceptent, d'autres la refusent. Quand une fiche "
+                   "te donne cette phrase avec son chiffre, reprends-la telle quelle. Ne le transforme jamais en « tes "
+                   "chances ».\n")
+
+VARIANTES_L24 = {"validee": L24_V12_VALIDEE, "fiche": L24_V12, "a_trou": L24_V12_A_TROU}
+VARIANTES_L7 = {"sans_exemple": L7_V12_SANS_EXEMPLE, "recrite": L7_V12}
 
 
-def v12_depuis(texte_v11: str, l24: str = "fiche", l7: str = "recrite") -> str:
+def v12_depuis(texte_v11: str, l24: str = "validee", l7: str = "sans_exemple") -> str:
     lignes = texte_v11.splitlines(keepends=True)
     for numero, avant, apres in ((7, L7_V11, VARIANTES_L7[l7]), (24, L24_V11, VARIANTES_L24[l24]),
                                  (47, L47_V11, L47_V12)):
@@ -84,9 +98,15 @@ def v12_depuis(texte_v11: str, l24: str = "fiche", l7: str = "recrite") -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--verifier")
-    ap.add_argument("--l24", choices=sorted(VARIANTES_L24), default="fiche")
-    ap.add_argument("--l7", choices=sorted(VARIANTES_L7), default="recrite")
+    ap.add_argument("--verifier-validee")
+    ap.add_argument("--l24", choices=sorted(VARIANTES_L24), default="validee")
+    ap.add_argument("--l7", choices=sorted(VARIANTES_L7), default="sans_exemple")
     a = ap.parse_args()
+    if a.verifier_validee:
+        note = Path(a.verifier_validee).read_text(encoding="utf-8")
+        if f"« {L24_V12_VALIDEE.rstrip(chr(10))} »" not in note:
+            raise SystemExit("L24_V12_VALIDEE absente telle quelle de la note d'ordre")
+        print("L24_V12_VALIDEE présente telle quelle dans", a.verifier_validee)
     if a.verifier:
         note = Path(a.verifier).read_text(encoding="utf-8")
         if f"« {PHRASE_TAUX} »" not in note:
