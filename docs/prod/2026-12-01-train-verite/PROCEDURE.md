@@ -86,3 +86,26 @@ Dans cet ordre : variable `ORIENTIA_BASE_C_PATH` remise à `data/embeddings/base
 (`--skip-deploys`), puis `railway up` depuis l'export de 71c8bdff (section 1, point 5), puis revert de la fusion sur
 `main`. Les deux bases restent sur le volume ; rien n'est supprimé. Le retour arrière remet les défauts du train et l'ancienne consigne, et
 seulement eux.
+
+## 5. Variante b (ordre 2026-12-01-0110) : si Matteo la retient à la place du train
+
+Branche `train/verite-2026-12-01-b`, tête e6b2ed9a : le train (099e6ff8) plus le rendu vérité 3 de Claudette 2 (B794 :
+voie de SCEI dans le nom de la ligne ; B795 : « pas encore repris ici » dit que le chiffre est publié à la source),
+fusion 4debd465. Suite complète verte sur e6b2ed9a (rapport, section 12).
+
+Pour la mise en prod, **rien d'autre ne change que le commit et `src_v2_sha`** :
+
+| Empreinte | Train | Variante b |
+|---|---|---|
+| commit à fusionner (PR) | tête de `train/verite-2026-12-01` | e6b2ed9a, tête de `train/verite-2026-12-01-b` |
+| `src_v2_sha` | a1db3e94d7d1 | 065efc7eb2ae (`git archive` de 4debd465 ; C6 e6b2ed9a) |
+| `base_sha_fichier`, `base_empreinte` | 06178b961537, ca11f5e2d50d | inchangés |
+| `prompt_fichier_sha` | b426e2d6aa04 | inchangé |
+| `corpus_sha` | 1c66a8112920 | inchangé |
+| version | v2x | inchangée |
+
+Mêmes gestes (sections 1 à 4), même base, même dossier du volume, même variable, même retour arrière. Seuls changent :
+la PR (ouverte depuis `train/verite-2026-12-01-b`), l'export de la fusion (`sha_src_v2` imprimé égal à 065efc7eb2ae) et
+la colonne « Après » de `/health` pour `src_v2_sha`. Les deux branches ne se fusionnent pas l'une après l'autre : on en
+retient une. Témoins de la section 3 inchangés, plus ceux de Claudette 2 pour B794 et B795
+(`results/demo/2026-12-01-rendu-verite-3/RAPPORT.md`).

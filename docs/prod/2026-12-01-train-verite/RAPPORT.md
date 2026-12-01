@@ -22,6 +22,7 @@ Traces : `clairiere/ref/train-verite-2026-12-01/bruts/`. Aucun appel payant, auc
 | Rendu vérité 2 (Claudette 2) | fusion b0cec8dc | B771, B38, B772, B780 ; **B780 à valider par Matteo** (section 11) |
 | Consigne v12 et B418 (Claudette 2) | fusion 8cc336a3 | **PROPOSITION à valider par Matteo** ; version v2x (section 11) |
 | Suite complète | | **verte** sur la tête assemblée 2acd03af : 352 unités, 6 968 tests verts, 89 sautés, 0 échec (section 11) |
+| Variante b (ordre 2026-12-01-0110) | branche `train/verite-2026-12-01-b`, fusion 4debd465, C6 e6b2ed9a | le train plus B794 et B795 (Claudette 2) ; **suite complète verte** : 353 unités, 6 972 verts, 89 sautés, 0 échec ; `src_v2_sha` 065efc7eb2ae (section 12) |
 
 `src_v2_sha` de la tête assemblée 8cc336a3 : a1db3e94d7d1 (`git archive`, calcul de `src/api/v2.py:sha_src_v2` ; le
 même calcul redonne cc1b698171e1 sur 71c8bdff, la prod ; fdb1268abb43 sur le train seul, b3d9b3e3). Prompt v12
@@ -312,3 +313,55 @@ Trois segments, deux arrêts expliqués :
 Avant le lanceur, un premier essai en un seul processus avait été coupé par la garde (mémoire 979 Mo à 37 %, le processus
 grossit en accumulant outils et bases), avec 8 échecs non nommés (résumé non écrit). Le passage complet par le lanceur,
 qui joue chaque fichier, en tient lieu ; leur cause n'est pas établie (hypothèse : le catalogue 2026 non posé).
+
+## 12. Variante b : le train plus le rendu vérité 3 (ordre 2026-12-01-0110, nuit du 01/12)
+
+Seconde option pour Matteo, à côté du train, qui reste l'option sûre et n'est pas modifié (`origin/train/verite-2026-12-01`
+toujours 099e6ff8). L'éclaireur du train (Claudette 2, 13 tours) a montré que B771 et B772 ne passent pas devant le
+modèle ; elle les a repris sur `feat/rendu-verite-3` (13458d39, partie de 099e6ff8), rapport
+`results/demo/2026-12-01-rendu-verite-3/RAPPORT.md` :
+
+- B794 (e03aa446), rendu de `suites` : la voie d'une ligne de SCEI entre dans son nom (« ECOLE POLYTECHNIQUE, voie
+  Info. : 89 »), toutes les lignes en « nom : N » ; la marque de B771 est retirée.
+- B795 (b6696b6f), rendu de `lire_fiche` : une raison « pas encore repris ici » dit que le chiffre est publié à la source
+  (« à lire sur la page officielle de la formation (session N) : le chiffre y est publié, c'est nous qui ne l'avons pas
+  encore repris »).
+
+Branche `train/verite-2026-12-01-b` (poussée, sans PR), worktree `clairiere/worktrees/moteur-train-verite-b` (données
+copiées du worktree du train, base liée sur `ref/train-verite-2026-12-01/base/`) :
+
+1. Fusion 4debd465 de `origin/feat/rendu-verite-3` dans 099e6ff8, sans conflit. 13458d39 descend de 099e6ff8 : l'arbre de
+   la fusion est celui de 13458d39 (`git diff 13458d39 4debd465` vide). Fichiers de code : `src/v2/prepas.py`,
+   `src/v2/outils.py`. Tests touchés par la reprise : `test_p5_detail_garde_la_session` de `test_relecture_v3b.py`
+   (forme figée de la raison, adaptée) et `test_rendu_verite_2.py`, dont les deux tests de la marque de B771 sont retirés
+   et remplacés dans `tests/test_rendu_verite_3.py` (nouveau, 6 tests).
+2. C6 (e6b2ed9a) : `src_v2_sha` 065efc7eb2ae, calcul de `sha_src_v2` sur un `git archive` de 4debd465 ; témoin : le même
+   calcul sur un `git archive` de 099e6ff8 rend a1db3e94d7d1, l'empreinte du train. Posé dans `ATTENDU_V2X`
+   (`src/api/v2.py`) et `docs/prod/empreintes_attendues.json`. Consigne v12 b426e2d6aa04, base 06178b961537 /
+   ca11f5e2d50d et corpus 1c66a8112920 inchangés, version v2x inchangée. Contrôle d'image et tests d'empreinte
+   (`test_image_*`, `test_garde_version`, `test_v2_route`, `test_v2g_instance`, `test_fiches_c5_base`,
+   `test_limite_tour`, `test_mode_verificateur`, `test_rendu_verite_3`) : 10 fichiers, 93 verts. Témoin négatif : sur un
+   export de 4debd465 (sans le C6), `test_v2_route.py` rougit sur l'empreinte (2 échecs) ; le contrôle discrimine.
+
+### Suite complète de la variante (01/12, 01h10-02h46)
+
+Même montage que la suite du train (section 11) : `suite_locale.sh`, un fichier par processus, sous le verrou
+`/tmp/clairiere-lourd.lock` et la garde, sans `unshare`, base 06178b961537, catalogue 2026 de la construction du 30/11.
+Tête e6b2ed9a. **353 unités sur 353, 6 972 tests verts, 89 sautés, 0 échec, d'un seul passage.**
+`test_v2_lotC.py` : 22 verts en 27 min 14. Point bas de mémoire disponible : 1 795 Mo (`test_visite_de_la_base.py`,
+garde à 1 024 Mo) ; C: jamais sous 13 899 Mo (`test_domaines.py`, garde à 10 240 Mo).
+Traces : `clairiere/ref/train-verite-2026-12-01/suite-b/` (journal, liste des unités, comparateur et sa sortie).
+
+Ce qui diffère du train, fichier par fichier (comparateur `comparer_au_train.py`, dernier passage de chaque fichier
+dans les trois segments du train ; il s'arrête si l'une des deux lectures rend moins de 300 unités) :
+
+| Fichier | Train | Variante b |
+|---|---|---|
+| `tests/test_rendu_verite_2.py` | 11 verts | 9 verts (les deux tests de B771 déplacés) |
+| `tests/test_rendu_verite_3.py` | absent | 6 verts |
+
+Aucune autre unité ne change de compte ni de code de sortie : +6 - 2 = les 4 tests verts de plus (6 968 contre 6 972),
+sautés 89 des deux côtés. Rien dans les résultats ne distingue la variante du train hors des deux reprises.
+
+Reste ouvert : l'effet de B794 et B795 devant le modèle. Claudette 2 rejoue deux tours sur la variante (ordre de
+Jarvis) ; la suite ne mesure que le rendu des outils, pas sa lecture par le modèle.
