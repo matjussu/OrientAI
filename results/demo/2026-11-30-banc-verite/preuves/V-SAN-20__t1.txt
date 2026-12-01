@@ -1,0 +1,66 @@
+# Preuves de V-SAN-20__t1 (base 9956b97769a3) ; outils appelés au tour : ['chercher_connaissance', 'metiers', 'mettre_a_jour_profil'] ; fiches : []
+
+## metiers {"metier": "infirmier"} (arguments lus dans l'étape « je cherche le chemin vers le métier infirmier »)
+Métier : infirmier/ère.
+[[f-b2daa1e5]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en formation).
+Formation minimale (Onisep) : la fiche Onisep cite 1 formation minimale, dans ma base ; liste complète :
+- [[m-2158b479]] « diplôme d'État d'infirmier » (338 formations de ce diplôme dans ma base)
+[[f-1f8534ab]] voie d'accès (texte de la fiche Onisep) : « Le DE (diplôme d'État) infirmier est obligatoire pour exercer. Il se prépare en 3 ans dans les Ifsi (instituts de formation aux soins infirmiers), qui sélectionnent sur dossier via Parcoursup. Quelques instituts proposent d'intégrer la 2e année du cursus après un PASS ou une LAS. Les titulaires des diplômes d'Etat d'aide-soignant et d'auxiliaire de puériculture non titulaires du bac peuvent, après 3 années d'exercice, bénéficier d'une procédure spécifique d'accès (sur entretien et épreuves) au DE d'infirmier. Niveau bac + 3 DE infirmier »
+[[f-b01fa2a6]] salaire du débutant selon l'Onisep (Idéo-Fiches métiers du 15/09/2026), à citer tel quel avec sa précision et en nommant l'Onisep : « A partir de 1890 euros brut par mois, dans la fonction publique »
+[[f-796623a5]] intégrer le marché du travail, selon l'Onisep (Idéo-Fiches métiers du 15/09/2026 ; texte non daté par la source, ce n'est pas une projection chiffrée) : « De forts besoins : Vieillissement de la population, développement des maladies chroniques, craintes sanitaires… les besoins en professionnels de santé ne cessent d’augmenter, dans tout type de structures. Les besoins en soins infirmiers sont les plus créateurs d’emploi. En zones « sous-dotées », l’installation en libérale est encouragée par des aides ciblées (pour des locaux professionnels par exemple).
+En formation continue : Tout au long de leur carrière, les infirmiers bénéficient de formations professionnelles permettant de maintenir leur niveau de connaissances et de diversifier leurs savoirs et leurs compétences (soins palliatifs, risques cardiovasculaires, endométriose, santé mentale et psychiatrie, santé au travail...).
+Évoluer en se spécialisant : Le DE (diplômes d'État) d’infirmier donne accès à d’autres DE, parfois avec un certain nombre d’années de pratique requis. Quatre DE de spécialisation : DE d’infirmier anesthésiste (IADE) ; DE d’infirmier de bloc opératoire (IBODE) ; DE de puériculture (DEP) ; DE d’infirmier en pratique avancée (IPA). Autre possibilité : un DE cadre de santé pour encadrer une unité de soins ou devenir formateur ou formatrice en institut de formation en soins infirmiers ou d'aides-soignants. »
+
+## sections de procédure citées : clairiere-reperes (3 section(s) dans sections.jsonl)
+[clairiere-reperes-02] Alternance en BUT
+Selon Eduscol, la formation en alternance du BUT s'étend sur tout ou une partie du cursus. Aucun texte national ne fixe l'année où l'alternance commence : cela dépend de l'IUT et de la spécialité. Pour une formation précise, il faut regarder sa fiche Parcoursup ou le site de l'IUT.
+[clairiere-reperes-03] Bourses des formations sanitaires et sociales
+Les bourses des formations sanitaires et sociales (par exemple infirmier ou aide-soignant) sont attribuées par les conseils régionaux : il n'existe pas de barème national. En Normandie et en Centre-Val de Loire, la demande passe par le Crous, avec le dossier social étudiant ; ailleurs, elle se fait auprès de la Région, sur son site. La page de etudiant.gouv.fr sur les bourses régionales donne le lien vers chaque Région.
+[clairiere-reperes-04] Salaires des diplômés
+Les salaires publiés par le ministère (dispositif InserSup) sont donnés par diplôme et par établissement, en salaire net mensuel médian ; les plus récents concernent les diplômés de 2022, mesurés 12 mois après leur diplôme. Le ministère ne publie pas de salaire national par spécialité. Quand un établissement compte trop peu de diplômés, son salaire n'est pas publié.
+
+
+## sections de procédure citées : psup-apprentissage (2 section(s) dans sections.jsonl)
+[psup-apprentissage-01] Quelle est la condition pour suivre une formation en apprentissage ?
+Pour intégrer une formation en apprentissage et être rémunéré, vous devez trouver un contrat d’apprentissage avec une entreprise.
+[psup-apprentissage-02] Les formations s‘engagent
+Les formations par apprentissage étant gratuites pour les apprentis (cf. article L6211-1 du code du travail), les établissements proposant des formations par apprentissage sur Parcoursup s’engagent à n’exiger aucun frais de quelque nature que ce soit (y compris frais de dossier ou d’entretien).
+
+## sections de procédure citées : sp-cumul-bourse-f18291 (2 section(s) dans sections.jsonl)
+[sp-cumul-bourse-f18291-01] Avec quelles aides financières peut-on cumuler la bourse sur critères sociaux ?
+Vous pouvez cumuler la bourse sur critères sociaux avec les aides suivantes :
+
+Bourses Talents (ex-allocation pour la diversité dans la fonction publique)
+Bourse Erasmus
+Aide au mérite
+Aide à la mobilité pour l'étudiant en Master
+Bourse accordée par une collectivité territoriale
+Prime d'activité.
+
+Par contre, la bourse sur critères sociaux n'est pas cumulable avec les aides suivantes :
+
+Aide d'urgence annuelle
+Bourse d'un autre ministère que celui de l'enseignement supérieur
+Aide de formation permanente ou d'insertion professionnelle
+Bourse d'un gouvernement étranger.
+[sp-cumul-bourse-f18291-02] Avec quel emploi peut-on cumuler la bourse sur critères sociaux ?
+En principe, vous pouvez cumuler votre bourse sur critères sociaux avec une activité professionnelle. Pour cela, vous devez respecter l'obligation d'assiduité aux cours et aux examens.
+
+Toutefois, ce cumul est impossible si vous êtes dans l'une des situations suivantes :
+
+Vous êtes fonctionnaire
+Vous avez réussi un concours de l'internat (en médecine par exemple)
+Vous êtes inscrit à France Travail (anciennement Pôle emploi)
+Vous êtes en contrat d'apprentissage, de professionnalisation ou en congé individuel de formation.
+
+À savoir
+
+Vous pouvez cumuler la bourse sur critère sociaux avec un contrat de service civique.
+
+Peut-on cumuler la bourse sur critères sociaux avec un stage rémunéré ?
+
+Oui, vous pouvez cumuler la bourse sur critères sociaux avec un stage obligatoire, rémunéré et intégré dans votre cursus de formation.
+
+Le cumul est possible même si ce stage est à temps complet.
+
+## sections de procédure citées : onisep_ideo_fiches_metiers (0 section(s) dans sections.jsonl)

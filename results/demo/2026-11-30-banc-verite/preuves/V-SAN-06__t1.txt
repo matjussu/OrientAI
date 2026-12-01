@@ -1,0 +1,133 @@
+# Preuves de V-SAN-06__t1 (base 9956b97769a3) ; outils appelés au tour : ['chercher_connaissance', 'chercher_formations', 'lire_fiche', 'mettre_a_jour_profil', 'trouver_formation'] ; fiches : ['psup:28053', 'psup:4591']
+
+## lire_fiche detail=true ['psup:28053', 'psup:4591']
+Définitions données une fois par notion, avec la première fiche qui la porte.
+
+[fiche psup:28053] Certificat de capacité d'Orthophoniste | Unité de formation et de recherche de médecine Université de Montpellier | Montpellier (Hérault) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=28053&typeBac=0&originePc=0
+Nom sur Parcoursup : Unité de formation et de recherche de médecine Université de Montpellier (34) ; Certificat de capacité d'Orthophoniste
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1). Définition : Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, rattachée à cette formation par son établissement ou par sa commune dans les données Parcoursup de l'apprentissage ; leur absence ne prouve pas qu'aucune alternance n'existe. Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 231 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 38 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 1967 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 83 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- Frais de scolarité par an : 563 euros (2026, S3). Définition : Frais de scolarité par an (détail du coût, présent seulement quand la source le publie)
+- Frais de scolarité selon l'Onisep, période non précisée par ce chiffre : 2815 euros (2026, S3). Définition : Frais de scolarité en un seul montant, tel que l'Onisep le publie : ce chiffre seul ne dit pas la période qu'il couvre (une année, le cycle ou un mois), à lire avec le texte de la source (relecture de la prod, M5, 17/11 : sur 590 fiches sans montant par an, la source ne dit pas la période, et dit « par mois » ou « la première année » sur 3 d'entre elles)
+- Texte publié par la source : 2815 euros en 2026 (563 euros par an) (2026, S3). Définition : Texte publié par la source (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), donné pour chaque diplôme dont il est tiré. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 100 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 45 % (session 2025, S4). Définition : parmi les admis, la part de ceux qui ont reçu leur proposition dès l'ouverture de la phase principale (les autres l'ont reçue plus tard), et non la part de ceux qui l'ont acceptée ce jour-là
+- Part de boursiers : 21 % (session 2025, S4) ; 15 % (session 2024, S5) ; 30 % (session 2023, S6). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 97 % (session 2025, S4) ; 97 % (session 2024, S5) ; 89 % (session 2023, S6). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 33 % (session 2025, S4). Définition : Part des admis néo-bacheliers issus de la même académie (en Île-de-France, Paris, Créteil et Versailles comptent comme une seule académie). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 8 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 38 % (session 2025, S4) ; 42 % (session 2024, S5) ; 65 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 46 % (session 2025, S4) ; 42 % (session 2024, S5) ; 26 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 8 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 63 % (session 2025, S4). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 38 places (session 2025, page relevée le 2026-09-25, S2) ; 38 places (session 2024, S5) ; 38 places (session 2023, S6). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 95 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 5 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 4 % (session 2025, S4) ; 6 % (session 2024, S5) ; 7 % (session 2023, S6). Définition : pour une formation Parcoursup, la part des candidats classés jusqu'au rang du dernier appelé, donc en position de recevoir une proposition, et non la part de ceux qui en ont reçu une. Pour un master, le rang du dernier appelé rapporté au nombre de candidatures. Ne dit pas : La chance d'un candidat en particulier, ni les places divisées par les vœux
+- Candidats en phase principale : 1790 candidats (session 2024, S5) ; 1572 candidats (session 2023, S6). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023
+
+---
+
+[fiche psup:4591] Licence - Humanités - Parcours Etude et pratique du français (préparation à l'entrée aux écoles d'orthophonie) | mention Humanités | Université Paul Valery - Montpellier 3 | Montpellier (Hérault) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4591&typeBac=0&originePc=0
+Nom sur Parcoursup : Université de Montpellier Paul-Valéry (34) ; Licence - Humanités - Parcours Etude et pratique du français (préparation à l'entrée aux écoles d'orthophonie)
+- Définition, formation non sélective avec un taux d'accès inférieur à 100 % : quand les candidatures dépassent les places, l'établissement prononce les inscriptions, dans la limite des places, au regard de la cohérence entre le projet de formation, les acquis de la formation antérieure et les compétences du candidat, d'une part, et les caractéristiques de la formation, d'autre part. Code de l'éducation, article L612-3, IV (version en vigueur, modifiée par la loi n° 2025-1249 du 22/12/2025) : « IV.-Pour l'accès aux formations autres que celles prévues au VI, lorsque le nombre de candidatures excède les capacités d'accueil d'une formation, les inscriptions sont prononcées par le président ou le directeur de l'établissement dans la limite des capacités d'accueil, au regard de la cohérence entre, d'une part, le projet de formation du candidat, les acquis de sa formation antérieure et ses compétences et, d'autre part, les caractéristiques de la formation. » Source : Légifrance (copie codes.droit.org, à jour au 01/10/2026), fichier code-education-codes-droit-org-lastup-2026-10-01.xml, sha256 822d91cd210e.
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation)
+- Candidats ayant choisi d'intégrer la formation : 44 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 475 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 214 candidats (session 2025, page relevée le 2026-09-25, S2)
+- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (promotion 2023,2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (4 diplômés sortis des études))
+- Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024, S5) : Que deviennent les 713 diplômés suivis de cette mention en France, 12 mois après : 7 % ont un emploi salarié en France ; 84 % continuent leurs études en France ; 9 % sont dans une autre situation que la source ne détaille pas
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 99 % (session 2025, S6)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S6)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 1 % (session 2025, S6)
+- Part des admis dès l'ouverture de la phase principale : 9 % (session 2025, S6)
+- Part de boursiers : 14 % (session 2025, S6) ; 18 % (session 2024, S7) ; 22 % (session 2023, S8)
+- Part de filles : 98 % (session 2025, S6) ; 95 % (session 2024, S7) ; 100 % (session 2023, S8)
+- Part d'admis de la même académie : 54 % (session 2025, S6)
+- Part mention assez bien : 51 % (session 2025, S6)
+- Part mention bien : 20 % (session 2025, S6) ; 27 % (session 2024, S7) ; 22 % (session 2023, S8)
+- Part sans mention : 17 % (session 2025, S6)
+- Part mention très bien : 11 % (session 2025, S6) ; 3 % (session 2024, S7) ; 0 % (session 2023, S8)
+- Part mention très bien avec félicitations : 0 % (session 2025, S6)
+- Part de néo-bacheliers : 81 % (session 2025, S6)
+- Places : 45 places (session 2025, page relevée le 2026-09-25, S2) ; 45 places (session 2024, S7) ; 40 places (session 2023, S8)
+- Répartition des admis, autres diplômes : 2 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 96 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 2 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 45 % (session 2025, S6) ; 53 % (session 2024, S7) ; 62 % (session 2023, S8)
+- Candidats en phase principale : 591 candidats (session 2024, S7) ; 548 candidats (session 2023, S8)
+- Poursuites d'études citées par l'Onisep après ce diplôme (Humanités) (au niveau national ; aucune n'est une garantie d'admission, S9) : master mention histoire, civilisations, patrimoine (73 fiches en base) ; master mention métiers du livre et de l'édition (24 fiches en base) ; master mention histoire de la philosophie (1 fiche en base) ; master mention philosophie (52 fiches en base) ; licence pro mention métiers du livre : documentation et bibliothèques (8 fiches en base) ; master mention histoire (117 fiches en base) ; master mention histoire et philosophie des sciences (3 fiches en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), données fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024 ; S6 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S9 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+## sections de procédure citées : legi-arrete-orthophonie-2026 (3 section(s) dans sections.jsonl)
+[legi-arrete-orthophonie-2026-01] Article 1
+Les candidats à une inscription en vue du certificat de capacité d'orthophoniste justifient :
+1° Soit du baccalauréat ;
+2° Soit du diplôme d'accès aux études universitaires ;
+3° Soit d'un diplôme français ou étranger admis en dispense ou équivalence du baccalauréat en application de la réglementation nationale ;
+4° Soit d'une qualification ou d'une expérience jugées suffisantes.
+[legi-arrete-orthophonie-2026-02] Article 2
+L'admission des candidats est précédée de la procédure de préinscription prévue aux articles L. 612-3 et L. 612-3-2 du code de l'éducation et organisée selon les dispositions du chapitre II du titre Ier du livre VI du même code.
+Les capacités d'accueil équivalent au nombre des étudiants admis à entreprendre des études en vue du certificat de capacité d'orthophoniste, fixé chaque année en application de l'article L. 4383-2 du code de la santé publique et par arrêté des ministres chargés de la santé et de l'enseignement supérieur. Le nombre de places ouvertes ne peut excéder la capacité d'accueil autorisée par établissement de formation. Les capacités d'accueil sont actualisées, si nécessaire, au plus tard au terme de la phase principale de la procédure de préinscription.
+[legi-arrete-orthophonie-2026-03] Article 2
+Conformément à l'article D. 612-1-11 du code de l'éducation, plusieurs établissements proposant la formation d'orthophoniste peuvent se regrouper en vue de faire l'objet d'un même vœu, dit multiple, et constituent une commission d'examen des vœux. Le nombre total de vœux d'inscription pour les études en vue du certificat de capacité d'orthophoniste est limité à 5 par candidat.
+La commission d'examen des vœux formée au sein de chaque établissement ou au sein du regroupement examine les dossiers selon les modalités définies aux articles D. 612-1-13 et D. 612-1-14 du code de l'éducation. Après examen des dossiers de candidature, la commission d'examen des vœux établit une liste de candidats soumis à un entretien.
+A l'issue de ces entretiens, la commission d'examen des vœux ordonne les candidatures retenues et établit une liste de candidats admis.
+
+## sections de procédure citées : legi-code-educ-titre3-sante (6 section(s) dans sections.jsonl)
+[legi-code-educ-titre3-sante-01] Article R632-20
+La durée du troisième cycle des études de médecine est comprise entre trois et six ans. Elle est fixée, pour chaque spécialité, par les maquettes de formation définies par arrêté des ministres chargés de l'enseignement supérieur et de la santé et du ministre de la défense.
+
+Le troisième cycle est organisé en trois phases à l'exception des spécialités dont la durée est de trois ans et qui comprennent deux phases, les phases 1 et 2.
+[legi-code-educ-titre3-sante-02] Article D633
+I.-Le troisième cycle court des études pharmaceutiques est accessible aux étudiants et élèves pharmaciens des armées ayant obtenu la validation du deuxième cycle des études pharmaceutiques.
+
+Sa durée est d'un an, composé de deux semestres.
+
+Les diplômes d'études spécialisées du troisième cycle court des études pharmaceutiques, dont la liste est fixée par arrêté des ministres chargés de l'enseignement supérieur, de la santé et du ministre de la défense, sont délivrés par les universités, accréditées à cet effet par arrêté du ministre chargé de l'enseignement supérieur.
+
+II.-Le diplôme d'Etat de docteur en pharmacie est conféré après validation d'un troisième cycle et soutenance avec succès d'une thèse d'exercice.
+[legi-code-educ-titre3-sante-03] Article D636-48
+Le diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique est un diplôme national de l'enseignement supérieur conférant à son titulaire le grade de licence. Il atteste des compétences scientifiques et professionnelles pour exercer les activités du métier de manipulateur d'électroradiologie médicale.
+
+La formation préparant au diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique s'inscrit dans le cadre de l'architecture européenne des études définie par l'article D. 123-13.
+
+La formation est organisée en six semestres validés par l'obtention de 180 crédits du système européen d'unités d'enseignement capitalisables et transférables (ECTS).
+[legi-code-educ-titre3-sante-04] Article D636-50
+Le diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique est préparé :
+
+1° Par la voie de la formation initiale sous statut étudiant, dans les lycées publics et privés sous contrat ;
+
+2° Par voie de la formation professionnelle continue, dans les centres de formation professionnelle déclarés conformément aux dispositions du livre III de la sixième partie du code du travail ;
+
+3° Par la voie de l'apprentissage définie au livre II de la sixième partie du même code.
+[legi-code-educ-titre3-sante-05] Article D636-51
+Pour accéder à la formation, les étudiants doivent justifier :
+
+1° Soit du baccalauréat, du diplôme d'accès aux études universitaires ou d'un diplôme français ou étranger admis en dispense ou en équivalence du baccalauréat ;
+
+2° Soit d'un diplôme classé au niveau 4 du répertoire national des certifications professionnelles.
+[legi-code-educ-titre3-sante-06] Article D636-18
+Les études en vue du certificat de capacité d'orthophoniste comportent dix semestres de formation et se composent de deux cycles :
+
+1° Le premier cycle, défini à la sous-section 2, comprend six semestres de formation validés par l'obtention de 180 crédits européens correspondant au niveau licence ;
+
+2° Le deuxième cycle, défini à la sous-section 3, comprend quatre semestres de formation validés par l'obtention de 120 crédits européens correspondant au grade master.
+
+## sections de procédure citées : onisep_ideo_fiches_metiers (0 section(s) dans sections.jsonl)

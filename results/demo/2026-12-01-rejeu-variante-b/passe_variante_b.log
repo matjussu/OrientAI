@@ -1,0 +1,9 @@
+serveur PID 883423, journal /tmp/claude-1000/-home-matteo-linux-projets-clairiere-worktrees/749de106-2736-4939-9c1a-1b6ac56ca762/scratchpad/arbre-b/results/demo/2026-12-01-rejeu-variante-b/serveur_tours_variante_b.log
+2026-12-01 02:50:52,963 [INFO] garde de version : moteur local : version v2x, commit inconnu, branche détachée, base /tmp/claude-1000/-home-matteo-linux-projets-clairiere-worktrees/749de106-2736-4939-9c1a-1b6ac56ca762/scratchpad/arbre-b/data/processed/base_etape_c.sqlite (sha 06178b961537)
+2026-12-01 02:50:52,963 [WARNING] garde de version : ATTENTION : branche détachée, pas main : ce moteur n'est pas le reflet de la prod
+2026-12-01 02:50:52,963 [WARNING] garde de version : ATTENTION : ce moteur n'est pas la prod : version local v2x / prod v2w ; prompt_fichier_sha local b426e2d6aa04 / prod b76f2e49189e ; src_v2_sha local 065efc7eb2ae / prod cc1b698171e1 ; base_sha_fichier local 06178b961537 / prod 9956b97769a3
+P2 tour 1 : HTTP 200 57.39 s 0.1291 USD (passe 0.1291, cumul 0.1291)
+T-B490 tour 1 : HTTP 200 14.8 s 0.073267 USD (passe 0.2024, cumul 0.2024)
+T-B38 tour 1 : HTTP 200 4.02 s 0.034581 USD (passe 0.2369, cumul 0.2369)
+passe 0.236948 USD ; cumul 0.236948 USD ; arrêt : None
+lanceur : code 0

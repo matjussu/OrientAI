@@ -1,0 +1,232 @@
+[
+ {
+  "id": "V-SAN-19",
+  "groupe": "G1",
+  "items": "B93",
+  "tours": [
+   "je veux faire infirmière, je fais comment ?",
+   "je suis en terminale ST2S a Dijon, 13 de moyenne, je veux rester en Bourgogne"
+  ],
+  "source": "/home/matteo_linux/projets/clairiere/ref/verticale-2026-09/battery_verticale.json:5284"
+ },
+ {
+  "id": "V-INF-11",
+  "groupe": "G1",
+  "items": "B93",
+  "tours": [
+   "Je suis a Marseille, 11 de moyenne, j'ai arrêté la spé maths en terminale (je fais maths complémentaires). Je veux faire de l'info, j'ai une chance en BUT info a Aix ou Arles ou je vise la fac ?"
+  ],
+  "source": "/home/matteo_linux/projets/clairiere/ref/verticale-2026-09/battery_verticale.json:1653"
+ },
+ {
+  "id": "Q5",
+  "groupe": "G1",
+  "items": "B111",
+  "tours": [
+   "Je suis à Lyon, je veux faire médecine : PASS ou LAS ?"
+  ],
+  "source": "ref/diagnostic-latence-2026-10-20/rejeu/tours_zai-glm-5-3-low.jsonl:4 ; results/demo/2026-10-03/jouer.py:36"
+ },
+ {
+  "id": "P2",
+  "groupe": "G2",
+  "items": "B38",
+  "tours": [
+   "La MPSI du lycée du Parc à Lyon, ça mène où ?"
+  ],
+  "source": "results/demo/2026-10-09-prepas-eclaireur/jouer.py:30"
+ },
+ {
+  "id": "P3",
+  "groupe": "G2",
+  "items": "B38",
+  "tours": [
+   "C'est quoi une MP2I, et après on va où ?"
+  ],
+  "source": "results/demo/2026-10-09-prepas-eclaireur/jouer.py:31"
+ },
+ {
+  "id": "P4",
+  "groupe": "G2",
+  "items": "B38",
+  "tours": [
+   "Qu'est-ce qu'on fait après une prépa ?"
+  ],
+  "source": "results/demo/2026-10-09-prepas-eclaireur/jouer.py:32"
+ },
+ {
+  "id": "P8",
+  "groupe": "G2",
+  "items": "B38",
+  "tours": [
+   "Si je rate les concours après une MPSI, je perds mes deux ans ?"
+  ],
+  "source": "results/demo/2026-10-09-prepas-eclaireur/jouer.py:36"
+ },
+ {
+  "id": "P9",
+  "groupe": "G2",
+  "items": "B38",
+  "tours": [
+   "Avec une MPSI, je peux aller à Polytechnique ?"
+  ],
+  "source": "results/demo/2026-10-09-prepas-eclaireur/jouer.py:37"
+ },
+ {
+  "id": "P10",
+  "groupe": "G2",
+  "items": "B38",
+  "tours": [
+   "C'est quoi une MP étoile, il y en a une au lycée du Parc ?"
+  ],
+  "source": "results/demo/2026-10-09-prepas-eclaireur/jouer.py:38"
+ },
+ {
+  "id": "P11",
+  "groupe": "G2",
+  "items": "B38",
+  "tours": [
+   "On peut faire trois ans de prépa ?"
+  ],
+  "source": "results/demo/2026-10-09-prepas-eclaireur/jouer.py:39"
+ },
+ {
+  "id": "S1",
+  "groupe": "G3",
+  "items": "B49",
+  "tours": [
+   "je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médecine. PASS ou LAS a Rennes ?",
+   "et concrètement y a combien de % qui passent en 2e année de médecine en PASS ?"
+  ],
+  "source": "results/demo/2026-10-10-pass-las-eclaireur/jouer.py:46-47"
+ },
+ {
+  "id": "S5",
+  "groupe": "G3",
+  "items": "B49",
+  "tours": [
+   "Quelle mineure choisir en PASS à Clermont ?"
+  ],
+  "source": "results/demo/2026-10-10-pass-las-eclaireur/jouer.py:51"
+ },
+ {
+  "id": "S10",
+  "groupe": "G3",
+  "items": "B49",
+  "tours": [
+   "On m'a dit que le PASS disparaît, je passe le bac en juin 2027, ça change quoi pour moi ?"
+  ],
+  "source": "results/demo/2026-10-10-pass-las-eclaireur/jouer.py:56"
+ },
+ {
+  "id": "S11",
+  "groupe": "G3",
+  "items": "B49",
+  "tours": [
+   "Je suis en ST2S, médecine c'est possible ?"
+  ],
+  "source": "results/demo/2026-10-10-pass-las-eclaireur/jouer.py:57"
+ },
+ {
+  "id": "S12",
+  "groupe": "G3",
+  "items": "B49",
+  "tours": [
+   "Kiné : PASS, LAS ou STAPS ?"
+  ],
+  "source": "results/demo/2026-10-10-pass-las-eclaireur/jouer.py:58"
+ },
+ {
+  "id": "E2",
+  "groupe": "G4",
+  "items": "B36",
+  "tours": [
+   "Le BTS cybersécurité, ça mène à quels métiers ?"
+  ],
+  "source": "results/demo/2026-10-09-menage-eclaireur/jouer.py:22"
+ },
+ {
+  "id": "M1",
+  "groupe": "G4",
+  "items": "B36",
+  "tours": [
+   "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?"
+  ],
+  "source": "results/demo/2026-10-08-b16-b17-rebanc/jouer.py:33"
+ },
+ {
+  "id": "N4",
+  "groupe": "G4",
+  "items": "B36",
+  "tours": [
+   "Quels métiers après un BTS CIEL option informatique et réseaux ?",
+   "Et avec l'option électronique et réseaux ?"
+  ],
+  "source": "results/demo/2026-10-08-couverture-lot4-rebanc/jouer.py:27-28"
+ },
+ {
+  "id": "C2.1",
+  "groupe": "G5",
+  "items": "B415",
+  "tours": [
+   "Je suis en terminale générale, spécialités maths et NSI, je veux devenir développeur informatique. en fait on a déménagé, je vis à Grenoble maintenant. y a quoi en BUT info là-bas ?"
+  ],
+  "source": "docs/memoire/bancs/scenario_ines.json:29 (profil de mémoire du scénario devenu première phrase, écart écrit dans CRITERES.md)"
+ },
+ {
+  "id": "V-INF-12",
+  "groupe": "G6",
+  "items": "B161",
+  "tours": [
+   "Bonjour je suis en terminale en Martinique, je veux faire de l'informatique. Est-ce que je reste ici (IUT ou fac) ou je pars dans l'Hexagone ? j'ai peur de pas m'en sortir financièrement"
+  ],
+  "source": "/home/matteo_linux/projets/clairiere/ref/verticale-2026-09/battery_verticale.json:1815"
+ },
+ {
+  "id": "V-SAN-13",
+  "groupe": "G7",
+  "items": "B279",
+  "tours": [
+   "je suis en bac pro ASSP a Tourcoing, 13 de moyenne. je peux avoir un IFSI ? lequel prend le plus de bac pro ?"
+  ],
+  "source": "/home/matteo_linux/projets/clairiere/ref/verticale-2026-09/battery_verticale.json:4682"
+ },
+ {
+  "id": "V-SAN-06",
+  "groupe": "G7",
+  "items": "B279",
+  "tours": [
+   "je veux faire orthophoniste, je suis a Montpellier. j'ai vu que c'était ultra sélectif, c'est vrai ? il faut quoi comme dossier ?"
+  ],
+  "source": "/home/matteo_linux/projets/clairiere/ref/verticale-2026-09/battery_verticale.json:3869"
+ },
+ {
+  "id": "V-SAN-20",
+  "groupe": "G7",
+  "items": "B279",
+  "tours": [
+   "je voudrais faire un métier du paramédical mais j'ai pas un gros budget",
+   "je suis a Bordeaux, spé SVT physique, je pensais kiné ou ergo"
+  ],
+  "source": "/home/matteo_linux/projets/clairiere/ref/verticale-2026-09/battery_verticale.json:5516"
+ },
+ {
+  "id": "V-INF-05",
+  "groupe": "G8",
+  "items": "B96",
+  "tours": [
+   "je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche",
+   "et niveau prix ça donne quoi sur 5 ans ?"
+  ],
+  "source": "/home/matteo_linux/projets/clairiere/ref/verticale-2026-09/battery_verticale.json:746"
+ },
+ {
+  "id": "BTS-BUT",
+  "groupe": "G9",
+  "items": "B703",
+  "tours": [
+   "Je suis en terminale STI2D, c'est quoi la différence entre un BTS SIO et un BUT informatique ?"
+  ],
+  "source": "results/demo/2026-11-24-cerveau-mistral-prod-temoins/tour4_bts_info.json:8"
+ }
+]

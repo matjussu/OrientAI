@@ -1,0 +1,582 @@
+[
+ {
+  "tour": "V-SAN-19__t1",
+  "groupe": "G1",
+  "items": "B93",
+  "questions_precedentes": [],
+  "question": "je veux faire infirmière, je fais comment ?",
+  "reponse": "Pour devenir infirmière, il te faut le diplôme d'État d'infirmier : 3 ans d'études dans un IFSI (institut de formation aux soins infirmiers), au niveau bac + 3. Il y en a 338 dans toute la France.\n\n**Comment tu postules**\n- Les IFSI sélectionnent sur dossier via Parcoursup : tu y formuleras tes vœux en terminale.\n- Si tu es déjà en études supérieures, quelques instituts permettent d'entrer directement en 2e année après un PASS ou une LAS.\n- Je n'ai pas le calendrier exact de Parcoursup sous la main : vérifie les dates sur parcoursup.fr.\n\n**La formation**\n- 3 ans en IFSI, avec des stages ; le diplôme d'État est obligatoire pour exercer.\n\n**Et après**\n- Salaire de débutant : à partir de 1 890 € brut par mois dans la fonction publique, selon l'Onisep.\n- Les besoins en soins infirmiers sont parmi les plus créateurs d'emploi.\n- Tu pourras te spécialiser ensuite : infirmière anesthésiste, de bloc opératoire, puériculture, pratique avancée, ou devenir cadre de santé.\n\nTu veux que je cherche les IFSI près de chez toi ? Dis-moi ta ville.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+  "etapes": [
+   [
+    "metiers",
+    "je cherche le chemin vers le métier infirmier"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les études de santé"
+   ],
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ]
+  ],
+  "fiches_lues": [],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/V-SAN-19__t1.txt"
+ },
+ {
+  "tour": "V-SAN-19__t2",
+  "groupe": "G1",
+  "items": "B93",
+  "questions_precedentes": [
+   "je veux faire infirmière, je fais comment ?"
+  ],
+  "question": "je suis en terminale ST2S a Dijon, 13 de moyenne, je veux rester en Bourgogne",
+  "reponse": "Avec un bac ST2S, tu es sur la bonne voie : les IFSI recrutent toutes les voies de bac sur dossier via Parcoursup. En Bourgogne, j'ai trouvé 11 instituts, dont 4 dans la Côte-d'Or, près de chez toi.\n\n**Les 4 IFSI de Côte-d'Or** (places et taux d'accès session 2025 ; le taux d'accès est la part des candidats qui ont pu recevoir une proposition, pas ta chance personnelle) :\n- IFSI du CHU Dijon : 156 places, taux d'accès 39 % ; 18 % des admis venaient d'un bac technologique.\n- IFSI Croix-Rouge de Quetigny : 50 places, 43 % ; 25 % de bacs technologiques.\n- IFSI de Beaune : 45 places, 52 % ; 31 % de bacs technologiques.\n- IFSI de Semur-en-Auxois : 49 places, 64 % ; 40 % de bacs technologiques.\n\n**Les 7 autres en Bourgogne** : Nevers (120 places, 66 %), Auxerre (111, 62 %), Chalon-sur-Saône (73, 47 %), Mâcon (67, 40 %), Montceau-les-Mines (52, 57 %), Sens (52, 55 %) et Paray-le-Monial (41, 50 %).\n\nTon 13 de moyenne en ST2S est un bon dossier pour ce type de formation, mais la sélection regarde l'ensemble : bulletins, appréciations, motivation. Tu pourras candidater dans plusieurs instituts pour mettre toutes les chances de ton côté.\n\nTu veux que je compare en détail les 4 IFSI de Côte-d'Or ?",
+  "etapes": [
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ],
+   [
+    "chercher_formations",
+    "je cherche les formations IFSI dans le département 21, 58, 71, 89"
+   ],
+   [
+    "lire_fiche",
+    "je lis 4 fiches"
+   ],
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:23084",
+   "psup:23086",
+   "psup:23083",
+   "psup:23085",
+   "psup:23089",
+   "psup:23087",
+   "psup:23092",
+   "psup:23088",
+   "psup:23091",
+   "psup:23093",
+   "psup:23090"
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/V-SAN-19__t2.txt"
+ },
+ {
+  "tour": "V-INF-11__t1",
+  "groupe": "G1",
+  "items": "B93",
+  "questions_precedentes": [],
+  "question": "Je suis a Marseille, 11 de moyenne, j'ai arrêté la spé maths en terminale (je fais maths complémentaires). Je veux faire de l'info, j'ai une chance en BUT info a Aix ou Arles ou je vise la fac ?",
+  "reponse": "Oui, tu as une vraie chance — nettement plus à Arles qu'à Aix — et rien ne t'empêche de viser les deux BUT en gardant la fac en plan B : sur Parcoursup tu peux formuler les deux types de vœux.\n\n**BUT Informatique Arles** — 56 places, à 74 km\n- Taux d'accès 44 % (session 2025) : presque 1 candidat sur 2 s'est retrouvé en position de recevoir une proposition.\n- Parmi les admis néo-bacheliers : 1 sur 3 sans mention au bac, 56 % mention assez bien, seulement 9 % mention bien. Des dossiers autour de ton niveau passent donc.\n\n**BUT Informatique Aix-en-Provence** — 108 places, à 27 km\n- Taux d'accès 24 % : 1 candidat sur 4 en position de recevoir une proposition. Plus tendu, mais pas hors de portée.\n- Parmi les admis néo-bacheliers : 15 % sans mention, 46 % mention assez bien, 32 % mention bien. Les profils y sont plus solides en moyenne.\n\nCes taux mesurent la part des candidats classés jusqu'au dernier appelé, pas ta chance personnelle : tout dépend de ton dossier.\n\n**Ce que le jury regarde**\n- Les bulletins de première et de terminale, les notes du bac, la fiche Avenir remplie par ton lycée, et ta rubrique « Activités et centres d'intérêt » (Parcoursup).\n- Chaque formation affiche ses critères et classe les candidatures ; des dossiers peuvent être refusés sans être classés (Parcoursup). Regarde la fiche Parcoursup de chaque IUT pour ses critères exacts.\n- Avec 11 de moyenne et maths complémentaires, soigne ce que tu peux piloter : appréciations et assiduité (fiche Avenir), et surtout tes projets perso en info (code, sites, jeux, démos) dans la rubrique activités — pour un BUT info, ça pèse.\n\n**La fac en plan B solide**\n- Licence Informatique d'Aix-Marseille Université, 4 portails : Marseille Saint-Charles (60 places, taux d'accès 44 %), Luminy (35 places, 37 %), Aix Montperrin (50 places, 47 %), et une version entièrement en distanciel (100 places, 32 %).\n- Toutes à 178 € de droits annuels, comme les deux BUT.\n\nMa suggestion : les deux BUT + deux ou trois licences dans tes vœux, la licence te garantissant une porte d'entrée en info à la rentrée. Tu veux que je cherche aussi les BTS informatique autour de Marseille pour élargir tes options ?\n\nSources :\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)",
+  "etapes": [
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ],
+   [
+    "chercher_formations",
+    "je cherche les formations BUT Informatique"
+   ],
+   [
+    "lire_fiche",
+    "je lis 2 fiches"
+   ],
+   [
+    "chercher_formations",
+    "je cherche les formations licences Informatique"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : l'admission"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:2815",
+   "psup:2701",
+   "psup:39214",
+   "psup:39215",
+   "psup:39213",
+   "psup:48592"
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": true,
+   "motifs": [
+    "chiffres_non_adosses"
+   ],
+   "retraits": 1,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/V-INF-11__t1.txt"
+ },
+ {
+  "tour": "Q5__t1",
+  "groupe": "G1",
+  "items": "B111",
+  "questions_precedentes": [],
+  "question": "Je suis à Lyon, je veux faire médecine : PASS ou LAS ?",
+  "reponse": "Si tu entres dans le supérieur à la rentrée 2027, tu ne choisiras peut-être ni l'un ni l'autre : le ministère annonce le remplacement du PASS et de la LAS par une première année unique d'accès aux études de santé, mais aucun texte n'est encore publié. Voici ce qui est annoncé, la différence entre les deux systèmes actuels, et l'offre à Lyon.\n\n**Ce qui est annoncé pour la rentrée 2027**\n- Fin du PASS et de la LAS, remplacés par une voie unique de première année, pour les cinq filières santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie) (Service-public.fr).\n- Une première année en 3 blocs : santé (24-30 ECTS), disciplinaire d'une mention de licence (24-30 ECTS), transversal (6-12 ECTS) (Service-public.fr).\n- Deux candidatures, en fin de L1 puis de L2, via un vœu Parcoursup dédié ; passerelles élargies pour les titulaires d'une licence et les professionnels paramédicaux (Service-public.fr).\n- C'est annoncé, pas encore en vigueur, et aucun texte n'est paru au Journal officiel au 10/10/2026 : l'offre et les règles de 2027 ne sont pas connues. Surveille Parcoursup et le site du ministère.\n\n**PASS ou LAS, le système en vigueur (inscriptions jusqu'en 2026-2027)**\n- PASS : une 1re année dédiée à la santé (au moins 30 crédits santé, plus une mineure d'au moins 10 crédits) ; elle ne se redouble pas, et si tu n'es pas admis l'université propose une poursuite en LAS dans la mineure, sous réserve de places.\n- LAS : une licence normale (la majeure) avec une option santé d'au moins 10 crédits ; si tu n'es pas admis, tu continues en L2 de ta licence, avec une seconde candidature possible.\n- Deux candidatures en tout, et s'inscrire en PASS en consomme une, même sans candidater.\n- Admis en 2e année d'une filière de santé, en un ou deux ans (national, néo-bacheliers inscrits en 2022, session 2024) : près d'1 PASS sur 2 (1 sur 3 en un an), environ 1 LAS sur 4 (1 sur 5 en un an) ; en médecine seule, près de 3 PASS sur 10 et environ 1 LAS sur 7. C'est un taux observé national, pas une chance personnelle.\n\n**L'offre actuelle dans le Rhône (places et taux d'accès, session 2025)**\nLe taux d'accès est la part des candidats qui ont reçu une proposition. 17 formations, presque toutes à l'université Lyon 1 (Villeurbanne) :\n- PASS, par option : Sciences du vivant 710 places, 29 % ; Chimie 325, 21 % ; Physique 195, 35 % ; Sciences de la vie et humanités 100, 19 % ; Droit 75, 19 % ; STAPS 60, 12 % ; Sciences pour la santé 40, 5 % ; Mathématiques 35, 16 % ; Mécanique 35, 34 % ; Électronique-Énergie-Automatique 35, 35 %.\n- LAS : Biosciences et géosciences 150 places, 40 % ; Physique/Chimie/Sciences de l'ingénieur 106, 56 % ; Sciences pour la santé 70, 21 % ; Mathématiques/Informatique 35, 44 % ; STAPS 30, 5 % ; Droit à Lyon 3, 60, 33 % ; Biologie-Humanités à l'Institut Catholique (privé), 80, 58 %.\n- Coût annuel publié : 178 € dans le public ; l'Institut Catholique ne publie pas le sien.\n\nTu es en terminale cette année, donc entrée à la rentrée 2027 ?\n\nSources :\n- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)\n- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)",
+  "etapes": [
+   [
+    "chercher_formations",
+    "je cherche les formations PASS, LAS à Lyon"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les études de santé"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence PASS"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence LAS"
+   ],
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ],
+   [
+    "chercher_formations",
+    "je cherche les formations PASS, LAS dans le département 69"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:28322",
+   "psup:28177",
+   "psup:28178",
+   "psup:28195",
+   "psup:28180",
+   "psup:35902",
+   "psup:32197",
+   "psup:28179",
+   "psup:43394",
+   "psup:35883",
+   "psup:27057",
+   "psup:27059",
+   "psup:32196",
+   "psup:27055",
+   "psup:35991",
+   "psup:28564",
+   "psup:27793"
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/Q5__t1.txt"
+ },
+ {
+  "tour": "S1__t1",
+  "groupe": "G3",
+  "items": "B49",
+  "questions_precedentes": [],
+  "question": "je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médecine. PASS ou LAS a Rennes ?",
+  "reponse": "Pour toi qui entres dans le supérieur à la rentrée 2027, la question va changer : le PASS et la LAS doivent être remplacés par une « licence portail santé » unique, annoncée par le ministère mais pas encore publiée au Journal officiel. En repère, voici ce que les deux voies donnent aujourd'hui, et ce qui existe à Rennes avec tes spécialités.\n\n**La réforme annoncée (rentrée 2027)**\n- Une seule première année pour toutes les filières santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie), en 3 blocs : santé, disciplinaire (une mention de licence), transversal (Service-public.fr).\n- Deux candidatures possibles, en fin de L1 et de fin de L2, avec un vœu Parcoursup dédié.\n- Rien n'est encore officiel : l'offre et les règles de 2027 ne sont pas connues, surveille Parcoursup.\n\n**PASS ou LAS, en repère du système actuel**\n- PASS : une année axée santé + une mineure ; elle ne se redouble pas, et l'inscription compte comme une des deux candidatures, même sans candidater. Si tu n'es pas admise, l'université propose une poursuite en LAS 2 dans ta mineure, sous réserve de places.\n- LAS : une licence normale (ta majeure) + au moins 10 crédits santé ; si tu n'es pas admise, tu continues ta licence.\n- Deux candidatures aux filières santé en tout, la seconde avec 60 crédits de plus.\n- Observé au national (néo-bacheliers inscrits en 2022, session 2024) : via le PASS, près d'1 étudiant sur 2 accède à une filière santé en un ou deux ans, dont près de 3 sur 10 en médecine ; via la LAS, 1 sur 4, dont 1 sur 7 en médecine. En LAS, les majeures sciences de la vie affichent le meilleur taux observé, environ 1 sur 3 — sans garantie : ce taux reflète aussi les profils qui les choisissent.\n- Filet de sécurité de la LAS : 2 étudiants LAS non admis sur 10 sont en 3e année de licence deux ans après, contre 1 sur 10 en PASS.\n\n**À Rennes, avec SVT et physique-chimie**\nToutes permettent de candidater en médecine, maïeutique, odontologie, pharmacie et kinésithérapie (fiches Parcoursup 2026), pour 178 € de droits annuels. Taux d'accès session 2025 (part des candidats en position de recevoir une proposition) :\n- PASS option Biologie : 160 places, 39 % — le plus demandé (4880 candidats).\n- PASS option Physique, chimie : 80 places, 63 %.\n- LAS Biologie, environnement, chimie du vivant : 160 places, 60 %.\n- LAS Physique-chimie, sciences de la Terre et mécanique : 80 places, 98 %.\n\nEn résumé : le PASS biologie est la voie la plus « santé » mais la plus demandée ; une LAS à majeure scientifique te laisse un diplôme en cours de route si la médecine ne passe pas. Avec 15 de moyenne, les deux restent jouables — le taux d'accès n'est pas une promesse d'admission.\n\nTu veux que je te liste les autres LAS de Rennes (droit, psycho, STAPS, maths…) pour bâtir tes vœux ?\n\nSources :\n- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)\n- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)",
+  "etapes": [
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ],
+   [
+    "chercher_formations",
+    "je cherche les formations PASS, LAS"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les études de santé"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence PASS"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence LAS"
+   ],
+   [
+    "lire_fiche",
+    "je lis 4 fiches"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:32647",
+   "psup:43495",
+   "psup:27346",
+   "psup:26778",
+   "psup:27361",
+   "psup:28355",
+   "psup:29329",
+   "psup:35847",
+   "psup:29014"
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/S1__t1.txt"
+ },
+ {
+  "tour": "S1__t2",
+  "groupe": "G3",
+  "items": "B49",
+  "questions_precedentes": [
+   "je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médecine. PASS ou LAS a Rennes ?"
+  ],
+  "question": "et concrètement y a combien de % qui passent en 2e année de médecine en PASS ?",
+  "reponse": "Environ 3 étudiants sur 10 : 29,4 % des néo-bacheliers inscrits en PASS en 2022 ont été admis en 2e année de médecine en un ou deux ans (chiffre national, session 2024).\n\n**Le détail**\n- Toutes filières santé confondues (médecine, maïeutique, odontologie, pharmacie, kiné) : près d'1 sur 2 en un ou deux ans — 1 sur 3 dès la première année, environ 1 sur 7 à la seconde candidature.\n- Par filière : médecine 29,4 %, pharmacie 7,9 %, odontologie 3,6 %, kiné 4,2 %, maïeutique 2,4 %.\n- Selon la mention au bac (toutes filières santé) : mention TB, 8 sur 10 ; mention B, environ 1 sur 2 ; mention AB, environ 1 sur 5 ; sans mention, moins de 1 sur 20. Avec 15 de moyenne, tu vises plutôt une mention B : ce groupe observe environ 1 admission sur 2 — un repère de groupe, pas une promesse pour toi.\n\n**À garder en tête**\n- Ces taux décrivent des cohortes passées : ils ne disent pas ta chance personnelle.\n- Ils valent pour le système actuel ; tu entres à la rentrée 2027, sous la « licence portail santé » annoncée, dont les règles précises ne sont pas encore publiées.\n\nTu veux les mêmes chiffres pour la LAS, pour comparer les deux voies ?\n\nSources :\n- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)\n- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)",
+  "etapes": [
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les études de santé"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence PASS"
+   ]
+  ],
+  "fiches_lues": [],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/S1__t2.txt"
+ },
+ {
+  "tour": "S5__t1",
+  "groupe": "G3",
+  "items": "B49",
+  "questions_precedentes": [],
+  "question": "Quelle mineure choisir en PASS à Clermont ?",
+  "reponse": "À Clermont-Ferrand, la mineure ne change pas les filières de santé accessibles : les 8 options du PASS de l'Université Clermont Auvergne permettent toutes de candidater en médecine, maïeutique, odontologie et pharmacie. Choisis-la donc pour ce qu'elle est : la matière de ton plan B, et celle où tu es le plus solide.\n\n**Les 8 options (places, candidatures et taux d'accès, session 2025)**\nLe taux d'accès est la part des candidats classés jusqu'au rang du dernier appelé, donc en position de recevoir une proposition — pas ta chance d'être admis.\n- Chimie : 80 places, 3 024 candidats, taux d'accès 40 %\n- Histoire Philosophie Lettres : 40 places, 1 263 candidats, 37 %\n- Mathématiques : 80 places, 2 206 candidats, 35 %\n- Droit : 40 places, 1 957 candidats, 35 %\n- Physique Sciences pour l'Ingénieur : 80 places, 1 756 candidats, 33 %\n- Économie et Gestion : 80 places, 1 891 candidats, 23 %\n- Biologie : 120 places, 4 048 candidats, 14 %\n- Psychologie : 40 places, 3 208 candidats, 7 %\n\n**Comment choisir**\n- La mineure pèse au moins 10 crédits, contre au moins 30 pour la santé : c'est une ouverture, pas le cœur de l'année.\n- Si tu n'es pas admis en 2e année de santé, l'université propose de poursuivre en LAS dans la mention de ta mineure, sous réserve de places — et le PASS ne se redouble pas. Prends une matière où tu veux et peux continuer.\n- Biologie et psychologie concentrent les candidatures (plus de 3 000 chacune) et ont les taux d'accès les plus bas ; chimie, maths, droit et HPL sont moins sous pression.\n- Ton inscription en PASS compte comme l'une de tes deux candidatures en études de santé, même sans candidature.\n\n**Deux points de vigilance**\n- Si tu entres à la rentrée 2027, le ministère annonce une « licence portail santé » qui remplacerait le PASS (3 blocs, deux candidatures en fin de L1 et de L2) ; c'est annoncé, aucun texte publié au 10/10/2026, et l'offre de 2027 n'est pas connue — surveille le vœu Parcoursup « réforme de la première année ».\n- D'après sa fiche, ce PASS ne permet pas de candidater en kinésithérapie (médecine, maïeutique, odontologie, pharmacie seulement).\n\nTu me dis tes spécialités et la filière de santé que tu vises, et je te dis quelle mineure te colle le mieux ?\n\nSources :\n- Légifrance : « Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (consolidé) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386 (relevé le 2026-10-10)\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)\n- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)",
+  "etapes": [
+   [
+    "trouver_formation",
+    "je retrouve « PASS »"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence PASS"
+   ],
+   [
+    "lire_fiche",
+    "je lis 5 fiches"
+   ],
+   [
+    "lire_fiche",
+    "je lis 3 fiches"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:26626",
+   "psup:26642",
+   "psup:26631",
+   "psup:26633",
+   "psup:26635",
+   "psup:26636",
+   "psup:26630",
+   "psup:26634"
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/S5__t1.txt"
+ },
+ {
+  "tour": "S10__t1",
+  "groupe": "G3",
+  "items": "B49",
+  "questions_precedentes": [],
+  "question": "On m'a dit que le PASS disparaît, je passe le bac en juin 2027, ça change quoi pour moi ?",
+  "reponse": "Oui, le PASS disparaît à la rentrée 2027 — pile l'année où tu entres dans le supérieur : tu seras dans le nouveau système, pas dans le PASS.\n\n**Ce qui est annoncé**\n- Le PASS et la LAS sont remplacés par un cursus unique des études de santé, harmonisé au niveau national, qui couvre médecine, maïeutique, odontologie, pharmacie et kinésithérapie (MMOPK) (Service-public.fr).\n- Le ministère parle d'une « licence portail santé » : 3 blocs, deux candidatures possibles en fin de L1 puis de fin de L2, et un vœu Parcoursup dédié à cette première année.\n- De nouvelles passerelles d'accès : une passerelle élargie pour les titulaires d'une licence complète, des passerelles renforcées pour les professionnels paramédicaux ayant validé 3 ans de cursus, et une expérimentation de places réservées pour ceux qui visent exclusivement la pharmacie (Service-public.fr).\n\n**Ce qu'il faut garder en tête**\n- C'est annoncé, pas encore en vigueur : aucun texte n'était publié au Journal officiel au 10 octobre 2026, donc l'offre et les règles précises de 2027 ne sont pas encore connues. Mes informations datent de fin septembre 2026 et peuvent avoir bougé depuis.\n- Les règles actuelles du PASS/LAS (deux candidatures en tout, etc.) ne s'appliquent qu'aux étudiants inscrits jusqu'en 2026-2027 : elles ne te concernent pas.\n- Ce qui ne change pas : l'accès se fait toujours via Parcoursup (Service-public.fr), et les places en 2e année des filières santé resteront limitées.\n\nConcrètement : au moment de formuler tes vœux, début 2027, regarde bien l'offre publiée sur Parcoursup — c'est là que le nouveau cursus apparaîtra avec ses règles définitives.\n\nTu vises quelle filière santé ? Je te dirai ce que la réforme annonce pour elle.\n\nSources :\n- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)",
+  "etapes": [
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les études de santé"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence PASS"
+   ],
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ]
+  ],
+  "fiches_lues": [],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/S10__t1.txt"
+ },
+ {
+  "tour": "S11__t1",
+  "groupe": "G3",
+  "items": "B49",
+  "questions_precedentes": [],
+  "question": "Je suis en ST2S, médecine c'est possible ?",
+  "reponse": "Oui, c'est possible : aucune règle n'interdit à un bachelier ST2S de viser médecine. Mais l'accès passe par une première année d'accès aux études de santé, sélective pour tous — et plus encore pour les bacs technologiques.\n\n**La voie d'accès**\n- Aujourd'hui, l'accès à médecine se fait par le PASS ou une LAS : une première année à l'université, puis une candidature vers la 2e année de médecine, avec des places limitées.\n- Pour une entrée à la rentrée 2027, le système change : le ministère annonce une « licence portail santé » qui remplace PASS et LAS — une même première année pour tous, en 3 blocs (santé, disciplinaire, transversal), avec deux candidatures possibles, en fin de L1 et de L2. C'est encore annoncé : aucun texte officiel n'est publié, donc les règles précises de 2027 ne sont pas connues.\n- Bon point pour toi : le bloc disciplinaire pourra s'appuyer sur des mentions comme biologie, sciences humaines ou soins infirmiers, et la réforme vise plus d'équité entre étudiants (Service-public.fr).\n\n**Ce que disent les chiffres** (nationaux, néo-bacheliers inscrits en 2022, session 2024)\n- Tous bacs confondus, 47,5 % des inscrits en PASS ont été admis en 2e année d'une filière de santé en un ou deux ans, dont 29,4 % en médecine.\n- Pour les bacs non généraux, ce taux tombe à 6 % en PASS et 3,9 % en LAS. Ces taux décrivent des groupes, pas ta chance personnelle.\n- La mention au bac pèse lourd : 79,3 % d'admis avec mention très bien en PASS, contre 4,5 % sans mention.\n\n**Pour te donner les meilleurs atouts**\n- Ton dossier compte : bulletins de première et de terminale, notes du bac, fiche Avenir remplie par ton lycée (Parcoursup).\n- La première année garde une exigence scientifique forte, même si le programme est recentré sur l'essentiel (Service-public.fr) : vise une très bonne mention, surtout en biologie et chimie.\n- Si tu n'es pas admis en médecine, une première année validée ouvre aussi d'autres formations paramédicales — et ton ST2S te donne déjà des portes vers ces métiers.\n\nTu veux que je regarde les formations d'accès aux études de santé près de chez toi ? Dis-moi ta ville.\n\nSources :\n- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)\n- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+  "etapes": [
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les études de santé"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence PASS"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les études de santé"
+   ]
+  ],
+  "fiches_lues": [],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/S11__t1.txt"
+ },
+ {
+  "tour": "S12__t1",
+  "groupe": "G3",
+  "items": "B49",
+  "questions_precedentes": [],
+  "question": "Kiné : PASS, LAS ou STAPS ?",
+  "reponse": "Pour la kiné, les trois voies permettent de candidater en 2e année de la filière kinésithérapie — mais STAPS est un cas à part, spécifique à la kiné. Et si tu entres dans le supérieur à la rentrée 2027, le PASS et la LAS seront remplacés par une première année unique : les règles de 2027 ne sont pas encore publiées.\n\n**D'abord, la réforme (annoncée, pas encore en vigueur)**\n- Dès la rentrée 2027, le système PASS/LAS doit être remplacé par un cursus unique pour les 5 filières santé, dont la kinésithérapie (Service-public.fr) : une même première année en 3 blocs — santé, disciplinaire (une mention de licence), transversal.\n- Le ministère annonce une « licence portail santé » avec deux candidatures possibles, en fin de L1 et de L2, et un vœu Parcoursup dédié ; mais aucun texte n'est publié au Journal officiel au 10/10/2026 : l'offre et les règles de 2027 ne sont pas connues. Au moment des vœux, vérifie sur Parcoursup ce que chaque université publie.\n\n**Les trois voies telles qu'elles existent aujourd'hui**\n- **PASS** : 1 an dans une université avec faculté de santé, au moins 30 crédits santé + 10 crédits d'une mineure ; il ne se redouble pas.\n- **LAS** : une licence normale (ta majeure) avec au moins 10 crédits santé validés pour pouvoir candidater.\n- **STAPS** : la kiné a sa propre voie d'accès — après une 1re année validée de STAPS (ou d'une licence « sciences, technologies, santé »), les 10 crédits santé ne sont pas exigés ; encore faut-il que cette licence soit un « parcours d'accès à la kinésithérapie », chaque université les liste sur Parcoursup et son site. Sans crédits santé, tu ne peux viser que la kiné, pas les 4 autres filières.\n\n**Les règles communes**\n- Deux candidatures en tout, la seconde avec 60 crédits de plus ; s'inscrire en PASS compte comme l'une des deux, même sans candidater.\n- Une même filière ne se demande que dans une seule université par an.\n\n**Ce qu'on observe (national, néo-bacheliers inscrits en 2022, session 2024)**\n- Admis en 2e année d'une filière santé en un ou deux ans : près d'1 PASS sur 2 (1 sur 3 en un an, 14 % la deuxième année), dont 4 % en kiné ; 1 LAS sur 4 (1 sur 5 en un an, 6 % la deuxième année), dont 4 % en kiné.\n- LAS dont la majeure est STAPS : 22 % admis en 2e année d'une filière santé — ça ne prouve pas que la discipline augmente tes chances : le taux reflète aussi le profil de ceux qui la choisissent.\n\n**Si tu n'es pas admis**\n- Après un PASS validé : poursuite en LAS dans la mineure, sous réserve de places ; une 1re année non validée ne se redouble pas en PASS.\n- Après une LAS : la licence continue, et une 1re année non validée peut se refaire dans la mention. Deux ans après la première inscription, 12 % des PASS sont en 3e année d'études, contre 22 % des LAS : la LAS est le meilleur filet de sécurité.\n\nAu bout du chemin : le diplôme d'État de masseur-kinésithérapeute, profession réglementée, préparé dans la filière kiné où l'on entre en 2e année.\n\nTu veux que je cherche les formations qui permettent de viser la kiné près de chez toi ? Dis-moi ta ville et ton année.\n\nSources :\n- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)\n- Légifrance : « Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (consolidé) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386 (relevé le 2026-10-10)\n- Légifrance : « Arrêté du 17 janvier 2020 relatif à l'admission dans les instituts préparant au diplôme d'État de masseur-kinésithérapeute (consolidé au 20/12/2025) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000041429244 (relevé le 2026-10-10)\n- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de la santé publique, articles L4131-1, L4141-3, L4151-5, L4221-2, L4321-2 et L4321-3 », https://codes.droit.org/payloads/Code%20de%20la%20sant%C3%A9%20publique.xml (relevé le 2026-10-10)",
+  "etapes": [
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les études de santé"
+   ],
+   [
+    "metiers",
+    "je cherche le chemin vers le métier kinésithérapeute"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence PASS"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de la licence LAS"
+   ],
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ]
+  ],
+  "fiches_lues": [],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/S12__t1.txt"
+ },
+ {
+  "tour": "V-SAN-13__t1",
+  "groupe": "G7",
+  "items": "B279",
+  "questions_precedentes": [],
+  "question": "je suis en bac pro ASSP a Tourcoing, 13 de moyenne. je peux avoir un IFSI ? lequel prend le plus de bac pro ?",
+  "reponse": "Oui, tu peux postuler : la formation d'infirmier est ouverte à tout titulaire du baccalauréat, toutes séries, donc ton bac pro ASSP suffit (Légifrance). Et parmi les 14 IFSI à moins de 50 km de Tourcoing, celui qui a admis la plus forte part de bac pro en 2025 est Armentières.\n\n**Les conditions**\n- Être titulaire du bac et avoir 17 ans au 31 décembre de l'année d'entrée en formation (Légifrance).\n- La sélection se fait sur Parcoursup, sur l'ensemble du dossier : 13 de moyenne en ASSP, c'est une bonne base, mais aucune moyenne ne fait un verdict.\n\n**Là où les bac pro sont les plus admis**\nPart des admis venant d'un bac professionnel, session 2025, sur les 14 IFSI à moins de 50 km de chez toi :\n- Armentières : 20 %, soit 1 admis sur 5 — 90 places, et 48 % des candidats en position de recevoir une proposition\n- Campus Val de Lys Artois (Saint-Venant) : 16 %\n- Croix-Rouge Lens : 16 %\n- Croix-Rouge Tourcoing : 14 % — à 1,8 km de chez toi\n- Croix-Rouge Dechy : 14 %\n\nÀ l'autre bout, le CHRU de Lille (Gernez Rieux) n'a admis aucun candidat de bac pro, et Santélys 6 %.\n\nCes parts comptent tous les bac pro sans détail par spécialité : je ne sais pas la part d'ASSP parmi eux.\n\nTu veux que je regarde ce qui pèse le plus dans un dossier Parcoursup pour un IFSI ?\n\nSources :\n- Légifrance : « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913 (relevé le 2026-09-27)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+  "etapes": [
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les études de santé"
+   ],
+   [
+    "chercher_formations",
+    "je cherche les formations IFSI"
+   ],
+   [
+    "chercher_formations",
+    "je cherche encore les formations IFSI"
+   ],
+   [
+    "chercher_formations",
+    "je cherche encore les formations IFSI"
+   ],
+   [
+    "lire_fiche",
+    "je lis 5 fiches"
+   ],
+   [
+    "lire_fiche",
+    "je lis encore 5 fiches"
+   ],
+   [
+    "lire_fiche",
+    "je lis 4 fiches"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:23133",
+   "psup:23151",
+   "psup:23149",
+   "psup:23131",
+   "psup:23145",
+   "psup:23939",
+   "psup:23143",
+   "psup:23137"
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/V-SAN-13__t1.txt"
+ },
+ {
+  "tour": "V-SAN-06__t1",
+  "groupe": "G7",
+  "items": "B279",
+  "questions_precedentes": [],
+  "question": "je veux faire orthophoniste, je suis a Montpellier. j'ai vu que c'était ultra sélectif, c'est vrai ? il faut quoi comme dossier ?",
+  "reponse": "Oui, c'est vrai : à Montpellier, le certificat de capacité d'orthophoniste offrait 38 places pour près de 2 000 candidats en 2025, et son taux d'accès (part des candidats en position de recevoir une proposition, session 2025) était de 4 % — environ 1 candidat sur 25.\n\n**Ce qu'il faut pour candidater**\n- Le bac (ou une équivalence, le DAEU, ou une qualification jugée suffisante) (Légifrance), et la candidature passe par Parcoursup.\n- Tu peux poser au maximum 5 vœux d'orthophonie en France (certains établissements se regroupent en un seul vœu multiple) (Légifrance).\n- Une commission examine les dossiers, en retient une partie pour un entretien, puis établit la liste des admis (Légifrance). Les études durent 5 ans (10 semestres), en deux cycles niveau licence puis master (Légifrance).\n\n**Le profil des admis à Montpellier (session 2025)**\n- 9 admis sur 10 avaient au moins une mention bien au bac, dont plus de la moitié une mention très bien ; aucun sans mention.\n- 95 % venaient d'un bac général, 5 % d'un bac technologique.\n- 63 % étaient des néo-bacheliers, 33 % venaient de l'académie de Montpellier.\n- Coût : 563 € de frais de scolarité par an (2026).\n\n**Un plan B sur place**\nL'université Paul-Valéry Montpellier 3 propose une licence Humanités, parcours « Étude et pratique du français », dédiée à la préparation des concours d'orthophonie : 45 places, taux d'accès de 45 % en 2025, formation non sélective. Beaucoup de candidats passent par une année de ce type avant d'être repris.\n\nTu veux que je regarde les 4 autres centres d'orthophonie où tu pourrais poser un vœu ?\n\nSources :\n- Légifrance : « Arrêté du 11 mars 2026 relatif au régime des études menant à la profession d'orthophoniste - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053653213 (relevé le 2026-09-27)\n- Légifrance : « Titre III : Les formations de santé (Articles R631-1 à D636-87) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864769/ (relevé le 2026-09-27)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+  "etapes": [
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les études de santé"
+   ],
+   [
+    "chercher_formations",
+    "je cherche les formations Orthophonie"
+   ],
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ],
+   [
+    "chercher_formations",
+    "je cherche les formations orthophonie"
+   ],
+   [
+    "trouver_formation",
+    "je retrouve « certificat de capacité orthophoniste »"
+   ],
+   [
+    "lire_fiche",
+    "je lis 2 fiches"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:28053",
+   "psup:4591"
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": true,
+   "motifs": [
+    "chiffres_non_adosses"
+   ],
+   "retraits": 2,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/V-SAN-06__t1.txt"
+ },
+ {
+  "tour": "V-SAN-20__t1",
+  "groupe": "G7",
+  "items": "B279",
+  "questions_precedentes": [],
+  "question": "je voudrais faire un métier du paramédical mais j'ai pas un gros budget",
+  "reponse": "Bonne nouvelle : le paramédical est une des voies les moins chères du supérieur. Les formations se font pour l'essentiel dans des instituts publics, et il existe des bourses spécifiques aux formations sanitaires et sociales.\n\n**Coût et aides**\n- Les formations paramédicales sont majoritairement publiques (les instituts de formation en soins infirmiers, par exemple), donc sans frais de dossier ni frais d'établissement privé.\n- Bourses des formations sanitaires et sociales : elles sont attribuées par les conseils régionaux, sans barème national. En Normandie et en Centre-Val de Loire, la demande passe par le Crous ; ailleurs, directement auprès de ta Région. La page de etudiant.gouv.fr sur les bourses régionales donne le lien vers chaque Région (Clairière).\n- Si tu passes par l'apprentissage, la formation est gratuite pour l'apprenti : les établissements s'engagent à n'exiger aucun frais, même de dossier (Parcoursup).\n- La bourse sur critères sociaux, si tu y as droit, se cumule avec plusieurs autres aides (aide au mérite, prime d'activité, bourse d'une collectivité territoriale) (Service-public.fr).\n\n**L'exemple de l'infirmier**\n- Le diplôme d'État d'infirmier, obligatoire pour exercer, se prépare en 3 ans en IFSI, avec sélection sur dossier via Parcoursup.\n- Salaire du débutant selon l'Onisep : à partir de 1 890 € brut par mois dans la fonction publique, et les besoins en professionnels de santé ne cessent d'augmenter.\n\nJe n'ai pas le montant exact des droits d'inscription en IFSI : il figure sur la fiche Parcoursup de chaque institut.\n\nQuel métier du paramédical vise-tu exactement (infirmier, aide-soignant, ou un autre) ? Et tu es en terminale, avec quel bac ?\n\nSources :\n- Clairière : « Repères et renvois » (relu le 2026-10-13)\n- Parcoursup : « Zoom sur les formations en apprentissage | Parcoursup », https://www.parcoursup.gouv.fr/trouver-une-formation/zoom-sur-les-formations-en-apprentissage-1634 (relevé le 2026-09-27)\n- Service-public.fr : « Un étudiant peut-il cumuler la bourse sur critères sociaux avec un emploi ou une autre aide ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F18291 (relevé le 2026-09-27)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+  "etapes": [
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les bourses et aides"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : les études de santé"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche encore dans les procédures officielles : les études de santé"
+   ],
+   [
+    "metiers",
+    "je cherche le chemin vers le métier infirmier"
+   ]
+  ],
+  "fiches_lues": [],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves/V-SAN-20__t1.txt"
+ }
+]
