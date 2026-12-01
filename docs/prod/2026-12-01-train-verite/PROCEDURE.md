@@ -13,7 +13,7 @@ Projet Railway `a6e661aa-c18b-4338-ba91-a4bbcd6a899c`, environnement `production
 | B765, B711, B490/B577, B496/B543, taux d'accès | `src/v2` (rendu de `lire_fiche`) | `src_v2_sha` change |
 | Taux d'accès, définition du champ | `data/reference/champs_etape_c.csv` | table `champ` de la base neuve |
 | Rendu vérité 2 : B771, B38, B772, B780 (Claudette 2, fusion b0cec8dc ; B780 à valider par Matteo) | `src/v2` | `src_v2_sha` change |
-| Consigne v12 (l. 7, 24, 47) et résumé B418 (Claudette 2, fusion 8cc336a3, PROPOSITION) | `docs/cerveau/v2/prompt_conseiller_v12.txt`, `src/v2` | version v2x, prompt b426e2d6aa04 |
+| Consigne v12 (l. 7, 24, 47) et résumé B418 (Claudette 2 ; texte VALIDÉ par Matteo le 01/12, reporté de 25aa692c ; la proposition du 30/11 était b426e2d6aa04) | `docs/cerveau/v2/prompt_conseiller_v12.txt`, `src/v2` | version v2x, prompt 4e8134864012 |
 | B510 | `src/collect/couts.py` (étape B du corpus) | base neuve |
 | B647 | `src/collect/ecoles_v3b.py`, `controles_v3b.py` (étape C) | base neuve |
 
@@ -28,7 +28,7 @@ Empreintes attendues après la mise en prod :
 | `src_v2_sha` | cc1b698171e1 | a1db3e94d7d1 (arbre assemblé 8cc336a3, `git archive` ; avant l'assemblage : fdb1268abb43) |
 | `base_sha_fichier` | 9956b97769a3 | 06178b961537 (sha256 complet dans `ref/train-verite-2026-12-01/base/base_sha.txt`) |
 | `base_empreinte` | fa27712ecab1 | ca11f5e2d50d (manifeste 5b3179da27b0) |
-| `prompt_fichier_sha` | b76f2e49189e | b426e2d6aa04 (consigne v12, PROPOSITION de Claudette 2, assemblée sur décision de Jarvis) |
+| `prompt_fichier_sha` | b76f2e49189e | 4e8134864012 (consigne v12 validée par Matteo le 01/12 ; la proposition assemblée le 30/11 était b426e2d6aa04) |
 | `corpus_sha` | 1c66a8112920 | inchangé |
 | version | v2w | v2x (ce code ne sert qu'elle : la v2w refuse de démarrer) |
 
@@ -100,7 +100,7 @@ Pour la mise en prod, **rien d'autre ne change que le commit et `src_v2_sha`** :
 | commit à fusionner (PR) | tête de `train/verite-2026-12-01` | tête de `train/verite-2026-12-01-b`, relue au go (code : e6b2ed9a) |
 | `src_v2_sha` | a1db3e94d7d1 | 065efc7eb2ae (`git archive` de 4debd465 ; C6 e6b2ed9a) |
 | `base_sha_fichier`, `base_empreinte` | 06178b961537, ca11f5e2d50d | inchangés |
-| `prompt_fichier_sha` | b426e2d6aa04 | inchangé |
+| `prompt_fichier_sha` | b426e2d6aa04 | inchangé (4e8134864012 dans l'assemblage final, section 6) |
 | `corpus_sha` | 1c66a8112920 | inchangé |
 | version | v2x | inchangée |
 
@@ -118,3 +118,26 @@ copie (manifeste d1d1264f41d9, celui que la base garde dans `meta.entrees.catalo
 absent. Les quatre fichiers du catalogue (`session_catalogue_2026.*`) sont aussi identiques octet pour octet à ceux de
 `ref/v3b-construction-2026-11-19/out`, le défaut de `suite_locale.sh` : la copie ferme le risque, elle ne crée pas la
 seule version durable.
+
+## 6. Assemblage final (ordre 2026-12-01-0832) : ce qui part en prod
+
+Décisions de Matteo du 01/12 au matin (16166 à 16177), go de prod 16179 : la variante b, la consigne v12 au texte
+validé (l. 24 : la définition du taux d'accès dans la consigne ; l. 7 sans l'exemple du taux d'accès ; l. 47 et B418
+inchangés), la phrase du taux d'accès des masters telle quelle, et la fin simple de la définition de « formation
+sélective » (B780, `DEFINITION_SELECTIVE_TETE_SIMPLE` servie). Pas de suite complète ni de rejeu payant pour ces
+retouches de texte (16168) : tests ciblés et empreintes.
+
+Branche `train/verite-2026-12-01-final`, partie de la variante b (1ce978da) : 0f883dcc (définition simple), b45fc3e7
+(consigne validée, 6 fichiers de `feat/consigne-v12` 25aa692c), f14ff948 (C6), puis documents et témoins seuls. La tête
+de la PR est relue au go.
+
+| Empreinte | Avant (prod, 71c8bdff) | Après |
+|---|---|---|
+| `src_v2_sha` | cc1b698171e1 | b9a222bd037c (`git archive` de b45fc3e7 ; témoin : e6b2ed9a rend 065efc7eb2ae) |
+| `prompt_fichier_sha` | b76f2e49189e | 4e8134864012 |
+| `base_sha_fichier`, `base_empreinte` | 9956b97769a3, fa27712ecab1 | 06178b961537, ca11f5e2d50d (volume : `base_c_20261201_verite/`) |
+| `corpus_sha` | 1c66a8112920 | inchangé |
+| version | v2w | v2x (`ORIENTIA_V2_VERSION` absente en prod, relevé du 01/12 : le code prend v2x par défaut) |
+
+Mêmes gestes (sections 2 et 4). Export de la fusion : `sha_src_v2` imprimé égal à b9a222bd037c. Témoins : section 3
+(outils, en local) et `results/demo/2026-12-01-train-verite-prod-temoins/` (tours réels avant et après).

@@ -20,7 +20,7 @@ Traces : `clairiere/ref/train-verite-2026-12-01/bruts/`. Aucun appel payant, auc
 | Base neuve | lanceur b3d9b3e3, 5df9cac3 | construite le 30/11 à 21h17 : 06178b961537 / ca11f5e2d50d (section 9) |
 | C6 | 8b16ec43 | fait |
 | Rendu vérité 2 (Claudette 2) | fusion b0cec8dc | B771, B38, B772, B780 ; **B780 à valider par Matteo** (section 11) |
-| Consigne v12 et B418 (Claudette 2) | fusion 8cc336a3 | **PROPOSITION à valider par Matteo** ; version v2x (section 11) |
+| Consigne v12 et B418 (Claudette 2) | fusion 8cc336a3 ; texte validé reporté de 25aa692c (b45fc3e7) | **VALIDÉE par Matteo le 01/12** (4e8134864012 ; la proposition était b426e2d6aa04) ; version v2x (sections 11 et 13) |
 | Suite complète | | **verte** sur la tête assemblée 2acd03af : 352 unités, 6 968 tests verts, 89 sautés, 0 échec (section 11) |
 | Variante b (ordre 2026-12-01-0110) | branche `train/verite-2026-12-01-b`, fusion 4debd465, C6 e6b2ed9a | le train plus B794 et B795 (Claudette 2) ; **suite complète verte** : 353 unités, 6 972 verts, 89 sautés, 0 échec ; `src_v2_sha` 065efc7eb2ae (section 12) |
 
@@ -365,3 +365,18 @@ sautés 89 des deux côtés. Rien dans les résultats ne distingue la variante d
 
 Reste ouvert : l'effet de B794 et B795 devant le modèle. Claudette 2 rejoue deux tours sur la variante (ordre de
 Jarvis) ; la suite ne mesure que le rendu des outils, pas sa lecture par le modèle.
+
+## 13. Assemblage final (ordre 2026-12-01-0832, matin du 01/12)
+
+Branche `train/verite-2026-12-01-final`, partie de la variante b 1ce978da (procédure, section 6).
+
+- 0f883dcc : `DEFINITION_SELECTIVE_TETE_SIMPLE` servie (choix de Matteo) ; le test de B780 fige la tête servie mot pour
+  mot. Témoin : le test neuf rougit sur 1ce978da (copie `git archive` hors de l'arbre), vert ici.
+- b45fc3e7 : consigne v12 validée, six fichiers repris de 25aa692c (Claudette 2), identiques sur 1ce978da et sur
+  25aa692c~1 (diff vide). `v12_depuis_v11.py --verifier-validee` sur la note d'ordre 2026-12-01-0825 : « présente » ;
+  ligne 24 trouvée mot pour mot dans la note (`grep -F`) ; lignes changées contre la v11 de 71c8bdff : 7, 24, 47.
+- f14ff948 : C6, `src_v2_sha` b9a222bd037c (`git archive` de b45fc3e7 ; témoin : e6b2ed9a rend 065efc7eb2ae),
+  `prompt_fichier_sha` 4e8134864012, `ATTENDU_V2X` et `docs/prod/empreintes_attendues.json`. Base, corpus et version
+  inchangés ; vecteurs SSE déjà en v2x.
+- Depuis e6b2ed9a, en `src` : la valeur par défaut de `definition_selective` et son commentaire, `ATTENDU_V2X` et son
+  commentaire, le sha256 de la v12 et la docstring de `src/v2/prompt.py`. Rien d'autre.
