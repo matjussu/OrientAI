@@ -1,0 +1,252 @@
+{
+ "base_sha_fichier": "2e86c1b31161",
+ "ref_fichiers_a_plat": "dc15f261",
+ "carto": "carto_2026.csv",
+ "compte": {
+  "oui": 8,
+  "partiel": 7,
+  "non": 15
+ },
+ "lignes": [
+  {
+   "id": "Q01",
+   "public": "licence",
+   "texte": "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?",
+   "fait": "entrées en L2 (capacités, conditions) par université",
+   "verdict": "non",
+   "preuve": "entrées en L2 en base : 0 ; champs de capacité en L2 : aucun"
+  },
+  {
+   "id": "Q02",
+   "public": "licence",
+   "texte": "Après une licence d'informatique, quels masters je peux faire ?",
+   "fait": "mentions de master compatibles avec la mention de licence",
+   "verdict": "oui",
+   "preuve": "liens licence vers master compatibles depuis une mention d'informatique : 305 ; mentions de licence ayant des compatibilités : 85"
+  },
+  {
+   "id": "Q03",
+   "public": "licence",
+   "texte": "Quelles licences pro en alternance en logistique près de Lille ?",
+   "fait": "fiches de licence professionnelle, en apprentissage, localisées",
+   "verdict": "non",
+   "preuve": "licences pro en base : 4 ; de logistique dans le Nord : 0, dont en apprentissage : 0"
+  },
+  {
+   "id": "Q04",
+   "public": "licence",
+   "texte": "Je suis en BTS SIO, je peux entrer en L3 informatique ?",
+   "fait": "passerelle BTS vers L3 (conditions, établissements)",
+   "verdict": "non",
+   "preuve": "poursuites nommées du BTS SIO, par type : aucune ; entrées en L3 en base : 0"
+  },
+  {
+   "id": "Q05",
+   "public": "licence",
+   "texte": "Quel est le taux de réussite en licence de droit à Assas ?",
+   "fait": "réussite en licence par formation",
+   "verdict": "non",
+   "preuve": "indicateurs de réussite hors santé : aucun"
+  },
+  {
+   "id": "Q06",
+   "public": "licence",
+   "texte": "Après une licence de lettres, quels métiers et quel salaire ?",
+   "fait": "métiers et salaire liés à la licence de lettres",
+   "verdict": "partiel",
+   "preuve": "licences de lettres : 165 ; avec salaire médian : 68 ; avec métier par le diplôme national : 160"
+  },
+  {
+   "id": "Q07",
+   "public": "master",
+   "texte": "Quels masters de finance à Paris, et sont-ils sélectifs ?",
+   "fait": "masters localisés avec candidats, places, propositions",
+   "verdict": "oui",
+   "preuve": "masters de finance à Paris : 14 ; avec candidats et propositions : 14"
+  },
+  {
+   "id": "Q08",
+   "public": "master",
+   "texte": "Je suis en M1, je peux entrer directement en M2 d'un autre master ?",
+   "fait": "entrées en M2 (capacités, conditions)",
+   "verdict": "non",
+   "preuve": "entrées en M2 en base : 31, dont hors Dauphine (SISE) : 0 ; champs de capacité ou condition en M2 : aucun"
+  },
+  {
+   "id": "Q09",
+   "public": "master",
+   "texte": "Que gagne-t-on 30 mois après un master MIAGE ?",
+   "fait": "salaire InserSup du master MIAGE",
+   "verdict": "oui",
+   "preuve": "masters MIAGE : 39 ; avec salaire médian InserSup : 37"
+  },
+  {
+   "id": "Q10",
+   "public": "alternance",
+   "texte": "Un master en alternance en data à Lyon ?",
+   "fait": "masters en apprentissage, localisés",
+   "verdict": "partiel",
+   "preuve": "masters en apprentissage, données, Rhône : 0 ; masters d'informatique en apprentissage dans le Rhône : 4, dont sans parcours nommé : 3"
+  },
+  {
+   "id": "Q11",
+   "public": "prepa",
+   "texte": "En PC à Lyon, quelles écoles je peux viser et combien d'élèves y entrent ?",
+   "fait": "intégrations par école pour la filière PC",
+   "verdict": "non",
+   "preuve": "filières avec intégrations par école (SCEI) : ['MP', 'MPI', 'PSI']"
+  },
+  {
+   "id": "Q12",
+   "public": "prepa",
+   "texte": "Je suis en ECG : quelles écoles de commerce passent par la BCE, combien de places ?",
+   "fait": "écoles de la BCE, places",
+   "verdict": "non",
+   "preuve": "mentions de la BCE dans la chaîne des prépas : 0 ; fiches d'écoles de commerce après prépa : 0, avec places 2026 : 0"
+  },
+  {
+   "id": "Q13",
+   "public": "prepa",
+   "texte": "En MPSI, quels concours je passerai ?",
+   "fait": "banques de concours de la filière",
+   "verdict": "oui",
+   "preuve": "banques de la filière scientifique : « Les concours de la filière scientifique s’organisent en 8 grands concours communs ou banques d’épreuves : banques X-ENS ... »"
+  },
+  {
+   "id": "Q14",
+   "public": "prepa",
+   "texte": "Si je rate les concours en MP, je peux aller en L3 ?",
+   "fait": "règle de poursuite à l'université après prépa",
+   "verdict": "oui",
+   "preuve": "règle ministérielle : « Le cursus de deux ans, ou trois en cas de redoublement de la seconde année, n’est pas diplômant, mais, dans la... »"
+  },
+  {
+   "id": "Q15",
+   "public": "admissions_paralleles",
+   "texte": "Après un BUT GEA, comment entrer en école de commerce en admission parallèle ?",
+   "fait": "concours Passerelle, Tremplin, AST : écoles, places, conditions",
+   "verdict": "non",
+   "preuve": "champs d'admission parallèle hors santé : aucun ; fiches d'écoles de commerce avec entrée après bac+2 ou bac+3 : 0"
+  },
+  {
+   "id": "Q16",
+   "public": "admissions_paralleles",
+   "texte": "Après un BTS, quelles écoles d'ingénieurs recrutent sur titre ?",
+   "fait": "admission sur titre des écoles d'ingénieurs",
+   "verdict": "non",
+   "preuve": "entrées post-bac+2 dans une école d'ingénieurs en base : 0 ; les 585 fiches d'écoles d'ingénieurs sont des entrées post-bac"
+  },
+  {
+   "id": "Q17",
+   "public": "ecoles_reconnues",
+   "texte": "Epitech, c'est reconnu par l'État ?",
+   "fait": "nature du diplôme d'Epitech (RNCP, visa, grade)",
+   "verdict": "non",
+   "preuve": "fiches Epitech : 0 ; avec la nature du diplôme : 0 (titre RNCP, hors V3b)"
+  },
+  {
+   "id": "Q18",
+   "public": "ecoles_reconnues",
+   "texte": "Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?",
+   "fait": "grade et coût du bachelor ESSEC",
+   "verdict": "partiel",
+   "preuve": "fiches ESSEC : 5 ; avec coût : 0 ; avec le grade de licence affiché : 0"
+  },
+  {
+   "id": "Q19",
+   "public": "ecoles_reconnues",
+   "texte": "Quelles écoles d'architecture, et comment y entrer ?",
+   "fait": "fiches des ENSA, accès",
+   "verdict": "partiel",
+   "preuve": "fiches des écoles nationales supérieures d'architecture en base : 3 ; formations d'architecture et de paysage au catalogue carto_2026.csv : 128"
+  },
+  {
+   "id": "Q20",
+   "public": "ecoles_reconnues",
+   "texte": "Un mastère spécialisé, ça vaut un master ?",
+   "fait": "définition du MS (label CGE) contre diplôme national de master",
+   "verdict": "non",
+   "preuve": "concepts en base : ['reforme_sante_2027'] ; sur MS ou MSc : aucun"
+  },
+  {
+   "id": "Q21",
+   "public": "alternance",
+   "texte": "BTS MCO en alternance à Nantes : où, et quel taux d'emploi ?",
+   "fait": "BTS MCO en apprentissage localisés, insertion InserJeunes CFA",
+   "verdict": "partiel",
+   "preuve": "BTS MCO en apprentissage, Loire-Atlantique : 26 ; avec taux d'emploi : 6"
+  },
+  {
+   "id": "Q22",
+   "public": "alternance",
+   "texte": "Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?",
+   "fait": "rythme d'alternance par formation",
+   "verdict": "non",
+   "preuve": "champs de rythme : aucun (seulement « existe en alternance »)"
+  },
+  {
+   "id": "Q23",
+   "public": "metiers_sens1",
+   "texte": "Je veux devenir ingénieur du son, quelles études ?",
+   "fait": "métier vers formations",
+   "verdict": "oui",
+   "preuve": "métier : ['met:MET.585'] ; diplômes nationaux qui y mènent : 2 ; fiches : 21"
+  },
+  {
+   "id": "Q24",
+   "public": "metiers_sens1",
+   "texte": "Je veux devenir avocat, quel parcours ?",
+   "fait": "chaîne de procédure du métier d'avocat",
+   "verdict": "oui",
+   "preuve": "chaîne du droit : mentions « avocat » : 8, « CRFPA » : 4"
+  },
+  {
+   "id": "Q25",
+   "public": "metiers_sens1",
+   "texte": "Je veux devenir data scientist : quelles formations après le bac ?",
+   "fait": "métier vers formations",
+   "verdict": "oui",
+   "preuve": "métier : ['met:MET.512'] ; diplômes nationaux : 7 ; fiches atteintes : 191"
+  },
+  {
+   "id": "Q26",
+   "public": "metiers_sens1",
+   "texte": "Je veux devenir ostéopathe, comment faire ?",
+   "fait": "écoles d'ostéopathie agréées",
+   "verdict": "non",
+   "preuve": "métier en base : aucun (faits : []) ; écoles d'ostéopathie : 0"
+  },
+  {
+   "id": "Q27",
+   "public": "metiers_sens1",
+   "texte": "Je veux être expert-comptable, quel chemin ?",
+   "fait": "DCG, DSCG, DEC",
+   "verdict": "partiel",
+   "preuve": "métier en base : [\"collaborateur/rice de cabinet d'expertise comptable\"] ; fiches DCG : 200 ; DSCG et DEC (bac+5, bac+8) : 0"
+  },
+  {
+   "id": "Q28",
+   "public": "metiers_sens2",
+   "texte": "Après un BUT informatique, quels métiers et quel salaire ?",
+   "fait": "métiers et salaire du BUT informatique",
+   "verdict": "partiel",
+   "preuve": "BUT informatique : 115 ; avec salaire médian : 42 ; avec taux d'emploi de l'établissement : 42 ; avec chiffre national de la mention : 115"
+  },
+  {
+   "id": "Q29",
+   "public": "metiers_perspectives",
+   "texte": "Le métier de développeur recrute-t-il encore d'ici 2030 ?",
+   "fait": "perspectives de recrutement par métier (DARES Métiers 2030)",
+   "verdict": "non",
+   "preuve": "faits du métier développeur informatique : ['competences_metier', 'niveau_acces_metier', 'voie_acces_metier']"
+  },
+  {
+   "id": "Q30",
+   "public": "metiers_salaire",
+   "texte": "Combien gagne un infirmier en début de carrière ?",
+   "fait": "salaire de début de carrière par métier",
+   "verdict": "non",
+   "preuve": "faits du métier infirmier : ['competences_metier', 'niveau_acces_metier', 'voie_acces_metier']"
+  }
+ ]
+}

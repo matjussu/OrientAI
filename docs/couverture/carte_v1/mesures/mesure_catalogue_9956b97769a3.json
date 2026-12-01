@@ -1,0 +1,110 @@
+{
+ "carto": {
+  "chemin": "/home/matteo_linux/projets/clairiere/ref/carte-v0-2026-11-16/bruts/carto_2026.csv",
+  "sha256": "72592af36ee4",
+  "lignes": 25793,
+  "annee": [
+   "2026"
+  ]
+ },
+ "base_sha_fichier": "9956b97769a3",
+ "fiches_parcoursup_en_base": 25329,
+ "catalogue_codes": 25793,
+ "communes_aux_deux": 25329,
+ "neuves_au_catalogue": 464,
+ "neuves_par_type": [
+  [
+   "Diplômes d'université ou d'établissement",
+   79
+  ],
+  [
+   "Formations préparatoires à l'enseignement supérieur",
+   70
+  ],
+  [
+   "Formations aux métiers de l'hôtellerie restauration,Formations préparatoires à l'enseignement supérieur",
+   57
+  ],
+  [
+   "C.M.I - Cursus Master en Ingénierie,Licence sélective",
+   52
+  ],
+  [
+   "Formations d'architecture, du paysage et du patrimoine",
+   45
+  ],
+  [
+   "Licence sélective",
+   41
+  ],
+  [
+   "Formations d'art, de design et du spectacle vivant",
+   34
+  ],
+  [
+   "Formations aux métiers de l'hôtellerie restauration",
+   20
+  ],
+  [
+   "Licence professionnelle",
+   17
+  ],
+  [
+   "BTS - BTSA - BTSM",
+   12
+  ],
+  [
+   "Licence professionnelle,Licence sélective",
+   9
+  ],
+  [
+   "Licence sélective,Licence",
+   8
+  ],
+  [
+   "CPGE",
+   5
+  ],
+  [
+   "Licence",
+   4
+  ],
+  [
+   "Formations des écoles de commerce et de management",
+   3
+  ],
+  [
+   "Diplômes d'université ou d'établissement,Etudes de santé",
+   2
+  ],
+  [
+   "Etudes de santé,BTS - BTSA - BTSM",
+   1
+  ],
+  [
+   "Diplômes d'université ou d'établissement,DCG",
+   1
+  ],
+  [
+   "C.M.I - Cursus Master en Ingénierie,Etudes de santé,Licence sélective",
+   1
+  ],
+  [
+   "Etudes de santé",
+   1
+  ],
+  [
+   "Formations d'architecture, du paysage et du patrimoine,Formations d'art, de design et du spectacle vivant",
+   1
+  ],
+  [
+   "Diplômes d'université ou d'établissement,Sciences Po - Instituts d'études politiques",
+   1
+  ]
+ ],
+ "neuves_en_apprentissage": 16,
+ "disparues_du_catalogue": 0,
+ "disparues_par_type": [],
+ "disparues_retrouvees_sous_un_autre_code": 0,
+ "temoin_intitule_concordant_sur_les_communes": "22894 sur 25329"
+}
