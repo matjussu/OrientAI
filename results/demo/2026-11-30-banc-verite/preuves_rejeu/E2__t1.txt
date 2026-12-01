@@ -1,0 +1,128 @@
+# Preuves de E2__t1 (base 9956b97769a3) ; outils appelés au tour : ['metiers', 'mettre_a_jour_profil', 'suites', 'trouver_formation'] ; fiches : ['psup:10053', 'psup:10056']
+
+## lire_fiche detail=true ['psup:10053', 'psup:10056']
+Définitions données une fois par notion, avec la première fiche qui la porte.
+
+[fiche psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée Jules Ferry | Versailles (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0
+Nom sur Parcoursup : Lycée Jules Ferry (Versailles - 78) ; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux
+- Existe en alternance : oui, le même diplôme existe en apprentissage dans cet établissement (liste plus bas) (session 2025, S1). Définition : Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, rattachée à cette formation par son établissement ou par sa commune dans les données Parcoursup de l'apprentissage ; leur absence ne prouve pas qu'aucune alternance n'existe. Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 762 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 28 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 1840 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 282 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- Droits d'inscription annuels : 0 euros (2026-2027, S3). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 35 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 34 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 31 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 3 % (session 2025, S4). Définition : parmi les admis, la part de ceux qui ont reçu leur proposition dès l'ouverture de la phase principale (les autres l'ont reçue plus tard), et non la part de ceux qui l'ont acceptée ce jour-là
+- Part de boursiers : 26 % (session 2025, S4) ; 28 % (session 2024, S5) ; 25 % (session 2023, S6). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 0 % (session 2025, S4) ; 7 % (session 2024, S5) ; 7 % (session 2023, S6). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 96 % (session 2025, S4). Définition : Part des admis néo-bacheliers issus de la même académie (en Île-de-France, Paris, Créteil et Versailles comptent comme une seule académie). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 37 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 7 % (session 2025, S4) ; 24 % (session 2024, S5) ; 25 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 48 % (session 2025, S4). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 7 % (session 2025, S4) ; 8 % (session 2024, S5) ; 0 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 93 % (session 2025, S4). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 29 places (session 2025, page relevée le 2026-09-25, S2) ; 29 places (session 2024, S5) ; 29 places (session 2023, S6). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 7 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 43 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 50 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 15 % (session 2025, S4) ; 20 % (session 2024, S5) ; 20 % (session 2023, S6). Définition : pour une formation Parcoursup, la part des candidats classés jusqu'au rang du dernier appelé, donc en position de recevoir une proposition, et non la part de ceux qui en ont reçu une. Pour un master, le rang du dernier appelé rapporté au nombre de candidatures. Ne dit pas : La chance d'un candidat en particulier, ni les places divisées par les vœux
+- Candidats en phase principale : 914 candidats (session 2024, S5) ; 770 candidats (session 2023, S6). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+- Insertion (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option), Lycée polyvalent Jules Ferry, S7) : taux d'emploi à 6 mois 50 % ; taux d'emploi à 12 mois 47 % ; poursuite d'études 45 %
+- Existe en apprentissage (même établissement) : Lycée Jules Ferry, Versailles, 10 places (psup_app:10057)
+- Poursuites d'études citées par l'Onisep après ce diplôme (BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux) (au niveau national ; aucune n'est une garantie d'admission, S8) : licence pro mention métiers de l'informatique : administration et sécurité des systèmes et des réseaux (11 fiches en base) ; licence pro mention métiers des réseaux informatiques et télécommunications (12 fiches en base) ; licence pro mention métiers de l'informatique : systèmes d'information et gestion de données (1 fiche en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 DEPP-DARES, données fr-en-inserjeunes-lycee_pro-formation-fine, BTS ; S8 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+---
+
+[fiche psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Jules Ferry | Versailles (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10056&typeBac=0&originePc=0
+Nom sur Parcoursup : Lycée Jules Ferry (Versailles - 78) ; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux
+- Existe en alternance : oui, le même diplôme existe en apprentissage dans cet établissement (liste plus bas) (session 2025, S1)
+- Candidats classés par la formation : 301 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant choisi d'intégrer la formation : 29 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 413 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 126 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Droits d'inscription annuels : 0 euros (2026-2027, S3)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 20 % (session 2025, S4)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 43 % (session 2025, S4)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 38 % (session 2025, S4)
+- Part des admis dès l'ouverture de la phase principale : 14 % (session 2025, S4)
+- Part de boursiers : 35 % (session 2025, S4) ; 20 % (session 2024, S5) ; 40 % (session 2023, S6)
+- Part de filles : 0 % (session 2025, S4) ; 0 % (session 2024, S5) ; 0 % (session 2023, S6)
+- Part d'admis de la même académie : 92 % (session 2025, S4)
+- Part mention assez bien : 31 % (session 2025, S4)
+- Part mention bien : 12 % (session 2025, S4) ; 12 % (session 2024, S5) ; 16 % (session 2023, S6)
+- Part sans mention : 54 % (session 2025, S4)
+- Part mention très bien : 4 % (session 2025, S4) ; 4 % (session 2024, S5) ; 4 % (session 2023, S6)
+- Part mention très bien avec félicitations : 0 % (session 2025, S4)
+- Part de néo-bacheliers : 90 % (session 2025, S4)
+- Places : 29 places (session 2025, page relevée le 2026-09-25, S2) ; 29 places (session 2024, S5) ; 28 places (session 2023, S6)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 3 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 52 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 45 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 31 % (session 2025, S4) ; 22 % (session 2024, S5) ; 41 % (session 2023, S6)
+- Candidats en phase principale : 700 candidats (session 2024, S5) ; 380 candidats (session 2023, S6)
+- Insertion (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option), Lycée polyvalent Jules Ferry, S7) : taux d'emploi à 6 mois 50 % ; taux d'emploi à 12 mois 61 % ; poursuite d'études 28 %
+- Existe en apprentissage (même établissement) : Lycée Jules Ferry, Versailles, 10 places (psup_app:40651)
+- Poursuites d'études citées par l'Onisep après ce diplôme (BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux) (au niveau national ; aucune n'est une garantie d'admission, S8) : licence mention électronique, énergie électrique, automatique (7 fiches en base) ; licence mention sciences pour l'ingénieur (36 fiches en base) ; licence pro mention systèmes automatisés, réseaux et informatique industrielle (10 fiches en base) ; licence pro mention métiers des réseaux informatiques et télécommunications (12 fiches en base) ; licence pro mention métiers de l'électronique : communication, systèmes embarqués (5 fiches en base) ; licence pro mention métiers de l'électronique : fabrication de cartes et sous-ensembles électroniques (1 fiche en base) ; licence pro mention métiers de l'industrie : mécatronique, robotique (11 fiches en base) ; licence pro mention maintenance et technologie : systèmes pluritechniques (10 fiches en base) ; licence pro mention métiers de l'industrie : conception et amélioration de processus et procédés industriels (7 fiches en base) ; licence pro mention maintenance et technologie : électronique, instrumentation (1 fiche en base) ; licence pro mention métiers de l'électronique : microélectronique, optronique (2 fiches en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 DEPP-DARES, données fr-en-inserjeunes-lycee_pro-formation-fine, BTS ; S8 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+## metiers id=psup:10053 (rejoué : arguments lus nulle part, fiche du tour)
+Métiers de [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux : conditions d'accès selon des sources officielles, pas le devenir des diplômés.
+BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux :
+Formation minimale (Onisep) pour ces métiers :
+- [[m-776cd1d1]] administrateur/trice de réseaux (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 29 formations minimales)
+- [[m-ae7b20ae]] hotliner/euse (téléassistant/e en informatique) (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 8 formations minimales)
+- [[m-29e672d8]] informaticien/ne industriel/le (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 23 formations minimales)
+- [[m-c595e5cb]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent ; la fiche Onisep du métier cite 18 formations minimales)
+- [[m-649f66f6]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 15 formations minimales)
+Salaire de début : l'Onisep en donne un pour 5 de ces 5 métiers ; pour le citer, appelle metiers avec le nom exact du métier.
+
+## metiers id=psup:10056 (rejoué : arguments lus nulle part, fiche du tour)
+Métiers de [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux : conditions d'accès selon des sources officielles, pas le devenir des diplômés.
+BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux :
+Formation minimale (Onisep) pour ces métiers :
+- [[m-c30666e0]] domoticien/ne (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 12 formations minimales)
+- [[m-680d8246]] technicien/ne d'essais (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 18 formations minimales)
+- [[m-f33cd37b]] technicien/ne intégrateur/trice électronique (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 13 formations minimales)
+- [[m-acf8c090]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 15 formations minimales)
+Salaire de début : l'Onisep en donne un pour 4 de ces 4 métiers ; pour le citer, appelle metiers avec le nom exact du métier.
+
+## suites id=psup:10053 (rejoué : arguments lus nulle part, fiche du tour)
+Suites de [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux. La liste officielle 2026 des suites relie des mentions nationales de licence à des masters, cette fiche n'en fait pas partie ; voici les poursuites que l'Onisep cite après son diplôme.
+- Poursuites d'études citées par l'Onisep après ce diplôme (BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux) (au niveau national ; aucune n'est une garantie d'admission, S1) : licence pro mention métiers de l'informatique : administration et sécurité des systèmes et des réseaux (11 fiches en base) ; licence pro mention métiers des réseaux informatiques et télécommunications (12 fiches en base) ; licence pro mention métiers de l'informatique : systèmes d'information et gestion de données (1 fiche en base)
+Sources : S1 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+## suites id=psup:10056 (rejoué : arguments lus nulle part, fiche du tour)
+Suites de [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux. La liste officielle 2026 des suites relie des mentions nationales de licence à des masters, cette fiche n'en fait pas partie ; voici les poursuites que l'Onisep cite après son diplôme.
+- Poursuites d'études citées par l'Onisep après ce diplôme (BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux) (au niveau national ; aucune n'est une garantie d'admission, S1) : licence mention électronique, énergie électrique, automatique (7 fiches en base) ; licence mention sciences pour l'ingénieur (36 fiches en base) ; licence pro mention systèmes automatisés, réseaux et informatique industrielle (10 fiches en base) ; licence pro mention métiers des réseaux informatiques et télécommunications (12 fiches en base) ; licence pro mention métiers de l'électronique : communication, systèmes embarqués (5 fiches en base) ; licence pro mention métiers de l'électronique : fabrication de cartes et sous-ensembles électroniques (1 fiche en base) ; licence pro mention métiers de l'industrie : mécatronique, robotique (11 fiches en base) ; licence pro mention maintenance et technologie : systèmes pluritechniques (10 fiches en base) ; licence pro mention métiers de l'industrie : conception et amélioration de processus et procédés industriels (7 fiches en base) ; licence pro mention maintenance et technologie : électronique, instrumentation (1 fiche en base) ; licence pro mention métiers de l'électronique : microélectronique, optronique (2 fiches en base)
+Sources : S1 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+## metiers {"id": "psup:10053"} (arguments exacts, done.metiers.appels)
+Métiers de [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux : conditions d'accès selon des sources officielles, pas le devenir des diplômés.
+BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux :
+Formation minimale (Onisep) pour ces métiers :
+- [[m-776cd1d1]] administrateur/trice de réseaux (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 29 formations minimales)
+- [[m-ae7b20ae]] hotliner/euse (téléassistant/e en informatique) (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 8 formations minimales)
+- [[m-29e672d8]] informaticien/ne industriel/le (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 23 formations minimales)
+- [[m-c595e5cb]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent ; la fiche Onisep du métier cite 18 formations minimales)
+- [[m-649f66f6]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 15 formations minimales)
+Salaire de début : l'Onisep en donne un pour 5 de ces 5 métiers ; pour le citer, appelle metiers avec le nom exact du métier.
+
+## metiers {"id": "psup:10056"} (arguments exacts, done.metiers.appels)
+Métiers de [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux : conditions d'accès selon des sources officielles, pas le devenir des diplômés.
+BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux :
+Formation minimale (Onisep) pour ces métiers :
+- [[m-c30666e0]] domoticien/ne (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 12 formations minimales)
+- [[m-680d8246]] technicien/ne d'essais (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 18 formations minimales)
+- [[m-f33cd37b]] technicien/ne intégrateur/trice électronique (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 13 formations minimales)
+- [[m-acf8c090]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 15 formations minimales)
+Salaire de début : l'Onisep en donne un pour 4 de ces 4 métiers ; pour le citer, appelle metiers avec le nom exact du métier.
+
+## sections de procédure citées : onisep_ideo_fiches_metiers (0 section(s) dans sections.jsonl)

@@ -1,0 +1,14 @@
+# Preuves de V-SAN-19__t1 (base 9956b97769a3) ; outils appelés au tour : ['chercher_connaissance', 'metiers', 'mettre_a_jour_profil'] ; fiches : []
+
+## metiers {"metier": "infirmier"} (arguments lus dans l'étape « je cherche le chemin vers le métier infirmier »)
+Métier : infirmier/ère.
+[[f-b2daa1e5]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en formation).
+Formation minimale (Onisep) : la fiche Onisep cite 1 formation minimale, dans ma base ; liste complète :
+- [[m-2158b479]] « diplôme d'État d'infirmier » (338 formations de ce diplôme dans ma base)
+[[f-1f8534ab]] voie d'accès (texte de la fiche Onisep) : « Le DE (diplôme d'État) infirmier est obligatoire pour exercer. Il se prépare en 3 ans dans les Ifsi (instituts de formation aux soins infirmiers), qui sélectionnent sur dossier via Parcoursup. Quelques instituts proposent d'intégrer la 2e année du cursus après un PASS ou une LAS. Les titulaires des diplômes d'Etat d'aide-soignant et d'auxiliaire de puériculture non titulaires du bac peuvent, après 3 années d'exercice, bénéficier d'une procédure spécifique d'accès (sur entretien et épreuves) au DE d'infirmier. Niveau bac + 3 DE infirmier »
+[[f-b01fa2a6]] salaire du débutant selon l'Onisep (Idéo-Fiches métiers du 15/09/2026), à citer tel quel avec sa précision et en nommant l'Onisep : « A partir de 1890 euros brut par mois, dans la fonction publique »
+[[f-796623a5]] intégrer le marché du travail, selon l'Onisep (Idéo-Fiches métiers du 15/09/2026 ; texte non daté par la source, ce n'est pas une projection chiffrée) : « De forts besoins : Vieillissement de la population, développement des maladies chroniques, craintes sanitaires… les besoins en professionnels de santé ne cessent d’augmenter, dans tout type de structures. Les besoins en soins infirmiers sont les plus créateurs d’emploi. En zones « sous-dotées », l’installation en libérale est encouragée par des aides ciblées (pour des locaux professionnels par exemple).
+En formation continue : Tout au long de leur carrière, les infirmiers bénéficient de formations professionnelles permettant de maintenir leur niveau de connaissances et de diversifier leurs savoirs et leurs compétences (soins palliatifs, risques cardiovasculaires, endométriose, santé mentale et psychiatrie, santé au travail...).
+Évoluer en se spécialisant : Le DE (diplômes d'État) d’infirmier donne accès à d’autres DE, parfois avec un certain nombre d’années de pratique requis. Quatre DE de spécialisation : DE d’infirmier anesthésiste (IADE) ; DE d’infirmier de bloc opératoire (IBODE) ; DE de puériculture (DEP) ; DE d’infirmier en pratique avancée (IPA). Autre possibilité : un DE cadre de santé pour encadrer une unité de soins ou devenir formateur ou formatrice en institut de formation en soins infirmiers ou d'aides-soignants. »
+
+## sections de procédure citées : onisep_ideo_fiches_metiers (0 section(s) dans sections.jsonl)

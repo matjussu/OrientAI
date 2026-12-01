@@ -12,8 +12,12 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
   par la fusion**, `src_v2_sha` 1df4e873b122, consigne, base et corpus de la v2x inchangés) : `lire_fiche` dit
   l'effectif inconnu des parts de 2023 et 2024 des fiches à 0 admis en 2025 (54 fiches). B714 fermé par la mesure, sans
   code. Témoins : /health, canary local, démarrage sans garde ni erreur, `lire_fiche psup:10891` 0 ligne avant et 1
-  après. **Une fusion sur `main` peut désormais déployer seule** (rapport, section 4). Retour arrière : section 5 du
-  rapport (export de `c9ede76b`, `railway up` avec `--path-as-root`, non joué).
+  après. **Une fusion sur `main` peut désormais déployer seule** (rapport, section 4 ; ce qui la déclenche, mesuré :
+  section 7). Retour arrière : section 5 du rapport (export de `c9ede76b`, `railway up` avec `--path-as-root`, non
+  joué). L'export est dans `ref/train-verite-2026-12-01/export_c9ede76b/` (482 fichiers, `sha_src_v2` b9a222bd037c
+  recalculé le 01/12) ; le dossier que cite le rapport, `ref/verite-b784-2026-12-01/`, est vide le 01/12 à 12h20.
+  La prod est depuis le déploiement `e152fad3` (fusion de #373 `78986780`, créé à 12h02, SUCCESS et /health
+  inchangé relus par Jarvis à 12h08) : même code, redéployé par la fusion (section 7).
 
 - **Train « vérité » en prod depuis le 01/12 à 09h03 Paris, version v2x** (`docs/prod/2026-12-01-train-verite/`,
   procédure section 6, rapport section 13 ; ordre 2026-12-01-0832, go de Matteo 16179, décisions 16166 à 16177 ; fusion
@@ -24,7 +28,8 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
   verts, démarrage sans garde ni erreur, T1 rouge avant et vert après, 0,39 USD
   (`results/demo/2026-12-01-train-verite-prod-temoins/RAPPORT.md`). Retour arrière : variable remise sur
   `base_c_20261201_train/`, puis `railway up` de `ref/metiers-image-2026-11-30/export_71c8bdff/`, puis revert de
-  `c9ede76b`.
+  `c9ede76b`. **Depuis B784 (01/12, 11h52), ce retour arrière retire aussi B784**, servi sur ce code ; le revert de
+  `c9ede76b` sur un `main` qui porte `169226ec` n'a pas été essayé, et à CI verte il déploierait seul (section 7).
 
 - **Correctif métiers en prod depuis le 30/11 à 19h24 Paris** (`docs/prod/2026-11-30-metiers-image/`, ordre
   2026-11-30-1855, go de Matteo 16141 ; fusion de #368 `71c8bdff`, déploiement Railway `3d937b1a` par `railway up`,
@@ -298,6 +303,36 @@ ORIENTIA_TESTS_RESEAU=1 .venv/bin/python -m pytest tests/...        # adhésion 
 - Canary : `.github/workflows/canary-answer.yml` lit `/health` et compare le bloc `v2` à
   `docs/prod/empreintes_attendues.json` (le v1 n'est plus vérifié depuis le lot 3) ; rouge s'il n'est pas armé, et rouge
   si le contrôle de clé (bloc `mistral_cle`) dit la clé Mistral refusée.
+- **Ce qui fait déployer une fusion sur `main`, mesuré le 01/12** (`railway deployment list --json` et
+  `gh api repos/<dépôt>/commits/<sha>/check-runs`, lus le 01/12 vers 12h20, ordre 2026-12-01-1205). Chaque fusion crée
+  un déploiement Railway, qui est ensuite :
+  - sauté, « CI check suite failed », quand la CI GitHub du commit échoue : fusions de #361 (a8f8cbfe, 28/11), #364
+    (ca577030, 30/11) et #368 (71c8bdff, 30/11), pytest en échec sur les trois (raison de l'échec non lue) ;
+  - sauté, « No changes to watched files », quand aucun commit apporté par la fusion ne touche un fichier surveillé :
+    #366, #367, #369, #372, #375, qui ne touchent que `docs/`, `results/` et `CLAUDE.md` ;
+  - lancé sinon, après la CI : #371 (c9ede76b, 407acece, remplacé 28 s après par le `railway up` fedc95b9), #374
+    (169226ec, 5d4650bb SUCCESS) et #373 (78986780, e152fad3 SUCCESS, même code redéployé). La tête de #373 ne changeait
+    que `docs/couverture/BACKLOG.md`, mais sa branche portait une fusion de `main` (3e1dc86f) dont le diff touchait
+    `src/` et `tests/`.
+  - **Non établi** : la liste des fichiers surveillés (réglage du service Railway, aucun `railway.json` dans le dépôt)
+    et la règle exacte de comparaison. Ce qui précède est l'accord des 11 fusions avec la lecture « chaque commit apporté,
+    contre son premier parent ».
+- Conséquences :
+  - une fusion à CI verte qui touche `src/` EST le geste de prod : base au volume et variable (`--skip-deploys`) AVANT
+    la fusion, jamais après ;
+  - une PR de documents peut redéployer si sa branche contient une fusion de `main` : recréer la branche depuis `main`
+    plutôt que d'y fusionner `main`, sinon prévenir que la fusion redéploiera ;
+  - les procédures qui disent « la fusion ne déploie pas » (`docs/catalogue/apres-prepa/PROCEDURE-prod-lot-a.md`,
+    `docs/catalogue/revue/PROCEDURE-prod-moteur-relecture.md`, `docs/catalogue/v3b/PROCEDURE-prod-v3b.md`,
+    `docs/catalogue/train1/PROCEDURE-prod-train1.md`, `docs/memoire/PROCEDURE-prod-v2w.md`,
+    `docs/fiabilite/b685/PROCEDURE-prod.md`) le disaient d'une CI en échec ou qui ne démarrait pas, à leur date (non
+    revérifié ici) : historique, à ne pas recopier.
+- `railway up` d'un export, lancé hors de son dossier : `railway up <export absolu> --path-as-root -p <projet> -e
+  production -s orientia-api --ci`. Sans `--path-as-root`, l'archive part avec la racine du dossier courant et le build
+  échoue (a10a635f, 01/12, `docs/prod/2026-12-01-verite-b784/RAPPORT.md`, section 4). La forme avec l'option n'a pas
+  encore été jouée.
+- Les exports de retour arrière vivent dans `~/projets/clairiere/ref/`, sur ce PC seulement (B807). Relire leur
+  `sha_src_v2` avant de s'en servir.
 - Moniteurs externes (UptimeRobot) : ils cherchent `"v2":{"ok":true,` et `"mistral_cle":{"actif":true,"ok":true,` dans
   le JSON brut de `/health`. Ne pas changer l'ordre des clés de ces blocs : `tests/api/test_lot3_retrait_v1.py` le garde.
 

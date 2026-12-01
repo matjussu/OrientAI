@@ -1,0 +1,120 @@
+# Preuves de P10__t1 (base 9956b97769a3) ; outils appelés au tour : ['lire_fiche', 'suites', 'trouver_formation'] ; fiches : ['psup:8182', 'psup:31680']
+
+## lire_fiche detail=true ['psup:8182', 'psup:31680']
+Définitions données une fois par notion, avec la première fiche qui la porte.
+
+[fiche psup:8182] CPGE - MPSI | voie MPSI (mathématiques, physique et sciences de l'ingénieur) | Lycée du Parc | Lyon (Rhône) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0
+Nom sur Parcoursup : Lycée du Parc (Lyon 6e Arrondissement - 69) ; CPGE - MPSI
+- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*.
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1). Définition : Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, rattachée à cette formation par son établissement ou par sa commune dans les données Parcoursup de l'apprentissage ; leur absence ne prouve pas qu'aucune alternance n'existe. Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 1595 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 150 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 7967 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 814 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), donné pour chaque diplôme dont il est tiré. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 100 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 48 % (session 2025, S5). Définition : parmi les admis, la part de ceux qui ont reçu leur proposition dès l'ouverture de la phase principale (les autres l'ont reçue plus tard), et non la part de ceux qui l'ont acceptée ce jour-là
+- Part de boursiers : 17 % (session 2025, S5) ; 16 % (session 2024, S6) ; 20 % (session 2023, S7). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 24 % (session 2025, S5) ; 22 % (session 2024, S6) ; 26 % (session 2023, S7). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 20 % (session 2025, S5). Définition : Part des admis néo-bacheliers issus de la même académie (en Île-de-France, Paris, Créteil et Versailles comptent comme une seule académie). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 2 % (session 2025, S5) ; 2 % (session 2024, S6) ; 0 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 41 % (session 2025, S5) ; 38 % (session 2024, S6) ; 39 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 58 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 99 % (session 2025, S5). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 142 places (session 2025, page relevée le 2026-09-25, S2) ; 142 places (session 2024, S6) ; 142 places (session 2023, S7). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 10 % (session 2025, S5) ; 11 % (session 2024, S6) ; 12 % (session 2023, S7). Définition : pour une formation Parcoursup, la part des candidats classés jusqu'au rang du dernier appelé, donc en position de recevoir une proposition, et non la part de ceux qui en ont reçu une. Pour un master, le rang du dernier appelé rapporté au nombre de candidatures. Ne dit pas : La chance d'un candidat en particulier, ni les places divisées par les vœux
+- Candidats en phase principale : 7220 candidats (session 2024, S6) ; 7065 candidats (session 2023, S7). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S6 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S7 MESR (SIES), données fr-esr-parcoursup_2023, session 2023
+
+---
+
+[fiche psup:31680] CPGE - MP2I | voie MP2I (mathématiques, physique, ingénierie et informatique) | Lycée du Parc | Lyon (Rhône) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31680&typeBac=0&originePc=0
+Nom sur Parcoursup : Lycée du Parc (Lyon 6e Arrondissement - 69) ; CPGE - MP2I
+- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*.
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : 800 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant choisi d'intégrer la formation : 50 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 2944 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 313 candidats (session 2025, page relevée le 2026-09-25, S2)
+- CVEC : 105 euros (2026-2027, S3)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre)
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 100 % (session 2025, S5)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S5)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S5)
+- Part des admis dès l'ouverture de la phase principale : 30 % (session 2025, S5)
+- Part de boursiers : 24 % (session 2025, S5) ; 24 % (session 2024, S6) ; 16 % (session 2023, S7)
+- Part de filles : 19 % (session 2025, S5) ; 17 % (session 2024, S6) ; 21 % (session 2023, S7)
+- Part d'admis de la même académie : 42 % (session 2025, S5)
+- Part mention assez bien : 0 % (session 2025, S5)
+- Part mention bien : 11 % (session 2025, S5) ; 11 % (session 2024, S6) ; 0 % (session 2023, S7)
+- Part sans mention : 0 % (session 2025, S5)
+- Part mention très bien : 47 % (session 2025, S5) ; 67 % (session 2024, S6) ; 42 % (session 2023, S7)
+- Part mention très bien avec félicitations : 42 % (session 2025, S5)
+- Part de néo-bacheliers : 96 % (session 2025, S5)
+- Places : 47 places (session 2025, page relevée le 2026-09-25, S2) ; 47 places (session 2024, S6) ; 48 places (session 2023, S7)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 11 % (session 2025, S5) ; 11 % (session 2024, S6) ; 12 % (session 2023, S7)
+- Candidats en phase principale : 2628 candidats (session 2024, S6) ; 2439 candidats (session 2023, S7)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S6 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S7 MESR (SIES), données fr-esr-parcoursup_2023, session 2023
+
+## suites {"mention": "MP*"} (arguments lus dans l'étape « je cherche les suites officielles de la licence MP* »)
+Suite d'études : 2e année MP.
+Une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.
+1. 2e année : MP.
+   Classes étoilées (MP*, MPI*, PSI*…) [[p-2a302925]] : l'arrêté les nomme « affectées d'une étoile (*) », avec les mêmes horaires. Comment on y entre, et ce qu'elles changent aux concours : non dit par ces sources.
+2. 3e année possible et après la prépa sans concours [[p-f8aed16b]] : « Le cursus de deux ans, ou trois en cas de redoublement de la seconde année, n’est pas diplômant, mais, dans la mesure où il s’inscrit dans le schéma européen des études fondé sur les trois grades de licence, master et doctorat, et où il donne lieu à l’attribution de 60 crédits européens pour la première année d’études et de 120 pour le parcours complet de formation, il autorise, en cas d’échec aux concours, une poursuite d’études à l’université. »
+3. Concours, par 2e année :
+- Regroupements de la page SCEI de la MP (statistiques 2026) [[p-bba6dcf1]] (un regroupement est le titre d'un bloc de la page, qui peut réunir plusieurs concours ; noms et abréviations de SCEI, que la page ne définit pas) : Banque ECOLE POLYTECHNIQUE - interENS (11 écoles ou voies d'école ; 265 places pour la MP, dont 1 place sur des lignes de SCEI pour candidats étrangers) ; Concours ECOLE POLYTECHNIQUE Etr. (1 école ou voie d'école, à places partagées) ; Banque CENTRALE-SUPELEC (49 écoles ou voies d'école ; les places se donnent concours par concours : les demander en nommant ce regroupement) ; Concours Commun MINES-PONTS (12 écoles ou voies d'école ; 579 places pour la MP) ; Concours Mines - Télécom (29 écoles ou voies d'école ; 828 places pour la MP) ; Concours Commun INP (48 écoles ou voies d'école ; 1 079 places pour la MP) ; Banque épreuves CCINP Inter-Filière (3 écoles ou voies d'école, toutes à places partagées) ; Banque épreuves CCINP (18 écoles ou voies d'école ; les places se donnent concours par concours : les demander en nommant ce regroupement) ; Groupe INSA (51 écoles ou voies d'école ; les places se donnent concours par concours : les demander en nommant ce regroupement ; 29 à places partagées) ; Concours POLYTECH Inter-Filière (115 écoles ou voies d'école, toutes à places partagées) ; Avenir Prépas (16 écoles ou voies d'école ; les places se donnent concours par concours : les demander en nommant ce regroupement) ; Concours Ingeni’Up (8 écoles ou voies d'école, toutes à places partagées) ; Autres écoles E3A (20 écoles ou voies d'école ; les places se donnent concours par concours : les demander en nommant ce regroupement) ; E3A - Inter-Filière (8 écoles ou voies d'école, toutes à places partagées) ; EPITA - ESME - IPSA (11 écoles ou voies d'école ; 109 places pour la MP) ; CESI (27 écoles ou voies d'école ; les places se donnent concours par concours : les demander en nommant ce regroupement ; 26 à places partagées).
+- Distribution observée en MP (à la session 2026, au niveau national, tous lycées confondus, parmi ceux qui ont intégré via SCEI) [[p-b4ed0899]] : 4 582 intégrés répartis sur 343 écoles ou voies d'école ; les 5 premières lignes pèsent 13,6 %. Les plus fréquentes, en nombre d'intégrés, par ligne de SCEI (une école peut avoir plusieurs lignes : options, voies, campus) : CentraleSupélec - Ingénieur généraliste - statut étudiant - campus de Paris-Saclay 210 (4,6 %) ; Centrale Lyon 109 (2,4 %) ; Grenoble INP - ENSIMAG 107 (2,3 %) ; Centrale Nantes 106 (2,3 %) ; ECOLE POLYTECHNIQUE Info. 89 (1,9 %) ; ESTP - campus de Cachan 89 (1,9 %) (à égalité : 2 lignes à 89 intégrés). Ce n'est ni une chance individuelle ni un taux d'intégration (SCEI ne compte pas ceux qui n'intègrent pas), et rien n'est publié par lycée.
+Places : offertes à la session 2026 aux candidats de MP, école par école (SCEI) ; jamais additionnées d'un regroupement à l'autre, une école qui recrute par plusieurs concours y figure plusieurs fois. Places « partagées » : communes à plusieurs 2e années, que SCEI ne répartit pas ; elles ne sont pas réservées aux candidats de MP, et SCEI n'en donne pas la part.
+Le détail d'un regroupement, concours par concours : suites avec « concours » (le nom du regroupement).
+Libellé à reprendre : « la [2e année] prépare aux concours du regroupement [nom] de SCEI, qui recrutent pour [écoles] (SCEI, statistiques 2026) » ; pour des places : « [n] places offertes à la session 2026 aux candidats de [2e année] (SCEI) » ; pour des places « partagées » : « [n] places communes à plusieurs 2e années, dont SCEI ne donne pas la part de [2e année] ». Jamais « mène à » une école, jamais une chance, jamais un taux d'intégration, jamais des places additionnées d'un regroupement à l'autre, jamais un regroupement de SCEI pris pour une école, jamais une école rattachée à un regroupement dont le détail n'a pas été lu (suites avec « concours »).
+Source des concours : SCEI : « SCEI, statistiques 2026 (pages par 2e année, relevées le 21/11/2026 ; date de réalisation non lue) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-11-21). Sites des concours : liens officiels seulement.
+
+## sections de procédure citées : legi-cpge-organisation-1995 (6 section(s) dans sections.jsonl)
+[legi-cpge-organisation-1995-01] Article 2
+Afin de permettre une orientation progressive des étudiants vers les cinq classes de seconde année de mathématiques et physique (MP), mathématiques, physique, informatique (MPI), physique et chimie (PC), physique et sciences de l'ingénieur (PSI), physique et technologie (PT), les enseignements de première année sont respectivement organisés dans le cadre des quatre classes de première année de mathématiques, physique et sciences de l'ingénieur (MPSI), mathématiques, physique, ingénierie et informatique (MP2I), physique, chimie et sciences de l'ingénieur (PCSI) et physique, technologie et sciences de l'ingénieur (PTSI).
+
+Les parcours sont organisés ainsi qu'il suit :
+
+La classe de mathématique, physique et sciences de l'ingénieur (MPSI) conduit en seconde année à la classe de mathématique et physique (MP) ou, dans les conditions fixées aux articles 4 et 18 ci-dessous, à la classe de physique et sciences de l'ingénieur (PSI) ou à celle de mathématiques, physique, informatique (MPI) ;
+
+La classe de mathématiques, physique, ingénierie et informatique (MP2I) conduit en seconde année, dans les conditions fixées aux articles 4-1 et 18 ci-dessous, aux classes de mathématiques et physique (MP), mathématiques, physique, informatique (MPI) ou physique et sciences de l'ingénieur (PSI).
+[legi-cpge-organisation-1995-02] Article 2
+La classe de physique, chimie et sciences de l'ingénieur (PCSI) conduit en seconde année, dans les conditions fixées aux articles 5 et 18 ci-dessous, à la classe de physique et chimie (PC) ou à la classe de physique et sciences de l'ingénieur (PSI) ;
+
+La classe de physique, technologie et sciences de l'ingénieur (PTSI) conduit en seconde année à la classe de physique et technologie (PT) ou, dans les conditions fixées aux articles 4 et 18 ci-dessous, à la classe de physique et sciences de l'ingénieur (PSI).
+[legi-cpge-organisation-1995-03] Article 4
+En deuxième période, les classes de première année de mathématique, physique et sciences de l'ingénieur (MPSI) et de physique, technologie et sciences de l'ingénieur (PTSI) comportent chacune une option Sciences de l'ingénieur sous la forme d'un module optionnel spécifique, requis des étudiants souhaitant accéder en classe de seconde année de physique et sciences de l'ingénieur (PSI).
+
+L'inscription à cette option s'effectue sur décision et après avis des instances compétentes, à l'issue de la première période.
+[legi-cpge-organisation-1995-04] Article 4-1
+En deuxième période, la classe de première année de mathématiques, physique, ingénierie et informatique (MP2I) comporte des enseignements communs et des enseignements à option.
+
+L'affectation des étudiants, dont on a préalablement recueilli les vœux, soit en option sciences informatiques, soit en option sciences industrielles, est effectuée sur décision et après avis des instances compétentes, à l'issue de la première période.
+
+Elle détermine l'accès des étudiants en classe de seconde année, l'option sciences industrielles conduisant en classe de mathématiques et physique (MP) ou de physique et sciences de l'ingénieur (PSI), et l'option de sciences informatiques en classe de mathématiques, physique, informatique (MPI).
+[legi-cpge-organisation-1995-05] Article 5
+En deuxième période, la classe de première année de physique, chimie et sciences de l'ingénieur (PCSI) comporte un enseignement commun et un enseignement à option.
+
+L'affectation des élèves, dont on a préalablement recueilli les voeux, soit en option Physique et chimie, soit en option Physique et sciences de l'ingénieur est effectuée sur décision et après avis des instances compétentes, à l'issue de la première période.
+
+Elle détermine l'accès des étudiants respectivement en classe de seconde année de physique et chimie (PC) ou en classe de seconde année de physique et sciences de l'ingénieur (PSI).
+[legi-cpge-organisation-1995-06] Article 10
+Les classes de technologie et sciences industrielles (TSI) et de technologie, physique et chimie (TPC) sont destinées à accueillir les titulaires d'un baccalauréat technologique.

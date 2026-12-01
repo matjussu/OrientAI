@@ -69,7 +69,22 @@ c9ede76b ; 45 fichiers qui lisent `lire_fiche` ou le registre des leviers, verts
   railway up <export absolu> --path-as-root -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api --ci
   ```
 
+**Rectificatif du 01/12 après-midi** (Claudette 2, ordre 2026-12-01-1205 ; `railway deployment list --json` et
+`gh api repos/<dépôt>/commits/<sha>/check-runs`, lus vers 12h20) :
+- La fusion de #371 n'a pas été SKIPPED. Elle a créé le déploiement 407acece (motif « deploy »), REMOVED 28 s après au
+  profit du `railway up` fedc95b9.
+- Les fusions SKIPPED du 28/11 et du 30/11 qui touchaient `src/` (#361, #364, #368) portent la raison « CI check suite
+  failed », et pytest est en échec sur ces trois commits. Les fusions à CI verte qui touchent `src/` ont déployé (#371,
+  #374). L'hypothèse de Jarvis est donc cohérente avec ce que Railway rapporte. Le réglage lui-même n'est pas lu.
+- Une fusion de documents a aussi redéployé : #373 (e152fad3). Sa branche portait une fusion de `main` qui touchait
+  `src/` ; c'est la lecture retenue, non établie (le réglage de Railway n'est pas lu).
+- Détail et conséquences : `CLAUDE.md`, section 7.
+
 ## 5. Retour arrière (si B784 est en cause)
+
+**01/12 après-midi** : ce dossier est vide (modifié à 12h09, auteur non établi). L'export existe dans
+`clairiere/ref/train-verite-2026-12-01/export_c9ede76b` (482 fichiers, `sha_src_v2` b9a222bd037c recalculé le
+01/12 par le calcul de `src/api/v2.py`). Texte d'origine :
 
 Export du code servi avant : `clairiere/ref/verite-b784-2026-12-01/export_c9ede76b` (482 fichiers, `sha_src_v2`
 b9a222bd037c, relu à la préparation). Deux voies, aucune jouée :

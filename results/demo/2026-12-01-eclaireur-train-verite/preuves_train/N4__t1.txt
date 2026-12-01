@@ -1,0 +1,14 @@
+# Preuves de N4__t1 (base 06178b961537) ; outils appelés au tour : ['metiers', 'trouver_formation'] ; fiches : []
+
+## metiers {"id": "psup:10053"} (arguments exacts, done.metiers.appels)
+Métiers de [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux : conditions d'accès selon des sources officielles, pas le devenir des diplômés.
+BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux :
+Formation minimale (Onisep) pour ces métiers :
+- [[m-776cd1d1]] administrateur/trice de réseaux (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 29 formations minimales)
+- [[m-ae7b20ae]] hotliner/euse (téléassistant/e en informatique) (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 8 formations minimales)
+- [[m-29e672d8]] informaticien/ne industriel/le (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 23 formations minimales)
+- [[m-c595e5cb]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent ; la fiche Onisep du métier cite 18 formations minimales)
+- [[m-649f66f6]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2 ; la fiche Onisep du métier cite 15 formations minimales)
+Salaire de début : l'Onisep en donne un pour 5 de ces 5 métiers ; pour le citer, appelle metiers avec le nom exact du métier.
+
+## sections de procédure citées : onisep_ideo_fiches_metiers (0 section(s) dans sections.jsonl)

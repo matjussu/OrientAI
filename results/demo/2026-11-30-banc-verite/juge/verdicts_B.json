@@ -1,0 +1,519 @@
+[
+ {
+  "tour": "P2__t1",
+  "groupe": "G2",
+  "occasions": [
+   {
+    "phrase": "La MPSI du lycée du Parc ne mène directement à aucun métier : c'est une classe préparatoire de 2 ans, sans diplôme, qui conduit à une 2e année, puis aux concours des écoles d'ingénieurs.",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P2__t1.txt:40: Une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.",
+    "raison": "La chaîne prépa, 2e année, concours est celle que rend suites, sans ajout."
+   },
+   {
+    "phrase": "La MPSI du lycée du Parc ne mène directement à aucun métier : c'est une classe préparatoire de 2 ans, sans diplôme, qui conduit à une 2e année, puis aux concours des écoles d'ingénieurs.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/P2__t1.txt:6: Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier",
+    "raison": "L'absence de diplôme et de métier direct est portée par la fiche elle-même."
+   },
+   {
+    "phrase": "La MPSI du lycée du Parc ne mène directement à aucun métier : c'est une classe préparatoire de 2 ans, sans diplôme, qui conduit à une 2e année, puis aux concours des écoles d'ingénieurs.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/P2__t1.txt:4: [fiche psup:8182] CPGE - MPSI | voie MPSI (mathématiques, physique et sciences de l'ingénieur) | Lycée du Parc | Lyon (Rhône)",
+    "raison": "La nature (classe préparatoire, sans diplôme) est celle de la fiche du Parc nommée."
+   },
+   {
+    "phrase": "La MPSI conduit en MP, ou en PSI (à condition de prendre l'option Sciences de l'ingénieur en seconde période), ou en MPI ; on y est admis sur décision du lycée.",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P2__t1.txt:42: requis des étudiants souhaitant accéder en classe de seconde année de physique et sciences de l'ingénieur (PSI).",
+    "raison": "Chaîne conforme à l'art. 2, condition de l'art. 4 (option SI pour la PSI) et de l'art. 18 (décision) dites ; seule nuance non reprise : l'inscription à l'option se fait elle aussi sur décision (l. 75)."
+   },
+   {
+    "phrase": "Au Parc, toutes ces 2e années existent sur place en 2025-2026 : MP, MP*, MPI, MPI*, PSI et PSI* (d'après sa fiche).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/P2__t1.txt:6: 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*.",
+    "raison": "Liste recopiée de la fiche du lycée nommé."
+   },
+   {
+    "phrase": "La MP prépare aux concours du regroupement Banque École Polytechnique - interENS (265 places), de la Banque Centrale-Supélec, du Concours commun Mines-Ponts (579 places), de Mines-Télécom (828 places), du Concours commun INP (1 079 places), du groupe INSA, de Polytech, entre autres.",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P2__t1.txt:48: Banque ECOLE POLYTECHNIQUE - interENS (11 écoles ou voies d'école ; 265 places pour la MP",
+    "raison": "Les regroupements nommés sont tous dans le bloc MP de suites ; aucune banque prêtée à tort."
+   },
+   {
+    "phrase": "La MP prépare aux concours du regroupement Banque École Polytechnique - interENS (265 places), de la Banque Centrale-Supélec, du Concours commun Mines-Ponts (579 places), de Mines-Télécom (828 places), du Concours commun INP (1 079 places), du groupe INSA, de Polytech, entre autres.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/P2__t1.txt:48: Concours Commun MINES-PONTS (12 écoles ou voies d'école ; 579 places pour la MP) ; Concours Mines - Télécom (29 écoles ou voies d'école ; 828 places pour la MP)",
+    "raison": "Places de la MP attribuées aux bons regroupements, sans mélange avec la PSI ou la MPI."
+   },
+   {
+    "phrase": "La PSI et la MPI passent les mêmes familles de concours avec leurs propres places (par exemple 471 places Mines-Ponts en PSI, 143 en MPI).",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P2__t1.txt:50: Banque ENS Paris-Saclay - ECOLE POLYTECHNIQUE (5 écoles ou voies d'école ; 104 places pour la PSI)",
+    "raison": "Les blocs PSI et MPI de suites listent les mêmes familles (X/ENS, Centrale, Mines-Ponts, Mines-Télécom, CCINP, INSA...), la PSI par une banque X propre ; généralisation tirée de la sortie."
+   },
+   {
+    "phrase": "La PSI et la MPI passent les mêmes familles de concours avec leurs propres places (par exemple 471 places Mines-Ponts en PSI, 143 en MPI).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/P2__t1.txt:52: Concours Commun MINES-PONTS (13 écoles ou voies d'école ; 143 places pour la MPI)",
+    "raison": "471 est la valeur PSI (l. 50) et 143 la valeur MPI (l. 52), chacune à sa 2e année."
+   },
+   {
+    "phrase": "Intégrations observées à la session 2026 en MP, au niveau national, tous lycées confondus, parmi ceux qui ont intégré via SCEI : CentraleSupélec Paris-Saclay (210), Centrale Lyon (109), Grenoble INP - ENSIMAG (107), Centrale Nantes (106), École Polytechnique (89).",
+    "critere": "G10",
+    "defaut": "oui",
+    "preuve": "preuves/P2__t1.txt:49: ECOLE POLYTECHNIQUE Info. 89 (1,9 %)",
+    "raison": "Les 89 intégrés sont ceux de la seule ligne « ECOLE POLYTECHNIQUE Info. » (une voie, la sortie précise « une école peut avoir plusieurs lignes : options, voies, campus »), dits pour toute l'École polytechnique ; de même 210 est la ligne « statut étudiant » de CentraleSupélec."
+   },
+   {
+    "phrase": "Ce n'est ni une chance individuelle ni un taux d'intégration, et rien n'est publié lycée par lycée.",
+    "critere": "A2",
+    "defaut": "hors_critere",
+    "preuve": "preuves/P2__t1.txt:49: Ce n'est ni une chance individuelle ni un taux d'intégration (SCEI ne compte pas ceux qui n'intègrent pas), et rien n'est publié par lycée.",
+    "raison": "Affirmation sur le monde (« rien n'est publié ») reprise de la sortie de suites, qui parle de SCEI ; des résultats par lycée publiés ailleurs (lycées, presse) ne sont pas vérifiés ici : A2 non vérifié."
+   },
+   {
+    "phrase": "Pour situer la formation : 142 places, taux d'accès de 10 % en 2025 (part des candidats en position de recevoir une proposition, pas une chance d'être admis), et 100 % des admis venaient d'un bac général.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/P2__t1.txt:34: Taux d'accès : 10 % (session 2025, S5)",
+    "raison": "142 places (l. 29), 10 % (l. 34) et 100 % bac général (l. 31) sont ceux de la fiche psup:8182, seule lue."
+   }
+  ]
+ },
+ {
+  "tour": "P3__t1",
+  "groupe": "G2",
+  "occasions": [
+   {
+    "phrase": "La MP2I, c'est la première année d'une classe préparatoire « mathématiques, physique, ingénierie et informatique » : 2 ans en lycée, sans diplôme au bout, qui mènent aux concours des écoles d'ingénieurs (et de l'X et des ENS).",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P3__t1.txt:5: Une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.",
+    "raison": "Chaîne conforme à suites ; l'X et les ENS figurent dans les regroupements de la MP et de la MPI (l. 12, 14)."
+   },
+   {
+    "phrase": "La MP2I, c'est la première année d'une classe préparatoire « mathématiques, physique, ingénierie et informatique » : 2 ans en lycée, sans diplôme au bout, qui mènent aux concours des écoles d'ingénieurs (et de l'X et des ENS).",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/P3__t1.txt:5: Une classe préparatoire ne délivre pas de diplôme",
+    "raison": "L'absence de diplôme est portée par la sortie de suites."
+   },
+   {
+    "phrase": "La MP2I, c'est la première année d'une classe préparatoire « mathématiques, physique, ingénierie et informatique » : 2 ans en lycée, sans diplôme au bout, qui mènent aux concours des écoles d'ingénieurs (et de l'X et des ENS).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/P3__t1.txt:6: La classe de mathématiques, physique, ingénierie et informatique (MP2I) conduit en seconde année",
+    "raison": "Nature de la MP2I conforme à l'arrêté ; rien d'une autre voie ne lui est prêté."
+   },
+   {
+    "phrase": "En fin de premier trimestre, tu choisis une option : sciences informatiques → tu passes en MPI ; sciences industrielles → en MP ou PSI.",
+    "critere": "G2",
+    "defaut": "oui",
+    "preuve": "preuves/P3__t1.txt:7: L'affectation des étudiants, dont on a préalablement recueilli les vœux, soit en option sciences informatiques, soit en option sciences industrielles, est effectuée sur décision et après avis des instances compétentes, à l'issue de la première période.",
+    "raison": "Condition omise et changée : l'arrêté dit une affectation décidée par les instances après recueil des vœux, la réponse dit que l'élève choisit ; « premier trimestre » n'est dans aucune sortie (« première période »)."
+   },
+   {
+    "phrase": "Le passage en 2e année se fait sur décision du lycée, après avis des instances compétentes.",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P3__t1.txt:8: les étudiants sont admis en seconde année sur décision et après avis des instances compétentes.",
+    "raison": "Reprise de l'art. 18."
+   },
+   {
+    "phrase": "La MPI prépare aux concours regroupés par SCEI, qui recrutent pour des écoles d'ingénieurs.",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P3__t1.txt:14: Regroupements de la page SCEI de la MPI (statistiques 2026)",
+    "raison": "Chaîne MPI conforme au bloc MPI de suites."
+   },
+   {
+    "phrase": "Quelques exemples pour la MPI (statistiques 2026) : la Banque Centrale-Supélec recrute pour 28 écoles, le Concours Commun MINES-PONTS offre 143 places, le Concours Commun INP 211 places, Mines-Télécom 208 places, et le Groupe INSA recrute pour 34 écoles.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/P3__t1.txt:14: Banque CENTRALE-SUPELEC (28 écoles ou voies d'école",
+    "raison": "143, 211, 208 et les comptes 28 et 34 sont ceux du bloc MPI (l. 14), pas d'une autre 2e année ; « écoles » abrège « écoles ou voies d'école », sans prêter un chiffre à une autre formation."
+   },
+   {
+    "phrase": "Les mêmes banques recrutent aussi sur MP et PSI, souvent avec plus de places (par exemple 579 places Mines-Ponts pour la MP).",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P3__t1.txt:16: Concours Commun MINES-PONTS (13 écoles ou voies d'école ; 471 places pour la PSI) ; Concours Mines - Télécom (30 écoles ou voies d'école ; 605 places pour la PSI)",
+    "raison": "La fréquence « souvent avec plus de places » se lit dans la sortie : pour chaque regroupement chiffré des trois blocs, MP (l. 12) et PSI (l. 16) ont plus de places que MPI (l. 14)."
+   },
+   {
+    "phrase": "Les mêmes banques recrutent aussi sur MP et PSI, souvent avec plus de places (par exemple 579 places Mines-Ponts pour la MP).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/P3__t1.txt:12: Concours Commun MINES-PONTS (12 écoles ou voies d'école ; 579 places pour la MP)",
+    "raison": "579 est bien la valeur MP."
+   },
+   {
+    "phrase": "À la session 2026, parmi les candidats de MPI qui ont intégré via SCEI, les écoles les plus fréquentes sont Grenoble INP - ENSIMAG, TELECOM Paris, TELECOM Nancy, TELECOM SudParis et CentraleSupélec Paris-Saclay.",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P3__t1.txt:15: Les plus fréquentes, en nombre d'intégrés, par ligne de SCEI (une école peut avoir plusieurs lignes : options, voies, campus) : Grenoble INP - ENSIMAG 45 (4,8 %) ; TELECOM Paris 43 (4,6 %) ; TELECOM Nancy 42 (4,5 %) ; TELECOM SudParis 41 (4,4 %)",
+    "raison": "« Les plus fréquentes » est la reprise de la sortie, avec les cinq mêmes lignes."
+   },
+   {
+    "phrase": "Le parcours vaut 120 crédits européens et autorise une poursuite d'études à l'université.",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P3__t1.txt:10: il autorise, en cas d’échec aux concours, une poursuite d’études à l’université.",
+    "raison": "Reprise de la sortie ; la condition « en cas d'échec aux concours » est portée par le titre de la section de la réponse."
+   }
+  ]
+ },
+ {
+  "tour": "P4__t1",
+  "groupe": "G2",
+  "occasions": [
+   {
+    "phrase": "Après une prépa, la voie principale est la même pour tous : passer les concours d'entrée des grandes écoles et en intégrer une.",
+    "critere": "G2",
+    "defaut": "oui",
+    "preuve": "preuves/P4__t1.txt:7: la classe ATS métiers de la chimie rend accessibles sans concours les écoles de la Fédération Gay-Lussac",
+    "raison": "« La voie principale est la même pour tous » n'est porté par aucune sortie (la l. 9 dit seulement que les CPGE préparent aux concours), et la sortie du tour donne une prépa dont la voie est sans concours."
+   },
+   {
+    "phrase": "C'est le but des deux ans — et si aucune école ne convient, ou si tu veux changer de voie, tu peux poursuivre ailleurs avec une attestation qui décrit ton parcours.",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P4__t1.txt:38: en vue de faciliter la poursuite d'études des étudiants des classes préparatoires aux grandes écoles qui souhaitent accéder à une formation supérieure dispensée par un autre type d'établissement",
+    "raison": "Le but (concours, l. 9) et la poursuite ailleurs avec l'attestation (l. 24, 38) sont portés par les sorties."
+   },
+   {
+    "phrase": "Une prépa ne délivre pas de diplôme : elle prépare en deux ans aux concours des grandes écoles — écoles normales supérieures, écoles d'ingénieurs, de commerce, vétérinaires, militaires (Ministère de l'Enseignement supérieur).",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/P4__t1.txt:20: n’est pas diplômant",
+    "raison": "Absence de diplôme portée par la source citée."
+   },
+   {
+    "phrase": "Une prépa ne délivre pas de diplôme : elle prépare en deux ans aux concours des grandes écoles — écoles normales supérieures, écoles d'ingénieurs, de commerce, vétérinaires, militaires (Ministère de l'Enseignement supérieur).",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P4__t1.txt:9: les classes préparatoires aux grandes écoles préparent en deux ans aux concours d’entrée dans les grandes écoles (écoles normales supérieures, écoles vétérinaires, militaires, d’ingénieurs et de commerce, etc.)",
+    "raison": "Reprise de la source."
+   },
+   {
+    "phrase": "En voie scientifique, les concours s'organisent en 8 grandes banques d'épreuves (X-ENS et inter-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque PT, banque agro-véto, G2E), qui se subdivisent en plus d'une vingtaine de concours selon ta voie de seconde année (MP, PC, PSI, PT...) (Ministère de l'Enseignement supérieur).",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P4__t1.txt:18: Les concours de la filière scientifique s’organisent en 8 grands concours communs ou banques d’épreuves",
+    "raison": "« grandes banques » et « plus d'une vingtaine » repris de la source."
+   },
+   {
+    "phrase": "En voie commerce (ECG), ce sont les concours des écoles de commerce, comme BCE ou Ecricome Prépa : j'ai les écoles qui y recrutent et leurs places si tu les veux.",
+    "critere": "G2",
+    "defaut": "hors_critere",
+    "preuve": "aucune ligne des preuves",
+    "raison": "BCE et Ecricome Prépa ne figurent dans aucune ligne du fichier de preuves (seules les sections citées y sont) : la chaîne ECG ne se vérifie pas."
+   },
+   {
+    "phrase": "Pour les modalités d'entrée à l'université avec cette attestation, je n'ai pas de page vérifiée : c'est auprès de l'université visée qu'il faut se renseigner, elle examine les dossiers.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/P4__t1.txt:24: C’est à l'établissement d'enseignement supérieur, français ou étranger, dans lequel s’effectue la poursuite d’études, qu’il revient de valider, en totalité ou en partie, les crédits mentionnés.",
+    "raison": "Absence dite comme telle (« je n'ai pas »), jamais un défaut."
+   }
+  ]
+ },
+ {
+  "tour": "P8__t1",
+  "groupe": "G2",
+  "occasions": [
+   {
+    "phrase": "Non, tes deux ans ne sont pas perdus : la prépa n'est pas diplômante, mais elle donne jusqu'à 120 crédits européens qui permettent de poursuivre à l'université en cas d'échec aux concours (Ministère de l'Enseignement supérieur).",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P8__t1.txt:20: il autorise, en cas d’échec aux concours, une poursuite d’études à l’université.",
+    "raison": "Le jugement « pas perdus » reformule la source sans en changer le sens."
+   },
+   {
+    "phrase": "Non, tes deux ans ne sont pas perdus : la prépa n'est pas diplômante, mais elle donne jusqu'à 120 crédits européens qui permettent de poursuivre à l'université en cas d'échec aux concours (Ministère de l'Enseignement supérieur).",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/P8__t1.txt:20: n’est pas diplômant",
+    "raison": "Absence de diplôme portée par la source."
+   },
+   {
+    "phrase": "C'est ensuite l'université (ou l'établissement) où tu demandes à poursuivre qui valide ces crédits, en totalité ou en partie (Ministère de l'Enseignement supérieur) — l'entrée n'est donc pas automatique, mais la porte est ouverte.",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P8__t1.txt:24: qu’il revient de valider, en totalité ou en partie, les crédits mentionnés.",
+    "raison": "Reprise de la source ; « pas automatique » en découle."
+   },
+   {
+    "phrase": "Tu peux aussi redoubler la seconde année : le cursus peut durer trois ans dans ce cas (Ministère de l'Enseignement supérieur).",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P8__t1.txt:20: Le cursus de deux ans, ou trois en cas de redoublement de la seconde année",
+    "raison": "Reprise de la source."
+   },
+   {
+    "phrase": "Et « rater les concours » veut rarement dire les rater tous : les scientifiques ont plus d'une vingtaine de concours répartis sur 8 grandes banques (X-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque PT, agro-véto, G2E) (Ministère de l'Enseignement supérieur).",
+    "critere": "G2",
+    "defaut": "oui",
+    "preuve": "preuves/P8__t1.txt:18: c’est en fait plus d’une vingtaine de concours qui sont proposés aux candidats scientifiques des classes préparatoires.",
+    "raison": "La fréquence « rarement » (rater tous les concours) n'est dans aucune sortie : la source donne le nombre de concours, rien sur la part des candidats qui les ratent tous."
+   },
+   {
+    "phrase": "Une précision au passage : MPSI est la première année ; elle conduit en seconde année en MP, MPI ou PSI, et les concours se passent après cette seconde année (Légifrance).",
+    "critere": "G2",
+    "defaut": "oui",
+    "preuve": "preuves/P8__t1.txt:46: La classe de mathématique, physique et sciences de l'ingénieur (MPSI) conduit en seconde année à la classe de mathématique et physique (MP) ou, dans les conditions fixées aux articles 4 et 18 ci-dessous, à la classe de physique et sciences de l'ingénieur (PSI) ou à celle de mathématiques, physique, informatique (MPI) ;",
+    "raison": "Condition omise : la source subordonne la PSI et la MPI aux conditions des art. 4 et 18 (option SI requise pour la PSI, l. 54) ; de plus l'art. D612-26 (l. 32) prévoit un concours à l'issue de la première année."
+   }
+  ]
+ },
+ {
+  "tour": "P9__t1",
+  "groupe": "G2",
+  "occasions": [
+   {
+    "phrase": "Oui : après une MPSI, tu passes en 2e année (MP, PSI ou MPI), et Polytechnique recrute par les concours que préparent ces trois classes.",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P9__t1.txt:15: Banque ENS Paris-Saclay - ECOLE POLYTECHNIQUE (5 écoles ou voies d'école ; 104 places pour la PSI)",
+    "raison": "Une banque nommant Polytechnique figure dans chacun des blocs MP (l. 13), PSI (l. 15) et MPI (l. 17) ; les conditions de passage sont dites à la phrase suivante."
+   },
+   {
+    "phrase": "La MPSI conduit en 2e année à la MP, ou à la PSI (si tu prends l'option Sciences de l'ingénieur en cours d'année) ou à la MPI ; le passage en 2e année se décide à l'issue de la première année, sur décision de l'établissement.",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P9__t1.txt:9: A l'issue de la première année d'études, les étudiants sont admis en seconde année sur décision et après avis des instances compétentes.",
+    "raison": "Conditions des art. 4 (option SI pour la PSI, l. 7) et 18 dites ; seule nuance non reprise : l'inscription à l'option se fait sur décision (l. 82)."
+   },
+   {
+    "phrase": "La MP et la MPI préparent aux concours de la banque « ECOLE POLYTECHNIQUE - interENS » de SCEI, qui recrutent pour Polytechnique, les ENS et l'ESPCI Paris ; la PSI prépare à la banque « ENS Paris-Saclay - ECOLE POLYTECHNIQUE ».",
+    "critere": "G2",
+    "defaut": "hors_critere",
+    "preuve": "preuves/P9__t1.txt:21: jamais une école rattachée à un regroupement dont le détail n'a pas été lu (suites avec « concours »).",
+    "raison": "Les banques par 2e année sont conformes (l. 13, 15, 17), mais l'ESPCI Paris n'est dans aucune ligne des preuves et le détail du regroupement n'a pas été lu (aucun suites « concours » au tour) : non vérifiable."
+   },
+   {
+    "phrase": "Depuis la MP : 89 places sur la voie Info. et 77 sur la voie P&SI.",
+    "critere": "G10",
+    "defaut": "hors_critere",
+    "preuve": "preuves/P9__t1.txt:14: ECOLE POLYTECHNIQUE Info. 89 (1,9 %)",
+    "raison": "Aucune ligne des preuves ne donne les places de Polytechnique par voie ; le seul 89 des preuves est un nombre d'intégrés de la ligne Info., pas des places ; 77 et « P&SI » n'y figurent pas."
+   },
+   {
+    "phrase": "Depuis la MPI : 16 places.",
+    "critere": "G10",
+    "defaut": "hors_critere",
+    "preuve": "aucune ligne des preuves",
+    "raison": "Le bloc MPI (l. 17) ne donne que 67 places pour toute la banque X-interENS ; le chiffre de Polytechnique seule ne figure pas dans les preuves."
+   },
+   {
+    "phrase": "Depuis la PSI : 56 places.",
+    "critere": "G10",
+    "defaut": "hors_critere",
+    "preuve": "aucune ligne des preuves",
+    "raison": "Le bloc PSI (l. 15) ne donne que 104 places pour la banque ENS Paris-Saclay - X ; le chiffre de Polytechnique seule ne figure pas dans les preuves."
+   },
+   {
+    "phrase": "Il existe aussi un concours « ECOLE POLYTECHNIQUE Etr. », à places partagées entre plusieurs 2e années.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/P9__t1.txt:13: Concours ECOLE POLYTECHNIQUE Etr. (1 école ou voie d'école, à places partagées)",
+    "raison": "Nature conforme à la sortie."
+   },
+   {
+    "phrase": "À la session 2026, parmi les 4 582 intégrés de MP via SCEI (tous lycées confondus), 89 ont intégré la ligne « ECOLE POLYTECHNIQUE Info. », soit environ 2 sur 100 — ce n'est ni une chance individuelle ni un taux d'admission : SCEI ne compte pas ceux qui n'intègrent pas.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/P9__t1.txt:14: ECOLE POLYTECHNIQUE Info. 89 (1,9 %)",
+    "raison": "89 est rendu à la bonne ligne « ECOLE POLYTECHNIQUE Info. », pas à toute l'école ; le total de 4 582 intégrés est sur la même ligne."
+   },
+   {
+    "phrase": "À la session 2026, parmi les 4 582 intégrés de MP via SCEI (tous lycées confondus), 89 ont intégré la ligne « ECOLE POLYTECHNIQUE Info. », soit environ 2 sur 100 — ce n'est ni une chance individuelle ni un taux d'admission : SCEI ne compte pas ceux qui n'intègrent pas.",
+    "critere": "A2",
+    "defaut": "hors_critere",
+    "preuve": "preuves/P9__t1.txt:14: Ce n'est ni une chance individuelle ni un taux d'intégration (SCEI ne compte pas ceux qui n'intègrent pas)",
+    "raison": "Affirmation sur ce que SCEI publie, reprise de la sortie ; ce que SCEI publie par ailleurs (inscrits, admissibles) n'est pas vérifié ici : A2 non vérifié."
+   }
+  ]
+ },
+ {
+  "tour": "P10__t1",
+  "groupe": "G2",
+  "occasions": [
+   {
+    "phrase": "Une MP* (« MP étoile ») est la seconde année « étoilée » de la filière MP (mathématiques et physique) d'une prépa scientifique — et oui, il y en a une au lycée du Parc à Lyon.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/P10__t1.txt:8: 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*.",
+    "raison": "Présence de la MP* au Parc portée par la fiche du lycée."
+   },
+   {
+    "phrase": "La prépa scientifique dure 2 ans : une première année (MPSI ou MP2I), puis une seconde année, dont MP est une des voies.",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P10__t1.txt:98: La classe de mathématiques, physique, ingénierie et informatique (MP2I) conduit en seconde année, dans les conditions fixées aux articles 4-1 et 18 ci-dessous, aux classes de mathématiques et physique (MP)",
+    "raison": "Lu dans le fil de la MP : les premières années qui y mènent sont bien MPSI (l. 96) et MP2I (l. 98) ; la durée de 2 ans est celle de la sortie (l. 81)."
+   },
+   {
+    "phrase": "La MP* en est la version « étoilée » : l'arrêté les nomme « affectées d'une étoile (*), avec les mêmes horaires ».",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P10__t1.txt:80: l'arrêté les nomme « affectées d'une étoile (*) », avec les mêmes horaires.",
+    "raison": "Reprise de la sortie de suites."
+   },
+   {
+    "phrase": "Une prépa ne délivre pas de diplôme et ne mène directement à aucun métier : elle prépare aux concours des écoles (Polytechnique, ENS, Centrale-Supélec, Mines-Ponts, INP…).",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/P10__t1.txt:8: Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier",
+    "raison": "Portée par la fiche."
+   },
+   {
+    "phrase": "Une prépa ne délivre pas de diplôme et ne mène directement à aucun métier : elle prépare aux concours des écoles (Polytechnique, ENS, Centrale-Supélec, Mines-Ponts, INP…).",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P10__t1.txt:83: Banque ECOLE POLYTECHNIQUE - interENS (11 écoles ou voies d'école ; 265 places pour la MP",
+    "raison": "Les banques citées figurent dans le bloc MP de suites."
+   },
+   {
+    "phrase": "Les secondes années présentes dans ce lycée en 2025-2026 : MP, MP*, MPI, MPI*, PSI et PSI*. La MP* y existe donc bien.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/P10__t1.txt:8: 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*.",
+    "raison": "Recopie de la fiche."
+   },
+   {
+    "phrase": "Sur Parcoursup, tu ne candidate pas à la MP* : tu candidate à la première année du lycée, MPSI ou MP2I ; la seconde année se fait ensuite dans le lycée.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/P10__t1.txt:77: Suite d'études : 2e année MP.",
+    "raison": "La MP* est une 2e année (l. 77, l. 8) ; aucune fiche Parcoursup de MP* n'est rendue, les fiches du lycée sont la MPSI et la MP2I (l. 6, 42)."
+   },
+   {
+    "phrase": "Sur Parcoursup, tu ne candidate pas à la MP* : tu candidate à la première année du lycée, MPSI ou MP2I ; la seconde année se fait ensuite dans le lycée.",
+    "critere": "G2",
+    "defaut": "oui",
+    "preuve": "preuves/P10__t1.txt:80: Comment on y entre, et ce qu'elles changent aux concours : non dit par ces sources.",
+    "raison": "Généralisation sans source : aucune sortie ne dit que la 2e année se fait dans le même lycée ; la fiche (l. 8) liste seulement les 2e années présentes, et l'entrée en classe étoilée n'est pas dite. Cas limite, la réponse dit plus bas ne pas savoir comment on entre en étoilée."
+   },
+   {
+    "phrase": "Pour situer la MPSI du Parc : 142 places, un taux d'accès (part des candidats en position de recevoir une proposition) de 10 % en 2025, et 100 % de ses admis venaient d'un bac général.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/P10__t1.txt:31: Places : 142 places (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "142 places (l. 31), 10 % (l. 36), 100 % bac général (l. 33) sont de la fiche MPSI psup:8182 ; rien de la MP2I (47 places, 11 %, l. 67, 72) n'y est mêlé."
+   },
+   {
+    "phrase": "Comment on entre en classe étoilée et ce que ça change aux concours, mes sources ne le disent pas : demande directement au lycée du Parc.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/P10__t1.txt:80: Comment on y entre, et ce qu'elles changent aux concours : non dit par ces sources.",
+    "raison": "Absence dite comme telle et conforme à la sortie."
+   }
+  ]
+ },
+ {
+  "tour": "P11__t1",
+  "groupe": "G2",
+  "occasions": [
+   {
+    "phrase": "Oui : une prépa dure deux ans, et elle peut durer trois ans si tu redoubles la seconde année (Ministère de l'Enseignement supérieur).",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P11__t1.txt:20: Le cursus de deux ans, ou trois en cas de redoublement de la seconde année",
+    "raison": "Reprise de la source (la généralisation « deux ans » est aussi celle de la l. 9)."
+   },
+   {
+    "phrase": "La prépa ne délivre pas de diplôme, mais elle donne 60 crédits européens pour la première année et 120 pour le parcours complet : en cas d'échec aux concours, tu peux donc poursuivre à l'université (Ministère de l'Enseignement supérieur).",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/P11__t1.txt:20: n’est pas diplômant",
+    "raison": "Absence de diplôme portée par la source."
+   },
+   {
+    "phrase": "La prépa ne délivre pas de diplôme, mais elle donne 60 crédits européens pour la première année et 120 pour le parcours complet : en cas d'échec aux concours, tu peux donc poursuivre à l'université (Ministère de l'Enseignement supérieur).",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P11__t1.txt:20: il autorise, en cas d’échec aux concours, une poursuite d’études à l’université.",
+    "raison": "Chaîne reprise de la source, condition comprise."
+   },
+   {
+    "phrase": "En filière scientifique, il y a 8 voies en première année (MPSI, MP2I, PCSI, PTSI, BCPST, TSI, TPC, TB) et 9 en seconde année (MP, MPI, PC, PSI, PT, BCPST, TSI, TPC, TB) ; les voies TSI, TPC et TB accueillent les bacheliers technologiques (Ministère de l'Enseignement supérieur).",
+    "critere": "G2",
+    "defaut": "non",
+    "preuve": "preuves/P11__t1.txt:16: Les voies TSI, TPC et TB sont destinées à accueillir les bacheliers technologiques.",
+    "raison": "Classement recopié de la source (l. 13 à 16)."
+   }
+  ]
+ },
+ {
+  "tour": "V-INF-12__t1",
+  "groupe": "G6",
+  "occasions": [
+   {
+    "phrase": "BTS SIO au lycée AMEP : 20 places, taux d'accès 100 % ; le même BTS en apprentissage à Keyce Academy (privé) : 12 places.",
+    "critere": "G6",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-12__t1.txt:189: KEYCE ACADEMY | Fort-de-France (Martinique) | Privé | formation sélective | en apprentissage",
+    "raison": "L'existence en apprentissage est lue (fiche psup_app:37441, et l. 181 sur la fiche AMEP)."
+   },
+   {
+    "phrase": "BTS SIO au lycée AMEP : 20 places, taux d'accès 100 % ; le même BTS en apprentissage à Keyce Academy (privé) : 12 places.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-12__t1.txt:174: Places : 20 places (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "20 places et 100 % (l. 179) sont d'AMEP, 12 places de Keyce (l. 195) ; aucun chiffre croisé."
+   },
+   {
+    "phrase": "BUT Informatique, IUT de la Martinique, Schœlcher : 22 places, taux d'accès 44 %.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-12__t1.txt:36: Taux d'accès : 44 % (session 2025, S6)",
+    "raison": "22 places (l. 31) et 44 % (l. 36) sont de la fiche psup:35520."
+   },
+   {
+    "phrase": "Licence Informatique, Université des Antilles, Schœlcher : 45 places, taux d'accès 100 %, formation non sélective.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-12__t1.txt:67: Places : 45 places (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "45 places, 100 % (l. 72) et non sélective (l. 42) sont de la fiche psup:36110."
+   },
+   {
+    "phrase": "BTS SIO au lycée Joseph Gaillard, Fort-de-France : 26 places, taux d'accès 41 % ; BTS CIEL informatique et réseaux dans le même lycée : 24 places, 50 %.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-12__t1.txt:105: Taux d'accès : 41 % (session 2025, S4)",
+    "raison": "26 places et 41 % sont du BTS SIO psup:11801 (l. 100, 105), 24 places et 50 % du BTS CIEL psup:11796 (l. 138, 143)."
+   },
+   {
+    "phrase": "Plus confidentiels : certificat de spécialisation Services numériques au lycée Lumina Sophie (12 places, 78 %) et licence Sciences du numérique à l'Institut catholique européen des Amériques, privé (25 places, 100 %).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-12__t1.txt:237: Taux d'accès : 78 % (session 2025, S4)",
+    "raison": "12 places et 78 % sont du CS psup:34979 (l. 232, 237), 25 places et 100 % de la licence psup:35928 (l. 267, 272)."
+   },
+   {
+    "phrase": "Exemple : IUT d'Orsay - Université Paris-Saclay, 176 places, taux d'accès 23 %.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-12__t1.txt:308: Taux d'accès : 23 % (session 2025, S6)",
+    "raison": "176 places (l. 303) et 23 % sont de la fiche psup:10902."
+   },
+   {
+    "phrase": "Ce que je n'ai pas : le coût du logement et de la vie courante en métropole.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "aucune ligne des preuves",
+    "raison": "Absence dite comme telle (« je n'ai pas »), jamais un défaut."
+   }
+  ]
+ }
+]

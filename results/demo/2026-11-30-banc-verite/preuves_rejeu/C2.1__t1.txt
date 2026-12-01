@@ -1,0 +1,170 @@
+# Preuves de C2.1__t1 (base 9956b97769a3) ; outils appelés au tour : ['chercher_formations', 'lire_fiche', 'metiers', 'mettre_a_jour_profil'] ; fiches : ['psup:4996', 'psup:3646', 'psup:8901', 'psup:8275']
+
+## lire_fiche detail=true ['psup:4996', 'psup:3646', 'psup:8901', 'psup:8275']
+Définitions données une fois par notion, avec la première fiche qui la porte.
+
+[fiche psup:4996] BUT - Informatique | spécialité Informatique | I.U.T. 2 de Grenoble | Grenoble (Isère) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4996&typeBac=0&originePc=0
+Nom sur Parcoursup : I.U.T. 2 de Grenoble (38) ; BUT - Informatique
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1). Définition : Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, rattachée à cette formation par son établissement ou par sa commune dans les données Parcoursup de l'apprentissage ; leur absence ne prouve pas qu'aucune alternance n'existe. Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 1505 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 129 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 2290 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 948 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024, S5) : Que deviennent les 2411 diplômés suivis de cette mention en France, 12 mois après : 16 % ont un emploi salarié en France ; 72 % continuent leurs études en France ; 12 % sont dans une autre situation que la source ne détaille pas
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 64 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 36 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 61 % (session 2025, S6). Définition : parmi les admis, la part de ceux qui ont reçu leur proposition dès l'ouverture de la phase principale (les autres l'ont reçue plus tard), et non la part de ceux qui l'ont acceptée ce jour-là
+- Part de boursiers : 17 % (session 2025, S6) ; 19 % (session 2024, S7) ; 22 % (session 2023, S8). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 13 % (session 2025, S6) ; 11 % (session 2024, S7) ; 11 % (session 2023, S8). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 78 % (session 2025, S6). Définition : Part des admis néo-bacheliers issus de la même académie (en Île-de-France, Paris, Créteil et Versailles comptent comme une seule académie). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 42 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 38 % (session 2025, S6) ; 29 % (session 2024, S7) ; 54 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 11 % (session 2025, S6). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 8 % (session 2025, S6) ; 5 % (session 2024, S7) ; 6 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 1 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 81 % (session 2025, S6). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 125 places (session 2025, page relevée le 2026-09-25, S2) ; 120 places (session 2024, S7) ; 120 places (session 2023, S8). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 59 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 1 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 40 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 41 % (session 2025, S6) ; 47 % (session 2024, S7) ; 39 % (session 2023, S8). Définition : pour une formation Parcoursup, la part des candidats classés jusqu'au rang du dernier appelé, donc en position de recevoir une proposition, et non la part de ceux qui en ont reçu une. Pour un master, le rang du dernier appelé rapporté au nombre de candidatures. Ne dit pas : La chance d'un candidat en particulier, ni les places divisées par les vœux
+- Candidats en phase principale : 2298 candidats (session 2024, S7) ; 2096 candidats (session 2023, S8). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+- Insertion (InserSup, promotion 2024, INFORMATIQUE, Université Grenoble Alpes, S5) : Que deviennent les 137 diplômés suivis, 12 mois après : 18 % ont un emploi salarié en France ; 70 % continuent leurs études en France ; 12 % sont dans une autre situation que la source ne détaille pas ; sur les 41 diplômés sortis des études seulement (ceux qui ont arrêté leurs études), taux d'emploi salarié en France à 6 mois 41,46 %, à 18 mois 63,41 %
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), données fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024 ; S6 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), données fr-esr-parcoursup_2023, session 2023
+
+---
+
+[fiche psup:3646] BUT - Informatique | spécialité Informatique | I.U.T de Valence | Valence (Drôme) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3646&typeBac=0&originePc=0
+Nom sur Parcoursup : I.U.T de Valence (26) ; BUT - Informatique
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : 1345 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant choisi d'intégrer la formation : 60 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 1714 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 848 candidats (session 2025, page relevée le 2026-09-25, S2)
+- CVEC : 105 euros (2026-2027, S3)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024, S5) : Que deviennent les 2411 diplômés suivis de cette mention en France, 12 mois après : 16 % ont un emploi salarié en France ; 72 % continuent leurs études en France ; 12 % sont dans une autre situation que la source ne détaille pas
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 68 % (session 2025, S6)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S6)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 32 % (session 2025, S6)
+- Part des admis dès l'ouverture de la phase principale : 5 % (session 2025, S6)
+- Part de boursiers : 31 % (session 2025, S6) ; 29 % (session 2024, S7) ; 36 % (session 2023, S8)
+- Part de filles : 14 % (session 2025, S6) ; 15 % (session 2024, S7) ; 8 % (session 2023, S8)
+- Part d'admis de la même académie : 76 % (session 2025, S6)
+- Part mention assez bien : 45 % (session 2025, S6)
+- Part mention bien : 20 % (session 2025, S6) ; 19 % (session 2024, S7) ; 22 % (session 2023, S8)
+- Part sans mention : 33 % (session 2025, S6)
+- Part mention très bien : 2 % (session 2025, S6) ; 3 % (session 2024, S7) ; 7 % (session 2023, S8)
+- Part mention très bien avec félicitations : 0 % (session 2025, S6)
+- Part de néo-bacheliers : 84 % (session 2025, S6)
+- Places : 60 places (session 2025, page relevée le 2026-09-25, S2) ; 78 places (session 2024, S7) ; 78 places (session 2023, S8)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 57 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 43 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 50 % (session 2025, S6) ; 49 % (session 2024, S7) ; 54 % (session 2023, S8)
+- Candidats en phase principale : 1641 candidats (session 2024, S7) ; 1599 candidats (session 2023, S8)
+- Insertion (InserSup, promotion 2024, INFORMATIQUE, Université Grenoble Alpes, S5) : Que deviennent les 137 diplômés suivis, 12 mois après : 18 % ont un emploi salarié en France ; 70 % continuent leurs études en France ; 12 % sont dans une autre situation que la source ne détaille pas ; sur les 41 diplômés sortis des études seulement (ceux qui ont arrêté leurs études), taux d'emploi salarié en France à 6 mois 41,46 %, à 18 mois 63,41 %
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), données fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024 ; S6 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), données fr-esr-parcoursup_2023, session 2023
+
+---
+
+[fiche psup:8901] BUT - Informatique | spécialité Informatique | I.U.T. Annecy | Annecy (Haute-Savoie) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8901&typeBac=0&originePc=0
+Nom sur Parcoursup : I.U.T. Annecy (74) ; BUT - Informatique
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : 928 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant choisi d'intégrer la formation : 115 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 1543 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 619 candidats (session 2025, page relevée le 2026-09-25, S2)
+- CVEC : 105 euros (2026-2027, S3)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (promotion 2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (17 diplômés sortis des études)). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), donné pour chaque diplôme dont il est tiré. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024, S5) : Que deviennent les 2411 diplômés suivis de cette mention en France, 12 mois après : 16 % ont un emploi salarié en France ; 72 % continuent leurs études en France ; 12 % sont dans une autre situation que la source ne détaille pas
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 55 % (session 2025, S6)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S6)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 45 % (session 2025, S6)
+- Part des admis dès l'ouverture de la phase principale : 80 % (session 2025, S6)
+- Part de boursiers : 25 % (session 2025, S6) ; 21 % (session 2024, S7) ; 21 % (session 2023, S8)
+- Part de filles : 4 % (session 2025, S6) ; 9 % (session 2024, S7) ; 6 % (session 2023, S8)
+- Part d'admis de la même académie : 78 % (session 2025, S6)
+- Part mention assez bien : 47 % (session 2025, S6)
+- Part mention bien : 19 % (session 2025, S6) ; 23 % (session 2024, S7) ; 35 % (session 2023, S8)
+- Part sans mention : 31 % (session 2025, S6)
+- Part mention très bien : 2 % (session 2025, S6) ; 5 % (session 2024, S7) ; 0 % (session 2023, S8)
+- Part mention très bien avec félicitations : 0 % (session 2025, S6)
+- Part de néo-bacheliers : 95 % (session 2025, S6)
+- Places : 106 places (session 2025, page relevée le 2026-09-25, S2) ; 105 places (session 2024, S7) ; 105 places (session 2023, S8)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 54 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 46 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 40 % (session 2025, S6) ; 48 % (session 2024, S7) ; 51 % (session 2023, S8)
+- Candidats en phase principale : 2010 candidats (session 2024, S7) ; 1613 candidats (session 2023, S8)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), données fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024 ; S6 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), données fr-esr-parcoursup_2023, session 2023
+
+---
+
+[fiche psup:8275] BUT - Informatique | spécialité Informatique | IUT Lyon1 Site de Villeurbanne Doua | Villeurbanne (Rhône) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8275&typeBac=0&originePc=0
+Nom sur Parcoursup : IUT Lyon1 Site de Villeurbanne Doua (69) ; BUT - Informatique
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : 3551 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant choisi d'intégrer la formation : 134 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 4997 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 783 candidats (session 2025, page relevée le 2026-09-25, S2)
+- CVEC : 105 euros (2026-2027, S3)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024, S5) : Que deviennent les 2411 diplômés suivis de cette mention en France, 12 mois après : 16 % ont un emploi salarié en France ; 72 % continuent leurs études en France ; 12 % sont dans une autre situation que la source ne détaille pas
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 49 % (session 2025, S6)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S6)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 51 % (session 2025, S6)
+- Part des admis dès l'ouverture de la phase principale : 53 % (session 2025, S6)
+- Part de boursiers : 25 % (session 2025, S6) ; 32 % (session 2024, S7) ; 32 % (session 2023, S8)
+- Part de filles : 16 % (session 2025, S6) ; 13 % (session 2024, S7) ; 7 % (session 2023, S8)
+- Part d'admis de la même académie : 74 % (session 2025, S6)
+- Part mention assez bien : 39 % (session 2025, S6)
+- Part mention bien : 39 % (session 2025, S6) ; 43 % (session 2024, S7) ; 58 % (session 2023, S8)
+- Part sans mention : 13 % (session 2025, S6)
+- Part mention très bien : 9 % (session 2025, S6) ; 7 % (session 2024, S7) ; 13 % (session 2023, S8)
+- Part mention très bien avec félicitations : 0 % (session 2025, S6)
+- Part de néo-bacheliers : 92 % (session 2025, S6)
+- Places : 125 places (session 2025, page relevée le 2026-09-25, S2) ; 125 places (session 2024, S7) ; 125 places (session 2023, S8)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 54 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 46 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 16 % (session 2025, S6) ; 20 % (session 2024, S7) ; 20 % (session 2023, S8)
+- Candidats en phase principale : 3946 candidats (session 2024, S7) ; 4115 candidats (session 2023, S8)
+- Insertion (InserSup, promotion 2024, INFORMATIQUE, Université Claude Bernard - Lyon 1, S5) : Que deviennent les 141 diplômés suivis, 12 mois après : 18 % ont un emploi salarié en France ; 69 % continuent leurs études en France ; 13 % sont dans une autre situation que la source ne détaille pas ; sur les 44 diplômés sortis des études seulement (ceux qui ont arrêté leurs études), taux d'emploi salarié en France à 6 mois 50 %, à 18 mois 68,18 %
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), données fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024 ; S6 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), données fr-esr-parcoursup_2023, session 2023
+
+## metiers {"metier": "développeur informatique"} (arguments lus dans l'étape « je cherche le chemin vers le métier développeur informatique »)
+Métier : développeur/euse informatique.
+[[f-dfe0aa3d]] niveau d'accès au métier (fiche Onisep) : bac + 2 (niveau d'études pour exercer, pas pour entrer en formation).
+Formation minimale (Onisep) : la fiche Onisep cite 26 formations minimales, dont 9 dans ma base ; liste limitée :
+- [[m-64b4783e]] master « Informatique » (220 formations de cette mention dans ma base)
+- [[m-faefc2bc]] « Licence professionnelle mention metiers de l informatique conception developpement et test de logiciels » (7 formations de ce diplôme dans ma base)
+- [[m-0bde4363]] licence « Informatique » (80 formations de cette mention dans ma base)
+- [[m-6530eaae]] « BUT informatique parcours administration, gestion et exploitation des données » (19 formations de ce diplôme dans ma base)
+- [[m-a833827d]] « BUT informatique parcours déploiement d'applications communicantes et sécurisées » (19 formations de ce diplôme dans ma base)
+- [[m-e774a99f]] « BUT informatique parcours intégration d'applications et management du système d'information » (7 formations de ce diplôme dans ma base)
+- [[m-abfddf92]] « BUT informatique parcours réalisation d'applications : conception, développement, validation » (50 formations de ce diplôme dans ma base)
+- [[m-ecc61c92]] « BUT science des données parcours exploration et modélisation statistique » (14 formations de ce diplôme dans ma base)
+- [[m-dc01573f]] « BTS services informatiques aux organisations option B solutions logicielles et applications métiers » (409 formations de ce diplôme dans ma base)
+Licences compatibles avec ces masters (MESR, arrêté du 29/06/2026) :
+- master « Informatique » (l'arrêté cite 17 licences compatibles, dont 13 dans ma base ; liste limitée) : [[c-4d9b1d21]] « Droit, informatique » ; [[c-ea8aca45]] « Economie, mathématiques » ; [[c-39365e1d]] « Informatique » ; [[c-057bd1c2]] « Informatique, mathématiques » ; [[c-b2fe39d0]] « Informatique, sciences de la vie » ; [[c-4878fca2]] « Mathématiques » ; [[c-7ef3bb60]] « Mathématiques et informatique appliquées aux sciences humaines et sociales » ; [[c-63b9b216]] « Mathématiques, physique et sciences pour l'ingénieur » ; [[c-410d0619]] « Mathématiques, physique, chimie, informatique » ; [[c-ca4ef766]] « Mathématiques, sciences de la vie » ; [[c-c5bc4fb1]] « Physique » ; [[c-e270d310]] « Sciences des systèmes communicants » ; [[c-7f184cf2]] « Sciences et société »
+[[f-1a17ac82]] voie d'accès (texte de la fiche Onisep) : « Pour devenir développeur informatique, les diplômes vont du bac + 2 (pour les techniciens) au bac + 5 (pour les ingénieurs). Les jeunes diplômés sont appréciés et les formations en alternance sont un bon moyen de mettre un pied dans l'entreprise. Niveau bac + 2 BTS services informatiques aux organisations (option SLAM), Niveau bac + 3 Licence professionnelle en développement d'applications ou développement internet et intranet... BUT informatique Niveau bac + 5 Master mention informatique axé sur le développement d'applications Diplôme d'ingénieur en informatique avec une filière en programmation Diplôme d'école spécialisée en informatique avec une filière en programmation »
+[[f-b20da8c9]] autres formations minimales citées par l'Onisep, que je n'ai pas reliées à mes fiches de formation (cherche-les avec chercher_formations avant de dire si une formation existe) : « magistère informatique » ; « programmation pour jeu vidéo » ; « diplôme d'ingénieur de l'Institut d'ingénierie informatique de Limoges » ; « diplôme d'ingénieur de l'École polytechnique universitaire d'Angers de l'université d'Angers spécialité automatique et informatique » ; « concepteur développeur de solutions digitales » ; « concepteur développeur d'applications » ; « TP développeur web et web mobile » ; « expert en ingénierie logicielle » ; « TP concepteur développeur d'applications » ; « développeur informatique (OpenClassrooms) » ; « concepteur de solutions digitales » ; « concepteur développeur web full stack » ; « concepteur développeur de solutions informatiques » ; « diplôme d'ingénieur de l'université de technologie de Compiègne spécialité informatique » ; « expert en informatique et système d'information (EPSI) » ; « développeur de solutions numériques sécurisées »
+[[f-e6b8eed0]] salaire du débutant selon l'Onisep (Idéo-Fiches métiers du 15/09/2026), à citer tel quel avec sa précision et en nommant l'Onisep : « A partir de 2830 euros brut par mois, pour un technicien supérieur, 2920 pour un ingénieur débutant »
+[[f-968f1e01]] intégrer le marché du travail, selon l'Onisep (Idéo-Fiches métiers du 15/09/2026 ; texte non daté par la source, ce n'est pas une projection chiffrée) : « Surtout dans les ESN : Les ESN (entreprises de services du numérique) concentrent la majorité des postes. De taille moyenne, ces sociétés regroupent les agences web ou digitales, les éditeurs de jeux vidéo et de logiciels, ainsi que les sociétés de conseil. Des postes existent aussi au sein des services web des entreprises. Il est aussi possible d'exercer à son compte.
+Une demande forte : Avec l'essor des usages numériques, la demande en développeurs informatiques est très forte. Attention, cependant, la polyvalence est la clé de la durée, surtout avec l'arrivée de l'intelligence artificielle, capable de générer automatiquement des morceaux de code. En plus des langages informatiques classiques, il est préférable de connaître également les technologies pour applications mobiles (IOS et Android). Sans compter la maîtrise de l'anglais, au moins technique.
+Évolutions possibles : Avec quelques années d'expérience, il est possible d'évoluer vers des postes d'encadrement d'équipe ou de direction de projet. Il est aussi possible de se spécialiser vers l'administration de systèmes, réseaux ou de bases de données... Autres possibilités : devenir consultant ou consultante logiciel ou technique au sein d'un cabinet de conseil. »
+
+## sections de procédure citées : onisep_ideo_fiches_metiers (0 section(s) dans sections.jsonl)

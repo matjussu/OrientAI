@@ -1,0 +1,290 @@
+# Preuves de V-INF-05__t1 (base 06178b961537) ; outils appelés au tour : ['chercher_formations', 'lire_fiche', 'mettre_a_jour_profil', 'trouver_formation'] ; fiches : ['psup:130', 'psup:167', 'psup:23855', 'psup:14836', 'psup:47254', 'psup:22026', 'psup:11251', 'psup:15418']
+
+## lire_fiche detail=true ['psup:130', 'psup:167', 'psup:23855', 'psup:14836', 'psup:47254']
+Définitions données une fois par notion, avec la première fiche qui la porte.
+
+[fiche psup:130] Formation d'ingénieur Bac + 5 - Bac Série générale | EPITA Paris | Le Kremlin-Bicêtre (Val-de-Marne) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=130&typeBac=0&originePc=0
+Nom sur Parcoursup : EPITA Paris (Le Kremlin-Bicêtre - 94) ; Formation d'ingénieur Bac + 5 - Bac Série générale
+- Définition, formation sélective : la commission d'examen des vœux ou le jury examine et classe les candidatures, et la décision de l'établissement peut être négative ; un taux d'accès, même élevé, dit jusqu'où le classement a été appelé, pas que la formation prend sans sélection. Parcoursup, « Comment les formations examinent les candidatures ? » : « Pour les autres formations, dites sélectives : la commission d’examen des vœux ou jury examine et classe les candidatures à partir des critères préalablement définis et affichés aux candidats. » Code de l'éducation, art. D612-1-14, I : « Lorsque la formation demandée est sélective, la décision du chef d'établissement dispensant cette formation peut être négative. » Sources : psup-examen-candidatures (copie du 27/09/2026, sha256 7274f1fadf43) ; legi-d612-1-phase-principale (copie du 27/09/2026, sha256 7bda981fb01d).
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1). Définition : Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, rattachée à cette formation par son établissement ou par sa commune dans les données Parcoursup de l'apprentissage ; leur absence ne prouve pas qu'aucune alternance n'existe. Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 2400 candidats (session 2025, données ouvertes 2025, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 2894 candidats (session 2025, données ouvertes 2025, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- Coût : non disponible (aucune formation Onisep de ce lieu ne correspond à cet intitulé ; ce n'est pas la preuve que l'établissement ne publie pas son coût). Définition : Ce que coûte la formation : droits, CVEC ou frais publiés, avec la source de chaque montant. Ne dit pas : Le logement et le matériel
+- Fiche publique de la session en cours : non disponible (session 2026, page officielle de la formation pas encore reprise ici). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 100 % (session 2025, S2). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S2). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S2). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 77 % (session 2025, S2). Définition : parmi les admis, la part de ceux qui ont reçu leur proposition dès l'ouverture de la phase principale (les autres l'ont reçue plus tard), et non la part de ceux qui l'ont acceptée ce jour-là
+- Part de boursiers : 9 % (session 2025, S2) ; 9 % (session 2024, S5) ; 7 % (session 2023, S6). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 11 % (session 2025, S2) ; 11 % (session 2024, S5) ; 10 % (session 2023, S6). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 81 % (session 2025, S2). Définition : Part des admis néo-bacheliers issus de la même académie (en Île-de-France, Paris, Créteil et Versailles comptent comme une seule académie). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 41 % (session 2025, S2). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 36 % (session 2025, S2) ; 37 % (session 2024, S5) ; 44 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 11 % (session 2025, S2). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 12 % (session 2025, S2) ; 12 % (session 2024, S5) ; 10 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 0 % (session 2025, S2). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 100 % (session 2025, S2). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 240 places (session 2025, S2) ; 220 places (session 2024, S5) ; 220 places (session 2023, S6). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 83 % (session 2025, S2) ; 84 % (session 2024, S5) ; 80 % (session 2023, S6). Définition : Sur tous les candidats qui ont postulé à cette formation, 83 % ont reçu une proposition d'admission, ou en auraient reçu une s'ils n'étaient pas déjà partis ailleurs. Certains l'ont acceptée, d'autres l'ont refusée. Ne dit pas : La chance d'un candidat en particulier, ni les places divisées par les vœux
+- Candidats en phase principale : 2965 candidats (session 2024, S5) ; 2977 candidats (session 2023, S6). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+- Insertion (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES, École pour l'informatique et les techniques avancées, S7) : Que deviennent les 533 diplômés suivis, 12 mois après : 66 % ont un emploi salarié en France ; 5 % continuent leurs études en France ; 29 % sont dans une autre situation que la source ne détaille pas ; sur les 508 diplômés sortis des études seulement (ceux qui ont arrêté leurs études), taux d'emploi salarié en France à 6 mois 56,8 %, à 18 mois 69,29 %
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S3 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S4 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 MESR (SIES), données fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024
+
+---
+
+[fiche psup:167] Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences | EFREI Paris | Villejuif (Val-de-Marne) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=167&typeBac=0&originePc=0
+Nom sur Parcoursup : EFREI - Paris - Ingénieur généraliste et numérique (Villejuif - 94) ; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : 3142 candidats (session 2025, données ouvertes 2025, S2)
+- Candidats ayant choisi d'intégrer la formation : non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici)
+- Candidats ayant postulé : 3688 candidats (session 2025, données ouvertes 2025, S2)
+- Candidats ayant pu recevoir une proposition d'admission : non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici)
+- Coût : non disponible (aucune formation Onisep de ce lieu ne correspond à cet intitulé ; ce n'est pas la preuve que l'établissement ne publie pas son coût)
+- Fiche publique de la session en cours : non disponible (session 2026, page officielle de la formation pas encore reprise ici)
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 100 % (session 2025, S2)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S2)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S2)
+- Part des admis dès l'ouverture de la phase principale : 26 % (session 2025, S2)
+- Part de boursiers : 6 % (session 2025, S2) ; 5 % (session 2024, S5) ; 7 % (session 2023, S6)
+- Part de filles : 11 % (session 2025, S2) ; 11 % (session 2024, S5) ; 12 % (session 2023, S6)
+- Part d'admis de la même académie : 84 % (session 2025, S2)
+- Part mention assez bien : 38 % (session 2025, S2)
+- Part mention bien : 34 % (session 2025, S2) ; 40 % (session 2024, S5) ; 47 % (session 2023, S6)
+- Part sans mention : 22 % (session 2025, S2)
+- Part mention très bien : 6 % (session 2025, S2) ; 10 % (session 2024, S5) ; 14 % (session 2023, S6)
+- Part mention très bien avec félicitations : 0 % (session 2025, S2)
+- Part de néo-bacheliers : 100 % (session 2025, S2)
+- Places : 180 places (session 2025, S2) ; 180 places (session 2024, S5) ; 180 places (session 2023, S6)
+- Répartition des admis, autres diplômes : non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici)
+- Répartition des admis, bac général : non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici)
+- Répartition des admis, bac professionnel : non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici)
+- Répartition des admis, bac technologique : non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici)
+- Taux d'accès : 85 % (session 2025, S2) ; 82 % (session 2024, S5) ; 80 % (session 2023, S6)
+- Candidats en phase principale : 3761 candidats (session 2024, S5) ; 3669 candidats (session 2023, S6)
+- Insertion (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS, EFREI Paris, S7) : Que deviennent les 655 diplômés suivis, 12 mois après : 60 % ont un emploi salarié en France ; 10 % continuent leurs études en France ; 30 % sont dans une autre situation que la source ne détaille pas ; sur les 592 diplômés sortis des études seulement (ceux qui ont arrêté leurs études), taux d'emploi salarié en France à 6 mois 53,37 %, à 18 mois 71,62 %
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S3 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S4 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S5 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S7 MESR (SIES), données fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024
+
+---
+
+[fiche psup:23855] Licence - Informatique | mention Informatique | Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12) | Créteil (Val-de-Marne) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23855&typeBac=0&originePc=0
+Nom sur Parcoursup : Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12) (94) ; Licence - Informatique
+- Définition, formation non sélective avec un taux d'accès inférieur à 100 % : quand les candidatures dépassent les places, l'établissement prononce les inscriptions, dans la limite des places, au regard de la cohérence entre le projet de formation, les acquis de la formation antérieure et les compétences du candidat, d'une part, et les caractéristiques de la formation, d'autre part. Code de l'éducation, article L612-3, IV (version en vigueur, modifiée par la loi n° 2025-1249 du 22/12/2025) : « IV.-Pour l'accès aux formations autres que celles prévues au VI, lorsque le nombre de candidatures excède les capacités d'accueil d'une formation, les inscriptions sont prononcées par le président ou le directeur de l'établissement dans la limite des capacités d'accueil, au regard de la cohérence entre, d'une part, le projet de formation du candidat, les acquis de sa formation antérieure et ses compétences et, d'autre part, les caractéristiques de la formation. » Source : Légifrance (copie codes.droit.org, à jour au 01/10/2026), fichier code-education-codes-droit-org-lastup-2026-10-01.xml, sha256 822d91cd210e.
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation)
+- Candidats ayant choisi d'intégrer la formation : 56 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 4091 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 480 candidats (session 2025, page relevée le 2026-09-25, S2)
+- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (promotion 2023,2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (17 diplômés sortis des études)). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), donné pour chaque diplôme dont il est tiré. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024, S5) : Que deviennent les 4327 diplômés suivis de cette mention en France, 12 mois après : 4 % ont un emploi salarié en France ; 89 % continuent leurs études en France ; 7 % sont dans une autre situation que la source ne détaille pas
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 100 % (session 2025, S6)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S6)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S6)
+- Part des admis dès l'ouverture de la phase principale : 2 % (session 2025, S6)
+- Part de boursiers : 17 % (session 2025, S6) ; 24 % (session 2024, S7) ; 22 % (session 2023, S8)
+- Part de filles : 3 % (session 2025, S6) ; 5 % (session 2024, S7) ; 5 % (session 2023, S8)
+- Part d'admis de la même académie : 90 % (session 2025, S6)
+- Part mention assez bien : 55 % (session 2025, S6)
+- Part mention bien : 7 % (session 2025, S6) ; 9 % (session 2024, S7) ; 7 % (session 2023, S8)
+- Part sans mention : 38 % (session 2025, S6)
+- Part mention très bien : 0 % (session 2025, S6) ; 0 % (session 2024, S7) ; 0 % (session 2023, S8)
+- Part mention très bien avec félicitations : 0 % (session 2025, S6)
+- Part de néo-bacheliers : 100 % (session 2025, S6)
+- Places : 58 places (session 2025, page relevée le 2026-09-25, S2) ; 58 places (session 2024, S7) ; 58 places (session 2023, S8)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 12 % (session 2025, S6) ; 20 % (session 2024, S7) ; 21 % (session 2023, S8)
+- Candidats en phase principale : 2543 candidats (session 2024, S7) ; 2497 candidats (session 2023, S8)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), données fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024 ; S6 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), données fr-esr-parcoursup_2023, session 2023
+
+---
+
+[fiche psup:14836] Licence - Portail Informatique - Portail Informatique / Mathématiques | mention Informatique | Université Gustave Eiffel | Champs-sur-Marne (Seine-et-Marne) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=14836&typeBac=0&originePc=0
+Nom sur Parcoursup : Université Gustave Eiffel (Champs-sur-Marne - 77) ; Licence - Portail Portail Mathématiques-Informatique
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation)
+- Candidats ayant choisi d'intégrer la formation : 189 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 2154 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 909 candidats (session 2025, page relevée le 2026-09-25, S2)
+- CVEC : 105 euros (2026-2027, S3)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (promotion 2023,2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (15 diplômés sortis des études))
+- Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024, S5) : Que deviennent les 4327 diplômés suivis de cette mention en France, 12 mois après : 4 % ont un emploi salarié en France ; 89 % continuent leurs études en France ; 7 % sont dans une autre situation que la source ne détaille pas
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 100 % (session 2025, S6)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S6)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S6)
+- Part des admis dès l'ouverture de la phase principale : 54 % (session 2025, S6)
+- Part de boursiers : 21 % (session 2025, S6) ; 27 % (session 2024, S7) ; 27 % (session 2023, S8)
+- Part de filles : 19 % (session 2025, S6) ; 20 % (session 2024, S7) ; 17 % (session 2023, S8)
+- Part d'admis de la même académie : 97 % (session 2025, S6)
+- Part mention assez bien : 52 % (session 2025, S6)
+- Part mention bien : 13 % (session 2025, S6) ; 22 % (session 2024, S7) ; 20 % (session 2023, S8)
+- Part sans mention : 34 % (session 2025, S6)
+- Part mention très bien : 1 % (session 2025, S6) ; 2 % (session 2024, S7) ; 5 % (session 2023, S8)
+- Part mention très bien avec félicitations : 0 % (session 2025, S6)
+- Part de néo-bacheliers : 77 % (session 2025, S6)
+- Places : 192 places (session 2025, page relevée le 2026-09-25, S2) ; 175 places (session 2024, S7) ; 190 places (session 2023, S8)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 42 % (session 2025, S6) ; 46 % (session 2024, S7) ; 51 % (session 2023, S8)
+- Candidats en phase principale : 2350 candidats (session 2024, S7) ; 2301 candidats (session 2023, S8)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), données fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024 ; S6 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), données fr-esr-parcoursup_2023, session 2023
+
+---
+
+[fiche psup:47254] Licence - Informatique - Parcours Informatique fondamentale - Campus Grands Moulins | mention Informatique | Université Paris Cité | Paris (Paris) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47254&typeBac=0&originePc=0
+Nom sur Parcoursup : Université Paris Cité (Paris 6e Arrondissement - 75) ; Licence - Informatique - Parcours Informatique fondamentale - Campus Grands Moulins
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation)
+- Candidats ayant choisi d'intégrer la formation : 122 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 3492 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 618 candidats (session 2025, page relevée le 2026-09-25, S2)
+- CVEC : 105 euros (2026-2027, S3)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024, S5) : Que deviennent les 4327 diplômés suivis de cette mention en France, 12 mois après : 4 % ont un emploi salarié en France ; 89 % continuent leurs études en France ; 7 % sont dans une autre situation que la source ne détaille pas
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 96 % (session 2025, S6)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S6)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 4 % (session 2025, S6)
+- Part des admis dès l'ouverture de la phase principale : 88 % (session 2025, S6)
+- Part de boursiers : 25 % (session 2025, S6)
+- Part de filles : 25 % (session 2025, S6)
+- Part d'admis de la même académie : 94 % (session 2025, S6)
+- Part mention assez bien : 42 % (session 2025, S6)
+- Part mention bien : 40 % (session 2025, S6)
+- Part sans mention : 17 % (session 2025, S6)
+- Part mention très bien : 0 % (session 2025, S6)
+- Part mention très bien avec félicitations : 1 % (session 2025, S6)
+- Part de néo-bacheliers : 88 % (session 2025, S6)
+- Places : 120 places (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 95 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 5 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 18 % (session 2025, S6)
+- Candidats en phase principale : non disponible (session 2024, formation absente des données Parcoursup 2024) ; non disponible (session 2023, formation absente des données Parcoursup 2023)
+- Insertion (InserSup, promotion 2023,2024, INFORMATIQUE, Université Paris Cité, S5) : Que deviennent les 351 diplômés suivis, 12 mois après : 2 % ont un emploi salarié en France ; 94 % continuent leurs études en France ; 4 % sont dans une autre situation que la source ne détaille pas ; sur les 22 diplômés sortis des études seulement (ceux qui ont arrêté leurs études), taux d'emploi salarié en France à 6 mois 13,64 %, à 18 mois 36,36 %
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), données fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024 ; S6 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), données fr-esr-parcoursup_2023, session 2023
+
+## lire_fiche detail=true ['psup:22026', 'psup:11251', 'psup:15418']
+Définitions données une fois par notion, avec la première fiche qui la porte.
+
+[fiche psup:22026] Double licence - Informatique / Mathématiques - Double Licence Informatique/Mathématiques | mentions Informatique et Mathématiques (double licence) | Université Sorbonne Paris Nord | Villetaneuse (Seine-Saint-Denis) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=22026&typeBac=0&originePc=0
+Nom sur Parcoursup : Université Sorbonne Paris Nord (Villetaneuse - 93) ; Double licence - Informatique / Mathématiques -
+- Définition, formation sélective : la commission d'examen des vœux ou le jury examine et classe les candidatures, et la décision de l'établissement peut être négative ; un taux d'accès, même élevé, dit jusqu'où le classement a été appelé, pas que la formation prend sans sélection. Parcoursup, « Comment les formations examinent les candidatures ? » : « Pour les autres formations, dites sélectives : la commission d’examen des vœux ou jury examine et classe les candidatures à partir des critères préalablement définis et affichés aux candidats. » Code de l'éducation, art. D612-1-14, I : « Lorsque la formation demandée est sélective, la décision du chef d'établissement dispensant cette formation peut être négative. » Sources : psup-examen-candidatures (copie du 27/09/2026, sha256 7274f1fadf43) ; legi-d612-1-phase-principale (copie du 27/09/2026, sha256 7bda981fb01d).
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1). Définition : Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, rattachée à cette formation par son établissement ou par sa commune dans les données Parcoursup de l'apprentissage ; leur absence ne prouve pas qu'aucune alternance n'existe. Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 776 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 53 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 1809 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 752 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- Coût : non disponible (2026-2027, double licence : deux inscriptions en licence ; le coût d'une double inscription n'est pas dans nos sources ; ce n'est pas la preuve que l'établissement ne publie pas son coût). Définition : Ce que coûte la formation : droits, CVEC ou frais publiés, avec la source de chaque montant. Ne dit pas : Le logement et le matériel
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (promotion 2023,2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (8 diplômés sortis des études)). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), donné pour chaque diplôme dont il est tiré. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 99 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 1 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 0 % (session 2025, S5). Définition : parmi les admis, la part de ceux qui ont reçu leur proposition dès l'ouverture de la phase principale (les autres l'ont reçue plus tard), et non la part de ceux qui l'ont acceptée ce jour-là
+- Part de boursiers : 35 % (session 2025, S5) ; 14 % (session 2024, S6) ; 26 % (session 2023, S7). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 18 % (session 2025, S5) ; 41 % (session 2024, S6) ; 21 % (session 2023, S7). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 55 % (session 2025, S5). Définition : Part des admis néo-bacheliers issus de la même académie (en Île-de-France, Paris, Créteil et Versailles comptent comme une seule académie). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 35 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 55 % (session 2025, S5) ; 48 % (session 2024, S6) ; 32 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 10 % (session 2025, S5) ; 24 % (session 2024, S6) ; 26 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 51 % (session 2025, S5). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 45 places (session 2025, page relevée le 2026-09-25, S2) ; 45 places (session 2024, S6) ; 45 places (session 2023, S7). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 94 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 2 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 4 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 42 % (session 2025, S5) ; 34 % (session 2024, S6) ; 43 % (session 2023, S7). Définition : Sur tous les candidats qui ont postulé à cette formation, 42 % ont reçu une proposition d'admission, ou en auraient reçu une s'ils n'étaient pas déjà partis ailleurs. Certains l'ont acceptée, d'autres l'ont refusée. Ne dit pas : La chance d'un candidat en particulier, ni les places divisées par les vœux
+- Candidats en phase principale : 2201 candidats (session 2024, S6) ; 1836 candidats (session 2023, S7). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+- Poursuites d'études citées par l'Onisep après ce diplôme (Mathématiques) (au niveau national ; aucune n'est une garantie d'admission, S8) : master mention mathématiques appliquées, statistique (25 fiches en base) ; master mention mathématiques et informatique appliquées aux sciences humaines et sociales (16 fiches en base) ; master mention mathématiques et applications (95 fiches en base) ; licence pro mention assurance, banque, finance : supports opérationnels (5 fiches en base) ; licence pro mention métiers du décisionnel et de la statistique (3 fiches en base) ; licence pro mention métiers de l'informatique : systèmes d'information et gestion de données (1 fiche en base) ; licence pro mention métiers de l'informatique : conduite de projets (1 fiche en base)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S4 MESR (SIES), données fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024 ; S5 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S6 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S7 MESR (SIES), données fr-esr-parcoursup_2023, session 2023 ; S8 Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales
+
+---
+
+[fiche psup:11251] Licence - Informatique | mention Informatique | Université Sorbonne Paris Nord | Villetaneuse (Seine-Saint-Denis) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11251&typeBac=0&originePc=0
+Nom sur Parcoursup : Université Sorbonne Paris Nord (Villetaneuse - 93) ; Licence - Informatique
+- Définition, formation non sélective avec un taux d'accès inférieur à 100 % : quand les candidatures dépassent les places, l'établissement prononce les inscriptions, dans la limite des places, au regard de la cohérence entre le projet de formation, les acquis de la formation antérieure et les compétences du candidat, d'une part, et les caractéristiques de la formation, d'autre part. Code de l'éducation, article L612-3, IV (version en vigueur, modifiée par la loi n° 2025-1249 du 22/12/2025) : « IV.-Pour l'accès aux formations autres que celles prévues au VI, lorsque le nombre de candidatures excède les capacités d'accueil d'une formation, les inscriptions sont prononcées par le président ou le directeur de l'établissement dans la limite des capacités d'accueil, au regard de la cohérence entre, d'une part, le projet de formation du candidat, les acquis de sa formation antérieure et ses compétences et, d'autre part, les caractéristiques de la formation. » Source : Légifrance (copie codes.droit.org, à jour au 01/10/2026), fichier code-education-codes-droit-org-lastup-2026-10-01.xml, sha256 822d91cd210e.
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation)
+- Candidats ayant choisi d'intégrer la formation : 143 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 5597 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 1002 candidats (session 2025, page relevée le 2026-09-25, S2)
+- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Insertion professionnelle : non disponible (promotion 2023,2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (8 diplômés sortis des études))
+- Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024, S5) : Que deviennent les 4327 diplômés suivis de cette mention en France, 12 mois après : 4 % ont un emploi salarié en France ; 89 % continuent leurs études en France ; 7 % sont dans une autre situation que la source ne détaille pas
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 100 % (session 2025, S6)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S6)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S6)
+- Part des admis dès l'ouverture de la phase principale : 5 % (session 2025, S6)
+- Part de boursiers : 26 % (session 2025, S6) ; 32 % (session 2024, S7) ; 45 % (session 2023, S8)
+- Part de filles : 15 % (session 2025, S6) ; 11 % (session 2024, S7) ; 21 % (session 2023, S8)
+- Part d'admis de la même académie : 93 % (session 2025, S6)
+- Part mention assez bien : 39 % (session 2025, S6)
+- Part mention bien : 10 % (session 2025, S6) ; 8 % (session 2024, S7) ; 11 % (session 2023, S8)
+- Part sans mention : 48 % (session 2025, S6)
+- Part mention très bien : 3 % (session 2025, S6) ; 1 % (session 2024, S7) ; 10 % (session 2023, S8)
+- Part mention très bien avec félicitations : 0 % (session 2025, S6)
+- Part de néo-bacheliers : 65 % (session 2025, S6)
+- Places : 145 places (session 2025, page relevée le 2026-09-25, S2) ; 145 places (session 2024, S7) ; 145 places (session 2023, S8)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 18 % (session 2025, S6) ; 25 % (session 2024, S7) ; 32 % (session 2023, S8)
+- Candidats en phase principale : 3765 candidats (session 2024, S7) ; 2792 candidats (session 2023, S8)
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), données fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024 ; S6 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), données fr-esr-parcoursup_2023, session 2023
+
+---
+
+[fiche psup:15418] Licence - Informatique | mention Informatique | Université Paris 8 | Saint-Denis (Seine-Saint-Denis) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=15418&typeBac=0&originePc=0
+Nom sur Parcoursup : Université Paris 8 (Saint-Denis - 93) ; Licence - Informatique
+- Existe en alternance : aucune entrée en apprentissage n'est rattachée à cette formation dans les données Parcoursup de l'apprentissage ; ce n'est pas la preuve qu'elle n'existe pas en alternance, y compris dans sa commune (session 2025, S1)
+- Candidats classés par la formation : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation)
+- Candidats ayant choisi d'intégrer la formation : 68 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant postulé : 3904 candidats (session 2025, page relevée le 2026-09-25, S2)
+- Candidats ayant pu recevoir une proposition d'admission : 173 candidats (session 2025, page relevée le 2026-09-25, S2)
+- CVEC : 105 euros (2026-2027, S3)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2)
+- Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024, S5) : Que deviennent les 4327 diplômés suivis de cette mention en France, 12 mois après : 4 % ont un emploi salarié en France ; 89 % continuent leurs études en France ; 7 % sont dans une autre situation que la source ne détaille pas
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 91 % (session 2025, S6)
+- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 1 % (session 2025, S6)
+- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 8 % (session 2025, S6)
+- Part des admis dès l'ouverture de la phase principale : 69 % (session 2025, S6)
+- Part de boursiers : 25 % (session 2025, S6) ; 32 % (session 2024, S7) ; 30 % (session 2023, S8)
+- Part de filles : 45 % (session 2025, S6) ; 30 % (session 2024, S7) ; 32 % (session 2023, S8)
+- Part d'admis de la même académie : 98 % (session 2025, S6)
+- Part mention assez bien : 34 % (session 2025, S6)
+- Part mention bien : 7 % (session 2025, S6) ; 10 % (session 2024, S7) ; 11 % (session 2023, S8)
+- Part sans mention : 57 % (session 2025, S6)
+- Part mention très bien : 2 % (session 2025, S6) ; 2 % (session 2024, S7) ; 0 % (session 2023, S8)
+- Part mention très bien avec félicitations : 0 % (session 2025, S6)
+- Part de néo-bacheliers : 69 % (session 2025, S6)
+- Places : 65 places (session 2025, page relevée le 2026-09-25, S2) ; 65 places (session 2024, S7) ; 65 places (session 2023, S8)
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac général : 90 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac professionnel : 3 % (session 2025, page relevée le 2026-09-25, S2)
+- Répartition des admis, bac technologique : 7 % (session 2025, page relevée le 2026-09-25, S2)
+- Taux d'accès : 4 % (session 2025, S6) ; 9 % (session 2024, S7) ; 10 % (session 2023, S8)
+- Candidats en phase principale : 2263 candidats (session 2024, S7) ; 2222 candidats (session 2023, S8)
+- Insertion (InserSup, promotion 2023,2024, INFORMATIQUE, Université Paris 8, S5) : Que deviennent les 114 diplômés suivis, 12 mois après : 7 % ont un emploi salarié en France ; 80 % continuent leurs études en France ; 13 % sont dans une autre situation que la source ne détaille pas ; sur les 23 diplômés sortis des études seulement (ceux qui ont arrêté leurs études), taux d'emploi salarié en France à 6 mois 34,78 %, à 18 mois 39,13 %
+Sources : S1 MESR (SIES), données fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), données fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024 ; S6 MESR (SIES), données fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), données fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), données fr-esr-parcoursup_2023, session 2023

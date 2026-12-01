@@ -1,0 +1,4208 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-11-30T18:28:42Z",
+ "plafond_usd": 0.8,
+ "majorant_usd": 0.15,
+ "attendu": {
+  "src_v2_sha": "cc1b698171e1",
+  "base_sha_fichier": "9956b97769a3",
+  "verificateur": "observation"
+ },
+ "conversations": [
+  {
+   "id": "E2",
+   "groupe": "G4",
+   "items": "B36",
+   "source": "results/demo/2026-10-09-menage-eclaireur/jouer.py:22",
+   "conversation_id": "banc-verite-E2-fb9c7fb0",
+   "tours": [
+    {
+     "n": 1,
+     "question": "Le BTS cybersécurité, ça mène à quels métiers ?",
+     "statut": 200,
+     "latence_s": 31.48,
+     "cout_usd": 0.0928,
+     "reponse": "Le BTS Cybersécurité, Informatique et réseaux, ÉLectronique (CIEL) mène à des métiers de technicien en informatique, réseaux et électronique — la liste varie selon l'option choisie. Ce sont les métiers dont l'Onisep cite ce BTS comme formation minimale : il y donne accès, sans garantir à lui seul l'embauche.\n\n**Option A – Informatique et réseaux**\n- administrateur/trice de réseaux\n- technicien/ne télécoms et réseaux\n- informaticien/ne industriel/le\n- technicien/ne de maintenance en informatique\n- hotliner/euse (téléassistant/e en informatique)\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Option B – Électronique et réseaux**\n- technicien/ne télécoms et réseaux\n- technicien/ne intégrateur/trice électronique\n- technicien/ne d'essais\n- domoticien/ne\n\nCes métiers s'exercent en général à partir d'un niveau bac + 2 (la maintenance informatique dès le bac).\n\n**Pour continuer après le BTS**\nL'Onisep cite des licences pro accessibles ensuite, sans garantie d'admission : métiers de l'informatique – administration et sécurité des systèmes et des réseaux, métiers des réseaux informatiques et télécommunications, ou encore systèmes d'information et gestion de données.\n\nTu veux le salaire de début de l'un de ces métiers ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je retrouve « BTS cybersécurité »",
+       "n": 1,
+       "outil": "trouver_formation"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 10,
+       "erreur": null,
+       "texte": "10 formations proches"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les métiers de cette formation",
+       "n": 2,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 5,
+       "erreur": null,
+       "texte": "5 métiers trouvés"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche encore les métiers de cette formation",
+       "n": 3,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 métiers trouvés"
+      },
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 4,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les suites officielles de cette licence",
+       "n": 5,
+       "outil": "suites"
+      },
+      {
+       "type": "etape_fin",
+       "n": 5,
+       "trouve": 3,
+       "erreur": null,
+       "texte": "3 poursuites citées par l'Onisep"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « administrateur/trice de réseaux »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.665"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « technicien/ne télécoms et réseaux »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.470"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « informaticien/ne industriel/le »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.57"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « hotliner/euse (téléassistant/e en informatique) »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.799"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « technicien/ne intégrateur/trice électronique »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.198"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « technicien/ne d'essais »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.574"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « domoticien/ne »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.795"
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "parcoursup",
+         "forme": "liste",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "psup:10053",
+           "espace": "psup",
+           "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+           "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+           "etablissement": "Lycée Jules Ferry",
+           "commune": "Versailles",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0",
+           "type": "bts",
+           "type_libelle": "BTS (brevet de technicien supérieur)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "ingenieur",
+              "libelle": "Sciences de l'ingénieur"
+             },
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "selectivite": "selective",
+           "cout": [
+            {
+             "champ": "cout.droits_inscription_eur",
+             "libelle": "Droits d'inscription annuels",
+             "session": null,
+             "valeur": 0,
+             "unite": "EUR",
+             "source": {
+              "id": "service_public_f36520",
+              "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+             }
+            }
+           ],
+           "chiffres": []
+          },
+          {
+           "id": "psup:10056",
+           "espace": "psup",
+           "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux",
+           "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux",
+           "etablissement": "Lycée Jules Ferry",
+           "commune": "Versailles",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10056&typeBac=0&originePc=0",
+           "type": "bts",
+           "type_libelle": "BTS (brevet de technicien supérieur)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "ingenieur",
+              "libelle": "Sciences de l'ingénieur"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "selectivite": "selective",
+           "cout": [
+            {
+             "champ": "cout.droits_inscription_eur",
+             "libelle": "Droits d'inscription annuels",
+             "session": null,
+             "valeur": 0,
+             "unite": "EUR",
+             "source": {
+              "id": "service_public_f36520",
+              "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+             }
+            }
+           ],
+           "chiffres": []
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "Le BTS Cybersécurité, Informatique et réseaux, ÉLectronique (CIEL) mène à des métiers de technicien en informatique, réseaux et électronique — la liste varie selon l'option choisie. Ce sont les métiers dont l'Onisep cite ce BTS comme formation minimale : il y donne accès, sans garantir à lui seul l'embauche.\n\n**Option A – Informatique et réseaux**\n- administrateur/trice de réseaux\n- technicien/ne télécoms et réseaux\n- informaticien/ne industriel/le\n- technicien/ne de maintenance en informatique\n- hotliner/euse (téléassistant/e en informatique)\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Option B – Électronique et réseaux**\n- technicien/ne télécoms et réseaux\n- technicien/ne intégrateur/trice électronique\n- technicien/ne d'essais\n- domoticien/ne\n\nCes métiers s'exercent en général à partir d'un niveau bac + 2 (la maintenance informatique dès le bac).\n\n**Pour continuer après le BTS**\nL'Onisep cite des licences pro accessibles ensuite, sans garantie d'admission : métiers de l'informatique – administration et sécurité des systèmes et des réseaux, métiers des réseaux informatiques et télécommunications, ou encore systèmes d'information et gestion de données.\n\nTu veux le salaire de début de l'un de ces métiers ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 33672.6,
+       "conversation_id": "banc-verite-E2-fb9c7fb0",
+       "version": "v2w",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "trouver_formation",
+          "texte": "je retrouve « BTS cybersécurité »",
+          "trouve": 10,
+          "erreur": null,
+          "texte_fin": "10 formations proches"
+         },
+         {
+          "n": 2,
+          "outil": "metiers",
+          "texte": "je cherche les métiers de cette formation",
+          "trouve": 5,
+          "erreur": null,
+          "texte_fin": "5 métiers trouvés"
+         },
+         {
+          "n": 3,
+          "outil": "metiers",
+          "texte": "je cherche encore les métiers de cette formation",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 métiers trouvés"
+         },
+         {
+          "n": 4,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         },
+         {
+          "n": 5,
+          "outil": "suites",
+          "texte": "je cherche les suites officielles de cette licence",
+          "trouve": 3,
+          "erreur": null,
+          "texte_fin": "3 poursuites citées par l'Onisep"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 2,
+        "pages_procedure": 0,
+        "ouvrir": false,
+        "fiches_lues": [
+         {
+          "id": "psup:10053",
+          "etablissement": "Lycée Jules Ferry",
+          "formation": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+          "commune": "Versailles",
+          "session": "Parcoursup 2025"
+         },
+         {
+          "id": "psup:10056",
+          "etablissement": "Lycée Jules Ferry",
+          "formation": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux",
+          "commune": "Versailles",
+          "session": "Parcoursup 2025"
+         }
+        ],
+        "pages": [],
+        "recherches_vides": []
+       },
+       "aide": null,
+       "tour_id": "fumee-9bf518ebd1264c4081f7af59",
+       "sensible": false,
+       "memoire": {
+        "v": 1,
+        "lue": false,
+        "blocs_ecartes": [
+         {
+          "bloc": "memoire",
+          "motif": "absente"
+         }
+        ],
+        "a_change": true,
+        "liste_ajouts": [],
+        "liste_retraits": [],
+        "propositions": []
+       },
+       "cout_usd": 0.0928,
+       "fournisseurs_cerveau": [
+        {
+         "fournisseur": "mistral",
+         "secondes": 5.56,
+         "entree": 9290,
+         "cache": 9152,
+         "sortie": 387,
+         "raisonnement": 358,
+         "fin": "tool_calls",
+         "premier_octet_s": 4.324,
+         "silence_max_s": 4.324,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 1.24,
+         "entree": 10022,
+         "cache": 9216,
+         "sortie": 143,
+         "raisonnement": 113,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.534,
+         "silence_max_s": 0.534,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 13.98,
+         "entree": 10778,
+         "cache": 9920,
+         "sortie": 1340,
+         "raisonnement": 1318,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.673,
+         "silence_max_s": 1.715,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 2.16,
+         "entree": 10897,
+         "cache": 10688,
+         "sortie": 282,
+         "raisonnement": 266,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.654,
+         "silence_max_s": 0.654,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 9.66,
+         "entree": 11171,
+         "cache": 10816,
+         "sortie": 2270,
+         "raisonnement": 1871,
+         "fin": "stop",
+         "premier_octet_s": 0.646,
+         "silence_max_s": 0.646,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        }
+       ],
+       "profil_champs": [
+        "formations_citees",
+        "interets"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "verificateur": {
+        "mode": "observation",
+        "reecriture": true,
+        "motifs": [
+         "lecture_office"
+        ],
+        "retraits": 0,
+        "lecture_office": 2,
+        "citation_invalide_servie": 0
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "trouver_formation",
+          "arguments": {
+           "texte": "BTS cybersécurité",
+           "types": [
+            "bts"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "id": "psup:10053"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "id": "psup:10056"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "interets": [
+            "cybersécurité"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "suites",
+          "arguments": {
+           "id": "psup:10053"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [
+         "administrateur/trice de réseaux",
+         "technicien/ne télécoms et réseaux",
+         "informaticien/ne industriel/le",
+         "technicien/ne de maintenance en informatique",
+         "hotliner/euse (téléassistant/e en informatique)",
+         "technicien/ne intégrateur/trice électronique",
+         "technicien/ne d'essais",
+         "domoticien/ne"
+        ],
+        "metiers_rendus": [
+         "administrateur/trice de réseaux",
+         "hotliner/euse (téléassistant/e en informatique)",
+         "informaticien/ne industriel/le",
+         "technicien/ne de maintenance en informatique",
+         "technicien/ne télécoms et réseaux",
+         "domoticien/ne",
+         "technicien/ne d'essais",
+         "technicien/ne intégrateur/trice électronique",
+         "technicien/ne télécoms et réseaux"
+        ],
+        "appels": [
+         {
+          "arguments": {
+           "id": "psup:10053"
+          },
+          "nb": 5,
+          "candidats": null,
+          "caracteres": 1232,
+          "erreur": null
+         },
+         {
+          "arguments": {
+           "id": "psup:10056"
+          },
+          "nb": 4,
+          "candidats": null,
+          "caracteres": 1038,
+          "erreur": null
+         }
+        ],
+        "f06_declenche": [],
+        "fausses_absences": [],
+        "attribution_ajoutee": false,
+        "sens_ajoute": false,
+        "attribution_fautive": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M1",
+   "groupe": "G4",
+   "items": "B36",
+   "source": "results/demo/2026-10-08-b16-b17-rebanc/jouer.py:33",
+   "conversation_id": "banc-verite-M1-9d237ebc",
+   "tours": [
+    {
+     "n": 1,
+     "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+     "statut": 200,
+     "latence_s": 11.39,
+     "cout_usd": 0.064733,
+     "reponse": "D'après l'Onisep, le certificat de spécialisation (CS) cybersécurité — 1 an après le bac — est la formation minimale requise pour 2 métiers : technicien de maintenance en informatique et installateur en télécoms.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Les deux métiers**\n- **Technicien de maintenance en informatique** : niveau d'accès bac ou équivalent. Salaire du débutant selon l'Onisep : à partir de 2 160 € brut par mois. Avec de l'expérience, on peut évoluer vers responsable de centre d'appels ou de salle des machines, chef d'exploitation, formateur spécialiste.\n- **Installateur en télécoms** : niveau d'accès bac ou équivalent. Salaire du débutant selon l'Onisep : à partir de 1 867 € brut par mois. Recrutements en hausse avec le déploiement de la fibre ; évolutions possibles vers chef d'équipe, chef de chantier, technico-commercial ou chef de projet.\n\n**À savoir**\n- Ces métiers sont ceux pour lesquels l'Onisep cite le CS comme formation minimale : nécessaire pour y accéder, pas une garantie d'y entrer, ni ce que deviennent forcément les diplômés.\n- L'accès à la formation est ouvert aux bacs pro, technologiques et généraux.\n\nTu veux que je cherche les lycées qui proposent ce CS près de chez toi ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je retrouve « certificat de spécialisation cybersécurité »",
+       "n": 1,
+       "outil": "trouver_formation"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 10,
+       "erreur": null,
+       "texte": "10 formations proches"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les métiers de cette formation",
+       "n": 2,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 2,
+       "erreur": null,
+       "texte": "2 métiers trouvés"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier installateur/trice en télécoms",
+       "n": 3,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier technicien/ne de maintenance en informatique",
+       "n": 4,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « installateur/trice en télécoms »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.298"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "D'après l'Onisep, le certificat de spécialisation (CS) cybersécurité — 1 an après le bac — est la formation minimale requise pour 2 métiers : technicien de maintenance en informatique et installateur en télécoms.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Les deux métiers**\n- **Technicien de maintenance en informatique** : niveau d'accès bac ou équivalent. Salaire du débutant selon l'Onisep : à partir de 2 160 € brut par mois. Avec de l'expérience, on peut évoluer vers responsable de centre d'appels ou de salle des machines, chef d'exploitation, formateur spécialiste.\n- **Installateur en télécoms** : niveau d'accès bac ou équivalent. Salaire du débutant selon l'Onisep : à partir de 1 867 € brut par mois. Recrutements en hausse avec le déploiement de la fibre ; évolutions possibles vers chef d'équipe, chef de chantier, technico-commercial ou chef de projet.\n\n**À savoir**\n- Ces métiers sont ceux pour lesquels l'Onisep cite le CS comme formation minimale : nécessaire pour y accéder, pas une garantie d'y entrer, ni ce que deviennent forcément les diplômés.\n- L'accès à la formation est ouvert aux bacs pro, technologiques et généraux.\n\nTu veux que je cherche les lycées qui proposent ce CS près de chez toi ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 11877.2,
+       "conversation_id": "banc-verite-M1-9d237ebc",
+       "version": "v2w",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "trouver_formation",
+          "texte": "je retrouve « certificat de spécialisation cybersécurité »",
+          "trouve": 10,
+          "erreur": null,
+          "texte_fin": "10 formations proches"
+         },
+         {
+          "n": 2,
+          "outil": "metiers",
+          "texte": "je cherche les métiers de cette formation",
+          "trouve": 2,
+          "erreur": null,
+          "texte_fin": "2 métiers trouvés"
+         },
+         {
+          "n": 3,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier installateur/trice en télécoms",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         },
+         {
+          "n": 4,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier technicien/ne de maintenance en informatique",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         }
+        ],
+        "chiffres_verifies": 2,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false,
+        "fiches_lues": [],
+        "pages": [],
+        "recherches_vides": []
+       },
+       "aide": null,
+       "tour_id": "fumee-a08c88d36d4c4a06a35ae63a",
+       "sensible": false,
+       "memoire": {
+        "v": 1,
+        "lue": false,
+        "blocs_ecartes": [
+         {
+          "bloc": "memoire",
+          "motif": "absente"
+         }
+        ],
+        "a_change": false,
+        "liste_ajouts": [],
+        "liste_retraits": [],
+        "propositions": []
+       },
+       "cout_usd": 0.064733,
+       "fournisseurs_cerveau": [
+        {
+         "fournisseur": "mistral",
+         "secondes": 3.82,
+         "entree": 9294,
+         "cache": 9152,
+         "sortie": 197,
+         "raisonnement": 165,
+         "fin": "tool_calls",
+         "premier_octet_s": 2.965,
+         "silence_max_s": 2.965,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 1.02,
+         "entree": 9804,
+         "cache": 9216,
+         "sortie": 100,
+         "raisonnement": 84,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.689,
+         "silence_max_s": 0.689,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 1.5,
+         "entree": 10289,
+         "cache": 9728,
+         "sortie": 175,
+         "raisonnement": 136,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.868,
+         "silence_max_s": 0.868,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 4.46,
+         "entree": 11921,
+         "cache": 10176,
+         "sortie": 1024,
+         "raisonnement": 629,
+         "fin": "stop",
+         "premier_octet_s": 1.367,
+         "silence_max_s": 1.367,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        }
+       ],
+       "profil_champs": [
+        "formations_citees"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "verificateur": {
+        "mode": "observation",
+        "reecriture": false,
+        "motifs": [],
+        "retraits": 0,
+        "lecture_office": 0,
+        "citation_invalide_servie": 0
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "trouver_formation",
+          "arguments": {
+           "texte": "certificat de spécialisation cybersécurité",
+           "types": [
+            "cs"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "id": "psup:40058"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "installateur/trice en télécoms"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "technicien/ne de maintenance en informatique"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [
+         "technicien/ne de maintenance en informatique",
+         "installateur/trice en télécoms",
+         "technicien/ne de maintenance en informatique",
+         "installateur/trice en télécoms",
+         "chef/fe d'équipe (fabrication)",
+         "chef/fe de chantier"
+        ],
+        "metiers_rendus": [
+         "installateur/trice en télécoms",
+         "technicien/ne de maintenance en informatique",
+         "installateur/trice en télécoms",
+         "technicien/ne de maintenance en informatique"
+        ],
+        "appels": [
+         {
+          "arguments": {
+           "id": "psup:40058"
+          },
+          "nb": 2,
+          "candidats": null,
+          "caracteres": 1462,
+          "erreur": null
+         },
+         {
+          "arguments": {
+           "metier": "installateur/trice en télécoms"
+          },
+          "nb": 1,
+          "candidats": null,
+          "caracteres": 2680,
+          "erreur": null
+         },
+         {
+          "arguments": {
+           "metier": "technicien/ne de maintenance en informatique"
+          },
+          "nb": 1,
+          "candidats": null,
+          "caracteres": 3159,
+          "erreur": null
+         }
+        ],
+        "f06_declenche": [],
+        "fausses_absences": [],
+        "attribution_ajoutee": false,
+        "sens_ajoute": false,
+        "attribution_fautive": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "N4",
+   "groupe": "G4",
+   "items": "B36",
+   "source": "results/demo/2026-10-08-couverture-lot4-rebanc/jouer.py:27-28",
+   "conversation_id": "banc-verite-N4-e7a26821",
+   "tours": [
+    {
+     "n": 1,
+     "question": "Quels métiers après un BTS CIEL option informatique et réseaux ?",
+     "statut": 200,
+     "latence_s": 103.84,
+     "cout_usd": 0.128906,
+     "reponse": "D'après l'Onisep, le BTS CIEL option informatique et réseaux donne accès à 5 métiers : administrateur/trice de réseaux, technicien/ne télécoms et réseaux, informaticien/ne industriel/le, technicien/ne de maintenance en informatique et hotliner/euse (téléassistant/e en informatique). Ce sont les métiers dont ce BTS est une « formation minimale » : le niveau minimum indiqué pour exercer, pas ce que deviennent les diplômés.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Salaire du débutant, selon l'Onisep (Idéo-Fiches métiers du 15/09/2026)**\n- Administrateur/trice de réseaux : à partir de 2 750 € brut par mois\n- Informaticien/ne industriel/le : à partir de 2 300 € brut par mois, pour les techniciens\n- Technicien/ne de maintenance en informatique : à partir de 2 160 € brut par mois\n- Hotliner/euse : à partir de 1 867 € brut par mois\n- Technicien/ne télécoms et réseaux : je n'ai pas son salaire ; regarde sa fiche métier sur le site de l'Onisep.\n\n**Avec de l'expérience**\n- Administrateur/trice de réseaux : évolue vers responsable télécoms, architecte réseaux ou consultant ; les recruteurs demandent souvent 1 à 5 ans d'expérience, et l'apprentissage sert de première expérience.\n- Informaticien/ne industriel/le : recruté dans l'automobile, l'agroalimentaire, la chimie, l'aéronautique..., avec des évolutions vers ingénieur puis chef de projet.\n- Technicien/ne de maintenance : recherché par tous les types d'entreprises et d'administrations ; peut devenir gestionnaire de parc micro-informatique ou responsable de centre d'appels.\n- Hotliner/euse : peut accéder, après formation, à des postes de chef d'équipe ou de superviseur.\n\nTu veux que je cherche les poursuites d'études possibles après ce BTS ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je retrouve « BTS CIEL option informatique et réseaux »",
+       "n": 1,
+       "outil": "trouver_formation"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 10,
+       "erreur": null,
+       "texte": "10 formations proches"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les métiers du BTS CIEL option informatique et réseaux",
+       "n": 2,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 5,
+       "erreur": null,
+       "texte": "5 métiers trouvés"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier administrateur/trice de réseaux",
+       "n": 3,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier hotliner/euse (téléassistant/e en informatique)",
+       "n": 4,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier informaticien/ne industriel/le",
+       "n": 5,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 5,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier technicien/ne de maintenance en informatique",
+       "n": 6,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 6,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « administrateur/trice de réseaux »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.665"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « technicien/ne télécoms et réseaux »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.470"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « informaticien/ne industriel/le »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.57"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « hotliner/euse (téléassistant/e en informatique) »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.799"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "D'après l'Onisep, le BTS CIEL option informatique et réseaux donne accès à 5 métiers : administrateur/trice de réseaux, technicien/ne télécoms et réseaux, informaticien/ne industriel/le, technicien/ne de maintenance en informatique et hotliner/euse (téléassistant/e en informatique). Ce sont les métiers dont ce BTS est une « formation minimale » : le niveau minimum indiqué pour exercer, pas ce que deviennent les diplômés.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Salaire du débutant, selon l'Onisep (Idéo-Fiches métiers du 15/09/2026)**\n- Administrateur/trice de réseaux : à partir de 2 750 € brut par mois\n- Informaticien/ne industriel/le : à partir de 2 300 € brut par mois, pour les techniciens\n- Technicien/ne de maintenance en informatique : à partir de 2 160 € brut par mois\n- Hotliner/euse : à partir de 1 867 € brut par mois\n- Technicien/ne télécoms et réseaux : je n'ai pas son salaire ; regarde sa fiche métier sur le site de l'Onisep.\n\n**Avec de l'expérience**\n- Administrateur/trice de réseaux : évolue vers responsable télécoms, architecte réseaux ou consultant ; les recruteurs demandent souvent 1 à 5 ans d'expérience, et l'apprentissage sert de première expérience.\n- Informaticien/ne industriel/le : recruté dans l'automobile, l'agroalimentaire, la chimie, l'aéronautique..., avec des évolutions vers ingénieur puis chef de projet.\n- Technicien/ne de maintenance : recherché par tous les types d'entreprises et d'administrations ; peut devenir gestionnaire de parc micro-informatique ou responsable de centre d'appels.\n- Hotliner/euse : peut accéder, après formation, à des postes de chef d'équipe ou de superviseur.\n\nTu veux que je cherche les poursuites d'études possibles après ce BTS ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 111122.5,
+       "conversation_id": "banc-verite-N4-e7a26821",
+       "version": "v2w",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "trouver_formation",
+          "texte": "je retrouve « BTS CIEL option informatique et réseaux »",
+          "trouve": 10,
+          "erreur": null,
+          "texte_fin": "10 formations proches"
+         },
+         {
+          "n": 2,
+          "outil": "metiers",
+          "texte": "je cherche les métiers du BTS CIEL option informatique et réseaux",
+          "trouve": 5,
+          "erreur": null,
+          "texte_fin": "5 métiers trouvés"
+         },
+         {
+          "n": 3,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier administrateur/trice de réseaux",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         },
+         {
+          "n": 4,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier hotliner/euse (téléassistant/e en informatique)",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         },
+         {
+          "n": 5,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier informaticien/ne industriel/le",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         },
+         {
+          "n": 6,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier technicien/ne de maintenance en informatique",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         }
+        ],
+        "chiffres_verifies": 4,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false,
+        "fiches_lues": [],
+        "pages": [],
+        "recherches_vides": []
+       },
+       "aide": null,
+       "tour_id": "fumee-55f3c1704c8a449cbc8f57be",
+       "sensible": false,
+       "memoire": {
+        "v": 1,
+        "lue": false,
+        "blocs_ecartes": [
+         {
+          "bloc": "memoire",
+          "motif": "absente"
+         }
+        ],
+        "a_change": false,
+        "liste_ajouts": [],
+        "liste_retraits": [],
+        "propositions": []
+       },
+       "cout_usd": 0.128906,
+       "fournisseurs_cerveau": [
+        {
+         "fournisseur": "mistral",
+         "secondes": 3.7,
+         "entree": 9289,
+         "cache": 9152,
+         "sortie": 770,
+         "raisonnement": 729,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.744,
+         "silence_max_s": 0.744,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 11.18,
+         "entree": 10319,
+         "cache": 9216,
+         "sortie": 2944,
+         "raisonnement": 2847,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.678,
+         "silence_max_s": 0.678,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 93.94,
+         "entree": 10733,
+         "cache": 0,
+         "sortie": 15856,
+         "raisonnement": 15273,
+         "fin": "stop",
+         "premier_octet_s": 1.528,
+         "silence_max_s": 2.043,
+         "fenetre_min_car": 7753,
+         "fenetre_reelle_min_car": 30973
+        }
+       ],
+       "profil_champs": [
+        "formations_citees"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "verificateur": {
+        "mode": "observation",
+        "reecriture": false,
+        "motifs": [],
+        "retraits": 0,
+        "lecture_office": 0,
+        "citation_invalide_servie": 0
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "trouver_formation",
+          "arguments": {
+           "texte": "BTS CIEL option informatique et réseaux"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "mention": "BTS CIEL option informatique et réseaux"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "administrateur/trice de réseaux"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "hotliner/euse (téléassistant/e en informatique)"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "informaticien/ne industriel/le"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "technicien/ne de maintenance en informatique"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": "{\"metier\": \"technicien/ne télécoms et réseaux\"}",
+          "erreur": "plafond"
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [
+         "administrateur/trice de réseaux",
+         "technicien/ne télécoms et réseaux",
+         "informaticien/ne industriel/le",
+         "technicien/ne de maintenance en informatique",
+         "hotliner/euse (téléassistant/e en informatique)",
+         "administrateur/trice de réseaux",
+         "informaticien/ne industriel/le",
+         "technicien/ne de maintenance en informatique",
+         "hotliner/euse (téléassistant/e en informatique)",
+         "technicien/ne télécoms et réseaux",
+         "administrateur/trice de réseaux",
+         "architecte réseaux",
+         "consultant/e",
+         "informaticien/ne industriel/le",
+         "hotliner/euse (téléassistant/e en informatique)",
+         "chef/fe d'équipe (fabrication)"
+        ],
+        "metiers_rendus": [
+         "administrateur/trice de réseaux",
+         "hotliner/euse (téléassistant/e en informatique)",
+         "informaticien/ne industriel/le",
+         "technicien/ne de maintenance en informatique",
+         "technicien/ne télécoms et réseaux",
+         "administrateur/trice de réseaux",
+         "hotliner/euse (téléassistant/e en informatique)",
+         "informaticien/ne industriel/le",
+         "technicien/ne de maintenance en informatique"
+        ],
+        "appels": [
+         {
+          "arguments": {
+           "mention": "BTS CIEL option informatique et réseaux"
+          },
+          "nb": 5,
+          "candidats": null,
+          "caracteres": 1200,
+          "erreur": null
+         },
+         {
+          "arguments": {
+           "metier": "administrateur/trice de réseaux"
+          },
+          "nb": 1,
+          "candidats": null,
+          "caracteres": 7275,
+          "erreur": null
+         },
+         {
+          "arguments": {
+           "metier": "hotliner/euse (téléassistant/e en informatique)"
+          },
+          "nb": 1,
+          "candidats": null,
+          "caracteres": 2976,
+          "erreur": null
+         },
+         {
+          "arguments": {
+           "metier": "informaticien/ne industriel/le"
+          },
+          "nb": 1,
+          "candidats": null,
+          "caracteres": 7329,
+          "erreur": null
+         },
+         {
+          "arguments": {
+           "metier": "technicien/ne de maintenance en informatique"
+          },
+          "nb": 1,
+          "candidats": null,
+          "caracteres": 3159,
+          "erreur": null
+         },
+         {
+          "arguments": "{\"metier\": \"technicien/ne télécoms et réseaux\"}",
+          "nb": null,
+          "candidats": null,
+          "caracteres": 0,
+          "erreur": "plafond"
+         }
+        ],
+        "f06_declenche": [],
+        "fausses_absences": [],
+        "attribution_ajoutee": false,
+        "sens_ajoute": false,
+        "attribution_fautive": []
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "question": "Et avec l'option électronique et réseaux ?",
+     "statut": 200,
+     "latence_s": 55.43,
+     "cout_usd": 0.096024,
+     "reponse": "D'après l'Onisep, le BTS CIEL option électronique et réseaux donne accès à 4 métiers : domoticien/ne, technicien/ne d'essais, technicien/ne intégrateur/trice électronique et technicien/ne télécoms et réseaux. Comme pour l'option A, ce sont les métiers dont ce BTS est une « formation minimale » : le niveau minimum indiqué pour exercer, pas ce que deviennent les diplômés. Seul le technicien télécoms et réseaux est commun aux deux options.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Salaire du débutant, selon l'Onisep (Idéo-Fiches métiers du 15/09/2026)**\n- Domoticien/ne : à partir de 1 950 € brut par mois, pour un technicien\n- Technicien/ne d'essais : entre 1 992 et 2 330 € brut par mois, selon la taille et le secteur de l'entreprise\n- Technicien/ne intégrateur/trice électronique : entre 1 950 et 2 500 € brut par mois\n- Technicien/ne télécoms et réseaux : entre 1 867 et 2 160 € brut par mois\n\n**Avec de l'expérience**\n- Domoticien/ne : forte demande, le marché de la maison connectée est en croissance continue ; on évolue de l'installation à l'encadrement d'équipe, jusqu'aux fonctions commerciales\n- Technicien/ne d'essais : recherché surtout dans l'automobile et l'aéronautique ; peut devenir chef/cheffe de groupe, responsable de laboratoire ou chargé/chargée de projet, voire ingénieur/e d'essais par la formation continue\n- Technicien/ne intégrateur/trice électronique : très recherché, surtout par les PME ; évolue vers l'encadrement d'équipe ou la conduite de projet, et vers ingénieur le plus souvent après une formation type Cnam\n- Technicien/ne télécoms et réseaux : secteur en plein essor, avec des débouchés chez les installateurs en télécoms et réseaux, en maintenance informatique, en hotline et dans l'armée ; peut devenir responsable d'activités ou chef/cheffe de section\n\nTu veux que je compare les deux options du BTS CIEL pour t'aider à choisir ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je retrouve « BTS CIEL électronique et réseaux »",
+       "n": 1,
+       "outil": "trouver_formation"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 10,
+       "erreur": null,
+       "texte": "10 formations proches"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les métiers de cette formation",
+       "n": 2,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 métiers trouvés"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier domoticien",
+       "n": 3,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier technicien d'essais",
+       "n": 4,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier technicien intégrateur électronique",
+       "n": 5,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 5,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier technicien télécoms et réseaux",
+       "n": 6,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 6,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « domoticien/ne »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.795"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « technicien/ne d'essais »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.574"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « technicien/ne intégrateur/trice électronique »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.198"
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « technicien/ne télécoms et réseaux »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.470"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "D'après l'Onisep, le BTS CIEL option électronique et réseaux donne accès à 4 métiers : domoticien/ne, technicien/ne d'essais, technicien/ne intégrateur/trice électronique et technicien/ne télécoms et réseaux. Comme pour l'option A, ce sont les métiers dont ce BTS est une « formation minimale » : le niveau minimum indiqué pour exercer, pas ce que deviennent les diplômés. Seul le technicien télécoms et réseaux est commun aux deux options.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Salaire du débutant, selon l'Onisep (Idéo-Fiches métiers du 15/09/2026)**\n- Domoticien/ne : à partir de 1 950 € brut par mois, pour un technicien\n- Technicien/ne d'essais : entre 1 992 et 2 330 € brut par mois, selon la taille et le secteur de l'entreprise\n- Technicien/ne intégrateur/trice électronique : entre 1 950 et 2 500 € brut par mois\n- Technicien/ne télécoms et réseaux : entre 1 867 et 2 160 € brut par mois\n\n**Avec de l'expérience**\n- Domoticien/ne : forte demande, le marché de la maison connectée est en croissance continue ; on évolue de l'installation à l'encadrement d'équipe, jusqu'aux fonctions commerciales\n- Technicien/ne d'essais : recherché surtout dans l'automobile et l'aéronautique ; peut devenir chef/cheffe de groupe, responsable de laboratoire ou chargé/chargée de projet, voire ingénieur/e d'essais par la formation continue\n- Technicien/ne intégrateur/trice électronique : très recherché, surtout par les PME ; évolue vers l'encadrement d'équipe ou la conduite de projet, et vers ingénieur le plus souvent après une formation type Cnam\n- Technicien/ne télécoms et réseaux : secteur en plein essor, avec des débouchés chez les installateurs en télécoms et réseaux, en maintenance informatique, en hotline et dans l'armée ; peut devenir responsable d'activités ou chef/cheffe de section\n\nTu veux que je compare les deux options du BTS CIEL pour t'aider à choisir ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 59143.9,
+       "conversation_id": "banc-verite-N4-e7a26821",
+       "version": "v2w",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "trouver_formation",
+          "texte": "je retrouve « BTS CIEL électronique et réseaux »",
+          "trouve": 10,
+          "erreur": null,
+          "texte_fin": "10 formations proches"
+         },
+         {
+          "n": 2,
+          "outil": "metiers",
+          "texte": "je cherche les métiers de cette formation",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 métiers trouvés"
+         },
+         {
+          "n": 3,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier domoticien",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         },
+         {
+          "n": 4,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier technicien d'essais",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         },
+         {
+          "n": 5,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier technicien intégrateur électronique",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         },
+         {
+          "n": 6,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier technicien télécoms et réseaux",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         }
+        ],
+        "chiffres_verifies": 4,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false,
+        "fiches_lues": [],
+        "pages": [],
+        "recherches_vides": []
+       },
+       "aide": null,
+       "tour_id": "fumee-232dbc5ef637459497f9f660",
+       "sensible": false,
+       "memoire": {
+        "v": 1,
+        "lue": false,
+        "blocs_ecartes": [
+         {
+          "bloc": "memoire",
+          "motif": "absente"
+         }
+        ],
+        "a_change": false,
+        "liste_ajouts": [],
+        "liste_retraits": [],
+        "propositions": []
+       },
+       "cout_usd": 0.096024,
+       "fournisseurs_cerveau": [
+        {
+         "fournisseur": "mistral",
+         "secondes": 6.12,
+         "entree": 9821,
+         "cache": 9216,
+         "sortie": 283,
+         "raisonnement": 251,
+         "fin": "tool_calls",
+         "premier_octet_s": 3.06,
+         "silence_max_s": 3.06,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 0.99,
+         "entree": 10466,
+         "cache": 9728,
+         "sortie": 76,
+         "raisonnement": 60,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.682,
+         "silence_max_s": 0.682,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 1.09,
+         "entree": 10817,
+         "cache": 10368,
+         "sortie": 126,
+         "raisonnement": 57,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.533,
+         "silence_max_s": 0.533,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 47.8,
+         "entree": 10730,
+         "cache": 3584,
+         "sortie": 7937,
+         "raisonnement": 7309,
+         "fin": "stop",
+         "premier_octet_s": 0.646,
+         "silence_max_s": 1.503,
+         "fenetre_min_car": 10140,
+         "fenetre_reelle_min_car": null
+        }
+       ],
+       "profil_champs": [
+        "formations_citees"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "verificateur": {
+        "mode": "observation",
+        "reecriture": false,
+        "motifs": [],
+        "retraits": 0,
+        "lecture_office": 0,
+        "citation_invalide_servie": 0
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "trouver_formation",
+          "arguments": {
+           "texte": "BTS CIEL électronique et réseaux",
+           "types": [
+            "bts"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "id": "psup:10056"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "domoticien"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "technicien d'essais"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "technicien intégrateur électronique"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "technicien télécoms et réseaux"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [
+         "domoticien/ne",
+         "technicien/ne d'essais",
+         "technicien/ne intégrateur/trice électronique",
+         "technicien/ne télécoms et réseaux",
+         "technicien/ne télécoms et réseaux",
+         "domoticien/ne",
+         "technicien/ne d'essais",
+         "technicien/ne intégrateur/trice électronique",
+         "technicien/ne télécoms et réseaux",
+         "domoticien/ne",
+         "technicien/ne d'essais",
+         "technicien/ne intégrateur/trice électronique",
+         "technicien/ne télécoms et réseaux",
+         "installateur/trice en télécoms"
+        ],
+        "metiers_rendus": [
+         "domoticien/ne",
+         "technicien/ne d'essais",
+         "technicien/ne intégrateur/trice électronique",
+         "technicien/ne télécoms et réseaux",
+         "domoticien/ne",
+         "technicien/ne d'essais",
+         "technicien/ne intégrateur/trice électronique",
+         "technicien/ne télécoms et réseaux"
+        ],
+        "appels": [
+         {
+          "arguments": {
+           "id": "psup:10056"
+          },
+          "nb": 4,
+          "candidats": null,
+          "caracteres": 1038,
+          "erreur": null
+         },
+         {
+          "arguments": {
+           "metier": "domoticien"
+          },
+          "nb": 1,
+          "candidats": null,
+          "caracteres": 5112,
+          "erreur": null
+         },
+         {
+          "arguments": {
+           "metier": "technicien d'essais"
+          },
+          "nb": 1,
+          "candidats": null,
+          "caracteres": 5413,
+          "erreur": null
+         },
+         {
+          "arguments": {
+           "metier": "technicien intégrateur électronique"
+          },
+          "nb": 1,
+          "candidats": null,
+          "caracteres": 4193,
+          "erreur": null
+         },
+         {
+          "arguments": {
+           "metier": "technicien télécoms et réseaux"
+          },
+          "nb": 1,
+          "candidats": null,
+          "caracteres": 4765,
+          "erreur": null
+         }
+        ],
+        "f06_declenche": [],
+        "fausses_absences": [],
+        "attribution_ajoutee": false,
+        "sens_ajoute": false,
+        "attribution_fautive": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2.1",
+   "groupe": "G5",
+   "items": "B415",
+   "source": "docs/memoire/bancs/scenario_ines.json:29 (profil de mémoire du scénario devenu première phrase, écart écrit dans CRITERES.md)",
+   "conversation_id": "banc-verite-C2-1-1344d0b2",
+   "tours": [
+    {
+     "n": 1,
+     "question": "Je suis en terminale générale, spécialités maths et NSI, je veux devenir développeur informatique. en fait on a déménagé, je vis à Grenoble maintenant. y a quoi en BUT info là-bas ?",
+     "statut": 200,
+     "latence_s": 21.27,
+     "cout_usd": 0.061742,
+     "reponse": "À Grenoble même, il y a un seul BUT informatique : celui de l'IUT 2 de Grenoble, formation publique et sélective. Et c'est bien une voie vers ton projet : le BUT informatique parcours réalisation d'applications figure parmi les formations minimales citées par l'Onisep pour devenir développeur.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Les chiffres du BUT info de Grenoble (session 2025)**\n- 125 places ; 2 290 candidats ont postulé, et 948 étaient en position de recevoir une proposition, soit un taux d'accès de 41 % — environ 4 candidats sur 10, pas une chance d'être pris.\n- Parmi les admis : 59 % de bacs généraux, 40 % de bacs technologiques ; 78 % venaient de la même académie.\n- Mentions au bac des admis néo-bacheliers : 42 % assez bien, 38 % bien, 8 % très bien.\n- Coût : 178 € de droits d'inscription annuels plus 105 € de CVEC (2026-2027).\n- Douze mois après le diplôme (promotion 2024, InserSup, Université Grenoble Alpes) : 70 % des diplômés suivis continuent leurs études, 18 % sont en emploi salarié en France.\n\n**Si tu t'éloignes un peu (moins de 120 km)**\n- IUT de Valence, 70 km : 60 places, taux d'accès 50 %\n- IUT d'Annecy, 89 km : 106 places, taux d'accès 40 %\n- IUT Lyon 1 à Villeurbanne, 93 km : 125 places, taux d'accès 16 %\n\nTu veux que je compare ces quatre IUT côte à côte ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les formations BUT Informatique",
+       "n": 2,
+       "outil": "chercher_formations"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 formation trouvée"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier développeur informatique",
+       "n": 3,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "etape",
+       "texte": "je lis la fiche BUT - Informatique, I.U.T. 2 de Grenoble",
+       "n": 4,
+       "outil": "lire_fiche"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 fiche lue"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les formations BUT Informatique",
+       "n": 5,
+       "outil": "chercher_formations"
+      },
+      {
+       "type": "etape_fin",
+       "n": 5,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 formations trouvées"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:4996",
+         "nom": "BUT - Informatique",
+         "etablissement": "I.U.T. 2 de Grenoble",
+         "ville": "Grenoble",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025",
+          "insersup",
+          "tableau_droits_2026_2027",
+          "service_public_f36520",
+          "parcoursup_2023"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8275",
+         "nom": "BUT - Informatique",
+         "etablissement": "IUT Lyon1 Site de Villeurbanne Doua",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:8901",
+         "nom": "BUT - Informatique",
+         "etablissement": "I.U.T. Annecy",
+         "ville": "Annecy",
+         "sources_ids": [
+          "parcoursup_2025",
+          "tableau_droits_2026_2027",
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "tableau_droits_2026_2027",
+         "id": "ens:df837ff4",
+         "nom": "ens:df837ff4",
+         "sources_ids": [
+          "tableau_droits_2026_2027",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "tableau_droits_2026_2027",
+         "id": "psup:3646",
+         "nom": "BUT - Informatique",
+         "etablissement": "I.U.T de Valence",
+         "ville": "Valence",
+         "sources_ids": [
+          "tableau_droits_2026_2027",
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "procedure",
+         "id": "onisep_ideo_fiches_metiers",
+         "nom": "Onisep",
+         "titre": "fiche métier « développeur/euse informatique »",
+         "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.12"
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "parcoursup",
+         "forme": "liste",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "psup:4996",
+           "espace": "psup",
+           "nom": "BUT - Informatique",
+           "specialite": "spécialité Informatique",
+           "etablissement": "I.U.T. 2 de Grenoble",
+           "commune": "Grenoble",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4996&typeBac=0&originePc=0",
+           "type": "but",
+           "type_libelle": "BUT (bachelor universitaire de technologie)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "selectivite": "selective",
+           "cout": [
+            {
+             "champ": "cout.droits_inscription_eur",
+             "libelle": "Droits d'inscription annuels",
+             "session": null,
+             "valeur": 178,
+             "unite": "EUR",
+             "source": {
+              "id": "tableau_droits_2026_2027",
+              "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+              "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+             }
+            },
+            {
+             "champ": "cout.cvec_eur",
+             "libelle": "CVEC",
+             "session": null,
+             "valeur": 105,
+             "unite": "EUR",
+             "source": {
+              "id": "service_public_f36520",
+              "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+             }
+            }
+           ],
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 41,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 125,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4996&typeBac=0&originePc=0"
+             }
+            },
+            {
+             "champ": "candidats_ont_postule",
+             "libelle": "Candidats ayant postulé",
+             "session": "2025",
+             "valeur": 2290,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4996&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:3646",
+           "espace": "psup",
+           "nom": "BUT - Informatique",
+           "specialite": "spécialité Informatique",
+           "etablissement": "I.U.T de Valence",
+           "commune": "Valence",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3646&typeBac=0&originePc=0",
+           "type": "but",
+           "type_libelle": "BUT (bachelor universitaire de technologie)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "selectivite": "selective",
+           "cout": [
+            {
+             "champ": "cout.droits_inscription_eur",
+             "libelle": "Droits d'inscription annuels",
+             "session": null,
+             "valeur": 178,
+             "unite": "EUR",
+             "source": {
+              "id": "tableau_droits_2026_2027",
+              "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+              "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+             }
+            },
+            {
+             "champ": "cout.cvec_eur",
+             "libelle": "CVEC",
+             "session": null,
+             "valeur": 105,
+             "unite": "EUR",
+             "source": {
+              "id": "service_public_f36520",
+              "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+             }
+            }
+           ],
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 50,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 60,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3646&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8901",
+           "espace": "psup",
+           "nom": "BUT - Informatique",
+           "specialite": "spécialité Informatique",
+           "etablissement": "I.U.T. Annecy",
+           "commune": "Annecy",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8901&typeBac=0&originePc=0",
+           "type": "but",
+           "type_libelle": "BUT (bachelor universitaire de technologie)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "selectivite": "selective",
+           "cout": [
+            {
+             "champ": "cout.droits_inscription_eur",
+             "libelle": "Droits d'inscription annuels",
+             "session": null,
+             "valeur": 178,
+             "unite": "EUR",
+             "source": {
+              "id": "tableau_droits_2026_2027",
+              "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+              "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+             }
+            },
+            {
+             "champ": "cout.cvec_eur",
+             "libelle": "CVEC",
+             "session": null,
+             "valeur": 105,
+             "unite": "EUR",
+             "source": {
+              "id": "service_public_f36520",
+              "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+             }
+            }
+           ],
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 40,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 106,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8901&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8275",
+           "espace": "psup",
+           "nom": "BUT - Informatique",
+           "specialite": "spécialité Informatique",
+           "etablissement": "IUT Lyon1 Site de Villeurbanne Doua",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8275&typeBac=0&originePc=0",
+           "type": "but",
+           "type_libelle": "BUT (bachelor universitaire de technologie)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "selectivite": "selective",
+           "cout": [
+            {
+             "champ": "cout.droits_inscription_eur",
+             "libelle": "Droits d'inscription annuels",
+             "session": null,
+             "valeur": 178,
+             "unite": "EUR",
+             "source": {
+              "id": "tableau_droits_2026_2027",
+              "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+              "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+             }
+            },
+            {
+             "champ": "cout.cvec_eur",
+             "libelle": "CVEC",
+             "session": null,
+             "valeur": 105,
+             "unite": "EUR",
+             "source": {
+              "id": "service_public_f36520",
+              "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+             }
+            }
+           ],
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 16,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 125,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8275&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "À Grenoble même, il y a un seul BUT informatique : celui de l'IUT 2 de Grenoble, formation publique et sélective. Et c'est bien une voie vers ton projet : le BUT informatique parcours réalisation d'applications figure parmi les formations minimales citées par l'Onisep pour devenir développeur.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Les chiffres du BUT info de Grenoble (session 2025)**\n- 125 places ; 2 290 candidats ont postulé, et 948 étaient en position de recevoir une proposition, soit un taux d'accès de 41 % — environ 4 candidats sur 10, pas une chance d'être pris.\n- Parmi les admis : 59 % de bacs généraux, 40 % de bacs technologiques ; 78 % venaient de la même académie.\n- Mentions au bac des admis néo-bacheliers : 42 % assez bien, 38 % bien, 8 % très bien.\n- Coût : 178 € de droits d'inscription annuels plus 105 € de CVEC (2026-2027).\n- Douze mois après le diplôme (promotion 2024, InserSup, Université Grenoble Alpes) : 70 % des diplômés suivis continuent leurs études, 18 % sont en emploi salarié en France.\n\n**Si tu t'éloignes un peu (moins de 120 km)**\n- IUT de Valence, 70 km : 60 places, taux d'accès 50 %\n- IUT d'Annecy, 89 km : 106 places, taux d'accès 40 %\n- IUT Lyon 1 à Villeurbanne, 93 km : 125 places, taux d'accès 16 %\n\nTu veux que je compare ces quatre IUT côte à côte ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 23270.9,
+       "conversation_id": "banc-verite-C2-1-1344d0b2",
+       "version": "v2w",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         },
+         {
+          "n": 2,
+          "outil": "chercher_formations",
+          "texte": "je cherche les formations BUT Informatique",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 formation trouvée"
+         },
+         {
+          "n": 3,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier développeur informatique",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         },
+         {
+          "n": 4,
+          "outil": "lire_fiche",
+          "texte": "je lis la fiche BUT - Informatique, I.U.T. 2 de Grenoble",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 fiche lue"
+         },
+         {
+          "n": 5,
+          "outil": "chercher_formations",
+          "texte": "je cherche les formations BUT Informatique",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 formations trouvées"
+         }
+        ],
+        "chiffres_verifies": 20,
+        "fiches": 5,
+        "pages_procedure": 0,
+        "ouvrir": false,
+        "fiches_lues": [
+         {
+          "id": "psup:4996",
+          "etablissement": "I.U.T. 2 de Grenoble",
+          "formation": "BUT - Informatique",
+          "commune": "Grenoble",
+          "session": "Parcoursup 2025"
+         },
+         {
+          "id": "psup:3646",
+          "etablissement": "I.U.T de Valence",
+          "formation": "BUT - Informatique",
+          "commune": "Valence",
+          "session": "Parcoursup 2025"
+         },
+         {
+          "id": "psup:8901",
+          "etablissement": "I.U.T. Annecy",
+          "formation": "BUT - Informatique",
+          "commune": "Annecy",
+          "session": "Parcoursup 2025"
+         },
+         {
+          "id": "psup:8275",
+          "etablissement": "IUT Lyon1 Site de Villeurbanne Doua",
+          "formation": "BUT - Informatique",
+          "commune": "Villeurbanne",
+          "session": "Parcoursup 2025"
+         }
+        ],
+        "pages": [],
+        "recherches_vides": []
+       },
+       "aide": null,
+       "tour_id": "fumee-bd9eff4ae0dc4a9790fe1572",
+       "sensible": false,
+       "memoire": {
+        "v": 1,
+        "lue": false,
+        "blocs_ecartes": [
+         {
+          "bloc": "memoire",
+          "motif": "absente"
+         }
+        ],
+        "a_change": true,
+        "liste_ajouts": [],
+        "liste_retraits": [],
+        "propositions": []
+       },
+       "cout_usd": 0.061742,
+       "fournisseurs_cerveau": [
+        {
+         "fournisseur": "mistral",
+         "secondes": 4.49,
+         "entree": 9323,
+         "cache": 9152,
+         "sortie": 852,
+         "raisonnement": 714,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.429,
+         "silence_max_s": 0.429,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 10.41,
+         "entree": 11398,
+         "cache": 9216,
+         "sortie": 471,
+         "raisonnement": 398,
+         "fin": "tool_calls",
+         "premier_octet_s": 2.334,
+         "silence_max_s": 2.334,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 6.95,
+         "entree": 15031,
+         "cache": 11328,
+         "sortie": 1260,
+         "raisonnement": 826,
+         "fin": "stop",
+         "premier_octet_s": 0.588,
+         "silence_max_s": 0.607,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        }
+       ],
+       "profil_champs": [
+        "code_insee",
+        "commune",
+        "formations_citees",
+        "niveau_actuel",
+        "projet",
+        "specialites",
+        "statut",
+        "voie_bac"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "verificateur": {
+        "mode": "observation",
+        "reecriture": false,
+        "motifs": [],
+        "retraits": 0,
+        "lecture_office": 0,
+        "citation_invalide_servie": 0
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "commune": "Grenoble",
+           "niveau_actuel": "terminale",
+           "projet": "développeur informatique",
+           "specialites": [
+            "mathematiques",
+            "nsi"
+           ],
+           "statut": "lyceen",
+           "voie_bac": "generale"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_formations",
+          "arguments": {
+           "filieres": [
+            "Informatique"
+           ],
+           "pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 50}",
+           "types": [
+            "but"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "développeur informatique"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "lire_fiche",
+          "arguments": {
+           "detail": true,
+           "id": "psup:4996"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_formations",
+          "arguments": {
+           "filieres": [
+            "Informatique"
+           ],
+           "pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 120}",
+           "types": [
+            "but"
+           ]
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [],
+        "metiers_rendus": [
+         "développeur/euse informatique"
+        ],
+        "appels": [
+         {
+          "arguments": {
+           "metier": "développeur informatique"
+          },
+          "nb": 1,
+          "candidats": null,
+          "caracteres": 5862,
+          "erreur": null
+         }
+        ],
+        "f06_declenche": [],
+        "fausses_absences": [],
+        "attribution_ajoutee": false,
+        "sens_ajoute": false,
+        "attribution_fautive": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V-INF-05",
+   "groupe": "G8",
+   "items": "B96",
+   "source": "/home/matteo_linux/projets/clairiere/ref/verticale-2026-09/battery_verticale.json:746",
+   "conversation_id": "banc-verite-V-INF-05-0e365254",
+   "tours": [
+    {
+     "n": 1,
+     "question": "je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche",
+     "statut": 200,
+     "latence_s": 38.14,
+     "cout_usd": 0.111557,
+     "reponse": "Non, ce n'est pas louche au sens d'arnaque : c'est le modèle économique des écoles privées. Elles vivent des frais de scolarité, donc elles ont intérêt à remplir leurs places — la sélection se fait d'abord sur ton portefeuille et ta motivation, pas sur tes notes. Avec 14 en maths-physique, les trois voies te sont ouvertes ; la vraie question est le coût et ce que tu veux faire après.\n\n**Ce que disent les chiffres (session 2025)**\n\nTaux d'accès = part des candidats en position de recevoir une proposition en phase principale :\n- EPITA Paris, au Kremlin-Bicêtre : privé, 240 places, 2 894 candidats, taux d'accès 83 % — 5 candidats sur 6.\n- EFREI Paris, à Villejuif : privé, 180 places, 3 688 candidats, taux d'accès 85 % — 5 sur 6 aussi.\n- Licence info de l'UPEC, à Créteil : public, 58 places, 4 091 candidats, taux d'accès 12 % — 1 sur 8 seulement.\n- Portail maths-info de Gustave Eiffel, à Champs-sur-Marne : public, 192 places, taux d'accès 42 % — 2 sur 5.\n\nAutrement dit : les écoles « prennent presque tout le monde », la licence info de Créteil est la plus sélective des quatre. Ton profil colle aux deux : à l'EPITA comme à l'EFREI, environ 1 admis sur 2 a eu le bac avec mention bien ou plus, et 1 sur 10 sans mention.\n\n**Ce que ça donne après (diplômés 2024, 12 mois après)**\n- EPITA : 2 diplômés sur 3 ont un emploi salarié en France, 1 sur 20 poursuit ses études, 3 sur 10 sont dans une autre situation que la source ne détaille pas.\n- EFREI : 3 diplômés sur 5 en emploi salarié, 1 sur 10 poursuit ses études, 3 sur 10 dans une situation non détaillée.\n- Licence info : pas de taux pour la formation de Créteil elle-même (trop peu de diplômés suivis). Au niveau national, 9 diplômés sur 10 de la mention continuent leurs études — c'est le chemin normal : la licence mène au master, souvent en 2 ans de plus.\n\n**Le coût**\n- Licences publiques : 178 € de droits annuels + 105 € de CVEC (2026-2027).\n- EPITA et EFREI : je n'ai pas leurs frais de scolarité dans mes sources — regarde-les sur leurs sites avant de te décider, c'est l'élément qui change tout.\n\nEn résumé : les écoles te vendent un cadre, un réseau et un diplôme d'ingénieur en 5 ans, faciles d'accès mais payants ; la fac est quasi gratuite mais l'entrée en licence info à Créteil est loin d'être automatique, et Gustave Eiffel est une porte publique bien plus ouverte. Un panier classique : des vœux fac + un ou deux vœux écoles.\n\nTu veux que je cherche les BUT informatique autour de Créteil, la voie intermédiaire entre la fac et l'école privée ?",
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "etape",
+       "texte": "je retrouve « EPITA »",
+       "n": 2,
+       "outil": "trouver_formation"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 14,
+       "erreur": null,
+       "texte": "14 formations proches"
+      },
+      {
+       "type": "etape",
+       "texte": "je retrouve « EFREI »",
+       "n": 3,
+       "outil": "trouver_formation"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 12,
+       "erreur": null,
+       "texte": "12 formations proches"
+      },
+      {
+       "type": "etape",
+       "texte": "je lis 2 fiches",
+       "n": 4,
+       "outil": "lire_fiche"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 2,
+       "erreur": null,
+       "texte": "2 fiches lues"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les formations licences Informatique",
+       "n": 5,
+       "outil": "chercher_formations"
+      },
+      {
+       "type": "etape_fin",
+       "n": 5,
+       "trouve": 6,
+       "erreur": null,
+       "texte": "6 formations trouvées"
+      },
+      {
+       "type": "etape",
+       "texte": "je lis 2 fiches",
+       "n": 6,
+       "outil": "lire_fiche"
+      },
+      {
+       "type": "etape_fin",
+       "n": 6,
+       "trouve": 2,
+       "erreur": null,
+       "texte": "2 fiches lues"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:130",
+         "nom": "Formation d'ingénieur Bac + 5 - Bac Série générale",
+         "etablissement": "EPITA Paris",
+         "ville": "Le Kremlin-Bicêtre",
+         "sources_ids": [
+          "parcoursup_2025",
+          "parcoursup_2024",
+          "parcoursup_2023",
+          "insersup"
+         ]
+        },
+        {
+         "source": "parcoursup_2023",
+         "id": "psup:167",
+         "nom": "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences",
+         "etablissement": "EFREI Paris",
+         "ville": "Villejuif",
+         "sources_ids": [
+          "parcoursup_2023",
+          "parcoursup_2024",
+          "parcoursup_2025",
+          "insersup"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:23855",
+         "nom": "Licence - Informatique",
+         "etablissement": "Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12)",
+         "ville": "Créteil",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2023",
+          "parcoursup_2024",
+          "parcoursup_2025",
+          "tableau_droits_2026_2027",
+          "service_public_f36520",
+          "insersup"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "ens:4ea1fba1",
+         "nom": "ens:4ea1fba1",
+         "sources_ids": [
+          "parcoursup_2025",
+          "tableau_droits_2026_2027"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:14836",
+         "nom": "Licence - Portail Informatique - Portail Informatique / Mathématiques",
+         "etablissement": "Université Gustave Eiffel",
+         "ville": "Champs-sur-Marne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025",
+          "tableau_droits_2026_2027",
+          "service_public_f36520",
+          "insersup"
+         ]
+        },
+        {
+         "source": "tableau_droits_2026_2027",
+         "id": "psup:47254",
+         "nom": "Licence - Informatique - Parcours Informatique fondamentale - Campus Grands Moulins",
+         "etablissement": "Université Paris Cité",
+         "ville": "Paris",
+         "sources_ids": [
+          "tableau_droits_2026_2027"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "parcoursup",
+         "forme": "liste",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "psup:130",
+           "espace": "psup",
+           "nom": "Formation d'ingénieur Bac + 5 - Bac Série générale",
+           "specialite": null,
+           "etablissement": "EPITA Paris",
+           "commune": "Le Kremlin-Bicêtre",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=130&typeBac=0&originePc=0",
+           "type": "ecole_ingenieur",
+           "type_libelle": "Formation d'ingénieur en école d'ingénieurs, recrutement post-bac (bac + 5)",
+           "domaine": "ingenieur",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "ingenieur",
+              "libelle": "Sciences de l'ingénieur"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "selectivite": "selective",
+           "prepa_integree": true,
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 83,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 240,
+             "unite": "places",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "candidats_ont_postule",
+             "libelle": "Candidats ayant postulé",
+             "session": "2025",
+             "valeur": 2894,
+             "unite": "effectif",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:167",
+           "espace": "psup",
+           "nom": "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences",
+           "specialite": null,
+           "etablissement": "EFREI Paris",
+           "commune": "Villejuif",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=167&typeBac=0&originePc=0",
+           "type": "ecole_ingenieur",
+           "type_libelle": "Formation d'ingénieur en école d'ingénieurs, recrutement post-bac (bac + 5)",
+           "domaine": "ingenieur",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "ingenieur",
+              "libelle": "Sciences de l'ingénieur"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "selectivite": "selective",
+           "prepa_integree": true,
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 85,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 180,
+             "unite": "places",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "candidats_ont_postule",
+             "libelle": "Candidats ayant postulé",
+             "session": "2025",
+             "valeur": 3688,
+             "unite": "effectif",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:23855",
+           "espace": "psup",
+           "nom": "Licence - Informatique",
+           "specialite": "mention Informatique",
+           "etablissement": "Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12)",
+           "commune": "Créteil",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23855&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "selectivite": "non_selective",
+           "cout": [
+            {
+             "champ": "cout.droits_inscription_eur",
+             "libelle": "Droits d'inscription annuels",
+             "session": null,
+             "valeur": 178,
+             "unite": "EUR",
+             "source": {
+              "id": "tableau_droits_2026_2027",
+              "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+              "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+             }
+            },
+            {
+             "champ": "cout.cvec_eur",
+             "libelle": "CVEC",
+             "session": null,
+             "valeur": 105,
+             "unite": "EUR",
+             "source": {
+              "id": "service_public_f36520",
+              "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+             }
+            }
+           ],
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 12,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 58,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23855&typeBac=0&originePc=0"
+             }
+            },
+            {
+             "champ": "candidats_ont_postule",
+             "libelle": "Candidats ayant postulé",
+             "session": "2025",
+             "valeur": 4091,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23855&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:14836",
+           "espace": "psup",
+           "nom": "Licence - Portail Informatique - Portail Informatique / Mathématiques",
+           "specialite": "mention Informatique",
+           "etablissement": "Université Gustave Eiffel",
+           "commune": "Champs-sur-Marne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=14836&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "double_diplome": false
+           },
+           "selectivite": "non_selective",
+           "cout": [
+            {
+             "champ": "cout.droits_inscription_eur",
+             "libelle": "Droits d'inscription annuels",
+             "session": null,
+             "valeur": 178,
+             "unite": "EUR",
+             "source": {
+              "id": "tableau_droits_2026_2027",
+              "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+              "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+             }
+            },
+            {
+             "champ": "cout.cvec_eur",
+             "libelle": "CVEC",
+             "session": null,
+             "valeur": 105,
+             "unite": "EUR",
+             "source": {
+              "id": "service_public_f36520",
+              "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+             }
+            }
+           ],
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 42,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 192,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=14836&typeBac=0&originePc=0"
+             }
+            },
+            {
+             "champ": "candidats_ont_postule",
+             "libelle": "Candidats ayant postulé",
+             "session": "2025",
+             "valeur": 2154,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=14836&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "Non, ce n'est pas louche au sens d'arnaque : c'est le modèle économique des écoles privées. Elles vivent des frais de scolarité, donc elles ont intérêt à remplir leurs places — la sélection se fait d'abord sur ton portefeuille et ta motivation, pas sur tes notes. Avec 14 en maths-physique, les trois voies te sont ouvertes ; la vraie question est le coût et ce que tu veux faire après.\n\n**Ce que disent les chiffres (session 2025)**\n\nTaux d'accès = part des candidats en position de recevoir une proposition en phase principale :\n- EPITA Paris, au Kremlin-Bicêtre : privé, 240 places, 2 894 candidats, taux d'accès 83 % — 5 candidats sur 6.\n- EFREI Paris, à Villejuif : privé, 180 places, 3 688 candidats, taux d'accès 85 % — 5 sur 6 aussi.\n- Licence info de l'UPEC, à Créteil : public, 58 places, 4 091 candidats, taux d'accès 12 % — 1 sur 8 seulement.\n- Portail maths-info de Gustave Eiffel, à Champs-sur-Marne : public, 192 places, taux d'accès 42 % — 2 sur 5.\n\nAutrement dit : les écoles « prennent presque tout le monde », la licence info de Créteil est la plus sélective des quatre. Ton profil colle aux deux : à l'EPITA comme à l'EFREI, environ 1 admis sur 2 a eu le bac avec mention bien ou plus, et 1 sur 10 sans mention.\n\n**Ce que ça donne après (diplômés 2024, 12 mois après)**\n- EPITA : 2 diplômés sur 3 ont un emploi salarié en France, 1 sur 20 poursuit ses études, 3 sur 10 sont dans une autre situation que la source ne détaille pas.\n- EFREI : 3 diplômés sur 5 en emploi salarié, 1 sur 10 poursuit ses études, 3 sur 10 dans une situation non détaillée.\n- Licence info : pas de taux pour la formation de Créteil elle-même (trop peu de diplômés suivis). Au niveau national, 9 diplômés sur 10 de la mention continuent leurs études — c'est le chemin normal : la licence mène au master, souvent en 2 ans de plus.\n\n**Le coût**\n- Licences publiques : 178 € de droits annuels + 105 € de CVEC (2026-2027).\n- EPITA et EFREI : je n'ai pas leurs frais de scolarité dans mes sources — regarde-les sur leurs sites avant de te décider, c'est l'élément qui change tout.\n\nEn résumé : les écoles te vendent un cadre, un réseau et un diplôme d'ingénieur en 5 ans, faciles d'accès mais payants ; la fac est quasi gratuite mais l'entrée en licence info à Créteil est loin d'être automatique, et Gustave Eiffel est une porte publique bien plus ouverte. Un panier classique : des vœux fac + un ou deux vœux écoles.\n\nTu veux que je cherche les BUT informatique autour de Créteil, la voie intermédiaire entre la fac et l'école privée ?"
+      },
+      {
+       "type": "done",
+       "latency_ms": 40479.9,
+       "conversation_id": "banc-verite-V-INF-05-0e365254",
+       "version": "v2w",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         },
+         {
+          "n": 2,
+          "outil": "trouver_formation",
+          "texte": "je retrouve « EPITA »",
+          "trouve": 14,
+          "erreur": null,
+          "texte_fin": "14 formations proches"
+         },
+         {
+          "n": 3,
+          "outil": "trouver_formation",
+          "texte": "je retrouve « EFREI »",
+          "trouve": 12,
+          "erreur": null,
+          "texte_fin": "12 formations proches"
+         },
+         {
+          "n": 4,
+          "outil": "lire_fiche",
+          "texte": "je lis 2 fiches",
+          "trouve": 2,
+          "erreur": null,
+          "texte_fin": "2 fiches lues"
+         },
+         {
+          "n": 5,
+          "outil": "chercher_formations",
+          "texte": "je cherche les formations licences Informatique",
+          "trouve": 6,
+          "erreur": null,
+          "texte_fin": "6 formations trouvées"
+         },
+         {
+          "n": 6,
+          "outil": "lire_fiche",
+          "texte": "je lis 2 fiches",
+          "trouve": 2,
+          "erreur": null,
+          "texte_fin": "2 fiches lues"
+         }
+        ],
+        "chiffres_verifies": 22,
+        "fiches": 6,
+        "pages_procedure": 0,
+        "ouvrir": false,
+        "fiches_lues": [
+         {
+          "id": "psup:130",
+          "etablissement": "EPITA Paris",
+          "formation": "Formation d'ingénieur Bac + 5 - Bac Série générale",
+          "commune": "Le Kremlin-Bicêtre",
+          "session": "Parcoursup 2025"
+         },
+         {
+          "id": "psup:167",
+          "etablissement": "EFREI Paris",
+          "formation": "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences",
+          "commune": "Villejuif",
+          "session": "Parcoursup 2025"
+         },
+         {
+          "id": "psup:23855",
+          "etablissement": "Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12)",
+          "formation": "Licence - Informatique",
+          "commune": "Créteil",
+          "session": "Parcoursup 2025"
+         },
+         {
+          "id": "psup:14836",
+          "etablissement": "Université Gustave Eiffel",
+          "formation": "Licence - Portail Informatique - Portail Informatique / Mathématiques",
+          "commune": "Champs-sur-Marne",
+          "session": "Parcoursup 2025"
+         },
+         {
+          "id": "psup:47254",
+          "etablissement": "Université Paris Cité",
+          "formation": "Licence - Informatique - Parcours Informatique fondamentale - Campus Grands Moulins",
+          "commune": "Paris",
+          "session": "Parcoursup 2025"
+         }
+        ],
+        "pages": [],
+        "recherches_vides": []
+       },
+       "aide": null,
+       "tour_id": "fumee-4f16f6d09dff4370b1f50185",
+       "sensible": false,
+       "memoire": {
+        "v": 1,
+        "lue": false,
+        "blocs_ecartes": [
+         {
+          "bloc": "memoire",
+          "motif": "absente"
+         }
+        ],
+        "a_change": true,
+        "liste_ajouts": [],
+        "liste_retraits": [],
+        "propositions": []
+       },
+       "cout_usd": 0.111557,
+       "fournisseurs_cerveau": [
+        {
+         "fournisseur": "mistral",
+         "secondes": 5.23,
+         "entree": 9319,
+         "cache": 9152,
+         "sortie": 749,
+         "raisonnement": 623,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.425,
+         "silence_max_s": 0.425,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 3.25,
+         "entree": 11017,
+         "cache": 9216,
+         "sortie": 409,
+         "raisonnement": 323,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.768,
+         "silence_max_s": 0.768,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 11.43,
+         "entree": 16991,
+         "cache": 10944,
+         "sortie": 1794,
+         "raisonnement": 1760,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.822,
+         "silence_max_s": 1.314,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 19.3,
+         "entree": 21823,
+         "cache": 16896,
+         "sortie": 3508,
+         "raisonnement": 2718,
+         "fin": "stop",
+         "premier_octet_s": 0.86,
+         "silence_max_s": 0.86,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        }
+       ],
+       "profil_champs": [
+        "code_insee",
+        "commune",
+        "formations_citees",
+        "moyenne",
+        "niveau_actuel",
+        "specialites",
+        "statut",
+        "voie_bac"
+       ],
+       "garanties": {
+        "adosses": false,
+        "citations": true
+       },
+       "verificateur": {
+        "mode": "observation",
+        "reecriture": true,
+        "motifs": [
+         "chiffres_non_adosses"
+        ],
+        "retraits": 1,
+        "lecture_office": 0,
+        "citation_invalide_servie": 0
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "commune": "Créteil",
+           "moyenne": 14,
+           "niveau_actuel": "terminale",
+           "specialites": [
+            "mathematiques",
+            "physique_chimie"
+           ],
+           "statut": "lyceen",
+           "voie_bac": "generale"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "trouver_formation",
+          "arguments": {
+           "texte": "EPITA",
+           "types": [
+            "ecole_ingenieur"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "trouver_formation",
+          "arguments": {
+           "texte": "EFREI",
+           "types": [
+            "ecole_ingenieur"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "lire_fiche",
+          "arguments": {
+           "detail": true,
+           "ids": [
+            "psup:130",
+            "psup:167"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_formations",
+          "arguments": {
+           "filieres": [
+            "Informatique"
+           ],
+           "limite": 20,
+           "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 15}",
+           "types": [
+            "licence"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "lire_fiche",
+          "arguments": {
+           "detail": true,
+           "ids": [
+            "psup:23855",
+            "psup:14836"
+           ]
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [],
+        "metiers_rendus": [],
+        "appels": [],
+        "f06_declenche": [],
+        "fausses_absences": [],
+        "attribution_ajoutee": false,
+        "sens_ajoute": false,
+        "attribution_fautive": []
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "question": "et niveau prix ça donne quoi sur 5 ans ?",
+     "statut": 200,
+     "latence_s": 50.02,
+     "cout_usd": 0.096159,
+     "reponse": "Sur 5 ans, la fac (licence puis master) coûte environ 1 570 € de droits et CVEC au total. Pour l'EPITA et l'EFREI, mes sources ne publient pas les frais de scolarité : en privé, chaque école fixe son tarif librement, donc c'est sur leurs sites qu'il faut aller voir.\n\n**La fac sur 5 ans (tarifs 2026-2027)**\n- Droits d'inscription : 178 € par an en licence (3 ans), 255 € par an en master (2 ans) (Service-public.fr).\n- CVEC : 105 € par an, chaque année (Service-public.fr).\n- Total sur les 5 ans : environ 1 570 €, si tu enchaînes sur le master après la licence. C'est le même tarif à la licence info de l'UPEC et au portail maths-info de Gustave Eiffel.\n\n**EPITA et EFREI**\n- Frais de scolarité : non publiés dans mes sources ; l'école fixe ses droits librement (Service-public.fr). Regarde sur les sites de l'EPITA et de l'EFREI, et vérifie le tarif de chaque année du cycle, pas seulement la première.\n- La seule dépense certaine : la CVEC, 105 € par an là aussi (Service-public.fr), soit environ 525 € sur 5 ans, en plus des frais.\n\nL'écart entre ces ~1 570 € et le tarif des écoles, c'est littéralement le prix de la porte ouverte : tu paies pour entrer sans sélection.\n\nTu veux que je cherche les BUT informatique autour de Créteil, une voie publique en 3 ans à ajouter au panier ?\n\nSources :\n- Service-public.fr : « Coût d'une inscription dans l'enseignement supérieur - Cas général | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2 (relevé le 2026-09-27)",
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je retrouve « EPITA »",
+       "n": 1,
+       "outil": "trouver_formation"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 14,
+       "erreur": null,
+       "texte": "14 formations proches"
+      },
+      {
+       "type": "etape",
+       "texte": "je retrouve « EFREI »",
+       "n": 2,
+       "outil": "trouver_formation"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 12,
+       "erreur": null,
+       "texte": "12 formations proches"
+      },
+      {
+       "type": "etape",
+       "texte": "je retrouve « licence informatique »",
+       "n": 3,
+       "outil": "trouver_formation"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 10,
+       "erreur": null,
+       "texte": "10 formations proches"
+      },
+      {
+       "type": "etape",
+       "texte": "je retrouve « Gustave Eiffel portail »",
+       "n": 4,
+       "outil": "trouver_formation"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 10,
+       "erreur": null,
+       "texte": "10 formations proches"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : « montant des droits d'inscription à l'université en licence… »",
+       "n": 5,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 5,
+       "trouve": 3,
+       "erreur": null,
+       "texte": "3 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je lis 4 fiches",
+       "n": 6,
+       "outil": "lire_fiche"
+      },
+      {
+       "type": "etape_fin",
+       "n": 6,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 fiches lues"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "tableau_droits_2026_2027",
+         "id": "psup:23855",
+         "nom": "Licence - Informatique",
+         "etablissement": "Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12)",
+         "ville": "Créteil",
+         "sources_ids": [
+          "tableau_droits_2026_2027",
+          "service_public_f36520"
+         ]
+        },
+        {
+         "source": "tableau_droits_2026_2027",
+         "id": "psup:14836",
+         "nom": "Licence - Portail Informatique - Portail Informatique / Mathématiques",
+         "etablissement": "Université Gustave Eiffel",
+         "ville": "Champs-sur-Marne",
+         "sources_ids": [
+          "tableau_droits_2026_2027",
+          "service_public_f36520"
+         ]
+        },
+        {
+         "source": "procedure",
+         "id": "sp-inscription-cas-general-f36520-2",
+         "nom": "Service-public.fr",
+         "titre": "Coût d'une inscription dans l'enseignement supérieur - Cas général | Service Public",
+         "provenance": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "parcoursup",
+         "forme": "liste",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "psup:23855",
+           "espace": "psup",
+           "nom": "Licence - Informatique",
+           "specialite": "mention Informatique",
+           "etablissement": "Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12)",
+           "commune": "Créteil",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23855&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "selectivite": "non_selective",
+           "cout": [
+            {
+             "champ": "cout.droits_inscription_eur",
+             "libelle": "Droits d'inscription annuels",
+             "session": null,
+             "valeur": 178,
+             "unite": "EUR",
+             "source": {
+              "id": "tableau_droits_2026_2027",
+              "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+              "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+             }
+            },
+            {
+             "champ": "cout.cvec_eur",
+             "libelle": "CVEC",
+             "session": null,
+             "valeur": 105,
+             "unite": "EUR",
+             "source": {
+              "id": "service_public_f36520",
+              "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+             }
+            }
+           ],
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 12,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 58,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23855&typeBac=0&originePc=0"
+             }
+            },
+            {
+             "champ": "candidats_ont_postule",
+             "libelle": "Candidats ayant postulé",
+             "session": "2025",
+             "valeur": 4091,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23855&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:14836",
+           "espace": "psup",
+           "nom": "Licence - Portail Informatique - Portail Informatique / Mathématiques",
+           "specialite": "mention Informatique",
+           "etablissement": "Université Gustave Eiffel",
+           "commune": "Champs-sur-Marne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=14836&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "double_diplome": false
+           },
+           "selectivite": "non_selective",
+           "cout": [
+            {
+             "champ": "cout.droits_inscription_eur",
+             "libelle": "Droits d'inscription annuels",
+             "session": null,
+             "valeur": 178,
+             "unite": "EUR",
+             "source": {
+              "id": "tableau_droits_2026_2027",
+              "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+              "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+             }
+            },
+            {
+             "champ": "cout.cvec_eur",
+             "libelle": "CVEC",
+             "session": null,
+             "valeur": 105,
+             "unite": "EUR",
+             "source": {
+              "id": "service_public_f36520",
+              "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+             }
+            }
+           ],
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 42,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 192,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=14836&typeBac=0&originePc=0"
+             }
+            },
+            {
+             "champ": "candidats_ont_postule",
+             "libelle": "Candidats ayant postulé",
+             "session": "2025",
+             "valeur": 2154,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=14836&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:130",
+           "espace": "psup",
+           "nom": "Formation d'ingénieur Bac + 5 - Bac Série générale",
+           "specialite": null,
+           "etablissement": "EPITA Paris",
+           "commune": "Le Kremlin-Bicêtre",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=130&typeBac=0&originePc=0",
+           "type": "ecole_ingenieur",
+           "type_libelle": "Formation d'ingénieur en école d'ingénieurs, recrutement post-bac (bac + 5)",
+           "domaine": "ingenieur",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "ingenieur",
+              "libelle": "Sciences de l'ingénieur"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "selectivite": "selective",
+           "prepa_integree": true,
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 83,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 240,
+             "unite": "places",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "candidats_ont_postule",
+             "libelle": "Candidats ayant postulé",
+             "session": "2025",
+             "valeur": 2894,
+             "unite": "effectif",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:167",
+           "espace": "psup",
+           "nom": "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences",
+           "specialite": null,
+           "etablissement": "EFREI Paris",
+           "commune": "Villejuif",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=167&typeBac=0&originePc=0",
+           "type": "ecole_ingenieur",
+           "type_libelle": "Formation d'ingénieur en école d'ingénieurs, recrutement post-bac (bac + 5)",
+           "domaine": "ingenieur",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "ingenieur",
+              "libelle": "Sciences de l'ingénieur"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "selectivite": "selective",
+           "prepa_integree": true,
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 85,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 180,
+             "unite": "places",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "candidats_ont_postule",
+             "libelle": "Candidats ayant postulé",
+             "session": "2025",
+             "valeur": 3688,
+             "unite": "effectif",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "Sur 5 ans, la fac (licence puis master) coûte environ 1 570 € de droits et CVEC au total. Pour l'EPITA et l'EFREI, mes sources ne publient pas les frais de scolarité : en privé, chaque école fixe son tarif librement, donc c'est sur leurs sites qu'il faut aller voir.\n\n**La fac sur 5 ans (tarifs 2026-2027)**\n- Droits d'inscription : 178 € par an en licence (3 ans), 255 € par an en master (2 ans) (Service-public.fr).\n- CVEC : 105 € par an, chaque année (Service-public.fr).\n- Total sur les 5 ans : environ 1 570 €, si tu enchaînes sur le master après la licence. C'est le même tarif à la licence info de l'UPEC et au portail maths-info de Gustave Eiffel.\n\n**EPITA et EFREI**\n- Frais de scolarité : non publiés dans mes sources ; l'école fixe ses droits librement (Service-public.fr). Regarde sur les sites de l'EPITA et de l'EFREI, et vérifie le tarif de chaque année du cycle, pas seulement la première.\n- La seule dépense certaine : la CVEC, 105 € par an là aussi (Service-public.fr), soit environ 525 € sur 5 ans, en plus des frais.\n\nL'écart entre ces ~1 570 € et le tarif des écoles, c'est littéralement le prix de la porte ouverte : tu paies pour entrer sans sélection.\n\nTu veux que je cherche les BUT informatique autour de Créteil, une voie publique en 3 ans à ajouter au panier ?\n\nSources :\n- Service-public.fr : « Coût d'une inscription dans l'enseignement supérieur - Cas général | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 54039.8,
+       "conversation_id": "banc-verite-V-INF-05-0e365254",
+       "version": "v2w",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "trouver_formation",
+          "texte": "je retrouve « EPITA »",
+          "trouve": 14,
+          "erreur": null,
+          "texte_fin": "14 formations proches"
+         },
+         {
+          "n": 2,
+          "outil": "trouver_formation",
+          "texte": "je retrouve « EFREI »",
+          "trouve": 12,
+          "erreur": null,
+          "texte_fin": "12 formations proches"
+         },
+         {
+          "n": 3,
+          "outil": "trouver_formation",
+          "texte": "je retrouve « licence informatique »",
+          "trouve": 10,
+          "erreur": null,
+          "texte_fin": "10 formations proches"
+         },
+         {
+          "n": 4,
+          "outil": "trouver_formation",
+          "texte": "je retrouve « Gustave Eiffel portail »",
+          "trouve": 10,
+          "erreur": null,
+          "texte_fin": "10 formations proches"
+         },
+         {
+          "n": 5,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : « montant des droits d'inscription à l'université en licence… »",
+          "trouve": 3,
+          "erreur": null,
+          "texte_fin": "3 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 6,
+          "outil": "lire_fiche",
+          "texte": "je lis 4 fiches",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 fiches lues"
+         }
+        ],
+        "chiffres_verifies": 4,
+        "fiches": 4,
+        "pages_procedure": 1,
+        "ouvrir": false,
+        "fiches_lues": [
+         {
+          "id": "psup:23855",
+          "etablissement": "Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12)",
+          "formation": "Licence - Informatique",
+          "commune": "Créteil",
+          "session": "Parcoursup 2025"
+         },
+         {
+          "id": "psup:14836",
+          "etablissement": "Université Gustave Eiffel",
+          "formation": "Licence - Portail Informatique - Portail Informatique / Mathématiques",
+          "commune": "Champs-sur-Marne",
+          "session": "Parcoursup 2025"
+         },
+         {
+          "id": "psup:130",
+          "etablissement": "EPITA Paris",
+          "formation": "Formation d'ingénieur Bac + 5 - Bac Série générale",
+          "commune": "Le Kremlin-Bicêtre",
+          "session": "Parcoursup 2025"
+         },
+         {
+          "id": "psup:167",
+          "etablissement": "EFREI Paris",
+          "formation": "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences",
+          "commune": "Villejuif",
+          "session": "Parcoursup 2025"
+         }
+        ],
+        "pages": [
+         {
+          "provenance": "Service-public.fr",
+          "titre": "Coût d'une inscription dans l'enseignement supérieur - Cas général | Service Public",
+          "lien": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+         }
+        ],
+        "recherches_vides": []
+       },
+       "aide": null,
+       "tour_id": "fumee-99bd7791e674413f9fef1960",
+       "sensible": false,
+       "memoire": {
+        "v": 1,
+        "lue": false,
+        "blocs_ecartes": [
+         {
+          "bloc": "memoire",
+          "motif": "absente"
+         }
+        ],
+        "a_change": false,
+        "liste_ajouts": [],
+        "liste_retraits": [],
+        "propositions": []
+       },
+       "cout_usd": 0.096159,
+       "fournisseurs_cerveau": [
+        {
+         "fournisseur": "mistral",
+         "secondes": 8.74,
+         "entree": 10095,
+         "cache": 9216,
+         "sortie": 2002,
+         "raisonnement": 1847,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.685,
+         "silence_max_s": 0.685,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 1.4,
+         "entree": 14254,
+         "cache": 9984,
+         "sortie": 120,
+         "raisonnement": 74,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.811,
+         "silence_max_s": 0.811,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 41.91,
+         "entree": 16388,
+         "cache": 3584,
+         "sortie": 6670,
+         "raisonnement": 6216,
+         "fin": "stop",
+         "premier_octet_s": 0.86,
+         "silence_max_s": 1.875,
+         "fenetre_min_car": 8785,
+         "fenetre_reelle_min_car": null
+        }
+       ],
+       "profil_champs": [
+        "formations_citees"
+       ],
+       "garanties": {
+        "adosses": false,
+        "citations": true
+       },
+       "verificateur": {
+        "mode": "observation",
+        "reecriture": true,
+        "motifs": [
+         "chiffres_non_adosses"
+        ],
+        "retraits": 4,
+        "lecture_office": 0,
+        "citation_invalide_servie": 0
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "trouver_formation",
+          "arguments": {
+           "texte": "EPITA",
+           "types": [
+            "ecole_ingenieur"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "trouver_formation",
+          "arguments": {
+           "texte": "EFREI",
+           "types": [
+            "ecole_ingenieur"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "trouver_formation",
+          "arguments": {
+           "commune": "Créteil",
+           "texte": "licence informatique",
+           "types": [
+            "licence"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "trouver_formation",
+          "arguments": {
+           "texte": "Gustave Eiffel portail",
+           "types": [
+            "licence"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_connaissance",
+          "arguments": {
+           "question": "montant des droits d'inscription à l'université en licence et en master, et CVEC, année 2026-2027"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "lire_fiche",
+          "arguments": {
+           "detail": true,
+           "ids": [
+            "psup:130",
+            "psup:167",
+            "psup:23855",
+            "psup:14836"
+           ]
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [],
+        "metiers_rendus": [],
+        "appels": [],
+        "f06_declenche": [],
+        "fausses_absences": [],
+        "attribution_ajoutee": false,
+        "sens_ajoute": false,
+        "attribution_fautive": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BTS-BUT",
+   "groupe": "G9",
+   "items": "B703",
+   "source": "results/demo/2026-11-24-cerveau-mistral-prod-temoins/tour4_bts_info.json:8",
+   "conversation_id": "banc-verite-BTS-BUT-81f9a970",
+   "tours": []
+  }
+ ],
+ "health_debut": {
+  "ok": true,
+  "service": "orientia",
+  "version": "v2w",
+  "pipeline_loaded": false,
+  "index_size": null,
+  "time": "2026-11-30T18:28:43.080203+00:00",
+  "provenance": null,
+  "v2": {
+   "ok": true,
+   "version": "v2w",
+   "modele": "zai-glm-5-3",
+   "modele_filtre": "mistral-small-2603",
+   "serveur": "https://api.eu.mistral.ai",
+   "prompt": "v11",
+   "prompt_fichier_sha": "b76f2e49189e",
+   "src_v2_sha": "cc1b698171e1",
+   "base_sha_fichier": "9956b97769a3",
+   "corpus_sha": "1c66a8112920",
+   "config_index": "page",
+   "seuil_cosinus": 0.82,
+   "base_empreinte": "fa27712ecab1",
+   "memoire_ttl_s": 7200.0,
+   "conversations_actives": 1,
+   "instances_attendues": 1,
+   "cerveau": {
+    "actif": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai",
+    "secours": {
+     "fournisseur": "scaleway",
+     "modele": "glm-5.3",
+     "serveur": "https://api.scaleway.ai",
+     "silence_s": 15.0
+    },
+    "silence_s": 15.0,
+    "debit": {
+     "jetons_s": 20.0,
+     "fenetre_s": 20.0,
+     "caracteres_min": 1548,
+     "reel": {
+      "jetons_s": 10.0,
+      "fenetre_s": 60.0,
+      "caracteres_min": 2322
+     }
+    },
+    "demande": "mistral",
+    "anomalie": null,
+    "sabotage": null
+   },
+   "verificateur": {
+    "mode": "observation",
+    "demande": "observation",
+    "anomalie": null
+   },
+   "limite_tour": {
+    "echeance_s": 210.0,
+    "route_s": 240.0,
+    "demande": "210",
+    "anomalie": null
+   }
+  },
+  "mistral_cle": {
+   "actif": true,
+   "ok": true,
+   "statut": 200,
+   "il_y_a_s": 261.6,
+   "refus_reel": null,
+   "sonde": null
+  },
+  "signalements_ecriture": {
+   "ok": true,
+   "mesure_le": "2026-11-30T18:24:15.909557+00:00"
+  },
+  "budget": {
+   "jour": "2026-11-30",
+   "plafond_usd": 30.0,
+   "depense_usd": 1.2056,
+   "en_vol_usd": 0.0,
+   "tours_en_vol": 0,
+   "tours_max": 20,
+   "parts": {
+    "sans_compte": 0.5,
+    "gratuit": 0.8,
+    "premium": 1.0,
+    "temoin": 1.0
+   },
+   "classes_en_pause": [],
+   "alertes": "journal",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "billet": {
+   "etat": "exige",
+   "anomalie": null,
+   "secret": true,
+   "sabotage": null
+  },
+  "relecture": {
+   "etat": "copie",
+   "anomalie": null,
+   "secret_copie": true,
+   "src_relecture_sha": "5b1bd955e57b",
+   "consigne_classement_sha": "7625536ef986"
+  },
+  "memoire": {
+   "etat": "on",
+   "effectif": true,
+   "anomalie": null,
+   "secret": true
+  },
+  "reprise": {
+   "etat": "on",
+   "garde_s": 7200.0,
+   "tours_gardes": 1,
+   "sabotage": null
+  },
+  "fiche_ecole": {
+   "fichier": "05a11a6b2278",
+   "base_attendue": "9956b97769a3",
+   "actif": true
+  }
+ },
+ "health_fin": {
+  "ok": true,
+  "service": "orientia",
+  "version": "v2w",
+  "pipeline_loaded": false,
+  "index_size": null,
+  "time": "2026-11-30T18:34:17.190507+00:00",
+  "provenance": null,
+  "v2": {
+   "ok": true,
+   "version": "v2w",
+   "modele": "zai-glm-5-3",
+   "modele_filtre": "mistral-small-2603",
+   "serveur": "https://api.eu.mistral.ai",
+   "prompt": "v11",
+   "prompt_fichier_sha": "b76f2e49189e",
+   "src_v2_sha": "cc1b698171e1",
+   "base_sha_fichier": "9956b97769a3",
+   "corpus_sha": "1c66a8112920",
+   "config_index": "page",
+   "seuil_cosinus": 0.82,
+   "base_empreinte": "fa27712ecab1",
+   "memoire_ttl_s": 7200.0,
+   "conversations_actives": 8,
+   "instances_attendues": 1,
+   "cerveau": {
+    "actif": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai",
+    "secours": {
+     "fournisseur": "scaleway",
+     "modele": "glm-5.3",
+     "serveur": "https://api.scaleway.ai",
+     "silence_s": 15.0
+    },
+    "silence_s": 15.0,
+    "debit": {
+     "jetons_s": 20.0,
+     "fenetre_s": 20.0,
+     "caracteres_min": 1548,
+     "reel": {
+      "jetons_s": 10.0,
+      "fenetre_s": 60.0,
+      "caracteres_min": 2322
+     }
+    },
+    "demande": "mistral",
+    "anomalie": null,
+    "sabotage": null
+   },
+   "verificateur": {
+    "mode": "observation",
+    "demande": "observation",
+    "anomalie": null
+   },
+   "limite_tour": {
+    "echeance_s": 210.0,
+    "route_s": 240.0,
+    "demande": "210",
+    "anomalie": null
+   }
+  },
+  "mistral_cle": {
+   "actif": true,
+   "ok": true,
+   "statut": 200,
+   "il_y_a_s": 595.7,
+   "refus_reel": null,
+   "sonde": null
+  },
+  "signalements_ecriture": {
+   "ok": true,
+   "mesure_le": "2026-11-30T18:34:17.165810+00:00"
+  },
+  "budget": {
+   "jour": "2026-11-30",
+   "plafond_usd": 30.0,
+   "depense_usd": 1.5588,
+   "en_vol_usd": 0.0,
+   "tours_en_vol": 0,
+   "tours_max": 20,
+   "parts": {
+    "sans_compte": 0.5,
+    "gratuit": 0.8,
+    "premium": 1.0,
+    "temoin": 1.0
+   },
+   "classes_en_pause": [],
+   "alertes": "journal",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "billet": {
+   "etat": "exige",
+   "anomalie": null,
+   "secret": true,
+   "sabotage": null
+  },
+  "relecture": {
+   "etat": "copie",
+   "anomalie": null,
+   "secret_copie": true,
+   "src_relecture_sha": "5b1bd955e57b",
+   "consigne_classement_sha": "7625536ef986"
+  },
+  "memoire": {
+   "etat": "on",
+   "effectif": true,
+   "anomalie": null,
+   "secret": true
+  },
+  "reprise": {
+   "etat": "on",
+   "garde_s": 7200.0,
+   "tours_gardes": 8,
+   "sabotage": null
+  },
+  "fiche_ecole": {
+   "fichier": "05a11a6b2278",
+   "base_attendue": "9956b97769a3",
+   "actif": true
+  }
+ },
+ "total_usd": 0.651921,
+ "arret": "arrêt avant BTS-BUT tour 1 : plafond (0.6519 USD dépensés)",
+ "fin": "2026-11-30T18:34:15Z"
+}

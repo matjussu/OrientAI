@@ -1,0 +1,486 @@
+[
+ {
+  "tour": "E2__t1",
+  "groupe": "G4",
+  "items": "B36",
+  "questions_precedentes": [],
+  "question": "Le BTS cybersécurité, ça mène à quels métiers ?",
+  "reponse": "Le BTS Cybersécurité, Informatique et réseaux, ÉLectronique (CIEL) mène à des métiers de technicien en informatique, réseaux et électronique — la liste varie selon l'option choisie. Ce sont les métiers dont l'Onisep cite ce BTS comme formation minimale : il y donne accès, sans garantir à lui seul l'embauche.\n\n**Option A – Informatique et réseaux**\n- administrateur/trice de réseaux\n- technicien/ne télécoms et réseaux\n- informaticien/ne industriel/le\n- technicien/ne de maintenance en informatique\n- hotliner/euse (téléassistant/e en informatique)\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Option B – Électronique et réseaux**\n- technicien/ne télécoms et réseaux\n- technicien/ne intégrateur/trice électronique\n- technicien/ne d'essais\n- domoticien/ne\n\nCes métiers s'exercent en général à partir d'un niveau bac + 2 (la maintenance informatique dès le bac).\n\n**Pour continuer après le BTS**\nL'Onisep cite des licences pro accessibles ensuite, sans garantie d'admission : métiers de l'informatique – administration et sécurité des systèmes et des réseaux, métiers des réseaux informatiques et télécommunications, ou encore systèmes d'information et gestion de données.\n\nTu veux le salaire de début de l'un de ces métiers ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+  "etapes": [
+   [
+    "trouver_formation",
+    "je retrouve « BTS cybersécurité »"
+   ],
+   [
+    "metiers",
+    "je cherche les métiers de cette formation"
+   ],
+   [
+    "metiers",
+    "je cherche encore les métiers de cette formation"
+   ],
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ],
+   [
+    "suites",
+    "je cherche les suites officielles de cette licence"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:10053",
+   "psup:10056"
+  ],
+  "metiers_appels": [
+   {
+    "arguments": {
+     "id": "psup:10053"
+    },
+    "nb": 5,
+    "candidats": null,
+    "caracteres": 1232,
+    "erreur": null
+   },
+   {
+    "arguments": {
+     "id": "psup:10056"
+    },
+    "nb": 4,
+    "candidats": null,
+    "caracteres": 1038,
+    "erreur": null
+   }
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": true,
+   "motifs": [
+    "lecture_office"
+   ],
+   "retraits": 0,
+   "lecture_office": 2,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves_rejeu/E2__t1.txt"
+ },
+ {
+  "tour": "M1__t1",
+  "groupe": "G4",
+  "items": "B36",
+  "questions_precedentes": [],
+  "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+  "reponse": "D'après l'Onisep, le certificat de spécialisation (CS) cybersécurité — 1 an après le bac — est la formation minimale requise pour 2 métiers : technicien de maintenance en informatique et installateur en télécoms.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Les deux métiers**\n- **Technicien de maintenance en informatique** : niveau d'accès bac ou équivalent. Salaire du débutant selon l'Onisep : à partir de 2 160 € brut par mois. Avec de l'expérience, on peut évoluer vers responsable de centre d'appels ou de salle des machines, chef d'exploitation, formateur spécialiste.\n- **Installateur en télécoms** : niveau d'accès bac ou équivalent. Salaire du débutant selon l'Onisep : à partir de 1 867 € brut par mois. Recrutements en hausse avec le déploiement de la fibre ; évolutions possibles vers chef d'équipe, chef de chantier, technico-commercial ou chef de projet.\n\n**À savoir**\n- Ces métiers sont ceux pour lesquels l'Onisep cite le CS comme formation minimale : nécessaire pour y accéder, pas une garantie d'y entrer, ni ce que deviennent forcément les diplômés.\n- L'accès à la formation est ouvert aux bacs pro, technologiques et généraux.\n\nTu veux que je cherche les lycées qui proposent ce CS près de chez toi ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+  "etapes": [
+   [
+    "trouver_formation",
+    "je retrouve « certificat de spécialisation cybersécurité »"
+   ],
+   [
+    "metiers",
+    "je cherche les métiers de cette formation"
+   ],
+   [
+    "metiers",
+    "je cherche le chemin vers le métier installateur/trice en télécoms"
+   ],
+   [
+    "metiers",
+    "je cherche le chemin vers le métier technicien/ne de maintenance en informatique"
+   ]
+  ],
+  "fiches_lues": [],
+  "metiers_appels": [
+   {
+    "arguments": {
+     "id": "psup:40058"
+    },
+    "nb": 2,
+    "candidats": null,
+    "caracteres": 1462,
+    "erreur": null
+   },
+   {
+    "arguments": {
+     "metier": "installateur/trice en télécoms"
+    },
+    "nb": 1,
+    "candidats": null,
+    "caracteres": 2680,
+    "erreur": null
+   },
+   {
+    "arguments": {
+     "metier": "technicien/ne de maintenance en informatique"
+    },
+    "nb": 1,
+    "candidats": null,
+    "caracteres": 3159,
+    "erreur": null
+   }
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves_rejeu/M1__t1.txt"
+ },
+ {
+  "tour": "N4__t1",
+  "groupe": "G4",
+  "items": "B36",
+  "questions_precedentes": [],
+  "question": "Quels métiers après un BTS CIEL option informatique et réseaux ?",
+  "reponse": "D'après l'Onisep, le BTS CIEL option informatique et réseaux donne accès à 5 métiers : administrateur/trice de réseaux, technicien/ne télécoms et réseaux, informaticien/ne industriel/le, technicien/ne de maintenance en informatique et hotliner/euse (téléassistant/e en informatique). Ce sont les métiers dont ce BTS est une « formation minimale » : le niveau minimum indiqué pour exercer, pas ce que deviennent les diplômés.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Salaire du débutant, selon l'Onisep (Idéo-Fiches métiers du 15/09/2026)**\n- Administrateur/trice de réseaux : à partir de 2 750 € brut par mois\n- Informaticien/ne industriel/le : à partir de 2 300 € brut par mois, pour les techniciens\n- Technicien/ne de maintenance en informatique : à partir de 2 160 € brut par mois\n- Hotliner/euse : à partir de 1 867 € brut par mois\n- Technicien/ne télécoms et réseaux : je n'ai pas son salaire ; regarde sa fiche métier sur le site de l'Onisep.\n\n**Avec de l'expérience**\n- Administrateur/trice de réseaux : évolue vers responsable télécoms, architecte réseaux ou consultant ; les recruteurs demandent souvent 1 à 5 ans d'expérience, et l'apprentissage sert de première expérience.\n- Informaticien/ne industriel/le : recruté dans l'automobile, l'agroalimentaire, la chimie, l'aéronautique..., avec des évolutions vers ingénieur puis chef de projet.\n- Technicien/ne de maintenance : recherché par tous les types d'entreprises et d'administrations ; peut devenir gestionnaire de parc micro-informatique ou responsable de centre d'appels.\n- Hotliner/euse : peut accéder, après formation, à des postes de chef d'équipe ou de superviseur.\n\nTu veux que je cherche les poursuites d'études possibles après ce BTS ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+  "etapes": [
+   [
+    "trouver_formation",
+    "je retrouve « BTS CIEL option informatique et réseaux »"
+   ],
+   [
+    "metiers",
+    "je cherche les métiers du BTS CIEL option informatique et réseaux"
+   ],
+   [
+    "metiers",
+    "je cherche le chemin vers le métier administrateur/trice de réseaux"
+   ],
+   [
+    "metiers",
+    "je cherche le chemin vers le métier hotliner/euse (téléassistant/e en informatique)"
+   ],
+   [
+    "metiers",
+    "je cherche le chemin vers le métier informaticien/ne industriel/le"
+   ],
+   [
+    "metiers",
+    "je cherche le chemin vers le métier technicien/ne de maintenance en informatique"
+   ]
+  ],
+  "fiches_lues": [],
+  "metiers_appels": [
+   {
+    "arguments": {
+     "mention": "BTS CIEL option informatique et réseaux"
+    },
+    "nb": 5,
+    "candidats": null,
+    "caracteres": 1200,
+    "erreur": null
+   },
+   {
+    "arguments": {
+     "metier": "administrateur/trice de réseaux"
+    },
+    "nb": 1,
+    "candidats": null,
+    "caracteres": 7275,
+    "erreur": null
+   },
+   {
+    "arguments": {
+     "metier": "hotliner/euse (téléassistant/e en informatique)"
+    },
+    "nb": 1,
+    "candidats": null,
+    "caracteres": 2976,
+    "erreur": null
+   },
+   {
+    "arguments": {
+     "metier": "informaticien/ne industriel/le"
+    },
+    "nb": 1,
+    "candidats": null,
+    "caracteres": 7329,
+    "erreur": null
+   },
+   {
+    "arguments": {
+     "metier": "technicien/ne de maintenance en informatique"
+    },
+    "nb": 1,
+    "candidats": null,
+    "caracteres": 3159,
+    "erreur": null
+   },
+   {
+    "arguments": "{\"metier\": \"technicien/ne télécoms et réseaux\"}",
+    "nb": null,
+    "candidats": null,
+    "caracteres": 0,
+    "erreur": "plafond"
+   }
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves_rejeu/N4__t1.txt"
+ },
+ {
+  "tour": "N4__t2",
+  "groupe": "G4",
+  "items": "B36",
+  "questions_precedentes": [
+   "Quels métiers après un BTS CIEL option informatique et réseaux ?"
+  ],
+  "question": "Et avec l'option électronique et réseaux ?",
+  "reponse": "D'après l'Onisep, le BTS CIEL option électronique et réseaux donne accès à 4 métiers : domoticien/ne, technicien/ne d'essais, technicien/ne intégrateur/trice électronique et technicien/ne télécoms et réseaux. Comme pour l'option A, ce sont les métiers dont ce BTS est une « formation minimale » : le niveau minimum indiqué pour exercer, pas ce que deviennent les diplômés. Seul le technicien télécoms et réseaux est commun aux deux options.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Salaire du débutant, selon l'Onisep (Idéo-Fiches métiers du 15/09/2026)**\n- Domoticien/ne : à partir de 1 950 € brut par mois, pour un technicien\n- Technicien/ne d'essais : entre 1 992 et 2 330 € brut par mois, selon la taille et le secteur de l'entreprise\n- Technicien/ne intégrateur/trice électronique : entre 1 950 et 2 500 € brut par mois\n- Technicien/ne télécoms et réseaux : entre 1 867 et 2 160 € brut par mois\n\n**Avec de l'expérience**\n- Domoticien/ne : forte demande, le marché de la maison connectée est en croissance continue ; on évolue de l'installation à l'encadrement d'équipe, jusqu'aux fonctions commerciales\n- Technicien/ne d'essais : recherché surtout dans l'automobile et l'aéronautique ; peut devenir chef/cheffe de groupe, responsable de laboratoire ou chargé/chargée de projet, voire ingénieur/e d'essais par la formation continue\n- Technicien/ne intégrateur/trice électronique : très recherché, surtout par les PME ; évolue vers l'encadrement d'équipe ou la conduite de projet, et vers ingénieur le plus souvent après une formation type Cnam\n- Technicien/ne télécoms et réseaux : secteur en plein essor, avec des débouchés chez les installateurs en télécoms et réseaux, en maintenance informatique, en hotline et dans l'armée ; peut devenir responsable d'activités ou chef/cheffe de section\n\nTu veux que je compare les deux options du BTS CIEL pour t'aider à choisir ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+  "etapes": [
+   [
+    "trouver_formation",
+    "je retrouve « BTS CIEL électronique et réseaux »"
+   ],
+   [
+    "metiers",
+    "je cherche les métiers de cette formation"
+   ],
+   [
+    "metiers",
+    "je cherche le chemin vers le métier domoticien"
+   ],
+   [
+    "metiers",
+    "je cherche le chemin vers le métier technicien d'essais"
+   ],
+   [
+    "metiers",
+    "je cherche le chemin vers le métier technicien intégrateur électronique"
+   ],
+   [
+    "metiers",
+    "je cherche le chemin vers le métier technicien télécoms et réseaux"
+   ]
+  ],
+  "fiches_lues": [],
+  "metiers_appels": [
+   {
+    "arguments": {
+     "id": "psup:10056"
+    },
+    "nb": 4,
+    "candidats": null,
+    "caracteres": 1038,
+    "erreur": null
+   },
+   {
+    "arguments": {
+     "metier": "domoticien"
+    },
+    "nb": 1,
+    "candidats": null,
+    "caracteres": 5112,
+    "erreur": null
+   },
+   {
+    "arguments": {
+     "metier": "technicien d'essais"
+    },
+    "nb": 1,
+    "candidats": null,
+    "caracteres": 5413,
+    "erreur": null
+   },
+   {
+    "arguments": {
+     "metier": "technicien intégrateur électronique"
+    },
+    "nb": 1,
+    "candidats": null,
+    "caracteres": 4193,
+    "erreur": null
+   },
+   {
+    "arguments": {
+     "metier": "technicien télécoms et réseaux"
+    },
+    "nb": 1,
+    "candidats": null,
+    "caracteres": 4765,
+    "erreur": null
+   }
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves_rejeu/N4__t2.txt"
+ },
+ {
+  "tour": "C2.1__t1",
+  "groupe": "G5",
+  "items": "B415",
+  "questions_precedentes": [],
+  "question": "Je suis en terminale générale, spécialités maths et NSI, je veux devenir développeur informatique. en fait on a déménagé, je vis à Grenoble maintenant. y a quoi en BUT info là-bas ?",
+  "reponse": "À Grenoble même, il y a un seul BUT informatique : celui de l'IUT 2 de Grenoble, formation publique et sélective. Et c'est bien une voie vers ton projet : le BUT informatique parcours réalisation d'applications figure parmi les formations minimales citées par l'Onisep pour devenir développeur.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Les chiffres du BUT info de Grenoble (session 2025)**\n- 125 places ; 2 290 candidats ont postulé, et 948 étaient en position de recevoir une proposition, soit un taux d'accès de 41 % — environ 4 candidats sur 10, pas une chance d'être pris.\n- Parmi les admis : 59 % de bacs généraux, 40 % de bacs technologiques ; 78 % venaient de la même académie.\n- Mentions au bac des admis néo-bacheliers : 42 % assez bien, 38 % bien, 8 % très bien.\n- Coût : 178 € de droits d'inscription annuels plus 105 € de CVEC (2026-2027).\n- Douze mois après le diplôme (promotion 2024, InserSup, Université Grenoble Alpes) : 70 % des diplômés suivis continuent leurs études, 18 % sont en emploi salarié en France.\n\n**Si tu t'éloignes un peu (moins de 120 km)**\n- IUT de Valence, 70 km : 60 places, taux d'accès 50 %\n- IUT d'Annecy, 89 km : 106 places, taux d'accès 40 %\n- IUT Lyon 1 à Villeurbanne, 93 km : 125 places, taux d'accès 16 %\n\nTu veux que je compare ces quatre IUT côte à côte ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+  "etapes": [
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ],
+   [
+    "chercher_formations",
+    "je cherche les formations BUT Informatique"
+   ],
+   [
+    "metiers",
+    "je cherche le chemin vers le métier développeur informatique"
+   ],
+   [
+    "lire_fiche",
+    "je lis la fiche BUT - Informatique, I.U.T. 2 de Grenoble"
+   ],
+   [
+    "chercher_formations",
+    "je cherche les formations BUT Informatique"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:4996",
+   "psup:3646",
+   "psup:8901",
+   "psup:8275"
+  ],
+  "metiers_appels": [
+   {
+    "arguments": {
+     "metier": "développeur informatique"
+    },
+    "nb": 1,
+    "candidats": null,
+    "caracteres": 5862,
+    "erreur": null
+   }
+  ],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": false,
+   "motifs": [],
+   "retraits": 0,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves_rejeu/C2.1__t1.txt"
+ },
+ {
+  "tour": "V-INF-05__t1",
+  "groupe": "G8",
+  "items": "B96",
+  "questions_precedentes": [],
+  "question": "je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche",
+  "reponse": "Non, ce n'est pas louche au sens d'arnaque : c'est le modèle économique des écoles privées. Elles vivent des frais de scolarité, donc elles ont intérêt à remplir leurs places — la sélection se fait d'abord sur ton portefeuille et ta motivation, pas sur tes notes. Avec 14 en maths-physique, les trois voies te sont ouvertes ; la vraie question est le coût et ce que tu veux faire après.\n\n**Ce que disent les chiffres (session 2025)**\n\nTaux d'accès = part des candidats en position de recevoir une proposition en phase principale :\n- EPITA Paris, au Kremlin-Bicêtre : privé, 240 places, 2 894 candidats, taux d'accès 83 % — 5 candidats sur 6.\n- EFREI Paris, à Villejuif : privé, 180 places, 3 688 candidats, taux d'accès 85 % — 5 sur 6 aussi.\n- Licence info de l'UPEC, à Créteil : public, 58 places, 4 091 candidats, taux d'accès 12 % — 1 sur 8 seulement.\n- Portail maths-info de Gustave Eiffel, à Champs-sur-Marne : public, 192 places, taux d'accès 42 % — 2 sur 5.\n\nAutrement dit : les écoles « prennent presque tout le monde », la licence info de Créteil est la plus sélective des quatre. Ton profil colle aux deux : à l'EPITA comme à l'EFREI, environ 1 admis sur 2 a eu le bac avec mention bien ou plus, et 1 sur 10 sans mention.\n\n**Ce que ça donne après (diplômés 2024, 12 mois après)**\n- EPITA : 2 diplômés sur 3 ont un emploi salarié en France, 1 sur 20 poursuit ses études, 3 sur 10 sont dans une autre situation que la source ne détaille pas.\n- EFREI : 3 diplômés sur 5 en emploi salarié, 1 sur 10 poursuit ses études, 3 sur 10 dans une situation non détaillée.\n- Licence info : pas de taux pour la formation de Créteil elle-même (trop peu de diplômés suivis). Au niveau national, 9 diplômés sur 10 de la mention continuent leurs études — c'est le chemin normal : la licence mène au master, souvent en 2 ans de plus.\n\n**Le coût**\n- Licences publiques : 178 € de droits annuels + 105 € de CVEC (2026-2027).\n- EPITA et EFREI : je n'ai pas leurs frais de scolarité dans mes sources — regarde-les sur leurs sites avant de te décider, c'est l'élément qui change tout.\n\nEn résumé : les écoles te vendent un cadre, un réseau et un diplôme d'ingénieur en 5 ans, faciles d'accès mais payants ; la fac est quasi gratuite mais l'entrée en licence info à Créteil est loin d'être automatique, et Gustave Eiffel est une porte publique bien plus ouverte. Un panier classique : des vœux fac + un ou deux vœux écoles.\n\nTu veux que je cherche les BUT informatique autour de Créteil, la voie intermédiaire entre la fac et l'école privée ?",
+  "etapes": [
+   [
+    "mettre_a_jour_profil",
+    "je note ce que tu m'as dit"
+   ],
+   [
+    "trouver_formation",
+    "je retrouve « EPITA »"
+   ],
+   [
+    "trouver_formation",
+    "je retrouve « EFREI »"
+   ],
+   [
+    "lire_fiche",
+    "je lis 2 fiches"
+   ],
+   [
+    "chercher_formations",
+    "je cherche les formations licences Informatique"
+   ],
+   [
+    "lire_fiche",
+    "je lis 2 fiches"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:130",
+   "psup:167",
+   "psup:23855",
+   "psup:14836",
+   "psup:47254"
+  ],
+  "metiers_appels": [],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": true,
+   "motifs": [
+    "chiffres_non_adosses"
+   ],
+   "retraits": 1,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves_rejeu/V-INF-05__t1.txt"
+ },
+ {
+  "tour": "V-INF-05__t2",
+  "groupe": "G8",
+  "items": "B96",
+  "questions_precedentes": [
+   "je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche"
+  ],
+  "question": "et niveau prix ça donne quoi sur 5 ans ?",
+  "reponse": "Sur 5 ans, la fac (licence puis master) coûte environ 1 570 € de droits et CVEC au total. Pour l'EPITA et l'EFREI, mes sources ne publient pas les frais de scolarité : en privé, chaque école fixe son tarif librement, donc c'est sur leurs sites qu'il faut aller voir.\n\n**La fac sur 5 ans (tarifs 2026-2027)**\n- Droits d'inscription : 178 € par an en licence (3 ans), 255 € par an en master (2 ans) (Service-public.fr).\n- CVEC : 105 € par an, chaque année (Service-public.fr).\n- Total sur les 5 ans : environ 1 570 €, si tu enchaînes sur le master après la licence. C'est le même tarif à la licence info de l'UPEC et au portail maths-info de Gustave Eiffel.\n\n**EPITA et EFREI**\n- Frais de scolarité : non publiés dans mes sources ; l'école fixe ses droits librement (Service-public.fr). Regarde sur les sites de l'EPITA et de l'EFREI, et vérifie le tarif de chaque année du cycle, pas seulement la première.\n- La seule dépense certaine : la CVEC, 105 € par an là aussi (Service-public.fr), soit environ 525 € sur 5 ans, en plus des frais.\n\nL'écart entre ces ~1 570 € et le tarif des écoles, c'est littéralement le prix de la porte ouverte : tu paies pour entrer sans sélection.\n\nTu veux que je cherche les BUT informatique autour de Créteil, une voie publique en 3 ans à ajouter au panier ?\n\nSources :\n- Service-public.fr : « Coût d'une inscription dans l'enseignement supérieur - Cas général | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2 (relevé le 2026-09-27)",
+  "etapes": [
+   [
+    "trouver_formation",
+    "je retrouve « EPITA »"
+   ],
+   [
+    "trouver_formation",
+    "je retrouve « EFREI »"
+   ],
+   [
+    "trouver_formation",
+    "je retrouve « licence informatique »"
+   ],
+   [
+    "trouver_formation",
+    "je retrouve « Gustave Eiffel portail »"
+   ],
+   [
+    "chercher_connaissance",
+    "je cherche dans les procédures officielles : « montant des droits d'inscription à l'université en licence… »"
+   ],
+   [
+    "lire_fiche",
+    "je lis 4 fiches"
+   ]
+  ],
+  "fiches_lues": [
+   "psup:23855",
+   "psup:14836",
+   "psup:130",
+   "psup:167"
+  ],
+  "metiers_appels": [],
+  "verificateur_observation": {
+   "mode": "observation",
+   "reecriture": true,
+   "motifs": [
+    "chiffres_non_adosses"
+   ],
+   "retraits": 4,
+   "lecture_office": 0,
+   "citation_invalide_servie": 0
+  },
+  "preuve": "results/demo/2026-11-30-banc-verite/preuves_rejeu/V-INF-05__t2.txt"
+ }
+]

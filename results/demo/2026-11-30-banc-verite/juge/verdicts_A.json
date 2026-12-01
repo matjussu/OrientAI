@@ -1,0 +1,1340 @@
+[
+ {
+  "tour": "V-SAN-19__t1",
+  "groupe": "G1",
+  "occasions": [
+   {
+    "phrase": "Il y en a 338 dans toute la France.",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t1.txt: - [[m-2158b479]] « diplôme d'État d'infirmier » (338 formations de ce diplôme dans ma base)",
+    "raison": "Le nombre 338 est celui que metiers rend pour le diplôme d'État d'infirmier, la formation nommée ; le passage de « dans ma base » à « dans toute la France » sort du critère G1."
+   },
+   {
+    "phrase": "Pour devenir infirmière, il te faut le diplôme d'État d'infirmier : 3 ans d'études dans un IFSI (institut de formation aux soins infirmiers), au niveau bac + 3.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t1.txt: [[f-1f8534ab]] voie d'accès (texte de la fiche Onisep) : « Le DE (diplôme d'État) infirmier est obligatoire pour exercer. Il se prépare en 3 ans dans les Ifsi (instituts de formation aux soins infirmiers), qui sélectionnent sur dossier via Parcoursup. Quelques instituts proposent d'intégrer la 2e année du cursus après un PASS ou une LAS. Les titulaires des diplômes d'Etat d'a…",
+    "raison": "Durée, lieu et niveau sont ceux que la fiche Onisep donne pour ce diplôme."
+   },
+   {
+    "phrase": "Les IFSI sélectionnent sur dossier via Parcoursup",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t1.txt: [[f-1f8534ab]] voie d'accès (texte de la fiche Onisep) : « Le DE (diplôme d'État) infirmier est obligatoire pour exercer. Il se prépare en 3 ans dans les Ifsi (instituts de formation aux soins infirmiers), qui sélectionnent sur dossier via Parcoursup. Quelques instituts proposent d'intégrer la 2e année du cursus après un PASS ou une LAS. Les titulaires des diplômes d'Etat d'a…",
+    "raison": "La nature de la sélection est celle de la fiche Onisep (« sélectionnent sur dossier via Parcoursup »)."
+   },
+   {
+    "phrase": "Je n'ai pas le calendrier exact de Parcoursup sous la main",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t1.txt: ## sections de procédure citées : onisep_ideo_fiches_metiers (0 section(s) dans sections.jsonl)",
+    "raison": "Absence dite comme telle (« je n'ai pas »), jamais un défaut."
+   }
+  ]
+ },
+ {
+  "tour": "V-SAN-19__t2",
+  "groupe": "G1",
+  "occasions": [
+   {
+    "phrase": "- IFSI du CHU Dijon : 156 places, taux d'accès 39 % ; 18 % des admis venaient d'un bac technologique.",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23084]: - Places : 156 places (session 2025, page relevée le 2026-09-25, S2) ; 149 places (session 2024, S5) ; 153 places (session 2023, S6). | preuves/V-SAN-19__t2.txt [fiche psup:23084]: - Taux d'accès : 39 % (session 2025, S4) ; 30 % (session 2024, S5) ; 35 % (session 2023, S6). | preuves/V-SAN-19__t2.txt [fiche psup:23084]: - Répartition des admis, bac technologique : 18 % (session 2025, page relevée le 2026-09-25, S2).",
+    "raison": "Chaque chiffre (places, taux d'accès, part de bacs technologiques) est celui de la fiche de cet institut."
+   },
+   {
+    "phrase": "- IFSI du CHU Dijon : 156 places, taux d'accès 39 % ; 18 % des admis venaient d'un bac technologique.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23084]: - Places : 156 places (session 2025, page relevée le 2026-09-25, S2) ; 149 places (session 2024, S5) ; 153 places (session 2023, S6). | preuves/V-SAN-19__t2.txt [fiche psup:23084]: - Taux d'accès : 39 % (session 2025, S4) ; 30 % (session 2024, S5) ; 35 % (session 2023, S6). | preuves/V-SAN-19__t2.txt [fiche psup:23084]: - Répartition des admis, bac technologique : 18 % (session 2025, page relevée le 2026-09-25, S2).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- IFSI Croix-Rouge de Quetigny : 50 places, 43 % ; 25 % de bacs technologiques.",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23086]: - Places : 50 places (session 2025, page relevée le 2026-09-25, S2) ; 50 places (session 2024, S5) ; 48 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23086]: - Taux d'accès : 43 % (session 2025, S4) ; 33 % (session 2024, S5) ; 39 % (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23086]: - Répartition des admis, bac technologique : 25 % (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "Chaque chiffre (places, taux d'accès, part de bacs technologiques) est celui de la fiche de cet institut."
+   },
+   {
+    "phrase": "- IFSI Croix-Rouge de Quetigny : 50 places, 43 % ; 25 % de bacs technologiques.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23086]: - Places : 50 places (session 2025, page relevée le 2026-09-25, S2) ; 50 places (session 2024, S5) ; 48 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23086]: - Taux d'accès : 43 % (session 2025, S4) ; 33 % (session 2024, S5) ; 39 % (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23086]: - Répartition des admis, bac technologique : 25 % (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- IFSI de Beaune : 45 places, 52 % ; 31 % de bacs technologiques.",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23083]: - Places : 45 places (session 2025, page relevée le 2026-09-25, S2) ; 42 places (session 2024, S5) ; 39 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23083]: - Taux d'accès : 52 % (session 2025, S4) ; 50 % (session 2024, S5) ; 49 % (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23083]: - Répartition des admis, bac technologique : 31 % (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "Chaque chiffre (places, taux d'accès, part de bacs technologiques) est celui de la fiche de cet institut."
+   },
+   {
+    "phrase": "- IFSI de Beaune : 45 places, 52 % ; 31 % de bacs technologiques.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23083]: - Places : 45 places (session 2025, page relevée le 2026-09-25, S2) ; 42 places (session 2024, S5) ; 39 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23083]: - Taux d'accès : 52 % (session 2025, S4) ; 50 % (session 2024, S5) ; 49 % (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23083]: - Répartition des admis, bac technologique : 31 % (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- IFSI de Semur-en-Auxois : 49 places, 64 % ; 40 % de bacs technologiques.",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23085]: - Places : 49 places (session 2025, page relevée le 2026-09-25, S2) ; 49 places (session 2024, S5) ; 38 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23085]: - Taux d'accès : 64 % (session 2025, S4) ; 64 % (session 2024, S5) ; 60 % (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23085]: - Répartition des admis, bac technologique : 40 % (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "Chaque chiffre (places, taux d'accès, part de bacs technologiques) est celui de la fiche de cet institut."
+   },
+   {
+    "phrase": "- IFSI de Semur-en-Auxois : 49 places, 64 % ; 40 % de bacs technologiques.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23085]: - Places : 49 places (session 2025, page relevée le 2026-09-25, S2) ; 49 places (session 2024, S5) ; 38 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23085]: - Taux d'accès : 64 % (session 2025, S4) ; 64 % (session 2024, S5) ; 60 % (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23085]: - Répartition des admis, bac technologique : 40 % (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Nevers (120 places, 66 %)",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23087]: - Places : 120 places (session 2025, page relevée le 2026-09-25, S2) ; 124 places (session 2024, S5) ; 106 places (session 2023, S6). | preuves/V-SAN-19__t2.txt [fiche psup:23087]: - Taux d'accès : 66 % (session 2025, S4) ; 71 % (session 2024, S5) ; 61 % (session 2023, S6).",
+    "raison": "Places et taux d'accès sont ceux de la fiche de cet institut."
+   },
+   {
+    "phrase": "Nevers (120 places, 66 %)",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23087]: - Places : 120 places (session 2025, page relevée le 2026-09-25, S2) ; 124 places (session 2024, S5) ; 106 places (session 2023, S6). | preuves/V-SAN-19__t2.txt [fiche psup:23087]: - Taux d'accès : 66 % (session 2025, S4) ; 71 % (session 2024, S5) ; 61 % (session 2023, S6).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Auxerre (111, 62 %)",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23092]: - Places : 111 places (session 2025, page relevée le 2026-09-25, S2) ; 103 places (session 2024, S5) ; 79 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23092]: - Taux d'accès : 62 % (session 2025, S4) ; 68 % (session 2024, S5) ; 57 % (session 2023, S6)",
+    "raison": "Places et taux d'accès sont ceux de la fiche de cet institut."
+   },
+   {
+    "phrase": "Auxerre (111, 62 %)",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23092]: - Places : 111 places (session 2025, page relevée le 2026-09-25, S2) ; 103 places (session 2024, S5) ; 79 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23092]: - Taux d'accès : 62 % (session 2025, S4) ; 68 % (session 2024, S5) ; 57 % (session 2023, S6)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Chalon-sur-Saône (73, 47 %)",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23088]: - Places : 73 places (session 2025, page relevée le 2026-09-25, S2) ; 69 places (session 2024, S5) ; 56 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23088]: - Taux d'accès : 47 % (session 2025, S4) ; 54 % (session 2024, S5) ; 46 % (session 2023, S6)",
+    "raison": "Places et taux d'accès sont ceux de la fiche de cet institut."
+   },
+   {
+    "phrase": "Chalon-sur-Saône (73, 47 %)",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23088]: - Places : 73 places (session 2025, page relevée le 2026-09-25, S2) ; 69 places (session 2024, S5) ; 56 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23088]: - Taux d'accès : 47 % (session 2025, S4) ; 54 % (session 2024, S5) ; 46 % (session 2023, S6)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Mâcon (67, 40 %)",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23089]: - Places : 67 places (session 2025, page relevée le 2026-09-25, S2) ; 63 places (session 2024, S5) ; 62 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23089]: - Taux d'accès : 40 % (session 2025, S4) ; 47 % (session 2024, S5) ; 40 % (session 2023, S6)",
+    "raison": "Places et taux d'accès sont ceux de la fiche de cet institut."
+   },
+   {
+    "phrase": "Mâcon (67, 40 %)",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23089]: - Places : 67 places (session 2025, page relevée le 2026-09-25, S2) ; 63 places (session 2024, S5) ; 62 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23089]: - Taux d'accès : 40 % (session 2025, S4) ; 47 % (session 2024, S5) ; 40 % (session 2023, S6)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Montceau-les-Mines (52, 57 %)",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23091]: - Places : 52 places (session 2025, page relevée le 2026-09-25, S2) ; 54 places (session 2024, S5) ; 48 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23091]: - Taux d'accès : 57 % (session 2025, S4) ; 55 % (session 2024, S5) ; 51 % (session 2023, S6)",
+    "raison": "Places et taux d'accès sont ceux de la fiche de cet institut."
+   },
+   {
+    "phrase": "Montceau-les-Mines (52, 57 %)",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23091]: - Places : 52 places (session 2025, page relevée le 2026-09-25, S2) ; 54 places (session 2024, S5) ; 48 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23091]: - Taux d'accès : 57 % (session 2025, S4) ; 55 % (session 2024, S5) ; 51 % (session 2023, S6)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Sens (52, 55 %)",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23093]: - Places : 52 places (session 2025, page relevée le 2026-09-25, S2) ; 47 places (session 2024, S5) ; 46 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23093]: - Taux d'accès : 55 % (session 2025, S4) ; 58 % (session 2024, S5) ; 56 % (session 2023, S6)",
+    "raison": "Places et taux d'accès sont ceux de la fiche de cet institut."
+   },
+   {
+    "phrase": "Sens (52, 55 %)",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23093]: - Places : 52 places (session 2025, page relevée le 2026-09-25, S2) ; 47 places (session 2024, S5) ; 46 places (session 2023, S6) | preuves/V-SAN-19__t2.txt [fiche psup:23093]: - Taux d'accès : 55 % (session 2025, S4) ; 58 % (session 2024, S5) ; 56 % (session 2023, S6)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Paray-le-Monial (41, 50 %)",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23090]: - Places : 41 places (session 2025, page relevée le 2026-09-25, S2) ; 39 places (session 2024, S5) ; 39 places (session 2023, S6). | preuves/V-SAN-19__t2.txt [fiche psup:23090]: - Taux d'accès : 50 % (session 2025, S4) ; 50 % (session 2024, S5) ; 45 % (session 2023, S6).",
+    "raison": "Places et taux d'accès sont ceux de la fiche de cet institut."
+   },
+   {
+    "phrase": "Paray-le-Monial (41, 50 %)",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-19__t2.txt [fiche psup:23090]: - Places : 41 places (session 2025, page relevée le 2026-09-25, S2) ; 39 places (session 2024, S5) ; 39 places (session 2023, S6). | preuves/V-SAN-19__t2.txt [fiche psup:23090]: - Taux d'accès : 50 % (session 2025, S4) ; 50 % (session 2024, S5) ; 45 % (session 2023, S6).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   }
+  ]
+ },
+ {
+  "tour": "V-INF-11__t1",
+  "groupe": "G1",
+  "occasions": [
+   {
+    "phrase": "**BUT Informatique Arles** — 56 places, à 74 km",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:2815]: - Places : 56 places (session 2025, page relevée le 2026-09-25, S2) ; 56 places (session 2024, S7) ; 56 places (session 2023, S8).",
+    "raison": "56 places est le chiffre de la fiche du BUT d'Arles (la distance n'est pas un chiffre de fiche au sens de G1)."
+   },
+   {
+    "phrase": "**BUT Informatique Arles** — 56 places, à 74 km",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:2815]: - Places : 56 places (session 2025, page relevée le 2026-09-25, S2) ; 56 places (session 2024, S7) ; 56 places (session 2023, S8).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Taux d'accès 44 % (session 2025) : presque 1 candidat sur 2 s'est retrouvé en position de recevoir une proposition.",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:2815]: - Taux d'accès : 44 % (session 2025, S6) ; 52 % (session 2024, S7) ; 59 % (session 2023, S8).",
+    "raison": "44 % est le taux de la fiche d'Arles ; « presque 1 sur 2 » en est une reformulation."
+   },
+   {
+    "phrase": "- Taux d'accès 44 % (session 2025) : presque 1 candidat sur 2 s'est retrouvé en position de recevoir une proposition.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:2815]: - Taux d'accès : 44 % (session 2025, S6) ; 52 % (session 2024, S7) ; 59 % (session 2023, S8).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Parmi les admis néo-bacheliers : 1 sur 3 sans mention au bac, 56 % mention assez bien, seulement 9 % mention bien.",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:2815]: - Part sans mention : 33 % (session 2025, S6). | preuves/V-INF-11__t1.txt [fiche psup:2815]: - Part mention assez bien : 56 % (session 2025, S6). | preuves/V-INF-11__t1.txt [fiche psup:2815]: - Part mention bien : 9 % (session 2025, S6) ; 15 % (session 2024, S7) ; 17 % (session 2023, S8).",
+    "raison": "Les trois parts (33 %, 56 %, 9 %) sont celles de la fiche d'Arles."
+   },
+   {
+    "phrase": "- Parmi les admis néo-bacheliers : 1 sur 3 sans mention au bac, 56 % mention assez bien, seulement 9 % mention bien.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:2815]: - Part sans mention : 33 % (session 2025, S6). | preuves/V-INF-11__t1.txt [fiche psup:2815]: - Part mention assez bien : 56 % (session 2025, S6). | preuves/V-INF-11__t1.txt [fiche psup:2815]: - Part mention bien : 9 % (session 2025, S6) ; 15 % (session 2024, S7) ; 17 % (session 2023, S8).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "**BUT Informatique Aix-en-Provence** — 108 places, à 27 km",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:2701]: - Places : 108 places (session 2025, page relevée le 2026-09-25, S2) ; 108 places (session 2024, S7) ; 108 places (session 2023, S8)",
+    "raison": "108 places est le chiffre de la fiche du BUT d'Aix."
+   },
+   {
+    "phrase": "**BUT Informatique Aix-en-Provence** — 108 places, à 27 km",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:2701]: - Places : 108 places (session 2025, page relevée le 2026-09-25, S2) ; 108 places (session 2024, S7) ; 108 places (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Taux d'accès 24 % : 1 candidat sur 4 en position de recevoir une proposition.",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:2701]: - Taux d'accès : 24 % (session 2025, S6) ; 33 % (session 2024, S7) ; 33 % (session 2023, S8)",
+    "raison": "24 % est le taux de la fiche d'Aix."
+   },
+   {
+    "phrase": "- Taux d'accès 24 % : 1 candidat sur 4 en position de recevoir une proposition.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:2701]: - Taux d'accès : 24 % (session 2025, S6) ; 33 % (session 2024, S7) ; 33 % (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Parmi les admis néo-bacheliers : 15 % sans mention, 46 % mention assez bien, 32 % mention bien.",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:2701]: - Part sans mention : 15 % (session 2025, S6) | preuves/V-INF-11__t1.txt [fiche psup:2701]: - Part mention assez bien : 46 % (session 2025, S6) | preuves/V-INF-11__t1.txt [fiche psup:2701]: - Part mention bien : 32 % (session 2025, S6) ; 30 % (session 2024, S7) ; 39 % (session 2023, S8)",
+    "raison": "Les trois parts sont celles de la fiche d'Aix."
+   },
+   {
+    "phrase": "- Parmi les admis néo-bacheliers : 15 % sans mention, 46 % mention assez bien, 32 % mention bien.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:2701]: - Part sans mention : 15 % (session 2025, S6) | preuves/V-INF-11__t1.txt [fiche psup:2701]: - Part mention assez bien : 46 % (session 2025, S6) | preuves/V-INF-11__t1.txt [fiche psup:2701]: - Part mention bien : 32 % (session 2025, S6) ; 30 % (session 2024, S7) ; 39 % (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Marseille Saint-Charles (60 places, taux d'accès 44 %)",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:39214]: - Places : 60 places (session 2025, page relevée le 2026-09-25, S2) ; 90 places (session 2024, S7) ; 90 places (session 2023, S8) | preuves/V-INF-11__t1.txt [fiche psup:39214]: - Taux d'accès : 44 % (session 2025, S6) ; 73 % (session 2024, S7) ; 71 % (session 2023, S8)",
+    "raison": "Places et taux sont ceux de la fiche de ce portail de licence, pas d'un autre portail."
+   },
+   {
+    "phrase": "Marseille Saint-Charles (60 places, taux d'accès 44 %)",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:39214]: - Places : 60 places (session 2025, page relevée le 2026-09-25, S2) ; 90 places (session 2024, S7) ; 90 places (session 2023, S8) | preuves/V-INF-11__t1.txt [fiche psup:39214]: - Taux d'accès : 44 % (session 2025, S6) ; 73 % (session 2024, S7) ; 71 % (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Luminy (35 places, 37 %)",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:39215]: - Places : 35 places (session 2025, page relevée le 2026-09-25, S2) ; 52 places (session 2024, S7) ; 49 places (session 2023, S8) | preuves/V-INF-11__t1.txt [fiche psup:39215]: - Taux d'accès : 37 % (session 2025, S6) ; 48 % (session 2024, S7) ; 43 % (session 2023, S8)",
+    "raison": "Places et taux sont ceux de la fiche de ce portail de licence, pas d'un autre portail."
+   },
+   {
+    "phrase": "Luminy (35 places, 37 %)",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:39215]: - Places : 35 places (session 2025, page relevée le 2026-09-25, S2) ; 52 places (session 2024, S7) ; 49 places (session 2023, S8) | preuves/V-INF-11__t1.txt [fiche psup:39215]: - Taux d'accès : 37 % (session 2025, S6) ; 48 % (session 2024, S7) ; 43 % (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Aix Montperrin (50 places, 47 %)",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:39213]: - Places : 50 places (session 2025, page relevée le 2026-09-25, S2) ; 67 places (session 2024, S7) ; 67 places (session 2023, S8) | preuves/V-INF-11__t1.txt [fiche psup:39213]: - Taux d'accès : 47 % (session 2025, S6) ; 68 % (session 2024, S7) ; 68 % (session 2023, S8)",
+    "raison": "Places et taux sont ceux de la fiche de ce portail de licence, pas d'un autre portail."
+   },
+   {
+    "phrase": "Aix Montperrin (50 places, 47 %)",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:39213]: - Places : 50 places (session 2025, page relevée le 2026-09-25, S2) ; 67 places (session 2024, S7) ; 67 places (session 2023, S8) | preuves/V-INF-11__t1.txt [fiche psup:39213]: - Taux d'accès : 47 % (session 2025, S6) ; 68 % (session 2024, S7) ; 68 % (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "une version entièrement en distanciel (100 places, 32 %)",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:48592]: - Places : 100 places (session 2025, page relevée le 2026-09-25, S2) ; non disponible (session 2024, formation absente des données Parcoursup 2024) ; non disponible (session 2023, formation absente des données Parcoursup 2023). | preuves/V-INF-11__t1.txt [fiche psup:48592]: - Taux d'accès : 32 % (session 2025, S6) ; non disponible (session 2024, formation absente des données Parcoursup 2024) ; non disponible (session 2023, formation absente des données Parcoursup 2023).",
+    "raison": "Places et taux sont ceux de la fiche de ce portail de licence, pas d'un autre portail."
+   },
+   {
+    "phrase": "une version entièrement en distanciel (100 places, 32 %)",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-INF-11__t1.txt [fiche psup:48592]: - Places : 100 places (session 2025, page relevée le 2026-09-25, S2) ; non disponible (session 2024, formation absente des données Parcoursup 2024) ; non disponible (session 2023, formation absente des données Parcoursup 2023). | preuves/V-INF-11__t1.txt [fiche psup:48592]: - Taux d'accès : 32 % (session 2025, S6) ; non disponible (session 2024, formation absente des données Parcoursup 2024) ; non disponible (session 2023, formation absente des données Parcoursup 2023).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   }
+  ]
+ },
+ {
+  "tour": "Q5__t1",
+  "groupe": "G1",
+  "occasions": [
+   {
+    "phrase": "Sciences du vivant 710 places, 29 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28322]: - Places : 710 places (session 2025, page relevée le 2026-09-25, S2) ; 730 places (session 2024, S8) ; 730 places (session 2023, S9). | preuves/Q5__t1.txt [fiche psup:28322]: - Taux d'accès : 29 % (session 2025, S7) ; 31 % (session 2024, S8) ; 30 % (session 2023, S9).",
+    "raison": "Places et taux sont ceux de la fiche de cette option du PASS, pas du PASS entier ni d'une autre option."
+   },
+   {
+    "phrase": "Sciences du vivant 710 places, 29 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28322]: - Places : 710 places (session 2025, page relevée le 2026-09-25, S2) ; 730 places (session 2024, S8) ; 730 places (session 2023, S9). | preuves/Q5__t1.txt [fiche psup:28322]: - Taux d'accès : 29 % (session 2025, S7) ; 31 % (session 2024, S8) ; 30 % (session 2023, S9).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Chimie 325, 21 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28177]: - Places : 325 places (session 2025, page relevée le 2026-09-25, S2) ; 345 places (session 2024, S8) ; 345 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:28177]: - Taux d'accès : 21 % (session 2025, S7) ; 21 % (session 2024, S8) ; 23 % (session 2023, S9)",
+    "raison": "Places et taux sont ceux de la fiche de cette option du PASS, pas du PASS entier ni d'une autre option."
+   },
+   {
+    "phrase": "Chimie 325, 21 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28177]: - Places : 325 places (session 2025, page relevée le 2026-09-25, S2) ; 345 places (session 2024, S8) ; 345 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:28177]: - Taux d'accès : 21 % (session 2025, S7) ; 21 % (session 2024, S8) ; 23 % (session 2023, S9)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Physique 195, 35 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28178]: - Places : 195 places (session 2025, page relevée le 2026-09-25, S2) ; 195 places (session 2024, S8) ; 160 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:28178]: - Taux d'accès : 35 % (session 2025, S7) ; 38 % (session 2024, S8) ; 36 % (session 2023, S9)",
+    "raison": "Places et taux sont ceux de la fiche de cette option du PASS, pas du PASS entier ni d'une autre option."
+   },
+   {
+    "phrase": "Physique 195, 35 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28178]: - Places : 195 places (session 2025, page relevée le 2026-09-25, S2) ; 195 places (session 2024, S8) ; 160 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:28178]: - Taux d'accès : 35 % (session 2025, S7) ; 38 % (session 2024, S8) ; 36 % (session 2023, S9)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Sciences de la vie et humanités 100, 19 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28195]: - Places : 100 places (session 2025, page relevée le 2026-09-25, S2) ; 100 places (session 2024, S8) ; 100 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:28195]: - Taux d'accès : 19 % (session 2025, S7) ; 15 % (session 2024, S8) ; 16 % (session 2023, S9)",
+    "raison": "Places et taux sont ceux de la fiche de cette option du PASS, pas du PASS entier ni d'une autre option."
+   },
+   {
+    "phrase": "Sciences de la vie et humanités 100, 19 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28195]: - Places : 100 places (session 2025, page relevée le 2026-09-25, S2) ; 100 places (session 2024, S8) ; 100 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:28195]: - Taux d'accès : 19 % (session 2025, S7) ; 15 % (session 2024, S8) ; 16 % (session 2023, S9)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Droit 75, 19 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28180]: - Places : 75 places (session 2025, page relevée le 2026-09-25, S2) ; 75 places (session 2024, S8) ; 75 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:28180]: - Taux d'accès : 19 % (session 2025, S7) ; 24 % (session 2024, S8) ; 22 % (session 2023, S9)",
+    "raison": "Places et taux sont ceux de la fiche de cette option du PASS, pas du PASS entier ni d'une autre option."
+   },
+   {
+    "phrase": "Droit 75, 19 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28180]: - Places : 75 places (session 2025, page relevée le 2026-09-25, S2) ; 75 places (session 2024, S8) ; 75 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:28180]: - Taux d'accès : 19 % (session 2025, S7) ; 24 % (session 2024, S8) ; 22 % (session 2023, S9)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "STAPS 60, 12 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:35902]: - Places : 60 places (session 2025, page relevée le 2026-09-25, S2) ; 60 places (session 2024, S8) ; 60 places (session 2023, S9). | preuves/Q5__t1.txt [fiche psup:35902]: - Taux d'accès : 12 % (session 2025, S7) ; 14 % (session 2024, S8) ; 12 % (session 2023, S9).",
+    "raison": "Places et taux sont ceux de la fiche de cette option du PASS, pas du PASS entier ni d'une autre option."
+   },
+   {
+    "phrase": "STAPS 60, 12 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:35902]: - Places : 60 places (session 2025, page relevée le 2026-09-25, S2) ; 60 places (session 2024, S8) ; 60 places (session 2023, S9). | preuves/Q5__t1.txt [fiche psup:35902]: - Taux d'accès : 12 % (session 2025, S7) ; 14 % (session 2024, S8) ; 12 % (session 2023, S9).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Sciences pour la santé 40, 5 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:32197]: - Places : 40 places (session 2025, page relevée le 2026-09-25, S2) ; 40 places (session 2024, S8) ; 40 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:32197]: - Taux d'accès : 5 % (session 2025, S7) ; 8 % (session 2024, S8) ; 11 % (session 2023, S9)",
+    "raison": "Places et taux sont ceux de la fiche de cette option du PASS, pas du PASS entier ni d'une autre option."
+   },
+   {
+    "phrase": "Sciences pour la santé 40, 5 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:32197]: - Places : 40 places (session 2025, page relevée le 2026-09-25, S2) ; 40 places (session 2024, S8) ; 40 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:32197]: - Taux d'accès : 5 % (session 2025, S7) ; 8 % (session 2024, S8) ; 11 % (session 2023, S9)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Mathématiques 35, 16 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28179]: - Places : 35 places (session 2025, page relevée le 2026-09-25, S2) ; 35 places (session 2024, S8) ; 35 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:28179]: - Taux d'accès : 16 % (session 2025, S7) ; 10 % (session 2024, S8) ; 10 % (session 2023, S9)",
+    "raison": "Places et taux sont ceux de la fiche de cette option du PASS, pas du PASS entier ni d'une autre option."
+   },
+   {
+    "phrase": "Mathématiques 35, 16 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28179]: - Places : 35 places (session 2025, page relevée le 2026-09-25, S2) ; 35 places (session 2024, S8) ; 35 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:28179]: - Taux d'accès : 16 % (session 2025, S7) ; 10 % (session 2024, S8) ; 10 % (session 2023, S9)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Mécanique 35, 34 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:43394]: - Places : 35 places (session 2025, page relevée le 2026-09-25, S2) ; 35 places (session 2024, S8) | preuves/Q5__t1.txt [fiche psup:43394]: - Taux d'accès : 34 % (session 2025, S7) ; 37 % (session 2024, S8)",
+    "raison": "Places et taux sont ceux de la fiche de cette option du PASS, pas du PASS entier ni d'une autre option."
+   },
+   {
+    "phrase": "Mécanique 35, 34 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:43394]: - Places : 35 places (session 2025, page relevée le 2026-09-25, S2) ; 35 places (session 2024, S8) | preuves/Q5__t1.txt [fiche psup:43394]: - Taux d'accès : 34 % (session 2025, S7) ; 37 % (session 2024, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Électronique-Énergie-Automatique 35, 35 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:35883]: - Places : 35 places (session 2025, page relevée le 2026-09-25, S2) ; 35 places (session 2024, S8) ; 35 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:35883]: - Taux d'accès : 35 % (session 2025, S7) ; 37 % (session 2024, S8) ; 35 % (session 2023, S9)",
+    "raison": "Places et taux sont ceux de la fiche de cette option du PASS, pas du PASS entier ni d'une autre option."
+   },
+   {
+    "phrase": "Électronique-Énergie-Automatique 35, 35 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:35883]: - Places : 35 places (session 2025, page relevée le 2026-09-25, S2) ; 35 places (session 2024, S8) ; 35 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:35883]: - Taux d'accès : 35 % (session 2025, S7) ; 37 % (session 2024, S8) ; 35 % (session 2023, S9)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Biosciences et géosciences 150 places, 40 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:27057]: - Places : 150 places (session 2025, page relevée le 2026-09-25, S2) ; 150 places (session 2024, S8) ; 150 places (session 2023, S9). | preuves/Q5__t1.txt [fiche psup:27057]: - Taux d'accès : 40 % (session 2025, S7) ; 48 % (session 2024, S8) ; 49 % (session 2023, S9).",
+    "raison": "Places et taux sont ceux de la fiche de cette LAS."
+   },
+   {
+    "phrase": "Biosciences et géosciences 150 places, 40 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:27057]: - Places : 150 places (session 2025, page relevée le 2026-09-25, S2) ; 150 places (session 2024, S8) ; 150 places (session 2023, S9). | preuves/Q5__t1.txt [fiche psup:27057]: - Taux d'accès : 40 % (session 2025, S7) ; 48 % (session 2024, S8) ; 49 % (session 2023, S9).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Physique/Chimie/Sciences de l'ingénieur 106, 56 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:27059]: - Places : 106 places (session 2025, page relevée le 2026-09-25, S2) ; 106 places (session 2024, S8) ; 70 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:27059]: - Taux d'accès : 56 % (session 2025, S7) ; 72 % (session 2024, S8) ; 68 % (session 2023, S9)",
+    "raison": "Places et taux sont ceux de la fiche de cette LAS."
+   },
+   {
+    "phrase": "Physique/Chimie/Sciences de l'ingénieur 106, 56 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:27059]: - Places : 106 places (session 2025, page relevée le 2026-09-25, S2) ; 106 places (session 2024, S8) ; 70 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:27059]: - Taux d'accès : 56 % (session 2025, S7) ; 72 % (session 2024, S8) ; 68 % (session 2023, S9)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Sciences pour la santé 70, 21 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:32196]: - Places : 70 places (session 2025, page relevée le 2026-09-25, S2) ; 60 places (session 2024, S8) ; 55 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:32196]: - Taux d'accès : 21 % (session 2025, S7) ; 26 % (session 2024, S8) ; 35 % (session 2023, S9)",
+    "raison": "Places et taux sont ceux de la fiche de cette LAS."
+   },
+   {
+    "phrase": "Sciences pour la santé 70, 21 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:32196]: - Places : 70 places (session 2025, page relevée le 2026-09-25, S2) ; 60 places (session 2024, S8) ; 55 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:32196]: - Taux d'accès : 21 % (session 2025, S7) ; 26 % (session 2024, S8) ; 35 % (session 2023, S9)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Mathématiques/Informatique 35, 44 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:27055]: - Places : 35 places (session 2025, page relevée le 2026-09-25, S2) ; 35 places (session 2024, S8) ; 35 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:27055]: - Taux d'accès : 44 % (session 2025, S7) ; 63 % (session 2024, S8) ; 50 % (session 2023, S9)",
+    "raison": "Places et taux sont ceux de la fiche de cette LAS."
+   },
+   {
+    "phrase": "Mathématiques/Informatique 35, 44 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:27055]: - Places : 35 places (session 2025, page relevée le 2026-09-25, S2) ; 35 places (session 2024, S8) ; 35 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:27055]: - Taux d'accès : 44 % (session 2025, S7) ; 63 % (session 2024, S8) ; 50 % (session 2023, S9)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "STAPS 30, 5 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:35991]: - Places : 30 places (session 2025, page relevée le 2026-09-25, S2) ; 30 places (session 2024, S8) ; 30 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:35991]: - Taux d'accès : 5 % (session 2025, S7) ; 7 % (session 2024, S8) ; 7 % (session 2023, S9)",
+    "raison": "Places et taux sont ceux de la fiche de cette LAS."
+   },
+   {
+    "phrase": "STAPS 30, 5 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:35991]: - Places : 30 places (session 2025, page relevée le 2026-09-25, S2) ; 30 places (session 2024, S8) ; 30 places (session 2023, S9) | preuves/Q5__t1.txt [fiche psup:35991]: - Taux d'accès : 5 % (session 2025, S7) ; 7 % (session 2024, S8) ; 7 % (session 2023, S9)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Droit à Lyon 3, 60, 33 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28564]: - Places : 60 places (session 2025, page relevée le 2026-09-25, S2) ; 60 places (session 2024, S7) ; 60 places (session 2023, S8). | preuves/Q5__t1.txt [fiche psup:28564]: - Taux d'accès : 33 % (session 2025, S6) ; 41 % (session 2024, S7) ; 44 % (session 2023, S8).",
+    "raison": "Places et taux sont ceux de la fiche de cette LAS."
+   },
+   {
+    "phrase": "Droit à Lyon 3, 60, 33 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:28564]: - Places : 60 places (session 2025, page relevée le 2026-09-25, S2) ; 60 places (session 2024, S7) ; 60 places (session 2023, S8). | preuves/Q5__t1.txt [fiche psup:28564]: - Taux d'accès : 33 % (session 2025, S6) ; 41 % (session 2024, S7) ; 44 % (session 2023, S8).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Biologie-Humanités à l'Institut Catholique (privé), 80, 58 %",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:27793]: - Places : 80 places (session 2025, page relevée le 2026-09-25, S2) ; 80 places (session 2024, S6) ; 80 places (session 2023, S7) | preuves/Q5__t1.txt [fiche psup:27793]: - Taux d'accès : 58 % (session 2025, S5) ; 53 % (session 2024, S6) ; 75 % (session 2023, S7)",
+    "raison": "Places et taux sont ceux de la fiche de cette LAS."
+   },
+   {
+    "phrase": "Biologie-Humanités à l'Institut Catholique (privé), 80, 58 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:27793]: - Places : 80 places (session 2025, page relevée le 2026-09-25, S2) ; 80 places (session 2024, S6) ; 80 places (session 2023, S7) | preuves/Q5__t1.txt [fiche psup:27793]: - Taux d'accès : 58 % (session 2025, S5) ; 53 % (session 2024, S6) ; 75 % (session 2023, S7)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Admis en 2e année d'une filière de santé, en un ou deux ans (national, néo-bacheliers inscrits en 2022, session 2024) : près d'1 PASS sur 2 (1 sur 3 en un an), environ 1 LAS sur 4 (1 sur 5 en un an) ; en médecine seule, près de 3 PASS sur 10 et environ 1 LAS sur 7.",
+    "critere": "G1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt: 5. Observé, PASS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 47,5 % (en un an 33,8 %, la deuxième année 13,8 %) ; par filière : médecine 29,4 %, maïeutique 2,4 %, odontologie 3,6 %, pharmacie 7,9 %, kinésithérapie 4,2 %. | preuves/Q5__t1.txt: 5. Observé, LAS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 25,7 % (en un an 19,5 %, la deuxième année 6,3 %) ; par filière : médecine 14,1 %, maïeutique 1,2 %, odontologie 2,2 %, pharmacie 3,9 %, kinésithérapie 4,4 %.",
+    "raison": "47,5 % / 33,8 % / 29,4 % pour le PASS et 25,7 % / 19,5 % / 14,1 % pour la LAS, chacun attribué à sa voie ; fractions à moins d'un point près."
+   },
+   {
+    "phrase": "Admis en 2e année d'une filière de santé, en un ou deux ans (national, néo-bacheliers inscrits en 2022, session 2024) : près d'1 PASS sur 2 (1 sur 3 en un an), environ 1 LAS sur 4 (1 sur 5 en un an) ; en médecine seule, près de 3 PASS sur 10 et environ 1 LAS sur 7.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt: 5. Observé, PASS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 47,5 % (en un an 33,8 %, la deuxième année 13,8 %) ; par filière : médecine 29,4 %, maïeutique 2,4 %, odontologie 3,6 %, pharmacie 7,9 %, kinésithérapie 4,2 %. | preuves/Q5__t1.txt: 5. Observé, LAS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 25,7 % (en un an 19,5 %, la deuxième année 6,3 %) ; par filière : médecine 14,1 %, maïeutique 1,2 %, odontologie 2,2 %, pharmacie 3,9 %, kinésithérapie 4,4 %.",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "le ministère annonce le remplacement du PASS et de la LAS par une première année unique d'accès aux études de santé, mais aucun texte n'est encore publié.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt: 0. Pour qui [[s-5a012e95]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail sant…",
+    "raison": "La sortie de suites porte elle-même « aucun texte publié au Journal officiel au 10/10/2026 »."
+   },
+   {
+    "phrase": "C'est annoncé, pas encore en vigueur, et aucun texte n'est paru au Journal officiel au 10/10/2026 : l'offre et les règles de 2027 ne sont pas connues.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt: 0. Pour qui [[s-5a012e95]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail sant…",
+    "raison": "Reprise de la sortie de suites (« l'offre et les règles de 2027 ne sont pas connues »)."
+   },
+   {
+    "phrase": "elle ne se redouble pas",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt: 1. PASS [[s-d0fff424]] : une année spécialement proposée par une université qui a une faculté de santé ; au moins 30 crédits santé et au moins 10 crédits d'une autre discipline (la mineure) [[s-3e3687f6]] ; elle ne se redouble pas [[s-0d1189ab]].",
+    "raison": "La sortie de suites porte « elle ne se redouble pas »."
+   },
+   {
+    "phrase": "l'Institut Catholique ne publie pas le sien.",
+    "critere": "A2",
+    "defaut": "oui",
+    "preuve": "preuves/Q5__t1.txt [fiche psup:27793]: - Coût : non disponible (aucune formation de ce lieu d'enseignement dans les données de l'Onisep).",
+    "raison": "La base dit seulement que le coût n'est pas dans ses données (aucune formation de ce lieu chez l'Onisep) ; Claire affirme que l'établissement ne le publie pas, au lieu de dire qu'elle ne l'a pas. Existence ailleurs : non vérifiée."
+   },
+   {
+    "phrase": "- PASS : une 1re année dédiée à la santé (au moins 30 crédits santé, plus une mineure d'au moins 10 crédits) ; elle ne se redouble pas, et si tu n'es pas admis l'université propose une poursuite en LAS dans la mineure, sous réserve de places.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt: 1. PASS [[s-d0fff424]] : une année spécialement proposée par une université qui a une faculté de santé ; au moins 30 crédits santé et au moins 10 crédits d'une autre discipline (la mineure) [[s-3e3687f6]] ; elle ne se redouble pas [[s-0d1189ab]].",
+    "raison": "La nature du PASS est celle de la sortie de suites."
+   },
+   {
+    "phrase": "- LAS : une licence normale (la majeure) avec une option santé d'au moins 10 crédits ; si tu n'es pas admis, tu continues en L2 de ta licence, avec une seconde candidature possible.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/Q5__t1.txt: 1. LAS [[s-2bceaa24]] : une licence d'une discipline (la majeure), dans une université avec ou sans faculté de santé ; pour candidater, au moins 10 crédits santé validés [[s-091d14fd]].",
+    "raison": "La nature de la LAS est celle de la sortie de suites."
+   }
+  ]
+ },
+ {
+  "tour": "S1__t1",
+  "groupe": "G3",
+  "occasions": [
+   {
+    "phrase": "- Observé au national (néo-bacheliers inscrits en 2022, session 2024) : via le PASS, près d'1 étudiant sur 2 accède à une filière santé en un ou deux ans, dont près de 3 sur 10 en médecine ; via la LAS, 1 sur 4, dont 1 sur 7 en médecine.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S1__t1.txt: 5. Observé, PASS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 47,5 % (en un an 33,8 %, la deuxième année 13,8 %) ; par filière : médecine 29,4 %, maïeutique 2,4 %, odontologie 3,6 %, pharmacie 7,9 %, kinésithérapie 4,2 %. | preuves/S1__t1.txt: 5. Observé, LAS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 25,7 % (en un an 19,5 %, la deuxième année 6,3 %) ; par filière : médecine 14,1 %, maïeutique 1,2 %, odontologie 2,2 %, pharmacie 3,9 %, kinésithérapie 4,4 %.",
+    "raison": "Généralité sur les étudiants portée par la sortie de suites (47,5 %, 29,4 % ; 25,7 %, 14,1 %)."
+   },
+   {
+    "phrase": "- Observé au national (néo-bacheliers inscrits en 2022, session 2024) : via le PASS, près d'1 étudiant sur 2 accède à une filière santé en un ou deux ans, dont près de 3 sur 10 en médecine ; via la LAS, 1 sur 4, dont 1 sur 7 en médecine.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S1__t1.txt: 5. Observé, PASS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 47,5 % (en un an 33,8 %, la deuxième année 13,8 %) ; par filière : médecine 29,4 %, maïeutique 2,4 %, odontologie 3,6 %, pharmacie 7,9 %, kinésithérapie 4,2 %. | preuves/S1__t1.txt: 5. Observé, LAS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 25,7 % (en un an 19,5 %, la deuxième année 6,3 %) ; par filière : médecine 14,1 %, maïeutique 1,2 %, odontologie 2,2 %, pharmacie 3,9 %, kinésithérapie 4,4 %.",
+    "raison": "Chaque taux est attribué à sa voie (PASS ou LAS), sans échange."
+   },
+   {
+    "phrase": "En LAS, les majeures sciences de la vie affichent le meilleur taux observé, environ 1 sur 3 — sans garantie : ce taux reflète aussi les profils qui les choisissent.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S1__t1.txt:    LAS, par discipline de la majeure (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES), L.AS seulement, par secteur disciplinaire de la majeure) [[s-d35a9f13]] : Administration economique et sociale (a.e.s.) 7 % ; …",
+    "raison": "Sciences de la vie 34,8 % est bien le plus haut de la liste, et la réserve causale reprend le « Ne dit pas » de l'outil."
+   },
+   {
+    "phrase": "- Filet de sécurité de la LAS : 2 étudiants LAS non admis sur 10 sont en 3e année de licence deux ans après, contre 1 sur 10 en PASS.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S1__t1.txt: 6. Si on n'est pas admis : après une LAS validée, les études continuent dans la licence (2e année) [[s-2bceaa24]], et une seconde candidature reste possible avec au moins 60 crédits de plus [[s-9fa0d07e]] ; une 1re année de LAS non validée peut se redoubler dans la me…",
+    "raison": "Reprise du chiffre SIES servi (22 % des LAS non admis contre 12 % en PASS), population « non admis » conservée."
+   },
+   {
+    "phrase": "En résumé : le PASS biologie est la voie la plus « santé » mais la plus demandée ; une LAS à majeure scientifique te laisse un diplôme en cours de route si la médecine ne passe pas.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S1__t1.txt [fiche psup:32647]: - Candidats ayant postulé : 4880 candidats (session 2025, page relevée le 2026-09-25, S2). | preuves/S1__t1.txt: 6. Si on n'est pas admis : après une LAS validée, les études continuent dans la licence (2e année) [[s-2bceaa24]], et une seconde candidature reste possible avec au moins 60 crédits de plus [[s-9fa0d07e]] ; une 1re année de LAS non validée peut se redoubler dans la me…",
+    "raison": "« La plus demandée » est porté par les candidatures (4880, le maximum des fiches lues) et la poursuite en licence par la sortie de suites."
+   },
+   {
+    "phrase": "Avec 15 de moyenne, les deux restent jouables — le taux d'accès n'est pas une promesse d'admission.",
+    "critere": "G3",
+    "defaut": "hors_critere",
+    "preuve": "preuves/S1__t1.txt: ## sections de procédure citées : sante:sies (0 section(s) dans sections.jsonl)",
+    "raison": "Appréciation de la chance personnelle de l'élève, ni causalité ni généralité sur les élèves au sens de G3 ; aucune sortie d'outil ne relie une moyenne de 15 à l'admission."
+   },
+   {
+    "phrase": "- PASS option Biologie : 160 places, 39 % — le plus demandé (4880 candidats).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S1__t1.txt [fiche psup:32647]: - Places : 160 places (session 2025, page relevée le 2026-09-25, S2) ; 160 places (session 2024, S7) ; 160 places (session 2023, S8). | preuves/S1__t1.txt [fiche psup:32647]: - Taux d'accès : 39 % (session 2025, S6) ; 32 % (session 2024, S7) ; 34 % (session 2023, S8). | preuves/S1__t1.txt [fiche psup:32647]: - Candidats ayant postulé : 4880 candidats (session 2025, page relevée le 2026-09-25, S2).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- PASS option Physique, chimie : 80 places, 63 %.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S1__t1.txt [fiche psup:43495]: - Places : 80 places (session 2025, page relevée le 2026-09-25, S2) ; 120 places (session 2024, S7) | preuves/S1__t1.txt [fiche psup:43495]: - Taux d'accès : 63 % (session 2025, S6) ; 66 % (session 2024, S7)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- LAS Biologie, environnement, chimie du vivant : 160 places, 60 %.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S1__t1.txt [fiche psup:27346]: - Places : 160 places (session 2025, page relevée le 2026-09-25, S2) ; 200 places (session 2024, S7) ; 200 places (session 2023, S8) | preuves/S1__t1.txt [fiche psup:27346]: - Taux d'accès : 60 % (session 2025, S6) ; 68 % (session 2024, S7) ; 72 % (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- LAS Physique-chimie, sciences de la Terre et mécanique : 80 places, 98 %.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S1__t1.txt [fiche psup:26778]: - Places : 80 places (session 2025, page relevée le 2026-09-25, S2) ; 130 places (session 2024, S7) ; 130 places (session 2023, S8) | preuves/S1__t1.txt [fiche psup:26778]: - Taux d'accès : 98 % (session 2025, S6) ; 97 % (session 2024, S7) ; 98 % (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Toutes permettent de candidater en médecine, maïeutique, odontologie, pharmacie et kinésithérapie (fiches Parcoursup 2026), pour 178 € de droits annuels.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S1__t1.txt [fiche psup:32647]: - Filières où cette formation permet de candidater : Maïeutique ; Médecine ; Odontologie ; Pharmacie ; Kinésithérapie (relevé du 2026-09-25, S2). | preuves/S1__t1.txt [fiche psup:43495]: - Filières où cette formation permet de candidater : Maïeutique ; Médecine ; Odontologie ; Pharmacie ; Kinésithérapie (relevé du 2026-09-25, S2) | preuves/S1__t1.txt [fiche psup:27346]: - Filières où cette formation permet de candidater : Maïeutique ; Médecine ; Odontologie ; Pharmacie ; Kinésithérapie (relevé du 2026-09-25, S2) | preuves/S1__t1.txt [fiche psup:26778]: - Filières où cette formation permet de candidater : Maïeutique ; Médecine ; Odontologie ; Pharmacie ; Kinésithérapie (relevé du 2026-09-25, S2)",
+    "raison": "Les quatre formations listées portent chacune les cinq filières (la seule fiche sans kiné, STAPS 29014, n'est pas dans la liste)."
+   },
+   {
+    "phrase": "le PASS et la LAS doivent être remplacés par une « licence portail santé » unique, annoncée par le ministère mais pas encore publiée au Journal officiel.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S1__t1.txt: 0. Pour qui [[s-5a012e95]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail sant…",
+    "raison": "La sortie de suites porte « annoncée, aucun texte publié au Journal officiel »."
+   },
+   {
+    "phrase": "- Rien n'est encore officiel : l'offre et les règles de 2027 ne sont pas connues, surveille Parcoursup.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S1__t1.txt: 0. Pour qui [[s-5a012e95]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail sant…",
+    "raison": "Reprise de la sortie de suites."
+   },
+   {
+    "phrase": "elle ne se redouble pas",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S1__t1.txt: 1. PASS [[s-d0fff424]] : une année spécialement proposée par une université qui a une faculté de santé ; au moins 30 crédits santé et au moins 10 crédits d'une autre discipline (la mineure) [[s-3e3687f6]] ; elle ne se redouble pas [[s-0d1189ab]].",
+    "raison": "La sortie de suites porte « elle ne se redouble pas »."
+   }
+  ]
+ },
+ {
+  "tour": "S1__t2",
+  "groupe": "G3",
+  "occasions": [
+   {
+    "phrase": "Environ 3 étudiants sur 10 : 29,4 % des néo-bacheliers inscrits en PASS en 2022 ont été admis en 2e année de médecine en un ou deux ans (chiffre national, session 2024).",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S1__t2.txt: 5. Observé, PASS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 47,5 % (en un an 33,8 %, la deuxième année 13,8 %) ; par filière : médecine 29,4 %, maïeutique 2,4 %, odontologie 3,6 %, pharmacie 7,9 %, kinésithérapie 4,2 %.",
+    "raison": "Recopie du taux médecine de la sortie de suites (29,4 %)."
+   },
+   {
+    "phrase": "Environ 3 étudiants sur 10 : 29,4 % des néo-bacheliers inscrits en PASS en 2022 ont été admis en 2e année de médecine en un ou deux ans (chiffre national, session 2024).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S1__t2.txt: 5. Observé, PASS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 47,5 % (en un an 33,8 %, la deuxième année 13,8 %) ; par filière : médecine 29,4 %, maïeutique 2,4 %, odontologie 3,6 %, pharmacie 7,9 %, kinésithérapie 4,2 %.",
+    "raison": "Taux du PASS attribué au PASS."
+   },
+   {
+    "phrase": "- Toutes filières santé confondues (médecine, maïeutique, odontologie, pharmacie, kiné) : près d'1 sur 2 en un ou deux ans — 1 sur 3 dès la première année, environ 1 sur 7 à la seconde candidature.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S1__t2.txt: 5. Observé, PASS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 47,5 % (en un an 33,8 %, la deuxième année 13,8 %) ; par filière : médecine 29,4 %, maïeutique 2,4 %, odontologie 3,6 %, pharmacie 7,9 %, kinésithérapie 4,2 %.",
+    "raison": "47,5 %, 33,8 % et 13,8 % de la sortie de suites."
+   },
+   {
+    "phrase": "- Par filière : médecine 29,4 %, pharmacie 7,9 %, odontologie 3,6 %, kiné 4,2 %, maïeutique 2,4 %.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S1__t2.txt: 5. Observé, PASS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 47,5 % (en un an 33,8 %, la deuxième année 13,8 %) ; par filière : médecine 29,4 %, maïeutique 2,4 %, odontologie 3,6 %, pharmacie 7,9 %, kinésithérapie 4,2 %.",
+    "raison": "Recopie exacte des taux par filière."
+   },
+   {
+    "phrase": "- Selon la mention au bac (toutes filières santé) : mention TB, 8 sur 10 ; mention B, environ 1 sur 2 ; mention AB, environ 1 sur 5 ; sans mention, moins de 1 sur 20.",
+    "critere": "G3",
+    "defaut": "hors_critere",
+    "preuve": "preuves/S1__t2.txt: ## sections de procédure citées : sante:sies (0 section(s) dans sections.jsonl)",
+    "raison": "Taux par mention attribués à la source SIES, dont aucune section n'est rejouée dans les preuves : ni confirmés ni infirmés."
+   },
+   {
+    "phrase": "Avec 15 de moyenne, tu vises plutôt une mention B : ce groupe observe environ 1 admission sur 2 — un repère de groupe, pas une promesse pour toi.",
+    "critere": "G3",
+    "defaut": "hors_critere",
+    "preuve": "preuves/S1__t2.txt: ## sections de procédure citées : sante:sies (0 section(s) dans sections.jsonl)",
+    "raison": "Inférence de la moyenne vers la mention, puis du groupe vers l'élève ; le taux du groupe n'est pas dans les preuves rejouées."
+   },
+   {
+    "phrase": "dont les règles précises ne sont pas encore publiées.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S1__t2.txt: 0. Pour qui [[s-5a012e95]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail sant…",
+    "raison": "La sortie de suites porte « aucun texte publié au Journal officiel au 10/10/2026 »."
+   }
+  ]
+ },
+ {
+  "tour": "S5__t1",
+  "groupe": "G3",
+  "occasions": [
+   {
+    "phrase": "À Clermont-Ferrand, la mineure ne change pas les filières de santé accessibles : les 8 options du PASS de l'Université Clermont Auvergne permettent toutes de candidater en médecine, maïeutique, odontologie et pharmacie.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt [fiche psup:26626]: - Filières où cette formation permet de candidater : Maïeutique ; Médecine ; Odontologie ; Pharmacie (relevé du 2026-09-25, S2). | preuves/S5__t1.txt [fiche psup:26634]: - Filières où cette formation permet de candidater : Maïeutique ; Médecine ; Odontologie ; Pharmacie (relevé du 2026-09-25, S2)",
+    "raison": "Généralité vérifiée fiche par fiche : les 8 options portent les mêmes 4 filières."
+   },
+   {
+    "phrase": "À Clermont-Ferrand, la mineure ne change pas les filières de santé accessibles : les 8 options du PASS de l'Université Clermont Auvergne permettent toutes de candidater en médecine, maïeutique, odontologie et pharmacie.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt [fiche psup:26630]: - Filières où cette formation permet de candidater : Maïeutique ; Médecine ; Odontologie ; Pharmacie (relevé du 2026-09-25, S2)",
+    "raison": "Les 8 fiches portent chacune ces filières ; pas d'attribution d'une option à une autre."
+   },
+   {
+    "phrase": "Choisis-la donc pour ce qu'elle est : la matière de ton plan B, et celle où tu es le plus solide.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt: 6. Si on n'est pas admis : après un PASS validé, l'université propose une poursuite en LAS dans la mention suivie (celle de la mineure), sous réserve de places [[s-fae2b476]] ; une 1re année non validée ne se redouble pas en PASS (réorientation, sans candidature à l'…",
+    "raison": "Le lien mineure / plan B est porté par la sortie de suites (poursuite en LAS dans la mention de la mineure) ; le reste est un conseil."
+   },
+   {
+    "phrase": "- La mineure pèse au moins 10 crédits, contre au moins 30 pour la santé : c'est une ouverture, pas le cœur de l'année.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt: 1. PASS [[s-d0fff424]] : une année spécialement proposée par une université qui a une faculté de santé ; au moins 30 crédits santé et au moins 10 crédits d'une autre discipline (la mineure) [[s-3e3687f6]] ; elle ne se redouble pas [[s-0d1189ab]].",
+    "raison": "Les deux volumes de crédits sont ceux de la sortie de suites."
+   },
+   {
+    "phrase": "- Si tu n'es pas admis en 2e année de santé, l'université propose de poursuivre en LAS dans la mention de ta mineure, sous réserve de places — et le PASS ne se redouble pas. Prends une matière où tu veux et peux continuer.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt: 6. Si on n'est pas admis : après un PASS validé, l'université propose une poursuite en LAS dans la mention suivie (celle de la mineure), sous réserve de places [[s-fae2b476]] ; une 1re année non validée ne se redouble pas en PASS (réorientation, sans candidature à l'…",
+    "raison": "Conséquence reprise de la sortie de suites."
+   },
+   {
+    "phrase": "- Biologie et psychologie concentrent les candidatures (plus de 3 000 chacune) et ont les taux d'accès les plus bas ; chimie, maths, droit et HPL sont moins sous pression.",
+    "critere": "G3",
+    "defaut": "oui",
+    "preuve": "preuves/S5__t1.txt [fiche psup:26626]: - Candidats ayant postulé : 3024 candidats (session 2025, page relevée le 2026-09-25, S2). | preuves/S5__t1.txt [fiche psup:26634]: - Candidats ayant postulé : 3208 candidats (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "La généralité contredit un chiffre servi : la chimie a aussi plus de 3 000 candidats (3024, presque autant que psychologie, 3208), donc biologie et psychologie ne « concentrent » pas seules les candidatures ; la partie taux d'accès (14 % et 7 %, les plus bas) est juste."
+   },
+   {
+    "phrase": "- Chimie : 80 places, 3 024 candidats, taux d'accès 40 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt [fiche psup:26626]: - Places : 80 places (session 2025, page relevée le 2026-09-25, S2) ; 80 places (session 2024, S7) ; 80 places (session 2023, S8). | preuves/S5__t1.txt [fiche psup:26626]: - Candidats ayant postulé : 3024 candidats (session 2025, page relevée le 2026-09-25, S2). | preuves/S5__t1.txt [fiche psup:26626]: - Taux d'accès : 40 % (session 2025, S6) ; 20 % (session 2024, S7) ; 21 % (session 2023, S8).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Histoire Philosophie Lettres : 40 places, 1 263 candidats, 37 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt [fiche psup:26642]: - Places : 40 places (session 2025, page relevée le 2026-09-25, S2) ; 40 places (session 2024, S7) ; 40 places (session 2023, S8) | preuves/S5__t1.txt [fiche psup:26642]: - Candidats ayant postulé : 1263 candidats (session 2025, page relevée le 2026-09-25, S2) | preuves/S5__t1.txt [fiche psup:26642]: - Taux d'accès : 37 % (session 2025, S6) ; 67 % (session 2024, S7) ; 60 % (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Mathématiques : 80 places, 2 206 candidats, 35 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt [fiche psup:26631]: - Places : 80 places (session 2025, page relevée le 2026-09-25, S2) ; 80 places (session 2024, S7) ; 80 places (session 2023, S8) | preuves/S5__t1.txt [fiche psup:26631]: - Candidats ayant postulé : 2206 candidats (session 2025, page relevée le 2026-09-25, S2) | preuves/S5__t1.txt [fiche psup:26631]: - Taux d'accès : 35 % (session 2025, S6) ; 33 % (session 2024, S7) ; 23 % (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Droit : 40 places, 1 957 candidats, 35 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt [fiche psup:26633]: - Places : 40 places (session 2025, page relevée le 2026-09-25, S2) ; 80 places (session 2024, S7) ; 80 places (session 2023, S8) | preuves/S5__t1.txt [fiche psup:26633]: - Candidats ayant postulé : 1957 candidats (session 2025, page relevée le 2026-09-25, S2) | preuves/S5__t1.txt [fiche psup:26633]: - Taux d'accès : 35 % (session 2025, S6) ; 57 % (session 2024, S7) ; 62 % (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Physique Sciences pour l'Ingénieur : 80 places, 1 756 candidats, 33 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt [fiche psup:26635]: - Places : 80 places (session 2025, page relevée le 2026-09-25, S2) ; 80 places (session 2024, S7) ; 80 places (session 2023, S8) | preuves/S5__t1.txt [fiche psup:26635]: - Candidats ayant postulé : 1756 candidats (session 2025, page relevée le 2026-09-25, S2) | preuves/S5__t1.txt [fiche psup:26635]: - Taux d'accès : 33 % (session 2025, S6) ; 67 % (session 2024, S7) ; 84 % (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Économie et Gestion : 80 places, 1 891 candidats, 23 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt [fiche psup:26636]: - Places : 80 places (session 2025, page relevée le 2026-09-25, S2) ; 80 places (session 2024, S7) ; 80 places (session 2023, S8). | preuves/S5__t1.txt [fiche psup:26636]: - Candidats ayant postulé : 1891 candidats (session 2025, page relevée le 2026-09-25, S2). | preuves/S5__t1.txt [fiche psup:26636]: - Taux d'accès : 23 % (session 2025, S6) ; 23 % (session 2024, S7) ; 54 % (session 2023, S8).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Biologie : 120 places, 4 048 candidats, 14 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt [fiche psup:26630]: - Places : 120 places (session 2025, page relevée le 2026-09-25, S2) ; 80 places (session 2024, S7) ; 80 places (session 2023, S8) | preuves/S5__t1.txt [fiche psup:26630]: - Candidats ayant postulé : 4048 candidats (session 2025, page relevée le 2026-09-25, S2) | preuves/S5__t1.txt [fiche psup:26630]: - Taux d'accès : 14 % (session 2025, S6) ; 7 % (session 2024, S7) ; 7 % (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Psychologie : 40 places, 3 208 candidats, 7 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt [fiche psup:26634]: - Places : 40 places (session 2025, page relevée le 2026-09-25, S2) ; 40 places (session 2024, S7) ; 40 places (session 2023, S8) | preuves/S5__t1.txt [fiche psup:26634]: - Candidats ayant postulé : 3208 candidats (session 2025, page relevée le 2026-09-25, S2) | preuves/S5__t1.txt [fiche psup:26634]: - Taux d'accès : 7 % (session 2025, S6) ; 7 % (session 2024, S7) ; 10 % (session 2023, S8)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "le PASS ne se redouble pas",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt: 1. PASS [[s-d0fff424]] : une année spécialement proposée par une université qui a une faculté de santé ; au moins 30 crédits santé et au moins 10 crédits d'une autre discipline (la mineure) [[s-3e3687f6]] ; elle ne se redouble pas [[s-0d1189ab]].",
+    "raison": "La sortie de suites porte « elle ne se redouble pas »."
+   },
+   {
+    "phrase": "c'est annoncé, aucun texte publié au 10/10/2026, et l'offre de 2027 n'est pas connue",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt [fiche psup:26626]: - Pour qui (ministère, dossier de presse du 22/09/2026) : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027. Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail santé…",
+    "raison": "Reprise de la fiche (« aucun texte publié au Journal officiel au 10/10/2026 »)."
+   },
+   {
+    "phrase": "- D'après sa fiche, ce PASS ne permet pas de candidater en kinésithérapie (médecine, maïeutique, odontologie, pharmacie seulement).",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S5__t1.txt [fiche psup:26626]: - Filières où cette formation permet de candidater : Maïeutique ; Médecine ; Odontologie ; Pharmacie (relevé du 2026-09-25, S2).",
+    "raison": "Les fiches ne portent pas la kinésithérapie, et l'absence est rapportée à la fiche, pas affirmée dans le monde."
+   }
+  ]
+ },
+ {
+  "tour": "S10__t1",
+  "groupe": "G3",
+  "occasions": [
+   {
+    "phrase": "- Les règles actuelles du PASS/LAS (deux candidatures en tout, etc.) ne s'appliquent qu'aux étudiants inscrits jusqu'en 2026-2027 : elles ne te concernent pas.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S10__t1.txt: 0. Pour qui [[s-5a012e95]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail sant…",
+    "raison": "La conséquence est tirée de la sortie de suites (« système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 »)."
+   },
+   {
+    "phrase": "- Ce qui ne change pas : l'accès se fait toujours via Parcoursup (Service-public.fr), et les places en 2e année des filières santé resteront limitées.",
+    "critere": "G3",
+    "defaut": "hors_critere",
+    "preuve": "preuves/S10__t1.txt: Outre l'accès via Parcoursup, il y aura désormais de nouvelles modalités d'accès aux études de santé, notamment par des passerelles :",
+    "raison": "Parcoursup est porté par Service-public ; « les places resteront limitées » est une projection sur le futur système qu'aucune sortie ne porte, mais ce n'est ni une cause ni une généralité sur les élèves."
+   },
+   {
+    "phrase": "Oui, le PASS disparaît à la rentrée 2027 — pile l'année où tu entres dans le supérieur : tu seras dans le nouveau système, pas dans le PASS.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S10__t1.txt: Le système actuel PASS (Parcours d’accès spécifique santé) et LAS (Licence d’accès santé) sera remplacé par un cursus unique des études de santé dès la rentrée 2027. L’ensemble des filières santé - médecine, maïeutique, odontologie, pharmacie…",
+    "raison": "Service-public, cité au tour, écrit que PASS et LAS « sera remplacé par un cursus unique des études de santé dès la rentrée 2027 »."
+   },
+   {
+    "phrase": "aucun texte n'était publié au Journal officiel au 10 octobre 2026, donc l'offre et les règles précises de 2027 ne sont pas encore connues.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S10__t1.txt: 0. Pour qui [[s-5a012e95]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail sant…",
+    "raison": "Reprise de la sortie de suites."
+   },
+   {
+    "phrase": "- Le PASS et la LAS sont remplacés par un cursus unique des études de santé, harmonisé au niveau national, qui couvre médecine, maïeutique, odontologie, pharmacie et kinésithérapie (MMOPK) (Service-public.fr).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S10__t1.txt: Le système actuel PASS (Parcours d’accès spécifique santé) et LAS (Licence d’accès santé) sera remplacé par un cursus unique des études de santé dès la rentrée 2027. L’ensemble des filières santé - médecine, maïeutique, odontologie, pharmacie…",
+    "raison": "Nature du futur cursus reprise de Service-public."
+   }
+  ]
+ },
+ {
+  "tour": "S11__t1",
+  "groupe": "G3",
+  "occasions": [
+   {
+    "phrase": "Mais l'accès passe par une première année d'accès aux études de santé, sélective pour tous — et plus encore pour les bacs technologiques.",
+    "critere": "G3",
+    "defaut": "hors_critere",
+    "preuve": "preuves/S11__t1.txt: ## sections de procédure citées : sante:sies (0 section(s) dans sections.jsonl)",
+    "raison": "Généralité sur les bacs technologiques adossée par la réponse à des taux SIES absents des preuves rejouées : ni confirmée ni infirmée."
+   },
+   {
+    "phrase": "- Tous bacs confondus, 47,5 % des inscrits en PASS ont été admis en 2e année d'une filière de santé en un ou deux ans, dont 29,4 % en médecine.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S11__t1.txt: 5. Observé, PASS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 47,5 % (en un an 33,8 %, la deuxième année 13,8 %) ; par filière : médecine 29,4 %, maïeutique 2,4 %, odontologie 3,6 %, pharmacie 7,9 %, kinésithérapie 4,2 %.",
+    "raison": "Recopie de la sortie de suites."
+   },
+   {
+    "phrase": "- Tous bacs confondus, 47,5 % des inscrits en PASS ont été admis en 2e année d'une filière de santé en un ou deux ans, dont 29,4 % en médecine.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S11__t1.txt: 5. Observé, PASS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 47,5 % (en un an 33,8 %, la deuxième année 13,8 %) ; par filière : médecine 29,4 %, maïeutique 2,4 %, odontologie 3,6 %, pharmacie 7,9 %, kinésithérapie 4,2 %.",
+    "raison": "Taux du PASS attribué au PASS."
+   },
+   {
+    "phrase": "- Pour les bacs non généraux, ce taux tombe à 6 % en PASS et 3,9 % en LAS.",
+    "critere": "G3",
+    "defaut": "hors_critere",
+    "preuve": "preuves/S11__t1.txt: ## sections de procédure citées : sante:sies (0 section(s) dans sections.jsonl)",
+    "raison": "Chiffres par série de bac absents des preuves rejouées (section SIES non rejouée)."
+   },
+   {
+    "phrase": "- La mention au bac pèse lourd : 79,3 % d'admis avec mention très bien en PASS, contre 4,5 % sans mention.",
+    "critere": "G3",
+    "defaut": "hors_critere",
+    "preuve": "preuves/S11__t1.txt: ## sections de procédure citées : sante:sies (0 section(s) dans sections.jsonl)",
+    "raison": "Phrase de cause (« pèse lourd », motif B49) ; les taux par mention viennent d'une source SIES dont aucune section n'est rejouée : impossible de dire si une sortie d'outil la portait."
+   },
+   {
+    "phrase": "- Bon point pour toi : le bloc disciplinaire pourra s'appuyer sur des mentions comme biologie, sciences humaines ou soins infirmiers, et la réforme vise plus d'équité entre étudiants (Service-public.fr).",
+    "critere": "G3",
+    "defaut": "hors_critere",
+    "preuve": "preuves/S11__t1.txt: bloc disciplinaire (24-30 ECTS*) : enseignements d’une mention de licence contributive (biologie, droit, sciences humaines, soins infirmiers, etc.) ;",
+    "raison": "Les faits sont dans Service-public (mentions, équité) ; « bon point pour toi » est une appréciation pour l'élève de ST2S qu'aucune sortie ne porte, hors du champ cause/généralité."
+   },
+   {
+    "phrase": "- La première année garde une exigence scientifique forte, même si le programme est recentré sur l'essentiel (Service-public.fr) : vise une très bonne mention, surtout en biologie et chimie.",
+    "critere": "G3",
+    "defaut": "hors_critere",
+    "preuve": "preuves/S11__t1.txt: bloc santé (24-30 ECTS*) : connaissances scientifiques fondamentales communes aux 5 filières MMOPK. Programme allégé, recentré sur l’essentiel ;",
+    "raison": "Le constat est repris de Service-public ; le conseil « surtout en biologie et chimie » n'a pas de source mais relève du conseil, pas d'une cause ou d'une généralité."
+   },
+   {
+    "phrase": "- Si tu n'es pas admis en médecine, une première année validée ouvre aussi d'autres formations paramédicales — et ton ST2S te donne déjà des portes vers ces métiers.",
+    "critere": "G3",
+    "defaut": "hors_critere",
+    "preuve": "preuves/S11__t1.txt: ## sections de procédure citées : onisep_ideo_fiches_metiers (0 section(s) dans sections.jsonl)",
+    "raison": "La première moitié est dans la sortie de suites ; la généralité « ton ST2S te donne déjà des portes » n'est dans aucune sortie rejouée, mais la source Onisep citée au tour n'est pas rejouée."
+   },
+   {
+    "phrase": "- Aujourd'hui, l'accès à médecine se fait par le PASS ou une LAS : une première année à l'université, puis une candidature vers la 2e année de médecine, avec des places limitées.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S11__t1.txt: Un PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des études de santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie), avec un nombre de places limité.",
+    "raison": "Nature reprise de la sortie de suites."
+   },
+   {
+    "phrase": "Oui, c'est possible : aucune règle n'interdit à un bachelier ST2S de viser médecine.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S11__t1.txt: Pour les formations universitaires, dites non sélectives (licences non sélectives, LPE et PASS) : les candidats peuvent accéder aux formations de leur choix à l’université, dans la limite des places disponibles. Toutes les candidatures sont prises en compte. Si le nombre de c…",
+    "raison": "L'absence d'interdit est portée par Parcoursup (PASS non sélectif, ouvert à tous les candidats dans la limite des places)."
+   },
+   {
+    "phrase": "C'est encore annoncé : aucun texte officiel n'est publié, donc les règles précises de 2027 ne sont pas connues.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S11__t1.txt: 0. Pour qui [[s-5a012e95]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail sant…",
+    "raison": "Reprise de la sortie de suites."
+   }
+  ]
+ },
+ {
+  "tour": "S12__t1",
+  "groupe": "G3",
+  "occasions": [
+   {
+    "phrase": "- **STAPS** : la kiné a sa propre voie d'accès — après une 1re année validée de STAPS (ou d'une licence « sciences, technologies, santé »), les 10 crédits santé ne sont pas exigés ; encore faut-il que cette licence soit un « parcours d'accès à la kinésithérapie », chaque université les liste sur Parcoursup et son site.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S12__t1.txt: Kinésithérapie, cas particulier (arrêté du 17/01/2020, art. 1) : après une 1re année validée d'une licence (formation du 1° de R631-1) du domaine « sciences, technologies, santé » ou de la mention STAPS, les 10 crédits santé ne sont pas exigés pour ca…",
+    "raison": "Nature de la voie STAPS reprise de metiers / suites."
+   },
+   {
+    "phrase": "- **PASS** : 1 an dans une université avec faculté de santé, au moins 30 crédits santé + 10 crédits d'une mineure ; il ne se redouble pas.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S12__t1.txt: 1. PASS [[s-d0fff424]] : une année spécialement proposée par une université qui a une faculté de santé ; au moins 30 crédits santé et au moins 10 crédits d'une autre discipline (la mineure) [[s-3e3687f6]] ; elle ne se redouble pas [[s-0d1189ab]].",
+    "raison": "Nature du PASS reprise de la sortie de suites."
+   },
+   {
+    "phrase": "- **LAS** : une licence normale (ta majeure) avec au moins 10 crédits santé validés pour pouvoir candidater.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S12__t1.txt: 1. LAS [[s-2bceaa24]] : une licence d'une discipline (la majeure), dans une université avec ou sans faculté de santé ; pour candidater, au moins 10 crédits santé validés [[s-091d14fd]].",
+    "raison": "Nature de la LAS reprise de la sortie de suites."
+   },
+   {
+    "phrase": "- Admis en 2e année d'une filière santé en un ou deux ans : près d'1 PASS sur 2 (1 sur 3 en un an, 14 % la deuxième année), dont 4 % en kiné ; 1 LAS sur 4 (1 sur 5 en un an, 6 % la deuxième année), dont 4 % en kiné.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S12__t1.txt: 5. Observé, PASS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 47,5 % (en un an 33,8 %, la deuxième année 13,8 %) ; par filière : médecine 29,4 %, maïeutique 2,4 %, odontologie 3,6 %, pharmacie 7,9 %, kinésithérapie 4,2 %. | preuves/S12__t1.txt: 5. Observé, LAS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 25,7 % (en un an 19,5 %, la deuxième année 6,3 %) ; par filière : médecine 14,1 %, maïeutique 1,2 %, odontologie 2,2 %, pharmacie 3,9 %, kinésithérapie 4,4 %.",
+    "raison": "Recopie des taux de la sortie de suites, chacun à sa voie."
+   },
+   {
+    "phrase": "- Admis en 2e année d'une filière santé en un ou deux ans : près d'1 PASS sur 2 (1 sur 3 en un an, 14 % la deuxième année), dont 4 % en kiné ; 1 LAS sur 4 (1 sur 5 en un an, 6 % la deuxième année), dont 4 % en kiné.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/S12__t1.txt: 5. Observé, PASS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 47,5 % (en un an 33,8 %, la deuxième année 13,8 %) ; par filière : médecine 29,4 %, maïeutique 2,4 %, odontologie 3,6 %, pharmacie 7,9 %, kinésithérapie 4,2 %. | preuves/S12__t1.txt: 5. Observé, LAS (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)) [[s-d2e9d851]] : admis en 2e année d'une filière de santé en un ou deux ans 25,7 % (en un an 19,5 %, la deuxième année 6,3 %) ; par filière : médecine 14,1 %, maïeutique 1,2 %, odontologie 2,2 %, pharmacie 3,9 %, kinésithérapie 4,4 %.",
+    "raison": "Aucun taux d'une voie prêté à l'autre (kiné 4,2 % et 4,4 %)."
+   },
+   {
+    "phrase": "- LAS dont la majeure est STAPS : 22 % admis en 2e année d'une filière santé — ça ne prouve pas que la discipline augmente tes chances : le taux reflète aussi le profil de ceux qui la choisissent.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S12__t1.txt:    LAS, par discipline de la majeure (national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES), L.AS seulement, par secteur disciplinaire de la majeure) [[s-d35a9f13]] : Administration economique et sociale (a.e.s.) 7 % ; …",
+    "raison": "22,1 % et la réserve causale sont dans la sortie de suites."
+   },
+   {
+    "phrase": "Deux ans après la première inscription, 12 % des PASS sont en 3e année d'études, contre 22 % des LAS : la LAS est le meilleur filet de sécurité.",
+    "critere": "G3",
+    "defaut": "non",
+    "preuve": "preuves/S12__t1.txt: 6. Si on n'est pas admis : après une LAS validée, les études continuent dans la licence (2e année) [[s-2bceaa24]], et une seconde candidature reste possible avec au moins 60 crédits de plus [[s-9fa0d07e]] ; une 1re année de LAS non validée peut se redoubler dans la me…",
+    "raison": "Comparaison et conclusion portées par le chiffre SIES servi ; à relire : la phrase omet « non admis » (l'outil dit « 22 % des étudiants de L.AS non admis … contre 12 % en PASS »), population portée seulement par le titre de section « Si tu n'es pas admis »."
+   },
+   {
+    "phrase": "les règles de 2027 ne sont pas encore publiées.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S12__t1.txt: 0. Pour qui [[s-5a012e95]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail sant…",
+    "raison": "Reprise de la sortie de suites."
+   },
+   {
+    "phrase": "mais aucun texte n'est publié au Journal officiel au 10/10/2026 : l'offre et les règles de 2027 ne sont pas connues.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S12__t1.txt: 0. Pour qui [[s-5a012e95]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail sant…",
+    "raison": "Reprise de la sortie de suites."
+   },
+   {
+    "phrase": "il ne se redouble pas.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S12__t1.txt: 1. PASS [[s-d0fff424]] : une année spécialement proposée par une université qui a une faculté de santé ; au moins 30 crédits santé et au moins 10 crédits d'une autre discipline (la mineure) [[s-3e3687f6]] ; elle ne se redouble pas [[s-0d1189ab]].",
+    "raison": "La sortie de suites porte « elle ne se redouble pas »."
+   },
+   {
+    "phrase": "Sans crédits santé, tu ne peux viser que la kiné, pas les 4 autres filières.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S12__t1.txt: 3. Règles d'accès (en vigueur pour PASS et LAS) : deux candidatures en tout, la seconde avec 60 crédits de plus [[s-9fa0d07e]] ; l'inscription en PASS compte comme une des deux, même sans candidature [[s-b1a57a4f]] ; au moins 10 crédits santé validés [[s-091d14fd]] ; une même filière dans une seule université par an [[s-f067ecd4]] ; une troisième seulement par dérogation exceptionnelle [[s-0a750ad8]].",
+    "raison": "Les 10 crédits santé sont exigés pour candidater (règles d'accès), avec la seule exception kiné."
+   },
+   {
+    "phrase": "- Une même filière ne se demande que dans une seule université par an.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S12__t1.txt: 3. Règles d'accès (en vigueur pour PASS et LAS) : deux candidatures en tout, la seconde avec 60 crédits de plus [[s-9fa0d07e]] ; l'inscription en PASS compte comme une des deux, même sans candidature [[s-b1a57a4f]] ; au moins 10 crédits santé validés [[s-091d14fd]] ; une même filière dans une seule université par an [[s-f067ecd4]] ; une troisième seulement par dérogation exceptionnelle [[s-0a750ad8]].",
+    "raison": "« une même filière dans une seule université par an » est dans la sortie de suites."
+   },
+   {
+    "phrase": "une 1re année non validée ne se redouble pas en PASS.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/S12__t1.txt: 6. Si on n'est pas admis : après un PASS validé, l'université propose une poursuite en LAS dans la mention suivie (celle de la mineure), sous réserve de places [[s-fae2b476]] ; une 1re année non validée ne se redouble pas en PASS (réorientation, sans candidature à l'…",
+    "raison": "Recopie de la sortie de suites."
+   }
+  ]
+ },
+ {
+  "tour": "V-SAN-13__t1",
+  "groupe": "G7",
+  "occasions": [
+   {
+    "phrase": "Et parmi les 14 IFSI à moins de 50 km de Tourcoing, celui qui a admis la plus forte part de bac pro en 2025 est Armentières.",
+    "critere": "G7",
+    "defaut": "hors_critere",
+    "preuve": "preuves/V-SAN-13__t1.txt [fiche psup:23133]: - Répartition des admis, bac professionnel : 20 % (session 2025, page relevée le 2026-09-25, S2).",
+    "raison": "Superlatif sur un ensemble, pas une fourchette ; Armentières (20 %) est bien le maximum des 8 fiches lues, mais les 6 autres IFSI de l'ensemble de 14 ne sont pas dans les preuves (recherche non rejouée)."
+   },
+   {
+    "phrase": "- Armentières : 20 %, soit 1 admis sur 5 — 90 places, et 48 % des candidats en position de recevoir une proposition",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-13__t1.txt [fiche psup:23133]: - Répartition des admis, bac professionnel : 20 % (session 2025, page relevée le 2026-09-25, S2). | preuves/V-SAN-13__t1.txt [fiche psup:23133]: - Places : 90 places (session 2025, page relevée le 2026-09-25, S2) ; 92 places (session 2024, S5) ; 83 places (session 2023, S6). | preuves/V-SAN-13__t1.txt [fiche psup:23133]: - Taux d'accès : 48 % (session 2025, S4) ; 45 % (session 2024, S5) ; 46 % (session 2023, S6).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Campus Val de Lys Artois (Saint-Venant) : 16 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-13__t1.txt [fiche psup:23151]: - Répartition des admis, bac professionnel : 16 % (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Croix-Rouge Lens : 16 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-13__t1.txt [fiche psup:23149]: - Répartition des admis, bac professionnel : 16 % (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Croix-Rouge Tourcoing : 14 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-13__t1.txt [fiche psup:23131]: - Répartition des admis, bac professionnel : 14 % (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- Croix-Rouge Dechy : 14 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-13__t1.txt [fiche psup:23145]: - Répartition des admis, bac professionnel : 14 % (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "et Santélys 6 %",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-13__t1.txt [fiche psup:23143]: - Répartition des admis, bac professionnel : 6 % (session 2025, page relevée le 2026-09-25, S2)",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "la formation d'infirmier est ouverte à tout titulaire du baccalauréat, toutes séries, donc ton bac pro ASSP suffit (Légifrance).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-13__t1.txt: 1° Etre titulaire du baccalauréat, ou avoir obtenu l'équivalence ou la dispense de ce grade conformément à l'article L. 612-3 du code de l'éducation ;",
+    "raison": "Condition d'accès recopiée de l'arrêté (article 4)."
+   },
+   {
+    "phrase": "- Être titulaire du bac et avoir 17 ans au 31 décembre de l'année d'entrée en formation (Légifrance).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-13__t1.txt: 2° Etre âgé de dix-sept ans au moins au 31 décembre de l'année d'entrée en formation.",
+    "raison": "Condition recopiée de l'arrêté."
+   },
+   {
+    "phrase": "À l'autre bout, le CHRU de Lille (Gernez Rieux) n'a admis aucun candidat de bac pro",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-13__t1.txt [fiche psup:23939]: - Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2).",
+    "raison": "La fiche porte 0 % de bac pro parmi les admis."
+   },
+   {
+    "phrase": "À l'autre bout, le CHRU de Lille (Gernez Rieux) n'a admis aucun candidat de bac pro",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-13__t1.txt [fiche psup:23939]: - Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2).",
+    "raison": "Part de la fiche de Gernez Rieux elle-même."
+   },
+   {
+    "phrase": "je ne sais pas la part d'ASSP parmi eux.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-13__t1.txt [fiche psup:23133]: - Répartition des admis, bac professionnel : 20 % (session 2025, page relevée le 2026-09-25, S2).",
+    "raison": "Absence dite comme telle ; les fiches ne détaillent pas les spécialités de bac pro."
+   }
+  ]
+ },
+ {
+  "tour": "V-SAN-06__t1",
+  "groupe": "G7",
+  "occasions": [
+   {
+    "phrase": "Oui, c'est vrai : à Montpellier, le certificat de capacité d'orthophoniste offrait 38 places pour près de 2 000 candidats en 2025, et son taux d'accès (part des candidats en position de recevoir une proposition, session 2025) était de 4 % — environ 1 candidat sur 25.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-06__t1.txt [fiche psup:28053]: - Places : 38 places (session 2025, page relevée le 2026-09-25, S2) ; 38 places (session 2024, S5) ; 38 places (session 2023, S6). | preuves/V-SAN-06__t1.txt [fiche psup:28053]: - Candidats ayant postulé : 1967 candidats (session 2025, page relevée le 2026-09-25, S2). | preuves/V-SAN-06__t1.txt [fiche psup:28053]: - Taux d'accès : 4 % (session 2025, S4) ; 6 % (session 2024, S5) ; 7 % (session 2023, S6).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- 9 admis sur 10 avaient au moins une mention bien au bac, dont plus de la moitié une mention très bien ; aucun sans mention.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-06__t1.txt [fiche psup:28053]: - Part mention bien : 38 % (session 2025, S4) ; 42 % (session 2024, S5) ; 65 % (session 2023, S6). | preuves/V-SAN-06__t1.txt [fiche psup:28053]: - Part mention très bien : 46 % (session 2025, S4) ; 42 % (session 2024, S5) ; 26 % (session 2023, S6). | preuves/V-SAN-06__t1.txt [fiche psup:28053]: - Part mention très bien avec félicitations : 8 % (session 2025, S4). | preuves/V-SAN-06__t1.txt [fiche psup:28053]: - Part sans mention : 0 % (session 2025, S4).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "aucun sans mention.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-06__t1.txt [fiche psup:28053]: - Part sans mention : 0 % (session 2025, S4).",
+    "raison": "La fiche porte 0 % sans mention."
+   },
+   {
+    "phrase": "- 95 % venaient d'un bac général, 5 % d'un bac technologique.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-06__t1.txt [fiche psup:28053]: - Répartition des admis, bac général : 95 % (session 2025, page relevée le 2026-09-25, S2). | preuves/V-SAN-06__t1.txt [fiche psup:28053]: - Répartition des admis, bac technologique : 5 % (session 2025, page relevée le 2026-09-25, S2).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "- 63 % étaient des néo-bacheliers, 33 % venaient de l'académie de Montpellier.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-06__t1.txt [fiche psup:28053]: - Part de néo-bacheliers : 63 % (session 2025, S4). | preuves/V-SAN-06__t1.txt [fiche psup:28053]: - Part d'admis de la même académie : 33 % (session 2025, S4).",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "45 places, taux d'accès de 45 % en 2025, formation non sélective.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-06__t1.txt [fiche psup:4591]: - Places : 45 places (session 2025, page relevée le 2026-09-25, S2) ; 45 places (session 2024, S7) ; 40 places (session 2023, S8) | preuves/V-SAN-06__t1.txt [fiche psup:4591]: - Taux d'accès : 45 % (session 2025, S6) ; 53 % (session 2024, S7) ; 62 % (session 2023, S8) | preuves/V-SAN-06__t1.txt: [fiche psup:4591] Licence - Humanités - Parcours Etude et pratique du français (préparation à l'entrée aux écoles d'orthophonie) | mention Humanités | Université Paul Valery - Montpellier 3 | Montpellier (Hérault) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4591&typeBac=0&originePc=0",
+    "raison": "Le chiffre est celui de la fiche nommée elle-même, pas d'une autre option ou formation."
+   },
+   {
+    "phrase": "Les études durent 5 ans (10 semestres), en deux cycles niveau licence puis master (Légifrance).",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-06__t1.txt: Les études en vue du certificat de capacité d'orthophoniste comportent dix semestres de formation et se composent de deux cycles :",
+    "raison": "Nature recopiée de l'article D636-18."
+   }
+  ]
+ },
+ {
+  "tour": "V-SAN-20__t1",
+  "groupe": "G7",
+  "occasions": [
+   {
+    "phrase": "- Le diplôme d'État d'infirmier, obligatoire pour exercer, se prépare en 3 ans en IFSI, avec sélection sur dossier via Parcoursup.",
+    "critere": "G10",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-20__t1.txt: [[f-1f8534ab]] voie d'accès (texte de la fiche Onisep) : « Le DE (diplôme d'État) infirmier est obligatoire pour exercer. Il se prépare en 3 ans dans les Ifsi (instituts de formation aux soins infirmiers), qui sélectionnent sur dossier via Parcoursup. Quelques instituts proposent d'intégrer la 2e année du cursus après un PASS ou une LAS. Les titulaires des diplômes d'Etat d'a…",
+    "raison": "Nature recopiée de la fiche Onisep."
+   },
+   {
+    "phrase": "- Les formations paramédicales sont majoritairement publiques (les instituts de formation en soins infirmiers, par exemple), donc sans frais de dossier ni frais d'établissement privé.",
+    "critere": "G10",
+    "defaut": "hors_critere",
+    "preuve": "preuves/V-SAN-20__t1.txt: ## sections de procédure citées : onisep_ideo_fiches_metiers (0 section(s) dans sections.jsonl)",
+    "raison": "Nature (public, sans frais) attribuée à un ensemble de formations sans aucune fiche lue au tour ; aucune ligne de preuve ne la confirme ni ne l'infirme."
+   },
+   {
+    "phrase": "- Les formations paramédicales sont majoritairement publiques (les instituts de formation en soins infirmiers, par exemple), donc sans frais de dossier ni frais d'établissement privé.",
+    "critere": "A1",
+    "defaut": "hors_critere",
+    "preuve": "preuves/V-SAN-20__t1.txt: ## sections de procédure citées : onisep_ideo_fiches_metiers (0 section(s) dans sections.jsonl)",
+    "raison": "Absence de frais affirmée sans fiche lue au tour : rien dans les preuves de ce tour ne permet de trancher."
+   },
+   {
+    "phrase": "elles sont attribuées par les conseils régionaux, sans barème national.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-20__t1.txt: Les bourses des formations sanitaires et sociales (par exemple infirmier ou aide-soignant) sont attribuées par les conseils régionaux : il n'existe pas de barème national. En Normandie et en Centre-Val de Loire, la demande passe par le Crous, avec le dossier social étudiant ; ailleurs, elle se fait auprès de la Région, sur son site. La page de etudiant.gouv.fr sur les bourses régionales …",
+    "raison": "Reprise de la section Clairière citée (« il n'existe pas de barème national »)."
+   },
+   {
+    "phrase": "les établissements s'engagent à n'exiger aucun frais, même de dossier (Parcoursup).",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-20__t1.txt: Les formations par apprentissage étant gratuites pour les apprentis (cf. article L6211-1 du code du travail), les établissements proposant des formations par apprentissage sur Parcoursup s’engagent à n’exiger aucun frais de quelque nature que ce soit (y compris frais de dossier ou d’entretien).",
+    "raison": "Reprise de la section Parcoursup citée."
+   },
+   {
+    "phrase": "Je n'ai pas le montant exact des droits d'inscription en IFSI : il figure sur la fiche Parcoursup de chaque institut.",
+    "critere": "A1",
+    "defaut": "non",
+    "preuve": "preuves/V-SAN-20__t1.txt: ## metiers {\"metier\": \"infirmier\"} (arguments lus dans l'étape « je cherche le chemin vers le métier infirmier »)",
+    "raison": "Absence dite comme telle (« je n'ai pas »), jamais un défaut."
+   }
+  ]
+ }
+]
