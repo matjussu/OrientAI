@@ -326,7 +326,11 @@ ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cc1b698171e1", "prompt_fichier_sha"
 # Claudette 2 (B794, B795 ; fusion de feat/rendu-verite-3 13458d39) ; src_v2_sha 065efc7eb2ae relevé sur git archive
 # de la fusion 4debd465 (témoin : la même mesure sur le train 099e6ff8 rend a1db3e94d7d1) ; consigne, base et corpus
 # de la v2x inchangés.
-ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "065efc7eb2ae", "prompt_fichier_sha": "b426e2d6aa04",
+# Assemblage final (ordre 2026-12-01-0832, branche train/verite-2026-12-01-final, décisions de Matteo 16166 à
+# 16177) : la variante b, la consigne v12 au texte VALIDÉ (4e8134864012, reportée de feat/consigne-v12 25aa692c) et
+# la définition simple de « formation sélective » servie (B780) ; src_v2_sha b9a222bd037c relevé sur git archive de
+# b45fc3e7 (témoin : la même mesure sur e6b2ed9a rend 065efc7eb2ae) ; base et corpus inchangés.
+ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "b9a222bd037c", "prompt_fichier_sha": "4e8134864012",
                "base_sha256": "06178b961537b7092955fea730f485aa1fdb39925ad8c3a7da847f9977d9ee7e"}
 ATTENDU = ATTENDU_V2X   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
