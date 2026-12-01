@@ -85,7 +85,10 @@ Le témoin B510 et le témoin B647 dépendent de la base : ils ne sont verts qu'
 Dans cet ordre : variable `ORIENTIA_BASE_C_PATH` remise à `data/embeddings/base_c_20261201_train/base_etape_c.sqlite`
 (`--skip-deploys`), puis `railway up` depuis l'export de 71c8bdff (section 1, point 5), puis revert de la fusion sur
 `main`. Les deux bases restent sur le volume ; rien n'est supprimé. Le retour arrière remet les défauts du train et l'ancienne consigne, et
-seulement eux.
+seulement eux. **Plus vrai depuis le 01/12 à 11h52** : B784 (#374, `169226ec`) est servi sur ce code, et ce retour
+arrière le retire aussi. Le revert de la fusion sur un `main` qui porte `169226ec` n'a pas été essayé ; à CI verte, il
+déploierait seul, et la variable doit donc être remise AVANT lui (`CLAUDE.md`, section 7, mesure du 01/12). `railway
+up` lancé hors du dossier de l'export : avec `--path-as-root` (même section).
 
 ## 5. Variante b (ordre 2026-12-01-0110) : si Matteo la retient à la place du train
 
