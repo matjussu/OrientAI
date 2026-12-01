@@ -1,0 +1,20 @@
+Réglages de la prod chargés : secours scaleway, vérificateur observation, tour 210 s
+Starting OrientIA API on port 8123 — Bearer auth disabled (no ORIENTIA_API_KEY in env)
+INFO:     Will watch for changes in these directories: ['/home/matteo_linux/projets/clairiere/moteur']
+INFO:     Uvicorn running on http://0.0.0.0:8123 (Press CTRL+C to quit)
+INFO:     Started reloader process [925789] using WatchFiles
+INFO:     Started server process [925805]
+INFO:     Waiting for application startup.
+2026-12-01 09:04:34,450 [INFO] v2 prêt : {"modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v12", "prompt_fichier_sha": "4e8134864012", "src_v2_sha": "b9a222bd037c", "base_sha_fichier": "06178b961537", "corpus_sha": "1c66a8112920", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "ca11f5e2d50d"}
+2026-12-01 09:04:34,686 [INFO] garde de version : moteur local : version v2x, commit c9ede76b, branche main, base /home/matteo_linux/projets/clairiere/moteur/data/processed/base_etape_c.sqlite (sha 06178b961537)
+2026-12-01 09:04:34,686 [INFO] garde de version : empreintes identiques à la prod (version, prompt_fichier_sha, src_v2_sha, base_sha_fichier, corpus_sha) ; elles couvrent src/v2 à plat, consigne, base et corpus, pas src/api ni src/base_c : même code non prouvé
+2026-12-01 09:04:34,688 [INFO] signalements : écriture {"ok": true, "mesure_le": "2026-12-01T08:04:34.687307+00:00"}
+INFO:     Application startup complete.
+INFO:     127.0.0.1:49528 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37948 - "GET /health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-01 09:04:45,037 [INFO] Arrêt du serveur OrientAI
+INFO:     Application shutdown complete.
+INFO:     Finished server process [925805]
+INFO:     Stopping reloader process [925789]
