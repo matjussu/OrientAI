@@ -1,0 +1,102 @@
+{
+ "phase": "avant",
+ "date": "2026-11-30T18:22:26Z",
+ "question": "Le BTS CIEL option A informatique et réseaux en distanciel (psup:20780), ça mène à quels métiers ? Prends cette fiche précise.",
+ "health_v2": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "5948278ef695",
+  "base_sha_fichier": "9956b97769a3",
+  "corpus_sha": "1c66a8112920",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "fa27712ecab1",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 25,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "mistral",
+   "modele": "zai-glm-5-3",
+   "serveur": "https://api.eu.mistral.ai",
+   "secours": {
+    "fournisseur": "scaleway",
+    "modele": "glm-5.3",
+    "serveur": "https://api.scaleway.ai",
+    "silence_s": 15.0
+   },
+   "silence_s": 15.0,
+   "debit": {
+    "jetons_s": 20.0,
+    "fenetre_s": 20.0,
+    "caracteres_min": 1548,
+    "reel": {
+     "jetons_s": 10.0,
+     "fenetre_s": 60.0,
+     "caracteres_min": 2322
+    }
+   },
+   "demande": "mistral",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "statut": 200,
+ "latence_s": 2.2,
+ "verdict": "ROUGE",
+ "appels_metiers": [],
+ "erreurs": [
+  {
+   "type": "error",
+   "error": "[Errno 2] No such file or directory: '/app/data/reference/domaines/inclusion.csv'",
+   "code": "INTERNAL",
+   "request_id": "fumee-35d8951a1ace42018f8a0c38"
+  }
+ ],
+ "metiers_cites": [],
+ "cout_usd": null,
+ "sources": [],
+ "reponse": "",
+ "evenements": [
+  {
+   "type": "etape",
+   "texte": "je lis la fiche BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - Entièrement en distanciel, CNED",
+   "n": 1,
+   "outil": "lire_fiche"
+  },
+  {
+   "type": "etape_fin",
+   "n": 1,
+   "trouve": 1,
+   "erreur": null,
+   "texte": "1 fiche lue"
+  },
+  {
+   "type": "etape",
+   "texte": "je cherche les métiers de cette formation",
+   "n": 2,
+   "outil": "metiers"
+  },
+  {
+   "type": "error",
+   "error": "[Errno 2] No such file or directory: '/app/data/reference/domaines/inclusion.csv'",
+   "code": "INTERNAL",
+   "request_id": "fumee-35d8951a1ace42018f8a0c38"
+  }
+ ]
+}

@@ -90,7 +90,8 @@ Projet Railway `a6e661aa-c18b-4338-ba91-a4bbcd6a899c`, environnement `production
    doit valoir cc1b698171e1 ; puis `railway up` depuis ce dossier, et rien d'autre ne s'y lance (leçon du train).
 4. Déploiement SUCCESS ; lignes de démarrage sans garde ni erreur ; `/health` : `src_v2_sha` cc1b698171e1, base
    9956b97769a3, corpus 1c66a8112920, prompt b76f2e49189e, `ok` vrai ; canary local (`scripts/prod/canary_health.py`).
-5. Tour `tour_metiers.py apres` : attendu VERT (un `done`, aucune `error`, au moins un identifiant `m-…`).
+5. Tour `tour_metiers.py apres` : attendu VERT (un `done`, aucune `error`, au moins un appel `metiers` avec `id`, lu
+   dans `done.metiers.appels`). Critère réécrit le 30/11 après le 1er tour « avant » : voir le rapport des témoins.
 6. Témoins du train toujours vrais : `temoins_recherche_train.py apres` (copie qui écrit dans ce dossier) ; les critères
    B722, B733, B763 doivent rester vrais, comme dans `results/demo/2026-11-30-train-prod-temoins/apres_bilan.json`.
 7. `moteur/` : `git pull --ff-only`, `rev-parse HEAD` égal au commit de fusion, `run_api.sh --comme-prod` sans écart.

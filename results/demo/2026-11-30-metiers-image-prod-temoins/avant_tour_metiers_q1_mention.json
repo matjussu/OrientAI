@@ -1,0 +1,419 @@
+{
+ "phase": "avant",
+ "date": "2026-11-30T18:21:32Z",
+ "question": "Le BTS cybersécurité, ça mène à quels métiers ?",
+ "health_v2": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "5948278ef695",
+  "base_sha_fichier": "9956b97769a3",
+  "corpus_sha": "1c66a8112920",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "fa27712ecab1",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 24,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "mistral",
+   "modele": "zai-glm-5-3",
+   "serveur": "https://api.eu.mistral.ai",
+   "secours": {
+    "fournisseur": "scaleway",
+    "modele": "glm-5.3",
+    "serveur": "https://api.scaleway.ai",
+    "silence_s": 15.0
+   },
+   "silence_s": 15.0,
+   "debit": {
+    "jetons_s": 20.0,
+    "fenetre_s": 20.0,
+    "caracteres_min": 1548,
+    "reel": {
+     "jetons_s": 10.0,
+     "fenetre_s": 60.0,
+     "caracteres_min": 2322
+    }
+   },
+   "demande": "mistral",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "statut": 200,
+ "latence_s": 16.3,
+ "vert": false,
+ "erreurs": [],
+ "metiers_cites": [],
+ "cout_usd": 0.051527,
+ "sources": [
+  "onisep_ideo_fiches_metiers",
+  "onisep_ideo_fiches_metiers",
+  "onisep_ideo_fiches_metiers",
+  "onisep_ideo_fiches_metiers",
+  "onisep_ideo_fiches_metiers",
+  "onisep_ideo_fiches_metiers",
+  "onisep_ideo_fiches_metiers",
+  "onisep_ideo_fiches_metiers"
+ ],
+ "reponse": "Le BTS « Cybersécurité, informatique et réseaux, électronique » (CIEL) donne accès à des métiers de technicien en informatique, réseaux et électronique — la liste exacte dépend de l'option choisie. Ce sont les métiers pour lesquels l'Onisep indique ce BTS comme formation minimale requise, pas le relevé de ce que deviennent les diplômés.\n\n**Option A – Informatique et réseaux**\n- Administrateur de réseaux\n- Technicien télécoms et réseaux\n- Technicien de maintenance en informatique\n- Informaticien industriel\n- Hotliner (téléassistant en informatique)\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Option B – Électronique et réseaux**\n- Technicien télécoms et réseaux\n- Technicien intégrateur électronique\n- Technicien d'essais\n- Domoticien\n\nCes métiers sont accessibles dès le bac + 2 que donne le BTS ; pour la plupart, c'est même le niveau d'entrée indiqué par l'Onisep.\n\nTu veux que je détaille l'un de ces métiers (conditions d'accès, salaire de début) ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+ "evenements": [
+  {
+   "type": "etape",
+   "texte": "je retrouve « BTS cybersécurité »",
+   "n": 1,
+   "outil": "trouver_formation"
+  },
+  {
+   "type": "etape_fin",
+   "n": 1,
+   "trouve": 10,
+   "erreur": null,
+   "texte": "10 formations proches"
+  },
+  {
+   "type": "etape",
+   "texte": "je cherche les métiers du BTS Cybersécurité",
+   "n": 2,
+   "outil": "metiers"
+  },
+  {
+   "type": "etape_fin",
+   "n": 2,
+   "trouve": null,
+   "erreur": "filtre_invalide",
+   "texte": "recherche refusée, je la reformule"
+  },
+  {
+   "type": "etape",
+   "texte": "je cherche les métiers du BTS cybersécurité, informatique et réseaux, électronique…",
+   "n": 3,
+   "outil": "metiers"
+  },
+  {
+   "type": "etape_fin",
+   "n": 3,
+   "trouve": 5,
+   "erreur": null,
+   "texte": "5 métiers trouvés"
+  },
+  {
+   "type": "etape",
+   "texte": "je cherche encore les métiers du BTS cybersécurité, informatique et réseaux, électronique…",
+   "n": 4,
+   "outil": "metiers"
+  },
+  {
+   "type": "etape_fin",
+   "n": 4,
+   "trouve": 4,
+   "erreur": null,
+   "texte": "4 métiers trouvés"
+  },
+  {
+   "type": "sources",
+   "sources": [
+    {
+     "source": "procedure",
+     "id": "onisep_ideo_fiches_metiers",
+     "nom": "Onisep",
+     "titre": "fiche métier « administrateur/trice de réseaux »",
+     "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.665"
+    },
+    {
+     "source": "procedure",
+     "id": "onisep_ideo_fiches_metiers",
+     "nom": "Onisep",
+     "titre": "fiche métier « technicien/ne télécoms et réseaux »",
+     "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.470"
+    },
+    {
+     "source": "procedure",
+     "id": "onisep_ideo_fiches_metiers",
+     "nom": "Onisep",
+     "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+     "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+    },
+    {
+     "source": "procedure",
+     "id": "onisep_ideo_fiches_metiers",
+     "nom": "Onisep",
+     "titre": "fiche métier « informaticien/ne industriel/le »",
+     "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.57"
+    },
+    {
+     "source": "procedure",
+     "id": "onisep_ideo_fiches_metiers",
+     "nom": "Onisep",
+     "titre": "fiche métier « hotliner/euse (téléassistant/e en informatique) »",
+     "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.799"
+    },
+    {
+     "source": "procedure",
+     "id": "onisep_ideo_fiches_metiers",
+     "nom": "Onisep",
+     "titre": "fiche métier « technicien/ne intégrateur/trice électronique »",
+     "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.198"
+    },
+    {
+     "source": "procedure",
+     "id": "onisep_ideo_fiches_metiers",
+     "nom": "Onisep",
+     "titre": "fiche métier « technicien/ne d'essais »",
+     "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.574"
+    },
+    {
+     "source": "procedure",
+     "id": "onisep_ideo_fiches_metiers",
+     "nom": "Onisep",
+     "titre": "fiche métier « domoticien/ne »",
+     "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.795"
+    }
+   ]
+  },
+  {
+   "type": "token",
+   "content": "Le BTS « Cybersécurité, informatique et réseaux, électronique » (CIEL) donne accès à des métiers de technicien en informatique, réseaux et électronique — la liste exacte dépend de l'option choisie. Ce sont les métiers pour lesquels l'Onisep indique ce BTS comme formation minimale requise, pas le relevé de ce que deviennent les diplômés.\n\n**Option A – Informatique et réseaux**\n- Administrateur de réseaux\n- Technicien télécoms et réseaux\n- Technicien de maintenance en informatique\n- Informaticien industriel\n- Hotliner (téléassistant en informatique)\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Option B – Électronique et réseaux**\n- Technicien télécoms et réseaux\n- Technicien intégrateur électronique\n- Technicien d'essais\n- Domoticien\n\nCes métiers sont accessibles dès le bac + 2 que donne le BTS ; pour la plupart, c'est même le niveau d'entrée indiqué par l'Onisep.\n\nTu veux que je détaille l'un de ces métiers (conditions d'accès, salaire de début) ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+  },
+  {
+   "type": "done",
+   "latency_ms": 17404.8,
+   "conversation_id": "prod-metiers-image-avant-697e5533",
+   "version": "v2w",
+   "secours": "aucun",
+   "court_circuit": false,
+   "verification": {
+    "etapes": [
+     {
+      "n": 1,
+      "outil": "trouver_formation",
+      "texte": "je retrouve « BTS cybersécurité »",
+      "trouve": 10,
+      "erreur": null,
+      "texte_fin": "10 formations proches"
+     },
+     {
+      "n": 2,
+      "outil": "metiers",
+      "texte": "je cherche les métiers du BTS Cybersécurité",
+      "trouve": null,
+      "erreur": "filtre_invalide",
+      "texte_fin": "recherche refusée, je la reformule"
+     },
+     {
+      "n": 3,
+      "outil": "metiers",
+      "texte": "je cherche les métiers du BTS cybersécurité, informatique et réseaux, électronique…",
+      "trouve": 5,
+      "erreur": null,
+      "texte_fin": "5 métiers trouvés"
+     },
+     {
+      "n": 4,
+      "outil": "metiers",
+      "texte": "je cherche encore les métiers du BTS cybersécurité, informatique et réseaux, électronique…",
+      "trouve": 4,
+      "erreur": null,
+      "texte_fin": "4 métiers trouvés"
+     }
+    ],
+    "chiffres_verifies": 0,
+    "fiches": 0,
+    "pages_procedure": 0,
+    "ouvrir": false,
+    "fiches_lues": [],
+    "pages": [],
+    "recherches_vides": []
+   },
+   "aide": null,
+   "tour_id": "fumee-a370456c01a3456b82d0eabf",
+   "sensible": false,
+   "memoire": {
+    "v": 1,
+    "lue": false,
+    "blocs_ecartes": [
+     {
+      "bloc": "memoire",
+      "motif": "absente"
+     }
+    ],
+    "a_change": false,
+    "liste_ajouts": [],
+    "liste_retraits": [],
+    "propositions": []
+   },
+   "cout_usd": 0.051527,
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "mistral",
+     "secondes": 7.44,
+     "entree": 9290,
+     "cache": 0,
+     "sortie": 760,
+     "raisonnement": 716,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.822,
+     "silence_max_s": 1.508,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 3.55,
+     "entree": 10209,
+     "cache": 9216,
+     "sortie": 144,
+     "raisonnement": 81,
+     "fin": "tool_calls",
+     "premier_octet_s": 3.137,
+     "silence_max_s": 3.137,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 4.91,
+     "entree": 10970,
+     "cache": 10112,
+     "sortie": 1039,
+     "raisonnement": 709,
+     "fin": "stop",
+     "premier_octet_s": 0.734,
+     "silence_max_s": 0.734,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    }
+   ],
+   "profil_champs": [
+    "formations_citees"
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "fil": {
+    "garantie_suites": true,
+    "c4_declenche": false,
+    "c4_seul": false,
+    "suites_nommees": [],
+    "phrases_retirees": [],
+    "appels": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "BTS cybersécurité",
+       "types": [
+        "bts"
+       ]
+      },
+      "erreur": null
+     },
+     {
+      "nom": "metiers",
+      "arguments": {
+       "mention": "BTS Cybersécurité"
+      },
+      "erreur": "filtre_invalide"
+     },
+     {
+      "nom": "metiers",
+      "arguments": {
+       "mention": "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux"
+      },
+      "erreur": null
+     },
+     {
+      "nom": "metiers",
+      "arguments": {
+       "mention": "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux"
+      },
+      "erreur": null
+     }
+    ]
+   },
+   "metiers": {
+    "garantie_metiers": true,
+    "c5_declenche": false,
+    "metiers_nommes": [
+     "administrateur/trice de réseaux",
+     "technicien/ne télécoms et réseaux",
+     "technicien/ne de maintenance en informatique",
+     "informaticien/ne industriel/le",
+     "hotliner/euse (téléassistant/e en informatique)",
+     "technicien/ne intégrateur/trice électronique",
+     "technicien/ne d'essais",
+     "domoticien/ne"
+    ],
+    "metiers_rendus": [
+     "administrateur/trice de réseaux",
+     "hotliner/euse (téléassistant/e en informatique)",
+     "informaticien/ne industriel/le",
+     "technicien/ne de maintenance en informatique",
+     "technicien/ne télécoms et réseaux",
+     "domoticien/ne",
+     "technicien/ne d'essais",
+     "technicien/ne intégrateur/trice électronique",
+     "technicien/ne télécoms et réseaux"
+    ],
+    "appels": [
+     {
+      "arguments": {
+       "mention": "BTS Cybersécurité"
+      },
+      "nb": null,
+      "candidats": null,
+      "caracteres": 625,
+      "erreur": "filtre_invalide"
+     },
+     {
+      "arguments": {
+       "mention": "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux"
+      },
+      "nb": 5,
+      "candidats": null,
+      "caracteres": 1200,
+      "erreur": null
+     },
+     {
+      "arguments": {
+       "mention": "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux"
+      },
+      "nb": 4,
+      "candidats": null,
+      "caracteres": 1006,
+      "erreur": null
+     }
+    ],
+    "f06_declenche": [],
+    "fausses_absences": [],
+    "attribution_ajoutee": false,
+    "sens_ajoute": false,
+    "attribution_fautive": []
+   }
+  }
+ ]
+}
