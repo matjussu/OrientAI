@@ -317,10 +317,12 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # inchangés. Code seul : merger = mettre en prod, seulement sur go de Matteo.
 ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cc1b698171e1", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "1c66a8112920", "base_sha256": "9956b97769a318af47e045b14d452d46e0bc3fe120d5d4d14897f144337bcaa0"}
-# v2x (consigne v12, ordre 2026-11-30-1950, Claudette 2 ; PROPOSITION, rien de servi sans la validation par Matteo du
-# texte exact) : la v2w dont la consigne passe à la v12 (l.7, 24, 47) et la consigne du résumé porte B418 ; base et corpus
-# de la v2w. Ce code sert la v2x, et elle seule : la v2w refuse de démarrer (`src_v2_sha` et prompt changés).
-ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "1f4c6f65b1e5", "prompt_fichier_sha": "b426e2d6aa04"}
+# v2x (consigne v12, ordre 2026-11-30-1950, Claudette 2) : la v2w dont la consigne passe à la v12 (l.7, 24, 47) et la
+# consigne du résumé porte B418 ; base et corpus de la v2w. Ce code sert la v2x, et elle seule : la v2w refuse de démarrer
+# (`src_v2_sha` et prompt changés). Texte VALIDÉ par Matteo le 01/12 (16166 à 16170, ordre 2026-12-01-0825) : prompt
+# 4e8134864012 (avant : proposition b426e2d6aa04), src_v2_sha 67790652eb65 de la branche feat/consigne-v12 (avant
+# 1f4c6f65b1e5) ; l'assemblage au train le recalcule sur l'arbre fusionné.
+ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "67790652eb65", "prompt_fichier_sha": "4e8134864012"}
 ATTENDU = ATTENDU_V2X   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
