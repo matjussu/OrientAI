@@ -5,7 +5,15 @@ FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3)
 20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/clairiere/site`, dépôt GitHub `OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (01/12/2026, 09h03)
+## 1. Statut (01/12/2026, 11h53)
+
+- **B784 en prod depuis le 01/12 à 11h52 Paris** (`docs/prod/2026-12-01-verite-b784/RAPPORT.md`, ordre
+  2026-12-01-0950, option A de Matteo 16191 ; fusion de #374 `169226ec`, **déploiement Railway `5d4650bb` lancé seul
+  par la fusion**, `src_v2_sha` 1df4e873b122, consigne, base et corpus de la v2x inchangés) : `lire_fiche` dit
+  l'effectif inconnu des parts de 2023 et 2024 des fiches à 0 admis en 2025 (54 fiches). B714 fermé par la mesure, sans
+  code. Témoins : /health, canary local, démarrage sans garde ni erreur, `lire_fiche psup:10891` 0 ligne avant et 1
+  après. **Une fusion sur `main` peut désormais déployer seule** (rapport, section 4). Retour arrière : section 5 du
+  rapport (export de `c9ede76b`, `railway up` avec `--path-as-root`, non joué).
 
 - **Train « vérité » en prod depuis le 01/12 à 09h03 Paris, version v2x** (`docs/prod/2026-12-01-train-verite/`,
   procédure section 6, rapport section 13 ; ordre 2026-12-01-0832, go de Matteo 16179, décisions 16166 à 16177 ; fusion
