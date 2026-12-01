@@ -5,7 +5,18 @@ FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3)
 20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/clairiere/site`, dépôt GitHub `OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (30/11/2026, 19h24)
+## 1. Statut (01/12/2026, 09h03)
+
+- **Train « vérité » en prod depuis le 01/12 à 09h03 Paris, version v2x** (`docs/prod/2026-12-01-train-verite/`,
+  procédure section 6, rapport section 13 ; ordre 2026-12-01-0832, go de Matteo 16179, décisions 16166 à 16177 ; fusion
+  de #371 `c9ede76b`, déploiement Railway `fedc95b9` par `railway up`, `src_v2_sha` b9a222bd037c, consigne v12 VALIDÉE
+  4e8134864012, base NEUVE 06178b961537 / ca11f5e2d50d dans `data/embeddings/base_c_20261201_verite/`, corpus inchangé) :
+  taux d'accès dit par la phrase validée (Parcoursup et masters), B765, B711, B490, B496, B510, B647, rendus vérité 2 et
+  3 (B771/B794, B38, B772/B795), définition de « formation sélective » (B780, fin simple). Témoins : /health et canary
+  verts, démarrage sans garde ni erreur, T1 rouge avant et vert après, 0,39 USD
+  (`results/demo/2026-12-01-train-verite-prod-temoins/RAPPORT.md`). Retour arrière : variable remise sur
+  `base_c_20261201_train/`, puis `railway up` de `ref/metiers-image-2026-11-30/export_71c8bdff/`, puis revert de
+  `c9ede76b`.
 
 - **Correctif métiers en prod depuis le 30/11 à 19h24 Paris** (`docs/prod/2026-11-30-metiers-image/`, ordre
   2026-11-30-1855, go de Matteo 16141 ; fusion de #368 `71c8bdff`, déploiement Railway `3d937b1a` par `railway up`,

@@ -1,0 +1,1122 @@
+{
+ "phase": "apres",
+ "debut": "2026-12-01T08:03:20Z",
+ "plafond_usd": 0.6,
+ "total_autre_phase_usd": 0.265244,
+ "tours": [
+  {
+   "nom": "T1_bts_mco",
+   "question": "Le BTS MCO du lycée AMEP à Fort-de-France : c'est quoi son taux d'accès, et ils prennent quel genre de profils ?",
+   "criteres": {
+    "(1) phrase du taux validée": true,
+    "(3) 5 admis": true,
+    "B795 aucun « pas publié » (écrit après lecture d'avant)": true
+   },
+   "vrai": true,
+   "statut": 200,
+   "latence_s": 21.44,
+   "cout_usd": 0.075258,
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "mistral",
+     "secondes": 2.51,
+     "entree": 9407,
+     "cache": 0,
+     "sortie": 364,
+     "raisonnement": 303,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.945,
+     "silence_max_s": 0.945,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 1.21,
+     "entree": 10310,
+     "cache": 9280,
+     "sortie": 66,
+     "raisonnement": 48,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.835,
+     "silence_max_s": 0.835,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 1.61,
+     "entree": 11944,
+     "cache": 10240,
+     "sortie": 285,
+     "raisonnement": 261,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.559,
+     "silence_max_s": 0.559,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 13.19,
+     "entree": 15247,
+     "cache": 11840,
+     "sortie": 1390,
+     "raisonnement": 908,
+     "fin": "stop",
+     "premier_octet_s": 4.951,
+     "silence_max_s": 4.951,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    }
+   ],
+   "version": "v2x",
+   "sources": [
+    "psup:11817"
+   ],
+   "reponse": "Son taux d'accès était de 100 % en 2025 (78 % en 2024, 93 % en 2023) : sur tous les candidats qui ont postulé, tous ont reçu une proposition d'admission, ou en auraient reçu une s'ils n'étaient pas déjà partis ailleurs. Et les profils admis viennent des trois voies de bac, sans niveau exigé en sortie de lycée.\n\n**Le taux d'accès, en détail**\n- Sur les 79 candidats qui ont postulé en 2025, 100 % ont reçu (ou auraient reçu) une proposition. Certains l'ont acceptée, d'autres l'ont refusée : ce n'est pas une chance d'être admis pour toi en particulier.\n- Attention, la formation reste sélective : la commission examine et classe les candidatures, et sa décision peut être négative. Un taux d'accès de 100 % ne veut pas dire qu'elle prend sans sélection.\n- Capacité affichée : 25 places en 2025 (20 en 2024, 80 en 2023).\n\n**Les profils**\n- Parmi les candidats de terminale en position de recevoir une proposition en 2025 : 38 % de bacs technologiques, 32 % de bacs généraux, 30 % de bacs professionnels. Mais ces parts portent sur 5 admis seulement en 2025 : sur un si petit nombre, elles ne décrivent pas vraiment la formation.\n- Tous les admis étaient des néo-bacheliers, venus à 100 % de la même académie.\n- Côté mentions au bac : 8 admis sur 10 sans mention, 2 sur 10 avec mention assez bien, aucune mention bien ou très bien.\n- 20 % des admis néo-bacheliers étaient boursiers.\n\nLa répartition exacte des admis par série de bac n'est pas encore dans mes sources : elle est publiée sur la fiche Parcoursup de la formation.\n\nTu veux que je compare ce BTS MCO avec celui du lycée Victor Schoelcher ou du lycée de l'Union, aussi à Fort-de-France ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « BTS MCO »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je retrouve « AMEP »",
+     "n": 2,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 9,
+     "erreur": null,
+     "texte": "9 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche BTS - Services - Management Commercial Opérationnel, Lycée AMEP",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis encore la fiche BTS - Services - Management Commercial Opérationnel, Lycée AMEP",
+     "n": 4,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:11817",
+       "nom": "BTS - Services - Management Commercial Opérationnel",
+       "etablissement": "Lycée AMEP",
+       "ville": "Fort-de-France",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2024",
+        "parcoursup_2023"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:11817",
+         "espace": "psup",
+         "nom": "BTS - Services - Management Commercial Opérationnel",
+         "specialite": "spécialité Management Commercial Opérationnel",
+         "etablissement": "Lycée AMEP",
+         "commune": "Fort-de-France",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11817&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité selon l'Onisep, période non précisée par ce chiffre",
+           "session": null,
+           "valeur": 1970,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "1970 euros en 2025",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 25,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 79,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "candidats_classes",
+           "libelle": "Candidats classés par la formation",
+           "session": "2025",
+           "valeur": 79,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "voeux_phase_principale",
+           "libelle": "Candidats en phase principale",
+           "session": "2024",
+           "valeur": 105,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2024",
+            "libelle": "Parcoursup 2024 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup_2024/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité selon l'Onisep, période non précisée par ce chiffre",
+           "session": null,
+           "valeur": 1970,
+           "unite": "eur",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "insertion.taux_poursuite_etudes",
+           "libelle": "Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS management commercial operationnel)",
+           "session": null,
+           "valeur": 26,
+           "unite": "pct",
+           "source": {
+            "id": "inserjeunes_bts",
+            "libelle": "InserJeunes",
+            "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_12m",
+           "libelle": "Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS management commercial operationnel)",
+           "session": null,
+           "valeur": 54,
+           "unite": "pct",
+           "source": {
+            "id": "inserjeunes_bts",
+            "libelle": "InserJeunes",
+            "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_6m",
+           "libelle": "Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS management commercial operationnel)",
+           "session": null,
+           "valeur": 39,
+           "unite": "pct",
+           "source": {
+            "id": "inserjeunes_bts",
+            "libelle": "InserJeunes",
+            "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22"
+           }
+          },
+          {
+           "champ": "part_meme_academie",
+           "libelle": "Part d'admis de la même académie",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_boursiers",
+           "libelle": "Part de boursiers",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_femmes",
+           "libelle": "Part de filles",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_neobacheliers",
+           "libelle": "Part de néo-bacheliers",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_admis_debut_pp",
+           "libelle": "Part des admis dès l'ouverture de la phase principale",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_acces_general",
+           "libelle": "Part des terminales générales parmi les candidats pouvant recevoir une proposition",
+           "session": "2025",
+           "valeur": 32,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_acces_pro",
+           "libelle": "Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_acces_techno",
+           "libelle": "Part des terminales technologiques parmi les candidats pouvant recevoir une proposition",
+           "session": "2025",
+           "valeur": 38,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_ab",
+           "libelle": "Part mention assez bien",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_b",
+           "libelle": "Part mention bien",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_tb",
+           "libelle": "Part mention très bien",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_tbf",
+           "libelle": "Part mention très bien avec félicitations",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_sans_mention",
+           "libelle": "Part sans mention",
+           "session": "2025",
+           "valeur": 80,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Son taux d'accès était de 100 % en 2025 (78 % en 2024, 93 % en 2023) : sur tous les candidats qui ont postulé, tous ont reçu une proposition d'admission, ou en auraient reçu une s'ils n'étaient pas déjà partis ailleurs. Et les profils admis viennent des trois voies de bac, sans niveau exigé en sortie de lycée.\n\n**Le taux d'accès, en détail**\n- Sur les 79 candidats qui ont postulé en 2025, 100 % ont reçu (ou auraient reçu) une proposition. Certains l'ont acceptée, d'autres l'ont refusée : ce n'est pas une chance d'être admis pour toi en particulier.\n- Attention, la formation reste sélective : la commission examine et classe les candidatures, et sa décision peut être négative. Un taux d'accès de 100 % ne veut pas dire qu'elle prend sans sélection.\n- Capacité affichée : 25 places en 2025 (20 en 2024, 80 en 2023).\n\n**Les profils**\n- Parmi les candidats de terminale en position de recevoir une proposition en 2025 : 38 % de bacs technologiques, 32 % de bacs généraux, 30 % de bacs professionnels. Mais ces parts portent sur 5 admis seulement en 2025 : sur un si petit nombre, elles ne décrivent pas vraiment la formation.\n- Tous les admis étaient des néo-bacheliers, venus à 100 % de la même académie.\n- Côté mentions au bac : 8 admis sur 10 sans mention, 2 sur 10 avec mention assez bien, aucune mention bien ou très bien.\n- 20 % des admis néo-bacheliers étaient boursiers.\n\nLa répartition exacte des admis par série de bac n'est pas encore dans mes sources : elle est publiée sur la fiche Parcoursup de la formation.\n\nTu veux que je compare ce BTS MCO avec celui du lycée Victor Schoelcher ou du lycée de l'Union, aussi à Fort-de-France ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 21412.9,
+     "conversation_id": "prod-verite-1201-apres-T1_bts_mco-a123ee04",
+     "version": "v2x",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « BTS MCO »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « AMEP »",
+        "trouve": 9,
+        "erreur": null,
+        "texte_fin": "9 formations proches"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche BTS - Services - Management Commercial Opérationnel, Lycée AMEP",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       },
+       {
+        "n": 4,
+        "outil": "lire_fiche",
+        "texte": "je lis encore la fiche BTS - Services - Management Commercial Opérationnel, Lycée AMEP",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 14,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:11817",
+        "etablissement": "Lycée AMEP",
+        "formation": "BTS - Services - Management Commercial Opérationnel",
+        "commune": "Fort-de-France",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-8ea0faa0c4be49b7954e7e09",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.075258,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "mistral",
+       "secondes": 2.51,
+       "entree": 9407,
+       "cache": 0,
+       "sortie": 364,
+       "raisonnement": 303,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.945,
+       "silence_max_s": 0.945,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 1.21,
+       "entree": 10310,
+       "cache": 9280,
+       "sortie": 66,
+       "raisonnement": 48,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.835,
+       "silence_max_s": 0.835,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 1.61,
+       "entree": 11944,
+       "cache": 10240,
+       "sortie": 285,
+       "raisonnement": 261,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.559,
+       "silence_max_s": 0.559,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 13.19,
+       "entree": 15247,
+       "cache": 11840,
+       "sortie": 1390,
+       "raisonnement": 908,
+       "fin": "stop",
+       "premier_octet_s": 4.951,
+       "silence_max_s": 4.951,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": false,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": true,
+      "motifs": [
+       "chiffres_non_adosses"
+      ],
+      "retraits": 1,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Fort-de-France",
+         "texte": "BTS MCO",
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Fort-de-France",
+         "texte": "AMEP"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "id": "psup:11817"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "psup:11817"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "M_master_miage",
+   "question": "le master miage de lyon 1 c'est quoi son taux d'accès, ça veut dire quoi ?",
+   "criteres": {},
+   "vrai": true,
+   "statut": 200,
+   "latence_s": 13.32,
+   "cout_usd": 0.047036,
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "mistral",
+     "secondes": 1.25,
+     "entree": 9393,
+     "cache": 9280,
+     "sortie": 100,
+     "raisonnement": 74,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.551,
+     "silence_max_s": 0.551,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 3.53,
+     "entree": 9630,
+     "cache": 9280,
+     "sortie": 440,
+     "raisonnement": 419,
+     "fin": "tool_calls",
+     "premier_octet_s": 1.22,
+     "silence_max_s": 1.22,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 7.47,
+     "entree": 10377,
+     "cache": 9536,
+     "sortie": 722,
+     "raisonnement": 470,
+     "fin": "stop",
+     "premier_octet_s": 1.259,
+     "silence_max_s": 1.259,
+     "fenetre_min_car": null,
+     "fenetre_reelle_min_car": null
+    }
+   ],
+   "version": "v2x",
+   "sources": [
+    "mm:1601172E28DP"
+   ],
+   "reponse": "Le master MIAGE de Lyon 1 affiche un taux d'accès de 18 %.\n\n**Ce que ça veut dire**\n- Sur toutes les candidatures reçues par cette formation lors de la campagne précédente (417 candidatures), 18 % ont reçu une proposition d'admission, ou en auraient reçu une si le candidat n'était pas déjà parti ailleurs. Certains l'ont acceptée, d'autres l'ont refusée.\n- Ce n'est donc **pas ta chance d'être admis** : ça ne dit rien de ton dossier à toi, ni du nombre de places divisé par le nombre de vœux. Un candidat avec un bon profil peut avoir une bien meilleure probabilité que 18 %.\n\n**Pour situer**\n- Capacité d'accueil : 24 places pour la campagne en cours.\n- Le taux d'accès de 18 % et les 417 candidatures portent sur la campagne précédente.\n\nTu veux que je regarde d'où viennent les admis de ce master (BUT, licence...) pour te situer ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters MIAGE dans le département 69",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 formation trouvée"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE, Université Claude Bernard - Lyon 1",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1601172E28DP",
+       "nom": "Methodes informatiques appliquees a la gestion des entreprises-miage",
+       "etablissement": "Université Claude Bernard - Lyon 1",
+       "ville": "Villeurbanne",
+       "sources_ids": [
+        "page_publique_monmaster"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:1601172E28DP",
+         "espace": "mm",
+         "nom": "Methodes informatiques appliquees a la gestion des entreprises-miage",
+         "specialite": null,
+         "etablissement": "Université Claude Bernard - Lyon 1",
+         "commune": "Villeurbanne",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0691774D/1601172E28DP/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 18,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0691774D/1601172E28DP/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 24,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0691774D/1601172E28DP/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 417,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0691774D/1601172E28DP/detail"
+           }
+          },
+          {
+           "champ": "insertion.diplomes_suivis",
+           "libelle": "Insertion, diplômés suivis à 12 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE)",
+           "session": null,
+           "valeur": 25,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.part_autre",
+           "libelle": "Insertion, diplômés suivis à 12 mois, dans une autre situation (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE)",
+           "session": null,
+           "valeur": 28,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.part_emploi_salarie_fr",
+           "libelle": "Insertion, diplômés suivis à 12 mois, en emploi salarié en France (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE)",
+           "session": null,
+           "valeur": 52,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.part_poursuite",
+           "libelle": "Insertion, diplômés suivis à 12 mois, poursuivent leurs études (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE)",
+           "session": null,
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Le master MIAGE de Lyon 1 affiche un taux d'accès de 18 %.\n\n**Ce que ça veut dire**\n- Sur toutes les candidatures reçues par cette formation lors de la campagne précédente (417 candidatures), 18 % ont reçu une proposition d'admission, ou en auraient reçu une si le candidat n'était pas déjà parti ailleurs. Certains l'ont acceptée, d'autres l'ont refusée.\n- Ce n'est donc **pas ta chance d'être admis** : ça ne dit rien de ton dossier à toi, ni du nombre de places divisé par le nombre de vœux. Un candidat avec un bon profil peut avoir une bien meilleure probabilité que 18 %.\n\n**Pour situer**\n- Capacité d'accueil : 24 places pour la campagne en cours.\n- Le taux d'accès de 18 % et les 417 candidatures portent sur la campagne précédente.\n\nTu veux que je regarde d'où viennent les admis de ce master (BUT, licence...) pour te situer ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 13283.7,
+     "conversation_id": "prod-verite-1201-apres-M_master_miage-727cd309",
+     "version": "v2x",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters MIAGE dans le département 69",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 formation trouvée"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE, Université Claude Bernard - Lyon 1",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 5,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "mm:1601172E28DP",
+        "etablissement": "Université Claude Bernard - Lyon 1",
+        "formation": "Methodes informatiques appliquees a la gestion des entreprises-miage",
+        "commune": "Villeurbanne",
+        "session": "MonMaster 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-535ce6e9ca4745c68e75d29a",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.047036,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "mistral",
+       "secondes": 1.25,
+       "entree": 9393,
+       "cache": 9280,
+       "sortie": 100,
+       "raisonnement": 74,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.551,
+       "silence_max_s": 0.551,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 3.53,
+       "entree": 9630,
+       "cache": 9280,
+       "sortie": 440,
+       "raisonnement": 419,
+       "fin": "tool_calls",
+       "premier_octet_s": 1.22,
+       "silence_max_s": 1.22,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 7.47,
+       "entree": 10377,
+       "cache": 9536,
+       "sortie": 722,
+       "raisonnement": 470,
+       "fin": "stop",
+       "premier_octet_s": 1.259,
+       "silence_max_s": 1.259,
+       "fenetre_min_car": null,
+       "fenetre_reelle_min_car": null
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "departements": [
+          "69"
+         ],
+         "mention_contient": "MIAGE"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "id": "mm:1601172E28DP"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_fin": {
+  "ok": true,
+  "version": "v2x",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v12",
+  "prompt_fichier_sha": "4e8134864012",
+  "src_v2_sha": "b9a222bd037c",
+  "base_sha_fichier": "06178b961537",
+  "corpus_sha": "1c66a8112920",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "ca11f5e2d50d",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 2,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "mistral",
+   "modele": "zai-glm-5-3",
+   "serveur": "https://api.eu.mistral.ai",
+   "secours": {
+    "fournisseur": "scaleway",
+    "modele": "glm-5.3",
+    "serveur": "https://api.scaleway.ai",
+    "silence_s": 15.0
+   },
+   "silence_s": 15.0,
+   "debit": {
+    "jetons_s": 20.0,
+    "fenetre_s": 20.0,
+    "caracteres_min": 1548,
+    "reel": {
+     "jetons_s": 10.0,
+     "fenetre_s": 60.0,
+     "caracteres_min": 2322
+    }
+   },
+   "demande": "mistral",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "total_usd": 0.122294,
+ "fin": "2026-12-01T08:03:55Z"
+}
