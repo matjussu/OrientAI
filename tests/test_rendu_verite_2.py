@@ -77,25 +77,8 @@ def test_cle_ecole_regroupe_les_lignes_d_une_ecole():
     assert c("ENS Paris-Saclay MP") != c("ENS Rennes MP")
 
 
-@avec_base
-def test_ligne_d_une_ecole_a_plusieurs_lignes_dit_qu_elle_n_est_pas_son_total(srv):
-    """B771 (banc vérité du 30/11, P2) : « ECOLE POLYTECHNIQUE Info. 89 » rendu « École Polytechnique (89) » par le
-    modèle, comme si c'était le total de l'école ; l'avertissement était en tête de liste, loin de la ligne."""
-    ligne = _distribution(srv, "MP", "MPSI")
-    assert "ECOLE POLYTECHNIQUE Info. 89 (1,9 %) [1 des 3 lignes « ECOLE POLYTECHNIQUE » de SCEI en MP : pas son total]" in ligne
-    # une ligne seule de son école ne reçoit rien
-    mpi = _distribution(srv, "MPI", "MP2I")
-    assert "TELECOM Nancy 42 (4,5 %) ;" in mpi
-    # sans pourcentage (moins de 100 intégrés), la marque suit le nombre
-    tpc = _distribution(srv, "TPC", "TPC")
-    assert "%" not in tpc
-
-
-@avec_base
-def test_levier_lignes_nues_rougit(srv, levier):
-    levier("prepa_distribution_lignes_nues")
-    ligne = _distribution(srv, "MP", "MPSI")
-    assert "ECOLE POLYTECHNIQUE Info. 89 (1,9 %) ;" in ligne and "pas son total" not in ligne
+# La marque de B771 (« [1 des N lignes ... : pas son total] ») est remplacée par la voie dans le nom de la ligne
+# (B794, ordre 2026-12-01-0010) : ses deux tests et son levier sont dans tests/test_rendu_verite_3.py.
 
 
 # ── B38 (condition omise) : le libellé court de la 2e année garde la condition de l'arrêté ───────────────────────────

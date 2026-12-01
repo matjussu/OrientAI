@@ -320,7 +320,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # Taux d'accès (même ordre) : la définition « en clair » de la base, commune à Parcoursup et aux masters.
              "taux_acces_definition_avant",
              # Lot rendu vérité 2 (ordre 2026-11-30-2105) : B772, la réserve d'absence ; B780, la définition de la sélective
-             "absence_sans_reserve", "selective_sans_definition")
+             "absence_sans_reserve", "selective_sans_definition",
+             # Lot rendu vérité 3 (ordre 2026-12-01-0010) : B795, la page officielle pas encore reprise
+             "page_non_reprise_avant")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:
@@ -1182,7 +1184,38 @@ RESERVE_ABSENCE = {"cout": "ce n'est pas la preuve que l'établissement ne publi
                    "sante.passage_universite": "ce n'est pas la preuve que l'université ne publie pas de taux de passage"}
 
 
+# B795 (B772 étendu ; éclaireur du train complet du 01/12, T-B490, psup:11817) : « Répartition des admis, bac général :
+# non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici) » est
+# devenu « le BTS MCO du lycée AMEP ne publie pas la répartition de ses admis » : « non disponible » en tête a été lu, la
+# raison non. La ligne commence désormais par où lire le chiffre, et dit que le manque est le nôtre. Les deux raisons
+# sont celles qu'écrit la base (src/collect/base_etape_c.py, RAISON_PAGE_NON_LUE et RAISON_PAGE_NON_LUE_TEXTE), un test
+# les compare. Mesure du 01/12 sur la base du train 06178b961537 (ordre 2026-12-01-0010) : la raison chiffrée porte
+# 103 658 valeurs sur 11 champs, la raison texte 29 876 sur 3. « Le chiffre y est publié » est mesuré sur les pages
+# Parcoursup et MonMaster déjà relevées, champ par champ (valeur disponible contre « la page publique n'affiche pas ce
+# chiffre ») : répartition des admis par bac 2 788 contre 16, choisi d'intégrer 2 788 contre 16, pu recevoir une
+# proposition 2 800 contre 4, ont postulé 2 800 contre 4, places et vœux de l'année en cours 3 190 et 2 804 contre 0,
+# capacité MonMaster 2026 398 contre 0. Exclu : `candidats_classes` (1 838 contre 966 : le chiffre manque sur un tiers
+# des pages relevées), dont les 35 valeurs gardent la raison de la base. La forme texte ne dit pas que la page existe.
+# Levier `page_non_reprise_avant` : la ligne d'avant.
+RAISON_PAGE_CHIFFRE = "chiffre publié sur la page officielle de la formation, pas encore repris ici"
+RAISON_PAGE_TEXTE = "page officielle de la formation pas encore reprise ici"
+PAGE_NON_REPRISE = {RAISON_PAGE_CHIFFRE: "le chiffre y est publié, c'est nous qui ne l'avons pas encore repris",
+                    RAISON_PAGE_TEXTE: "nous ne l'avons pas encore reprise ici"}
+PAGE_NON_REPRISE_EXCLUS = frozenset({"candidats_classes"})
+
+
+def _page_non_reprise(champ: str, ligne: str) -> str:
+    if champ in PAGE_NON_REPRISE_EXCLUS or sabotage() == "page_non_reprise_avant":
+        return ligne
+    for raison, dit in PAGE_NON_REPRISE.items():
+        ligne = re.sub(r"non disponible \(([^()]*?)(?:, )?" + re.escape(raison) + r"\)",
+                       lambda m: f"à lire sur la page officielle de la formation"
+                                 f"{f' ({m.group(1)})' if m.group(1) else ''} : {dit}", ligne)
+    return ligne
+
+
 def reserve_absence(champ: str, entrees: list, ligne: str) -> str:
+    ligne = _page_non_reprise(champ, ligne)
     r = RESERVE_ABSENCE.get(champ)
     if not r or sabotage() == "absence_sans_reserve":
         return ligne
