@@ -176,6 +176,10 @@ def test_fiche_selective_avec_taux_recoit_la_definition_une_fois(srv):
     sélective » à taux d'accès 83 % et 85 % ; la non sélective avait une définition, la sélective aucune."""
     t = _appel(srv, "lire_fiche", ids=["psup:130", "psup:167", "psup:23855", "psup:14836"], detail=True)
     assert t.count("- Définition, formation sélective : ") == 1
+    # tête servie : la fin simple choisie par Matteo le 01/12 (16166 à 16177), mot pour mot ; l'ancienne n'est pas servie
+    assert f"- Définition, formation sélective : {o.DEFINITION_SELECTIVE_TETE_SIMPLE} " in t
+    assert "un taux d'accès, même élevé, ne veut pas dire que la formation prend sans sélection." in t
+    assert o.DEFINITION_SELECTIVE_TETE not in t
     # une fiche non sélective seule ne la reçoit pas
     assert "Définition, formation sélective" not in _appel(srv, "lire_fiche", ids=["psup:23855"], detail=True)
 

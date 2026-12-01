@@ -1248,8 +1248,9 @@ CITATIONS_SELECTIVE = (
 
 
 # La phrase de tête, seul texte de la définition qui n'est pas une citation : c'est elle que Matteo valide ou réécrit
-# (demande de Jarvis du 30/11). Servie : DEFINITION_SELECTIVE_TETE. Variante proposée par Jarvis, non servie, à
-# présenter à Matteo : DEFINITION_SELECTIVE_TETE_SIMPLE (même tête, fin dans ses mots).
+# (demande de Jarvis du 30/11). Servie : DEFINITION_SELECTIVE_TETE_SIMPLE, la fin simple choisie par Matteo le 01/12
+# (décisions 16166 à 16177, ordre 2026-12-01-0832). DEFINITION_SELECTIVE_TETE, la première rédaction, reste nommée et
+# n'est plus servie.
 DEFINITION_SELECTIVE_TETE = ("la commission d'examen des vœux ou le jury examine et classe les candidatures, et la décision "
                              "de l'établissement peut être négative ; un taux d'accès, même élevé, dit jusqu'où le "
                              "classement a été appelé, pas que la formation prend sans sélection.")
@@ -1258,7 +1259,7 @@ DEFINITION_SELECTIVE_TETE_SIMPLE = ("la commission d'examen des vœux ou le jury
                                     "pas dire que la formation prend sans sélection.")
 
 
-def definition_selective(tete: str = DEFINITION_SELECTIVE_TETE) -> str:
+def definition_selective(tete: str = DEFINITION_SELECTIVE_TETE_SIMPLE) -> str:
     cites = " ".join(f"{c['reference']} : « {c['citation']} »" for c in CITATIONS_SELECTIVE)
     copies = " ; ".join(f"{c['source_id']} (copie du 27/09/2026, sha256 {c['sha']})" for c in CITATIONS_SELECTIVE)
     return f"- Définition, formation sélective : {tete} {cites} Sources : {copies}."
