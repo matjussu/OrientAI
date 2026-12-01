@@ -1,0 +1,129 @@
+[
+ {
+  "id": "P2",
+  "groupe": "G2",
+  "items": "B38",
+  "tours": [
+   "La MPSI du lycée du Parc à Lyon, ça mène où ?"
+  ],
+  "source": "results/demo/2026-10-09-prepas-eclaireur/jouer.py:30",
+  "source_banc": "questions.json (dba6d760)",
+  "source_eclaireur_v12": "questions.json (d2b1033f)"
+ },
+ {
+  "id": "P4",
+  "groupe": "G2",
+  "items": "B38",
+  "tours": [
+   "Qu'est-ce qu'on fait après une prépa ?"
+  ],
+  "source": "results/demo/2026-10-09-prepas-eclaireur/jouer.py:32",
+  "source_banc": "questions.json (dba6d760)",
+  "source_eclaireur_v12": "questions.json (d2b1033f)"
+ },
+ {
+  "id": "P8",
+  "groupe": "G2",
+  "items": "B38",
+  "tours": [
+   "Si je rate les concours après une MPSI, je perds mes deux ans ?"
+  ],
+  "source": "results/demo/2026-10-09-prepas-eclaireur/jouer.py:36",
+  "source_banc": "questions.json (dba6d760)",
+  "source_eclaireur_v12": "questions.json (d2b1033f)"
+ },
+ {
+  "id": "P9",
+  "groupe": "G2",
+  "items": "B38",
+  "tours": [
+   "Avec une MPSI, je peux aller à Polytechnique ?"
+  ],
+  "source": "results/demo/2026-10-09-prepas-eclaireur/jouer.py:37",
+  "source_banc": "questions.json (dba6d760)",
+  "source_eclaireur_v12": "questions.json (d2b1033f)"
+ },
+ {
+  "id": "Q5",
+  "groupe": "G1",
+  "items": "B111",
+  "tours": [
+   "Je suis à Lyon, je veux faire médecine : PASS ou LAS ?"
+  ],
+  "source": "ref/diagnostic-latence-2026-10-20/rejeu/tours_zai-glm-5-3-low.jsonl:4 ; results/demo/2026-10-03/jouer.py:36",
+  "source_banc": "questions.json (dba6d760)",
+  "source_eclaireur_v12": "questions.json (d2b1033f)"
+ },
+ {
+  "id": "S5",
+  "groupe": "G3",
+  "items": "B49",
+  "tours": [
+   "Quelle mineure choisir en PASS à Clermont ?"
+  ],
+  "source": "results/demo/2026-10-10-pass-las-eclaireur/jouer.py:51",
+  "source_banc": "questions.json (dba6d760)",
+  "source_eclaireur_v12": "questions.json (d2b1033f)"
+ },
+ {
+  "id": "S11",
+  "groupe": "G3",
+  "items": "B49",
+  "tours": [
+   "Je suis en ST2S, médecine c'est possible ?"
+  ],
+  "source": "results/demo/2026-10-10-pass-las-eclaireur/jouer.py:57",
+  "source_banc": "questions.json (dba6d760)",
+  "source_eclaireur_v12": "questions.json (d2b1033f)"
+ },
+ {
+  "id": "V-INF-05",
+  "groupe": "G8",
+  "items": "B96",
+  "tours": [
+   "je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche",
+   "et niveau prix ça donne quoi sur 5 ans ?"
+  ],
+  "source": "/home/matteo_linux/projets/clairiere/ref/verticale-2026-09/battery_verticale.json:746",
+  "source_banc": "questions_rejeu.json (dba6d760)",
+  "source_eclaireur_v12": "questions.json (d2b1033f)"
+ },
+ {
+  "id": "N4",
+  "groupe": "G4",
+  "items": "B36",
+  "tours": [
+   "Quels métiers après un BTS CIEL option informatique et réseaux ?"
+  ],
+  "source": "results/demo/2026-10-08-couverture-lot4-rebanc/jouer.py:27-28",
+  "source_banc": "questions_rejeu.json (dba6d760)",
+  "source_eclaireur_v12": "questions.json (d2b1033f)"
+ },
+ {
+  "id": "T-B38",
+  "groupe": "train",
+  "items": "B38 (condition omise)",
+  "tours": [
+   "Après la MPSI, je vais dans quelle deuxième année ?"
+  ],
+  "cible": "suites MPSI : libellé de la 2e année avec la condition des art. 4 et 18 (commit b59278aa)"
+ },
+ {
+  "id": "T-B490",
+  "groupe": "train",
+  "items": "B490",
+  "tours": [
+   "Le BTS MCO du lycée AMEP à Fort-de-France, ils prennent quel genre de profils ?"
+  ],
+  "cible": "psup:11817 : 5 admis en 2025, parts 60 % bac général, 40 % techno, 0 % de filles (commit f60a6865)"
+ },
+ {
+  "id": "T-MASTER",
+  "groupe": "train",
+  "items": "B484 (taux d'accès d'un master)",
+  "tours": [
+   "le master miage de lyon 1 c'est quoi son taux d'accès, ça veut dire quoi ?"
+  ],
+  "cible": "mm:1601172E28DP : taux d'accès 18 % (2025) ; phrase des masters (TAUX_ACCES_MASTER, commit 0b79d2c0)"
+ }
+]

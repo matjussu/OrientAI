@@ -8,6 +8,11 @@ un texte validé ne se retape pas). Écrit `src/v2/memoire_textes.json`, lu par 
 - `resume` : la consigne du résumé, usage `memoire` de `/v2/court` (section 6, 15372) ;
 - `echeance` : la ligne de l'échéance proche, relance R1 (3.1 ter, 15410).
 
+Amendement B418 (consigne v12, ordre 2026-11-30-1950) : dans `resume`, une phrase est remplacée par le texte validé par
+Matteo le 15/11 (15506, « Oui ok », relayé par Jarvis), recopié mot pour mot de la ligne B418 du backlog
+(`docs/couverture/BACKLOG.md`). PLAN-MOTEUR n'est pas réécrit : le remplacement est fait ici, après l'extraction, et
+échoue si la phrase d'origine n'y est plus une fois exactement.
+
 Usage : python docs/memoire/textes_valides.py [--plan <PLAN-MOTEUR.md>]
 """
 from __future__ import annotations
@@ -19,7 +24,12 @@ import re
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
-PLAN = Path.home() / "projets/_orientai-ref/memoire-eleve-2026-11-14/PLAN-MOTEUR.md"
+# Le lien `ref/memoire-eleve-2026-11-14` pointe vers un worktree retiré (constaté le 30/11) ; la même pièce est dans le
+# dépôt du site, et elle redonne `memoire_textes.json` à l'identique (plan_sha c9ec44470f13, contrôle du 30/11).
+PLAN = Path.home() / "projets/clairiere/site/docs/memoire/reference/PLAN-MOTEUR.md"
+B418_AVANT = "N'ajoute aucun chiffre, aucune date, aucune formation que l'utilisateur n'a pas citée."
+B418_APRES = ("N'ajoute aucun chiffre, aucune date, aucune formation, aucune préférence ni aucun goût que l'utilisateur "
+              "n'a pas dits lui-même.")
 
 
 def blocs_de_code(texte: str) -> list[str]:
@@ -41,6 +51,9 @@ def extraire(texte: str) -> dict:
     lignes = bloc.split("\n")
     if len(lignes) != 3 or len(v11.split("\n")) != 3:
         raise SystemExit("PLAN-MOTEUR : le bloc 3.1 ou la v11 n'a plus trois lignes, le texte a changé")
+    if resume.count(B418_AVANT) != 1:
+        raise SystemExit("PLAN-MOTEUR : la phrase de B418 n'est plus une fois exactement dans le résumé")
+    resume = resume.replace(B418_AVANT, B418_APRES)
     return {"bloc": lignes, "proposition": proposition, "v11": v11.split("\n"), "resume": resume, "echeance": echeance}
 
 
@@ -50,7 +63,7 @@ def main() -> None:
     a = ap.parse_args()
     octets = Path(a.plan).read_bytes()
     textes = extraire(octets.decode("utf-8"))
-    sortie = {"_": "Généré par docs/memoire/textes_valides.py depuis PLAN-MOTEUR v1.1. Ne pas éditer à la main.",
+    sortie = {"_": "Généré par docs/memoire/textes_valides.py depuis PLAN-MOTEUR v1.1, amendement B418. Ne pas éditer à la main.",
               "plan_sha": hashlib.sha256(octets).hexdigest()[:12], **textes}
     chemin = RACINE / "src/v2/memoire_textes.json"
     chemin.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

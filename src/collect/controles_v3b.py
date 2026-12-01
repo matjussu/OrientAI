@@ -120,6 +120,27 @@ def couple_insersup(t: dict, cle: str) -> tuple[str, str, str] | None:
     return r["uai"], r["insersup_uai"], r["insersup_diplome"]
 
 
+def couple_soeur(t: dict, cle: str) -> tuple[str, str, str, str] | None:
+    """B647 (ordre 2026-11-30-2035) : (UAI du lieu, UAI InserSup, code, clé de la sœur) pour une clé SANS ligne relue,
+    quand ses sœurs (autres clés du même RNCP) portent une seule et même ligne InserSup publiée, et qu'aucune des deux
+    n'a son diplôme délivré par une autre école (D6). Plusieurs lignes chez les sœurs (ESRA Rennes : Paris et Nice) :
+    None, rien à choisir. Relevé du 30/11 sur la base 9956b97769a3 : 9 fiches sans devenir avec une sœur qui en a un ;
+    6 servies par cette règle, 3 écartées (ESRA Rennes, UTC et Sports Management School par D6)."""
+    a = t["actions"].get(cle)
+    autre = lambda k: (t["tiers"].get(k) or {}).get("verdict") == "autre_ecole"     # noqa: E731
+    if a is None or couple_insersup(t, cle) is not None or autre(cle):
+        return None
+    lignes: dict[tuple[str, str], list[str]] = {}
+    for k, b in t["actions"].items():
+        c = couple_insersup(t, k) if k != cle and b["rncp"] == a["rncp"] and not autre(k) else None
+        if c and t["insersup"].get(f"{c[1]}|{c[2]}", {}).get("statut") == "publie":
+            lignes.setdefault((c[1], c[2]), []).append(k)
+    if len(lignes) != 1:
+        return None
+    (couple, soeurs), = lignes.items()
+    return a["uai"], couple[0], couple[1], sorted(soeurs)[0]
+
+
 def fiches(con: sqlite3.Connection) -> dict[str, dict]:
     """{id : {champ : (valeur_num, valeur_texte)}} des fiches qui portent un champ `ecole_*`."""
     out: dict[str, dict] = defaultdict(dict)
@@ -498,6 +519,12 @@ def t_emploi(con, t, fs) -> list[str]:
         d = json.loads(txt)
         cle = _txt(f, "ecole_cle")
         c, v = couple_insersup(t, cle or ""), t["tiers"].get(cle or "")
+        if c is None and d.get("provenance"):
+            # B647 : la ligne relue d'une sœur du même RNCP ; la provenance écrite doit être celle que la règle redonne.
+            s = couple_soeur(t, cle or "")
+            if s is None or d["provenance"] != {"rncp": t["actions"][cle]["rncp"], "cle": s[3]}:
+                out.append(f"{id_} : provenance d'une sœur que couple_soeur ne redonne pas (B647)")
+            c = s[:3] if s else None
         parts = [d.get("part_emploi_sal_fr"), d.get("part_poursuite"), d.get("part_autre")]
         if None in parts or abs(sum(parts) - 100) > 0.5:
             out.append(f"{id_} : les trois parts ne font pas 100 ({parts})")

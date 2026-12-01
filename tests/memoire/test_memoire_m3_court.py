@@ -121,7 +121,8 @@ def test_la_consigne_du_resume_ne_dit_plus_il_elle_meme():
     assert reste != TEXTES["resume"]
     assert not re.search(r"\b(?:il|elle)s?\b", reste, flags=re.I), re.findall(r".{20}\b(?:il|elle)s?\b.{20}", reste, flags=re.I)
     assert "à l'imparfait, sans tutoyer : ses recherches, ce qui l'intéressait, ses hésitations." in TEXTES["resume"]
-    assert "aucune formation que l'utilisateur n'a pas citée." in TEXTES["resume"]
+    # B418 (consigne v12, ordre 2026-11-30-1950 ; texte validé par Matteo, 15506) : la préférence et le goût s'ajoutent.
+    assert "aucune formation, aucune préférence ni aucun goût que l'utilisateur n'a pas dits lui-même." in TEXTES["resume"]
 
 
 @pytest.mark.parametrize("sortie", [C1_REEL, "Elle cherchait un BUT.", "L'utilisateur cherchait un BUT. Il hésitait.",

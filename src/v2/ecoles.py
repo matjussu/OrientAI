@@ -256,6 +256,19 @@ def marque_delivre(o, fid: str) -> str | None:
     return None if d is None or _sab() == "delivre_hors_titre" else f"diplôme délivré par {d[0]}"
 
 
+def statut_entete(o, fid: str, statut: str | None) -> str | None:
+    """B711 (ordre 2026-11-30-2035) : le statut que la base porte est celui de l'établissement du LIEU. Quand une autre
+    école délivre le diplôme (`ecole_delivre_par`), l'en-tête de lire_fiche ne le donne plus : « Public » à côté de
+    64 800 euros pour les 4 ans (psup:43298, UTC, diplôme EDHEC). Le statut du délivreur n'est pas en base (B697), on ne
+    dit donc pas « privé » à la place. La ligne « Diplôme délivré par … » suit déjà l'en-tête (lignes_ecole). Relevé du
+    30/11 sur la base 9956b97769a3 : 8 fiches, 2 « Public », 6 « Privé ». Levier `statut_du_lieu_garde`."""
+    if _sab() == "statut_du_lieu_garde":
+        return statut
+    if (getattr(o, "ecole_val", {}).get(fid, {}).get("ecole_delivre_par") or (None, None))[1]:
+        return None
+    return statut
+
+
 def _ligne(o, fid: str) -> str:
     f = o.par_id[fid]
     m = marque_delivre(o, fid)

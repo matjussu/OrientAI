@@ -168,8 +168,11 @@ def test_m9_definitions_lues_par_le_moteur():
     from src.eval.format_d import _definition_courte
     champs = _champs()
     taux, part = _definition_courte(champs["taux_acces"]), _definition_courte(champs["part_admis_debut_pp"])
-    assert "rang du dernier appelé" in taux and "Pour un master" in taux and "candidatures" in taux
-    assert "non la part de ceux qui en ont reçu une" in taux
+    # Ordre 2026-11-30-2035 : la phrase validée par Matteo (Telegram 16149) remplace « la part des candidats classés
+    # jusqu'au rang du dernier appelé… » (illisible pour ses testeurs) ; « rang du dernier appelé » ne sort plus en clair.
+    # Ce que M9 garde reste vrai : les deux espaces, et une part qui n'est pas celle des propositions acceptées.
+    assert "Pour un master" in taux and "candidatures" in taux and "rang du dernier appelé" not in taux
+    assert "ou en auraient reçu une" in taux and "d'autres l'ont refusée" in taux
     assert "reçu leur proposition dès l'ouverture" in part and "non la part de ceux qui l'ont acceptée" in part
     # M19 : plus de double négation sous « Ne dit pas : »
     assert not champs["taux_acces"]["ne_dit_pas"].lower().startswith("pas ")

@@ -288,7 +288,9 @@ def test_p5_capacite_sans_non_disponible_accole(o, sabote):
 def test_p5_detail_garde_la_session(o, sabote):
     t = o.executer("lire_fiche", {"id": "mm:0900816N1CXR", "detail": True}).texte
     cap = next(l for l in t.splitlines() if l.startswith("- Capacité d'accueil"))
-    assert "non disponible (session 2026, " in cap and "26 places" in cap
+    # B795 (lot rendu vérité 3, 01/12) : la raison « chiffre publié sur la page officielle [...] » se rend « à lire sur
+    # la page officielle de la formation (session 2026) : ... » ; la session reste dite.
+    assert "à lire sur la page officielle de la formation (session 2026) : " in cap and "26 places" in cap
 
 
 @base_du_train

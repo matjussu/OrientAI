@@ -108,7 +108,9 @@ SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", 
              "perimetre_sans_rattaches",
              # Vague métiers (ordre 2026-11-16-2350) : la table des noms d'avant (reliés seuls) ; outil sans les textes.
              "noms_relies_seuls", "vm_sans_textes", "sans_lien_comme_relie", "lp_mention_ignoree",
-             "libelle_exact_ignore", "lp_prefixe_ignore")
+             "libelle_exact_ignore", "lp_prefixe_ignore",
+             # Lot rendu vérité 2 (ordre 2026-11-30-2105) : src/v2/prepas.py, src/v2/outils.py, tests/test_rendu_verite_2.py
+             "prepa_distribution_lignes_nues", "prepa_libelle_2e_absent")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."

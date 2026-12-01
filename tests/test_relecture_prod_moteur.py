@@ -136,8 +136,11 @@ def _temoin_m7(o) -> bool:
     """Un coût non disponible (psup:14770, éklore-ed Pau) et un apprentissage gratuit (psup_app:23708) face à SKEMA Lille à
     11 000 euros par an (psup:31191) : « sans objet » se lisait « pas de frais ». Fiches hors de la couche 1 V3b (fusion
     du 19/11) : ESDES (psup:31184) et EMLV (psup:50683), témoins d'origine, sont devenues des fiches d'école dont le prix
-    remplace le coût Onisep (R1, Jarvis 18/11), et le témoin rendait faux sans levier."""
-    t = o.executer("comparer", {"ids": ["psup:14770", "psup:31191", "psup_app:23708"]}).texte
+    remplace le coût Onisep (R1, Jarvis 18/11), et le témoin rendait faux sans levier. Train « vérité » (B510, base
+    06178b961537) : le « 11 000 euros par an » de SKEMA ne vaut que pour la 1re et la 2e année et n'est plus un coût
+    annuel ; il est remplacé par psup:12503 (« 13860 euros en 2026 (4620 euros par an) », hors couche 1). Rejoué le 30/11 :
+    vrai sans levier, faux sous `comparer_cout_sans_objet`."""
+    t = o.executer("comparer", {"ids": ["psup:14770", "psup:12503", "psup_app:23708"]}).texte
     an = _ligne(t, "- Frais de scolarité par an")
     return ("[psup:14770] non disponible (aucune formation Onisep" in an and "gratuite pour l'apprenti" in an
             and "sans objet" not in an)

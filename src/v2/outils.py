@@ -130,6 +130,104 @@ RAYON_COMMUNE_KM = 20.0
 # avec commune des bancs d'octobre (« BUT informatique » à Montreuil : Orsay, Cergy, Fontainebleau), où le filtre fait ce
 # que l'élève demande (docs/couverture/p2/mesures/b240_appels_reels.json).
 AILLEURS_MAX = 5
+# B490/B577 (ordre 2026-11-30-2035, texte validé par Matteo, Telegram 16137) : les parts « parmi les admis » (liste de la
+# mesure M8, docs/catalogue/revue/relecture-prod/mesures/M8_*.py) d'une formation à moins de 10 admis en 2025 se lisent comme
+# un trait de la formation (« 0 % de filles, 67 % sans mention » pour 3 élèves, psup:30821). Une ligne le dit en tête des
+# parts. Le nombre d'admis est `admis_bilan_final` de la session 2025 (en base, non montré au modèle). Seuil : un choix de
+# Matteo, pas une mesure. Relevé du 30/11 sur la base 9956b97769a3 : voir ref/train-verite-2026-12-01/bruts/b490_*.
+PARTS_ADMIS = ("part_boursiers", "part_femmes", "part_meme_academie", "part_mention_ab", "part_mention_b",
+               "part_mention_sans_mention", "part_mention_tb", "part_mention_tbf", "part_neobacheliers", "part_admis_debut_pp")
+SEUIL_PETIT_EFFECTIF = 10
+SESSION_ADMIS = "2025"
+PHRASE_PETIT_EFFECTIF = ("- Ces parts portent sur {n} admis en 2025 : sur un si petit nombre, une part ne décrit pas la "
+                         "formation.")
+
+
+def ligne_petit_effectif(con, fid: str) -> str | None:
+    """La ligne de B490, ou None (10 admis et plus, nombre inconnu, levier `parts_sans_effectif`)."""
+    if sabotage() == "parts_sans_effectif":
+        return None
+    r = con.execute("SELECT valeur_num FROM valeur WHERE id = ? AND champ = 'admis_bilan_final' AND session = ? "
+                    "AND statut = 'disponible' AND valeur_num IS NOT NULL", (fid, SESSION_ADMIS)).fetchone()
+    if r is None or r[0] >= SEUIL_PETIT_EFFECTIF:
+        return None
+    # La phrase parle des parts de 2025 : sans aucune part 2025, rien à dire (82 fiches à 0 admis en 2025 ne gardent que des
+    # parts de 2023 ou 2024 ; « portent sur 0 admis en 2025 » au-dessus d'elles était faux, relevé du 30/11).
+    q = ",".join("?" * len(PARTS_ADMIS))
+    if con.execute(f"SELECT 1 FROM valeur WHERE id = ? AND session = ? AND statut = 'disponible' AND champ IN ({q}) "
+                   "LIMIT 1", (fid, SESSION_ADMIS, *PARTS_ADMIS)).fetchone() is None:
+        return None
+    return PHRASE_PETIT_EFFECTIF.format(n=_fr(r[0]))
+
+
+# B496/B543 (ordre 2026-11-30-2035, texte retenu par Jarvis le 30/11) : InserJeunes publie pour certains BTS d'un lycée deux
+# lignes de même libellé (dispositif, promotion, régime, établissement, diplôme), sous deux codes de formation (MEFSTAT11 en
+# voie scolaire, code apprentissage), aux chiffres différents ; ce qui les distingue n'est pas établi (« diplôme rénové »
+# reste une hypothèse, arbitrage du 18/11). Relevé du 30/11 sur la base 9956b97769a3 (M15 rejoué) : 66 fiches, 68 groupes,
+# tous InserJeunes, BTS, exactement deux lignes, 34 en voie scolaire et 34 en apprentissage. La ligne ne sort que sous
+# cette forme mesurée. Levier `insertion_deux_lignes_muette`.
+PHRASE_DEUX_LIGNES = ("- La source (InserJeunes) publie deux lignes pour ce BTS en {regime} dans cet établissement, sous "
+                      "deux codes de formation qu'elle ne nomme pas, avec des chiffres différents (les deux lignes "
+                      "ci-dessus) : rien ne dit ce qui les distingue.")
+CODES_INSERJEUNES = ("code_formation_mefstat11", "code_formation_apprentissage")
+
+
+def deux_lignes_insertion(rendues: list[tuple[int, dict]], type_formation: str | None) -> list[tuple[int, dict]]:
+    """Les groupes de B496 parmi les lignes d'insertion rendues : rend (index de la seconde ligne, ligne) par groupe dont les
+    deux lignes sont rendues l'une sous l'autre."""
+    if sabotage() == "insertion_deux_lignes_muette" or type_formation != "bts":
+        return []
+    groupes: dict[tuple, list[tuple[int, dict]]] = {}
+    for i, lg in rendues:
+        groupes.setdefault(tuple(lg.get(k) for k in ("dispositif", "promotion", "regime", "etablissement", "diplome")),
+                           []).append((i, lg))
+    out = []
+    for cle, g in groupes.items():
+        if cle[0] != "InserJeunes" or cle[2] not in ("voie scolaire", "apprentissage") or len(g) != 2 \
+                or g[1][0] != g[0][0] + 1:
+            continue
+        codes = [json.loads(lg.get("perimetre_json") or "{}") for _, lg in g]
+        cle_code = next((c for c in CODES_INSERJEUNES if all(c in x for x in codes)), None)
+        chiffres = [tuple(lg.get(c) for c in ("taux_emploi_6m", "taux_emploi_12m", "taux_poursuite_etudes",
+                                              "taux_emploi_salarie_fr_12m")) for _, lg in g]
+        if cle_code and codes[0][cle_code] != codes[1][cle_code] and chiffres[0] != chiffres[1]:
+            out.append(g[1])
+    return out
+
+
+# Taux d'accès (ordre 2026-11-30-2035). Les testeurs de Matteo ne comprenaient pas l'explication « en clair » de la base
+# (« la part des candidats classés jusqu'au rang du dernier appelé… », champ `taux_acces`). Phrase Parcoursup validée par
+# Matteo (Telegram 16149), au mot près ; seul N change : la valeur de la session la plus récente de la fiche, écrite comme
+# sur la ligne (arbitrage de Jarvis du 30/11 : jamais « N % » littéral, une définition par espace, rien sans valeur).
+TAUX_ACCES_PSUP = ("Sur tous les candidats qui ont postulé à cette formation, N % ont reçu une proposition d'admission, ou "
+                   "en auraient reçu une s'ils n'étaient pas déjà partis ailleurs. Certains l'ont acceptée, d'autres l'ont "
+                   "refusée.")
+# Master (MonMaster : rang du dernier appelé rapporté aux candidatures) : PROPOSITION de Claudette 1, acceptée par Jarvis
+# comme proposition le 30/11, À VALIDER PAR MATTEO. Texte neuf pour l'élève : à changer ici seul (et dans
+# data/reference/champs_etape_c.csv, que tests/test_train_verite.py compare).
+TAUX_ACCES_MASTER = ("Sur toutes les candidatures reçues par cette formation, N % ont reçu une proposition d'admission, ou "
+                     "en auraient reçu une si le candidat n'était pas déjà parti ailleurs. Certains l'ont acceptée, d'autres "
+                     "l'ont refusée.")
+
+
+def ligne_taux_acces(f, entrees: list[tuple[str, dict]], sources: list[str], definir: bool, espace: str) -> str:
+    """La ligne du taux d'accès, avec la définition de son espace en place de celle de la base. Levier
+    `taux_acces_definition_avant` (la définition « en clair » de la base, commune aux deux espaces)."""
+    from src.eval.format_d import _definition_courte
+    ligne = f._ligne_champ("taux_acces", entrees, sources, avec_definition=definir)
+    if not definir:
+        return ligne
+    ancienne = _definition_courte(f.champs.get("taux_acces", {})).rstrip(".")
+    recente = next((v for _, v in entrees if v["statut"] == "disponible" and v.get("valeur") is not None), None)
+    phrase = {"psup": TAUX_ACCES_PSUP, "mm": TAUX_ACCES_MASTER}.get(espace)
+    if not ancienne or f". Définition : {ancienne}" not in ligne:
+        return ligne
+    if recente is None or phrase is None:
+        return ligne.replace(f". Définition : {ancienne}", "", 1)        # rien à expliquer sans valeur
+    return ligne.replace(f". Définition : {ancienne}",
+                         ". Définition : " + phrase.replace("N %", f._valeur_lisible(recente)).rstrip("."), 1)
+
+
 SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclue",   # licence pro à part (17/11)
              # Relecture d'affichage V3b (18/11), points 2 à 5 et 7.
              "national_taux_seul", "homonyme_avant", "lien_places_sans_reserve", "session_sans_millesime",
@@ -210,7 +308,21 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # B724 (30/11) : le prix de la 1re année sans la suite que la fiche publie.
              "prix_1re_annee_seule",
              # B763 (30/11) : trouver_formation sans les mots du nom Parcoursup (recherche d'avant).
-             "nom_parcoursup_non_lu")
+             "nom_parcoursup_non_lu",
+             # B765 (ordre 2026-11-30-2035) : les lignes du document comptées par (page, n), comme avant.
+             "ligne_par_page",
+             # B711 (même ordre) : l'en-tête de lire_fiche garde le statut du lieu quand une autre école délivre.
+             "statut_du_lieu_garde",
+             # B490/B577 (même ordre) : les parts sans la ligne du petit effectif.
+             "parts_sans_effectif",
+             # B496/B543 (même ordre) : deux lignes InserJeunes de même libellé, sans la ligne qui le dit.
+             "insertion_deux_lignes_muette",
+             # Taux d'accès (même ordre) : la définition « en clair » de la base, commune à Parcoursup et aux masters.
+             "taux_acces_definition_avant",
+             # Lot rendu vérité 2 (ordre 2026-11-30-2105) : B772, la réserve d'absence ; B780, la définition de la sélective
+             "absence_sans_reserve", "selective_sans_definition",
+             # Lot rendu vérité 3 (ordre 2026-12-01-0010) : B795, la page officielle pas encore reprise
+             "page_non_reprise_avant")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:
@@ -1057,6 +1169,109 @@ ENRICHISSEMENT = _enrichissement()
 
 
 # ── Les outils ─────────────────────────────────────────────────────────────────────────────
+# B772 (banc vérité du 30/11, Q5) : « Coût : non disponible (aucune formation de ce lieu d'enseignement dans les données de
+# l'Onisep) » est devenu « l'Institut Catholique ne publie pas le sien ». Un « non disponible » sur une chose que
+# l'établissement publie lui-même porte la même réserve que l'alternance (« ce n'est pas la preuve que... »). Mesure du
+# 30/11 sur la base servie 9956b97769a3, champ par champ et raison par raison (ordre 2026-11-30-2105) : `cout`, 11 554
+# valeurs non disponibles, 10 raisons, toutes un manque de nos sources (Onisep, masters non renseignés, doubles
+# diplômes) ; `sante.capacites_universite` et `sante.passage_universite`, 522 chacun « université hors des 10 dont les
+# places publiées sont reprises ici ». Laissés de côté : une raison qui dit déjà ce qui a été consulté (« sur les pages
+# consultées » : 9 et 223), les champs publiés par Parcoursup, MonMaster, InserSup ou InserJeunes (places, taux,
+# candidats, insertion), et ceux dont la raison dit déjà que le chiffre est publié ailleurs (« chiffre publié sur la page
+# officielle de la formation, pas encore repris ici »). Levier `absence_sans_reserve` : la ligne d'avant.
+RESERVE_ABSENCE = {"cout": "ce n'est pas la preuve que l'établissement ne publie pas son coût",
+                   "sante.capacites_universite": "ce n'est pas la preuve que l'université ne publie pas ses places",
+                   "sante.passage_universite": "ce n'est pas la preuve que l'université ne publie pas de taux de passage"}
+
+
+# B795 (B772 étendu ; éclaireur du train complet du 01/12, T-B490, psup:11817) : « Répartition des admis, bac général :
+# non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici) » est
+# devenu « le BTS MCO du lycée AMEP ne publie pas la répartition de ses admis » : « non disponible » en tête a été lu, la
+# raison non. La ligne commence désormais par où lire le chiffre, et dit que le manque est le nôtre. Les deux raisons
+# sont celles qu'écrit la base (src/collect/base_etape_c.py, RAISON_PAGE_NON_LUE et RAISON_PAGE_NON_LUE_TEXTE), un test
+# les compare. Mesure du 01/12 sur la base du train 06178b961537 (ordre 2026-12-01-0010) : la raison chiffrée porte
+# 103 658 valeurs sur 11 champs, la raison texte 29 876 sur 3. « Le chiffre y est publié » est mesuré sur les pages
+# Parcoursup et MonMaster déjà relevées, champ par champ (valeur disponible contre « la page publique n'affiche pas ce
+# chiffre ») : répartition des admis par bac 2 788 contre 16, choisi d'intégrer 2 788 contre 16, pu recevoir une
+# proposition 2 800 contre 4, ont postulé 2 800 contre 4, places et vœux de l'année en cours 3 190 et 2 804 contre 0,
+# capacité MonMaster 2026 398 contre 0. Exclu : `candidats_classes` (1 838 contre 966 : le chiffre manque sur un tiers
+# des pages relevées), dont les 35 valeurs gardent la raison de la base. La forme texte ne dit pas que la page existe.
+# Levier `page_non_reprise_avant` : la ligne d'avant.
+RAISON_PAGE_CHIFFRE = "chiffre publié sur la page officielle de la formation, pas encore repris ici"
+RAISON_PAGE_TEXTE = "page officielle de la formation pas encore reprise ici"
+PAGE_NON_REPRISE = {RAISON_PAGE_CHIFFRE: "le chiffre y est publié, c'est nous qui ne l'avons pas encore repris",
+                    RAISON_PAGE_TEXTE: "nous ne l'avons pas encore reprise ici"}
+PAGE_NON_REPRISE_EXCLUS = frozenset({"candidats_classes"})
+
+
+def _page_non_reprise(champ: str, ligne: str) -> str:
+    if champ in PAGE_NON_REPRISE_EXCLUS or sabotage() == "page_non_reprise_avant":
+        return ligne
+    for raison, dit in PAGE_NON_REPRISE.items():
+        ligne = re.sub(r"non disponible \(([^()]*?)(?:, )?" + re.escape(raison) + r"\)",
+                       lambda m: f"à lire sur la page officielle de la formation"
+                                 f"{f' ({m.group(1)})' if m.group(1) else ''} : {dit}", ligne)
+    return ligne
+
+
+def reserve_absence(champ: str, entrees: list, ligne: str) -> str:
+    ligne = _page_non_reprise(champ, ligne)
+    r = RESERVE_ABSENCE.get(champ)
+    if not r or sabotage() == "absence_sans_reserve":
+        return ligne
+    for _, v in entrees:
+        raison = v.get("raison") or ""
+        if v.get("statut") != "disponible" and raison and "pages consultées" not in raison:
+            ligne = ligne.replace(f"{raison})", f"{raison} ; {r})", 1)
+    return ligne
+
+
+# B780 (banc vérité du 30/11, V-INF-05 t2) : « tu paies pour entrer sans sélection », sur deux fiches dont l'en-tête dit
+# « formation sélective », taux d'accès 83 % et 85 % ; la non sélective a une définition (src/v2/sante.py,
+# `definition_non_selective`), la sélective n'en avait aucune. Sources LUES le 30/11 dans le corpus de procédures, hors
+# ligne (copies de data/procedures/copies/, empreintes de data/procedures/sources.json, relevés de Jarvis du 27/09/2026) :
+# la page de Parcoursup qui dit comment les formations examinent les candidatures (l. 72) et l'art. D612-1-14 du code de
+# l'éducation (l. 79 de la copie). Les citations sont posées ici, dans src/v2 (sous src_v2_sha), et un test les relit
+# dans les copies. Texte à valider par Matteo : la phrase de tête et sa dernière proposition (le taux d'accès), qui
+# s'appuie sur la définition du taux d'accès de la base (« la part des candidats classés jusqu'au rang du dernier
+# appelé »). Mesure du 30/11 sur la base servie : 10 233 fiches Parcoursup sélectives ont un taux d'accès disponible.
+# Levier `selective_sans_definition` : rien (la forme d'avant).
+CITATIONS_SELECTIVE = (
+    {"source_id": "psup-examen-candidatures", "sha": "7274f1fadf43",
+     "reference": "Parcoursup, « Comment les formations examinent les candidatures ? »",
+     "citation": "Pour les autres formations, dites sélectives : la commission d’examen des vœux ou jury examine et classe "
+                 "les candidatures à partir des critères préalablement définis et affichés aux candidats."},
+    {"source_id": "legi-d612-1-phase-principale", "sha": "7bda981fb01d",
+     "reference": "Code de l'éducation, art. D612-1-14, I",
+     "citation": "Lorsque la formation demandée est sélective, la décision du chef d'établissement dispensant cette "
+                 "formation peut être négative."})
+
+
+# La phrase de tête, seul texte de la définition qui n'est pas une citation : c'est elle que Matteo valide ou réécrit
+# (demande de Jarvis du 30/11). Servie : DEFINITION_SELECTIVE_TETE_SIMPLE, la fin simple choisie par Matteo le 01/12
+# (décisions 16166 à 16177, ordre 2026-12-01-0832). DEFINITION_SELECTIVE_TETE, la première rédaction, reste nommée et
+# n'est plus servie.
+DEFINITION_SELECTIVE_TETE = ("la commission d'examen des vœux ou le jury examine et classe les candidatures, et la décision "
+                             "de l'établissement peut être négative ; un taux d'accès, même élevé, dit jusqu'où le "
+                             "classement a été appelé, pas que la formation prend sans sélection.")
+DEFINITION_SELECTIVE_TETE_SIMPLE = ("la commission d'examen des vœux ou le jury examine et classe les candidatures, et la "
+                                    "décision de l'établissement peut être négative ; un taux d'accès, même élevé, ne veut "
+                                    "pas dire que la formation prend sans sélection.")
+
+
+def definition_selective(tete: str = DEFINITION_SELECTIVE_TETE_SIMPLE) -> str:
+    cites = " ".join(f"{c['reference']} : « {c['citation']} »" for c in CITATIONS_SELECTIVE)
+    copies = " ; ".join(f"{c['source_id']} (copie du 27/09/2026, sha256 {c['sha']})" for c in CITATIONS_SELECTIVE)
+    return f"- Définition, formation sélective : {tete} {cites} Sources : {copies}."
+
+
+def _selective_avec_taux(fiche: dict) -> bool:
+    """« formation sélective » qui a un taux d'accès disponible (B780)."""
+    return fiche["formation"].get("selectivite") == "formation sélective" and any(
+        k.startswith("taux_acces@") and isinstance(e, dict) and e.get("statut") == "disponible"
+        for k, e in fiche["valeurs"].items())
+
+
 def _non_selective_sous_100(fiche: dict) -> bool:
     """« formation non sélective » dont le taux d'accès de la session la plus récente est inférieur à 100 %."""
     if fiche["formation"].get("selectivite") != "formation non sélective":
@@ -2559,7 +2774,9 @@ class Outils:
         l_ecole, v_ecole = ec.lignes_ecole(self, fiche)
         # B571 : dans lire_fiche, la délivrance est dite par la ligne « Diplôme délivré par X » (lignes_ecole) ; l'en-tête ne
         # la répète pas (contre-relecture R2 du 24/11). Les listes, sans cette ligne, gardent la marque (_designation).
-        entete = f._entete({**fiche, "formation": {**fiche["formation"], "intitule": intitule_lisible(fiche["formation"])}})
+        entete = f._entete({**fiche, "formation": {**fiche["formation"], "intitule": intitule_lisible(fiche["formation"]),
+                                                   "statut": ec.statut_entete(self, fiche["formation"]["id"],
+                                                                              fiche["formation"].get("statut"))}})
         lignes = ([entete] + ligne_nom_parcoursup(fiche["formation"]) + l_ecole + self._nature_diplome(fiche["formation"]["id"])
                   + self._ligne_prepa(fiche["formation"]["id"]) + self._ligne_sante(fiche["formation"]["id"]))
         definies = set() if definies is None else definies
@@ -2569,15 +2786,30 @@ class Outils:
             from src.v2 import sante as st
             lignes.append(st.definition_non_selective())
             definies.add("non_selective")
+        if "selective" not in definies and sabotage() != "selective_sans_definition" and _selective_avec_taux(fiche):
+            lignes.append(definition_selective())      # B780 : une fois par appel, comme la non sélective
+            definies.add("selective")
         nationales = None if sabotage() == "national_taux_seul" else parts_nationales(gardees)
+        petit, parts_dites = ligne_petit_effectif(self.base.con, fiche["formation"]["id"]), False
         for champ, entrees in f._par_champ(gardees).items():
             if nationales is not None and champ in NATIONAUX:
                 if champ == NATIONAUX[0] or NATIONAUX[0] not in gardees:
                     lignes.append(_ligne_nationale(nationales, f._renvoi(sources, nationales["source_id"])))
                 continue
+            if champ in PARTS_ADMIS and not parts_dites:
+                parts_dites = True
+                if petit is not None:
+                    lignes.append(petit)
             definir = champ not in definies and sabotage() != "definitions_supprimees"
             alt = self._ligne_alternance(fiche, entrees, sources, definir) if champ == "alternance" else None
-            lignes.append(alt or f._ligne_champ(champ, entrees, sources, avec_definition=definir))
+            if champ == "taux_acces" and sabotage() != "taux_acces_definition_avant":
+                cle_def = f"taux_acces@{fiche['formation']['espace']}"     # une définition par espace (Parcoursup, master)
+                definir = cle_def not in definies and sabotage() != "definitions_supprimees"
+                alt = ligne_taux_acces(f, entrees, sources, definir, fiche["formation"]["espace"])
+                if definir:
+                    definies.add(cle_def)
+            lignes.append(reserve_absence(champ, entrees, alt or f._ligne_champ(champ, entrees, sources,
+                                                                                avec_definition=definir)))
             lignes += self._textes_site(fiche["formation"]["id"], champ, entrees)
             definies.add(champ)
         valeurs = _valeurs_structurees(fiche["formation"]["id"],
@@ -2594,6 +2826,7 @@ class Outils:
                             "portee": "nationale", "libelle": "Diplômés de la mention suivis en France (chiffre national)"})
         valeurs += v_ecole
         if detail or "insertion" in gardees:
+            rendues: list[tuple[int, dict]] = []          # B496 : (index de la ligne rendue, ligne d'insertion)
             for lg in fiche["insertion"]:
                 master_du_fil = self.fil and fiche["formation"]["espace"] == "mm"
                 chiffres = _chiffres_insertion(lg, dire_sans_taux=not master_du_fil, detail=detail)
@@ -2603,6 +2836,7 @@ class Outils:
                     if self.fil and fiche["formation"]["espace"] == "mm":
                         ligne += _portee_insertion_master(lg)
                     lignes.append(ligne)
+                    rendues.append((len(lignes) - 1, lg))
                 # Libellé lisible (lot C, palier 0 : la réponse de secours affichait « insertion.taux_emploi_... »).
                 # Aucun ne dit « du cycle », « par an » ni « annuel » : le vérificateur de libellé n'en est pas changé.
                 # B17 : un taux du BTS SN, prédécesseur d'un CIEL, porte sa portée (le vérificateur exige que la
@@ -2626,6 +2860,9 @@ class Outils:
                 # Point 2, grain de l'établissement : les trois parts écrites sont déclarées au vérificateur des chiffres,
                 # comme les taux (qui restent déclarés : le secours recalcule les parts depuis eux).
                 valeurs += valeurs_parts_insersup(lg, fiche["formation"]["id"], pred)
+            for i in sorted((i for i, _ in deux_lignes_insertion(rendues, fiche["formation"]["type"])), reverse=True):
+                lignes.insert(i + 1, PHRASE_DEUX_LIGNES.format(regime=next(
+                    lg["regime"] for j, lg in rendues if j == i)))
         if detail:
             marquer = sabotage() != "alternance_critere_tu"
             for al in fiche["alternance_liens"]:

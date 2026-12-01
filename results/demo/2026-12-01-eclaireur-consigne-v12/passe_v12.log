@@ -1,0 +1,17 @@
+serveur PID 726913, journal /home/matteo_linux/projets/clairiere/worktrees/moteur-consigne-v12/results/demo/2026-12-01-eclaireur-consigne-v12/serveur_tours_v12.log
+2026-11-30 20:37:39,769 [INFO] garde de version : moteur local : version v2x, commit inconnu, branche détachée, base /tmp/claude-1000/-home-matteo-linux-projets-clairiere-worktrees/028e5701-8bec-4524-a9fe-325a9bd09db6/scratchpad/arbre-v12/data/processed/base_etape_c.sqlite (sha 9956b97769a3)
+2026-11-30 20:37:39,769 [WARNING] garde de version : ATTENTION : branche détachée, pas main : ce moteur n'est pas le reflet de la prod
+2026-11-30 20:37:39,769 [WARNING] garde de version : ATTENTION : ce moteur n'est pas la prod : version local v2x / prod v2w ; prompt_fichier_sha local 65ea546222a4 / prod b76f2e49189e ; src_v2_sha local 4f1fc01aa51b / prod cc1b698171e1
+P2 tour 1 : HTTP 200 37.05 s 0.085319 USD (passe 0.0853, cumul 0.0853)
+P4 tour 1 : HTTP 200 43.38 s 0.067464 USD (passe 0.1528, cumul 0.1528)
+P8 tour 1 : HTTP 200 34.33 s 0.071548 USD (passe 0.2243, cumul 0.2243)
+P9 tour 1 : HTTP 200 11.66 s 0.038803 USD (passe 0.2631, cumul 0.2631)
+Q5 tour 1 : HTTP 200 41.05 s 0.084266 USD (passe 0.3474, cumul 0.3474)
+S5 tour 1 : HTTP 200 103.79 s 0.261252 USD (passe 0.6087, cumul 0.6087)
+S11 tour 1 : HTTP 200 23.05 s 0.068698 USD (passe 0.6774, cumul 0.6774)
+V-INF-05 tour 1 : HTTP 200 41.21 s 0.093976 USD (passe 0.7713, cumul 0.7713)
+V-INF-05 tour 2 : HTTP 200 51.43 s 0.117727 USD (passe 0.8891, cumul 0.8891)
+N4 tour 1 : HTTP 200 52.06 s 0.095294 USD (passe 0.9843, cumul 0.9843)
+passe 0.984347 USD ; cumul 0.984347 USD ; arrêt : None
+lanceur : code 0
+FIN 0
