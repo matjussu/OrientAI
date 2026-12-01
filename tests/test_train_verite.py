@@ -76,6 +76,58 @@ def test_b490_pas_de_phrase_sans_part_2025(o):
     assert "- Part de filles" in t and "Ces parts portent" not in t, (fid, t)
 
 
+# ── B784 : parts de 2023 et 2024 sans effectif, fiches à 0 admis en 2025 ─────────────────────────
+# Texte retenu par Jarvis (order-unblock 2026-12-01-0950), dans la lignée de B490. La base n'a l'effectif d'admis que pour
+# 2025 (mesure du 01/12 sur 06178b961537 : 0 ligne `admis_bilan_final` en 2023 et 2024) ; 82 fiches à 0 admis en 2025,
+# dont 54 montrent des parts de 2023 ou 2024.
+SANS_ADMIS = ("- Aucun admis en 2025 : les parts de 2023 et 2024 ci-dessous sont données sans leur nombre d'admis, que "
+              "nous n'avons pas repris.")
+PREFIXES_PARTS = ("- Part de boursiers", "- Part de filles", "- Part mention", "- Part sans mention", "- Part d'admis",
+                  "- Part des admis dès", "- Part de néo-bacheliers")
+
+
+def _zero_admis_2025(con) -> tuple[list[str], list[str]]:
+    """(fiches à 0 admis en 2025 avec une part d'admis de 2023 ou 2024, les autres fiches à 0 admis)."""
+    from src.v2.outils import PARTS_ADMIS
+    q = ",".join("?" * len(PARTS_ADMIS))
+    zero = [r[0] for r in con.execute("SELECT id FROM valeur WHERE champ = 'admis_bilan_final' AND session = '2025' "
+                                      "AND statut = 'disponible' AND valeur_num = 0 ORDER BY id")]
+    avec = {r[0] for r in con.execute(f"SELECT DISTINCT id FROM valeur WHERE statut = 'disponible' AND session IN "
+                                      f"('2023', '2024') AND champ IN ({q})", PARTS_ADMIS)}
+    return [f for f in zero if f in avec], [f for f in zero if f not in avec]
+
+
+@sur_base
+def test_b784_parts_anciennes_sans_effectif_dites_en_tete(o, monkeypatch):
+    t = lire(o, "psup:10891", detail=True)           # BTS, 0 admis en 2025, parts de 2023 et 2024 (base 06178b961537)
+    lignes = t.split("\n")
+    assert lignes.count(SANS_ADMIS) == 1, t
+    i = lignes.index(SANS_ADMIS)
+    parts = [k for k, l in enumerate(lignes) if l.startswith(PREFIXES_PARTS)]
+    assert parts and i == min(parts) - 1, t
+    assert SANS_ADMIS not in lire(o, "psup:10891")       # vue courte : aucune part, aucune ligne
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "parts_anciennes_sans_effectif_muettes")
+    assert SANS_ADMIS not in lire(o, "psup:10891", detail=True)
+
+
+@sur_base
+def test_b784_ligne_sur_les_seules_fiches_a_zero_admis_avec_parts_anciennes(o):
+    """Toutes les fiches à 0 admis : la ligne sur celles qui montrent une part de 2023 ou 2024, jamais sur les autres ;
+    jamais sur une fiche à au moins 1 admis en 2025 (« Aucun admis » y serait faux)."""
+    con = sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
+    avec, sans = _zero_admis_2025(con)
+    assert len(avec) >= 50 and len(sans) >= 20, (len(avec), len(sans))     # 54 et 28 sur 06178b961537
+    manque = [f for f in avec if SANS_ADMIS not in lire(o, f, detail=True)]
+    assert not manque, manque
+    en_trop = [f for f in sans if SANS_ADMIS in lire(o, f, detail=True)]
+    assert not en_trop, en_trop
+    un_admis = [r[0] for r in con.execute(
+        "SELECT a.id FROM valeur a WHERE a.champ = 'admis_bilan_final' AND a.session = '2025' AND a.valeur_num "
+        "BETWEEN 1 AND 9 AND EXISTS (SELECT 1 FROM valeur p WHERE p.id = a.id AND p.champ = 'part_femmes' "
+        "AND p.session IN ('2023', '2024') AND p.statut = 'disponible') ORDER BY a.id LIMIT 20")]
+    assert un_admis and not [f for f in un_admis if SANS_ADMIS in lire(o, f, detail=True)], un_admis
+
+
 # ── B496/B543 : deux lignes InserJeunes de même libellé ──────────────────────────────────────────
 # Texte retenu par Jarvis (order-unblock du 30/11, structure de LOT-VERITE-1.md). psup:10270 : BTS opticien lunetier,
 # voie scolaire, codes MEFSTAT11 32211033107 et 32221033107, chiffres différents (base 9956b97769a3).
