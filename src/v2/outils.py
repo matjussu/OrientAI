@@ -141,22 +141,35 @@ SEUIL_PETIT_EFFECTIF = 10
 SESSION_ADMIS = "2025"
 PHRASE_PETIT_EFFECTIF = ("- Ces parts portent sur {n} admis en 2025 : sur un si petit nombre, une part ne décrit pas la "
                          "formation.")
+# B784 (ordre 2026-12-01-0950, texte retenu par Jarvis) : une fiche à 0 admis en 2025 n'a aucune part de 2025, mais peut
+# montrer des parts de 2023 ou 2024, et la base n'a pas leur effectif. Mesure du 01/12 sur la base 06178b961537 :
+# `admis_bilan_final` n'existe que pour 2025 (0 ligne en 2023 et 2024 ; Parcoursup le publie, `acc_tot`, non repris) ;
+# 82 fiches à 0 admis en 2025, dont 54 avec une part de 2023 ou 2024. Levier `parts_anciennes_sans_effectif_muettes`.
+PHRASE_SANS_ADMIS_2025 = ("- Aucun admis en 2025 : les parts de 2023 et 2024 ci-dessous sont données sans leur nombre "
+                          "d'admis, que nous n'avons pas repris.")
 
 
 def ligne_petit_effectif(con, fid: str) -> str | None:
-    """La ligne de B490, ou None (10 admis et plus, nombre inconnu, levier `parts_sans_effectif`)."""
+    """La ligne de B490 ou celle de B784, ou None (10 admis et plus, nombre inconnu, leviers `parts_sans_effectif` et
+    `parts_anciennes_sans_effectif_muettes`)."""
     if sabotage() == "parts_sans_effectif":
         return None
     r = con.execute("SELECT valeur_num FROM valeur WHERE id = ? AND champ = 'admis_bilan_final' AND session = ? "
                     "AND statut = 'disponible' AND valeur_num IS NOT NULL", (fid, SESSION_ADMIS)).fetchone()
     if r is None or r[0] >= SEUIL_PETIT_EFFECTIF:
         return None
-    # La phrase parle des parts de 2025 : sans aucune part 2025, rien à dire (82 fiches à 0 admis en 2025 ne gardent que des
-    # parts de 2023 ou 2024 ; « portent sur 0 admis en 2025 » au-dessus d'elles était faux, relevé du 30/11).
+    # La phrase de B490 parle des parts de 2025 : sans aucune part 2025, elle ne sort pas (« portent sur 0 admis en 2025 »
+    # au-dessus de parts de 2023 ou 2024 était faux, relevé du 30/11). La ligne de B784 prend alors sa place, à 0 admis
+    # seulement (« Aucun admis » serait faux de 1 à 9) et s'il reste une part de 2023 ou 2024 à montrer.
     q = ",".join("?" * len(PARTS_ADMIS))
     if con.execute(f"SELECT 1 FROM valeur WHERE id = ? AND session = ? AND statut = 'disponible' AND champ IN ({q}) "
                    "LIMIT 1", (fid, SESSION_ADMIS, *PARTS_ADMIS)).fetchone() is None:
-        return None
+        if r[0] != 0 or sabotage() == "parts_anciennes_sans_effectif_muettes":
+            return None
+        if con.execute(f"SELECT 1 FROM valeur WHERE id = ? AND session IN ('2023', '2024') AND statut = 'disponible' "
+                       f"AND champ IN ({q}) LIMIT 1", (fid, *PARTS_ADMIS)).fetchone() is None:
+            return None
+        return PHRASE_SANS_ADMIS_2025
     return PHRASE_PETIT_EFFECTIF.format(n=_fr(r[0]))
 
 
@@ -315,6 +328,8 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "statut_du_lieu_garde",
              # B490/B577 (même ordre) : les parts sans la ligne du petit effectif.
              "parts_sans_effectif",
+             # B784 (ordre 2026-12-01-0950) : 0 admis en 2025, parts de 2023 et 2024 sans la ligne qui dit leur effectif inconnu.
+             "parts_anciennes_sans_effectif_muettes",
              # B496/B543 (même ordre) : deux lignes InserJeunes de même libellé, sans la ligne qui le dit.
              "insertion_deux_lignes_muette",
              # Taux d'accès (même ordre) : la définition « en clair » de la base, commune à Parcoursup et aux masters.
