@@ -109,3 +109,12 @@ la PR (ouverte depuis `train/verite-2026-12-01-b`), l'export de la fusion (`sha_
 la colonne « Après » de `/health` pour `src_v2_sha`. Les deux branches ne se fusionnent pas l'une après l'autre : on en
 retient une. Témoins de la section 3 inchangés, plus ceux de Claudette 2 pour B794 et B795
 (`results/demo/2026-12-01-rendu-verite-3/RAPPORT.md`).
+
+Catalogue 2026 des deux suites complètes (train et variante b) : `ORIENTIA_CATALOGUE_DIR` pointait vers le dossier
+`construction/out` d'une session de travail du 30/11 (`/tmp`, effaçable). Copié le 01/12 vers
+`clairiere/ref/train-verite-2026-12-01/catalogue/` (28 fichiers, sha256 relus identiques des deux côtés, liste dans
+`ref/train-verite-2026-12-01/catalogue.SHA256SUMS`). Témoin : `fiches_du_catalogue` sur la base 06178b961537 accepte la
+copie (manifeste d1d1264f41d9, celui que la base garde dans `meta.entrees.catalogue`) et lève `ValueError` sur un dossier
+absent. Les quatre fichiers du catalogue (`session_catalogue_2026.*`) sont aussi identiques octet pour octet à ceux de
+`ref/v3b-construction-2026-11-19/out`, le défaut de `suite_locale.sh` : la copie ferme le risque, elle ne crée pas la
+seule version durable.
