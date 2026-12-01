@@ -89,7 +89,7 @@ seulement eux.
 
 ## 5. Variante b (ordre 2026-12-01-0110) : si Matteo la retient à la place du train
 
-Branche `train/verite-2026-12-01-b`, tête e6b2ed9a : le train (099e6ff8) plus le rendu vérité 3 de Claudette 2 (B794 :
+Branche `train/verite-2026-12-01-b` (code et C6 jusqu'à e6b2ed9a, documents seuls ensuite) : le train (099e6ff8) plus le rendu vérité 3 de Claudette 2 (B794 :
 voie de SCEI dans le nom de la ligne ; B795 : « pas encore repris ici » dit que le chiffre est publié à la source),
 fusion 4debd465. Suite complète verte sur e6b2ed9a (rapport, section 12).
 
@@ -97,7 +97,7 @@ Pour la mise en prod, **rien d'autre ne change que le commit et `src_v2_sha`** :
 
 | Empreinte | Train | Variante b |
 |---|---|---|
-| commit à fusionner (PR) | tête de `train/verite-2026-12-01` | e6b2ed9a, tête de `train/verite-2026-12-01-b` |
+| commit à fusionner (PR) | tête de `train/verite-2026-12-01` | tête de `train/verite-2026-12-01-b`, relue au go (code : e6b2ed9a) |
 | `src_v2_sha` | a1db3e94d7d1 | 065efc7eb2ae (`git archive` de 4debd465 ; C6 e6b2ed9a) |
 | `base_sha_fichier`, `base_empreinte` | 06178b961537, ca11f5e2d50d | inchangés |
 | `prompt_fichier_sha` | b426e2d6aa04 | inchangé |
