@@ -84,3 +84,51 @@ def test_levier_lignes_nues_rougit(srv, levier):
     levier("prepa_distribution_lignes_nues")
     mp = _distribution(srv, "MP", "MPSI")
     assert "ECOLE POLYTECHNIQUE Info. : 89 (1,9 %) ;" in mp and "voie Info." not in mp
+
+
+# ── B795 (B772 étendu) : un chiffre publié sur la page officielle et pas encore repris existe à la source ─────────────
+
+def _ligne(x, fid: str, debut: str) -> str:
+    return next(lg for lg in _appel(x, "lire_fiche", ids=[fid], detail=True).splitlines() if lg.startswith(debut))
+
+
+def test_raisons_de_la_page_sont_celles_de_la_base():
+    """Le rendu reconnaît les raisons écrites par la construction de la base : mêmes chaînes, relues dans le code qui les
+    écrit (src/collect/base_etape_c.py), jamais recopiées à la main."""
+    from src.collect import base_etape_c as bec
+    assert o.RAISON_PAGE_CHIFFRE == bec.RAISON_PAGE_NON_LUE
+    assert o.RAISON_PAGE_TEXTE == bec.RAISON_PAGE_NON_LUE_TEXTE
+
+
+@avec_base
+def test_chiffre_de_la_page_dit_qu_il_existe_a_la_source(srv):
+    """B795 (éclaireur du train, T-B490, psup:11817) : « Répartition des admis, bac général : non disponible (session 2025,
+    chiffre publié sur la page officielle de la formation, pas encore repris ici) » rendu « le BTS MCO du lycée AMEP ne
+    publie pas la répartition de ses admis par type de bac »."""
+    lg = _ligne(srv, "psup:11817", "- Répartition des admis, bac général : ")
+    assert lg.startswith("- Répartition des admis, bac général : à lire sur la page officielle de la formation (session "
+                         "2025) : le chiffre y est publié, c'est nous qui ne l'avons pas encore repris. Définition :"), lg
+    assert "non disponible" not in lg
+    # un champ texte de même raison : sans « chiffre »
+    fp = _ligne(srv, "psup:11817", "- Fiche publique de la session en cours : ")
+    assert fp.startswith("- Fiche publique de la session en cours : à lire sur la page officielle de la formation "
+                         "(session 2026) : nous ne l'avons pas encore reprise ici. Définition :"), fp
+    # à côté d'une session disponible du même champ (capacité d'un master)
+    cap = _ligne(srv, "mm:0900816N1CXR", "- Capacité d'accueil : ")
+    assert cap.startswith("- Capacité d'accueil : à lire sur la page officielle de la formation (session 2026) : le "
+                          "chiffre y est publié, c'est nous qui ne l'avons pas encore repris ; 26 places (session 2025"), cap
+
+
+@avec_base
+def test_candidats_classes_garde_sa_raison(srv):
+    """Exclusion mesurée : sur les pages Parcoursup relevées, « candidats classés » manque sur 966 des 2 804 (le chiffre
+    n'y est pas toujours) ; ses 35 fiches à page non relevée gardent la raison de la base, qui n'est pas affirmée ici."""
+    lg = _ligne(srv, "psup:15306", "- Candidats classés par la formation : ")
+    assert "non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici)" in lg
+
+
+@avec_base
+def test_levier_page_non_reprise_avant_rougit(srv, levier):
+    levier("page_non_reprise_avant")
+    lg = _ligne(srv, "psup:11817", "- Répartition des admis, bac général : ")
+    assert "non disponible (session 2025, chiffre publié sur la page officielle de la formation, pas encore repris ici)" in lg
