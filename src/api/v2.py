@@ -330,7 +330,10 @@ ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cc1b698171e1", "prompt_fichier_sha"
 # 16177) : la variante b, la consigne v12 au texte VALIDÉ (4e8134864012, reportée de feat/consigne-v12 25aa692c) et
 # la définition simple de « formation sélective » servie (B780) ; src_v2_sha b9a222bd037c relevé sur git archive de
 # b45fc3e7 (témoin : la même mesure sur e6b2ed9a rend 065efc7eb2ae) ; base et corpus inchangés.
-ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "b9a222bd037c", "prompt_fichier_sha": "4e8134864012",
+# B784 (ordre 2026-12-01-0950) : ligne d'effectif inconnu devant les parts de 2023 et 2024 à 0 admis en 2025
+# (lire_fiche) ; src_v2_sha 1df4e873b122 relevé sur git archive de cce4f04e (témoin : la même mesure sur c9ede76b rend
+# b9a222bd037c) ; consigne, base et corpus inchangés.
+ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "1df4e873b122", "prompt_fichier_sha": "4e8134864012",
                "base_sha256": "06178b961537b7092955fea730f485aa1fdb39925ad8c3a7da847f9977d9ee7e"}
 ATTENDU = ATTENDU_V2X   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
