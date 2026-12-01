@@ -1,0 +1,1392 @@
+{
+ "url": "http://127.0.0.1:8011",
+ "debut": "2026-12-01T01:50:55Z",
+ "plafond_usd": 0.4,
+ "deja_usd": 0.0,
+ "majorant_usd": 0.15,
+ "attendu": {
+  "version": "v2x",
+  "prompt_fichier_sha": "b426e2d6aa04",
+  "src_v2_sha": "065efc7eb2ae",
+  "base_sha_fichier": "06178b961537",
+  "verificateur": "observation"
+ },
+ "conversations": [
+  {
+   "id": "P2",
+   "groupe": "G2",
+   "items": "B38",
+   "conversation_id": "rejeu-variante-b-P2-e79462f1",
+   "tours": [
+    {
+     "n": 1,
+     "question": "La MPSI du lycée du Parc à Lyon, ça mène où ?",
+     "statut": 200,
+     "latence_s": 57.39,
+     "cout_usd": 0.1291,
+     "reponse": "La MPSI du lycée du Parc ne mène directement à aucun métier : une classe préparatoire ne délivre pas de diplôme. Elle conduit en 2e année, puis aux concours des écoles d'ingénieurs et des ENS.\n\n**En 2e année**\n- La MPSI conduit en 2e année en MP ; en PSI ou en MPI, dans les conditions des articles 4 et 18 de l'arrêté du 10/02/1995 : l'option Sciences de l'ingénieur de fin de MPSI est requise pour viser la PSI, et l'admission en 2e année se fait sur décision du lycée.\n- Au Parc, en 2025-2026, les trois voies existent, avec leurs classes étoilées : MP, MP*, MPI, MPI*, PSI, PSI*.\n\n**Les concours**\nPlaces offertes à la session 2026 aux candidats de chaque 2e année, d'après SCEI (statistiques 2026) ; elles ne s'additionnent pas d'un regroupement à l'autre, et une école qui recrute par plusieurs concours y figure plusieurs fois :\n\n| Regroupement de SCEI | MP | PSI | MPI |\n|---|---|---|---|\n| Banque ECOLE POLYTECHNIQUE - interENS | 265 places (11 écoles ou voies) | — | 67 places (6) |\n| Banque ENS Paris-Saclay - ECOLE POLYTECHNIQUE | — | 104 places (5) | — |\n| Banque CENTRALE-SUPELEC | 49 écoles ou voies | 43 | 28 |\n| Concours Commun MINES-PONTS | 579 places (12) | 471 places (13) | 143 places (13) |\n| Concours Mines - Télécom | 828 places (29) | 605 places (30) | 208 places (23) |\n| Concours Commun INP | 1 079 places (48) | 749 places (47) | 211 places (30) |\n| Groupe INSA | 51 écoles ou voies | 52 | 34 |\n| Concours POLYTECH (Inter-Filière en MP et PSI) | 115 écoles ou voies, places partagées | 115, places partagées | 36 écoles ou voies, 100 places |\n\nPour Centrale-Supélec, la Banque épreuves CCINP et l'INSA, les places se donnent concours par concours ; les places « partagées » sont communes à plusieurs 2e années, sans part publiée. D'autres regroupements recrutent aussi : Avenir Prépas, Concours Ingeni'Up, E3A, EPITA - ESME - IPSA, CESI.\n\n**Où aboutissent les intégrés**\nÀ la session 2026, au niveau national, tous lycées confondus, parmi ceux qui ont intégré via SCEI — ce n'est ni une chance individuelle ni un taux d'intégration (SCEI ne compte pas ceux qui n'intègrent pas), et rien n'est publié lycée par lycée :\n- **MP** : 4 582 intégrés répartis sur 343 écoles ou voies ; les plus fréquentes : CentraleSupélec (ingénieur généraliste, campus Paris-Saclay, 210), Centrale Lyon (109), Grenoble INP - ENSIMAG (107), Centrale Nantes (106), ECOLE POLYTECHNIQUE voie Info (89), ESTP campus de Cachan (89).\n- **PSI** : 3 929 intégrés sur 315 écoles ou voies ; Arts et Métiers (256), ESTP Cachan (161), CentraleSupélec Paris-Saclay (138), Centrale Nantes (91), IMT Atlantique (86).\n- **MPI** : 940 intégrés sur 155 écoles ou voies ; Grenoble INP - ENSIMAG (45), TELECOM Paris (43), TELECOM Nancy (42), TELECOM SudParis (41), CentraleSupélec Paris-Saclay (40).\n\n**Si les concours échouent**\nLe cursus — 2 ans, ou 3 en cas de redoublement de la 2e année — n'est pas diplômant, mais il vaut 60 crédits européens pour la 1re année et 120 pour le parcours complet : il autorise une poursuite d'études à l'université.\n\nTu veux que je détaille les écoles d'un regroupement, par exemple la Banque CENTRALE-SUPELEC ou le Concours Commun MINES-PONTS ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- MESR-SIES : « Effectifs d'étudiants inscrits en classes préparatoires aux grandes écoles, année 2025-2026 », https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-effectifs-d-etudiants-inscrits-en-classes-preparatoires-aux-grandes-ecole/ (relevé le 2026-10-08)\n- SCEI : « SCEI, statistiques 2026 (pages par 2e année, relevées le 21/11/2026 ; date de réalisation non lue) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-11-21)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je retrouve « MPSI Parc »",
+       "n": 1,
+       "outil": "trouver_formation"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 10,
+       "erreur": null,
+       "texte": "10 formations proches"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les suites officielles de la licence MPSI",
+       "n": 2,
+       "outil": "suites"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 3,
+       "erreur": null,
+       "texte": "3 mentions de master"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les suites officielles de cette licence",
+       "n": 3,
+       "outil": "suites"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 3,
+       "erreur": null,
+       "texte": "3 mentions de master"
+      },
+      {
+       "type": "etape",
+       "texte": "je lis la fiche CPGE - MPSI, Lycée du Parc",
+       "n": 4,
+       "outil": "lire_fiche"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 fiche lue"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "legi-cpge-organisation-1995",
+         "nom": "Légifrance",
+         "titre": "Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)",
+         "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373"
+        },
+        {
+         "source": "procedure",
+         "id": "mesr_effectifs_cpge_2025_26",
+         "nom": "MESR-SIES",
+         "titre": "MESR-SIES : « Effectifs d'étudiants inscrits en classes préparatoires aux grandes écoles, année 2025-2026 », https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-effectifs-d-etudiants-inscrits-en-classes-preparatoires-aux-grandes-ecole/ (relevé le 2026-10-08)",
+         "provenance": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-effectifs-d-etudiants-inscrits-en-classes-preparatoires-aux-grandes-ecole/"
+        },
+        {
+         "source": "procedure",
+         "id": "scei_statistiques_2026",
+         "nom": "SCEI",
+         "titre": "SCEI : « SCEI, statistiques 2026 (pages par 2e année, relevées le 21/11/2026 ; date de réalisation non lue) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-11-21)",
+         "provenance": "https://www.scei-concours.fr/statistiques.html"
+        },
+        {
+         "source": "procedure",
+         "id": "esr-cpge-46496",
+         "nom": "Ministère de l'Enseignement supérieur",
+         "titre": "Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+         "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496"
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "parcoursup",
+         "forme": "fiche",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "psup:8182",
+           "espace": "psup",
+           "nom": "CPGE - MPSI",
+           "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+           "etablissement": "Lycée du Parc",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "selectivite": "selective",
+           "cout": [
+            {
+             "champ": "cout.droits_inscription_eur",
+             "libelle": "Droits d'inscription annuels",
+             "session": null,
+             "valeur": 178,
+             "unite": "EUR",
+             "source": {
+              "id": "tableau_droits_2026_2027",
+              "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+              "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+             }
+            },
+            {
+             "champ": "cout.cvec_eur",
+             "libelle": "CVEC",
+             "session": null,
+             "valeur": 105,
+             "unite": "EUR",
+             "source": {
+              "id": "service_public_f36520",
+              "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+             }
+            }
+           ],
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 10,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 142,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0"
+             }
+            },
+            {
+             "champ": "candidats_ont_postule",
+             "libelle": "Candidats ayant postulé",
+             "session": "2025",
+             "valeur": 7967,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0"
+             }
+            },
+            {
+             "champ": "repartition_admis_bac_general",
+             "libelle": "Répartition des admis, bac général",
+             "session": "2025",
+             "valeur": 100,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0"
+             }
+            },
+            {
+             "champ": "repartition_admis_bac_techno",
+             "libelle": "Répartition des admis, bac technologique",
+             "session": "2025",
+             "valeur": 0,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0"
+             }
+            },
+            {
+             "champ": "repartition_admis_bac_pro",
+             "libelle": "Répartition des admis, bac professionnel",
+             "session": "2025",
+             "valeur": 0,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "La MPSI du lycée du Parc ne mène directement à aucun métier : une classe préparatoire ne délivre pas de diplôme. Elle conduit en 2e année, puis aux concours des écoles d'ingénieurs et des ENS.\n\n**En 2e année**\n- La MPSI conduit en 2e année en MP ; en PSI ou en MPI, dans les conditions des articles 4 et 18 de l'arrêté du 10/02/1995 : l'option Sciences de l'ingénieur de fin de MPSI est requise pour viser la PSI, et l'admission en 2e année se fait sur décision du lycée.\n- Au Parc, en 2025-2026, les trois voies existent, avec leurs classes étoilées : MP, MP*, MPI, MPI*, PSI, PSI*.\n\n**Les concours**\nPlaces offertes à la session 2026 aux candidats de chaque 2e année, d'après SCEI (statistiques 2026) ; elles ne s'additionnent pas d'un regroupement à l'autre, et une école qui recrute par plusieurs concours y figure plusieurs fois :\n\n| Regroupement de SCEI | MP | PSI | MPI |\n|---|---|---|---|\n| Banque ECOLE POLYTECHNIQUE - interENS | 265 places (11 écoles ou voies) | — | 67 places (6) |\n| Banque ENS Paris-Saclay - ECOLE POLYTECHNIQUE | — | 104 places (5) | — |\n| Banque CENTRALE-SUPELEC | 49 écoles ou voies | 43 | 28 |\n| Concours Commun MINES-PONTS | 579 places (12) | 471 places (13) | 143 places (13) |\n| Concours Mines - Télécom | 828 places (29) | 605 places (30) | 208 places (23) |\n| Concours Commun INP | 1 079 places (48) | 749 places (47) | 211 places (30) |\n| Groupe INSA | 51 écoles ou voies | 52 | 34 |\n| Concours POLYTECH (Inter-Filière en MP et PSI) | 115 écoles ou voies, places partagées | 115, places partagées | 36 écoles ou voies, 100 places |\n\nPour Centrale-Supélec, la Banque épreuves CCINP et l'INSA, les places se donnent concours par concours ; les places « partagées » sont communes à plusieurs 2e années, sans part publiée. D'autres regroupements recrutent aussi : Avenir Prépas, Concours Ingeni'Up, E3A, EPITA - ESME - IPSA, CESI.\n\n**Où aboutissent les intégrés**\nÀ la session 2026, au niveau national, tous lycées confondus, parmi ceux qui ont intégré via SCEI — ce n'est ni une chance individuelle ni un taux d'intégration (SCEI ne compte pas ceux qui n'intègrent pas), et rien n'est publié lycée par lycée :\n- **MP** : 4 582 intégrés répartis sur 343 écoles ou voies ; les plus fréquentes : CentraleSupélec (ingénieur généraliste, campus Paris-Saclay, 210), Centrale Lyon (109), Grenoble INP - ENSIMAG (107), Centrale Nantes (106), ECOLE POLYTECHNIQUE voie Info (89), ESTP campus de Cachan (89).\n- **PSI** : 3 929 intégrés sur 315 écoles ou voies ; Arts et Métiers (256), ESTP Cachan (161), CentraleSupélec Paris-Saclay (138), Centrale Nantes (91), IMT Atlantique (86).\n- **MPI** : 940 intégrés sur 155 écoles ou voies ; Grenoble INP - ENSIMAG (45), TELECOM Paris (43), TELECOM Nancy (42), TELECOM SudParis (41), CentraleSupélec Paris-Saclay (40).\n\n**Si les concours échouent**\nLe cursus — 2 ans, ou 3 en cas de redoublement de la 2e année — n'est pas diplômant, mais il vaut 60 crédits européens pour la 1re année et 120 pour le parcours complet : il autorise une poursuite d'études à l'université.\n\nTu veux que je détaille les écoles d'un regroupement, par exemple la Banque CENTRALE-SUPELEC ou le Concours Commun MINES-PONTS ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- MESR-SIES : « Effectifs d'étudiants inscrits en classes préparatoires aux grandes écoles, année 2025-2026 », https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-effectifs-d-etudiants-inscrits-en-classes-preparatoires-aux-grandes-ecole/ (relevé le 2026-10-08)\n- SCEI : « SCEI, statistiques 2026 (pages par 2e année, relevées le 21/11/2026 ; date de réalisation non lue) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-11-21)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 57369.9,
+       "conversation_id": "rejeu-variante-b-P2-e79462f1",
+       "version": "v2x",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "trouver_formation",
+          "texte": "je retrouve « MPSI Parc »",
+          "trouve": 10,
+          "erreur": null,
+          "texte_fin": "10 formations proches"
+         },
+         {
+          "n": 2,
+          "outil": "suites",
+          "texte": "je cherche les suites officielles de la licence MPSI",
+          "trouve": 3,
+          "erreur": null,
+          "texte_fin": "3 mentions de master"
+         },
+         {
+          "n": 3,
+          "outil": "suites",
+          "texte": "je cherche les suites officielles de cette licence",
+          "trouve": 3,
+          "erreur": null,
+          "texte_fin": "3 mentions de master"
+         },
+         {
+          "n": 4,
+          "outil": "lire_fiche",
+          "texte": "je lis la fiche CPGE - MPSI, Lycée du Parc",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 fiche lue"
+         }
+        ],
+        "chiffres_verifies": 13,
+        "fiches": 1,
+        "pages_procedure": 0,
+        "ouvrir": false,
+        "fiches_lues": [
+         {
+          "id": "psup:8182",
+          "etablissement": "Lycée du Parc",
+          "formation": "CPGE - MPSI",
+          "commune": "Lyon",
+          "session": "Parcoursup 2025"
+         }
+        ],
+        "pages": [],
+        "recherches_vides": []
+       },
+       "aide": null,
+       "tour_id": "ca40011f-9599-4d60-9b02-d89fdf69c631",
+       "cout_usd": 0.1291,
+       "fournisseurs_cerveau": [
+        {
+         "fournisseur": "mistral",
+         "secondes": 1.79,
+         "entree": 9351,
+         "cache": 0,
+         "sortie": 446,
+         "raisonnement": 398,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.735,
+         "silence_max_s": 0.735,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 2.71,
+         "entree": 13629,
+         "cache": 9280,
+         "sortie": 591,
+         "raisonnement": 557,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.815,
+         "silence_max_s": 0.815,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 45.78,
+         "entree": 18835,
+         "cache": 13504,
+         "sortie": 14926,
+         "raisonnement": 13754,
+         "fin": "stop",
+         "premier_octet_s": 0.731,
+         "silence_max_s": 1.504,
+         "fenetre_min_car": 16522,
+         "fenetre_reelle_min_car": null
+        }
+       ],
+       "profil_champs": [
+        "formations_citees"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "verificateur": {
+        "mode": "observation",
+        "reecriture": false,
+        "motifs": [],
+        "retraits": 0,
+        "lecture_office": 0,
+        "citation_invalide_servie": 0
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "trouver_formation",
+          "arguments": {
+           "commune": "Lyon",
+           "texte": "MPSI Parc",
+           "types": [
+            "cpge"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "suites",
+          "arguments": {
+           "mention": "MPSI"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "suites",
+          "arguments": {
+           "id": "psup:8182"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "lire_fiche",
+          "arguments": {
+           "id": "psup:8182"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [],
+        "metiers_rendus": [],
+        "appels": [],
+        "f06_declenche": [],
+        "fausses_absences": [],
+        "attribution_ajoutee": false,
+        "sens_ajoute": false,
+        "attribution_fautive": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-B490",
+   "groupe": "train",
+   "items": "B490",
+   "conversation_id": "rejeu-variante-b-T-B490-52038a13",
+   "tours": [
+    {
+     "n": 1,
+     "question": "Le BTS MCO du lycée AMEP à Fort-de-France, ils prennent quel genre de profils ?",
+     "statut": 200,
+     "latence_s": 14.8,
+     "cout_usd": 0.073267,
+     "reponse": "D'après sa fiche 2025, le BTS MCO du lycée AMEP recrute des profils très locaux : tous les admis venaient de la même académie, tous venaient d'avoir leur bac, et la plupart sans mention. Mais attention, la classe 2025 était minuscule (5 admis), donc ces parts se lisent avec prudence.\n\n**Les profils admis en 2025**\n- 100 % d'admis néo-bacheliers, tous issus de la même académie (la Martinique) — ça ne veut pas dire que les autres académies sont refusées.\n- 8 admis sur 10 avaient eu leur bac sans mention, 2 sur 10 avec mention assez bien ; aucune mention bien ou très bien.\n- La répartition des admis par voie de bac (général, techno, pro) est publiée sur la fiche publique Parcoursup, je ne l'ai pas encore reprise : c'est le chiffre qui manque ici.\n\n**La sélectivité**\n- Formation sélective (établissement privé) : la commission classe les candidatures et peut dire non.\n- Taux d'accès 2025 : 100 % — sur tous les candidats qui ont postulé, chacun a reçu une proposition d'admission, ou en aurait reçu une s'il n'était pas déjà parti ailleurs. C'était 78 % en 2024 et 93 % en 2023.\n- 79 candidats pour 25 places en 2025.\n\n**Un bémol sur les parts par série**\n- Parmi les candidats en position de recevoir une proposition : 38 % de terminales technologiques, 32 % de générales, 30 % de professionnelles. Mais ces parts ne portent que sur 5 admis : sur un si petit nombre, elles ne décrivent pas vraiment la formation.\n\nTu veux que je compare avec le BTS MCO du lycée Victor Schoelcher, public, dans la même ville ?",
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je retrouve « BTS MCO AMEP »",
+       "n": 1,
+       "outil": "trouver_formation"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 10,
+       "erreur": null,
+       "texte": "10 formations proches"
+      },
+      {
+       "type": "etape",
+       "texte": "je lis la fiche BTS - Services - Management Commercial Opérationnel, Lycée AMEP",
+       "n": 2,
+       "outil": "lire_fiche"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 fiche lue"
+      },
+      {
+       "type": "etape",
+       "texte": "je lis encore la fiche BTS - Services - Management Commercial Opérationnel, Lycée AMEP",
+       "n": 3,
+       "outil": "lire_fiche"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 fiche lue"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:11817",
+         "nom": "BTS - Services - Management Commercial Opérationnel",
+         "etablissement": "Lycée AMEP",
+         "ville": "Fort-de-France",
+         "sources_ids": [
+          "parcoursup_2025",
+          "parcoursup_2024",
+          "parcoursup_2023"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "parcoursup",
+         "forme": "fiche",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "psup:11817",
+           "espace": "psup",
+           "nom": "BTS - Services - Management Commercial Opérationnel",
+           "specialite": "spécialité Management Commercial Opérationnel",
+           "etablissement": "Lycée AMEP",
+           "commune": "Fort-de-France",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11817&typeBac=0&originePc=0",
+           "type": "bts",
+           "type_libelle": "BTS (brevet de technicien supérieur)",
+           "domaine": "eco_gestion",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "eco_gestion",
+              "libelle": "Économie et gestion"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "selectivite": "selective",
+           "cout": [
+            {
+             "champ": "cout.scolarite_total_eur",
+             "libelle": "Frais de scolarité selon l'Onisep, période non précisée par ce chiffre",
+             "session": null,
+             "valeur": 1970,
+             "unite": "EUR",
+             "source": {
+              "id": "onisep_ideo_actions_es",
+              "libelle": "Onisep",
+              "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+             }
+            },
+            {
+             "champ": "cout.texte_source",
+             "libelle": "Texte publié par la source",
+             "session": null,
+             "valeur": "1970 euros en 2025",
+             "unite": null,
+             "source": {
+              "id": "onisep_ideo_actions_es",
+              "libelle": "Onisep",
+              "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+             }
+            }
+           ],
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 100,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 25,
+             "unite": "places",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "candidats_ont_postule",
+             "libelle": "Candidats ayant postulé",
+             "session": "2025",
+             "valeur": 79,
+             "unite": "effectif",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "candidats_classes",
+             "libelle": "Candidats classés par la formation",
+             "session": "2025",
+             "valeur": 79,
+             "unite": "effectif",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "voeux_phase_principale",
+             "libelle": "Candidats en phase principale",
+             "session": "2024",
+             "valeur": 105,
+             "unite": "effectif",
+             "source": {
+              "id": "parcoursup_2024",
+              "libelle": "Parcoursup 2024 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup_2024/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "cout.scolarite_total_eur",
+             "libelle": "Frais de scolarité selon l'Onisep, période non précisée par ce chiffre",
+             "session": null,
+             "valeur": 1970,
+             "unite": "eur",
+             "source": {
+              "id": "onisep_ideo_actions_es",
+              "libelle": "Onisep",
+              "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+             }
+            },
+            {
+             "champ": "insertion.taux_poursuite_etudes",
+             "libelle": "Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS management commercial operationnel)",
+             "session": null,
+             "valeur": 26,
+             "unite": "pct",
+             "source": {
+              "id": "inserjeunes_bts",
+              "libelle": "InserJeunes",
+              "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22"
+             }
+            },
+            {
+             "champ": "insertion.taux_emploi_12m",
+             "libelle": "Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS management commercial operationnel)",
+             "session": null,
+             "valeur": 54,
+             "unite": "pct",
+             "source": {
+              "id": "inserjeunes_bts",
+              "libelle": "InserJeunes",
+              "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22"
+             }
+            },
+            {
+             "champ": "insertion.taux_emploi_6m",
+             "libelle": "Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS management commercial operationnel)",
+             "session": null,
+             "valeur": 39,
+             "unite": "pct",
+             "source": {
+              "id": "inserjeunes_bts",
+              "libelle": "InserJeunes",
+              "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22"
+             }
+            },
+            {
+             "champ": "part_meme_academie",
+             "libelle": "Part d'admis de la même académie",
+             "session": "2025",
+             "valeur": 100,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "part_boursiers",
+             "libelle": "Part de boursiers",
+             "session": "2025",
+             "valeur": 20,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "part_femmes",
+             "libelle": "Part de filles",
+             "session": "2025",
+             "valeur": 0,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "part_neobacheliers",
+             "libelle": "Part de néo-bacheliers",
+             "session": "2025",
+             "valeur": 100,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "part_admis_debut_pp",
+             "libelle": "Part des admis dès l'ouverture de la phase principale",
+             "session": "2025",
+             "valeur": 20,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "part_acces_general",
+             "libelle": "Part des terminales générales parmi les candidats pouvant recevoir une proposition",
+             "session": "2025",
+             "valeur": 32,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "part_acces_pro",
+             "libelle": "Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition",
+             "session": "2025",
+             "valeur": 30,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "part_acces_techno",
+             "libelle": "Part des terminales technologiques parmi les candidats pouvant recevoir une proposition",
+             "session": "2025",
+             "valeur": 38,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "part_mention_ab",
+             "libelle": "Part mention assez bien",
+             "session": "2025",
+             "valeur": 20,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "part_mention_b",
+             "libelle": "Part mention bien",
+             "session": "2025",
+             "valeur": 0,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "part_mention_tb",
+             "libelle": "Part mention très bien",
+             "session": "2025",
+             "valeur": 0,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "part_mention_tbf",
+             "libelle": "Part mention très bien avec félicitations",
+             "session": "2025",
+             "valeur": 0,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "part_mention_sans_mention",
+             "libelle": "Part sans mention",
+             "session": "2025",
+             "valeur": 80,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "D'après sa fiche 2025, le BTS MCO du lycée AMEP recrute des profils très locaux : tous les admis venaient de la même académie, tous venaient d'avoir leur bac, et la plupart sans mention. Mais attention, la classe 2025 était minuscule (5 admis), donc ces parts se lisent avec prudence.\n\n**Les profils admis en 2025**\n- 100 % d'admis néo-bacheliers, tous issus de la même académie (la Martinique) — ça ne veut pas dire que les autres académies sont refusées.\n- 8 admis sur 10 avaient eu leur bac sans mention, 2 sur 10 avec mention assez bien ; aucune mention bien ou très bien.\n- La répartition des admis par voie de bac (général, techno, pro) est publiée sur la fiche publique Parcoursup, je ne l'ai pas encore reprise : c'est le chiffre qui manque ici.\n\n**La sélectivité**\n- Formation sélective (établissement privé) : la commission classe les candidatures et peut dire non.\n- Taux d'accès 2025 : 100 % — sur tous les candidats qui ont postulé, chacun a reçu une proposition d'admission, ou en aurait reçu une s'il n'était pas déjà parti ailleurs. C'était 78 % en 2024 et 93 % en 2023.\n- 79 candidats pour 25 places en 2025.\n\n**Un bémol sur les parts par série**\n- Parmi les candidats en position de recevoir une proposition : 38 % de terminales technologiques, 32 % de générales, 30 % de professionnelles. Mais ces parts ne portent que sur 5 admis : sur un si petit nombre, elles ne décrivent pas vraiment la formation.\n\nTu veux que je compare avec le BTS MCO du lycée Victor Schoelcher, public, dans la même ville ?"
+      },
+      {
+       "type": "done",
+       "latency_ms": 14769.8,
+       "conversation_id": "rejeu-variante-b-T-B490-52038a13",
+       "version": "v2x",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "trouver_formation",
+          "texte": "je retrouve « BTS MCO AMEP »",
+          "trouve": 10,
+          "erreur": null,
+          "texte_fin": "10 formations proches"
+         },
+         {
+          "n": 2,
+          "outil": "lire_fiche",
+          "texte": "je lis la fiche BTS - Services - Management Commercial Opérationnel, Lycée AMEP",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 fiche lue"
+         },
+         {
+          "n": 3,
+          "outil": "lire_fiche",
+          "texte": "je lis encore la fiche BTS - Services - Management Commercial Opérationnel, Lycée AMEP",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 fiche lue"
+         }
+        ],
+        "chiffres_verifies": 11,
+        "fiches": 1,
+        "pages_procedure": 0,
+        "ouvrir": false,
+        "fiches_lues": [
+         {
+          "id": "psup:11817",
+          "etablissement": "Lycée AMEP",
+          "formation": "BTS - Services - Management Commercial Opérationnel",
+          "commune": "Fort-de-France",
+          "session": "Parcoursup 2025"
+         }
+        ],
+        "pages": [],
+        "recherches_vides": []
+       },
+       "aide": null,
+       "tour_id": "bd30d4d5-4d3c-4d65-af21-352c0a20d0aa",
+       "cout_usd": 0.073267,
+       "fournisseurs_cerveau": [
+        {
+         "fournisseur": "mistral",
+         "secondes": 1.99,
+         "entree": 9359,
+         "cache": 9216,
+         "sortie": 392,
+         "raisonnement": 362,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.318,
+         "silence_max_s": 0.437,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 0.79,
+         "entree": 9833,
+         "cache": 9280,
+         "sortie": 18,
+         "raisonnement": 0,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.74,
+         "silence_max_s": 0.74,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 0.96,
+         "entree": 11476,
+         "cache": 9728,
+         "sortie": 158,
+         "raisonnement": 134,
+         "fin": "tool_calls",
+         "premier_octet_s": 0.613,
+         "silence_max_s": 0.613,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 9.24,
+         "entree": 14788,
+         "cache": 11392,
+         "sortie": 1548,
+         "raisonnement": 1106,
+         "fin": "stop",
+         "premier_octet_s": 0.651,
+         "silence_max_s": 1.051,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        }
+       ],
+       "profil_champs": [
+        "formations_citees"
+       ],
+       "garanties": {
+        "adosses": false,
+        "citations": true
+       },
+       "verificateur": {
+        "mode": "observation",
+        "reecriture": true,
+        "motifs": [
+         "chiffres_non_adosses"
+        ],
+        "retraits": 2,
+        "lecture_office": 0,
+        "citation_invalide_servie": 0
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "trouver_formation",
+          "arguments": {
+           "commune": "Fort-de-France",
+           "texte": "BTS MCO AMEP"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "lire_fiche",
+          "arguments": {
+           "id": "psup:11817"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "lire_fiche",
+          "arguments": {
+           "detail": true,
+           "id": "psup:11817"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [],
+        "metiers_rendus": [],
+        "appels": [],
+        "f06_declenche": [],
+        "fausses_absences": [],
+        "attribution_ajoutee": false,
+        "sens_ajoute": false,
+        "attribution_fautive": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-B38",
+   "groupe": "train",
+   "items": "B38 (condition omise)",
+   "conversation_id": "rejeu-variante-b-T-B38-0a1935df",
+   "tours": [
+    {
+     "n": 1,
+     "question": "Après la MPSI, je vais dans quelle deuxième année ?",
+     "statut": 200,
+     "latence_s": 4.02,
+     "cout_usd": 0.034581,
+     "reponse": "La MPSI conduit en 2e année en MP ; en PSI ou en MPI, dans les conditions des articles 4 et 18 de l'arrêté du 10/02/1995.\n\n**Les trois voies**\n- **MP** (mathématiques et physique) : la suite naturelle de la MPSI.\n- **PSI** (physique et sciences de l'ingénieur) : elle suppose d'avoir suivi en MPSI le module optionnel Sciences de l'ingénieur, requis pour y accéder.\n- **MPI** (mathématiques, physique, informatique) : l'arrêté ne pose pas de condition d'option pour cette voie.\n\n**Dans tous les cas**, le passage en 2e année se fait sur décision et après avis des instances compétentes du lycée, à l'issue de la première année. Il existe aussi des classes étoilées (MP*, MPI*, PSI*), aux mêmes horaires.\n\nTu veux que je te détaille les concours auxquels prépare l'une de ces 2e années ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)",
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche les suites officielles de la licence MPSI",
+       "n": 1,
+       "outil": "suites"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 3,
+       "erreur": null,
+       "texte": "3 mentions de master"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "legi-cpge-organisation-1995",
+         "nom": "Légifrance",
+         "titre": "Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)",
+         "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "La MPSI conduit en 2e année en MP ; en PSI ou en MPI, dans les conditions des articles 4 et 18 de l'arrêté du 10/02/1995.\n\n**Les trois voies**\n- **MP** (mathématiques et physique) : la suite naturelle de la MPSI.\n- **PSI** (physique et sciences de l'ingénieur) : elle suppose d'avoir suivi en MPSI le module optionnel Sciences de l'ingénieur, requis pour y accéder.\n- **MPI** (mathématiques, physique, informatique) : l'arrêté ne pose pas de condition d'option pour cette voie.\n\n**Dans tous les cas**, le passage en 2e année se fait sur décision et après avis des instances compétentes du lycée, à l'issue de la première année. Il existe aussi des classes étoilées (MP*, MPI*, PSI*), aux mêmes horaires.\n\nTu veux que je te détaille les concours auxquels prépare l'une de ces 2e années ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 4016.0,
+       "conversation_id": "rejeu-variante-b-T-B38-0a1935df",
+       "version": "v2x",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "suites",
+          "texte": "je cherche les suites officielles de la licence MPSI",
+          "trouve": 3,
+          "erreur": null,
+          "texte_fin": "3 mentions de master"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false,
+        "fiches_lues": [],
+        "pages": [],
+        "recherches_vides": []
+       },
+       "aide": null,
+       "tour_id": "aeb104d6-3e54-46bf-877e-cc8f66ce5673",
+       "cout_usd": 0.034581,
+       "fournisseurs_cerveau": [
+        {
+         "fournisseur": "mistral",
+         "secondes": 1.35,
+         "entree": 9345,
+         "cache": 9216,
+         "sortie": 168,
+         "raisonnement": 154,
+         "fin": "tool_calls",
+         "premier_octet_s": 1.015,
+         "silence_max_s": 1.015,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        },
+        {
+         "fournisseur": "mistral",
+         "secondes": 1.63,
+         "entree": 13058,
+         "cache": 9280,
+         "sortie": 490,
+         "raisonnement": 209,
+         "fin": "stop",
+         "premier_octet_s": 0.5,
+         "silence_max_s": 0.5,
+         "fenetre_min_car": null,
+         "fenetre_reelle_min_car": null
+        }
+       ],
+       "profil_champs": [],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "verificateur": {
+        "mode": "observation",
+        "reecriture": false,
+        "motifs": [],
+        "retraits": 0,
+        "lecture_office": 0,
+        "citation_invalide_servie": 0
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "suites",
+          "arguments": {
+           "mention": "MPSI"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [],
+        "metiers_rendus": [],
+        "appels": [],
+        "f06_declenche": [],
+        "fausses_absences": [],
+        "attribution_ajoutee": false,
+        "sens_ajoute": false,
+        "attribution_fautive": []
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "health_debut": {
+  "ok": true,
+  "service": "orientia",
+  "version": "v2x",
+  "pipeline_loaded": false,
+  "index_size": null,
+  "time": "2026-12-01T01:50:58.404189+00:00",
+  "provenance": null,
+  "v2": {
+   "ok": true,
+   "version": "v2x",
+   "modele": "zai-glm-5-3",
+   "modele_filtre": "mistral-small-2603",
+   "serveur": "https://api.eu.mistral.ai",
+   "prompt": "v12",
+   "prompt_fichier_sha": "b426e2d6aa04",
+   "src_v2_sha": "065efc7eb2ae",
+   "base_sha_fichier": "06178b961537",
+   "corpus_sha": "1c66a8112920",
+   "config_index": "page",
+   "seuil_cosinus": 0.82,
+   "base_empreinte": "ca11f5e2d50d",
+   "memoire_ttl_s": 7200.0,
+   "conversations_actives": 0,
+   "instances_attendues": 1,
+   "cerveau": {
+    "actif": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai",
+    "secours": {
+     "fournisseur": "scaleway",
+     "modele": "glm-5.3",
+     "serveur": "https://api.scaleway.ai",
+     "silence_s": 15.0
+    },
+    "silence_s": 15.0,
+    "debit": {
+     "jetons_s": 20.0,
+     "fenetre_s": 20.0,
+     "caracteres_min": 1548,
+     "reel": {
+      "jetons_s": 10.0,
+      "fenetre_s": 60.0,
+      "caracteres_min": 2322
+     }
+    },
+    "demande": "mistral",
+    "anomalie": null,
+    "sabotage": null
+   },
+   "verificateur": {
+    "mode": "observation",
+    "demande": "observation",
+    "anomalie": null
+   },
+   "limite_tour": {
+    "echeance_s": 210.0,
+    "route_s": 240.0,
+    "demande": "210",
+    "anomalie": null
+   }
+  },
+  "mistral_cle": {
+   "actif": false
+  },
+  "signalements_ecriture": {
+   "ok": true,
+   "mesure_le": "2026-12-01T01:50:52.964896+00:00"
+  },
+  "budget": {
+   "jour": "2026-12-01",
+   "plafond_usd": 30.0,
+   "depense_usd": 0.0,
+   "en_vol_usd": 0.0,
+   "tours_en_vol": 0,
+   "tours_max": 20,
+   "parts": {
+    "sans_compte": 0.5,
+    "gratuit": 0.8,
+    "premium": 1.0,
+    "temoin": 1.0
+   },
+   "classes_en_pause": [],
+   "alertes": "journal",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "billet": {
+   "etat": "verifie",
+   "anomalie": null,
+   "secret": false,
+   "sabotage": null
+  },
+  "relecture": {
+   "etat": "off",
+   "anomalie": null,
+   "secret_copie": false,
+   "src_relecture_sha": "5b1bd955e57b",
+   "consigne_classement_sha": "7625536ef986"
+  },
+  "memoire": {
+   "etat": "off",
+   "effectif": false,
+   "anomalie": null,
+   "secret": false
+  },
+  "reprise": {
+   "etat": "off",
+   "garde_s": 7200.0,
+   "tours_gardes": 0,
+   "sabotage": null
+  },
+  "fiche_ecole": {
+   "fichier": "f7e12c3ecb3a",
+   "base_attendue": "06178b961537",
+   "actif": true
+  }
+ },
+ "health_fin": {
+  "ok": true,
+  "service": "orientia",
+  "version": "v2x",
+  "pipeline_loaded": false,
+  "index_size": null,
+  "time": "2026-12-01T01:52:20.033373+00:00",
+  "provenance": null,
+  "v2": {
+   "ok": true,
+   "version": "v2x",
+   "modele": "zai-glm-5-3",
+   "modele_filtre": "mistral-small-2603",
+   "serveur": "https://api.eu.mistral.ai",
+   "prompt": "v12",
+   "prompt_fichier_sha": "b426e2d6aa04",
+   "src_v2_sha": "065efc7eb2ae",
+   "base_sha_fichier": "06178b961537",
+   "corpus_sha": "1c66a8112920",
+   "config_index": "page",
+   "seuil_cosinus": 0.82,
+   "base_empreinte": "ca11f5e2d50d",
+   "memoire_ttl_s": 7200.0,
+   "conversations_actives": 3,
+   "instances_attendues": 1,
+   "cerveau": {
+    "actif": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai",
+    "secours": {
+     "fournisseur": "scaleway",
+     "modele": "glm-5.3",
+     "serveur": "https://api.scaleway.ai",
+     "silence_s": 15.0
+    },
+    "silence_s": 15.0,
+    "debit": {
+     "jetons_s": 20.0,
+     "fenetre_s": 20.0,
+     "caracteres_min": 1548,
+     "reel": {
+      "jetons_s": 10.0,
+      "fenetre_s": 60.0,
+      "caracteres_min": 2322
+     }
+    },
+    "demande": "mistral",
+    "anomalie": null,
+    "sabotage": null
+   },
+   "verificateur": {
+    "mode": "observation",
+    "demande": "observation",
+    "anomalie": null
+   },
+   "limite_tour": {
+    "echeance_s": 210.0,
+    "route_s": 240.0,
+    "demande": "210",
+    "anomalie": null
+   }
+  },
+  "mistral_cle": {
+   "actif": false
+  },
+  "signalements_ecriture": {
+   "ok": true,
+   "mesure_le": "2026-12-01T01:50:52.964896+00:00"
+  },
+  "budget": {
+   "jour": "2026-12-01",
+   "plafond_usd": 30.0,
+   "depense_usd": 0.135,
+   "en_vol_usd": 0.0,
+   "tours_en_vol": 0,
+   "tours_max": 20,
+   "parts": {
+    "sans_compte": 0.5,
+    "gratuit": 0.8,
+    "premium": 1.0,
+    "temoin": 1.0
+   },
+   "classes_en_pause": [],
+   "alertes": "journal",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "billet": {
+   "etat": "verifie",
+   "anomalie": null,
+   "secret": false,
+   "sabotage": null
+  },
+  "relecture": {
+   "etat": "off",
+   "anomalie": null,
+   "secret_copie": false,
+   "src_relecture_sha": "5b1bd955e57b",
+   "consigne_classement_sha": "7625536ef986"
+  },
+  "memoire": {
+   "etat": "off",
+   "effectif": false,
+   "anomalie": null,
+   "secret": false
+  },
+  "reprise": {
+   "etat": "off",
+   "garde_s": 7200.0,
+   "tours_gardes": 0,
+   "sabotage": null
+  },
+  "fiche_ecole": {
+   "fichier": "f7e12c3ecb3a",
+   "base_attendue": "06178b961537",
+   "actif": true
+  }
+ },
+ "total_usd": 0.236948,
+ "arret": null,
+ "fin": "2026-12-01T01:52:20Z"
+}
