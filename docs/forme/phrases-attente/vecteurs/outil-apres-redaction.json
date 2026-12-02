@@ -1,0 +1,40 @@
+[
+ {
+  "type": "etape",
+  "texte": "Je cherche des BUT près de Lyon",
+  "n": 1,
+  "outil": "chercher_formations"
+ },
+ {
+  "type": "etape_fin",
+  "n": 1,
+  "trouve": 24,
+  "erreur": null,
+  "texte": "24 formations trouvées"
+ },
+ {
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 2,
+  "outil": "redaction"
+ },
+ {
+  "type": "etape",
+  "texte": "Je retrouve la formation dont tu parles",
+  "n": 3,
+  "outil": "trouver_formation"
+ },
+ {
+  "type": "etape_fin",
+  "n": 3,
+  "trouve": 10,
+  "erreur": null,
+  "texte": "10 formations possibles, je prends la bonne"
+ },
+ {
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 4,
+  "outil": "redaction"
+ }
+]
