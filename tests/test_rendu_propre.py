@@ -22,7 +22,8 @@ import pytest
 from src.v2 import designation as des
 from src.v2 import verificateur as vf
 from src.v2.outils import Resultat
-from src.v2.pipeline import EtatConversation, phrase_resultat
+from src.v2 import phrases as ph
+from src.v2.pipeline import EtatConversation
 
 RACINE = Path(__file__).resolve().parents[1]
 DEMO = RACINE / "results/demo"
@@ -157,23 +158,27 @@ def test_r3_fusion(texte, attendu):
 
 
 # ── R4 : étiquette d'étape (B57) ────────────────────────────────────────────────────────────────────────────────────
-@pytest.mark.parametrize("nom, meta, sans, avec", [
-    ("metiers", {"nb": 0, "sante": ["metier"], "enregistrements": {"e": {}}}, "aucun métier relié dans mes sources",
-     "voie d'accès au métier trouvée"),
-    ("suites", {"nb": 0, "prepa": "CUPGE", "enregistrements": {"e": {}}}, "aucune suite connue dans mes sources",
-     "suite déclarée par l'établissement"),
+# Textes de fin réécrits par B810 (src/v2/phrases.py) ; la règle de B57 et son levier sont inchangés.
+def _fin_etape(nom, args, meta):
+    return ph.etape(nom, args, Resultat(texte="chaîne", meta=meta), ph.Affichage()).fin
+
+
+@pytest.mark.parametrize("nom, args, meta, sans, avec", [
+    ("metiers", {"metier": "kinésithérapeute"}, {"nb": 0, "sante": ["metier"], "enregistrements": {"e": {}}},
+     "Rien de sûr sur ce métier dans mes sources, je te le dirai", "J'ai trouvé la voie d'accès à ce métier"),
+    ("suites", {"mention": "CUPGE"}, {"nb": 0, "prepa": "CUPGE", "enregistrements": {"e": {}}},
+     "Rien d'officiel sur la suite, je te le dirai", "J'ai trouvé la suite prévue par l'établissement"),
 ])
-def test_r4_etiquette_dit_ce_qui_est_servi(monkeypatch, nom, meta, sans, avec):
-    res = Resultat(texte="chaîne", meta=meta)
-    assert phrase_resultat(nom, res, 0) == avec
+def test_r4_etiquette_dit_ce_qui_est_servi(monkeypatch, nom, args, meta, sans, avec):
+    assert _fin_etape(nom, args, meta) == avec
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "etiquette_compte")
-    assert phrase_resultat(nom, res, 0) == sans
+    assert _fin_etape(nom, args, meta) == sans
 
 
 def test_r4_zero_sans_contenu_reste_zero():
-    assert phrase_resultat("metiers", Resultat(texte="", meta={"nb": 0, "sante": ["x"], "enregistrements": {}}), 0) \
-        == "aucun métier relié dans mes sources"
-    assert phrase_resultat("suites", Resultat(texte="", meta={"nb": 0}), 0) == "aucune suite connue dans mes sources"
+    assert _fin_etape("metiers", {"metier": "x"}, {"nb": 0, "sante": ["x"], "enregistrements": {}}) \
+        == "Rien de sûr sur ce métier dans mes sources, je te le dirai"
+    assert _fin_etape("suites", {"mention": "x"}, {"nb": 0}) == "Rien d'officiel sur la suite, je te le dirai"
 
 
 # ── R1 dans le pipeline : texte affiché et historique ──────────────────────────────────────────────────────────────

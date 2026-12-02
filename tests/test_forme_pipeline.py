@@ -15,7 +15,8 @@ from src.base_c import outils as bc
 from src.v2 import designation as des
 from src.v2 import verificateur as vf
 from src.v2.outils import Resultat
-from src.v2.pipeline import PHRASE_ERREUR, EtatConversation, Pipeline, phrase_etape, phrase_resultat, trouve
+from src.v2 import phrases as ph
+from src.v2.pipeline import EtatConversation, Pipeline, trouve
 from tests.test_v2 import FiltreFaux, ModeleFaux, _msg
 
 VAL = [{"valeur": 49.0, "unite": "pct", "id": "psup:101", "cle": "taux_acces@2025", "source_id": "s", "portee": "formation",
@@ -200,59 +201,107 @@ def test_g9_reponse_identique_avec_et_sans_rappel(monkeypatch):
 
     recus = []
     assert jouer(recus.append) == jouer(None)
-    assert [e["moment"] for e in recus] == ["debut", "fin"]
+    # B810 : l'étape de l'outil (début puis fin), puis la phrase de rédaction avant l'appel qui suit l'outil.
+    assert [(e["moment"], e.get("outil")) for e in recus] == [("debut", "chercher_formations"), ("fin", None),
+                                                              ("debut", "redaction")]
 
 
 # ── étapes lisibles (contrat 4) ────────────────────────────────────────────────────────────
-def test_rappel_avant_et_apres_avec_erreur_dite():
+def test_erreur_d_outil_n_affiche_rien():
+    """B810, principe 1 (Matteo 16277) : une erreur d'outil n'affiche ni début ni fin ; seule la phrase de rédaction
+    part, une fois, avant l'appel qui suit. La trace garde une entrée par appel exécuté (`recherches_vides`)."""
     p, _ = _pipeline([_msg(appels=CHERCHER), _msg(appels=CHERCHER), _msg("Rien trouvé.")], OutilsDeux(erreur=True))
     recus = []
     r = p.repondre("Quels BUT ?", EtatConversation(), on_etape=recus.append)
-    assert recus[0] == {"moment": "debut", "n": 1, "outil": "chercher_formations",
-                        "texte": "je cherche les formations BUT Informatique"}
-    assert recus[1] == {"moment": "fin", "n": 1, "trouve": None, "erreur": "filtre_invalide", "texte": PHRASE_ERREUR}
-    assert recus[2]["texte"] == "je cherche encore les formations BUT Informatique" and recus[2]["n"] == 2
-    assert [e["erreur"] for e in r["trace"]["etapes_detail"]] == ["filtre_invalide", "filtre_invalide"]
+    assert recus == [{"moment": "debut", "n": 1, "outil": "redaction", "texte": "Je mets tout ça au clair pour toi"}]
+    assert [(e["erreur"], e["affichee"]) for e in r["trace"]["etapes_detail"]] == [("filtre_invalide", False)] * 2
 
 
-@pytest.mark.parametrize("nom, args, attendu", [
-    ("lire_fiche", {"id": "None"}, "je lis une fiche"),
-    ("lire_fiche", {}, "je lis une fiche"),
-    ("chercher_formations", {"types": ["ifsi", "diplome_sante"]}, "je cherche les formations IFSI, diplômes paramédicaux"),
-    ("lister_valeurs", {"champ": "secteur_master"}, "je regarde les secteurs de master"),
-    ("chercher_connaissance", {"question": "x", "theme": "T7"},
-     "je cherche dans les procédures officielles : les bourses et aides"),
-    ("chercher_connaissance", {"question": "Comment se passe la procédure complémentaire de Parcoursup quand on n'a "
-                                           "reçu aucune proposition en phase principale ?"},
-     "je cherche dans les procédures officielles : « Comment se passe la procédure complémentaire de Parcoursup… »"),
-    ("chercher_formations", {"types": ["but"], "departements": ["63"]}, "je cherche les formations BUT dans le département 63"),
+def _etape(nom, args, res=None, aff=None, **kw):
+    return ph.etape(nom, args, res or Resultat(texte=""), aff or ph.Affichage(), **kw)
+
+
+@pytest.mark.parametrize("nom, args, res, attendu", [
+    ("lire_fiche", {"id": "psup:1"}, Resultat(texte="", ids=["psup:1"]), "Je regarde cette formation de près"),
+    ("lire_fiche", {"ids": ["psup:1"]}, Resultat(texte="", ids=["psup:1"]), "Je regarde cette formation de près"),
+    ("lire_fiche", {"ids": ["a", "b"]}, Resultat(texte="", ids=["a", "b"]), "Je regarde 2 formations de près"),
+    ("chercher_formations", {"types": ["ifsi", "diplome_sante"]}, None,
+     "Je cherche les formations qui peuvent te correspondre"),
+    ("chercher_formations", {"types": ["but"], "departements": ["63"]}, None, "Je cherche des BUT qui peuvent te correspondre"),
+    ("chercher_formations", {"types": ["but"], "domaines": ["transport_logistique"]}, None,
+     "Je cherche des BUT qui peuvent te correspondre"),
+    ("chercher_formations", {"filieres": ["Informatique"], "intitule_contient": "cyber"}, None,
+     "Je cherche les formations qui peuvent te correspondre"),
+    ("chercher_connaissance", {"question": "x", "theme": "T7"}, Resultat(texte="", meta={"sections": ["s"]}),
+     "Je vérifie dans les règles officielles sur les bourses et les aides"),
+    ("chercher_connaissance", {"question": "x", "theme": "T9"}, Resultat(texte="", meta={"sections": ["s"]}),
+     "Je vérifie dans les règles officielles"),
+    ("chercher_connaissance", {"question": "Que retiens-tu des conversations précédentes avec un élève ?"},
+     Resultat(texte="", meta={"sections": []}), "Je vérifie dans les règles officielles"),
+    ("chercher_connaissance", {"question": "x", "theme": "T0"}, Resultat(texte="", meta={"sections": ["s"]}),
+     "Je vérifie comment je fonctionne"),
+    ("ma_liste", {"action": "ajouter", "ids": ["psup:1"]}, None, "Je la garde dans ta liste"),
+    ("suites", {"mention": "MPSI"}, Resultat(texte="", meta={"nb": 3, "prepa": "MP", "mentions_master": []}),
+     "Je regarde les écoles ouvertes après ta prépa"),
+    ("suites", {"mention": "PASS"}, Resultat(texte="", meta={"nb": 1, "sante": ["pass"], "mentions_master": []}),
+     "Je regarde les voies possibles après cette année de santé"),
+    ("metiers", {"mention": "licence Économie"}, Resultat(texte="", meta={"nb": 4}), "Je regarde vers quels métiers ça mène"),
 ])
-def test_phrases_d_etape_sans_code_brut(nom, args, attendu):
-    assert phrase_etape(nom, args) == attendu
+def test_phrases_d_etape_sans_texte_du_modele(nom, args, res, attendu):
+    assert _etape(nom, args, res).texte == attendu
 
 
-def test_repetition_dite_une_seule_fois_encore():
-    a = phrase_etape("chercher_masters", {"mention_contient": "MIAGE"})
-    b = phrase_etape("chercher_masters", {"mention_contient": "MIAGE"}, precedente=a)
-    c = phrase_etape("chercher_masters", {"mention_contient": "MIAGE"}, precedente=b)
-    assert (a, b, c) == ("je cherche les masters MIAGE", "je cherche encore les masters MIAGE",
-                         "je cherche encore les masters MIAGE")
+def test_type_et_lieu_seulement_normalises():
+    base = {"lyon": "Lyon"}.get
+    de = lambda nom: base(nom.lower())   # noqa: E731 - doublure de `Pipeline._commune_de`
+    assert _etape("chercher_formations", {"types": ["but"], "pres_de": {"commune": "lyon", "rayon_km": 30}},
+                  commune_de=de).texte == "Je cherche des BUT près de Lyon"
+    assert _etape("chercher_formations", {"types": ["but"], "communes": ["Lyonville"]}, commune_de=de).texte \
+        == "Je cherche des BUT qui peuvent te correspondre"
 
 
-@pytest.mark.parametrize("nom, res, attendu", [
-    ("chercher_formations", Resultat(texte="", meta={"nb_resultats": 6}), "6 formations trouvées"),
-    ("chercher_formations", Resultat(texte="", meta={"nb_resultats": 1}), "1 formation trouvée"),
-    ("chercher_masters", Resultat(texte="", meta={"nb_resultats": 0}), "aucune formation ne passe ces filtres"),
-    ("chercher_formations", Resultat(texte="", erreur="filtre_invalide"), PHRASE_ERREUR),
-    ("lire_fiche", Resultat(texte="", ids=["psup:1", "psup:2"]), "2 fiches lues"),
-    ("chercher_connaissance", Resultat(texte="", meta={"sections": []}), "aucune page officielle ne couvre la question"),
-    ("mettre_a_jour_profil", Resultat(texte="", meta={"profil": {}}), ""),
-    ("trouver_formation", Resultat(texte="", ids=[f"psup:{i}" for i in range(10)], meta={"nb_candidats": 287}),
-     "10 formations proches"),
-    ("trouver_formation", Resultat(texte="", ids=[], meta={"nb_candidats": 0}), "aucune formation ne correspond"),
+def test_repetition_sans_encore():
+    aff = ph.Affichage()
+    a = _etape("chercher_masters", {"mention_contient": "MIAGE"}, Resultat(texte="", meta={"nb_resultats": 2}), aff)
+    b = _etape("chercher_masters", {"mention_contient": "MIAGE"}, Resultat(texte="", meta={"nb_resultats": 2}), aff)
+    c = _etape("lire_fiche", {"ids": ["a", "b"]}, Resultat(texte="", ids=["a", "b"]), aff)
+    d = _etape("lire_fiche", {"ids": ["c"]}, Resultat(texte="", ids=["c"]), aff)
+    assert (a.texte, b.texte, c.texte, d.texte) == ("Je cherche les masters qui peuvent t'aller",
+                                                    "Je regarde d'autres possibilités",
+                                                    "Je regarde 2 formations de près", "J'en regarde une autre")
+    assert [e.n for e in (a, b, c, d)] == [1, 2, 3, 4]
+
+
+def test_profil_dit_une_fois_par_tour():
+    aff = ph.Affichage()
+    assert _etape("mettre_a_jour_profil", {}, aff=aff).texte == "Je retiens ce que tu m'as dit"
+    assert _etape("mettre_a_jour_profil", {}, aff=aff) is None
+
+
+@pytest.mark.parametrize("nom, args, res, attendu", [
+    ("chercher_formations", {}, Resultat(texte="", meta={"nb_resultats": 6}), "6 formations trouvées"),
+    ("chercher_formations", {}, Resultat(texte="", meta={"nb_resultats": 1}), "1 formation trouvée"),
+    ("chercher_masters", {}, Resultat(texte="", meta={"nb_resultats": 0}), "J'élargis un peu ma recherche"),
+    ("chercher_masters", {}, Resultat(texte="", meta={"nb_resultats": 12}), "12 masters trouvés"),
+    ("lire_fiche", {}, Resultat(texte="", ids=["psup:1", "psup:2"]), "C'est lu, je continue"),
+    ("chercher_connaissance", {}, Resultat(texte="", meta={"sections": []}), "Rien d'officiel là-dessus, je te le dirai"),
+    ("chercher_connaissance", {}, Resultat(texte="", meta={"sections": ["s"]}), "J'ai trouvé la règle officielle"),
+    ("mettre_a_jour_profil", {}, Resultat(texte="", meta={"profil": {}}), ""),
+    ("trouver_formation", {}, Resultat(texte="", ids=[f"psup:{i}" for i in range(10)], meta={"nb_candidats": 287}),
+     "10 formations possibles, je prends la bonne"),
+    ("trouver_formation", {}, Resultat(texte="", ids=["psup:1"]), "Je l'ai retrouvée"),
+    ("trouver_formation", {}, Resultat(texte="", ids=[], meta={"nb_candidats": 0}), "Je cherche sous un autre nom"),
+    ("suites", {}, Resultat(texte="", meta={"nb": 41, "mentions_master": ["m"]}), "41 masters possibles"),
+    ("suites", {}, Resultat(texte="", meta={"nb": 3, "prepa": "MP", "mentions_master": []}),
+     "3 voies possibles en deuxième année"),
+    ("suites", {}, Resultat(texte="", meta={"nb": 1, "sante": ["pass"], "mentions_master": []}),
+     "J'ai trouvé les voies vers les études de santé"),
+    ("metiers", {}, Resultat(texte="", meta={"nb": 4}), "4 métiers trouvés"),
+    ("metiers", {"metier": "x"}, Resultat(texte="", meta={"nb": 0, "candidats": ["a"]}),
+     "Plusieurs métiers proches, je choisis le bon"),
 ])
-def test_phrases_de_resultat(nom, res, attendu):
-    assert phrase_resultat(nom, res, trouve(nom, res)) == attendu
+def test_phrases_de_fin(nom, args, res, attendu):
+    assert _etape(nom, args, res).fin == attendu
 
 
 # ── arrêts du re-banc (contrat 8.6) ────────────────────────────────────────────────────────

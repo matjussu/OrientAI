@@ -37,7 +37,8 @@ from src.v2 import prompt as prompts
 from src.v2 import designation as des
 from src.v2 import verificateur as vf
 from src.v2.connaissance import MODELE_EMBED, embedder
-from src.v2.outils import TYPES_PHRASE, Outils, catalogue
+from src.v2 import phrases as ph
+from src.v2.outils import Outils, catalogue
 from src.v2.profil import Profil
 from src.v2.verificateur import REPONSE_VIDE, chiffres_eleve, message_reecriture, retirer_phrases, verifier
 
@@ -90,8 +91,8 @@ SECOURS_TETE = "Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai 
 SECOURS_RIEN = "Je n'ai pas pu terminer ma réponse à temps."
 SECOURS_FIN = "Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
 SECOURS_MAX_FORMATIONS = 8
-SABOTAGES = ("concours_non_compte",   # B654, ordre 2026-11-24-0720 : fiche de concours jointe non comptée
-             "fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "etiquette_compte", "sources_doublees",
+# `concours_non_compte` (B654) et `etiquette_compte` (B57) ont déménagé avec les phrases dans `outils.SABOTAGES` (B810).
+SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "sources_doublees",
              "plafond_compte_tout", "lecture_office_absente", "sans_date",
              # Lot vitesse, L3 (ordre 2026-10-26-1425) : l'appel coupé par le plafond est rendu tel quel, sans repli ;
              # la coupure n'est vue qu'à la raison de fin « length » (pas à la sortie égale au plafond).
@@ -239,88 +240,6 @@ def _est_depassement(e: Exception) -> bool:
     return isinstance(e, httpx.TimeoutException)
 
 
-CHAMPS_PHRASE = {"type": "les types de formation", "filiere": "les filières", "region": "les régions",
-                 "departement": "les départements", "region_academique": "les régions académiques",
-                 "secteur_master": "les secteurs de master"}
-THEMES_PHRASE = {"T1": "Parcoursup", "T2": "MonMaster", "T3": "l'admission", "T4": "les études de santé",
-                 "T5": "les diplômes et concours", "T6": "la réorientation", "T7": "les bourses et aides",
-                 "T8": "la césure", "T9": "le handicap, l'apprentissage et la mobilité"}
-QUESTION_MAX = 60
-PHRASE_ERREUR = "recherche refusée, je la reformule"
-# v2g : libellés affichés des 12 domaines, ceux de la vue rangement_lu (base a49826ee3c9f, extraits par script le 04/10).
-DOMAINES_PHRASE = {"arts": "arts, design et image", "droit": "droit", "eco_gestion": "économie et gestion",
-                   "info": "informatique", "ingenieur": "sciences de l'ingénieur",
-                   "lettres_com": "lettres, langues et communication", "maths": "maths",
-                   "physique_chimie": "physique-chimie", "sante": "santé", "sciences_humaines": "sciences humaines",
-                   "sport": "sport", "vie": "sciences de la vie"}
-
-
-def _court(texte: str, n: int = QUESTION_MAX) -> str:
-    texte = " ".join(str(texte or "").split())
-    if len(texte) <= n:
-        return texte
-    coupe = texte[:n].rsplit(" ", 1)[0] or texte[:n]
-    return coupe + "…"
-
-
-def phrase_etape(nom: str, args: dict, outils: Outils | None = None, precedente: str | None = None) -> str:
-    """Phrase affichée pendant l'attente (choix Q2), construite par le code, jamais par le modèle. Une phrase égale à
-    la précédente du tour devient « je … encore » (18 répétitions sur 301 étapes v2e5, contrat 4.2)."""
-    phrase = _phrase(nom, args, outils)
-    if precedente is not None and phrase == re.sub(r"^je (\S+) encore ", r"je \1 ", precedente):
-        phrase = re.sub(r"^je (\S+) ", r"je \1 encore ", phrase, count=1)
-    return phrase
-
-
-def _phrase(nom: str, args: dict, outils: Outils | None) -> str:
-    a = args if isinstance(args, dict) else {}
-    lieu = ""
-    if isinstance(a.get("pres_de"), dict):
-        lieu = f" près de {a['pres_de'].get('commune')} ({a['pres_de'].get('rayon_km')} km)"
-    elif a.get("communes"):
-        lieu = " à " + ", ".join(map(str, a["communes"]))
-    elif a.get("departements"):
-        lieu = " dans le département " + ", ".join(map(str, a["departements"]))
-    if nom == "chercher_formations":
-        types = [TYPES_PHRASE.get(str(x), str(x)) for x in a.get("types") or []]
-        quoi = " ".join(filter(None, [", ".join(types), " ".join(map(str, a.get("filieres") or [])),
-                                      a.get("intitule_contient")]))
-        if a.get("domaines"):   # v2g seulement
-            quoi = " ".join(filter(None, [quoi, "en " + ", ".join(DOMAINES_PHRASE.get(str(d), str(d))
-                                                                   for d in a["domaines"])]))
-        return " ".join(f"je cherche les formations {quoi}{lieu}".split())
-    if nom == "chercher_masters":
-        dom = ("en " + ", ".join(DOMAINES_PHRASE.get(str(d), str(d)) for d in a["domaines"])) if a.get("domaines") else ""
-        return " ".join(f"je cherche les masters {a.get('mention_contient') or ''} {dom}{lieu}".split())
-    if nom == "suites":
-        return (f"je cherche les suites officielles de la licence {_court(str(a['mention']))}" if a.get("mention")
-                else "je cherche les suites officielles de cette licence")
-    if nom == "metiers":   # v2h
-        if a.get("metier"):
-            return f"je cherche le chemin vers le métier {_court(str(a['metier']))}"
-        return (f"je cherche les métiers du {_court(str(a['mention']))}" if a.get("mention")
-                else "je cherche les métiers de cette formation")
-    if nom == "trouver_formation":
-        return f"je retrouve « {_court(a.get('texte', ''))} »"
-    if nom == "lire_fiche":
-        if a.get("ids"):
-            return f"je lis {len(a['ids'])} fiches"
-        f = next((x for x in (outils.index if outils else []) if x["id"] == str(a.get("id", "")).strip("[] ")), None)
-        return f"je lis la fiche {f['intitule']}, {f['etablissement']}" if f else "je lis une fiche"
-    if nom == "comparer":
-        return f"je compare {len(a.get('ids') or [])} formations"
-    if nom == "trouver_commune":
-        return f"je cherche la commune {_court(a.get('nom', ''))}"
-    if nom == "lister_valeurs":
-        return f"je regarde {CHAMPS_PHRASE.get(a.get('champ'), 'les valeurs possibles')}"
-    if nom == "mettre_a_jour_profil":
-        return "je note ce que tu m'as dit"
-    if nom == "chercher_connaissance":
-        sujet = THEMES_PHRASE.get(a.get("theme")) or f"« {_court(a.get('question', ''))} »"
-        return f"je cherche dans les procédures officielles : {sujet}"
-    return f"j'utilise {nom}"
-
-
 def trouve(nom: str, res) -> int | None:
     """Nombre de résultats d'un outil, quand il en rend un (étape lisible, contrat 4.1)."""
     if res.erreur:
@@ -339,56 +258,6 @@ def trouve(nom: str, res) -> int | None:
     if nom in ("trouver_commune", "lister_valeurs", "suites", "metiers"):
         return m.get("nb")
     return None
-
-
-def _pluriel(n: int, mot: str, verbe: str) -> str:
-    return f"{n} {mot}{'s' if n > 1 else ''} {verbe}{'s' if n > 1 else ''}"
-
-
-def _chaine_servie(res, branche: str) -> bool:
-    """Lot rendu propre, R4 (B57, D4 de Matteo 12154) : l'outil a servi une chaîne (santé, prépa) avec des
-    enregistrements citables mais un compte nul ; l'étiquette dit ce qui a été servi, pas « aucun ». Rejeu du 12/10 sur
-    121 appels archivés : 3 cas (sage-femme, kiné, un CUPGE). Levier `etiquette_compte`."""
-    m = res.meta or {}
-    return _sabotage() != "etiquette_compte" and bool(m.get(branche)) and bool(m.get("enregistrements"))
-
-
-def phrase_resultat(nom: str, res, n: int | None) -> str:
-    """Phrase de fin d'étape (contrat 4.2). Une erreur est dite comme une erreur, jamais comme « aucune trouvée »."""
-    if res.erreur:
-        return PHRASE_ERREUR
-    if n is None or nom == "mettre_a_jour_profil":
-        return ""
-    if nom in ("chercher_formations", "chercher_masters"):
-        return "aucune formation ne passe ces filtres" if n == 0 else _pluriel(n, "formation", "trouvée")
-    if nom == "trouver_formation":
-        return "aucune formation ne correspond" if n == 0 else f"{n} formation{'s' if n > 1 else ''} proche{'s' if n > 1 else ''}"
-    if nom in ("lire_fiche", "comparer"):
-        return _pluriel(n, "fiche", "lue")
-    if nom == "chercher_connaissance":
-        # B654 (ordre 2026-11-24-0720) : une fiche de concours jointe est dite. Témoin de prod du 22/11 : « aucune page
-        # officielle ne couvre la question » à l'écran pendant que la réponse citait la fiche BCE jointe. Levier
-        # `concours_non_compte`.
-        k = 0 if _sabotage() == "concours_non_compte" else len((res.meta or {}).get("concours_joints") or [])
-        fiches = f"{k} fiche{'s' if k > 1 else ''} de concours"
-        if n == 0:
-            return f"{fiches} trouvée{'s' if k > 1 else ''}" if k else "aucune page officielle ne couvre la question"
-        return _pluriel(n, "extrait", "trouvé") + " dans les pages officielles" + (f", et {fiches}" if k else "")
-    if nom == "suites":
-        if n == 0 and _chaine_servie(res, "prepa"):
-            return "suite déclarée par l'établissement"
-        if n and (res.meta or {}).get("poursuites_onisep"):     # M11 (relecture de la prod) : poursuites Onisep
-            return f"{n} poursuite{'s' if n > 1 else ''} citée{'s' if n > 1 else ''} par l'Onisep"
-        return "aucune suite connue dans mes sources" if n == 0 else f"{n} mention{'s' if n > 1 else ''} de master"
-    if nom == "metiers":
-        # v0.5 (contrat 17, audit C m3) : un nom porté par plusieurs fiches, ou proche de noms reliés, n'est pas
-        # « aucun métier relié » ; l'outil rend des fiches à préciser.
-        if n == 0 and (res.meta or {}).get("candidats"):
-            return "nom de métier à préciser"
-        if n == 0 and _chaine_servie(res, "sante"):
-            return "voie d'accès au métier trouvée"
-        return "aucun métier relié dans mes sources" if n == 0 else _pluriel(n, "métier", "trouvé")
-    return ""
 
 
 class Pipeline:
@@ -544,6 +413,17 @@ class Pipeline:
         trace.setdefault("replis", []).append({"sortie_coupee": sortie, "outils": avec_outils})
         return self._appel(messages, avec_outils, trace, repli=True)
 
+    def _commune_de(self, nom: str) -> str | None:
+        """Nom d'une commune dans la base, retrouvée par sa clé normalisée (table `commune`), ou None : seule forme sous
+        laquelle un lieu entre dans une phrase d'attente (B810). Sans base (doublure de test) : None."""
+        from src.collect.communes import cle_nom
+        try:
+            con = self.outils.base.con
+            ligne = con.execute("SELECT nom FROM commune WHERE cle = ? ORDER BY nom LIMIT 1", (cle_nom(str(nom)),)).fetchone()
+        except Exception:  # noqa: BLE001 - doublure sans base, ou base sans table commune : pas de lieu dans la phrase
+            return None
+        return ligne[0] if ligne else None
+
     def _embed(self, question: str) -> list[float]:
         """Embedding de la requête de chercher_connaissance, par le client du fil (compté par `ClientCompte`)."""
         return embedder(self.client, [question])[0]
@@ -559,6 +439,13 @@ class Pipeline:
                 msgs.append({"role": "user", "content": MESSAGE_FIN})
                 compteur["fin_annoncee"] = True
                 trace["fin_annoncee"] = True   # plafond_atteint garde son sens de l'étape 3 : un appel refusé
+            aff = compteur.setdefault("affichage", ph.Affichage())
+            if on_etape and any(o.get("execute") for o in trace["outils"]):
+                # Principe 3 (Matteo 16277) : une phrase pendant l'appel au modèle qui suit un outil ; le site la remplace
+                # par l'étape suivante (docs/forme/phrases-attente/CONTRAT-trames.md).
+                e = ph.redaction(aff)
+                if e:
+                    on_etape({"moment": "debut", "n": e.n, "outil": e.outil, "texte": e.texte})
             r = self._appel(msgs, permis, trace)
             m = r.choices[0].message
             texte, pensee = texte_reponse(m)
@@ -583,12 +470,6 @@ class Pipeline:
                     args = json.loads(brut) if isinstance(brut, str) else (brut or {})
                 except ValueError:
                     args = {}
-                n = compteur["outils"]
-                etape = phrase_etape(nom, args, self.outils, trace["etapes"][-1] if trace["etapes"] else None)
-                trace["etapes"].append(etape)
-                if on_etape:
-                    # Lot B (contrat 4.1) : un dict ; le rappel ne rend rien au pipeline (G9, structurelle).
-                    on_etape({"moment": "debut", "n": n, "outil": nom, "texte": etape})
                 t0 = time.time()
                 if nom == "chercher_connaissance":
                     res = self.outils.executer(nom, brut, etat, embed=self._embed)
@@ -610,11 +491,20 @@ class Pipeline:
                                         "texte": res.texte,
                                         "erreur": res.erreur, "secondes": round(time.time() - t0, 3)})
                 nb = trouve(nom, res)
-                detail = {"n": n, "outil": nom, "texte": etape, "trouve": nb, "erreur": res.erreur,
-                          "texte_fin": phrase_resultat(nom, res, nb)}
+                # B810 : l'étape part APRÈS l'outil, son cas lu dans le résultat (src/v2/phrases.py) ; une erreur
+                # d'outil ou un second profil du tour n'affichent rien. `etapes_detail` garde UNE entrée par appel
+                # exécuté, montrée ou non (`clairiere.recherches_vides` les apparie dans l'ordre).
+                themes = [etat.sections[i]["theme"] for i in (res.meta or {}).get("sections", [])
+                          if i in etat.sections] if nom == "chercher_connaissance" and not res.erreur else []
+                vue = ph.etape(nom, args, res, aff, commune_de=self._commune_de, themes=themes)
+                detail = {"n": vue.n if vue else None, "outil": nom, "texte": vue.texte if vue else "", "trouve": nb,
+                          "erreur": res.erreur, "texte_fin": vue.fin if vue else "", "affichee": vue is not None}
+                trace["etapes"].append(detail["texte"])
                 trace.setdefault("etapes_detail", []).append(detail)
-                if on_etape:
-                    on_etape({"moment": "fin", "n": n, "trouve": nb, "erreur": res.erreur, "texte": detail["texte_fin"]})
+                if on_etape and vue:
+                    # Lot B (contrat 4.1) : un dict ; le rappel ne rend rien au pipeline (G9, structurelle).
+                    on_etape({"moment": "debut", "n": vue.n, "outil": nom, "texte": vue.texte})
+                    on_etape({"moment": "fin", "n": vue.n, "trouve": nb, "erreur": None, "texte": vue.fin})
                 msgs.append({"role": "tool", "name": nom, "tool_call_id": tc.id, "content": res.texte})
 
     def _controler(self, texte: str, etat: EtatConversation, eleve, trace: dict) -> dict:

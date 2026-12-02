@@ -494,13 +494,16 @@ def test_mineur_c4_voit_un_master_apres_le_mot_parcours(outils):
 
 
 def test_mineur_etape_d_un_nom_a_preciser(outils):
-    from src.v2.pipeline import EtatConversation, phrase_resultat, trouve
+    from src.v2 import phrases as ph
+    from src.v2.pipeline import EtatConversation
     r = outils.executer("metiers", {"metier": "chercheur"}, EtatConversation())
-    assert phrase_resultat("metiers", r, trouve("metiers", r)) == "nom de métier à préciser"
+    # B810 : le cas « à préciser » dit à l'élève que Claire choisit (Matteo 16278), plus « nom de métier à préciser ».
+    assert ph.etape("metiers", {"metier": "chercheur"}, r, ph.Affichage()).fin == "Plusieurs métiers proches, je choisis le bon"
     # « astronaute » rapproche depuis le lot 1 éco-gestion un métier relu (« responsable des produits structurés
     # actions », B136), mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27 : le cas « aucun » se mesure sur un nom que rien ne rapproche.
     r = outils.executer("metiers", {"metier": "licorne"}, EtatConversation())
-    assert phrase_resultat("metiers", r, trouve("metiers", r)) == "aucun métier relié dans mes sources"
+    assert ph.etape("metiers", {"metier": "licorne"}, r, ph.Affichage()).fin \
+        == "Rien de sûr sur ce métier dans mes sources, je te le dirai"
 
 
 # ── Après la passe 1 du banc v0.5 (06/10) : défauts lus dans les réponses réelles, corrigés par mécanisme ───────────

@@ -231,7 +231,7 @@ def verification(trace: dict, texte: str) -> dict:
                  and ":" in str(p.get("id"))}
     return {"etapes": [{"n": e["n"], "outil": e["outil"], "texte": e["texte"], "trouve": e.get("trouve"),
                         "erreur": e.get("erreur"), "texte_fin": e.get("texte_fin") or ""}
-                       for e in trace.get("etapes_detail") or []],
+                       for e in trace.get("etapes_detail") or [] if e.get("affichee", True)],   # B810 : les étapes vues
             "chiffres_verifies": len(adosses),
             "fiches": len(porteuses | set(trace.get("designees") or [])),
             "pages_procedure": len(trace.get("sources_procedures") or []),
