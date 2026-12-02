@@ -309,7 +309,43 @@ def verdict() -> None:
     print(f"Coût total, lu sur l'usage : {sum(a['cout_usd'] for a in appels):.4f} USD")
 
 
+def lectures() -> None:
+    """Lecture après coup (RAPPORT.md, section 2), sans effet sur le verdict : le même appariement, critère relâché."""
+    L = [json.loads(x) for x in (ICI / "sonde.jsonl").read_text(encoding="utf-8").splitlines() if '"appel"' in x]
+
+    def sans_lieu(a, b):
+        if a[0] == b[0] == "chercher_formations":
+            ka, kb = a[1], b[1]
+            return bool(ka["types"] & kb["types"]) if (ka["types"] or kb["types"]) else proches(ka["reste"], kb["reste"])
+        return meme(a, b)
+
+    def compte(refs, crit):
+        ok = tot = 0
+        for qid, ref in refs.items():
+            for x in [a for a in L if a["id"] == qid and a.get("ok")]:
+                rech = [lire(pa.phrase_etape(o["nom"], o["arguments"])) for o in x["outils"] if o["nom"] != "fini"]
+                libres = [r for r in rech if r[1] is not None]
+                tot += len(ref["r1"])
+                for r in ref["r1"]:
+                    for i, q in enumerate(libres):
+                        if crit(r, q):
+                            ok += 1
+                            del libres[i]
+                            break
+        return f"{ok}/{tot}"
+    for nom, refs in (("A", reference_a()), ("B", reference_b())):
+        print(f"Lot {nom} : règle {compte(refs, meme)}, sans le lieu {compte(refs, sans_lieu)}, "
+              f"même outil {compte(refs, lambda a, b: a[0] == b[0])}")
+    import ventilation as v
+    T = v.lire()
+    d = [T[n]["appels"][0]["secondes"] for n in LOT_A if T[n]["appels"][0].get("fin") == "tool_calls"]
+    print(f"GLM, premier appel abouti en tool_calls à l'appel 0 (lot A, journal du 01/12) : {len(d)} tours, médiane "
+          f"{statistics.median(d):.1f} s, min {min(d):.1f}, max {max(d):.1f}")
+
+
 if __name__ == "__main__":
+    if "--lectures" in sys.argv:
+        sys.exit(lectures())
     if "--temoins" in sys.argv:
         sys.exit(0 if temoins() else 1)
     verdict()
