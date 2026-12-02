@@ -1,0 +1,72 @@
+[
+ {
+  "type": "etape",
+  "texte": "Je cherche des BUT qui peuvent te correspondre",
+  "n": 1,
+  "outil": "chercher_formations"
+ },
+ {
+  "type": "etape_fin",
+  "n": 1,
+  "trouve": 1,
+  "erreur": null,
+  "texte": "1 formation trouvée"
+ },
+ {
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 2,
+  "outil": "redaction"
+ },
+ {
+  "type": "etape",
+  "texte": "Je regarde d'autres possibilités",
+  "n": 3,
+  "outil": "chercher_formations"
+ },
+ {
+  "type": "etape_fin",
+  "n": 3,
+  "trouve": 4,
+  "erreur": null,
+  "texte": "4 formations trouvées"
+ },
+ {
+  "type": "etape",
+  "texte": "Je regarde cette formation de près",
+  "n": 4,
+  "outil": "lire_fiche"
+ },
+ {
+  "type": "etape_fin",
+  "n": 4,
+  "trouve": 1,
+  "erreur": null,
+  "texte": "C'est lu, je continue"
+ },
+ {
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 5,
+  "outil": "redaction"
+ },
+ {
+  "type": "etape",
+  "texte": "J'en regarde une autre",
+  "n": 6,
+  "outil": "lire_fiche"
+ },
+ {
+  "type": "etape_fin",
+  "n": 6,
+  "trouve": 1,
+  "erreur": null,
+  "texte": "C'est lu, je continue"
+ },
+ {
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 7,
+  "outil": "redaction"
+ }
+]

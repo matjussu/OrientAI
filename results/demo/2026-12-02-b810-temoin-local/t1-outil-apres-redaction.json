@@ -1,0 +1,88 @@
+[
+ {
+  "s": 15.4,
+  "type": "etape",
+  "texte": "Je cherche des BUT qui peuvent te correspondre",
+  "n": 1,
+  "outil": "chercher_formations"
+ },
+ {
+  "s": 15.4,
+  "type": "etape_fin",
+  "n": 1,
+  "trouve": 1,
+  "erreur": null,
+  "texte": "1 formation trouvée"
+ },
+ {
+  "s": 15.4,
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 2,
+  "outil": "redaction"
+ },
+ {
+  "s": 18.1,
+  "type": "etape",
+  "texte": "Je regarde d'autres possibilités",
+  "n": 3,
+  "outil": "chercher_formations"
+ },
+ {
+  "s": 18.1,
+  "type": "etape_fin",
+  "n": 3,
+  "trouve": 4,
+  "erreur": null,
+  "texte": "4 formations trouvées"
+ },
+ {
+  "s": 18.3,
+  "type": "etape",
+  "texte": "Je regarde cette formation de près",
+  "n": 4,
+  "outil": "lire_fiche"
+ },
+ {
+  "s": 18.3,
+  "type": "etape_fin",
+  "n": 4,
+  "trouve": 1,
+  "erreur": null,
+  "texte": "C'est lu, je continue"
+ },
+ {
+  "s": 18.3,
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 5,
+  "outil": "redaction"
+ },
+ {
+  "s": 22.2,
+  "type": "etape",
+  "texte": "J'en regarde une autre",
+  "n": 6,
+  "outil": "lire_fiche"
+ },
+ {
+  "s": 22.2,
+  "type": "etape_fin",
+  "n": 6,
+  "trouve": 1,
+  "erreur": null,
+  "texte": "C'est lu, je continue"
+ },
+ {
+  "s": 22.2,
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 7,
+  "outil": "redaction"
+ },
+ {
+  "s": 64.5,
+  "type": "done",
+  "latency_ms": 53064.7
+ }
+]

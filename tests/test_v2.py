@@ -15,7 +15,8 @@ import pytest
 from src.base_c import outils as bc
 from src.v2 import verificateur as vf
 from src.v2.outils import ESSENTIEL, SIGLES, Outils, Resultat, normaliser, notion
-from src.v2.pipeline import MESSAGE_PLAFOND, PLAFOND_OUTILS, EtatConversation, Pipeline, phrase_etape
+from src.v2 import phrases as ph
+from src.v2.pipeline import MESSAGE_PLAFOND, PLAFOND_OUTILS, EtatConversation, Pipeline
 from src.v2.profil import MettreAJourProfil, Profil
 
 VRAIE_BASE = Path(bc.BASE_DEFAUT)
@@ -373,9 +374,12 @@ def test_etat_garde_les_valeurs_entre_les_tours():
 
 
 def test_phrase_d_etape_construite_par_le_code():
-    assert phrase_etape("chercher_formations", {"types": ["but"], "filieres": ["Informatique"],
-                                                "pres_de": {"commune": "Lens", "rayon_km": 50}}) \
-        == "je cherche les formations BUT Informatique près de Lens (50 km)"
+    """B810 : type et commune normalisés seulement ; la filière et le rayon écrits par le modèle n'entrent pas."""
+    from src.v2.outils import Resultat
+    e = ph.etape("chercher_formations", {"types": ["but"], "filieres": ["Informatique"],
+                                         "pres_de": {"commune": "Lens", "rayon_km": 50}},
+                 Resultat(texte="", meta={"nb_resultats": 3}), ph.Affichage(), commune_de={"Lens": "Lens"}.get)
+    assert (e.texte, e.fin) == ("Je cherche des BUT près de Lens", "3 formations trouvées")
 
 
 # ── Version v2 et lanceur ──────────────────────────────────────────────────────────────────

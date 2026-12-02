@@ -91,9 +91,11 @@ def test_m11_b326_garde_sa_raison(o, sabote):
 
 
 def test_m11_phrase_d_etape(o, sabote):
-    from src.v2.pipeline import phrase_resultat, trouve
+    # B810 : la fin d'étape vient de la table de src/v2/phrases.py ; le cas Onisep reste lu dans le résultat.
+    from src.v2 import phrases as ph
     r = o.executer("suites", {"id": "psup_app:41401"})
-    assert phrase_resultat("suites", r, trouve("suites", r)).endswith("citées par l'Onisep")
+    e = ph.etape("suites", {"id": "psup_app:41401"}, r, ph.Affichage())
+    assert ph.cas_suites(r.meta) == "diplome" and e.fin.endswith("d'études possibles")
 
 
 def test_m11_acces_un_bts_trouve_par_ses_mots_a_ses_poursuites(o, sabote):

@@ -337,7 +337,11 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # Lot rendu vérité 2 (ordre 2026-11-30-2105) : B772, la réserve d'absence ; B780, la définition de la sélective
              "absence_sans_reserve", "selective_sans_definition",
              # Lot rendu vérité 3 (ordre 2026-12-01-0010) : B795, la page officielle pas encore reprise
-             "page_non_reprise_avant")
+             "page_non_reprise_avant",
+             # Phrases d'attente (ordre 2026-12-02-1030, B810, src/v2/phrases.py) : un outil de plus au catalogue, sans
+             # phrase ; une phrase qui reprend un argument écrit par le modèle ; et les deux leviers déménagés de
+             # pipeline.py avec la logique qu'ils sabotent (B57 et B654).
+             "catalogue_outil_sans_phrase", "phrase_avec_argument", "etiquette_compte", "concours_non_compte")
 
 
 def _ligne_ordre(o: dict, tronque: bool) -> str:
@@ -1032,6 +1036,8 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
                 schemas.update(SCHEMAS_LP)
     if memoire and ma_liste:
         schemas["ma_liste"] = MaListe
+    if sabotage() == "catalogue_outil_sans_phrase":     # témoin de la garde des phrases (tests/test_phrases_attente.py)
+        schemas["outil_temoin_sans_phrase"] = LireFiche
     cat = [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                              "parameters": m.model_json_schema()}}
            for nom, m in schemas.items()]

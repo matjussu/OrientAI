@@ -20,7 +20,7 @@ from pathlib import Path
 import pytest
 
 from src.v2 import outils as o
-from src.v2.pipeline import TYPES_PHRASE
+from src.v2.outils import TYPES_PHRASE   # B810 : pipeline ne le réexporte plus
 
 RACINE = Path(__file__).resolve().parents[1]
 BASE = Path(os.environ.get("METIERS_BASE", RACINE / "data/processed/base_etape_c.sqlite"))

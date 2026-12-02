@@ -126,14 +126,19 @@ def P_resultat():
 
 
 def test_etape_dit_la_fiche_de_concours(monkeypatch):
+    from src.v2.outils import Resultat
     r = E.apres_outil(outils(), "chercher_connaissance", SimpleNamespace(question="la BCE"), P_resultat())
-    assert P.phrase_resultat("chercher_connaissance", r, 0) == "1 fiche de concours trouvée"
-    assert P.phrase_resultat("chercher_connaissance", r, 2) == ("2 extraits trouvés dans les pages officielles, et 1 "
-                                                               "fiche de concours")
+    from src.v2 import phrases as ph   # B810 : textes de fin réécrits, règle de B654 et levier inchangés
+
+    def fin(res):
+        return ph.etape("chercher_connaissance", {"question": "la BCE"}, res, ph.Affichage()).fin
+    assert fin(r) == "J'ai trouvé les règles du concours"
+    deux = Resultat(texte="", meta={**r.meta, "sections": ["s1", "s2"]})   # deux extraits et la fiche jointe
+    assert fin(deux) == "J'ai trouvé la règle officielle"
     sans = P_resultat()
-    assert P.phrase_resultat("chercher_connaissance", sans, 0) == "aucune page officielle ne couvre la question"
+    assert fin(sans) == "Rien d'officiel là-dessus, je te le dirai"
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "concours_non_compte")
-    assert P.phrase_resultat("chercher_connaissance", r, 0) == "aucune page officielle ne couvre la question"
+    assert fin(r) == "Rien d'officiel là-dessus, je te le dirai"
 
 
 # ─────────────────────────── B589a : ponctuation ───────────────────────────
