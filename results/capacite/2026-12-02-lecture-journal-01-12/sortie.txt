@@ -257,3 +257,17 @@ Maximum de tours simultanés : 3
 Charge envoyée à Mistral (cerveau, par minute de fin d'appel) : au plus 10 appels et 162788 jetons (entrée + sortie) dans une minute
 Réponses de Mistral journalisées (toutes routes, appels aboutis seulement) : au plus 4 dans une seconde, 16 dans une minute
 Tours joués sans autre tour en cours : [(0, 61, '-'), (1, 17, '-'), (2, 14, '-'), (3, 211, 'B'), (4, 68, '-'), (5, 35, '-'), (6, 20, '-'), (7, 150, '-'), (10, 38, '-'), (15, 36, '-'), (16, 11, '-'), (17, 211, 'B'), (18, 100, '-'), (41, 81, '-'), (49, 62, '-'), (55, 56, '-'), (60, 30, '-'), (76, 7, '-'), (77, 15, '-'), (78, 1, '-'), (79, 111, '-'), (80, 70, '-'), (81, 85, '-'), (82, 145, '-')]
+
+## 5. Rapprochement avec la console Mistral (fenêtre 17h20-20h30 UTC, lue par Jarvis le 02/12)
+
+zai-glm-5-3 | console | journal, appels aboutis | écart | estimation des appels interrompus
+  requêtes | 216 | 192 (+ 25 interrompus = 217) | 24 | 25
+  entrée en cache | 1580000 | 1580352 | -352 | (non estimée)
+  entrée hors cache | 1400000 | 1106507 | 293493 | 354447 (sources : {'secours suivant': 18, 'précédent + sa sortie': 5, 'inconnue': 2})
+  sortie | 643270 | 517381 | 125889 | au plus 143299 (14 appels interrompus après des octets, au débit médian de 168 jetons/s)
+  écart aux tarifs USD de config.py : 0.965 USD, contre 4.047 USD comptés au journal (+24 %)
+mistral-small-2603 : console 208 requêtes ; journal : 400 réponses chat aboutis de Mistral moins 192 appels du cerveau = 208
+mistral-embed-2312 : console 94 requêtes, 3270 jetons ; journal 94 appels, 3266 jetons
+
+Limites du compte (console, région Global) contre le pic du 01/12 :
+  zai-glm-5-3 : 32000000 jetons par minute et 66.67 requêtes par seconde ; pic : 162 788 jetons dans une minute (section 4), soit 0.51 % ; au plus 4 réponses de Mistral par seconde, toutes routes

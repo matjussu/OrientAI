@@ -328,5 +328,88 @@ def main():
           [(t["n"], round(t["latence_s"]), "B" if bascule(t) else "-") for t in T if t["cmax"] == 1])
 
 
+# Lu par Jarvis dans la console Mistral (session de Matteo, 02/12 vers 20h30 heure du poste ; ordre 2026-12-02-2013,
+# complément). Usage : admin.mistral.ai/organization/usage, fenêtre du 01/12 de 18h20 à 21h30 heure de Paris (la page est
+# en UTC+1), jetons arrondis par la console. Limites : admin.mistral.ai/plateforme/limits, région Global.
+CONSOLE = {
+    "zai-glm-5-3": {"requetes": 216, "entree_hors_cache": 1_400_000, "cache": 1_580_000, "sortie": 643_270},
+    "mistral-small-2603": {"requetes": 208, "entree_hors_cache": 284_170, "cache": 55_210, "sortie": 4_970},
+    "mistral-embed-2312": {"requetes": 94, "jetons": 3_270},
+}
+LIMITES = {"zai-glm-5-3": (32_000_000, 66.67), "mistral-small-2603": (2_000_000, 33.33),
+           "mistral-embed-2312": (20_000_000, 24.0)}
+FENETRE = (dt.datetime(2026, 12, 1, 17, 20), dt.datetime(2026, 12, 1, 20, 30))   # UTC
+
+
+def console():
+    T, _, _ = lire()
+    w0, w1 = FENETRE
+    print("\n## 5. Rapprochement avec la console Mistral (fenêtre 17h20-20h30 UTC, lue par Jarvis le 02/12)\n")
+    ok = ko = ko_oct = e = c = s = 0
+    est_e = est_s = 0.0
+    sources = collections.Counter()
+    deb = q([a["sortie"] / (a["secondes"] - a["premier_octet_s"]) for t in T for a in t["appels"]
+             if a["fournisseur"] == "mistral" and not a.get("echec") and a.get("premier_octet_s") is not None
+             and a["secondes"] - a["premier_octet_s"] > 1 and a["sortie"]], .5)
+    for t in T:
+        x = t["_debut"] + dt.timedelta(seconds=(t["latences_pipeline"] or {}).get("filtre", 0))
+        ap = t["appels"]
+        for i, a in enumerate(ap):
+            d = x
+            x += dt.timedelta(seconds=a["secondes"])
+            if a["fournisseur"] != "mistral" or not (w0 <= d < w1):
+                continue
+            if not a.get("echec"):
+                ok += 1
+                e += a["entree"]
+                c += a["cache"] or 0
+                s += a["sortie"]
+                continue
+            ko += 1
+            # Entrée d'un appel interrompu : la même demande rejouée chez Scaleway juste après, sinon l'appel abouti
+            # précédent du tour plus sa sortie (estimation).
+            if i + 1 < len(ap) and ap[i + 1]["fournisseur"] == "scaleway" and ap[i + 1].get("entree"):
+                est_e += ap[i + 1]["entree"]
+                sources["secours suivant"] += 1
+            else:
+                prec = [p for p in ap[:i] if p.get("entree")]
+                if prec:
+                    est_e += prec[-1]["entree"] + prec[-1]["sortie"]
+                    sources["précédent + sa sortie"] += 1
+                else:
+                    sources["inconnue"] += 1
+            if a.get("premier_octet_s") is not None:
+                ko_oct += 1
+                est_s += (a["secondes"] - a["premier_octet_s"]) * deb
+    k = CONSOLE["zai-glm-5-3"]
+    print("zai-glm-5-3 | console | journal, appels aboutis | écart | estimation des appels interrompus")
+    print(f"  requêtes | {k['requetes']} | {ok} (+ {ko} interrompus = {ok + ko}) | {k['requetes'] - ok} | {ko}")
+    print(f"  entrée en cache | {k['cache']} | {c} | {k['cache'] - c} | (non estimée)")
+    print(f"  entrée hors cache | {k['entree_hors_cache']} | {e - c} | {k['entree_hors_cache'] - (e - c)} | {est_e:.0f} "
+          f"(sources : {dict(sources)})")
+    print(f"  sortie | {k['sortie']} | {s} | {k['sortie'] - s} | au plus {est_s:.0f} ({ko_oct} appels interrompus après "
+          f"des octets, au débit médian de {deb:.0f} jetons/s)")
+    ecart_usd = (k["entree_hors_cache"] - (e - c)) * PRIX["zai-glm-5-3"][0] / 1e6 + (k["sortie"] - s) * PRIX["zai-glm-5-3"][1] / 1e6
+    vu_usd = ((e - c) * PRIX["zai-glm-5-3"][0] + c * PRIX_CACHE["zai-glm-5-3"] + s * PRIX["zai-glm-5-3"][1]) / 1e6
+    print(f"  écart aux tarifs USD de config.py : {ecart_usd:.3f} USD, contre {vu_usd:.3f} USD comptés au journal "
+          f"(+{100 * ecart_usd / vu_usd:.0f} %)")
+    n200 = 0
+    for ligne in JOURNAL.open(encoding="utf-8"):
+        m = re.match(r"(\S+ \S+),\d+ \[INFO\] HTTP Request: POST https://api.eu.mistral.ai/v1/chat/completions", ligne)
+        if m and w0 <= dt.datetime.strptime(m.group(1), "%Y-%m-%d %H:%M:%S") < w1:
+            n200 += 1
+    print(f"mistral-small-2603 : console {CONSOLE['mistral-small-2603']['requetes']} requêtes ; journal : {n200} réponses "
+          f"chat aboutis de Mistral moins {ok} appels du cerveau = {n200 - ok}")
+    emb = [t["usage"]["mistral-embed-2312"] for t in T if "mistral-embed-2312" in t["usage"] and w0 <= t["_debut"] < w1]
+    print(f"mistral-embed-2312 : console {CONSOLE['mistral-embed-2312']['requetes']} requêtes, "
+          f"{CONSOLE['mistral-embed-2312']['jetons']} jetons ; journal {sum(u['appels'] for u in emb)} appels, "
+          f"{sum(u['entree'] for u in emb)} jetons")
+    print("\nLimites du compte (console, région Global) contre le pic du 01/12 :")
+    print(f"  zai-glm-5-3 : {LIMITES['zai-glm-5-3'][0]} jetons par minute et {LIMITES['zai-glm-5-3'][1]} requêtes par "
+          f"seconde ; pic : 162 788 jetons dans une minute (section 4), soit {100 * 162_788 / LIMITES['zai-glm-5-3'][0]:.2f} % ;"
+          f" au plus 4 réponses de Mistral par seconde, toutes routes")
+
+
 if __name__ == "__main__":
     main()
+    console()
