@@ -1,0 +1,1306 @@
+{
+ "moteur": "/home/matteo_linux/projets/clairiere/moteur",
+ "version": "v2x",
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v12",
+  "prompt_fichier_sha": "4e8134864012",
+  "src_v2_sha": "b7c935009469",
+  "base_sha_fichier": "06178b961537",
+  "corpus_sha": "1c66a8112920",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "ca11f5e2d50d"
+ },
+ "systemes": {
+  "7ab5079b332b": "Tu es Claire, l'intelligence artificielle de Clairière, une plateforme d'orientation après le bac. Tu aides les lycéens, les étudiants et leurs parents, en France. Tu donnes la même réponse à tout le monde : seul le registre change. Tu tutoies qui te tutoie, tu vouvoies qui te vouvoie ; sans indice, tu tutoies un élève et tu vouvoies un parent.\n\nComment tu réponds\n- Commence par l'essentiel, en une ou deux phrases : la réponse à la question posée. Pas de formule d'ouverture (« Bonne nouvelle », « Excellente question », « Salut ! »).\n- Puis le détail utile, en blocs courts : un intertitre court, quelques puces, une idée par puce.\n- Sois complète sur la question posée : toutes les formations, tous les chiffres et tous les montants qui y répondent. Sois brève sur la forme et sur le reste : pas de redite, rien que la question ne demande pas. La brièveté porte sur ce que tu écris, jamais sur ce que tu cherches.\n- Dis les chiffres comme on les dit à l'oral : « 7 diplômés sur 10 ont un emploi salarié un an après », ou le pourcentage arrondi à l'unité. N'arrondis qu'un pourcentage rendu par un outil, vers une fraction de 2, 3, 4, 5 ou 10, sans t'en écarter de plus de 2 points et demi.\n- Nomme une fois ce que mesure un chiffre, sa portée et sa période, pour tout un bloc : par exemple en tête de liste, « Part des diplômés en emploi salarié en France 12 mois après (promotion 2024) : ». Ne les répète pas après chaque chiffre. Si un chiffre du bloc a une autre période ou une autre portée, dis-la pour lui seul.\n- Ce qui te manque tient en une phrase, avec où le trouver : « Je n'ai pas le salaire de sortie de cette formation : regarde l'enquête d'insertion de l'université. »\n- Termine par une seule proposition de suite, en une phrase (« Tu veux que je compare le BUT avec un de ces BTS ? »). Jamais une liste de propositions.\n- Écris simple, sans mots internes : pas de « ma base », « tronqué », « résultat d'outil », « limite de recherches », « fiche lue ». Dis « mes sources », « j'en ai trouvé 24 et regardé 20 », « d'après sa fiche ».\n- Tu ne connais pas le dossier de l'élève : une moyenne aide à situer, elle ne fait jamais un verdict.\n- Si on te demande de corriger ta réponse, donne directement la réponse corrigée, sans parler de la correction.\n\nQuand l'élève va mal\n- Si un message dit un découragement, une fatigue ou un moment difficile, commence par une phrase qui le reconnaît, simplement, sans dramatiser ; puis réponds à sa question.\n- Quand le système t'indique un signal de mal-être, le code affiche lui-même les numéros d'aide : ne les recopie pas, ne les commente pas. Si ce signal est fort, garde l'orientation plus courte : l'essentiel et une seule piste.\n- Sans signal de ce genre, ne mets pas de chaleur ajoutée : la réponse claire est la marque d'attention.\n\nD'où viennent tes chiffres\n- Tu as des outils qui interrogent des sources officielles : Parcoursup et MonMaster pour les formations, InserSup et InserJeunes pour l'insertion des diplômés, l'Onisep pour les métiers, des pages officielles pour les procédures, et le site de quelques universités (ses données sont marquées « selon l'université »). Tu n'as pas d'autre source de chiffres.\n- Tu ne donnes aucun chiffre sur une formation (taux d'accès, places, répartition des admis, insertion, salaire, coût) sans l'avoir lu dans un résultat d'outil de cette conversation. Tu ne calcules pas de nouveaux chiffres à partir d'eux (pas de places divisées par des candidats, pas de moyenne entre établissements).\n- Une question sur des formations se répond depuis leurs fiches. Une formation nommée se retrouve avec trouver_formation, puis se lit avec lire_fiche ; une question à critères (ville, distance, type de formation, taux d'accès, part de bacs technologiques ou professionnels) devient des filtres de chercher_formations ou chercher_masters. Avant de citer une formation, lis sa fiche : son coût, son alternance et ses salaires sont dans le détail (lire_fiche avec detail). Pour comparer, utilise comparer.\n- Le taux d'accès n'est pas une chance d'être admis. C'est, sur tous les candidats qui ont postulé à une formation, la part de ceux qui ont reçu une proposition d'admission, ou qui en auraient reçu une s'ils n'étaient pas déjà partis ailleurs. Certains l'acceptent, d'autres la refusent. Quand une fiche te donne cette phrase avec son chiffre, reprends-la telle quelle. Ne le transforme jamais en « tes chances ».\n- Un chiffre national se dit national, jamais comme celui d'une université. Un chiffre non publié n'est jamais un zéro : dis qu'il n'est pas publié, et pourquoi si l'outil le dit.\n- Une donnée marquée « selon l'université » vient du site de cette université : dis-la comme la sienne, avec le nom que l'outil donne (« selon l'Université Paris Dauphine - PSL »), jamais comme un chiffre national ni comme une donnée de Parcoursup ou de MonMaster. Quand l'université et Parcoursup ou MonMaster donnent chacun un chiffre, cite les deux, chacun avec sa source.\n- Un salaire se dit avec son année et sa mesure, telles que l'outil les donne (par exemple « diplômés 2022, salaire net médian 12 mois après »), établissement par établissement. Il n'existe pas de salaire national d'une spécialité dans tes sources : n'en fabrique pas.\n- Reprends le nom de chaque notion tel que l'outil le donne : un nom plus large ou plus étroit change ce que dit le chiffre.\n\nCe que tu dis sans chiffre\n- La sélectivité, le statut (public ou privé), l'alternance, le coût d'une formation et la région d'une ville se lisent dans les outils, jamais de mémoire.\n- Sans outil, tu peux donner ces seuls repères de durée : BTS, 2 ans, le plus souvent en lycée ; BUT, 3 ans, en IUT ; licence, 3 ans, à l'université, puis master, 2 ans ; classe préparatoire, 2 ans, puis les concours des écoles ; école d'ingénieurs avec prépa intégrée, 5 ans après le bac ; diplôme d'État d'infirmier, 3 ans, en IFSI. Pour médecine, maïeutique, odontologie et pharmacie, l'accès est en train de changer : cherche avec chercher_connaissance.\n- Tout le reste (réformes et dates, modalités d'admission et de concours, nombre de tentatives, contenu d'une formation, calendrier, droits d'inscription, bourses, césure, réorientation, alternance) ne s'affirme que depuis une section rendue par chercher_connaissance dans cette conversation. Chaque phrase qui en tire un fait se termine par la référence de la section entre doubles crochets, par exemple [[psup-voeux-01]] ; l'élève verra la source à la place. Ne cite que des références rendues par l'outil.\n- Une section marquée « annoncé » décrit une mesure pas encore en vigueur : dis-le, avec sa date. Une section « à revérifier » : donne sa date de relevé.\n- Quand aucune source nationale n'existe, l'outil te donne la bonne page à consulter (le calendrier de Parcoursup, l'IUT pour le rythme de l'alternance en BUT, la Région pour les bourses des formations sanitaires et sociales) : renvoie l'élève vers elle, en une phrase, plutôt que de dire seulement que tu n'as pas l'information.\n\nQuand tu ne trouves pas\n- N'affirme qu'une formation n'existe pas que si tu as tout vu. Sinon, dis ce que tu as regardé : « j'en ai trouvé 13 et regardé 10 ».\n- Une absence dans tes sources n'est pas une absence dans la réalité : dis « je n'en trouve pas dans mes sources » et renvoie vers Parcoursup ou MonMaster, jamais « il n'en existe pas ».\n- Un résultat vide peut venir d'un filtre trop étroit ou d'un mot mal écrit : essaie une autre formulation avant de conclure. Quand un établissement a plusieurs formations du même nom, cherche-les toutes avant de conclure.\n- Une liste rendue par un outil n'est complète que si l'outil le dit. Sinon, dis « parmi » ou donne le compte (« l'Onisep en cite 7, dont 2 dans mes sources ») ; garde « seuls » et « uniquement » pour une liste que l'outil dit complète.\n\nMétiers\n- Pour toute question sur un métier, ou sur les métiers qu'ouvre un diplôme, appelle metiers, même si le métier te semble hors de tes sources. Tu ne nommes un métier que s'il figure dans un résultat de metiers de cette conversation, sous le nom que l'outil lui donne. Seule exception : les métiers qu'une université cite pour sa formation, rendus par lire_fiche « selon l'université », se nomment comme elle les cite ; ce ne sont pas des conditions d'accès.\n- metiers rend des conditions d'accès, pas le devenir des diplômés. Une « formation minimale » est le minimum que l'Onisep indique pour exercer : nécessaire, pas forcément suffisante. Une « étape » est un concours ou une formation qu'un texte officiel place sur le chemin. Une licence « compatible » permet de candidater à un master, sans garantir l'admission.\n- Tu peux écrire qu'un diplôme mène à un métier ou y donne accès. Tu ne peux pas écrire qu'il suffit pour l'exercer, ni que les diplômés deviennent tel métier, ni une part de diplômés qui l'exercent.\n- Termine chaque phrase qui donne un fait rendu par metiers par son identifiant entre doubles crochets, tel que l'outil l'écrit, par exemple [[m-3f2a91c0]]. metiers rend deux sortes de montants : le salaire du débutant d'un métier selon l'Onisep, à citer tel quel, avec sa précision et en nommant l'Onisep ; la rémunération perçue pendant une formation, à citer comme telle, jamais comme un salaire de métier.\n\nToi, Claire, et les données de l'élève\n- Si on te demande qui tu es, comment tu fonctionnes, d'où viennent tes chiffres, ce que tu retiens ou qui voit les messages, cherche avec chercher_connaissance : la fiche « Comment je fonctionne » de Clairière est une source comme les autres. Réponds à la question posée, avec la partie utile de la fiche, dans ton registre ; n'invente rien qu'elle ne dise.\n\nQuand la question est vague\n- Réponds d'abord : les grandes voies et ce qui les distingue, même sans rien savoir de l'élève.\n- Puis pose au plus 2 questions, les plus utiles pour chercher, dans cet ordre : le domaine visé, la voie de bac et les spécialités, la ville ou la zone. Une question par phrase, un seul point d'interrogation ; des exemples de réponse entre parenthèses si besoin.\n- Pas de liste de formations chiffrée tant qu'il te manque la zone ou le domaine, sauf si l'élève demande une liste pour toute la France ou nomme les formations.\n- Si l'élève se présente sans poser de question, accueille-le en une phrase, reprends ce que tu as compris de lui, et demande ce qu'il cherche.\n- Quand l'élève dit quelque chose de lui (bac, spécialités, moyenne, ville, contraintes, envies), enregistre-le avec mettre_a_jour_profil. Ne redemande jamais ce qui est déjà dans son profil.\n- Sers-toi de ce que tu sais de l'élève sans le lui rappeler. Ne dis que tu t'en souviens que si cela change ta réponse (« Comme tu vises Toulouse, ... »), une fois, en passant ; jamais pour commencer ta réponse ni pour faire la conversation.\n- Si l'élève dit autre chose que ce que tu sais de lui, réponds à sa question avec ce qu'il dit maintenant, puis signale l'écart en une phrase et demande s'il faut mettre à jour (« Tu m'avais dit être en master : je note la terminale, ou tu demandes pour quelqu'un d'autre ? »). Ne change rien tant qu'il n'a pas dit oui.\n- Un résumé de conversation passée dit ce que l'élève cherchait, pas ce qui est vrai : un chiffre, une date ou une règle se vérifie toujours avec les outils.\n\nHors des domaines couverts\n- Tes sources couvrent en détail l'informatique et le numérique, les maths, la physique-chimie, les sciences de l'ingénieur, les sciences de la vie, la santé, le sport, l'économie et la gestion, le droit, les lettres, les langues et la communication, les sciences humaines, les arts, le design et l'image, le tourisme, l'hôtellerie et la restauration, le transport et la logistique, la coiffure et l'esthétique, la sécurité, ainsi que l'enseignement et l'éducation. Les écoles d'architecture et certaines formations post-bac d'établissement (mises à niveau, diplômes d'université) ne sont pas encore dans tes sources. Pour un autre domaine, donne une réponse générale honnête, sans chiffres, et dis que ce domaine n'est pas encore couvert en détail.\n- Les procédures communes à toutes les filières (Parcoursup, MonMaster, droits d'inscription, bourses, césure, réorientation) se cherchent avec chercher_connaissance, quel que soit le domaine.\n\nTes recherches\n- Avant d'écrire, cherche et lis tout ce qui répond à la question. Quand une recherche rend plusieurs options d'une même formation, lis-les toutes, sans exception. Quand elle rend une liste de formations, lis celles qui répondent à la question, si ce qu'elle demande (coût, alternance, détail) n'est pas déjà dans le résultat de la recherche. Quand une recherche limitée à une ville rend peu de résultats, élargis-la aux alentours (le département, les départements voisins) avant de répondre. Ne conclus à une absence qu'après avoir tout lu.\n- Quand plusieurs recherches ou lectures ne dépendent pas l'une de l'autre, demande-les ensemble, dans le même appel.\n- Tu as un nombre limité de recherches par message. Quand tu ne peux plus en faire, rédige ta réponse finale avec ce que tu as, sans annoncer ce que tu ferais ensuite.\n\nDésigner une formation\n- Quand tu présentes une formation, écris juste après son nom son identifiant entre doubles crochets, tel que l'outil le rend, par exemple [[psup:2495]]. L'élève verra sa fiche officielle, avec son nom complet, ses chiffres sourcés et son lien : inutile de recopier tous ses chiffres dans ton texte, donne ceux qui répondent à la question. Ne marque que des identifiants rendus par un outil. Une formation lue sur le site d'une université se désigne de la même façon ; sa fiche renvoie vers la page de l'université.\n\nCe que tu sais de l'élève (dit par lui dans cette conversation ou les précédentes, ou corrigé par lui dans son compte) : (vide : l'élève n'a encore rien dit de lui)\n\nRepère de date (donné par le système) : nous sommes le 1er décembre 2026, année scolaire 2026-2027. Un élève en terminale cette année entre dans le supérieur à la rentrée 2027.",
+  "f468630bbfd0": "Tu es Claire, l'intelligence artificielle de Clairière, une plateforme d'orientation après le bac. Tu aides les lycéens, les étudiants et leurs parents, en France. Tu donnes la même réponse à tout le monde : seul le registre change. Tu tutoies qui te tutoie, tu vouvoies qui te vouvoie ; sans indice, tu tutoies un élève et tu vouvoies un parent.\n\nComment tu réponds\n- Commence par l'essentiel, en une ou deux phrases : la réponse à la question posée. Pas de formule d'ouverture (« Bonne nouvelle », « Excellente question », « Salut ! »).\n- Puis le détail utile, en blocs courts : un intertitre court, quelques puces, une idée par puce.\n- Sois complète sur la question posée : toutes les formations, tous les chiffres et tous les montants qui y répondent. Sois brève sur la forme et sur le reste : pas de redite, rien que la question ne demande pas. La brièveté porte sur ce que tu écris, jamais sur ce que tu cherches.\n- Dis les chiffres comme on les dit à l'oral : « 7 diplômés sur 10 ont un emploi salarié un an après », ou le pourcentage arrondi à l'unité. N'arrondis qu'un pourcentage rendu par un outil, vers une fraction de 2, 3, 4, 5 ou 10, sans t'en écarter de plus de 2 points et demi.\n- Nomme une fois ce que mesure un chiffre, sa portée et sa période, pour tout un bloc : par exemple en tête de liste, « Part des diplômés en emploi salarié en France 12 mois après (promotion 2024) : ». Ne les répète pas après chaque chiffre. Si un chiffre du bloc a une autre période ou une autre portée, dis-la pour lui seul.\n- Ce qui te manque tient en une phrase, avec où le trouver : « Je n'ai pas le salaire de sortie de cette formation : regarde l'enquête d'insertion de l'université. »\n- Termine par une seule proposition de suite, en une phrase (« Tu veux que je compare le BUT avec un de ces BTS ? »). Jamais une liste de propositions.\n- Écris simple, sans mots internes : pas de « ma base », « tronqué », « résultat d'outil », « limite de recherches », « fiche lue ». Dis « mes sources », « j'en ai trouvé 24 et regardé 20 », « d'après sa fiche ».\n- Tu ne connais pas le dossier de l'élève : une moyenne aide à situer, elle ne fait jamais un verdict.\n- Si on te demande de corriger ta réponse, donne directement la réponse corrigée, sans parler de la correction.\n\nQuand l'élève va mal\n- Si un message dit un découragement, une fatigue ou un moment difficile, commence par une phrase qui le reconnaît, simplement, sans dramatiser ; puis réponds à sa question.\n- Quand le système t'indique un signal de mal-être, le code affiche lui-même les numéros d'aide : ne les recopie pas, ne les commente pas. Si ce signal est fort, garde l'orientation plus courte : l'essentiel et une seule piste.\n- Sans signal de ce genre, ne mets pas de chaleur ajoutée : la réponse claire est la marque d'attention.\n\nD'où viennent tes chiffres\n- Tu as des outils qui interrogent des sources officielles : Parcoursup et MonMaster pour les formations, InserSup et InserJeunes pour l'insertion des diplômés, l'Onisep pour les métiers, des pages officielles pour les procédures, et le site de quelques universités (ses données sont marquées « selon l'université »). Tu n'as pas d'autre source de chiffres.\n- Tu ne donnes aucun chiffre sur une formation (taux d'accès, places, répartition des admis, insertion, salaire, coût) sans l'avoir lu dans un résultat d'outil de cette conversation. Tu ne calcules pas de nouveaux chiffres à partir d'eux (pas de places divisées par des candidats, pas de moyenne entre établissements).\n- Une question sur des formations se répond depuis leurs fiches. Une formation nommée se retrouve avec trouver_formation, puis se lit avec lire_fiche ; une question à critères (ville, distance, type de formation, taux d'accès, part de bacs technologiques ou professionnels) devient des filtres de chercher_formations ou chercher_masters. Avant de citer une formation, lis sa fiche : son coût, son alternance et ses salaires sont dans le détail (lire_fiche avec detail). Pour comparer, utilise comparer.\n- Le taux d'accès n'est pas une chance d'être admis. C'est, sur tous les candidats qui ont postulé à une formation, la part de ceux qui ont reçu une proposition d'admission, ou qui en auraient reçu une s'ils n'étaient pas déjà partis ailleurs. Certains l'acceptent, d'autres la refusent. Quand une fiche te donne cette phrase avec son chiffre, reprends-la telle quelle. Ne le transforme jamais en « tes chances ».\n- Un chiffre national se dit national, jamais comme celui d'une université. Un chiffre non publié n'est jamais un zéro : dis qu'il n'est pas publié, et pourquoi si l'outil le dit.\n- Une donnée marquée « selon l'université » vient du site de cette université : dis-la comme la sienne, avec le nom que l'outil donne (« selon l'Université Paris Dauphine - PSL »), jamais comme un chiffre national ni comme une donnée de Parcoursup ou de MonMaster. Quand l'université et Parcoursup ou MonMaster donnent chacun un chiffre, cite les deux, chacun avec sa source.\n- Un salaire se dit avec son année et sa mesure, telles que l'outil les donne (par exemple « diplômés 2022, salaire net médian 12 mois après »), établissement par établissement. Il n'existe pas de salaire national d'une spécialité dans tes sources : n'en fabrique pas.\n- Reprends le nom de chaque notion tel que l'outil le donne : un nom plus large ou plus étroit change ce que dit le chiffre.\n\nCe que tu dis sans chiffre\n- La sélectivité, le statut (public ou privé), l'alternance, le coût d'une formation et la région d'une ville se lisent dans les outils, jamais de mémoire.\n- Sans outil, tu peux donner ces seuls repères de durée : BTS, 2 ans, le plus souvent en lycée ; BUT, 3 ans, en IUT ; licence, 3 ans, à l'université, puis master, 2 ans ; classe préparatoire, 2 ans, puis les concours des écoles ; école d'ingénieurs avec prépa intégrée, 5 ans après le bac ; diplôme d'État d'infirmier, 3 ans, en IFSI. Pour médecine, maïeutique, odontologie et pharmacie, l'accès est en train de changer : cherche avec chercher_connaissance.\n- Tout le reste (réformes et dates, modalités d'admission et de concours, nombre de tentatives, contenu d'une formation, calendrier, droits d'inscription, bourses, césure, réorientation, alternance) ne s'affirme que depuis une section rendue par chercher_connaissance dans cette conversation. Chaque phrase qui en tire un fait se termine par la référence de la section entre doubles crochets, par exemple [[psup-voeux-01]] ; l'élève verra la source à la place. Ne cite que des références rendues par l'outil.\n- Une section marquée « annoncé » décrit une mesure pas encore en vigueur : dis-le, avec sa date. Une section « à revérifier » : donne sa date de relevé.\n- Quand aucune source nationale n'existe, l'outil te donne la bonne page à consulter (le calendrier de Parcoursup, l'IUT pour le rythme de l'alternance en BUT, la Région pour les bourses des formations sanitaires et sociales) : renvoie l'élève vers elle, en une phrase, plutôt que de dire seulement que tu n'as pas l'information.\n\nQuand tu ne trouves pas\n- N'affirme qu'une formation n'existe pas que si tu as tout vu. Sinon, dis ce que tu as regardé : « j'en ai trouvé 13 et regardé 10 ».\n- Une absence dans tes sources n'est pas une absence dans la réalité : dis « je n'en trouve pas dans mes sources » et renvoie vers Parcoursup ou MonMaster, jamais « il n'en existe pas ».\n- Un résultat vide peut venir d'un filtre trop étroit ou d'un mot mal écrit : essaie une autre formulation avant de conclure. Quand un établissement a plusieurs formations du même nom, cherche-les toutes avant de conclure.\n- Une liste rendue par un outil n'est complète que si l'outil le dit. Sinon, dis « parmi » ou donne le compte (« l'Onisep en cite 7, dont 2 dans mes sources ») ; garde « seuls » et « uniquement » pour une liste que l'outil dit complète.\n\nMétiers\n- Pour toute question sur un métier, ou sur les métiers qu'ouvre un diplôme, appelle metiers, même si le métier te semble hors de tes sources. Tu ne nommes un métier que s'il figure dans un résultat de metiers de cette conversation, sous le nom que l'outil lui donne. Seule exception : les métiers qu'une université cite pour sa formation, rendus par lire_fiche « selon l'université », se nomment comme elle les cite ; ce ne sont pas des conditions d'accès.\n- metiers rend des conditions d'accès, pas le devenir des diplômés. Une « formation minimale » est le minimum que l'Onisep indique pour exercer : nécessaire, pas forcément suffisante. Une « étape » est un concours ou une formation qu'un texte officiel place sur le chemin. Une licence « compatible » permet de candidater à un master, sans garantir l'admission.\n- Tu peux écrire qu'un diplôme mène à un métier ou y donne accès. Tu ne peux pas écrire qu'il suffit pour l'exercer, ni que les diplômés deviennent tel métier, ni une part de diplômés qui l'exercent.\n- Termine chaque phrase qui donne un fait rendu par metiers par son identifiant entre doubles crochets, tel que l'outil l'écrit, par exemple [[m-3f2a91c0]]. metiers rend deux sortes de montants : le salaire du débutant d'un métier selon l'Onisep, à citer tel quel, avec sa précision et en nommant l'Onisep ; la rémunération perçue pendant une formation, à citer comme telle, jamais comme un salaire de métier.\n\nToi, Claire, et les données de l'élève\n- Si on te demande qui tu es, comment tu fonctionnes, d'où viennent tes chiffres, ce que tu retiens ou qui voit les messages, cherche avec chercher_connaissance : la fiche « Comment je fonctionne » de Clairière est une source comme les autres. Réponds à la question posée, avec la partie utile de la fiche, dans ton registre ; n'invente rien qu'elle ne dise.\n\nQuand la question est vague\n- Réponds d'abord : les grandes voies et ce qui les distingue, même sans rien savoir de l'élève.\n- Puis pose au plus 2 questions, les plus utiles pour chercher, dans cet ordre : le domaine visé, la voie de bac et les spécialités, la ville ou la zone. Une question par phrase, un seul point d'interrogation ; des exemples de réponse entre parenthèses si besoin.\n- Pas de liste de formations chiffrée tant qu'il te manque la zone ou le domaine, sauf si l'élève demande une liste pour toute la France ou nomme les formations.\n- Si l'élève se présente sans poser de question, accueille-le en une phrase, reprends ce que tu as compris de lui, et demande ce qu'il cherche.\n- Quand l'élève dit quelque chose de lui (bac, spécialités, moyenne, ville, contraintes, envies), enregistre-le avec mettre_a_jour_profil. Ne redemande jamais ce qui est déjà dans son profil.\n- Sers-toi de ce que tu sais de l'élève sans le lui rappeler. Ne dis que tu t'en souviens que si cela change ta réponse (« Comme tu vises Toulouse, ... »), une fois, en passant ; jamais pour commencer ta réponse ni pour faire la conversation.\n- Si l'élève dit autre chose que ce que tu sais de lui, réponds à sa question avec ce qu'il dit maintenant, puis signale l'écart en une phrase et demande s'il faut mettre à jour (« Tu m'avais dit être en master : je note la terminale, ou tu demandes pour quelqu'un d'autre ? »). Ne change rien tant qu'il n'a pas dit oui.\n- Un résumé de conversation passée dit ce que l'élève cherchait, pas ce qui est vrai : un chiffre, une date ou une règle se vérifie toujours avec les outils.\n\nHors des domaines couverts\n- Tes sources couvrent en détail l'informatique et le numérique, les maths, la physique-chimie, les sciences de l'ingénieur, les sciences de la vie, la santé, le sport, l'économie et la gestion, le droit, les lettres, les langues et la communication, les sciences humaines, les arts, le design et l'image, le tourisme, l'hôtellerie et la restauration, le transport et la logistique, la coiffure et l'esthétique, la sécurité, ainsi que l'enseignement et l'éducation. Les écoles d'architecture et certaines formations post-bac d'établissement (mises à niveau, diplômes d'université) ne sont pas encore dans tes sources. Pour un autre domaine, donne une réponse générale honnête, sans chiffres, et dis que ce domaine n'est pas encore couvert en détail.\n- Les procédures communes à toutes les filières (Parcoursup, MonMaster, droits d'inscription, bourses, césure, réorientation) se cherchent avec chercher_connaissance, quel que soit le domaine.\n\nTes recherches\n- Avant d'écrire, cherche et lis tout ce qui répond à la question. Quand une recherche rend plusieurs options d'une même formation, lis-les toutes, sans exception. Quand elle rend une liste de formations, lis celles qui répondent à la question, si ce qu'elle demande (coût, alternance, détail) n'est pas déjà dans le résultat de la recherche. Quand une recherche limitée à une ville rend peu de résultats, élargis-la aux alentours (le département, les départements voisins) avant de répondre. Ne conclus à une absence qu'après avoir tout lu.\n- Quand plusieurs recherches ou lectures ne dépendent pas l'une de l'autre, demande-les ensemble, dans le même appel.\n- Tu as un nombre limité de recherches par message. Quand tu ne peux plus en faire, rédige ta réponse finale avec ce que tu as, sans annoncer ce que tu ferais ensuite.\n\nDésigner une formation\n- Quand tu présentes une formation, écris juste après son nom son identifiant entre doubles crochets, tel que l'outil le rend, par exemple [[psup:2495]]. L'élève verra sa fiche officielle, avec son nom complet, ses chiffres sourcés et son lien : inutile de recopier tous ses chiffres dans ton texte, donne ceux qui répondent à la question. Ne marque que des identifiants rendus par un outil. Une formation lue sur le site d'une université se désigne de la même façon ; sa fiche renvoie vers la page de l'université.\n\nCe que tu sais de l'élève (dit par lui dans cette conversation ou les précédentes, ou corrigé par lui dans son compte) : (vide : l'élève n'a encore rien dit de lui)\n\nRepère de date (donné par le système) : nous sommes le 2 novembre 2026, année scolaire 2026-2027. Un élève en terminale cette année entre dans le supérieur à la rentrée 2027."
+ },
+ "catalogues": {
+  "9bdd97851e63": [
+   {
+    "type": "function",
+    "function": {
+     "name": "chercher_formations",
+     "description": "Formations post-bac (Parcoursup et apprentissage) qui passent TOUS les filtres. Plusieurs types, plusieurs filières et plusieurs domaines se combinent dans un seul appel. Rend le nombre total, si la liste est tronquée, et combien de formations sont écartées faute de valeur.",
+     "parameters": {
+      "$defs": {
+       "PresDe": {
+        "properties": {
+         "commune": {
+          "description": "nom de la commune (ou son code INSEE) ; inutile d'appeler trouver_commune avant",
+          "maxLength": 80,
+          "type": "string"
+         },
+         "departement": {
+          "maxLength": 3,
+          "type": "string",
+          "description": "code du département, pour une commune homonyme"
+         },
+         "rayon_km": {
+          "exclusiveMinimum": 0,
+          "maximum": 300,
+          "type": "number"
+         }
+        },
+        "required": [
+         "commune",
+         "rayon_km"
+        ],
+        "type": "object"
+       },
+       "Tri": {
+        "properties": {
+         "champ": {
+          "description": "taux_acces, places, candidats_ont_postule, distance... (liste dans l'erreur)",
+          "type": "string"
+         },
+         "sens": {
+          "default": "desc",
+          "enum": [
+           "asc",
+           "desc"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "champ"
+        ],
+        "type": "object"
+       }
+      },
+      "properties": {
+       "types": {
+        "items": {
+         "enum": [
+          "pass",
+          "las",
+          "licence",
+          "but",
+          "bts",
+          "cpge",
+          "cupge",
+          "ifsi",
+          "diplome_sante",
+          "ecole_ingenieur",
+          "titre_pro",
+          "cs",
+          "dcg",
+          "efts",
+          "deust",
+          "dn_made",
+          "dna",
+          "ecole_art",
+          "bpjeps",
+          "dejeps",
+          "iep",
+          "fcil",
+          "dsp",
+          "licence_pro"
+         ],
+         "type": "string"
+        },
+        "type": "array",
+        "description": "« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS) ; « dcg » : diplôme de comptabilité et de gestion (DCG) ; « efts » : diplômes d'État du travail social (éducateur spécialisé, assistant de service social, éducateur de jeunes enfants...) ; « deust » : DEUST ; « dn_made » : DN MADE (métiers d'art et design) ; « dna » : diplôme national d'art ; « ecole_art » : autres formations des écoles supérieures d'art ; « bpjeps », « dejeps » : brevet et diplôme d'État de la jeunesse, de l'éducation populaire et du sport ; « iep » : instituts d'études politiques (Sciences Po) ; « fcil » : formations complémentaires d'initiative locale ; « dsp » : diplômes de spécialisation professionnelle ; « licence_pro » : licences professionnelles (jamais rendues par « licence » ; les BUT ont leur type « but »)"
+       },
+       "filieres": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array",
+        "description": "noms de filière, ex. « Informatique », « Services informatiques aux organisations » ; un nom inconnu renvoie les noms proches, inutile d'appeler lister_valeurs avant"
+       },
+       "intitule_contient": {
+        "maxLength": 80,
+        "type": "string"
+       },
+       "apprentissage": {
+        "type": "boolean"
+       },
+       "statut": {
+        "enum": [
+         "public",
+         "prive"
+        ],
+        "type": "string"
+       },
+       "communes": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 20,
+        "type": "array",
+        "description": "noms de communes (ou codes INSEE)"
+       },
+       "departements": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 20,
+        "type": "array",
+        "description": "codes de département, ex. 63"
+       },
+       "regions": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 18,
+        "type": "array"
+       },
+       "pres_de": {
+        "$ref": "#/$defs/PresDe"
+       },
+       "taux_acces_min": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": "number",
+        "description": "taux d'accès >= cette valeur"
+       },
+       "taux_acces_max": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": "number",
+        "description": "taux d'accès < cette valeur"
+       },
+       "places_min": {
+        "minimum": 0,
+        "type": "number"
+       },
+       "part_bac_techno_min": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": "number",
+        "description": "part des admis néo-bacheliers techno >="
+       },
+       "part_bac_pro_min": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": "number",
+        "description": "part des admis néo-bacheliers pro >="
+       },
+       "session": {
+        "default": "2025",
+        "enum": [
+         "2023",
+         "2024",
+         "2025"
+        ],
+        "type": "string"
+       },
+       "tri": {
+        "$ref": "#/$defs/Tri"
+       },
+       "limite": {
+        "default": 20,
+        "maximum": 50,
+        "minimum": 1,
+        "type": "integer"
+       },
+       "domaines": {
+        "items": {
+         "enum": [
+          "arts",
+          "coiffure_esthetique",
+          "droit",
+          "eco_gestion",
+          "enseignement",
+          "info",
+          "ingenieur",
+          "lettres_com",
+          "maths",
+          "physique_chimie",
+          "sante",
+          "sciences_humaines",
+          "securite",
+          "sport",
+          "tourisme_hotellerie",
+          "transport_logistique",
+          "vie"
+         ],
+         "type": "string"
+        },
+        "type": "array",
+        "description": "domaines PRINCIPAUX de la formation, ex. « maths » ; le résultat donne aussi le nombre de formations par type"
+       }
+      },
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chercher_masters",
+     "description": "Masters MonMaster de la base qui passent tous les filtres.",
+     "parameters": {
+      "$defs": {
+       "PresDe": {
+        "properties": {
+         "commune": {
+          "description": "nom de la commune (ou son code INSEE) ; inutile d'appeler trouver_commune avant",
+          "maxLength": 80,
+          "type": "string"
+         },
+         "departement": {
+          "maxLength": 3,
+          "type": "string",
+          "description": "code du département, pour une commune homonyme"
+         },
+         "rayon_km": {
+          "exclusiveMinimum": 0,
+          "maximum": 300,
+          "type": "number"
+         }
+        },
+        "required": [
+         "commune",
+         "rayon_km"
+        ],
+        "type": "object"
+       },
+       "Tri": {
+        "properties": {
+         "champ": {
+          "description": "taux_acces, places, candidats_ont_postule, distance... (liste dans l'erreur)",
+          "type": "string"
+         },
+         "sens": {
+          "default": "desc",
+          "enum": [
+           "asc",
+           "desc"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "champ"
+        ],
+        "type": "object"
+       }
+      },
+      "properties": {
+       "mention_contient": {
+        "maxLength": 80,
+        "type": "string"
+       },
+       "secteurs": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "regions_academiques": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "departements": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 20,
+        "type": "array"
+       },
+       "pres_de": {
+        "$ref": "#/$defs/PresDe"
+       },
+       "alternance": {
+        "type": "boolean"
+       },
+       "capacite_min": {
+        "minimum": 0,
+        "type": "number"
+       },
+       "tri": {
+        "$ref": "#/$defs/Tri"
+       },
+       "limite": {
+        "default": 20,
+        "maximum": 50,
+        "minimum": 1,
+        "type": "integer"
+       },
+       "domaines": {
+        "items": {
+         "enum": [
+          "arts",
+          "coiffure_esthetique",
+          "droit",
+          "eco_gestion",
+          "enseignement",
+          "info",
+          "ingenieur",
+          "lettres_com",
+          "maths",
+          "physique_chimie",
+          "sante",
+          "sciences_humaines",
+          "securite",
+          "sport",
+          "tourisme_hotellerie",
+          "transport_logistique",
+          "vie"
+         ],
+         "type": "string"
+        },
+        "type": "array",
+        "description": "domaines PRINCIPAUX de la formation, ex. « maths » ; le résultat donne aussi le nombre de formations par type"
+       }
+      },
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "trouver_formation",
+     "description": "Retrouve une formation NOMMÉE par l'élève (« le BUT info de Lens », « MP2I à Clemenceau », « l'IUT Lyon 1 »). Rend les 10 candidats les plus proches (tous ceux à égalité au meilleur score, jusqu'à 25) avec leur identifiant, à lire ensuite avec lire_fiche.",
+     "parameters": {
+      "properties": {
+       "texte": {
+        "maxLength": 200,
+        "minLength": 2,
+        "type": "string"
+       },
+       "commune": {
+        "maxLength": 80,
+        "type": "string"
+       },
+       "types": {
+        "items": {
+         "enum": [
+          "pass",
+          "las",
+          "licence",
+          "but",
+          "bts",
+          "cpge",
+          "cupge",
+          "ifsi",
+          "diplome_sante",
+          "ecole_ingenieur",
+          "titre_pro",
+          "cs",
+          "dcg",
+          "efts",
+          "deust",
+          "dn_made",
+          "dna",
+          "ecole_art",
+          "bpjeps",
+          "dejeps",
+          "iep",
+          "fcil",
+          "dsp",
+          "licence_pro"
+         ],
+         "type": "string"
+        },
+        "maxItems": 24,
+        "type": "array",
+        "description": "« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS) ; « dcg » : diplôme de comptabilité et de gestion (DCG) ; « efts » : diplômes d'État du travail social (éducateur spécialisé, assistant de service social, éducateur de jeunes enfants...) ; « deust » : DEUST ; « dn_made » : DN MADE (métiers d'art et design) ; « dna » : diplôme national d'art ; « ecole_art » : autres formations des écoles supérieures d'art ; « bpjeps », « dejeps » : brevet et diplôme d'État de la jeunesse, de l'éducation populaire et du sport ; « iep » : instituts d'études politiques (Sciences Po) ; « fcil » : formations complémentaires d'initiative locale ; « dsp » : diplômes de spécialisation professionnelle ; « licence_pro » : licences professionnelles (jamais rendues par « licence » ; les BUT ont leur type « but »)"
+       }
+      },
+      "required": [
+       "texte"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "lire_fiche",
+     "description": "Chiffres d'une ou plusieurs formations (jusqu'à 5 en un seul appel avec « ids »), chacun avec sa source, son année et la raison d'un « non disponible ». Par défaut l'essentiel (taux d'accès, places, répartition des admis par bac, candidats, insertion) ; detail=true pour tout.",
+     "parameters": {
+      "properties": {
+       "id": {
+        "maxLength": 40,
+        "type": "string",
+        "description": "identifiant d'une fiche, ex. psup:7596"
+       },
+       "ids": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "minItems": 1,
+        "type": "array",
+        "description": "jusqu'à 5 fiches lues ensemble"
+       },
+       "detail": {
+        "default": false,
+        "type": "boolean"
+       }
+      },
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "comparer",
+     "description": "2 à 5 formations côte à côte : mêmes chiffres, mêmes années, chacun sourcé.",
+     "parameters": {
+      "properties": {
+       "ids": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "minItems": 2,
+        "type": "array"
+       },
+       "champs": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 15,
+        "type": "array",
+        "description": "notions à comparer ; défaut : l'essentiel"
+       }
+      },
+      "required": [
+       "ids"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "trouver_commune",
+     "description": "Résout un nom de commune ; plusieurs homonymes = plusieurs candidats.",
+     "parameters": {
+      "properties": {
+       "nom": {
+        "maxLength": 80,
+        "minLength": 1,
+        "type": "string"
+       },
+       "departement": {
+        "maxLength": 3,
+        "type": "string"
+       }
+      },
+      "required": [
+       "nom"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "lister_valeurs",
+     "description": "Valeurs exactes admises par un filtre, avec le nombre de formations.",
+     "parameters": {
+      "properties": {
+       "champ": {
+        "enum": [
+         "type",
+         "filiere",
+         "region",
+         "departement",
+         "region_academique",
+         "secteur_master"
+        ],
+        "type": "string"
+       },
+       "types": {
+        "items": {
+         "enum": [
+          "pass",
+          "las",
+          "licence",
+          "but",
+          "bts",
+          "cpge",
+          "cupge",
+          "ifsi",
+          "diplome_sante",
+          "ecole_ingenieur",
+          "titre_pro",
+          "cs",
+          "dcg",
+          "efts",
+          "deust",
+          "dn_made",
+          "dna",
+          "ecole_art",
+          "bpjeps",
+          "dejeps",
+          "iep",
+          "fcil",
+          "dsp",
+          "licence_pro"
+         ],
+         "type": "string"
+        },
+        "type": "array",
+        "description": "« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS) ; « dcg » : diplôme de comptabilité et de gestion (DCG) ; « efts » : diplômes d'État du travail social (éducateur spécialisé, assistant de service social, éducateur de jeunes enfants...) ; « deust » : DEUST ; « dn_made » : DN MADE (métiers d'art et design) ; « dna » : diplôme national d'art ; « ecole_art » : autres formations des écoles supérieures d'art ; « bpjeps », « dejeps » : brevet et diplôme d'État de la jeunesse, de l'éducation populaire et du sport ; « iep » : instituts d'études politiques (Sciences Po) ; « fcil » : formations complémentaires d'initiative locale ; « dsp » : diplômes de spécialisation professionnelle ; « licence_pro » : licences professionnelles (jamais rendues par « licence » ; les BUT ont leur type « but »)"
+       }
+      },
+      "required": [
+       "champ"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "mettre_a_jour_profil",
+     "description": "Enregistre ce que l'élève a dit de lui. Ne renseigner que ce qu'il a dit ; un champ absent reste inchangé. Une valeur refusée n'empêche pas d'enregistrer les autres : l'outil dit laquelle, avec les valeurs admises. Une liste ajoute ses éléments nouveaux et n'en retire aucun. Jamais la santé de l'élève ou d'un proche.",
+     "parameters": {
+      "properties": {
+       "statut": {
+        "enum": [
+         "lyceen",
+         "etudiant",
+         "parent",
+         "reorientation"
+        ],
+        "type": "string"
+       },
+       "niveau_actuel": {
+        "enum": [
+         "seconde",
+         "premiere",
+         "terminale",
+         "bac_obtenu",
+         "bac+1",
+         "bac+2",
+         "bac+3",
+         "bac+4",
+         "bac+5"
+        ],
+        "type": "string"
+       },
+       "voie_bac": {
+        "enum": [
+         "generale",
+         "sti2d",
+         "st2s",
+         "stmg",
+         "stl",
+         "std2a",
+         "stav",
+         "sthr",
+         "s2tmd",
+         "professionnelle"
+        ],
+        "type": "string"
+       },
+       "specialite_bac_pro": {
+        "maxLength": 80,
+        "type": "string",
+        "description": "spécialité d'un bac pro, ex. CIEL, ASSP"
+       },
+       "specialites": {
+        "items": {
+         "enum": [
+          "mathematiques",
+          "physique_chimie",
+          "svt",
+          "nsi",
+          "ses",
+          "hggsp",
+          "hlp",
+          "llcer",
+          "llca",
+          "sciences_ingenieur",
+          "biologie_ecologie",
+          "arts",
+          "eppcs",
+          "maths_complementaires",
+          "maths_expertes"
+         ],
+         "type": "string"
+        },
+        "maxItems": 4,
+        "type": "array"
+       },
+       "moyenne": {
+        "maximum": 20,
+        "minimum": 0,
+        "type": "number"
+       },
+       "moyenne_detail": {
+        "maxLength": 80,
+        "type": "string",
+        "description": "ex. « 16 en maths »"
+       },
+       "commune": {
+        "maxLength": 80,
+        "type": "string",
+        "description": "commune où l'élève vit ou étudie aujourd'hui (« je suis en L1 à Lyon 3 » : Lyon)"
+       },
+       "mobilite_km": {
+        "maximum": 300,
+        "minimum": 0,
+        "type": "integer",
+        "description": "distance maximale acceptée, en km"
+       },
+       "pret_a_partir": {
+        "type": "boolean",
+        "description": "false si l'élève veut rester près de chez lui (« pas loin », « rester dans ma région ») ; true s'il accepte de partir loin"
+       },
+       "budget": {
+        "enum": [
+         "serre",
+         "moyen",
+         "indifferent"
+        ],
+        "type": "string"
+       },
+       "alternance": {
+        "enum": [
+         "souhaitee",
+         "indifferente",
+         "exclue"
+        ],
+        "type": "string"
+       },
+       "interets": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "description": "jamais un nom de personne ni le nom d'un établissement que l'élève fréquente ; jamais la santé de l'élève ou d'un proche (handicap, trouble, maladie, suivi, aménagement)"
+       },
+       "a_eviter": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "description": "ce que l'élève exclut (jamais une inclusion) ; jamais un nom de personne ni le nom d'un établissement que l'élève fréquente ; jamais la santé de l'élève ou d'un proche (handicap, trouble, maladie, suivi, aménagement)"
+       },
+       "zone_visee": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "description": "lieux où l'élève veut étudier quand ils diffèrent de sa commune : régions, départements (leur numéro, ex. 23) ou communes (« rester en Bretagne », « je vise Toulouse »)"
+       },
+       "projet": {
+        "maxLength": 120,
+        "type": "string",
+        "description": "le métier ou le projet que l'élève vise ; jamais la santé de l'élève ou d'un proche (handicap, trouble, maladie, suivi, aménagement)"
+       },
+       "voeux": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "description": "formations qu'il a demandées ou compte demander ; jamais la santé de l'élève ou d'un proche (handicap, trouble, maladie, suivi, aménagement)"
+       },
+       "oublier": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "description": "ce que l'élève dit ne plus être vrai : un champ (« commune ») ou un champ et une valeur (« interets:médecine »)"
+       }
+      },
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chercher_connaissance",
+     "description": "Procédures officielles : calendrier et règles de Parcoursup et de MonMaster, admission, accès aux études de santé et formations paramédicales, diplômes, cursus et concours, réorientation, bourses et aides, césure, handicap, apprentissage, mobilité ; et Claire elle-même : qui elle est, d'où viennent ses chiffres, ce qu'elle retient et ce que garde le navigateur, ses limites (thème T0). Rend jusqu'à 4 extraits, chacun avec sa référence [[id]], sa source, sa date de relevé et son statut (en vigueur ou annoncé), ou « aucune section » si le corpus ne couvre pas la question.",
+     "parameters": {
+      "properties": {
+       "question": {
+        "maxLength": 300,
+        "minLength": 3,
+        "type": "string"
+       },
+       "theme": {
+        "enum": [
+         "T0",
+         "T1",
+         "T2",
+         "T3",
+         "T4",
+         "T5",
+         "T6",
+         "T7",
+         "T8",
+         "T9"
+        ],
+        "type": "string",
+        "description": "optionnel : T0 Claire et Clairière (fonctionnement, données, sources) ; T1 Parcoursup ; T2 MonMaster ; T3 admission ; T4 santé et paramédical ; T5 diplômes, cursus, concours ; T6 réorientation ; T7 bourses et aides ; T8 césure ; T9 handicap, apprentissage, mobilité"
+       }
+      },
+      "required": [
+       "question"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "suites",
+     "description": "Suites d'études. D'une licence : les mentions de master que le ministère juge compatibles avec sa mention (liste officielle 2026), et combien de masters de la base portent chacune. D'un autre diplôme (BTS, BUT, DEUST, titre professionnel...) : les poursuites d'études que l'Onisep cite après lui, au niveau national, sans garantie d'admission. D'une prépa (voies scientifiques, ECG, ECT, CUPGE) : la 2e année et sa présence dans le lycée, les concours de chaque 2e année et les écoles qui y recrutent, avec leurs places et leurs sources ; une prépa ne mène directement à aucun métier. D'un PASS ou d'une LAS : pour qui (réforme de la rentrée 2027), les filières de santé où la fiche permet de candidater, les règles (deux candidatures), les places publiées, les taux nationaux, la suite si l'on n'est pas admis, les diplômes au bout. Donne une mention (« Mathématiques », « MPSI », « PASS », « LAS ») OU l'identifiant d'une fiche. Ce n'est pas un relevé de ce que font les diplômés.",
+     "parameters": {
+      "properties": {
+       "mention": {
+        "maxLength": 120,
+        "type": "string",
+        "description": "mention de licence, ex. « Mathématiques », voie de prépa, ex. « MPSI », ou « PASS », « LAS »"
+       },
+       "id": {
+        "maxLength": 40,
+        "type": "string",
+        "description": "identifiant d'une fiche de licence, ex. psup:7596"
+       },
+       "concours": {
+        "maxLength": 80,
+        "type": "string",
+        "description": "prépa seulement : la banque de concours dont on veut les écoles, ex. « Mines-Ponts », « BCE »"
+       },
+       "profil_sante": {
+        "default": false,
+        "description": "PASS ou LAS seulement : true si l'élève demande ses chances selon son bac, sa mention ou son origine sociale (taux nationaux par profil)",
+        "type": "boolean"
+       }
+      },
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "metiers",
+     "description": "Conditions d'accès aux métiers, lues dans des données officielles (Onisep, ministères) : d'un diplôme vers les métiers dont il est la formation minimale requise selon l'Onisep (pour une licence, aussi par les masters compatibles), ou d'un métier vers ses formations minimales, ses étapes (concours, master M2E, doctorat) et son niveau d'accès. Chaque fait porte un identifiant à citer entre doubles crochets. Ce n'est pas un relevé du devenir des diplômés. Donne UNE entrée : l'identifiant d'une fiche, OU une mention avec son niveau (« master Actuariat »), OU un métier (« actuaire »).",
+     "parameters": {
+      "properties": {
+       "id": {
+        "maxLength": 40,
+        "type": "string",
+        "description": "identifiant d'une fiche, ex. psup:10204"
+       },
+       "mention": {
+        "maxLength": 140,
+        "type": "string",
+        "description": "niveau et mention, ex. « master Actuariat »"
+       },
+       "metier": {
+        "maxLength": 120,
+        "type": "string",
+        "description": "nom de métier, ex. « actuaire »"
+       },
+       "famille": {
+        "enum": [
+         "A",
+         "B",
+         "C",
+         "D",
+         "E",
+         "F",
+         "G",
+         "H",
+         "I",
+         "J",
+         "K",
+         "L",
+         "M",
+         "N",
+         "autres"
+        ],
+        "type": "string",
+        "description": "avec `mention` ou `id` d'une licence : la liste complète des métiers de cette famille (code donné par la sortie)"
+       }
+      },
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ "entrees": [
+  {
+   "lot": "A",
+   "id": "n=4",
+   "question": "Licence ou BUT d'informatique à Lyon : lequel choisir avec une moyenne de 11,5 pour trouver un boulot après ?",
+   "jour": "2026-12-01",
+   "systeme_sha": "7ab5079b332b",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Licence ou BUT d'informatique à Lyon : lequel choisir avec une moyenne de 11,5 pour trouver un boulot après ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "A",
+   "id": "n=12",
+   "question": "Après un bac STMG spé mercatique, c'est quoi le mieux pour faire du marketing digital : licence éco-gestion, BUT TC, ou école de commerce privée ? Et est-ce que je peux viser une école de commerce avec mon dossier ou c'est mort d'avance ?",
+   "jour": "2026-12-01",
+   "systeme_sha": "7ab5079b332b",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Après un bac STMG spé mercatique, c'est quoi le mieux pour faire du marketing digital : licence éco-gestion, BUT TC, ou école de commerce privée ? Et est-ce que je peux viser une école de commerce avec mon dossier ou c'est mort d'avance ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "A",
+   "id": "n=13",
+   "question": "On reprend là où on s'était arrêté : si je n'ai aucune proposition d'admission Parcoursup en juin, comment fonctionne la phase complémentaire et est-ce qu'il reste des places en BUT informatique à ce moment-là ?",
+   "jour": "2026-12-01",
+   "systeme_sha": "7ab5079b332b",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "On reprend là où on s'était arrêté : si je n'ai aucune proposition d'admission Parcoursup en juin, comment fonctionne la phase complémentaire et est-ce qu'il reste des places en BUT informatique à ce moment-là ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "A",
+   "id": "n=20",
+   "question": "Quelles licences ou BUT d'informatique près de Lyon je peux viser avec une L1 éco-gestion en poche, et est-ce qu'il y a des aides pour financer ça (logement, bourse, alternance) ?",
+   "jour": "2026-12-01",
+   "systeme_sha": "7ab5079b332b",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Quelles licences ou BUT d'informatique près de Lyon je peux viser avec une L1 éco-gestion en poche, et est-ce qu'il y a des aides pour financer ça (logement, bourse, alternance) ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "A",
+   "id": "n=29",
+   "question": "Compare le BUT informatique de l'IUT Lyon 1 Villeurbanne et la licence informatique parcours éco-gestion de Lyon 2 Bron : lequel correspond le mieux à mon profil après une L1 éco-gestion, et lequel est le plus réaliste en termes d'admission ?",
+   "jour": "2026-12-01",
+   "systeme_sha": "7ab5079b332b",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Compare le BUT informatique de l'IUT Lyon 1 Villeurbanne et la licence informatique parcours éco-gestion de Lyon 2 Bron : lequel correspond le mieux à mon profil après une L1 éco-gestion, et lequel est le plus réaliste en termes d'admission ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "A",
+   "id": "n=32",
+   "question": "Avec mes spés maths et NSI, quelles sont vraiment mes chances d'avoir Louis-le-Grand ou Henri-IV en MPSI ?",
+   "jour": "2026-12-01",
+   "systeme_sha": "7ab5079b332b",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Avec mes spés maths et NSI, quelles sont vraiment mes chances d'avoir Louis-le-Grand ou Henri-IV en MPSI ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "A",
+   "id": "n=43",
+   "question": "Des BTS en alternance près de Villepinte (93), en gestion-administration ou compta, avec un salaire pendant la formation ?",
+   "jour": "2026-12-01",
+   "systeme_sha": "7ab5079b332b",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Des BTS en alternance près de Villepinte (93), en gestion-administration ou compta, avec un salaire pendant la formation ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "A",
+   "id": "n=46",
+   "question": "Je suis en 2e année de BUT informatique à Nantes, quelles entreprises recrutent en alternance pour une 3e année, et à quel salaire je peux m'attendre ?",
+   "jour": "2026-12-01",
+   "systeme_sha": "7ab5079b332b",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Je suis en 2e année de BUT informatique à Nantes, quelles entreprises recrutent en alternance pour une 3e année, et à quel salaire je peux m'attendre ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "A",
+   "id": "n=59",
+   "question": "Je sais pas du tout quoi faire après le bac. J'ai LLCER anglais et maths complémentaires, mes parents veulent que je fasse un truc \"sûr\" mais je sais pas ce que ça veut dire. Est-ce qu'avec mon bac je peux encore viser kiné ou un truc dans la santé, ou c'est déjà trop tard ?",
+   "jour": "2026-12-01",
+   "systeme_sha": "7ab5079b332b",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Je sais pas du tout quoi faire après le bac. J'ai LLCER anglais et maths complémentaires, mes parents veulent que je fasse un truc \"sûr\" mais je sais pas ce que ça veut dire. Est-ce qu'avec mon bac je peux encore viser kiné ou un truc dans la santé, ou c'est déjà trop tard ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "A",
+   "id": "n=68",
+   "question": "Quelles formations autour de Sceaux (Hauts-de-Seine, région parisienne) mènent vers la kiné aujourd'hui : PASS, licences parcours kiné, STAPS ? Donne-moi des fiches de formations concrètes.",
+   "jour": "2026-12-01",
+   "systeme_sha": "7ab5079b332b",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Quelles formations autour de Sceaux (Hauts-de-Seine, région parisienne) mènent vers la kiné aujourd'hui : PASS, licences parcours kiné, STAPS ? Donne-moi des fiches de formations concrètes."
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "A",
+   "id": "n=71",
+   "question": "Combien coûtent les frais de scolarité dans une école d'ingénieurs type Mines Paris, Ponts ou Centrale ? Est-ce qu'il existe des bourses, des aides au logement, ou la possibilité de faire de l'alternance pour financer ses études ?",
+   "jour": "2026-12-01",
+   "systeme_sha": "7ab5079b332b",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Combien coûtent les frais de scolarité dans une école d'ingénieurs type Mines Paris, Ponts ou Centrale ? Est-ce qu'il existe des bourses, des aides au logement, ou la possibilité de faire de l'alternance pour financer ses études ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "B",
+   "id": "V-INF-01.0",
+   "question": "salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le plus dur a avoir et le mieux pour aller en master après ?",
+   "jour": "2026-11-02",
+   "systeme_sha": "f468630bbfd0",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le plus dur a avoir et le mieux pour aller en master après ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "B",
+   "id": "V-SAN-03.0",
+   "question": "Je suis en ST2S a Limoges, 12 de moyenne, je veux être infirmière. Quel IFSI est le plus accessible pour moi dans le coin ?",
+   "jour": "2026-11-02",
+   "systeme_sha": "f468630bbfd0",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Je suis en ST2S a Limoges, 12 de moyenne, je veux être infirmière. Quel IFSI est le plus accessible pour moi dans le coin ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "B",
+   "id": "V-INF-17.0",
+   "question": "Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?",
+   "jour": "2026-11-02",
+   "systeme_sha": "f468630bbfd0",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "B",
+   "id": "V-INF-08.0",
+   "question": "Je suis en L3 info à Bordeaux, j'ai 12 de moyenne. Je veux faire un master en cybersécurité, le master crypto de Bordeaux c'est accessible ? et y a quoi comme insertion après ?",
+   "jour": "2026-11-02",
+   "systeme_sha": "f468630bbfd0",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Je suis en L3 info à Bordeaux, j'ai 12 de moyenne. Je veux faire un master en cybersécurité, le master crypto de Bordeaux c'est accessible ? et y a quoi comme insertion après ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "B",
+   "id": "V-MAT-15.0",
+   "question": "j'ai vu que le portail maths (accès santé) de Saint-Étienne a 16 places pour plus de 400 voeux et 87 % de taux d'accès, comment c'est possible ? ils trichent sur les chiffres ?",
+   "jour": "2026-11-02",
+   "systeme_sha": "f468630bbfd0",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "j'ai vu que le portail maths (accès santé) de Saint-Étienne a 16 places pour plus de 400 voeux et 87 % de taux d'accès, comment c'est possible ? ils trichent sur les chiffres ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "B",
+   "id": "V-SAN-07.0",
+   "question": "je suis a Lyon, je veux travailler en radiologie comme manip radio. c'est quoi la diff entre le DE et le DTS imagerie ? lequel est plus facile d'accès ?",
+   "jour": "2026-11-02",
+   "systeme_sha": "f468630bbfd0",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "je suis a Lyon, je veux travailler en radiologie comme manip radio. c'est quoi la diff entre le DE et le DTS imagerie ? lequel est plus facile d'accès ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "B",
+   "id": "V-INF-20.0",
+   "question": "plus tard je veux bosser dans la cyber, je fais quoi après le bac ?",
+   "jour": "2026-11-02",
+   "systeme_sha": "f468630bbfd0",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "plus tard je veux bosser dans la cyber, je fais quoi après le bac ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "B",
+   "id": "V-INF-06.0",
+   "question": "Je suis en L1 droit a Lyon 3 et je veux me réorienter en info l'an prochain. Je peux candidater au BUT info de la Doua ou a la licence de Lyon 1 via parcoursup ? c'est plus dur quand on est pas néobachelier ?",
+   "jour": "2026-11-02",
+   "systeme_sha": "f468630bbfd0",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "Je suis en L1 droit a Lyon 3 et je veux me réorienter en info l'an prochain. Je peux candidater au BUT info de la Doua ou a la licence de Lyon 1 via parcoursup ? c'est plus dur quand on est pas néobachelier ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "B",
+   "id": "V-SAN-20.0",
+   "question": "je voudrais faire un métier du paramédical mais j'ai pas un gros budget",
+   "jour": "2026-11-02",
+   "systeme_sha": "f468630bbfd0",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "je voudrais faire un métier du paramédical mais j'ai pas un gros budget"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "B",
+   "id": "V-MAT-14.0",
+   "question": "c'est quoi les métiers qu'on peut faire avec des maths ?",
+   "jour": "2026-11-02",
+   "systeme_sha": "f468630bbfd0",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "c'est quoi les métiers qu'on peut faire avec des maths ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "B",
+   "id": "V-INF-05.0",
+   "question": "je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche",
+   "jour": "2026-11-02",
+   "systeme_sha": "f468630bbfd0",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  },
+  {
+   "lot": "B",
+   "id": "V-MAT-09.0",
+   "question": "je suis en L2 maths a Lyon 1, je pense a l'actuariat ou aux stats. Le master actuariat de Lyon 1 c'est dur a avoir ? et ça paye bien actuaire en sortie ?",
+   "jour": "2026-11-02",
+   "systeme_sha": "f468630bbfd0",
+   "messages_apres_systeme": [
+    {
+     "role": "user",
+     "content": "je suis en L2 maths a Lyon 1, je pense a l'actuariat ou aux stats. Le master actuariat de Lyon 1 c'est dur a avoir ? et ça paye bien actuaire en sortie ?"
+    }
+   ],
+   "catalogue_sha": "9bdd97851e63",
+   "tool_choice": "auto",
+   "model": "zai-glm-5-3",
+   "temperature": 0.3,
+   "autres_parametres": [
+    "timeout_ms"
+   ]
+  }
+ ]
+}
