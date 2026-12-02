@@ -209,7 +209,10 @@ des bornes, pas des prédictions.
 - **Principe.**
   - Un modèle **sans réflexion** tient le rôle de chercheur : il voit la consigne, la conversation et les résultats, et
     ne peut que demander des outils (`tool_choice` imposé).
-  - Quand il ne demande plus rien, ou au plafond de recherches, GLM rédige **avec sa réflexion**, et **garde le droit de
+  - Comme il doit toujours appeler un outil, il dit qu'il a fini par un outil de plus, `fini`, que le code
+    intercepte sans rien exécuter (remarque de Jarvis du 03/12). Le nom et la forme exacte se fixent dans la règle de la
+    sonde, avant de la jouer.
+  - Quand il appelle `fini`, ou au plafond de recherches, GLM rédige **avec sa réflexion**, et **garde le droit de
     chercher**. S'il lui manque quelque chose, il le cherche lui-même, comme aujourd'hui : le pire cas retombe sur la
     boucle d'aujourd'hui, plus quelques secondes.
   - Le texte du chercheur n'est jamais servi.
@@ -302,7 +305,7 @@ recherches, B parce que personne ne sait deviner les recherches sans modèle.
 
 | Étape | Ce qui se fait | Ce qui se vérifie | Coût |
 |---|---|---|---|
-| 1 | Sonde S1 + S2, script hors du moteur, sur les questions du 01/12 | Part des tours où le chercheur demande les mêmes outils que GLM (seuil à fixer avant : par exemple 80 % des recherches « nouvelles » retrouvées), réflexion nulle, durée par appel | au plus 0,15 USD, sur go |
+| 1 | Sonde S1 + S2, script hors du moteur, sur les questions du 01/12 | Part des tours où le chercheur demande les mêmes outils que GLM (seuil écrit dans la règle de la sonde AVANT de lire un seul résultat : par exemple 80 % des recherches « nouvelles » retrouvées), part des tours où le chercheur appelle `fini` trop tôt, réflexion nulle, durée par appel | au plus 0,15 USD, sur go |
 | 2 | Si l'étape 1 tient : code de D derrière `ORIENTIA_CHERCHEUR` (éteint), journal par rôle, règle de secours pour le chercheur | Tests hors ligne ; témoin de sabotage `chercheur_qui_redige` (le texte du chercheur ne doit jamais sortir) ; interrupteur éteint = `main` à l'identique | 0 |
 | 3 | Banc éclaireur, 12 à 15 questions du 01/12, interrupteur allumé, contre la prod | Temps médian et p90, appels par rôle, recherches relancées par GLM (S3), fiches citées (S4), lecture des réponses par Matteo | 1 à 2 USD, sur go |
 | 4 | Prod avec l'interrupteur, retour arrière sans code (variable éteinte) | Témoins de prod ; journal des tours réels sur une semaine | |
@@ -316,7 +319,7 @@ Dans les deux cas, le retour est sans dépense : C reste.
 
 ## 7. Backlog
 
-Ouverts dans `docs/couverture/BACKLOG.md`, numéros à confirmer par Jarvis :
+Ouverts dans `docs/couverture/BACKLOG.md`, numéros confirmés par Jarvis le 03/12 :
 - B827 : la réflexion des appels de recherche pèse 40 % du temps et n'est réductible par aucun réglage chez Mistral ;
 - B828 : la réponse part d'un bloc et le site ne l'affiche qu'à la fin ;
 - B829 : le chercheur (option D) n'aurait aucune règle de secours sur `main`.
