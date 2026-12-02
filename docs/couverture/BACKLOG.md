@@ -53,7 +53,7 @@ D'où viennent ces étiquettes :
 - 02/12 : B808 (F3) et B809 (F1), lot 1 « les écrans » du site (Claudette 2, ordre 2026-12-02-0910, PR site #199, non fusionnée) ; B811 (F3) et B812 (F4), lus par Claudette 1 (ordre 2026-12-02-1030) ; B813 et B814 (F4), relevés pendant le lot 1 ; tous numérotés par Jarvis.
 - 02/12 soir, fin du lot 1 du site (Claudette 2, ordre 2026-12-02-0910) : fermés B810 (#378 ac6e1b7c en prod), B814 (#200 f782bb31) et B816 (#201 69214c0f) ; ouverts B817 (F4) et B818 (F3) ; B809 en ligne depuis 4b46fcff ; B815 déjà au dépôt avec #378 ; numéros de Jarvis.
 - 02/12 nuit, lot 2 étape 1, lecture gratuite du journal du 01/12 (Claudette 1, ordre 2026-12-02-2013, `results/capacite/2026-12-02-lecture-journal-01-12/RAPPORT.md`) : ouverts B819, B822, B823 (F3) et B820, B824 (F4), B821 (F3) fermé par la lecture de la console Mistral (Jarvis, 02/12) ; numéros confirmés par Jarvis.
-- 02/12 nuit, lot 2, conception du secours et des questions larges (Claudette 1, ordre 2026-12-02-2103, `docs/fiabilite/lot2-secours/CONCEPTION.md`) : ouverts B825 et B826 (F3), B819, B822 et B823 renvoient à la conception ; numéros provisoires, à confirmer par Jarvis.
+- 02/12 nuit, lot 2, conception du secours et des questions larges (Claudette 1, ordre 2026-12-02-2103, `docs/fiabilite/lot2-secours/CONCEPTION.md`) : ouverts B825 et B826 (F3), B819, B822 et B823 renvoient à la conception ; numéros confirmés par Jarvis.
 
 ### Comptes
 

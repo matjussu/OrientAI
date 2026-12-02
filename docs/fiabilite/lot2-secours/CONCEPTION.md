@@ -456,4 +456,4 @@ Mis à jour dans `docs/couverture/BACKLOG.md` dans le même lot :
 - **B826** ouvert : 10 tours sur 83 finissent sans réponse écrite, dont 7 avaient de quoi rédiger à 143 s.
 - B819, B822 et B823 renvoient à cette conception.
 
-Numéros provisoires, à confirmer par Jarvis.
+Numéros confirmés par Jarvis le 02/12.
