@@ -819,7 +819,7 @@ def apres_outil(o, nom: str, params, r, etat=None):
                     f"- [{i}] {o.concours[i]['nom']} : concours commun à plusieurs écoles" for i in ids) + "\n" + r.texte)
             else:
                 # B654 : les nombres de la fiche jointe rejoignent les valeurs de l'outil (vérificateur), et le pipeline
-                # compte la fiche dans son étape (`pipeline.phrase_resultat`, meta `concours_joints`).
+                # compte la fiche dans son étape (`phrases._fin`, meta `concours_joints`).
                 fiches = [lire_concours(o, i) for i in ids]
                 r.texte += "\n\n" + "\n\n".join(f.texte for f in fiches)
                 r.valeurs = list(r.valeurs) + [v for f in fiches for v in f.valeurs]
