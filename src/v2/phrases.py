@@ -24,71 +24,79 @@ from src.v2.outils import Resultat, sabotage
 
 # ── Textes ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 # Une entrée par phrase. Une paire (singulier, pluriel) quand la phrase compte : l'accord se choisit sur `n` (`_dire`).
-# Validées par Matteo, mot pour mot (Telegram 16278, « Pour les phrases c'est parfait » 16290).
+# Trois groupes, pour que chaque texte dise d'où vient son accord. Changer un texte, c'est changer une ligne ici.
+#
+# VALIDEES : validées par Matteo mot pour mot. Telegram 16278 (« Pour les phrases c'est parfait », 16290), puis 16294
+# sur la page de Jarvis 16292 (« Tout me va ») : les propositions de la conception de Claudette du 02/12, `ma_liste`
+# compris, et la recherche vide « Rien de ce côté-là, je regarde autrement », choisie à la place de « J'élargis un peu
+# ma recherche » (une promesse que la dernière recherche d'un tour ne tient pas).
 VALIDEES: dict[str, str | tuple[str, str]] = {
     "redaction": "Je mets tout ça au clair pour toi",
     "formations": "Je cherche les formations qui peuvent te correspondre",
     "formations.type_lieu": "Je cherche des {type} près de {commune}",
+    "formations.type": "Je cherche des {type} qui peuvent te correspondre",
+    "formations.lieu": "Je cherche des formations près de {commune}",
     "masters": "Je cherche les masters qui peuvent t'aller",
+    "masters.lieu": "Je cherche des masters près de {commune}",
     "suites.licence": "Je regarde ce que tu peux faire après cette licence",
     "suites.prepa": "Je regarde les écoles ouvertes après ta prépa",
     "suites.sante": "Je regarde les voies possibles après cette année de santé",
+    "suites.diplome": "Je regarde ce que tu peux faire après ce diplôme",
     "metiers.formation": "Je regarde vers quels métiers ça mène",
     "metiers.metier": "Je regarde comment on arrive à ce métier",
     "trouver": "Je retrouve la formation dont tu parles",
     "lire": ("Je regarde cette formation de près", "Je regarde {n} formations de près"),
     "lire.autres": ("J'en regarde une autre", "J'en regarde {n} autres"),
     "comparer": "Je les compare point par point",
+    "commune": "Je situe le lieu dont tu parles",
+    "valeurs": "Je fais le tour des possibilités",
     "profil": "Je retiens ce que tu m'as dit",
     "regles": "Je vérifie dans les règles officielles",
     "regles.sujet": "Je vérifie dans les règles officielles {sujet}",
+    "regles.claire": "Je vérifie comment je fonctionne",
+    "R.possibilites": "Je regarde d'autres possibilités",
+    "R.regles": "Je vérifie un autre point des règles",
+    "R.piste": "Je regarde une autre piste",
     "fin.formations": ("{n} formation trouvée", "{n} formations trouvées"),
-    "fin.vide": "J'élargis un peu ma recherche",
+    "fin.masters": ("{n} master trouvé", "{n} masters trouvés"),
+    "fin.vide": "Rien de ce côté-là, je regarde autrement",
+    "fin.trouver": ("Je l'ai retrouvée", "{n} formations possibles, je prends la bonne"),
     "fin.trouver.rien": "Je cherche sous un autre nom",
     "fin.lu": "C'est lu, je continue",
     "fin.regles": "J'ai trouvé la règle officielle",
     "fin.regles.rien": "Rien d'officiel là-dessus, je te le dirai",
+    "fin.regles.concours": "J'ai trouvé les règles du concours",
     "fin.suites.masters": ("{n} master possible", "{n} masters possibles"),
     "fin.suites.prepa": ("{n} voie possible en deuxième année", "{n} voies possibles en deuxième année"),
-    "fin.metiers": ("{n} métier trouvé", "{n} métiers trouvés"),
-    "fin.metiers.candidats": "Plusieurs métiers proches, je choisis le bon",
-}
-# PROVISOIRES : proposées par Claudette (conception du 02/12), soumises à Matteo par Jarvis. Changer un texte, c'est
-# changer une ligne ici ; les garder groupées permet de les relire d'un coup.
-PROVISOIRES: dict[str, str | tuple[str, str]] = {
-    "formations.type": "Je cherche des {type} qui peuvent te correspondre",
-    "formations.lieu": "Je cherche des formations près de {commune}",
-    "masters.lieu": "Je cherche des masters près de {commune}",
-    "suites.diplome": "Je regarde ce que tu peux faire après ce diplôme",
-    "suites.formation": "Je regarde ce que tu peux faire après cette formation",
-    "commune": "Je situe le lieu dont tu parles",
-    "valeurs": "Je fais le tour des possibilités",
-    "liste.ajouter": ("Je la garde dans ta liste", "Je les garde dans ta liste"),
-    "liste.retirer": ("Je la retire de ta liste", "Je les retire de ta liste"),
-    "regles.claire": "Je vérifie comment je fonctionne",
-    "repli": "Je vérifie un point",
-    "R.possibilites": "Je regarde d'autres possibilités",
-    "R.regles": "Je vérifie un autre point des règles",
-    "R.piste": "Je regarde une autre piste",
-    "fin.masters": ("{n} master trouvé", "{n} masters trouvés"),
-    "fin.trouver": ("Je l'ai retrouvée", "{n} formations possibles, je prends la bonne"),
-    "fin.regles.concours": "J'ai trouvé les règles du concours",
     "fin.suites.concours": "J'ai trouvé les concours ouverts après ta prépa",
-    "fin.suites.etablissement": "J'ai trouvé la suite prévue par l'établissement",
     "fin.suites.sante": "J'ai trouvé les voies vers les études de santé",
     "fin.suites.poursuites": ("{n} poursuite d'études possible", "{n} poursuites d'études possibles"),
-    "fin.suites.parcours": "J'ai trouvé la suite de ce parcours",
     "fin.suites.rien": "Rien d'officiel sur la suite, je te le dirai",
+    "fin.metiers": ("{n} métier trouvé", "{n} métiers trouvés"),
     "fin.metiers.chemin": "J'ai trouvé le chemin vers ce métier",
-    "fin.metiers.sante": "J'ai trouvé la voie d'accès à ce métier",
+    "fin.metiers.candidats": "Plusieurs métiers proches, je choisis le bon",
     "fin.metiers.rien": "Rien de sûr sur ce métier dans mes sources, je te le dirai",
+    "liste.ajouter": ("Je la garde dans ta liste", "Je les garde dans ta liste"),
+    "liste.retirer": ("Je la retire de ta liste", "Je les retire de ta liste"),
+}
+# PAR_ANALOGIE : écrites dans la conception, absentes de la page montrée à Matteo (16292) ; validées par analogie par
+# Jarvis (02/12), à lui montrer sur le rendu.
+PAR_ANALOGIE: dict[str, str | tuple[str, str]] = {
+    "repli": "Je vérifie un point",
+    "fin.suites.etablissement": "J'ai trouvé la suite prévue par l'établissement",
+    "fin.metiers.sante": "J'ai trouvé la voie d'accès à ce métier",
+}
+# A_VALIDER : ajoutées en codant, pour des cas que la conception n'avait pas nommés ; Matteo ne les a pas vues.
+A_VALIDER: dict[str, str | tuple[str, str]] = {
+    "suites.formation": "Je regarde ce que tu peux faire après cette formation",      # suites sans suite connue
+    "fin.suites.parcours": "J'ai trouvé la suite de ce parcours",                    # chaîne de procédure du lot L4
     "fin.metiers.formation.rien": "Rien de sûr sur les métiers après cette formation, je te le dirai",
 }
-TEXTES: dict[str, str | tuple[str, str]] = {**VALIDEES, **PROVISOIRES}
+TEXTES: dict[str, str | tuple[str, str]] = {**VALIDEES, **PAR_ANALOGIE, **A_VALIDER}
 
-# Libellé d'un type de formation après « des » (une seule valeur de `types` dans la recherche). « BUT » est validé
-# (exemple de Matteo, 16278) ; le reste est PROVISOIRE. Table à part de `outils.TYPES_PHRASE`, que lit aussi
-# `perimetre.py:125` pour un autre usage.
+# Libellé d'un type de formation après « des » (une seule valeur de `types` dans la recherche). « BUT » est l'exemple
+# de Matteo (16278) ; les autres, validés par analogie (Jarvis, 02/12). Table à part de `outils.TYPES_PHRASE`, que lit
+# aussi `perimetre.py:125` pour un autre usage.
 TYPES_DES = {"pass": "PASS", "las": "LAS", "licence": "licences", "but": "BUT", "bts": "BTS", "cpge": "prépas",
              "cupge": "prépas universitaires", "ifsi": "formations en soins infirmiers",
              "diplome_sante": "formations paramédicales", "ecole_ingenieur": "écoles d'ingénieurs",
@@ -96,8 +104,9 @@ TYPES_DES = {"pass": "PASS", "las": "LAS", "licence": "licences", "but": "BUT", 
              "efts": "formations du travail social", "deust": "DEUST", "dn_made": "DN MADE",
              "dna": "écoles d'art", "ecole_art": "écoles d'art", "bpjeps": "BPJEPS", "dejeps": "DEJEPS",
              "iep": "Sciences Po", "fcil": "FCIL", "dsp": "DSP", "licence_pro": "licences professionnelles"}
-# Complément du thème de `chercher_connaissance`. T1 « de Parcoursup » est l'exemple validé (16278) ; le reste est
-# PROVISOIRE. T9 (handicap, apprentissage, mobilité) et l'absence de thème : aucun complément, jamais trois sujets.
+# Complément du thème de `chercher_connaissance`. T1, T2, T6 et T7 montrés à Matteo (16292, validés 16294) ; T3, T4,
+# T5 et T8 de même forme, validés par analogie (Jarvis, 02/12). T9 (handicap, apprentissage, mobilité) et l'absence
+# de thème : aucun complément, jamais trois sujets.
 SUJETS = {"T1": "de Parcoursup", "T2": "de Mon Master", "T3": "sur l'admission", "T4": "des études de santé",
           "T5": "sur les diplômes et les concours", "T6": "sur la réorientation", "T7": "sur les bourses et les aides",
           "T8": "sur la césure"}

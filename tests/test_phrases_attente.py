@@ -67,9 +67,9 @@ def test_chaque_cas_de_suites_a_debut_et_fin(monkeypatch, meta, debut, fin):
 def test_les_validees_restent_mot_pour_mot():
     """Les phrases de Matteo (16278) : un test qui rougit si l'une d'elles est retouchée par erreur."""
     assert ph.VALIDEES["redaction"] == "Je mets tout ça au clair pour toi"
-    assert ph.VALIDEES["fin.vide"] == "J'élargis un peu ma recherche"
+    assert ph.VALIDEES["fin.vide"] == "Rien de ce côté-là, je regarde autrement"
     assert ph.VALIDEES["lire.autres"][1] == "J'en regarde {n} autres"
-    assert set(ph.VALIDEES).isdisjoint(ph.PROVISOIRES)
+    assert len({*ph.VALIDEES, *ph.PAR_ANALOGIE, *ph.A_VALIDER}) == len(ph.TEXTES)
 
 
 # ── 2. Rejeu des appels réels ──────────────────────────────────────────────────────────────────────────────────────
