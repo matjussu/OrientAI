@@ -1,0 +1,2785 @@
+{
+ "source": "ref/seance-simulee-2026-12-01/sortie/*/journal.jsonl",
+ "relies": 64,
+ "orphelins": [
+  {
+   "dossier": "manon",
+   "persona": "manon",
+   "question": "Le master MIAGE de Nantes Université en apprentissage, comment ça se passe concr"
+  },
+  {
+   "dossier": "yanis",
+   "persona": "yanis",
+   "question": "Quelles sont les dates importantes de Parcoursup pour faire mes vœux en BTS appr"
+  }
+ ],
+ "tours": [
+  {
+   "n": 4,
+   "persona": "theo",
+   "dossier": "theo",
+   "duree_pont_s": 72.2,
+   "fin_flux_s": 69.4,
+   "attente": [
+    {
+     "s": 1.2,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 11.5,
+     "texte": "Je note ce que tu m'as dit"
+    },
+    {
+     "s": 13.1,
+     "texte": "Je cherche les formations licences, BUT Informatique à Lyon"
+    },
+    {
+     "s": 18.3,
+     "texte": "aucune formation ne passe ces filtres"
+    },
+    {
+     "s": 18.4,
+     "texte": "Je cherche les formations BUT, licences en informatique"
+    },
+    {
+     "s": 22.5,
+     "texte": "4 formations trouvées"
+    },
+    {
+     "s": 22.7,
+     "texte": "Je lis 4 fiches"
+    },
+    {
+     "s": 24.3,
+     "texte": "4 fiches lues"
+    },
+    {
+     "s": 24.4,
+     "texte": "Je cherche les formations licences informatique"
+    },
+    {
+     "s": 30.5,
+     "texte": "10 formations trouvées"
+    },
+    {
+     "s": 30.7,
+     "texte": "Je lis la fiche Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1"
+    },
+    {
+     "s": 32.3,
+     "texte": "1 fiche lue"
+    },
+    {
+     "s": 32.4,
+     "texte": "Je cherche les métiers de cette formation"
+    },
+    {
+     "s": 53.1,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "persona": "theo",
+   "dossier": "theo",
+   "duree_pont_s": 38.3,
+   "fin_flux_s": 35.8,
+   "attente": [
+    {
+     "s": 9.3,
+     "texte": "Je cherche les formations BUT Informatique"
+    },
+    {
+     "s": 15.5,
+     "texte": "7 formations trouvées"
+    },
+    {
+     "s": 15.7,
+     "texte": "Je lis 5 fiches"
+    },
+    {
+     "s": 17.3,
+     "texte": "5 fiches lues"
+    },
+    {
+     "s": 17.4,
+     "texte": "Je lis la fiche BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "persona": "theo",
+   "dossier": "theo",
+   "duree_pont_s": 23.7,
+   "fin_flux_s": 21.3,
+   "attente": [
+    {
+     "s": 11.8,
+     "texte": "Je retrouve « BUT Informatique »"
+    },
+    {
+     "s": 13.5,
+     "texte": "5 formations proches"
+    },
+    {
+     "s": 13.6,
+     "texte": "Je retrouve encore « BUT Informatique »"
+    },
+    {
+     "s": 14.7,
+     "texte": "4 formations proches"
+    },
+    {
+     "s": 14.9,
+     "texte": "J'utilise ma_liste"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "persona": "theo",
+   "dossier": "theo",
+   "duree_pont_s": 153.4,
+   "fin_flux_s": 150.4,
+   "attente": [
+    {
+     "s": 19.9,
+     "texte": "Je cherche dans les procédures officielles : Parcoursup"
+    },
+    {
+     "s": 21.6,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 21.7,
+     "texte": "Je cherche encore dans les procédures officielles : Parcoursup"
+    },
+    {
+     "s": 22.8,
+     "texte": "Je lis 5 fiches"
+    },
+    {
+     "s": 24.4,
+     "texte": "5 fiches lues"
+    },
+    {
+     "s": 24.5,
+     "texte": "Je lis encore 5 fiches"
+    },
+    {
+     "s": 25.7,
+     "texte": "Je lis 1 fiches"
+    },
+    {
+     "s": 47,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 87.9,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    },
+    {
+     "s": 100.3,
+     "texte": "1 fiche lue"
+    },
+    {
+     "s": 100.4,
+     "texte": "Je lis 2 fiches"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "persona": "theo",
+   "dossier": "theo",
+   "duree_pont_s": 44.8,
+   "fin_flux_s": 40.1,
+   "attente": [
+    {
+     "s": 10.8,
+     "texte": "Je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité"
+    },
+    {
+     "s": 12.1,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 12.5,
+     "texte": "Je cherche le chemin vers le métier développeur informatique"
+    },
+    {
+     "s": 32.4,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "persona": "theo",
+   "dossier": "theo",
+   "duree_pont_s": 45.2,
+   "fin_flux_s": 41,
+   "attente": [
+    {
+     "s": 6.9,
+     "texte": "Je cherche dans les procédures officielles : l'admission"
+    },
+    {
+     "s": 8.1,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 8.4,
+     "texte": "Je cherche dans les procédures officielles : Parcoursup"
+    },
+    {
+     "s": 28.5,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "persona": "theo",
+   "dossier": "theo",
+   "duree_pont_s": 133.6,
+   "fin_flux_s": 130.3,
+   "attente": [
+    {
+     "s": 22.1,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 23.9,
+     "texte": "Je lis 2 fiches"
+    },
+    {
+     "s": 75,
+     "texte": "2 fiches lues"
+    },
+    {
+     "s": 76.4,
+     "texte": "Je cherche dans les procédures officielles : Parcoursup"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "persona": "sarah",
+   "dossier": "sarah",
+   "duree_pont_s": 217.3,
+   "fin_flux_s": 214.2,
+   "attente": [
+    {
+     "s": 3.5,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 23.4,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 33.2,
+     "texte": "Je note ce que tu m'as dit"
+    },
+    {
+     "s": 34.5,
+     "texte": "Je cherche dans les procédures officielles : Parcoursup"
+    },
+    {
+     "s": 35.8,
+     "texte": "aucune page officielle ne couvre la question"
+    },
+    {
+     "s": 36.1,
+     "texte": "Je cherche le chemin vers le métier responsable marketing digital"
+    },
+    {
+     "s": 37.8,
+     "texte": "nom de métier à préciser"
+    },
+    {
+     "s": 38.1,
+     "texte": "Je cherche les formations BUT Techniques de Commercialisation"
+    },
+    {
+     "s": 46.1,
+     "texte": "recherche refusée, je la reformule"
+    },
+    {
+     "s": 46.7,
+     "texte": "Je cherche les formations BUT Techniques de commercialisation"
+    },
+    {
+     "s": 47.8,
+     "texte": "115 formations trouvées"
+    },
+    {
+     "s": 48.5,
+     "texte": "Je cherche les formations business school"
+    },
+    {
+     "s": 51.9,
+     "texte": "113 formations trouvées"
+    },
+    {
+     "s": 51.9,
+     "texte": "Je cherche le chemin vers le métier responsable marketing"
+    },
+    {
+     "s": 53,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "s": 53,
+     "texte": "Je cherche dans les procédures officielles : l'admission"
+    },
+    {
+     "s": 115.5,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "persona": "theo",
+   "dossier": "theo",
+   "duree_pont_s": 48,
+   "fin_flux_s": 43.7,
+   "attente": [
+    {
+     "s": 3.1,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 11.3,
+     "texte": "Je cherche dans les procédures officielles : Parcoursup"
+    },
+    {
+     "s": 12.7,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 12.9,
+     "texte": "Je cherche encore dans les procédures officielles : Parcoursup"
+    },
+    {
+     "s": 25.7,
+     "texte": "Je cherche les formations BUT Informatique"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "persona": "sarah",
+   "dossier": "sarah",
+   "duree_pont_s": 40.2,
+   "fin_flux_s": 36,
+   "attente": [
+    {
+     "s": 5.6,
+     "texte": "Je retrouve « BUT Techniques de Commercialisation »"
+    },
+    {
+     "s": 10.6,
+     "texte": "9 formations proches"
+    },
+    {
+     "s": 11.2,
+     "texte": "Je lis la fiche BUT - Techniques de commercialisation, I.U.T de Tours"
+    },
+    {
+     "s": 12,
+     "texte": "1 fiche lue"
+    },
+    {
+     "s": 13,
+     "texte": "Je cherche les suites officielles de cette licence"
+    },
+    {
+     "s": 14.3,
+     "texte": "aucune suite connue dans mes sources"
+    },
+    {
+     "s": 14.8,
+     "texte": "Je cherche les métiers de cette formation"
+    },
+    {
+     "s": 34.2,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "persona": "sarah",
+   "dossier": "sarah",
+   "duree_pont_s": 18.8,
+   "fin_flux_s": 13.1,
+   "attente": [
+    {
+     "s": 6.1,
+     "texte": "Je retrouve « Techniques de commercialisation »"
+    },
+    {
+     "s": 9.3,
+     "texte": "1 formation proche"
+    },
+    {
+     "s": 10.5,
+     "texte": "Je cherche les formations BUT marketing digital à Tours"
+    },
+    {
+     "s": 11.3,
+     "texte": "aucune formation ne passe ces filtres"
+    },
+    {
+     "s": 12.1,
+     "texte": "Je lis la fiche BUT - Techniques de commercialisation, I.U.T de Tours"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "persona": "sarah",
+   "dossier": "sarah",
+   "duree_pont_s": 217.6,
+   "fin_flux_s": 212.1,
+   "attente": [
+    {
+     "s": 20.9,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 56.6,
+     "texte": "Je retrouve « licence Économie-Gestion »"
+    },
+    {
+     "s": 58,
+     "texte": "10 formations proches"
+    },
+    {
+     "s": 58.5,
+     "texte": "Je retrouve « BUT Techniques de commercialisation »"
+    },
+    {
+     "s": 64.1,
+     "texte": "9 formations proches"
+    },
+    {
+     "s": 64.5,
+     "texte": "Je lis 3 fiches"
+    },
+    {
+     "s": 125.6,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    },
+    {
+     "s": 155.4,
+     "texte": "3 fiches lues"
+    },
+    {
+     "s": 158.5,
+     "texte": "Je cherche les suites officielles de la licence Économie"
+    },
+    {
+     "s": 160,
+     "texte": "69 mentions de master"
+    },
+    {
+     "s": 160.8,
+     "texte": "Je cherche les suites officielles de la licence Gestion"
+    },
+    {
+     "s": 161.1,
+     "texte": "50 mentions de master"
+    },
+    {
+     "s": 161.6,
+     "texte": "Je cherche les métiers du licence Économie"
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "persona": "sarah",
+   "dossier": "sarah",
+   "duree_pont_s": 104.6,
+   "fin_flux_s": 100.8,
+   "attente": [
+    {
+     "s": 21.7,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 44.1,
+     "texte": "Je retrouve « licence Gestion Sciences de Gestion »"
+    },
+    {
+     "s": 46.6,
+     "texte": "10 formations proches"
+    },
+    {
+     "s": 47.2,
+     "texte": "Je cherche les suites officielles de la licence Gestion"
+    },
+    {
+     "s": 48.2,
+     "texte": "50 mentions de master"
+    },
+    {
+     "s": 49.1,
+     "texte": "Je cherche les métiers du licence Gestion"
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "persona": "sarah",
+   "dossier": "sarah",
+   "duree_pont_s": 22.9,
+   "fin_flux_s": 19.2,
+   "attente": [
+    {
+     "s": 7.9,
+     "texte": "Je cherche les masters marketing dans le département 37"
+    },
+    {
+     "s": 9.8,
+     "texte": "1 formation trouvée"
+    },
+    {
+     "s": 10.2,
+     "texte": "Je cherche les masters digital dans le département 37"
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "persona": "karim",
+   "dossier": "karim",
+   "duree_pont_s": 202.4,
+   "fin_flux_s": 199.3,
+   "attente": [
+    {
+     "s": 1.7,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 21.6,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 62.1,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    },
+    {
+     "s": 78.6,
+     "texte": "Je note ce que tu m'as dit"
+    },
+    {
+     "s": 80.4,
+     "texte": "Je cherche les formations licences, BUT Informatique Services informatiques aux organisations"
+    },
+    {
+     "s": 81.6,
+     "texte": "4 formations trouvées"
+    },
+    {
+     "s": 81.8,
+     "texte": "Je cherche dans les procédures officielles : la réorientation"
+    },
+    {
+     "s": 83.5,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 83.6,
+     "texte": "Je cherche dans les procédures officielles : les bourses et aides"
+    },
+    {
+     "s": 84.8,
+     "texte": "Je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité"
+    },
+    {
+     "s": 116.1,
+     "texte": "Je cherche les formations licences, BUT informatique"
+    },
+    {
+     "s": 117.9,
+     "texte": "14 formations trouvées"
+    },
+    {
+     "s": 118.1,
+     "texte": "Je lis 4 fiches"
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "persona": "ines",
+   "dossier": "ines",
+   "duree_pont_s": 35.9,
+   "fin_flux_s": 33.2,
+   "attente": [
+    {
+     "s": 4.9,
+     "texte": "Je cherche les formations BUT Informatique à Bordeaux"
+    },
+    {
+     "s": 6.7,
+     "texte": "aucune formation ne passe ces filtres"
+    },
+    {
+     "s": 6.9,
+     "texte": "Je cherche les formations licences Informatique à Bordeaux"
+    },
+    {
+     "s": 8,
+     "texte": "Je cherche les formations BUT en informatique à Bordeaux"
+    },
+    {
+     "s": 9.7,
+     "texte": "Je cherche les formations licences en informatique à Bordeaux"
+    },
+    {
+     "s": 10.9,
+     "texte": "Je cherche les formations BUT Informatique dans le département 33"
+    },
+    {
+     "s": 12.7,
+     "texte": "1 formation trouvée"
+    },
+    {
+     "s": 12.9,
+     "texte": "Je cherche les formations licences Informatique dans le département 33"
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "persona": "sarah",
+   "dossier": "sarah",
+   "duree_pont_s": 42,
+   "fin_flux_s": 39.2,
+   "attente": [
+    {
+     "s": 1.3,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 11.8,
+     "texte": "Je lis 2 fiches"
+    },
+    {
+     "s": 13.6,
+     "texte": "2 fiches lues"
+    },
+    {
+     "s": 13.8,
+     "texte": "Je cherche les formations licences Gestion à Tours"
+    },
+    {
+     "s": 16.5,
+     "texte": "2 formations trouvées"
+    },
+    {
+     "s": 37.4,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "persona": "ines",
+   "dossier": "ines",
+   "duree_pont_s": 44.1,
+   "fin_flux_s": 41,
+   "attente": [
+    {
+     "s": 6.5,
+     "texte": "Je retrouve « BUT informatique »"
+    },
+    {
+     "s": 8.3,
+     "texte": "10 formations proches"
+    },
+    {
+     "s": 8.5,
+     "texte": "Je retrouve « licence informatique »"
+    },
+    {
+     "s": 23.2,
+     "texte": "Je compare 2 formations"
+    },
+    {
+     "s": 25.1,
+     "texte": "2 fiches lues"
+    },
+    {
+     "s": 25.3,
+     "texte": "Je lis 2 fiches"
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "persona": "karim",
+   "dossier": "karim",
+   "duree_pont_s": 157,
+   "fin_flux_s": 154.6,
+   "attente": [
+    {
+     "s": 10,
+     "texte": "Je cherche dans les procédures officielles : la réorientation"
+    },
+    {
+     "s": 11.2,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 11.4,
+     "texte": "Je cherche dans les procédures officielles : l'admission"
+    },
+    {
+     "s": 13.1,
+     "texte": "aucune page officielle ne couvre la question"
+    },
+    {
+     "s": 13.3,
+     "texte": "Je cherche encore dans les procédures officielles : l'admission"
+    },
+    {
+     "s": 19.4,
+     "texte": "1 extrait trouvé dans les pages officielles"
+    },
+    {
+     "s": 21.2,
+     "texte": "Je lis 4 fiches"
+    },
+    {
+     "s": 41,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 60,
+     "texte": "4 fiches lues"
+    },
+    {
+     "s": 60.2,
+     "texte": "Je cherche dans les procédures officielles : Parcoursup"
+    },
+    {
+     "s": 121.4,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "persona": "karim",
+   "dossier": "karim",
+   "duree_pont_s": 39.7,
+   "fin_flux_s": 37,
+   "attente": [
+    {
+     "s": 7.5,
+     "texte": "Je retrouve « BUT informatique IUT Lyon 1 »"
+    },
+    {
+     "s": 9.1,
+     "texte": "10 formations proches"
+    },
+    {
+     "s": 9.3,
+     "texte": "Je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité"
+    },
+    {
+     "s": 11.1,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 11.4,
+     "texte": "Je lis la fiche BUT - Informatique, IUT Lyon1 Site de Villeurbanne Doua"
+    },
+    {
+     "s": 25.9,
+     "texte": "1 fiche lue"
+    },
+    {
+     "s": 27.2,
+     "texte": "Je cherche encore dans les procédures officielles : le handicap, l'apprentissage et la mobilité"
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "persona": "ines",
+   "dossier": "ines",
+   "duree_pont_s": 95.9,
+   "fin_flux_s": 93.3,
+   "attente": [
+    {
+     "s": 21.2,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 25,
+     "texte": "Je cherche les suites officielles de la licence Informatique"
+    },
+    {
+     "s": 26.4,
+     "texte": "41 mentions de master"
+    },
+    {
+     "s": 26.7,
+     "texte": "Je cherche les formations BUT Informatique"
+    },
+    {
+     "s": 28,
+     "texte": "aucune formation ne passe ces filtres"
+    },
+    {
+     "s": 28.3,
+     "texte": "Je cherche les masters en informatique"
+    },
+    {
+     "s": 64.2,
+     "texte": "3 formations trouvées"
+    },
+    {
+     "s": 64.6,
+     "texte": "Je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité"
+    },
+    {
+     "s": 65.8,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "persona": "ines",
+   "dossier": "ines",
+   "duree_pont_s": 43.2,
+   "fin_flux_s": 40.6,
+   "attente": [
+    {
+     "s": 5.2,
+     "texte": "Je cherche dans les procédures officielles : les bourses et aides"
+    },
+    {
+     "s": 6.5,
+     "texte": "aucune page officielle ne couvre la question"
+    },
+    {
+     "s": 6.9,
+     "texte": "Je cherche encore dans les procédures officielles : les bourses et aides"
+    },
+    {
+     "s": 8.3,
+     "texte": "3 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 12.1,
+     "texte": "2 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 34.5,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "persona": "karim",
+   "dossier": "karim",
+   "duree_pont_s": 110,
+   "fin_flux_s": 107.5,
+   "attente": [
+    {
+     "s": 1.2,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 6,
+     "texte": "Je retrouve « BUT informatique IUT Lyon 1 »"
+    },
+    {
+     "s": 7.6,
+     "texte": "10 formations proches"
+    },
+    {
+     "s": 7.8,
+     "texte": "Je retrouve « licence informatique éco-gestion Lyon 2 »"
+    },
+    {
+     "s": 15.7,
+     "texte": "Je compare 2 formations"
+    },
+    {
+     "s": 16.9,
+     "texte": "2 fiches lues"
+    },
+    {
+     "s": 17.1,
+     "texte": "Je lis 2 fiches"
+    },
+    {
+     "s": 38.3,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 47.9,
+     "texte": "Je cherche dans les procédures officielles : la réorientation"
+    },
+    {
+     "s": 86.9,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 87.2,
+     "texte": "Je note ce que tu m'as dit"
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "persona": "ines",
+   "dossier": "ines",
+   "duree_pont_s": 59.1,
+   "fin_flux_s": 55.7,
+   "attente": [
+    {
+     "s": 4.5,
+     "texte": "Je cherche dans les procédures officielles : la réorientation"
+    },
+    {
+     "s": 5.7,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 5.9,
+     "texte": "Je cherche encore dans les procédures officielles : la réorientation"
+    },
+    {
+     "s": 17.4,
+     "texte": "Je cherche dans les procédures officielles : Parcoursup"
+    },
+    {
+     "s": 19.1,
+     "texte": "Je cherche dans les procédures officielles : l'admission"
+    },
+    {
+     "s": 20.8,
+     "texte": "Je note ce que tu m'as dit"
+    },
+    {
+     "s": 41.4,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "persona": "ines",
+   "dossier": "ines",
+   "duree_pont_s": 34.1,
+   "fin_flux_s": 31.8,
+   "attente": [
+    {
+     "s": 13.4,
+     "texte": "Je cherche dans les procédures officielles : les bourses et aides"
+    },
+    {
+     "s": 14.8,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 14.9,
+     "texte": "Je cherche encore dans les procédures officielles : les bourses et aides"
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "persona": "lea2",
+   "dossier": "lea",
+   "duree_pont_s": 69.2,
+   "fin_flux_s": 66.5,
+   "attente": [
+    {
+     "s": 1.1,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 7.3,
+     "texte": "Je note ce que tu m'as dit"
+    },
+    {
+     "s": 9,
+     "texte": "Je retrouve « MPSI Louis-le-Grand »"
+    },
+    {
+     "s": 10.7,
+     "texte": "10 formations proches"
+    },
+    {
+     "s": 10.9,
+     "texte": "Je retrouve « MPSI Henri-IV »"
+    },
+    {
+     "s": 12,
+     "texte": "Je lis 2 fiches"
+    },
+    {
+     "s": 32.8,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 53.8,
+     "texte": "2 fiches lues"
+    },
+    {
+     "s": 54,
+     "texte": "Je cherche dans les procédures officielles : l'admission"
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "persona": "karim",
+   "dossier": "karim",
+   "duree_pont_s": 171.5,
+   "fin_flux_s": 169.3,
+   "attente": [
+    {
+     "s": 10.1,
+     "texte": "Je cherche les suites officielles de cette licence"
+    },
+    {
+     "s": 15.7,
+     "texte": "21 mentions de master"
+    },
+    {
+     "s": 16,
+     "texte": "Je cherche les masters en informatique"
+    },
+    {
+     "s": 35.7,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 44.7,
+     "texte": "10 formations trouvées"
+    },
+    {
+     "s": 44.8,
+     "texte": "Je cherche les masters données"
+    },
+    {
+     "s": 50.8,
+     "texte": "1 formation trouvée"
+    },
+    {
+     "s": 51.1,
+     "texte": "Je cherche les masters science des données"
+    },
+    {
+     "s": 81.7,
+     "texte": "22 formations trouvées"
+    },
+    {
+     "s": 82.1,
+     "texte": "Je cherche dans les procédures officielles : MonMaster"
+    },
+    {
+     "s": 95.5,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 95.7,
+     "texte": "Je cherche les masters en maths"
+    },
+    {
+     "s": 157.4,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "persona": "karim",
+   "dossier": "karim",
+   "duree_pont_s": 31.7,
+   "fin_flux_s": 29.3,
+   "attente": [
+    {
+     "s": 5.3,
+     "texte": "Je cherche dans les procédures officielles : les bourses et aides"
+    },
+    {
+     "s": 6.6,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 6.7,
+     "texte": "Je cherche encore dans les procédures officielles : les bourses et aides"
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "persona": "lea2",
+   "dossier": "lea",
+   "duree_pont_s": 77.5,
+   "fin_flux_s": 75.4,
+   "attente": [
+    {
+     "s": 12.1,
+     "texte": "Je note ce que tu m'as dit"
+    },
+    {
+     "s": 13.4,
+     "texte": "Je retrouve « MPSI Louis-le-Grand »"
+    },
+    {
+     "s": 23.2,
+     "texte": "10 formations proches"
+    },
+    {
+     "s": 23.4,
+     "texte": "Je lis la fiche CPGE - MPSI, Lycée Louis Le Grand"
+    },
+    {
+     "s": 24.5,
+     "texte": "1 fiche lue"
+    },
+    {
+     "s": 24.6,
+     "texte": "Je cherche dans les procédures officielles : les diplômes et concours"
+    },
+    {
+     "s": 40.4,
+     "texte": "3 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 40.5,
+     "texte": "Je cherche encore dans les procédures officielles : les diplômes et concours"
+    },
+    {
+     "s": 61.8,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "persona": "ines",
+   "dossier": "ines",
+   "duree_pont_s": 19.5,
+   "fin_flux_s": 16.6,
+   "attente": [
+    {
+     "s": 1.9,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 7.2,
+     "texte": "Je cherche les formations licences, BUT Informatique"
+    },
+    {
+     "s": 9.5,
+     "texte": "3 formations trouvées"
+    },
+    {
+     "s": 9.6,
+     "texte": "Je lis 3 fiches"
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "persona": "karim",
+   "dossier": "karim",
+   "duree_pont_s": 113.2,
+   "fin_flux_s": 110.8,
+   "attente": [
+    {
+     "s": 15,
+     "texte": "Je cherche dans les procédures officielles : la réorientation"
+    },
+    {
+     "s": 16.6,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 16.8,
+     "texte": "Je lis la fiche BUT - Génie chimique génie des procédés, IUT Lyon1 Site de Villeurbanne Doua"
+    },
+    {
+     "s": 34.7,
+     "texte": "1 fiche lue"
+    },
+    {
+     "s": 35,
+     "texte": "Je retrouve « licence informatique parcours éco-gestion »"
+    },
+    {
+     "s": 36.1,
+     "texte": "10 formations proches"
+    },
+    {
+     "s": 55,
+     "texte": "Je lis la fiche Licence - Informatique, Université Lyon 2 - Campus Porte des Alpes"
+    },
+    {
+     "s": 56.7,
+     "texte": "Je cherche dans les procédures officielles : l'admission"
+    },
+    {
+     "s": 77.5,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "persona": "lea2",
+   "dossier": "lea",
+   "duree_pont_s": 184.2,
+   "fin_flux_s": 181.6,
+   "attente": [
+    {
+     "s": 20.7,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 25.9,
+     "texte": "Je cherche les formations prépas (CPGE) MPSI"
+    },
+    {
+     "s": 27.5,
+     "texte": "33 formations trouvées"
+    },
+    {
+     "s": 27.7,
+     "texte": "Je note ce que tu m'as dit"
+    },
+    {
+     "s": 56.7,
+     "texte": "Je lis 5 fiches"
+    },
+    {
+     "s": 58,
+     "texte": "5 fiches lues"
+    },
+    {
+     "s": 58.4,
+     "texte": "Je lis encore 5 fiches"
+    },
+    {
+     "s": 120.3,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "persona": "karim",
+   "dossier": "karim",
+   "duree_pont_s": 68.9,
+   "fin_flux_s": 65.6,
+   "attente": [
+    {
+     "s": 1.9,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 21.6,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 25.4,
+     "texte": "Je lis la fiche INFORMATIQUE - Informatique (alternance), Université Lumière - Lyon 2"
+    },
+    {
+     "s": 27,
+     "texte": "1 fiche lue"
+    },
+    {
+     "s": 27.2,
+     "texte": "Je cherche dans les procédures officielles : Parcoursup"
+    },
+    {
+     "s": 28.3,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 28.5,
+     "texte": "Je cherche dans les procédures officielles : la réorientation"
+    },
+    {
+     "s": 30.2,
+     "texte": "1 extrait trouvé dans les pages officielles"
+    },
+    {
+     "s": 30.4,
+     "texte": "Je cherche dans les procédures officielles : les bourses et aides"
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "persona": "lea2",
+   "dossier": "lea",
+   "duree_pont_s": 198.1,
+   "fin_flux_s": 194.3,
+   "attente": [
+    {
+     "s": 21.4,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 52.4,
+     "texte": "Je lis 5 fiches"
+    },
+    {
+     "s": 55,
+     "texte": "5 fiches lues"
+    },
+    {
+     "s": 55.5,
+     "texte": "Je lis encore 5 fiches"
+    },
+    {
+     "s": 121.8,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "persona": "lea2",
+   "dossier": "lea",
+   "duree_pont_s": 91.3,
+   "fin_flux_s": 83.3,
+   "attente": [
+    {
+     "s": 21.7,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 23.4,
+     "texte": "Je cherche les formations prépas (CPGE) MPSI"
+    },
+    {
+     "s": 26.3,
+     "texte": "33 formations trouvées"
+    },
+    {
+     "s": 26.5,
+     "texte": "Je lis 5 fiches"
+    },
+    {
+     "s": 27.9,
+     "texte": "5 fiches lues"
+    },
+    {
+     "s": 28.2,
+     "texte": "Je lis la fiche CPGE - MPSI, Lycée Paul Eluard"
+    },
+    {
+     "s": 48.3,
+     "texte": "1 fiche lue"
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "persona": "lea2",
+   "dossier": "lea",
+   "duree_pont_s": 195.4,
+   "fin_flux_s": 190.3,
+   "attente": [
+    {
+     "s": 21.7,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 62.5,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    },
+    {
+     "s": 63.4,
+     "texte": "Je cherche les suites officielles de la licence MPSI"
+    },
+    {
+     "s": 65.1,
+     "texte": "3 mentions de master"
+    },
+    {
+     "s": 65.4,
+     "texte": "Je cherche les formations écoles d'ingénieurs"
+    },
+    {
+     "s": 66.2,
+     "texte": "131 formations trouvées"
+    },
+    {
+     "s": 66.7,
+     "texte": "Je cherche les formations écoles d'ingénieurs INSA"
+    },
+    {
+     "s": 94.3,
+     "texte": "aucune formation ne passe ces filtres"
+    },
+    {
+     "s": 94.8,
+     "texte": "Je retrouve « INSA »"
+    },
+    {
+     "s": 96.4,
+     "texte": "25 formations proches"
+    },
+    {
+     "s": 97,
+     "texte": "Je lis 4 fiches"
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "persona": "yanis",
+   "dossier": "yanis",
+   "duree_pont_s": 218.1,
+   "fin_flux_s": 214,
+   "attente": [
+    {
+     "s": 3.4,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 18.1,
+     "texte": "Je cherche les formations BTS en économie et gestion"
+    },
+    {
+     "s": 19.3,
+     "texte": "110 formations trouvées"
+    },
+    {
+     "s": 19.5,
+     "texte": "Je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité"
+    },
+    {
+     "s": 35,
+     "texte": "aucune page officielle ne couvre la question"
+    },
+    {
+     "s": 35.6,
+     "texte": "Je lis 5 fiches"
+    },
+    {
+     "s": 36.9,
+     "texte": "5 fiches lues"
+    },
+    {
+     "s": 37.5,
+     "texte": "Je lis encore 5 fiches"
+    },
+    {
+     "s": 56.5,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 97.8,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    },
+    {
+     "s": 146.6,
+     "texte": "Je note ce que tu m'as dit"
+    },
+    {
+     "s": 199,
+     "texte": "Je note encore ce que tu m'as dit"
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "persona": "lea2",
+   "dossier": "lea",
+   "duree_pont_s": 169.2,
+   "fin_flux_s": 164,
+   "attente": [
+    {
+     "s": 22.4,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 23.6,
+     "texte": "Je cherche les suites officielles de la licence MPSI"
+    },
+    {
+     "s": 61.5,
+     "texte": "3 mentions de master"
+    },
+    {
+     "s": 62.1,
+     "texte": "Je cherche les suites officielles de la licence MP"
+    },
+    {
+     "s": 62.8,
+     "texte": "1 mention de master"
+    },
+    {
+     "s": 63,
+     "texte": "Je cherche encore les suites officielles de la licence MP"
+    },
+    {
+     "s": 147.2,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "persona": "yanis",
+   "dossier": "yanis",
+   "duree_pont_s": 34.4,
+   "fin_flux_s": 31,
+   "attente": [
+    {
+     "s": 8.4,
+     "texte": "Je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité"
+    },
+    {
+     "s": 10.1,
+     "texte": "aucune page officielle ne couvre la question"
+    },
+    {
+     "s": 10.5,
+     "texte": "Je cherche encore dans les procédures officielles : le handicap, l'apprentissage et la mobilité"
+    },
+    {
+     "s": 24.2,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 24.7,
+     "texte": "Je cherche dans les procédures officielles : les bourses et aides"
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "persona": "manon",
+   "dossier": "manon",
+   "duree_pont_s": 170.3,
+   "fin_flux_s": 166.3,
+   "attente": [
+    {
+     "s": 1.8,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 22.7,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 24.1,
+     "texte": "Je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité"
+    },
+    {
+     "s": 24.9,
+     "texte": "2 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 25.3,
+     "texte": "Je cherche encore dans les procédures officielles : le handicap, l'apprentissage et la mobilité"
+    },
+    {
+     "s": 26.1,
+     "texte": "aucune page officielle ne couvre la question"
+    },
+    {
+     "s": 26.3,
+     "texte": "Je note ce que tu m'as dit"
+    },
+    {
+     "s": 42.4,
+     "texte": "1 extrait trouvé dans les pages officielles"
+    },
+    {
+     "s": 57.7,
+     "texte": "Je retrouve « BUT informatique »"
+    },
+    {
+     "s": 59.3,
+     "texte": "8 formations proches"
+    },
+    {
+     "s": 59.6,
+     "texte": "Je lis la fiche BUT - Informatique, I.U.T. Nantes"
+    },
+    {
+     "s": 121.5,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "persona": "yanis",
+   "dossier": "yanis",
+   "duree_pont_s": 48,
+   "fin_flux_s": 43.6,
+   "attente": [
+    {
+     "s": 11.5,
+     "texte": "Je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité"
+    },
+    {
+     "s": 14,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 14.2,
+     "texte": "Je cherche dans les procédures officielles : Parcoursup"
+    },
+    {
+     "s": 34.1,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "persona": "manon",
+   "dossier": "manon",
+   "duree_pont_s": 77.7,
+   "fin_flux_s": 71.8,
+   "attente": [
+    {
+     "s": 6.6,
+     "texte": "Je cherche les métiers de cette formation"
+    },
+    {
+     "s": 9.1,
+     "texte": "7 métiers trouvés"
+    },
+    {
+     "s": 10.4,
+     "texte": "Je cherche le chemin vers le métier administrateur/trice de base de données"
+    },
+    {
+     "s": 11.8,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "s": 12.1,
+     "texte": "Je cherche le chemin vers le métier développeur/euse informatique"
+    },
+    {
+     "s": 12.3,
+     "texte": "Je cherche le chemin vers le métier administrateur/trice de réseaux"
+    },
+    {
+     "s": 13,
+     "texte": "Je cherche le chemin vers le métier analyste SOC"
+    },
+    {
+     "s": 14.9,
+     "texte": "Je cherche le chemin vers le métier hacker/euse (pirate informatique) éthique"
+    },
+    {
+     "s": 35.7,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "persona": "manon",
+   "dossier": "manon",
+   "duree_pont_s": 65.9,
+   "fin_flux_s": 63.1,
+   "attente": [
+    {
+     "s": 20.9,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 32.2,
+     "texte": "Je retrouve « BUT informatique »"
+    },
+    {
+     "s": 42.2,
+     "texte": "10 formations proches"
+    },
+    {
+     "s": 44,
+     "texte": "Je lis la fiche BUT - Informatique, I.U.T. Nantes"
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "persona": "manon",
+   "dossier": "manon",
+   "duree_pont_s": 214.8,
+   "fin_flux_s": 212.3,
+   "attente": [
+    {
+     "s": 21.4,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 62.4,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "persona": "yanis",
+   "dossier": "yanis",
+   "duree_pont_s": 278.2,
+   "fin_flux_s": null,
+   "attente": [
+    {
+     "s": 11.8,
+     "texte": "Je cherche dans les procédures officielles : Parcoursup"
+    },
+    {
+     "s": 36,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 47.3,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 48.1,
+     "texte": "Claire est une intelligence artificielle. Elle peut se tromper : vérifiez les sources, ou demandez à un conseiller."
+    },
+    {
+     "s": 48.4,
+     "texte": "Des BTS en alternance près de Villepinte (93), en gestion-administration ou compta, avec un salaire pendant la formation ?"
+    },
+    {
+     "s": 48.5,
+     "texte": "D'après 27 fiches officielles"
+    },
+    {
+     "s": 48.7,
+     "texte": "Je n'ai pas pu terminer ma réponse à temps."
+    },
+    {
+     "s": 48.9,
+     "texte": "Voici ce que j'ai déjà vérifié dans les données officielles :"
+    },
+    {
+     "s": 49,
+     "texte": "8 formations"
+    },
+    {
+     "s": 49.2,
+     "texte": "BTS Comptabilité et gestion, en apprentissage"
+    },
+    {
+     "s": 49.3,
+     "texte": "Lycée Eugène Delacroix, Drancy"
+    },
+    {
+     "s": 49.5,
+     "texte": "BTS"
+    },
+    {
+     "s": 49.7,
+     "texte": "2 ans"
+    },
+    {
+     "s": 49.7,
+     "texte": "15"
+    },
+    {
+     "s": 49.7,
+     "texte": "places"
+    },
+    {
+     "s": 49.7,
+     "texte": "BTS Support à l'action managériale, en apprentissage"
+    },
+    {
+     "s": 49.7,
+     "texte": "BTS Gestion de la PME, en apprentissage"
+    },
+    {
+     "s": 49.7,
+     "texte": "Campus Formations et Métiers, Bobigny"
+    },
+    {
+     "s": 49.7,
+     "texte": "20"
+    },
+    {
+     "s": 49.7,
+     "texte": "WEC Formations, Chelles"
+    },
+    {
+     "s": 49.7,
+     "texte": "80"
+    },
+    {
+     "s": 49.7,
+     "texte": "CFA INSTITUT DE MANAGEMENT D'AUBERVILLIERS, Saint-Denis"
+    },
+    {
+     "s": 49.7,
+     "texte": "50"
+    },
+    {
+     "s": 49.7,
+     "texte": "CFA LGC Recherche et Développement, Montreuil"
+    },
+    {
+     "s": 49.7,
+     "texte": "24"
+    },
+    {
+     "s": 49.7,
+     "texte": "Places : Parcoursup 2025."
+    },
+    {
+     "s": 49.7,
+     "texte": "Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+    },
+    {
+     "s": 49.7,
+     "texte": "Reprendre la question"
+    },
+    {
+     "s": 49.7,
+     "texte": "Sources"
+    },
+    {
+     "s": 49.7,
+     "texte": "1"
+    },
+    {
+     "s": 49.7,
+     "texte": "Parcoursup apprentissage 2025"
+    },
+    {
+     "s": 49.7,
+     "texte": "En apprentissage pour un BTS, on touche combien par mois à 17 ans ? Et est-ce que l'employeur paye le permis ?"
+    },
+    {
+     "s": 49.7,
+     "texte": "D'après 1 source officielle"
+    },
+    {
+     "s": 49.7,
+     "texte": "Je n'ai pas dans mes sources le montant exact du salaire d'un apprenti à 17 ans, ni la règle sur le financement du permis : voici où trouver l'info fiable."
+    },
+    {
+     "s": 49.7,
+     "texte": "LE SALIRE D'UN APPRENTI"
+    },
+    {
+     "s": 49.7,
+     "texte": "Il est fixé par un barème légal, en pourcentage du Smic, qui augmente avec l'âge et l'année du contrat. Les montants à jour sont sur service-public.fr (page « Contrat d'apprentissage ») et sur le site de l'Urssaf."
+    },
+    {
+     "s": 49.7,
+     "texte": "Ce que je peux te confirmer : la formation en apprentissage est gratuite pour l'apprenti, et les établissements sur Parcoursup s'engagent à ne demander aucun frais, même de dossier (Parcoursup)."
+    },
+    {
+     "s": 49.7,
+     "texte": "LE PERMIS"
+    },
+    {
+     "s": 49.7,
+     "texte": "Je n'ai pas de règle vérifiée sur une prise en charge par l'employeur. C'est une négociation possible dans le contrat, pas une obligation : demande directement au CFA ou à l'employeur au moment de signer. Le CFA peut aussi te dire si des aides locales (Région Île-de-France, opérateurs de compétences) financent le permis des apprentis."
+    },
+    {
+     "s": 49.7,
+     "texte": "Tu veux que je relise une des formations de la liste de tout à l'heure pour voir ce que son CFA dit de l'alternance ?"
+    },
+    {
+     "s": 49.7,
+     "texte": "Parcoursup"
+    },
+    {
+     "s": 49.7,
+     "texte": "Comment je trouve une entreprise pour signer mon contrat d'apprentissage ? C'est à moi de démarcher, ou le CFA m'aide ?"
+    },
+    {
+     "s": 49.7,
+     "texte": "D'après 1 fiche officielle"
+    },
+    {
+     "s": 49.7,
+     "texte": "C'est à toi de démarcher : pour intégrer une formation en apprentissage et être rémunéré, c'est toi qui dois trouver un contrat avec une entreprise (Parcoursup). Le CFA peut t'aider dans cette recherche, mais je n'ai pas de règle générale dans mes sources : ça dépend de chaque établissement, et c'est une question à lui poser directement avant de candidater (réseau d'entreprises partenaires, mise en relation, forums)."
+    },
+    {
+     "s": 49.7,
+     "texte": "LE CALENDRIER CÔTÉ PARCOURSUP"
+    },
+    {
+     "s": 49.7,
+     "texte": "Tu peux candidater sans avoir déjà un contrat. Une formation en apprentissage peut te répondre « candidature retenue sous réserve de contrat » : ta candidature est sélectionnée, et tu es admis une fois le contrat signé avec un employeur (Parcoursup)."
+    },
+    {
+     "s": 49.7,
+     "texte": "Chaque fiche compte ses « candidats en recherche de contrat », c'est-à-dire des candidats pris qui cherchaient encore leur employeur : par exemple 94 en 2025 sur le BTS Gestion de la PME de Bobigny."
+    },
+    {
+     "s": 49.7,
+     "texte": "Une fois le contrat commencé, tu dois entrer en formation dans les 3 mois qui suivent son début (Service-public.fr) : d'où l'intérêt de chercher tôt, dès que tu as une réponse positive."
+    },
+    {
+     "s": 49.7,
+     "texte": "Tu veux que je compare les BTS compta-gestion en apprentissage autour de Villepinte pour voir lesquels prennent le plus de candidats en recherche de contrat ?"
+    },
+    {
+     "s": 49.7,
+     "texte": "2"
+    },
+    {
+     "s": 49.7,
+     "texte": "3"
+    },
+    {
+     "s": 49.7,
+     "texte": "Service-public.fr"
+    },
+    {
+     "s": 49.7,
+     "texte": "Quelles sont les dates importantes de Parcoursup pour faire mes vœux en BTS apprentissage ? C'est jusqu'au 11 mars ?"
+    },
+    {
+     "s": 49.7,
+     "texte": "D'après 2 sources officielles"
+    },
+    {
+     "s": 49.7,
+     "texte": "Oui, tu as raison : le dernier jour pour formuler tes vœux est le jeudi 11 mars 2027. Mais pour l'apprentissage, la clôture est plus souple : tu peux formuler des vœux en apprentissage même après le 1er avril (Parcoursup)."
+    },
+    {
+     "s": 49.7,
+     "texte": "LES DATES À RETENIR POUR PARCOURSUP 2027"
+    },
+    {
+     "s": 49.7,
+     "texte": "17 décembre 2026 : ouverture de la carte des formations sur parcoursup.gouv.fr (Parcoursup)"
+    },
+    {
+     "s": 49.7,
+     "texte": "18 janvier au 11 mars 2027 : inscription et formulation des vœux (Parcoursup)"
+    },
+    {
+     "s": 49.7,
+     "texte": "1er avril 2027 : dernier jour pour compléter ton dossier et confirmer tes vœux (Parcoursup)"
+    },
+    {
+     "s": 49.7,
+     "texte": "1er juin 2027 : début de la phase d'admission, tu reçois les réponses des formations (Parcoursup)"
+    },
+    {
+     "s": 49.7,
+     "texte": "10 juin 2027 : début de la phase complémentaire (jusqu'à 10 nouveaux vœux dans les formations qui ont encore des places) (Parcoursup)"
+    },
+    {
+     "s": 49.7,
+     "texte": "10 juillet 2027 : fin de la phase principale (Parcoursup)"
+    },
+    {
+     "s": 49.7,
+     "texte": "9 septembre 2027 : fin de la phase complémentaire (Parcoursup)"
+    },
+    {
+     "s": 49.7,
+     "texte": "SPÉCIFIQUE APPRENTISSAGE"
+    },
+    {
+     "s": 49.7,
+     "texte": "Tu as 10 vœux, plus 10 vœux supplémentaires réservés aux formations en apprentissage (Parcoursup)"
+    },
+    {
+     "s": 49.7,
+     "texte": "Tu peux formuler des vœux en apprentissage après le 1er avril : la recherche de contrat prend du temps, donc les formations restent ouvertes plus longtemps (Parcoursup)"
+    },
+    {
+     "s": 49.7,
+     "texte": "PENDANT L'ADMISSION"
+    },
+    {
+     "s": 49.7,
+     "texte": "Tu dois répondre à chaque proposition dans les délais indiqués dans ton dossier, et tu ne peux en accepter qu'une seule à la fois (Parcoursup)"
+    },
+    {
+     "s": 49.7,
+     "texte": "Tu veux que je relise les BTS compta-gestion et gestion autour de Villepinte pour préparer tes vœux dès l'ouverture de la carte ?"
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "persona": "manon",
+   "dossier": "manon",
+   "duree_pont_s": 108.5,
+   "fin_flux_s": 104.1,
+   "attente": [
+    {
+     "s": 11.6,
+     "texte": "Je cherche les masters en informatique dans le département 44"
+    },
+    {
+     "s": 12.8,
+     "texte": "8 formations trouvées"
+    },
+    {
+     "s": 13.3,
+     "texte": "Je cherche les masters informatique dans le département 44"
+    },
+    {
+     "s": 29.9,
+     "texte": "10 formations trouvées"
+    },
+    {
+     "s": 30.3,
+     "texte": "Je lis 5 fiches"
+    },
+    {
+     "s": 33.5,
+     "texte": "5 fiches lues"
+    },
+    {
+     "s": 33.9,
+     "texte": "Je lis 3 fiches"
+    },
+    {
+     "s": 46,
+     "texte": "3 fiches lues"
+    },
+    {
+     "s": 46.4,
+     "texte": "Je lis 2 fiches"
+    },
+    {
+     "s": 66.1,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "persona": "yanis",
+   "dossier": "yanis",
+   "duree_pont_s": 100.4,
+   "fin_flux_s": 97.3,
+   "attente": [
+    {
+     "s": 19.9,
+     "texte": "Je cherche les formations BTS Comptabilité et gestion"
+    },
+    {
+     "s": 21.3,
+     "texte": "recherche refusée, je la reformule"
+    },
+    {
+     "s": 21.6,
+     "texte": "Je cherche les formations BTS Gestion de la PME"
+    },
+    {
+     "s": 26,
+     "texte": "14 formations trouvées"
+    },
+    {
+     "s": 45.9,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 47.6,
+     "texte": "15 formations trouvées"
+    },
+    {
+     "s": 47.9,
+     "texte": "Je lis 5 fiches"
+    },
+    {
+     "s": 49.2,
+     "texte": "5 fiches lues"
+    },
+    {
+     "s": 49.6,
+     "texte": "Je lis encore 5 fiches"
+    }
+   ]
+  },
+  {
+   "n": 55,
+   "persona": "yanis",
+   "dossier": "yanis",
+   "duree_pont_s": 58.7,
+   "fin_flux_s": 56.4,
+   "attente": [
+    {
+     "s": 1.2,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 13.7,
+     "texte": "Je lis la fiche BTS - Services - Gestion de la PME - en apprentissage, Campus Formations et Métiers"
+    },
+    {
+     "s": 34.8,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 56,
+   "persona": "manon",
+   "dossier": "manon",
+   "duree_pont_s": 20.5,
+   "fin_flux_s": null,
+   "attente": []
+  },
+  {
+   "n": 57,
+   "persona": "yanis",
+   "dossier": "yanis",
+   "duree_pont_s": 53.4,
+   "fin_flux_s": 50.7,
+   "attente": [
+    {
+     "s": 11.6,
+     "texte": "Je cherche les formations BTS Gestion de la PME Comptabilité et gestion Support à l'action managériale"
+    },
+    {
+     "s": 12.9,
+     "texte": "recherche refusée, je la reformule"
+    },
+    {
+     "s": 14.1,
+     "texte": "Je cherche encore les formations BTS Gestion de la PME Comptabilité et gestion Support à l'action managériale"
+    },
+    {
+     "s": 18.5,
+     "texte": "41 formations trouvées"
+    },
+    {
+     "s": 18.7,
+     "texte": "Je lis 5 fiches"
+    },
+    {
+     "s": 19.9,
+     "texte": "5 fiches lues"
+    },
+    {
+     "s": 20.1,
+     "texte": "Je lis encore 5 fiches"
+    },
+    {
+     "s": 40.3,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 45.7,
+     "texte": "Je note ce que tu m'as dit"
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "persona": "manon",
+   "dossier": "manon",
+   "duree_pont_s": 104.1,
+   "fin_flux_s": 95.4,
+   "attente": [
+    {
+     "s": 21.7,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 27.2,
+     "texte": "Je note ce que tu m'as dit"
+    },
+    {
+     "s": 28.5,
+     "texte": "Je cherche dans les procédures officielles : les bourses et aides"
+    },
+    {
+     "s": 29.8,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 30.1,
+     "texte": "Je cherche encore dans les procédures officielles : les bourses et aides"
+    },
+    {
+     "s": 95.2,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "persona": "emma",
+   "dossier": "emma",
+   "duree_pont_s": 200.4,
+   "fin_flux_s": 194.2,
+   "attente": [
+    {
+     "s": 1.7,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 15.5,
+     "texte": "Je note ce que tu m'as dit"
+    },
+    {
+     "s": 16.9,
+     "texte": "Je cherche dans les procédures officielles : les études de santé"
+    },
+    {
+     "s": 18.1,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 18.3,
+     "texte": "Je cherche dans les procédures officielles : Parcoursup"
+    },
+    {
+     "s": 40.8,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 69.2,
+     "texte": "aucune page officielle ne couvre la question"
+    },
+    {
+     "s": 69.7,
+     "texte": "Je cherche les suites officielles de la licence PASS"
+    },
+    {
+     "s": 71.1,
+     "texte": "1 mention de master"
+    },
+    {
+     "s": 72.2,
+     "texte": "1 extrait trouvé dans les pages officielles"
+    },
+    {
+     "s": 72.5,
+     "texte": "Je cherche le chemin vers le métier kinésithérapeute"
+    },
+    {
+     "s": 133.9,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "persona": "lea2",
+   "dossier": "lea",
+   "duree_pont_s": 39.4,
+   "fin_flux_s": 34.2,
+   "attente": [
+    {
+     "s": 21.6,
+     "texte": "Je cherche dans les procédures officielles : Parcoursup"
+    },
+    {
+     "s": 23.6,
+     "texte": "3 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 23.8,
+     "texte": "Je cherche les formations prépas (CPGE) MPSI"
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "persona": "lea2",
+   "dossier": "lea",
+   "duree_pont_s": 126.3,
+   "fin_flux_s": 122,
+   "attente": [
+    {
+     "s": 9.9,
+     "texte": "Je cherche les formations écoles d'ingénieurs"
+    },
+    {
+     "s": 19.5,
+     "texte": "131 formations trouvées"
+    },
+    {
+     "s": 20.1,
+     "texte": "Je cherche encore les formations écoles d'ingénieurs"
+    },
+    {
+     "s": 38.7,
+     "texte": "Je lis 5 fiches"
+    },
+    {
+     "s": 56.4,
+     "texte": "5 fiches lues"
+    },
+    {
+     "s": 56.7,
+     "texte": "Je lis 1 fiches"
+    },
+    {
+     "s": 77.8,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 119.2,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 62,
+   "persona": "emma",
+   "dossier": "emma",
+   "duree_pont_s": 215.2,
+   "fin_flux_s": 211.3,
+   "attente": [
+    {
+     "s": 20.5,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 62.1,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 64,
+   "persona": "emma",
+   "dossier": "emma",
+   "duree_pont_s": 219.2,
+   "fin_flux_s": 213.3,
+   "attente": [
+    {
+     "s": 22.9,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 62.5,
+     "texte": "Je note ce que tu m'as dit"
+    },
+    {
+     "s": 63.9,
+     "texte": "Je cherche dans les procédures officielles : les études de santé"
+    },
+    {
+     "s": 65.3,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 65.7,
+     "texte": "Je cherche les formations PASS, LAS"
+    },
+    {
+     "s": 66.9,
+     "texte": "111 formations trouvées"
+    },
+    {
+     "s": 67.2,
+     "texte": "Je cherche les formations IFSI"
+    },
+    {
+     "s": 68.7,
+     "texte": "44 formations trouvées"
+    },
+    {
+     "s": 69.2,
+     "texte": "Je cherche les formations licences anglais"
+    },
+    {
+     "s": 70,
+     "texte": "102 formations trouvées"
+    },
+    {
+     "s": 70.4,
+     "texte": "Je cherche les formations licences Langues étrangères appliquées"
+    },
+    {
+     "s": 123.5,
+     "texte": "49 formations trouvées"
+    },
+    {
+     "s": 123.8,
+     "texte": "Je cherche les suites officielles de la licence PASS"
+    },
+    {
+     "s": 185.1,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 65,
+   "persona": "emma",
+   "dossier": "emma",
+   "duree_pont_s": 66.2,
+   "fin_flux_s": 63,
+   "attente": [
+    {
+     "s": 20.4,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 33.1,
+     "texte": "Je cherche dans les procédures officielles : les études de santé"
+    },
+    {
+     "s": 34.3,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 34.5,
+     "texte": "Je cherche encore dans les procédures officielles : les études de santé"
+    }
+   ]
+  },
+  {
+   "n": 66,
+   "persona": "hugo",
+   "dossier": "hugo",
+   "duree_pont_s": 73.2,
+   "fin_flux_s": 70.1,
+   "attente": [
+    {
+     "s": 20.6,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 25.5,
+     "texte": "Je cherche les suites officielles de la licence MPSI"
+    },
+    {
+     "s": 26.7,
+     "texte": "3 mentions de master"
+    },
+    {
+     "s": 26.9,
+     "texte": "Je cherche dans les procédures officielles : les diplômes et concours"
+    },
+    {
+     "s": 28,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 28.2,
+     "texte": "Je cherche encore dans les procédures officielles : les diplômes et concours"
+    },
+    {
+     "s": 29.9,
+     "texte": "Je note ce que tu m'as dit"
+    }
+   ]
+  },
+  {
+   "n": 67,
+   "persona": "hugo",
+   "dossier": "hugo",
+   "duree_pont_s": 78.5,
+   "fin_flux_s": 76.4,
+   "attente": [
+    {
+     "s": 4.7,
+     "texte": "Je cherche les suites officielles de la licence MP"
+    },
+    {
+     "s": 6.4,
+     "texte": "1 mention de master"
+    },
+    {
+     "s": 6.6,
+     "texte": "Je cherche les suites officielles de la licence PSI"
+    },
+    {
+     "s": 8.2,
+     "texte": "Je cherche dans les procédures officielles : les diplômes et concours"
+    },
+    {
+     "s": 28.9,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 69.6,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 68,
+   "persona": "emma",
+   "dossier": "emma",
+   "duree_pont_s": 213.6,
+   "fin_flux_s": 211.5,
+   "attente": [
+    {
+     "s": 1,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 20.5,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 37.2,
+     "texte": "Je cherche dans les procédures officielles : les études de santé"
+    },
+    {
+     "s": 38.3,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 38.4,
+     "texte": "Je cherche les formations PASS"
+    },
+    {
+     "s": 40,
+     "texte": "29 formations trouvées"
+    },
+    {
+     "s": 40.1,
+     "texte": "Je cherche les formations LAS"
+    },
+    {
+     "s": 41.2,
+     "texte": "82 formations trouvées"
+    },
+    {
+     "s": 41.3,
+     "texte": "Je cherche les formations STAPS"
+    },
+    {
+     "s": 52.1,
+     "texte": "15 formations trouvées"
+    },
+    {
+     "s": 52.2,
+     "texte": "Je lis 5 fiches"
+    },
+    {
+     "s": 53.4,
+     "texte": "5 fiches lues"
+    },
+    {
+     "s": 53.5,
+     "texte": "Je cherche les suites officielles de la licence PASS"
+    },
+    {
+     "s": 114.9,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 69,
+   "persona": "hugo",
+   "dossier": "hugo",
+   "duree_pont_s": 145.2,
+   "fin_flux_s": 143.1,
+   "attente": [
+    {
+     "s": 13.8,
+     "texte": "Je cherche dans les procédures officielles : la réorientation"
+    },
+    {
+     "s": 15.4,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 15.6,
+     "texte": "Je cherche dans les procédures officielles : les diplômes et concours"
+    },
+    {
+     "s": 37.1,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 77.6,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    },
+    {
+     "s": 118.1,
+     "texte": "Je cherche dans les procédures officielles : MonMaster"
+    }
+   ]
+  },
+  {
+   "n": 70,
+   "persona": "emma",
+   "dossier": "emma",
+   "duree_pont_s": 119.8,
+   "fin_flux_s": 117.5,
+   "attente": [
+    {
+     "s": 0.9,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 12.4,
+     "texte": "Je cherche dans les procédures officielles : les études de santé"
+    },
+    {
+     "s": 14.1,
+     "texte": "2 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 14.2,
+     "texte": "Je cherche les formations kinésithérapie"
+    },
+    {
+     "s": 20.5,
+     "texte": "3 formations trouvées"
+    },
+    {
+     "s": 20.6,
+     "texte": "Je cherche les formations PASS, LAS"
+    },
+    {
+     "s": 32.4,
+     "texte": "116 formations trouvées"
+    },
+    {
+     "s": 32.7,
+     "texte": "Je lis 3 fiches"
+    },
+    {
+     "s": 33.9,
+     "texte": "3 fiches lues"
+    },
+    {
+     "s": 34,
+     "texte": "Je cherche les formations LAS STAPS"
+    },
+    {
+     "s": 35.7,
+     "texte": "Je cherche les formations LAS sciences"
+    },
+    {
+     "s": 56.2,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 97.6,
+     "texte": "Cette question lui demande plus de temps, parfois jusqu'à 4 minutes. Gardez cette page ouverte."
+    }
+   ]
+  },
+  {
+   "n": 71,
+   "persona": "hugo",
+   "dossier": "hugo",
+   "duree_pont_s": 45.5,
+   "fin_flux_s": 43,
+   "attente": [
+    {
+     "s": 1.5,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 5.2,
+     "texte": "Je retrouve « Mines Paris »"
+    },
+    {
+     "s": 6.3,
+     "texte": "10 formations proches"
+    },
+    {
+     "s": 6.5,
+     "texte": "Je retrouve « Ponts ParisTech »"
+    },
+    {
+     "s": 8.1,
+     "texte": "aucune formation ne correspond"
+    },
+    {
+     "s": 8.2,
+     "texte": "Je retrouve « Centrale Supélec »"
+    },
+    {
+     "s": 9.4,
+     "texte": "6 formations proches"
+    },
+    {
+     "s": 9.5,
+     "texte": "Je cherche dans les procédures officielles : les bourses et aides"
+    },
+    {
+     "s": 11.1,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 11.2,
+     "texte": "Je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité"
+    },
+    {
+     "s": 12.3,
+     "texte": "aucune page officielle ne couvre la question"
+    },
+    {
+     "s": 12.5,
+     "texte": "Je cherche les formations écoles d'ingénieurs Mines Paris"
+    },
+    {
+     "s": 33.2,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    }
+   ]
+  },
+  {
+   "n": 74,
+   "persona": "hugo",
+   "dossier": "hugo",
+   "duree_pont_s": 89.5,
+   "fin_flux_s": 87.2,
+   "attente": [
+    {
+     "s": 1,
+     "texte": "Claire lit votre question"
+    },
+    {
+     "s": 19.4,
+     "texte": "Je cherche les suites officielles de la licence MPSI"
+    },
+    {
+     "s": 21.2,
+     "texte": "3 mentions de master"
+    },
+    {
+     "s": 21.3,
+     "texte": "Je cherche dans les procédures officielles : la réorientation"
+    },
+    {
+     "s": 41.1,
+     "texte": "Claire travaille encore. Cela peut prendre une minute."
+    },
+    {
+     "s": 73.1,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "s": 74.2,
+     "texte": "Je cherche dans les procédures officielles : « Que retiens-tu des conversations précédentes avec un élève… »"
+    }
+   ]
+  }
+ ]
+}
