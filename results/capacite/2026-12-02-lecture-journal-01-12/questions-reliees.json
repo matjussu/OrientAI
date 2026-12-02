@@ -1,0 +1,749 @@
+[
+ {
+  "n": 0,
+  "request_id": "4qsXEbNQAV5F3WRNx9iFTcLniUIuIzbB",
+  "conversation": "825e323b",
+  "debut_utc": "17:34:20",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 1,
+  "request_id": "r7zNgjdenGskdXMo9tchAwxKdANVx1z8",
+  "conversation": "825e323b",
+  "debut_utc": "17:38:29",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 2,
+  "request_id": "DvLhvW49tk3vfiHQkTSvxSx3HHCo-mpv",
+  "conversation": "ece8f3d3",
+  "debut_utc": "17:39:29",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 3,
+  "request_id": "6dnpG21tqKCFZV6a0fdf61dpZ8aXFy1t",
+  "conversation": "5f3d73fd",
+  "debut_utc": "18:22:09",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 4,
+  "request_id": "iYUQjq0QZIf21c9udH24rUnA0nwqyVhP",
+  "conversation": "61daa146",
+  "debut_utc": "18:28:30",
+  "persona": "theo",
+  "ecart_s": 0.304,
+  "question": "Licence ou BUT d'informatique à Lyon : lequel choisir avec une moyenne de 11,5 pour trouver un boulot après ?"
+ },
+ {
+  "n": 5,
+  "request_id": "FmjiO4iDJU8LGgDNWenLCNSUPayiZ5Yr",
+  "conversation": "61daa146",
+  "debut_utc": "18:30:26",
+  "persona": "theo",
+  "ecart_s": 0.919,
+  "question": "Oui, cherche-moi d'autres BUT informatique autour de Lyon qui sont moins sélectifs que celui de Villeurbanne"
+ },
+ {
+  "n": 6,
+  "request_id": "IGtfOTSP94cCem1QD07Lwb2G4RXC93t4",
+  "conversation": "61daa146",
+  "debut_utc": "18:31:36",
+  "persona": "theo",
+  "ecart_s": 1.142,
+  "question": "Oui, ajoute le BUT de Bourg-en-Bresse et celui de Valence à ma liste de possibilités"
+ },
+ {
+  "n": 7,
+  "request_id": "rakkzhy5PqBiFK9bBKLzYxelobSoGWFc",
+  "conversation": "61daa146",
+  "debut_utc": "18:32:32",
+  "persona": "theo",
+  "ecart_s": 1.392,
+  "question": "Concrètement sur Parcoursup, avec ma moyenne de 11,5 et ma liste actuelle, quels vœux je mets et dans quel ordre pour maximiser mes chances d'avoir une formation en septembre ?"
+ },
+ {
+  "n": 8,
+  "request_id": "98YB8Is_Z7tw8G5opvucvsKH-kXC9ESm",
+  "conversation": "61daa146",
+  "debut_utc": "18:35:46",
+  "persona": "theo",
+  "ecart_s": 3.346,
+  "question": "Est-ce que le BUT informatique permet de faire de l'alternance pour être payé pendant les études, et quel salaire on peut espérer comme développeur débutant après ?"
+ },
+ {
+  "n": 9,
+  "request_id": "XAkH0fQgnKkbChTIw1a6uLMWRkkiVwyb",
+  "conversation": "7125d4ac",
+  "debut_utc": "18:36:16",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 10,
+  "request_id": "tfbHROvWRmjtxdJ_pxZ3XoOdRVdEl_Yi",
+  "conversation": "61daa146",
+  "debut_utc": "18:39:06",
+  "persona": "theo",
+  "ecart_s": 2.606,
+  "question": "Dans le dossier Parcoursup pour un BUT informatique sélectif, qu'est-ce qui compte vraiment avec une moyenne de 11,5 : la lettre de motivation, les spécialités, les appréciations des profs ? Qu'est-ce qu'il faut écrire dans la lettre pour sortir du lot ?"
+ },
+ {
+  "n": 11,
+  "request_id": "aufsc9qUdjWzng1_W9ZAkEEyPcQb4Ft2",
+  "conversation": "61daa146",
+  "debut_utc": "18:40:37",
+  "persona": "theo",
+  "ecart_s": 1.043,
+  "question": "Quels sont les critères d'admission publiés sur la fiche Parcoursup du BUT de Bourg-en-Bresse et de celui de Valence ? Est-ce qu'ils demandent une lettre de motivation, et sur quoi ils classent les dossiers ?"
+ },
+ {
+  "n": 12,
+  "request_id": "GXSLx6GfCW51XfDmlJnM8Cj5bfydopx7",
+  "conversation": "8b9a4ce2",
+  "debut_utc": "18:42:34",
+  "persona": "sarah",
+  "ecart_s": 2.038,
+  "question": "Après un bac STMG spé mercatique, c'est quoi le mieux pour faire du marketing digital : licence éco-gestion, BUT TC, ou école de commerce privée ? Et est-ce que je peux viser une école de commerce avec mon dossier ou c'est mort d'avance ?"
+ },
+ {
+  "n": 13,
+  "request_id": "RBTPtcY6jEgYGs0vAiImKzDebiH0efH3",
+  "conversation": "abae0f83",
+  "debut_utc": "18:46:57",
+  "persona": "theo",
+  "ecart_s": 1.826,
+  "question": "On reprend là où on s'était arrêté : si je n'ai aucune proposition d'admission Parcoursup en juin, comment fonctionne la phase complémentaire et est-ce qu'il reste des places en BUT informatique à ce moment-là ?"
+ },
+ {
+  "n": 14,
+  "request_id": "YEkeLmE3a3QzDi_90n3rc8yUSiS46m_R",
+  "conversation": "8b9a4ce2",
+  "debut_utc": "18:46:34",
+  "persona": "sarah",
+  "ecart_s": 0.513,
+  "question": "[toucher: Reprendre la question]"
+ },
+ {
+  "n": 15,
+  "request_id": "-Hnxrqqso1Ld5YZXZG_7mRg70BBZeFA2",
+  "conversation": "8b9a4ce2",
+  "debut_utc": "18:50:54",
+  "persona": "sarah",
+  "ecart_s": 1.036,
+  "question": "Le BUT Techniques de Commercialisation à Tours, c'est quoi comme programme et débouchés ?"
+ },
+ {
+  "n": 16,
+  "request_id": "EJYaJ6d9wc0aO2SMi956z0swP3Klo0Ef",
+  "conversation": "8b9a4ce2",
+  "debut_utc": "18:52:33",
+  "persona": "sarah",
+  "ecart_s": 4.417,
+  "question": "Est-ce que le parcours marketing digital e-business et entrepreneuriat est ouvert à l'IUT de Tours cette année ?"
+ },
+ {
+  "n": 17,
+  "request_id": "Yr0j4Q8PgiO2HSngqCk1ox8RewyJ8k4s",
+  "conversation": "8b9a4ce2",
+  "debut_utc": "18:53:36",
+  "persona": "sarah",
+  "ecart_s": 3.729,
+  "question": "La licence Économie-Gestion à Tours, c'est quoi comme programme et débouchés par rapport au BUT TC ?"
+ },
+ {
+  "n": 18,
+  "request_id": "FdMx-IWGVItucJ7A_o6JM5w-c7RGedZl",
+  "conversation": "8b9a4ce2",
+  "debut_utc": "18:57:48",
+  "persona": "sarah",
+  "ecart_s": 2.253,
+  "question": "Quels sont les débouchés après la licence Gestion parcours Sciences de Gestion à Tours ?"
+ },
+ {
+  "n": 19,
+  "request_id": "4QmLQvQVfp3ykCc-CgAaPs-PU9UX-sp0",
+  "conversation": "8b9a4ce2",
+  "debut_utc": "19:00:24",
+  "persona": "sarah",
+  "ecart_s": 1.36,
+  "question": "Quels masters en marketing ou marketing digital sont ouverts à l'université de Tours ?"
+ },
+ {
+  "n": 20,
+  "request_id": "UswuzhFEWzm47q6e0DOCaj2iA4kxsPJ1",
+  "conversation": "ebbf02e2",
+  "debut_utc": "19:00:42",
+  "persona": "karim",
+  "ecart_s": 0.58,
+  "question": "Quelles licences ou BUT d'informatique près de Lyon je peux viser avec une L1 éco-gestion en poche, et est-ce qu'il y a des aides pour financer ça (logement, bourse, alternance) ?"
+ },
+ {
+  "n": 21,
+  "request_id": "2nef1pyQIx4a0IMtfpRQ7HYNsTT1XETu",
+  "conversation": "3f92b75c",
+  "debut_utc": "19:00:52",
+  "persona": "ines",
+  "ecart_s": 1.437,
+  "question": "[toucher: Envoyer]"
+ },
+ {
+  "n": 22,
+  "request_id": "d9wdO9yfvYfZf-vVRnr7Pocs77fZvGlX",
+  "conversation": "3f92b75c",
+  "debut_utc": "19:04:51",
+  "persona": "ines",
+  "ecart_s": 1.965,
+  "question": "Licence ou BUT en informatique à Bordeaux ?"
+ },
+ {
+  "n": 23,
+  "request_id": "nTkRmu_D7ak4H-9sutJr8VqRtHe9O__c",
+  "conversation": "1b835deb",
+  "debut_utc": "19:05:37",
+  "persona": "sarah",
+  "ecart_s": 1.043,
+  "question": "Claire, on en était où sur mon orientation après le bac STMG ? Je voulais comparer le BUT TC de Tours et la licence Gestion, et savoir si le master marketing digital de Tours vaut le coup."
+ },
+ {
+  "n": 24,
+  "request_id": "PJCw05S0mGNhf1ymPbtas-WIpSTxfpVT",
+  "conversation": "3f92b75c",
+  "debut_utc": "19:05:50",
+  "persona": "ines",
+  "ecart_s": 1.343,
+  "question": "Oui, compare le BUT et la licence informatique en détail"
+ },
+ {
+  "n": 25,
+  "request_id": "MoRpukOtiuuy19N9e62F2u309hJ1KiZk",
+  "conversation": "ebbf02e2",
+  "debut_utc": "19:04:29",
+  "persona": "karim",
+  "ecart_s": 1.505,
+  "question": "Est-ce que je peux entrer directement en L2 informatique à Lyon avec une L1 éco-gestion validée, et quelles universités l'acceptent sur dossier ?"
+ },
+ {
+  "n": 26,
+  "request_id": "o5MbpokYaOESrvfzMo0BGxcQ4SnK4EME",
+  "conversation": "ebbf02e2",
+  "debut_utc": "19:07:29",
+  "persona": "karim",
+  "ecart_s": 0.734,
+  "question": "En BUT informatique à l'IUT Lyon 1 Villeurbanne, à partir de quelle année on peut faire de l'alternance, et combien est payé un apprenti en première année ?"
+ },
+ {
+  "n": 27,
+  "request_id": "Uq7em49nxJFvQ9RvpBEIqFzgqGZ2eTAF",
+  "conversation": "3f92b75c",
+  "debut_utc": "19:07:38",
+  "persona": "ines",
+  "ecart_s": 1.332,
+  "question": "Quels masters sont accessibles après la licence informatique de Bordeaux, et existe-t-il de l'alternance en BUT informatique ?"
+ },
+ {
+  "n": 28,
+  "request_id": "_AvmdDUOfSqxjwEM7dwTAyXGHOVR5Ehk",
+  "conversation": "3f92b75c",
+  "debut_utc": "19:09:44",
+  "persona": "ines",
+  "ecart_s": 1.543,
+  "question": "Quelles aides financières existent pour un étudiant à Bordeaux (bourse CROUS, aides au logement, logement étudiant) ?"
+ },
+ {
+  "n": 29,
+  "request_id": "Fs3kJJlYIxoRJ_8XUIRlIio8_z_KyONo",
+  "conversation": "ee00c7be",
+  "debut_utc": "19:09:54",
+  "persona": "karim",
+  "ecart_s": 0.768,
+  "question": "Compare le BUT informatique de l'IUT Lyon 1 Villeurbanne et la licence informatique parcours éco-gestion de Lyon 2 Bron : lequel correspond le mieux à mon profil après une L1 éco-gestion, et lequel est le plus réaliste en termes d'admission ?"
+ },
+ {
+  "n": 30,
+  "request_id": "X1E4uzbMWUBWpB_dgI_OhFoejpKHFcxv",
+  "conversation": "3f92b75c",
+  "debut_utc": "19:10:54",
+  "persona": "ines",
+  "ecart_s": 1.634,
+  "question": "En L1 maths-informatique à Bordeaux, si je veux me réorienter vers une autre formation, quelles sont mes possibilités ?"
+ },
+ {
+  "n": 31,
+  "request_id": "5xCj6ujCmGuiq1uRzxPw4H6AT55doIhL",
+  "conversation": "3f92b75c",
+  "debut_utc": "19:12:18",
+  "persona": "ines",
+  "ecart_s": 0.815,
+  "question": "Comment faire une demande de logement étudiant CROUS à Bordeaux, et quelles résidences sont proches de l'Université de Bordeaux à Talence ?"
+ },
+ {
+  "n": 32,
+  "request_id": "fK411XGR1wmZFa2csXK1bOunCTED7Jii",
+  "conversation": "6fba1062",
+  "debut_utc": "19:13:41",
+  "persona": "lea",
+  "ecart_s": 1.094,
+  "question": "Avec mes spés maths et NSI, quelles sont vraiment mes chances d'avoir Louis-le-Grand ou Henri-IV en MPSI ?"
+ },
+ {
+  "n": 33,
+  "request_id": "nErSFdZ1LoVmg4n2GJl6N_5mUTLjZANd",
+  "conversation": "ee00c7be",
+  "debut_utc": "19:12:09",
+  "persona": "karim",
+  "ecart_s": 0.524,
+  "question": "Quels masters sont accessibles après la licence informatique parcours éco-gestion de Lyon 2, et est-ce que je peux viser un master informatique ou data même avec ce parcours hybride ?"
+ },
+ {
+  "n": 34,
+  "request_id": "FavPYIPPXxEtR0oLy5q0E_IEc6DcVDvQ",
+  "conversation": "ee00c7be",
+  "debut_utc": "19:15:25",
+  "persona": "karim",
+  "ecart_s": 1.898,
+  "question": "Comment faire une demande de logement étudiant Crous à Lyon pour la rentrée prochaine, quels sont les loyers moyens à Bron ou Villeurbanne, et quelles sont les conditions pour avoir une chambre ?"
+ },
+ {
+  "n": 35,
+  "request_id": "OU6BX6DadVIP1SRJgmNYrota1E1fe5hv",
+  "conversation": "6fba1062",
+  "debut_utc": "19:15:49",
+  "persona": "lea",
+  "ecart_s": 0.489,
+  "question": "Ma moyenne générale est à 15,5 et en maths à 16,5, tu me situes comment par rapport au profil des admis à Louis-le-Grand ?"
+ },
+ {
+  "n": 36,
+  "request_id": "GRjmufqoxmd1LzTv52w3ykedXux54b9F",
+  "conversation": "2aca94ef",
+  "debut_utc": "19:18:25",
+  "persona": "ines",
+  "ecart_s": 1.304,
+  "question": "Peux-tu reprendre là où on s'était arrêté, sur la licence ou le BUT informatique à Bordeaux ?"
+ },
+ {
+  "n": 37,
+  "request_id": "VopvBe-Zl3UycsfVmCkomnoURwYL6sla",
+  "conversation": "ee00c7be",
+  "debut_utc": "19:16:57",
+  "persona": "karim",
+  "ecart_s": 0.968,
+  "question": "Avec une L1 éco-gestion validée, est-ce que Lyon 2 accepte des entrées directes en L2 informatique sur dossier, et quels sont les critères ?"
+ },
+ {
+  "n": 38,
+  "request_id": "lhS-snj2gjuDBTvtfv3jFEINobI_XzFx",
+  "conversation": "6fba1062",
+  "debut_utc": "19:17:26",
+  "persona": "lea",
+  "ecart_s": 1.426,
+  "question": "Oui, cherche-moi des MPSI accessibles près de chez moi (Versailles / Paris / Île-de-France) pour bâtir une liste de vœux réaliste autour de Louis-le-Grand."
+ },
+ {
+  "n": 39,
+  "request_id": "81IAkdwLbu0kiTXGo2sydRxKvvpv9IHh",
+  "conversation": "4df8be80",
+  "debut_utc": "19:22:57",
+  "persona": "karim",
+  "ecart_s": 2.286,
+  "question": "Peux-tu me refaire un résumé de notre dernière conversation ? Où j'en étais dans ma réorientation en informatique à Lyon, quelles formations j'avais identifiées, et quelles sont les prochaines étapes concrètes avant le 11 mars ?"
+ },
+ {
+  "n": 40,
+  "request_id": "SDGWIJiY86LALbxyMenyvH-82YYdG2gg",
+  "conversation": "6fba1062",
+  "debut_utc": "19:21:10",
+  "persona": "lea",
+  "ecart_s": 1.882,
+  "question": "Parmi ces 33 MPSI d'Île-de-France, lesquelles ont un profil d'admis correspondant à ma moyenne (15,5 général, 16,5 maths) ? Classe-les pour moi du vœu ambitieux au vœu sûr."
+ },
+ {
+  "n": 41,
+  "request_id": "ORaSqsT-mEZasTwd5d9TSiI75zHFGL6o",
+  "conversation": "6fba1062",
+  "debut_utc": "19:25:34",
+  "persona": "lea",
+  "ecart_s": 8.257,
+  "question": "Parmi les 22 MPSI restantes (celles dont tu n'as pas le profil des admis), lesquelles ont le taux d'accès le plus élevé ? Donne-moi les 5 ou 6 meilleures options de vœu sûr avec mon profil (15,5 général, 16,5 maths)."
+ },
+ {
+  "n": 42,
+  "request_id": "e22P1v3ufhujeQZXZEqcVrtQ_XPJBLR-",
+  "conversation": "6fba1062",
+  "debut_utc": "19:28:00",
+  "persona": "lea",
+  "ecart_s": 3.878,
+  "question": "Prépa MPSI ou école d'ingénieurs post-bac (CentraleSupélec, INSA, etc.) : qu'est-ce qui correspond le mieux à mon profil (15,5 général, 16,5 maths, spés maths + NSI) et à mon projet ?"
+ },
+ {
+  "n": 43,
+  "request_id": "M5MMyMldPsLYPmEpckz3W7WjDWtUzVzC",
+  "conversation": "835ceff7",
+  "debut_utc": "19:30:24",
+  "persona": "yanis",
+  "ecart_s": 1.294,
+  "question": "Des BTS en alternance près de Villepinte (93), en gestion-administration ou compta, avec un salaire pendant la formation ?"
+ },
+ {
+  "n": 44,
+  "request_id": "xoo-X01sdwfj6WE7e8AfzphkXbdYAoSE",
+  "conversation": "6fba1062",
+  "debut_utc": "19:31:54",
+  "persona": "lea",
+  "ecart_s": 3.22,
+  "question": "Si je fais une MPSI moyenne en Île-de-France (type Melun, Mantes-la-Jolie, Évry), à quelles écoles d'ingénieurs je peux prétendre aux concours à la sortie ? Est-ce que ça vaut encore le coup par rapport à une école post-bac directe ?"
+ },
+ {
+  "n": 45,
+  "request_id": "0JAbc5lkX5dh0_XBqmZeaxAmMmOb6Sy5",
+  "conversation": "835ceff7",
+  "debut_utc": "19:34:57",
+  "persona": "yanis",
+  "ecart_s": 1.258,
+  "question": "En apprentissage pour un BTS, on touche combien par mois à 17 ans ? Et est-ce que l'employeur paye le permis ?"
+ },
+ {
+  "n": 46,
+  "request_id": "hNQ6IujeIovuOQXesoolhMzPHdL2yjan",
+  "conversation": "2a7ba18d",
+  "debut_utc": "19:32:53",
+  "persona": "manon",
+  "ecart_s": 3.109,
+  "question": "Je suis en 2e année de BUT informatique à Nantes, quelles entreprises recrutent en alternance pour une 3e année, et à quel salaire je peux m'attendre ?"
+ },
+ {
+  "n": 47,
+  "request_id": "o287QPM1hwwX0Jd1MfkcqU0s7-phCIUa",
+  "conversation": "835ceff7",
+  "debut_utc": "19:36:28",
+  "persona": "yanis",
+  "ecart_s": 3.994,
+  "question": "Comment je trouve une entreprise pour signer mon contrat d'apprentissage ? C'est à moi de démarcher, ou le CFA m'aide ?"
+ },
+ {
+  "n": 48,
+  "request_id": "XTGInoAm5JJ4nzmGzkia97oDEjMdFTPl",
+  "conversation": "2a7ba18d",
+  "debut_utc": "19:36:22",
+  "persona": "manon",
+  "ecart_s": 5.518,
+  "question": "Quels sont les métiers accessibles avec un BUT informatique et quel salaire de débutant je peux espérer après le diplôme ?"
+ },
+ {
+  "n": 49,
+  "request_id": "GJsDvC1PpHGQrN6qm2vZxM3KPloI8sOK",
+  "conversation": "2a7ba18d",
+  "debut_utc": "19:38:32",
+  "persona": "manon",
+  "ecart_s": 1.746,
+  "question": "Que deviennent les diplômés du BUT informatique de l'IUT de Nantes un an après le diplôme, et quel est leur salaire réel à l'embauche ?"
+ },
+ {
+  "n": 50,
+  "request_id": "NErJrLpNDcu_a8lwmb3eKH_yRUYu3K2H",
+  "conversation": "835ceff7",
+  "debut_utc": "19:40:09",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 51,
+  "request_id": "lo-wlF-mExdKp3nJZXeB1whD1ZQIIIOy",
+  "conversation": "2a7ba18d",
+  "debut_utc": "19:40:10",
+  "persona": "manon",
+  "ecart_s": 0.455,
+  "question": "Quelles poursuites d'études sont possibles après un BUT informatique, et quels masters ou écoles recrutent le plus de diplômés de BUT ?"
+ },
+ {
+  "n": 52,
+  "request_id": "BHg_ii3PUOiz3hjKb_sFvW-dgBQ3S14D",
+  "conversation": "835ceff7",
+  "debut_utc": "19:45:12",
+  "persona": "yanis",
+  "ecart_s": 1.51,
+  "question": "Quelles sont les dates importantes de Parcoursup pour faire mes vœux en BTS apprentissage ?"
+ },
+ {
+  "n": 53,
+  "request_id": "P6GtgvZWpZnXBgT6J2YBxBwaYBJvmaR3",
+  "conversation": "2a7ba18d",
+  "debut_utc": "19:45:12",
+  "persona": "manon",
+  "ecart_s": 2.161,
+  "question": "Quels masters informatique à Nantes recrutent des étudiants après un BUT informatique 3e année ?"
+ },
+ {
+  "n": 54,
+  "request_id": "Jo1KwRNu3u7GP_oM6pjt5mt3DO9Skr-k",
+  "conversation": "835ceff7",
+  "debut_utc": "19:46:10",
+  "persona": "yanis",
+  "ecart_s": 0.847,
+  "question": "BTS Gestion de la PME ou BTS Comptabilité et gestion : lequel débouche le plus sur un emploi après les 2 ans ?"
+ },
+ {
+  "n": 55,
+  "request_id": "13j4asWQBF3whjs6veBOkCRvfmqj3NQ0",
+  "conversation": "fa91a8e8",
+  "debut_utc": "19:48:48",
+  "persona": "yanis",
+  "ecart_s": 0.358,
+  "question": "Reprends où on en était : quelles formations j'avais trouvées et sauvegardées pour mon BTS en alternance près de Villepinte ?"
+ },
+ {
+  "n": 56,
+  "request_id": "kNMiDlv3YQB-zR5WRTRxoBOCr6l6VSVY",
+  "conversation": "2a7ba18d",
+  "debut_utc": "19:50:05",
+  "persona": "manon",
+  "ecart_s": 0.948,
+  "question": "Le master MIAGE de Nantes Université en apprentissage, comment ça se passe concrètement et quelles entreprises partenaires recrutent les apprentis ?"
+ },
+ {
+  "n": 57,
+  "request_id": "7699Zqkdsybyg3vqKudldxYTcdyHVJA9",
+  "conversation": "fa91a8e8",
+  "debut_utc": "19:50:11",
+  "persona": "yanis",
+  "ecart_s": 1.683,
+  "question": "Oui, cherche-moi d'autres BTS en apprentissage autour de Villepinte (gestion, compta, support administratif) pour compléter ma liste sauvegardée."
+ },
+ {
+  "n": 58,
+  "request_id": "FSK2vMKMTJW3rpQOh8ajUP_tTH7UVG_j",
+  "conversation": "2a7ba18d",
+  "debut_utc": "19:56:13",
+  "persona": "manon",
+  "ecart_s": 7.964,
+  "question": "Reprends notre conversation : en tant qu'alternant en 3e année de BUT informatique à Nantes, à quelles aides financières j'ai droit (logement, transport, prime d'activité) ?"
+ },
+ {
+  "n": 59,
+  "request_id": "NSknqFVsjgKBT_Mtna9jIux9DPgClHPL",
+  "conversation": "48675d76",
+  "debut_utc": "19:56:04",
+  "persona": "emma",
+  "ecart_s": 6.63,
+  "question": "Je sais pas du tout quoi faire après le bac. J'ai LLCER anglais et maths complémentaires, mes parents veulent que je fasse un truc \"sûr\" mais je sais pas ce que ça veut dire. Est-ce qu'avec mon bac je peux encore viser kiné ou un truc dans la santé, ou c'est déjà trop tard ?"
+ },
+ {
+  "n": 60,
+  "request_id": "ICXIjYLYu7kCB3KPojHo_XzMO92qznwp",
+  "conversation": "9b5c4b63",
+  "debut_utc": "19:59:32",
+  "persona": "lea",
+  "ecart_s": 2.301,
+  "question": "On avait travaillé sur ma liste de vœux MPSI en Île-de-France (Louis-le-Grand en rêve, Sainte-Geneviève/Hoche/Chaptal en ambitieux, Melun/Mantes/Évry en sûrs) et sur prépa vs école d'ingénieurs post-bac. Fais-moi un récap de là où on en était et de ce qu'il me reste à faire avant le 11 mars ?"
+ },
+ {
+  "n": 61,
+  "request_id": "ncGj-869zAVaiU5CQmhB0KR_gW_JsRPg",
+  "conversation": "9b5c4b63",
+  "debut_utc": "20:01:10",
+  "persona": "lea",
+  "ecart_s": 2.328,
+  "question": "Quelles sont les écoles d'ingénieurs post-bac (prépa intégrée) accessibles en Île-de-France avec mon profil (15,5 général, 16,5 maths, spés maths + NSI) ? Donne-moi les 3 meilleures options pour compléter ma liste de vœux."
+ },
+ {
+  "n": 62,
+  "request_id": "aZJV1WWkTrZRASMwwNvFBWyv6IaUeRu4",
+  "conversation": "48675d76",
+  "debut_utc": "20:01:29",
+  "persona": "emma",
+  "ecart_s": 1.383,
+  "question": "Concrètement, avec mon bac LLCER anglais + maths complémentaires, quelles formations je peux viser près de chez moi (j'habite à Sceaux, donc région parisienne) ? Est-ce que je peux quand même tenter kiné ou c'est vraiment mort ? Et si la santé c'est trop sélectif, quelles autres idées de formations avec l'anglais ce serait réaliste pour moi ?"
+ },
+ {
+  "n": 63,
+  "request_id": "LHCQF7crCiprhS1Uo1eZFPq4TcjcFo-6",
+  "conversation": "1570519d",
+  "debut_utc": "20:06:44",
+  "persona": "hugo",
+  "ecart_s": 4.079,
+  "question": "[toucher: Envoyer]"
+ },
+ {
+  "n": 64,
+  "request_id": "vNz7PJmv8V5o8isulq2xm-Ea-CfNUDA4",
+  "conversation": "48675d76",
+  "debut_utc": "20:05:29",
+  "persona": "emma",
+  "ecart_s": 2.819,
+  "question": "Est-ce que je peux quand même tenter kiné avec mon bac LLCER anglais + maths complémentaires, ou c'est vraiment mort ? Et si la santé c'est trop sélectif pour moi, quelles formations près de Paris (Sceaux / Hauts-de-Seine) avec l'anglais ce serait réaliste ?"
+ },
+ {
+  "n": 65,
+  "request_id": "dz2kx_tgLK5MS0uZtYZf947lTi0btVcm",
+  "conversation": "48675d76",
+  "debut_utc": "20:09:40",
+  "persona": "emma",
+  "ecart_s": 0.303,
+  "question": "Avec mon bac LLCER anglais + maths complémentaires, est-ce que je peux encore viser une formation de kiné, oui ou non ?"
+ },
+ {
+  "n": 66,
+  "request_id": "4j3RUIZAX_B5DvYoFl5vLasz5ixNm5iy",
+  "conversation": "1570519d",
+  "debut_utc": "20:09:48",
+  "persona": "hugo",
+  "ecart_s": 1.371,
+  "question": "En fait je suis déjà en MPSI au lycée Saint-Louis à Paris, pas en terminale. Je voulais plutôt savoir quelles écoles d'ingénieurs je peux viser aux concours avec mon classement actuel en khôlles."
+ },
+ {
+  "n": 67,
+  "request_id": "q-shF6STt6wOlPiTnrfO0l10ip1ylJU4",
+  "conversation": "1570519d",
+  "debut_utc": "20:11:27",
+  "persona": "hugo",
+  "ecart_s": 0.612,
+  "question": "Peux-tu me détailler le concours Mines-Ponts session 2026 : les écoles, le nombre de places, et comment ça se passe concrètement ?"
+ },
+ {
+  "n": 68,
+  "request_id": "BPqBS3XRSFFSVXQ1vvwSybj29LhDX5Ym",
+  "conversation": "1043c652",
+  "debut_utc": "20:11:58",
+  "persona": "emma",
+  "ecart_s": 1.336,
+  "question": "Quelles formations autour de Sceaux (Hauts-de-Seine, région parisienne) mènent vers la kiné aujourd'hui : PASS, licences parcours kiné, STAPS ? Donne-moi des fiches de formations concrètes."
+ },
+ {
+  "n": 69,
+  "request_id": "zEnxu9EEGrhONXWUPoDBeL-t97unpkd9",
+  "conversation": "1570519d",
+  "debut_utc": "20:13:21",
+  "persona": "hugo",
+  "ecart_s": 0.442,
+  "question": "Si je rate les concours en fin de 2e année de prépa, quelles sont mes options concrètes ? Est-ce que je peux entrer en licence ou master à l'université avec les 120 ECTS, ou est-ce que je peux redoubler ma MP ?"
+ },
+ {
+  "n": 70,
+  "request_id": "YAj5hmkMLx59uwVXXExgJFLV5zNcnfrm",
+  "conversation": "48994a91",
+  "debut_utc": "20:16:55",
+  "persona": "emma",
+  "ecart_s": 0.68,
+  "question": "Claire, on en était où dans notre conversation ? Reprends là où on s'était arrêté et dis-moi quelles formations je devrais regarder pour la kiné près de chez moi."
+ },
+ {
+  "n": 71,
+  "request_id": "lZqHwdLuFJTfD5_fCg-TAmzs48fiOhH0",
+  "conversation": "cfee1b22",
+  "debut_utc": "20:18:29",
+  "persona": "hugo",
+  "ecart_s": 1.252,
+  "question": "Combien coûtent les frais de scolarité dans une école d'ingénieurs type Mines Paris, Ponts ou Centrale ? Est-ce qu'il existe des bourses, des aides au logement, ou la possibilité de faire de l'alternance pour financer ses études ?"
+ },
+ {
+  "n": 72,
+  "request_id": "BqpWbu_5X0KDZ-2TnNCkhEsg4VP5_Wrk",
+  "conversation": "280786f9",
+  "debut_utc": "20:22:57",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 73,
+  "request_id": "7fi_JvRg3RJv4T686ZRmvioAdzppVJQi",
+  "conversation": "280786f9",
+  "debut_utc": "20:23:17",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 74,
+  "request_id": "WdRgP-_7TeROlVWKcepzkmqgS8YX5BQR",
+  "conversation": "065c77a3",
+  "debut_utc": "20:22:34",
+  "persona": "hugo",
+  "ecart_s": 1.76,
+  "question": "Peux-tu reprendre où on en était ? Je voudrais un récap de ce qu'on a vu ensemble sur ma situation en MPSI à Saint-Louis et les concours d'écoles d'ingénieurs."
+ },
+ {
+  "n": 75,
+  "request_id": "yYAnNJK_YAX96dboB0wsOd9qfTozgxDY",
+  "conversation": "280786f9",
+  "debut_utc": "20:23:42",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 76,
+  "request_id": "JGUUgYFE7DSDdi3MNAJOKMe3ar6dEVb9",
+  "conversation": "280786f9",
+  "debut_utc": "20:24:18",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 77,
+  "request_id": "xvmproAVeKKNWsiVZJhD-H2e10-e-mob",
+  "conversation": "280786f9",
+  "debut_utc": "20:24:30",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 78,
+  "request_id": "5CEiOyjHwhGzK8fwaMtsGNEddNEt7TRI",
+  "conversation": "280786f9",
+  "debut_utc": "20:24:56",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 79,
+  "request_id": "8dz2sRWJFaH6Tb230nuMbljsiNvnU4iP",
+  "conversation": "08867ea0",
+  "debut_utc": "20:39:24",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 80,
+  "request_id": "kDKdX2HQjzF-qckKXPuL17Cw4Z9xarGk",
+  "conversation": "47745e4c",
+  "debut_utc": "20:41:30",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 81,
+  "request_id": "KoRlRIr1ctin1E5zGN18URneyR8oYzSL",
+  "conversation": "ceabcce1",
+  "debut_utc": "20:42:56",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ },
+ {
+  "n": 82,
+  "request_id": "gJLVBd25O2fTQx6GTro08RXdx1vsUvJJ",
+  "conversation": "f9255fd1",
+  "debut_utc": "20:44:36",
+  "persona": null,
+  "ecart_s": null,
+  "question": null
+ }
+]

@@ -1,0 +1,273 @@
+# Lecture du journal Railway du 01/12/2026
+
+Tours /v2/answer/stream : 83 ; reliés à une question du pont : 67 ; rejeu : 4 ; mur : 6
+Statuts HTTP sortants : {('https://api.eu.mistral.ai', '200'): 648, ('https://api.eu.mistral.ai', '503'): 1, ('https://api.scaleway.ai', '200'): 37, ('https://clairiere.eu/api', '200'): 83, ('https://clairiere.eu/api', '204'): 82}
+Version servie : Counter({'v2x': 83}) ; échéance : Counter({210.0: 82, None: 1})
+
+## 1. Coût d'une question (USD)
+
+Facturé (cache au tarif cache) : n=83 min=0.0005 med=0.0690 moy=0.0790 p90=0.1447 max=0.2998 somme=6.5561
+Tarif plein (cache compté plein) : n=83 min=0.0005 med=0.0908 moy=0.1039 p90=0.1785 max=0.3131 somme=8.6263
+Hors refus du mur (n=78) : n=82 min=0.0005 med=0.0699 moy=0.0799 p90=0.1449 max=0.2998 somme=6.5556
+Recalcul par modèle (somme, contrôle) : {'mistral-small-2603': 0.0369, 'zai-glm-5-3': 4.4629, 'glm-5.3': 2.056, 'mistral-embed-2312': 0.0003} total 6.5561 contre journal 6.5561
+Appels courts /v2/court (titre, mémoire) : 57, somme 0.0037 USD (Counter({'titre': 29, 'memoire': 28}))
+Part de l'entrée du cerveau servie en cache chez Mistral : 1643008/2859386 = 0.575
+Avec bascule : n=22 min=0.0005 med=0.1138 moy=0.1154 p90=0.2091 max=0.2998 somme=2.5386
+Sans bascule : n=60 min=0.0006 med=0.0527 moy=0.0669 p90=0.1310 max=0.2541 somme=4.0170
+Tours coupés à l'échéance (aucun jeton compté pour les appels interrompus) : n=10 min=0.0005 med=0.0573 moy=0.0737 p90=0.1435 max=0.1450 somme=0.7370
+Borne haute du coût de sortie NON compté des appels interrompus (USD) : {'mistral': 0.631, 'scaleway': 0.532} total 1.162 ; débit médian retenu (jetons/s) : {'mistral': 168, 'scaleway': 127}
+Part Mistral du coût compté (cerveau, filtre, embedding, titres et mémoire) : 4.5038 USD ; part Scaleway : 2.056 USD
+
+Par famille (coût facturé, latence, bascules, coupés) :
+
+### Définition courte (c'est quoi X) : 5 tours
+  coût  n=5 min=0.0089 med=0.0128 moy=0.0157 p90=0.0234 max=0.0238 somme=0.0784
+  latence n=5 min=7.1 med=15.5 moy=16.6 p90=24.6 max=28.9 somme=82.9
+  appels au cerveau med=2.0 ; outils med=1.0 ; basculés=0 ; coupés=0
+   - n=72 -      0.0238 USD   13.4 s    | C'est quoi un BUT ?
+   - n=73 -      0.0128 USD   18.1 s    | Et un BTS, c'est quoi la différence ?
+   - n=75 -      0.0227 USD   28.9 s    | C'est quoi le taux d'accès sur Parcoursup ?
+   - n=76 -      0.0089 USD    7.1 s    | Combien de voeux je peux faire sur Parcoursup ?
+   - n=77 -      0.0101 USD   15.5 s    | C'est quoi la phase complémentaire ?
+
+### Une formation ou un concours précis (programme, débouchés, admission, chances) : 13 tours
+  coût  n=13 min=0.0223 med=0.0821 moy=0.0765 p90=0.1359 max=0.1426 somme=0.9948
+  latence n=13 min=11.4 med=75.2 moy=82.3 p90=125.2 max=210.9 somme=1069.7
+  appels au cerveau med=3.0 ; outils med=3.0 ; basculés=4 ; coupés=1
+   - n=11 theo   0.1362 USD  128.9 s B  | Quels sont les critères d'admission publiés sur la fiche Parcoursup du BUT de Bourg-en-Bresse et de celui de Valence ? Est-ce qu'ils demandent une let
+   - n=15 sarah  0.0387 USD   35.8 s    | Le BUT Techniques de Commercialisation à Tours, c'est quoi comme programme et débouchés ?
+   - n=16 sarah  0.0286 USD   11.4 s    | Est-ce que le parcours marketing digital e-business et entrepreneuriat est ouvert à l'IUT de Tours cette année ?
+   - n=17 sarah  0.1426 USD  210.9 s BC | La licence Économie-Gestion à Tours, c'est quoi comme programme et débouchés par rapport au BUT TC ?
+   - n=18 sarah  0.0828 USD   99.6 s    | Quels sont les débouchés après la licence Gestion parcours Sciences de Gestion à Tours ?
+   - n=32 lea    0.0657 USD   65.3 s    | Avec mes spés maths et NSI, quelles sont vraiment mes chances d'avoir Louis-le-Grand ou Henri-IV en MPSI ?
+   - n=35 lea    0.0821 USD   75.2 s    | Ma moyenne générale est à 15,5 et en maths à 16,5, tu me situes comment par rapport au profil des admis à Louis-le-Grand ?
+   - n=37 karim  0.0941 USD  110.5 s    | Avec une L1 éco-gestion validée, est-ce que Lyon 2 accepte des entrées directes en L2 informatique sur dossier, et quels sont les critères ?
+   - n=49 manon  0.0223 USD   62.2 s    | Que deviennent les diplômés du BUT informatique de l'IUT de Nantes un an après le diplôme, et quel est leur salaire réel à l'embauche ?
+   - n=56 manon  0.0383 USD   28.4 s    | Le master MIAGE de Nantes Université en apprentissage, comment ça se passe concrètement et quelles entreprises partenaires recrutent les apprentis ?
+   - n=63 hugo   0.1347 USD  102.7 s B  | [toucher: Envoyer]
+   - n=65 emma   0.0435 USD   62.8 s    | Avec mon bac LLCER anglais + maths complémentaires, est-ce que je peux encore viser une formation de kiné, oui ou non ?
+   - n=67 hugo   0.0852 USD   76.0 s B  | Peux-tu me détailler le concours Mines-Ponts session 2026 : les écoles, le nombre de places, et comment ça se passe concrètement ?
+
+### Chercher ou lister des formations : 18 tours
+  coût  n=18 min=0.0005 med=0.0913 moy=0.1054 p90=0.1864 max=0.2998 somme=1.8978
+  latence n=18 min=17.8 med=97.9 moy=115.1 p90=210.5 max=211.0 somme=2072.0
+  appels au cerveau med=4.0 ; outils med=5.0 ; basculés=4 ; coupés=3
+   - n= 5 theo   0.0467 USD   35.0 s    | Oui, cherche-moi d'autres BUT informatique autour de Lyon qui sont moins sélectifs que celui de Villeurbanne
+   - n= 6 theo   0.0234 USD   20.1 s    | Oui, ajoute le BUT de Bourg-en-Bresse et celui de Valence à ma liste de possibilités
+   - n=19 sarah  0.0274 USD   17.8 s    | Quels masters en marketing ou marketing digital sont ouverts à l'université de Tours ?
+   - n=25 karim  0.1468 USD  153.9 s    | Est-ce que je peux entrer directement en L2 informatique à Lyon avec une L1 éco-gestion validée, et quelles universités l'acceptent sur dossier ?
+   - n=27 ines   0.0827 USD   92.3 s    | Quels masters sont accessibles après la licence informatique de Bordeaux, et existe-t-il de l'alternance en BUT informatique ?
+   - n=33 karim  0.2998 USD  168.6 s B  | Quels masters sont accessibles après la licence informatique parcours éco-gestion de Lyon 2, et est-ce que je peux viser un master informatique ou dat
+   - n=38 lea    0.1575 USD  181.1 s B  | Oui, cherche-moi des MPSI accessibles près de chez moi (Versailles / Paris / Île-de-France) pour bâtir une liste de vœux réaliste autour de Louis-le-G
+   - n=40 lea    0.2541 USD  192.8 s    | Parmi ces 33 MPSI d'Île-de-France, lesquelles ont un profil d'admis correspondant à ma moyenne (15,5 général, 16,5 maths) ? Classe-les pour moi du vœu
+   - n=41 lea    0.1097 USD   80.9 s    | Parmi les 22 MPSI restantes (celles dont tu n'as pas le profil des admis), lesquelles ont le taux d'accès le plus élevé ? Donne-moi les 5 ou 6 meilleu
+   - n=43 yanis  0.1433 USD  211.0 s  C | Des BTS en alternance près de Villepinte (93), en gestion-administration ou compta, avec un salaire pendant la formation ?
+   - n=51 manon  0.0005 USD  210.8 s BC | Quelles poursuites d'études sont possibles après un BUT informatique, et quels masters ou écoles recrutent le plus de diplômés de BUT ?
+   - n=53 manon  0.1002 USD  103.4 s    | Quels masters informatique à Nantes recrutent des étudiants après un BUT informatique 3e année ?
+   - n=57 yanis  0.0709 USD   49.0 s    | Oui, cherche-moi d'autres BTS en apprentissage autour de Villepinte (gestion, compta, support administratif) pour compléter ma liste sauvegardée.
+   - n=61 lea    0.1328 USD  120.6 s    | Quelles sont les écoles d'ingénieurs post-bac (prépa intégrée) accessibles en Île-de-France avec mon profil (15,5 général, 16,5 maths, spés maths + NS
+   - n=66 hugo   0.0779 USD   69.3 s    | En fait je suis déjà en MPSI au lycée Saint-Louis à Paris, pas en terminale. Je voulais plutôt savoir quelles écoles d'ingénieurs je peux viser aux co
+   - n=68 emma   0.0415 USD  210.4 s BC | Quelles formations autour de Sceaux (Hauts-de-Seine, région parisienne) mènent vers la kiné aujourd'hui : PASS, licences parcours kiné, STAPS ? Donne-
+   - n=80 -      0.0949 USD   69.6 s    | rejeu emma : autres idées de formations avec l'anglais
+   - n=81 -      0.0878 USD   85.3 s    | rejeu yanis : BTS en alternance près de Villepinte, salaire
+
+### Comparer ou choisir entre deux voies : 10 tours
+  coût  n=10 min=0.0495 med=0.1222 moy=0.1329 p90=0.2141 max=0.2286 somme=1.3287
+  latence n=10 min=32.4 med=108.7 moy=115.9 p90=189.8 max=210.2 somme=1159.2
+  appels au cerveau med=4.5 ; outils med=6.0 ; basculés=4 ; coupés=1
+   - n= 4 theo   0.1136 USD   68.2 s    | Licence ou BUT d'informatique à Lyon : lequel choisir avec une moyenne de 11,5 pour trouver un boulot après ?
+   - n=21 ines   0.1450 USD  210.2 s BC | [toucher: Envoyer]
+   - n=22 ines   0.0495 USD   32.4 s    | Licence ou BUT en informatique à Bordeaux ?
+   - n=24 ines   0.1083 USD   40.0 s B  | Oui, compare le BUT et la licence informatique en détail
+   - n=29 karim  0.2125 USD  106.1 s B  | Compare le BUT informatique de l'IUT Lyon 1 Villeurbanne et la licence informatique parcours éco-gestion de Lyon 2 Bron : lequel correspond le mieux à
+   - n=42 lea    0.2286 USD  187.5 s B  | Prépa MPSI ou école d'ingénieurs post-bac (CentraleSupélec, INSA, etc.) : qu'est-ce qui correspond le mieux à mon profil (15,5 général, 16,5 maths, sp
+   - n=44 lea    0.1308 USD  162.6 s    | Si je fais une MPSI moyenne en Île-de-France (type Melun, Mantes-la-Jolie, Évry), à quelles écoles d'ingénieurs je peux prétendre aux concours à la so
+   - n=54 yanis  0.1057 USD   95.6 s    | BTS Gestion de la PME ou BTS Comptabilité et gestion : lequel débouche le plus sur un emploi après les 2 ans ?
+   - n=79 -      0.0996 USD  111.3 s    | rejeu sarah : licence éco-gestion, BUT TC ou école de commerce ?
+   - n=82 -      0.1351 USD  145.3 s    | rejeu ines : licence ou BUT en informatique ?
+
+### Vie pratique (argent, logement, alternance, salaire) : 11 tours
+  coût  n=11 min=0.0133 med=0.0401 moy=0.0517 p90=0.0901 max=0.0912 somme=0.5685
+  latence n=11 min=27.9 med=39.2 moy=55.8 p90=93.8 max=163.6 somme=613.5
+  appels au cerveau med=3.0 ; outils med=5.0 ; basculés=2 ; coupés=0
+   - n= 8 theo   0.0401 USD   37.4 s    | Est-ce que le BUT informatique permet de faire de l'alternance pour être payé pendant les études, et quel salaire on peut espérer comme développeur dé
+   - n=26 karim  0.0322 USD   36.1 s    | En BUT informatique à l'IUT Lyon 1 Villeurbanne, à partir de quelle année on peut faire de l'alternance, et combien est payé un apprenti en première a
+   - n=28 ines   0.0522 USD   39.2 s B  | Quelles aides financières existent pour un étudiant à Bordeaux (bourse CROUS, aides au logement, logement étudiant) ?
+   - n=31 ines   0.0377 USD   30.9 s    | Comment faire une demande de logement étudiant CROUS à Bordeaux, et quelles résidences sont proches de l'Université de Bordeaux à Talence ?
+   - n=34 karim  0.0271 USD   27.9 s    | Comment faire une demande de logement étudiant Crous à Lyon pour la rentrée prochaine, quels sont les loyers moyens à Bron ou Villeurbanne, et quelles
+   - n=45 yanis  0.0133 USD   30.4 s    | En apprentissage pour un BTS, on touche combien par mois à 17 ans ? Et est-ce que l'employeur paye le permis ?
+   - n=46 manon  0.0912 USD  163.6 s B  | Je suis en 2e année de BUT informatique à Nantes, quelles entreprises recrutent en alternance pour une 3e année, et à quel salaire je peux m'attendre 
+   - n=47 yanis  0.0355 USD   42.2 s    | Comment je trouve une entreprise pour signer mon contrat d'apprentissage ? C'est à moi de démarcher, ou le CFA m'aide ?
+   - n=48 manon  0.0806 USD   70.2 s    | Quels sont les métiers accessibles avec un BUT informatique et quel salaire de débutant je peux espérer après le diplôme ?
+   - n=58 manon  0.0901 USD   93.8 s    | Reprends notre conversation : en tant qu'alternant en 3e année de BUT informatique à Nantes, à quelles aides financières j'ai droit (logement, transpo
+   - n=71 hugo   0.0685 USD   41.7 s    | Combien coûtent les frais de scolarité dans une école d'ingénieurs type Mines Paris, Ponts ou Centrale ? Est-ce qu'il existe des bourses, des aides au
+
+### Démarches et stratégie (vœux, dossier, calendrier, plan B) : 6 tours
+  coût  n=6 min=0.0080 med=0.0677 moy=0.0820 p90=0.1607 max=0.1854 somme=0.4920
+  latence n=6 min=9.7 med=47.9 moy=72.6 p90=146.0 max=149.9 somme=435.8
+  appels au cerveau med=3.0 ; outils med=4.0 ; basculés=2 ; coupés=0
+   - n= 7 theo   0.1854 USD  149.9 s    | Concrètement sur Parcoursup, avec ma moyenne de 11,5 et ma liste actuelle, quels vœux je mets et dans quel ordre pour maximiser mes chances d'avoir un
+   - n=10 theo   0.0272 USD   38.2 s    | Dans le dossier Parcoursup pour un BUT informatique sélectif, qu'est-ce qui compte vraiment avec une moyenne de 11,5 : la lettre de motivation, les sp
+   - n=13 theo   0.0549 USD   40.8 s    | On reprend là où on s'était arrêté : si je n'ai aucune proposition d'admission Parcoursup en juin, comment fonctionne la phase complémentaire et est-c
+   - n=30 ines   0.0805 USD   55.0 s B  | En L1 maths-informatique à Bordeaux, si je veux me réorienter vers une autre formation, quelles sont mes possibilités ?
+   - n=52 yanis  0.0080 USD    9.7 s    | Quelles sont les dates importantes de Parcoursup pour faire mes vœux en BTS apprentissage ?
+   - n=69 hugo   0.1361 USD  142.1 s B  | Si je rate les concours en fin de 2e année de prépa, quelles sont mes options concrètes ? Est-ce que je peux entrer en licence ou master à l'universit
+
+### Reprise de la conversation (récapitulatif) : 7 tours
+  coût  n=7 min=0.0257 med=0.0631 moy=0.0665 p90=0.1075 max=0.1290 somme=0.4655
+  latence n=7 min=14.1 med=55.7 moy=57.6 p90=97.9 max=116.5 somme=403.3
+  appels au cerveau med=3.0 ; outils med=3.0 ; basculés=0 ; coupés=0
+   - n=23 sarah  0.0631 USD   37.7 s    | Claire, on en était où sur mon orientation après le bac STMG ? Je voulais comparer le BUT TC de Tours et la licence Gestion, et savoir si le master ma
+   - n=36 ines   0.0358 USD   14.1 s    | Peux-tu reprendre là où on s'était arrêté, sur la licence ou le BUT informatique à Bordeaux ?
+   - n=39 karim  0.0690 USD   63.5 s    | Peux-tu me refaire un résumé de notre dernière conversation ? Où j'en étais dans ma réorientation en informatique à Lyon, quelles formations j'avais i
+   - n=55 yanis  0.0257 USD   55.7 s    | Reprends où on en était : quelles formations j'avais trouvées et sauvegardées pour mon BTS en alternance près de Villepinte ?
+   - n=60 lea    0.0497 USD   30.3 s    | On avait travaillé sur ma liste de vœux MPSI en Île-de-France (Louis-le-Grand en rêve, Sainte-Geneviève/Hoche/Chaptal en ambitieux, Melun/Mantes/Évry 
+   - n=70 emma   0.1290 USD  116.5 s    | Claire, on en était où dans notre conversation ? Reprends là où on s'était arrêté et dis-moi quelles formations je devrais regarder pour la kiné près 
+   - n=74 hugo   0.0932 USD   85.6 s    | Peux-tu reprendre où on en était ? Je voudrais un récap de ce qu'on a vu ensemble sur ma situation en MPSI à Saint-Louis et les concours d'écoles d'in
+
+### Question large à plusieurs volets : 6 tours
+  coût  n=6 min=0.0006 med=0.0768 moy=0.0818 p90=0.1490 max=0.1788 somme=0.4906
+  latence n=6 min=191.2 med=210.5 moy=205.3 p90=210.7 max=210.7 somme=1232.0
+  appels au cerveau med=4.0 ; outils med=8.0 ; basculés=4 ; coupés=4
+   - n=12 sarah  0.0430 USD  210.7 s BC | Après un bac STMG spé mercatique, c'est quoi le mieux pour faire du marketing digital : licence éco-gestion, BUT TC, ou école de commerce privée ? Et 
+   - n=14 sarah  0.0383 USD  210.4 s BC | [toucher: Reprendre la question]
+   - n=20 karim  0.1788 USD  198.3 s B  | Quelles licences ou BUT d'informatique près de Lyon je peux viser avec une L1 éco-gestion en poche, et est-ce qu'il y a des aides pour financer ça (lo
+   - n=59 emma   0.1193 USD  191.2 s B  | Je sais pas du tout quoi faire après le bac. J'ai LLCER anglais et maths complémentaires, mes parents veulent que je fasse un truc "sûr" mais je sais 
+   - n=62 emma   0.0006 USD  210.6 s  C | Concrètement, avec mon bac LLCER anglais + maths complémentaires, quelles formations je peux viser près de chez moi (j'habite à Sceaux, donc région pa
+   - n=64 emma   0.1106 USD  210.7 s  C | Est-ce que je peux quand même tenter kiné avec mon bac LLCER anglais + maths complémentaires, ou c'est vraiment mort ? Et si la santé c'est trop sélec
+
+### Refusée par la limite gratuite (aucun appel au cerveau) : 1 tours
+  coût  n=1 min=0.0005 med=0.0005 moy=0.0005 p90=0.0005 max=0.0005 somme=0.0005
+  latence n=1 min=0.9 med=0.9 moy=0.9 p90=0.9 max=0.9 somme=0.9
+  appels au cerveau med=0.0 ; outils med=0.0 ; basculés=0 ; coupés=0
+   - n=78 -      0.0005 USD    0.9 s    | Et la CVEC, c'est quoi ? (6e question : mur)
+
+### Non reliée (témoins du matin, tour sans question relevée) : 6 tours
+  coût  n=6 min=0.0061 med=0.0391 moy=0.0399 p90=0.0610 max=0.0715 somme=0.2394
+  latence n=6 min=13.6 med=39.7 moy=63.7 p90=136.0 max=210.5 somme=382.0
+  appels au cerveau med=2.5 ; outils med=3.0 ; basculés=2 ; coupés=1
+   - n= 0 -      0.0427 USD   61.4 s    | 
+   - n= 1 -      0.0331 USD   17.1 s    | 
+   - n= 2 -      0.0061 USD   13.6 s    | 
+   - n= 3 -      0.0715 USD  210.5 s BC | 
+   - n= 9 -      0.0505 USD   34.4 s    | 
+   - n=50 -      0.0355 USD   44.9 s B  | 
+
+## 2. Où part le temps d'un tour
+
+Latence, tous : n=83 min=0.9 med=69.3 moy=89.8 p90=210.4 max=211.0 somme=7451.2
+Latence sans bascule : n=61 min=0.9 med=55.7 moy=68.1 p90=149.9 max=211.0 somme=4151.9
+Latence avec bascule : n=22 min=39.2 med=174.9 moy=150.0 p90=210.7 max=210.9 somme=3299.3
+Filtre (mistral-small) : n=82 min=0.43 med=0.63 moy=0.66 p90=0.86 max=1.07 somme=54.04
+Reste (outils, vérificateur, divers = cerveau_et_verification - somme des appels) : n=82 min=0.00 med=1.03 moy=1.19 p90=1.89 max=7.38 somme=97.48
+Appels au cerveau par tour : n=83 min=0 med=3 moy=3 p90=5 max=8 somme=275
+
+Décomposition sans bascule (61 tours, 4152 s au total) :
+  filtre                39 s    0.9 %  médiane par tour 0.61 s
+  mistral_abouti      3706 s   89.3 %  médiane par tour 47.17 s
+  mistral_perdu        308 s    7.4 %  médiane par tour 0.0 s
+  scaleway_abouti        0 s    0.0 %  médiane par tour 0.0 s
+  scaleway_perdu         0 s    0.0 %  médiane par tour 0.0 s
+  reste                 99 s    2.4 %  médiane par tour 1.41 s
+
+Décomposition avec bascule (22 tours, 3299 s au total) :
+  filtre                15 s    0.5 %  médiane par tour 0.69 s
+  mistral_abouti       465 s   14.1 %  médiane par tour 12.4 s
+  mistral_perdu        752 s   22.8 %  médiane par tour 19.805 s
+  scaleway_abouti     1339 s   40.6 %  médiane par tour 34.48 s
+  scaleway_perdu       688 s   20.8 %  médiane par tour 0.0 s
+  reste                 40 s    1.2 %  médiane par tour 1.555 s
+
+Appels aboutis chez mistral : 206
+  premier octet (s) n=206 min=0.39 med=1.22 moy=2.52 p90=6.44 max=14.90 somme=519.30
+  dont premier octet > 10 s : 11
+  débit après le premier octet (jetons/s) n=190 min=3 med=168 moy=168 p90=238 max=876 somme=31968
+  jetons de sortie n=206 min=25 med=1354 moy=2791 p90=7853 max=27241 somme=574996
+  part de réflexion dans la sortie : 0.914
+  durée appel de recherche (fin tool_calls) n=149 min=1.1 med=9.9 moy=15.4 p90=35.8 max=109.8 somme=2298.7
+  durée appel de rédaction (fin stop) n=57 min=3.9 med=26.9 moy=32.8 p90=67.2 max=139.9 somme=1872.1
+
+Appels aboutis chez scaleway : 37
+  premier octet (s) n=37 min=0.54 med=0.92 moy=1.19 p90=1.48 max=6.86 somme=44.01
+  dont premier octet > 10 s : 0
+  débit après le premier octet (jetons/s) n=35 min=30 med=127 moy=133 p90=211 max=236 somme=4650
+  jetons de sortie n=37 min=74 med=3226 moy=4000 p90=8863 max=12088 somme=147986
+  part de réflexion dans la sortie : 0.902
+  durée appel de recherche (fin tool_calls) n=22 min=0.9 med=18.0 moy=29.5 p90=50.9 max=139.3 somme=649.3
+  durée appel de rédaction (fin stop) n=15 min=11.6 med=26.0 moy=46.0 p90=88.7 max=92.3 somme=689.9
+
+## 3. Bascules vers le secours
+
+Tours basculés : 22 sur 83
+Échecs d'appel chez Mistral : Counter({'FournisseurMuet': 16, 'FournisseurLent': 6, 'ReadTimeout': 3})
+  muet sans aucun octet : 11 (durée n=11 min=15.02 med=15.03 moy=15.03 p90=15.05 max=15.06 somme=165.38)
+  muet après des octets (arrêt du flux 15 s) : 5 (durée n=5 min=24.6 med=47.3 moy=51.1 p90=70.0 max=72.2 somme=255.5)
+  lent (débit sous le minimum) : durée n=6 min=26.5 med=37.8 moy=55.2 p90=96.2 max=107.7 somme=331.2
+Échecs chez Scaleway (secours) : Counter({'ReadTimeout': 7})
+Motif des appels servis par Scaleway : Counter({'collant : FournisseurMuet': 15, 'FournisseurMuet': 14, 'FournisseurLent': 4, 'collant : FournisseurLent': 4})
+Erreurs HTTP du fournisseur (429, 5xx) dans les appels : 0
+
+Tours coupés à l'échéance de 210 s :
+  n= 3 18:22:09 fiches -      M19 > M25!FournisseurMuet > S6 > S7 > S153!ReadTimeout
+  n=12 18:42:34 vide   sarah  M28 > M13 > M72!FournisseurMuet > S89!ReadTimeout
+  n=14 18:46:34 vide   sarah  M19 > M9 > M38!FournisseurLent > S142!ReadTimeout
+  n=17 18:53:36 fiches sarah  M47!FournisseurMuet > S8 > S7 > S92 > S56!ReadTimeout
+  n=21 19:00:52 vide   ines   M27!FournisseurLent > S139 > S40 > S3!ReadTimeout
+  n=43 19:30:24 fiches yanis  M14 > M16 > M110 > M53 > M7 > M9!ReadTimeout
+  n=51 19:40:10 vide   manon  M15!FournisseurMuet > S195!ReadTimeout
+  n=62 20:01:29 vide   emma   M210!ReadTimeout
+  n=64 20:05:29 vide   emma   M58 > M61 > M90!ReadTimeout
+  n=68 20:11:58 fiches emma   M35 > M15 > M108!FournisseurLent > S51!ReadTimeout
+
+## 4. Élèves en même temps
+
+Fenêtre d'un appel : début du tour + filtre + appels précédents (le reste, 1,0 s de médiane, est ignoré).
+Autres tours en cours au départ d'un appel au cerveau chez Mistral :
+  0 autre(s) : 121 appels,  8 muets ou lents (6.6%) ; aboutis : durée med 11.78 s, 1er octet med 1.24 s, débit med 178 jetons/s
+  1 autre(s) :  93 appels, 12 muets ou lents (12.9%) ; aboutis : durée med 15.05 s, 1er octet med 1.13 s, débit med 166 jetons/s
+  2 autre(s) :  17 appels,  2 muets ou lents (11.8%) ; aboutis : durée med 6.485 s, 1er octet med 1.0385 s, débit med 127 jetons/s
+Test exact de Fisher, seul 8/121 contre accompagné 14/110 : p = 0.123
+
+Tours par nombre maximal de tours simultanés pendant le tour (lui compris) :
+  1 : 24 tours,  2 basculés, 2 coupés, latence med 59 s
+  2 : 50 tours, 17 basculés, 7 coupés, latence med 73 s
+  3 :  9 tours,  3 basculés, 1 coupés, latence med 154 s
+  (biais : un tour qui bascule dure plus longtemps, donc chevauche plus ; ce tableau ne dit pas le sens de la cause)
+
+Chronologie (tranches de 10 min, UTC ; Paris = UTC+1) :
+  tranche | tours lancés | élèves en moyenne en même temps | appels Mistral | muets ou lents | basculés | coupés
+  17:30 |  3 | 0.2 |  7 |  0 |  0 | 0
+  18:20 |  2 | 0.5 |  7 |  1 |  1 | 1
+  18:30 |  6 | 0.5 | 15 |  0 |  0 | 0
+  18:40 |  4 | 1.0 | 10 |  3 |  3 | 2
+  18:50 |  4 | 0.6 |  9 |  1 |  1 | 1
+  19:00 | 11 | 1.4 | 29 |  4 |  5 | 1
+  19:10 |  9 | 1.4 | 30 |  4 |  3 | 0
+  19:20 |  4 | 0.8 |  9 |  1 |  1 | 0
+  19:30 |  7 | 1.4 | 28 |  1 |  1 | 1
+  19:40 |  6 | 0.9 | 15 |  2 |  2 | 1
+  19:50 |  5 | 0.7 | 15 |  1 |  1 | 0
+  20:00 |  6 | 1.1 | 14 |  1 |  1 | 2
+  20:10 |  5 | 1.1 | 16 |  3 |  3 | 1
+  20:20 |  7 | 0.3 | 13 |  0 |  0 | 0
+  20:30 |  1 | 0.1 |  3 |  0 |  0 | 0
+  20:40 |  3 | 0.6 | 11 |  0 |  0 | 0
+
+Maximum de tours simultanés : 3
+Charge envoyée à Mistral (cerveau, par minute de fin d'appel) : au plus 10 appels et 162788 jetons (entrée + sortie) dans une minute
+Réponses de Mistral journalisées (toutes routes, appels aboutis seulement) : au plus 4 dans une seconde, 16 dans une minute
+Tours joués sans autre tour en cours : [(0, 61, '-'), (1, 17, '-'), (2, 14, '-'), (3, 211, 'B'), (4, 68, '-'), (5, 35, '-'), (6, 20, '-'), (7, 150, '-'), (10, 38, '-'), (15, 36, '-'), (16, 11, '-'), (17, 211, 'B'), (18, 100, '-'), (41, 81, '-'), (49, 62, '-'), (55, 56, '-'), (60, 30, '-'), (76, 7, '-'), (77, 15, '-'), (78, 1, '-'), (79, 111, '-'), (80, 70, '-'), (81, 85, '-'), (82, 145, '-')]
+
+## 5. Rapprochement avec la console Mistral (fenêtre 17h20-20h30 UTC, lue par Jarvis le 02/12)
+
+zai-glm-5-3 | console | journal, appels aboutis | écart | estimation des appels interrompus
+  requêtes | 216 | 192 (+ 25 interrompus = 217) | 24 | 25
+  entrée en cache | 1580000 | 1580352 | -352 | (non estimée)
+  entrée hors cache | 1400000 | 1106507 | 293493 | 354447 (sources : {'secours suivant': 18, 'précédent + sa sortie': 5, 'inconnue': 2})
+  sortie | 643270 | 517381 | 125889 | au plus 143299 (14 appels interrompus après des octets, au débit médian de 168 jetons/s)
+  écart aux tarifs USD de config.py : 0.965 USD, contre 4.047 USD comptés au journal (+24 %)
+mistral-small-2603 : console 208 requêtes ; journal : 400 réponses chat aboutis de Mistral moins 192 appels du cerveau = 208
+mistral-embed-2312 : console 94 requêtes, 3270 jetons ; journal 94 appels, 3266 jetons
+
+Limites du compte (console, région Global) contre le pic du 01/12 :
+  zai-glm-5-3 : 32000000 jetons par minute et 66.67 requêtes par seconde ; pic : 162 788 jetons dans une minute (section 4), soit 0.51 % ; au plus 4 réponses de Mistral par seconde, toutes routes
