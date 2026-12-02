@@ -1,16 +1,16 @@
 [
  {
   "type": "etape",
-  "texte": "Je cherche des BUT près de Lyon",
+  "texte": "Je cherche des BUT qui peuvent te correspondre",
   "n": 1,
   "outil": "chercher_formations"
  },
  {
   "type": "etape_fin",
   "n": 1,
-  "trouve": 24,
+  "trouve": 1,
   "erreur": null,
-  "texte": "24 formations trouvées"
+  "texte": "1 formation trouvée"
  },
  {
   "type": "etape",
@@ -20,21 +20,53 @@
  },
  {
   "type": "etape",
-  "texte": "Je retrouve la formation dont tu parles",
+  "texte": "Je regarde d'autres possibilités",
   "n": 3,
-  "outil": "trouver_formation"
+  "outil": "chercher_formations"
  },
  {
   "type": "etape_fin",
   "n": 3,
-  "trouve": 10,
+  "trouve": 4,
   "erreur": null,
-  "texte": "10 formations possibles, je prends la bonne"
+  "texte": "4 formations trouvées"
+ },
+ {
+  "type": "etape",
+  "texte": "Je regarde cette formation de près",
+  "n": 4,
+  "outil": "lire_fiche"
+ },
+ {
+  "type": "etape_fin",
+  "n": 4,
+  "trouve": 1,
+  "erreur": null,
+  "texte": "C'est lu, je continue"
  },
  {
   "type": "etape",
   "texte": "Je mets tout ça au clair pour toi",
-  "n": 4,
+  "n": 5,
+  "outil": "redaction"
+ },
+ {
+  "type": "etape",
+  "texte": "J'en regarde une autre",
+  "n": 6,
+  "outil": "lire_fiche"
+ },
+ {
+  "type": "etape_fin",
+  "n": 6,
+  "trouve": 1,
+  "erreur": null,
+  "texte": "C'est lu, je continue"
+ },
+ {
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 7,
   "outil": "redaction"
  }
 ]

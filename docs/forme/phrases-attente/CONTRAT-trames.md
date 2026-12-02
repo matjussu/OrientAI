@@ -14,8 +14,9 @@ rejouent les vecteurs de `vecteurs/`. Le moteur ne part pas en prod avant que le
 5. `n` : unique et croissant dans le tour, rédaction comprise (le site peut s'y fier pour `finir(n)`).
 6. Textes : phrases complètes, majuscule initiale déjà posée, aucun texte écrit par le modèle. 99 caractères au plus
    (mesuré le 02/12 sur la table de `src/v2/phrases.py` : « Je cherche des {type} près de {commune} » avec la commune
-   la plus longue de la base, 45 caractères) ; hors commune, 76 au plus. Le site passe à la ligne, sans troncature.
+   la plus longue de la base, 45 caractères) ; sans commune, 73 au plus. Le site passe à la ligne, sans troncature.
 7. `done.verification.etapes` ne liste que les étapes montrées ; le panneau « CHERCHÉ SANS RÉSULTAT » est hors lot.
-8. Vecteurs : `vecteurs/outil-apres-redaction.json` (le modèle rappelle un outil après la rédaction) et
-   `vecteurs/redaction.json` (il rédige). Produits par `vecteurs.py` : vrai pipeline, vrais outils, base servie,
-   modèle scripté ; remplacés par les trames de vrais tours à la fin du lot (témoin local accordé par Jarvis).
+8. Vecteurs, trames d'étape de trois VRAIS tours du témoin local du 02/12 (`results/demo/2026-12-02-b810-temoin-local/`,
+   v2x, `src_v2_sha` c2fb8b404e4c, réglages de la prod) : `vecteurs/outil-apres-redaction.json` (le modèle rappelle un
+   outil après chaque rédaction, 3 fois), `vecteurs/erreur-puis-redaction.json` (une erreur d'outil masquée, puis une
+   étape et la rédaction finale), `vecteurs/recherche-vide.json` (deux recherches vides, un profil à fin vide).
