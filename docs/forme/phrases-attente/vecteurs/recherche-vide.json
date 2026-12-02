@@ -1,0 +1,117 @@
+[
+ {
+  "type": "etape",
+  "texte": "Je cherche les formations qui peuvent te correspondre",
+  "n": 1,
+  "outil": "chercher_formations"
+ },
+ {
+  "type": "etape_fin",
+  "n": 1,
+  "trouve": 0,
+  "erreur": null,
+  "texte": "Rien de ce côté-là, je regarde autrement"
+ },
+ {
+  "type": "etape",
+  "texte": "Je regarde d'autres possibilités",
+  "n": 2,
+  "outil": "chercher_formations"
+ },
+ {
+  "type": "etape_fin",
+  "n": 2,
+  "trouve": 0,
+  "erreur": null,
+  "texte": "Rien de ce côté-là, je regarde autrement"
+ },
+ {
+  "type": "etape",
+  "texte": "Je vérifie dans les règles officielles des études de santé",
+  "n": 3,
+  "outil": "chercher_connaissance"
+ },
+ {
+  "type": "etape_fin",
+  "n": 3,
+  "trouve": 3,
+  "erreur": null,
+  "texte": "J'ai trouvé la règle officielle"
+ },
+ {
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 4,
+  "outil": "redaction"
+ },
+ {
+  "type": "etape",
+  "texte": "Je retrouve la formation dont tu parles",
+  "n": 5,
+  "outil": "trouver_formation"
+ },
+ {
+  "type": "etape_fin",
+  "n": 5,
+  "trouve": 10,
+  "erreur": null,
+  "texte": "10 formations possibles, je prends la bonne"
+ },
+ {
+  "type": "etape",
+  "texte": "Je vérifie dans les règles officielles sur les diplômes et les concours",
+  "n": 6,
+  "outil": "chercher_connaissance"
+ },
+ {
+  "type": "etape_fin",
+  "n": 6,
+  "trouve": 4,
+  "erreur": null,
+  "texte": "J'ai trouvé la règle officielle"
+ },
+ {
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 7,
+  "outil": "redaction"
+ },
+ {
+  "type": "etape",
+  "texte": "Je retiens ce que tu m'as dit",
+  "n": 8,
+  "outil": "mettre_a_jour_profil"
+ },
+ {
+  "type": "etape_fin",
+  "n": 8,
+  "trouve": null,
+  "erreur": null,
+  "texte": ""
+ },
+ {
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 9,
+  "outil": "redaction"
+ },
+ {
+  "type": "etape",
+  "texte": "Je vérifie dans les règles officielles",
+  "n": 10,
+  "outil": "chercher_connaissance"
+ },
+ {
+  "type": "etape_fin",
+  "n": 10,
+  "trouve": 0,
+  "erreur": null,
+  "texte": "Rien d'officiel là-dessus, je te le dirai"
+ },
+ {
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 11,
+  "outil": "redaction"
+ }
+]
