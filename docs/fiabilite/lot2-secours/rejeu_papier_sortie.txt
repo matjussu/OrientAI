@@ -1,0 +1,195 @@
+# Rejeu sur le papier, journal du 01/12 (ordre 2026-12-02-2103)
+
+## 1. Constantes mesurées sur les appels aboutis du journal
+
+Mistral : débit médian 168 jetons/s, premier octet médian 1.22 s ; Scaleway : 127 jetons/s, 0.92 s
+Estimateur de durée chez Mistral (premier octet + sortie / débit) contre la durée réelle, 206 appels : rapport réel/estimé p25 0.87, médiane 1.06, p75 1.51
+  mistral, recherche : 149 appels, durée p50 9.9 s, p90 35.8 s ; sortie p50 964, p90 4372 jetons
+  mistral, rédaction : 57 appels, durée p50 26.9 s, p90 67.2 s ; sortie p50 3498, p90 10606 jetons
+  scaleway, recherche : 22 appels, durée p50 18.0 s, p90 50.9 s ; sortie p50 2654, p90 6432 jetons
+  scaleway, rédaction : 15 appels, durée p50 26.0 s, p90 88.7 s ; sortie p50 4991, p90 9205 jetons
+Cache Mistral : appel qui suit un appel abouti du même tour, part de l'entrée en cache p50 0.81 (131 appels) ; premier appel d'un tour p50 0.00 (75 appels)
+
+## 2. Les 22 bascules
+
+rang | famille | motif | début de la panne (s) | perdu chez Mistral (s) | temps chez Scaleway (s) | appels Scaleway aboutis/coupés | coût Scaleway aboutis (USD) | durée du tour (s) | issue
+3 | Non reliée (témoins du m | muet en écrivant | 20 | 25 | 165 | 2/1 | 0.055 | 211 | coupé, fiches
+11 | Une formation ou un conc | muet, aucun octet | 1 | 15 | 111 | 3/0 | 0.136 | 129 | réponse
+12 | Question large à plusieu | muet en écrivant | 42 | 72 | 89 | 0/1 | 0.000 | 211 | coupé, vide
+14 | Question large à plusieu | lent | 29 | 38 | 142 | 0/1 | 0.000 | 210 | coupé, vide
+17 | Une formation ou un conc | muet en écrivant | 1 | 47 | 162 | 3/1 | 0.142 | 211 | coupé, fiches
+20 | Question large à plusieu | lent | 1 | 37 | 159 | 3/0 | 0.178 | 198 | réponse
+21 | Comparer ou choisir entr | lent | 1 | 27 | 183 | 2/1 | 0.145 | 210 | coupé, vide
+24 | Comparer ou choisir entr | muet, aucun octet | 6 | 15 | 18 | 3/0 | 0.102 | 40 | réponse
+28 | Vie pratique (argent, lo | muet, aucun octet | 10 | 15 | 12 | 1/0 | 0.041 | 39 | réponse
+29 | Comparer ou choisir entr | muet, aucun octet | 14 | 15 | 76 | 3/0 | 0.191 | 106 | réponse
+30 | Démarches et stratégie ( | muet, aucun octet | 16 | 15 | 21 | 1/0 | 0.055 | 55 | réponse
+33 | Chercher ou lister des f | muet, aucun octet | 14 | 15 | 138 | 5/0 | 0.276 | 169 | réponse
+38 | Chercher ou lister des f | muet en écrivant | 56 | 67 | 57 | 1/0 | 0.104 | 181 | réponse
+42 | Comparer ou choisir entr | muet, aucun octet | 1 | 15 | 168 | 3/0 | 0.228 | 188 | réponse
+46 | Vie pratique (argent, lo | muet, aucun octet | 56 | 15 | 91 | 1/0 | 0.060 | 164 | réponse
+50 | Non reliée (témoins du m | muet, aucun octet | 7 | 15 | 22 | 1/0 | 0.032 | 45 | réponse
+51 | Chercher ou lister des f | muet, aucun octet | 1 | 15 | 195 | 0/1 | 0.000 | 211 | coupé, vide
+59 | Question large à plusieu | lent | 66 | 38 | 85 | 1/0 | 0.079 | 191 | réponse
+63 | Une formation ou un conc | muet, aucun octet | 72 | 15 | 14 | 1/0 | 0.055 | 103 | réponse
+67 | Une formation ou un conc | muet en écrivant | 4 | 45 | 26 | 1/0 | 0.065 | 76 | réponse
+68 | Chercher ou lister des f | lent | 51 | 108 | 51 | 0/1 | 0.000 | 210 | coupé, fiches
+69 | Démarches et stratégie ( | lent | 12 | 85 | 43 | 2/0 | 0.113 | 142 | réponse
+  muet, aucun octet : 11 tours, perdu chez Mistral p50 15 s, tour p50 106 s, coupés 1
+  muet en écrivant : 5 tours, perdu chez Mistral p50 47 s, tour p50 211 s, coupés 3
+  lent : 6 tours, perdu chez Mistral p50 38 s, tour p50 204 s, coupés 3
+Tours coupés : 7 sur 22 basculés, 3 sur 60 non basculés (avec au moins un appel au cerveau)
+
+## 3. Mistral repart-il ? Ce que le journal permet d'approcher
+
+Le moteur ne relance jamais Mistral sur la même demande après un muet ou un lent (bascule collante) : le journal n'a AUCUNE relance directe. Approche indirecte : les appels à Mistral d'AUTRES tours partis peu après la fin d'une panne.
+  dans les 30 s après la fin d'une panne : 1 appels d'autres tours, 1 aboutis, 0 muets ou lents (100 % repartis)
+  dans les 60 s après la fin d'une panne : 12 appels d'autres tours, 9 aboutis, 3 muets ou lents (75 % repartis)
+  dans les 120 s après la fin d'une panne : 37 appels d'autres tours, 32 aboutis, 5 muets ou lents (86 % repartis)
+  dans les 300 s après la fin d'une panne : 182 appels d'autres tours, 166 aboutis, 16 muets ou lents (91 % repartis)
+  taux de panne de tous les appels à Mistral : 22 sur 231 (9.5 %)
+  pendant l'épisode (18:22-20:14 UTC) : 22 pannes sur 189 appels (11.6 %) ; hors épisode : 42 appels, 0 panne
+  premier appel abouti de Mistral après chaque panne (tout tour) : délai p50 112 s, premier octet p50 0.98 s (22 pannes)
+  Pannes successives dans un même tour : aucune mesurable (le reste du tour est parti chez Scaleway).
+
+## 4. Options rejouées sur les 22 bascules
+
+Hypothèses : chez Mistral, un appel aboutit en premier octet + sortie / débit (1.22 s + sortie / 168) ; le travail rendu par Scaleway est le même que Mistral aurait fait (même demande, même modèle GLM 5.3) ; un appel Scaleway coupé à l'échéance après plus que le p90 d'une rédaction chez Scaleway (89 s) est un emballement, que la même demande reproduirait chez Mistral (au moins ses secondes x 127/168, règle P1, SUPPOSÉ) ; plus court, il a été coupé faute de temps et sa taille est inconnue (rédaction médiane chez Mistral, issue « incertain »). Relance ratée : +15 s au moins (le silence qui la juge). Cache d'une relance : celui d'un appel suivant (0.81, SUPPOSÉ : non mesuré sur une relance). Un appel interrompu est facturé sans cache (console, rapport #380 section 1), dans toutes les options.
+
+rang | motif | aujourd'hui : durée, issue, coût Scaleway | relance réussie : durée, issue, coût du reste chez Mistral | relance ratée (+15 s) : durée, coupé
+3 | muet en écrivant | 211 s, coupé, fiches, 0.055 | 171 s, emballement, coupé (supposé), 0.100 | 211 s, coupé
+11 | muet, aucun octet | 129 s, réponse, 0.136 | 57 s, réponse, 0.045 | 144 s, réponse
+12 | muet en écrivant | 211 s, coupé, vide, 0.000 | 189 s, emballement, coupé (supposé), 0.050 | 211 s, coupé
+14 | lent | 210 s, coupé, vide, 0.000 | 175 s, emballement, coupé (supposé), 0.079 | 211 s, coupé
+17 | muet en écrivant | 211 s, coupé, fiches, 0.142 | 137 s, incertain (taille inconnue), 0.078 | 211 s, coupé
+20 | lent | 198 s, réponse, 0.178 | 132 s, réponse, 0.082 | 211 s, coupé
+21 | lent | 210 s, coupé, vide, 0.145 | 154 s, incertain (taille inconnue), 0.100 | 211 s, coupé
+24 | muet, aucun octet | 40 s, réponse, 0.102 | 45 s, réponse, 0.030 | 55 s, réponse
+28 | muet, aucun octet | 39 s, réponse, 0.041 | 41 s, réponse, 0.014 | 54 s, réponse
+29 | muet, aucun octet | 106 s, réponse, 0.191 | 114 s, réponse, 0.079 | 121 s, réponse
+30 | muet, aucun octet | 55 s, réponse, 0.055 | 53 s, réponse, 0.020 | 70 s, réponse
+33 | muet, aucun octet | 169 s, réponse, 0.276 | 156 s, réponse, 0.116 | 184 s, réponse
+38 | muet en écrivant | 181 s, réponse, 0.104 | 179 s, réponse, 0.049 | 196 s, réponse
+42 | muet, aucun octet | 188 s, réponse, 0.228 | 121 s, réponse, 0.096 | 203 s, réponse
+46 | muet, aucun octet | 164 s, réponse, 0.060 | 114 s, réponse, 0.033 | 179 s, réponse
+50 | muet, aucun octet | 45 s, réponse, 0.032 | 29 s, réponse, 0.009 | 60 s, réponse
+51 | muet, aucun octet | 211 s, coupé, vide, 0.000 | 163 s, emballement, coupé (supposé), 0.108 | 211 s, coupé
+59 | lent | 191 s, réponse, 0.079 | 163 s, réponse, 0.045 | 206 s, réponse
+63 | muet, aucun octet | 103 s, réponse, 0.055 | 102 s, réponse, 0.017 | 118 s, réponse
+67 | muet en écrivant | 76 s, réponse, 0.065 | 87 s, réponse, 0.032 | 91 s, réponse
+68 | lent | 210 s, coupé, fiches, 0.000 | 186 s, incertain (taille inconnue), 0.020 | 211 s, coupé
+69 | lent | 142 s, réponse, 0.113 | 145 s, réponse, 0.045 | 157 s, réponse
+
+Aujourd'hui (22 tours) : durée p50 175 s, 7 coupés, Scaleway (aboutis) 2.06 USD
+Option 1, relance réussie 50 % du temps : durée p50 attendue 166 s, coupés ou incertains attendus 7.5, coût du reste 1.82 USD
+Option 1, relance réussie 75 % du temps : durée p50 attendue 150 s, coupés ou incertains attendus 7.2, coût du reste 1.54 USD
+Option 1, relance réussie 86 % du temps : durée p50 attendue 145 s, coupés ou incertains attendus 7.1, coût du reste 1.41 USD
+  muet, aucun octet (11) : si la relance réussit, durée p50 102 s contre 106 aujourd'hui ; issues {'réponse': 10, 'emballement, coupé (supposé)': 1} contre coupés 1
+  muet en écrivant (5) : si la relance réussit, durée p50 171 s contre 211 aujourd'hui ; issues {'emballement, coupé (supposé)': 2, 'incertain (taille inconnue)': 1, 'réponse': 2} contre coupés 3
+  lent (6) : si la relance réussit, durée p50 158 s contre 204 aujourd'hui ; issues {'emballement, coupé (supposé)': 1, 'réponse': 3, 'incertain (taille inconnue)': 2} contre coupés 3
+
+Option 2, secours réservé aux vraies pannes (refus HTTP, réseau, aucun octet en 15 s) : les 11 « muet, aucun octet » basculent comme aujourd'hui ; les 11 autres restent chez Mistral.
+  3 muet en écrivant : Mistral s'était tu 15 s après 10 s d'écriture ; reprise inconnue (le journal coupe l'appel) ; sans reprise, attente jusqu'à l'échéance, à 166 s de là
+  12 muet en écrivant : Mistral s'était tu 15 s après 57 s d'écriture ; reprise inconnue (le journal coupe l'appel) ; sans reprise, attente jusqu'à l'échéance, à 96 s de là
+  14 lent à 19.9 jetons/s au moment de la bascule ; travail rendu par Scaleway : inconnu (coupé) jetons ; à ce débit, fin vers inconnue ()
+  17 muet en écrivant : Mistral s'était tu 15 s après 32 s d'écriture ; reprise inconnue (le journal coupe l'appel) ; sans reprise, attente jusqu'à l'échéance, à 162 s de là
+  20 lent à 6.0 jetons/s au moment de la bascule ; travail rendu par Scaleway : 3251 jetons ; à ce débit, fin vers 578 s (au-delà de 210 s)
+  21 lent à 2.9 jetons/s au moment de la bascule ; travail rendu par Scaleway : 12088 jetons ; à ce débit, fin vers 4149 s (au-delà de 210 s)
+  38 muet en écrivant : Mistral s'était tu 15 s après 52 s d'écriture ; reprise inconnue (le journal coupe l'appel) ; sans reprise, attente jusqu'à l'échéance, à 87 s de là
+  59 lent à 15.4 jetons/s au moment de la bascule ; travail rendu par Scaleway : 9323 jetons ; à ce débit, fin vers 710 s (au-delà de 210 s)
+  67 muet en écrivant : Mistral s'était tu 15 s après 30 s d'écriture ; reprise inconnue (le journal coupe l'appel) ; sans reprise, attente jusqu'à l'échéance, à 161 s de là
+  68 lent à 2.7 jetons/s au moment de la bascule ; travail rendu par Scaleway : inconnu (coupé) jetons ; à ce débit, fin vers inconnue ()
+  69 lent à 12.6 jetons/s au moment de la bascule ; travail rendu par Scaleway : 2308 jetons ; à ce débit, fin vers 279 s (au-delà de 210 s)
+  Témoin de ce que donne l'attente : les 3 appels Mistral restés sans bascule jusqu'à l'échéance (ReadTimeout).
+    43 (Chercher ou lister des f) : 9 s, issue coupé, fiches
+    62 (Question large à plusieu) : 210 s, issue coupé, vide
+    64 (Question large à plusieu) : 90 s, issue coupé, vide
+
+Garde de temps (option 3) : à quel moment du tour les appels Scaleway ont-ils commencé ?
+  3 : début 44 s, reste 166 s, durée 6 s, abouti
+  3 : début 50 s, reste 160 s, durée 7 s, abouti
+  3 : début 56 s, reste 154 s, durée 153 s, COUPÉ
+  11 : début 16 s, reste 194 s, durée 6 s, abouti
+  11 : début 22 s, reste 188 s, durée 51 s, abouti
+  11 : début 74 s, reste 136 s, durée 53 s, abouti
+  12 : début 114 s, reste 96 s, durée 89 s, COUPÉ
+  14 : début 67 s, reste 143 s, durée 142 s, COUPÉ
+  17 : début 48 s, reste 162 s, durée 8 s, abouti
+  17 : début 56 s, reste 154 s, durée 7 s, abouti
+  17 : début 62 s, reste 148 s, durée 92 s, abouti
+  17 : début 154 s, reste 56 s, durée 56 s, COUPÉ
+  20 : début 37 s, reste 173 s, durée 40 s, abouti
+  20 : début 77 s, reste 133 s, durée 37 s, abouti
+  20 : début 114 s, reste 96 s, durée 83 s, abouti
+  21 : début 27 s, reste 183 s, durée 139 s, abouti
+  21 : début 166 s, reste 44 s, durée 40 s, abouti
+  21 : début 206 s, reste 4 s, durée 3 s, COUPÉ
+  24 : début 21 s, reste 189 s, durée 1 s, abouti
+  24 : début 22 s, reste 188 s, durée 1 s, abouti
+  24 : début 23 s, reste 187 s, durée 16 s, abouti
+  28 : début 25 s, reste 185 s, durée 12 s, abouti
+  29 : début 29 s, reste 181 s, durée 17 s, abouti
+  29 : début 46 s, reste 164 s, durée 38 s, abouti
+  29 : début 84 s, reste 126 s, durée 21 s, abouti
+  30 : début 31 s, reste 179 s, durée 21 s, abouti
+  33 : début 29 s, reste 181 s, durée 14 s, abouti
+  33 : début 43 s, reste 167 s, durée 6 s, abouti
+  33 : début 49 s, reste 161 s, durée 31 s, abouti
+  33 : début 80 s, reste 130 s, durée 14 s, abouti
+  33 : début 94 s, reste 116 s, durée 73 s, abouti
+  38 : début 123 s, reste 87 s, durée 57 s, abouti
+  42 : début 16 s, reste 194 s, durée 46 s, abouti
+  42 : début 62 s, reste 148 s, durée 30 s, abouti
+  42 : début 92 s, reste 118 s, durée 92 s, abouti
+  46 : début 71 s, reste 139 s, durée 91 s, abouti
+  50 : début 22 s, reste 188 s, durée 22 s, abouti
+  51 : début 16 s, reste 194 s, durée 195 s, COUPÉ
+  59 : début 104 s, reste 106 s, durée 85 s, abouti
+  63 : début 87 s, reste 123 s, durée 14 s, abouti
+  67 : début 49 s, reste 161 s, durée 26 s, abouti
+  68 : début 159 s, reste 51 s, durée 51 s, COUPÉ
+  69 : début 97 s, reste 113 s, durée 19 s, abouti
+  69 : début 116 s, reste 94 s, durée 24 s, abouti
+
+## 5. Questions larges
+
+12 : 211 s, coupé, vide, 9 outils ; appels m 28 s raisonnement 4104, m 13 s raisonnement 1745, m 72 s FournisseurMuet, s 89 s ReadTimeout
+14 : 210 s, coupé, vide, 8 outils ; appels m 19 s raisonnement 3299, m 9 s raisonnement 1290, m 38 s FournisseurLent, s 142 s ReadTimeout
+20 : 198 s, réponse, 8 outils ; appels m 37 s FournisseurLent, s 40 s raisonnement 3012, s 37 s raisonnement 2800, s 83 s raisonnement 7624
+59 : 191 s, réponse, 7 outils ; appels m 13 s raisonnement 1416, m 53 s raisonnement 3157, m 38 s FournisseurLent, s 85 s raisonnement 8189
+62 : 211 s, coupé, vide, 0 outils ; appels m 210 s ReadTimeout
+64 : 211 s, coupé, vide, 8 outils ; appels m 58 s raisonnement 10114, m 61 s raisonnement 9666, m 90 s ReadTimeout
+
+Signaux mesurables contre les autres tours :
+  6 outils ou plus : 27 tours, dont 5 larges ; 8 coupés ; durée p50 154 s
+  7 outils ou plus : 18 tours, dont 5 larges ; 7 coupés ; durée p50 192 s
+  8 outils ou plus : 11 tours, dont 4 larges ; 5 coupés ; durée p50 198 s
+  raisonnement du premier appel : larges [1416, 3299, 4104, 10114] ; autres p50 789, p90 3605, max 7769 : ne sépare pas
+  points d'interrogation (pour mémoire, pas un mécanisme) : larges [0, 1, 1, 2, 2, 3] ; autres à 2 ou plus : 8 sur 61
+
+Rédiger à temps (plafond relié au temps restant, B149) : à l'instant T, arrêter de chercher et rédiger avec ce qui est rendu
+  T = 210 - p90 d'une rédaction chez Mistral = 143 s
+    3 (Non reliée (témoins du m, coupé, fiches) : 3 séries de recherches rendues avant T
+    12 (Question large à plusieu, coupé, vide) : 2 séries de recherches rendues avant T
+    14 (Question large à plusieu, coupé, vide) : 2 séries de recherches rendues avant T
+    17 (Une formation ou un conc, coupé, fiches) : 2 séries de recherches rendues avant T
+    21 (Comparer ou choisir entr, coupé, vide) : 0 séries de recherches rendues avant T
+    43 (Chercher ou lister des f, coupé, fiches) : 3 séries de recherches rendues avant T
+    51 (Chercher ou lister des f, coupé, vide) : 0 séries de recherches rendues avant T
+    62 (Question large à plusieu, coupé, vide) : 0 séries de recherches rendues avant T
+    64 (Question large à plusieu, coupé, vide) : 2 séries de recherches rendues avant T
+    68 (Chercher ou lister des f, coupé, fiches) : 2 séries de recherches rendues avant T
+    coupés qui auraient eu de quoi rédiger : 7 sur 10 ; tours répondus qui dépassaient T (rédaction avancée, réponse peut-être moins complète) : 11 [(7, 150), (20, 198), (25, 154), (33, 169), (38, 181), (40, 193), (42, 188), (44, 163), (46, 164), (59, 191), (82, 145)]
+  T = 210 - p50 d'une rédaction chez Mistral = 183 s
+    3 (Non reliée (témoins du m, coupé, fiches) : 3 séries de recherches rendues avant T
+    12 (Question large à plusieu, coupé, vide) : 2 séries de recherches rendues avant T
+    14 (Question large à plusieu, coupé, vide) : 2 séries de recherches rendues avant T
+    17 (Une formation ou un conc, coupé, fiches) : 3 séries de recherches rendues avant T
+    21 (Comparer ou choisir entr, coupé, vide) : 1 séries de recherches rendues avant T
+    43 (Chercher ou lister des f, coupé, fiches) : 3 séries de recherches rendues avant T
+    51 (Chercher ou lister des f, coupé, vide) : 0 séries de recherches rendues avant T
+    62 (Question large à plusieu, coupé, vide) : 0 séries de recherches rendues avant T
+    64 (Question large à plusieu, coupé, vide) : 2 séries de recherches rendues avant T
+    68 (Chercher ou lister des f, coupé, fiches) : 2 séries de recherches rendues avant T
+    coupés qui auraient eu de quoi rédiger : 8 sur 10 ; tours répondus qui dépassaient T (rédaction avancée, réponse peut-être moins complète) : 4 [(20, 198), (40, 193), (42, 188), (59, 191)]
+Coût compté des 6 questions larges : p50 0.077, max 0.179 USD (sans les appels interrompus)
