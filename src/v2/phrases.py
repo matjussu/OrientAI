@@ -24,7 +24,7 @@ from src.v2.outils import Resultat, sabotage
 
 # ── Textes ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 # Une entrée par phrase. Une paire (singulier, pluriel) quand la phrase compte : l'accord se choisit sur `n` (`_dire`).
-# Trois groupes, pour que chaque texte dise d'où vient son accord. Changer un texte, c'est changer une ligne ici.
+# Deux groupes, pour que chaque texte dise d'où vient son accord. Changer un texte, c'est changer une ligne ici.
 #
 # VALIDEES : validées par Matteo mot pour mot. Telegram 16278 (« Pour les phrases c'est parfait », 16290), puis 16294
 # sur la page de Jarvis 16292 (« Tout me va ») : les propositions de la conception de Claudette du 02/12, `ma_liste`
@@ -78,6 +78,11 @@ VALIDEES: dict[str, str | tuple[str, str]] = {
     "fin.metiers.rien": "Rien de sûr sur ce métier dans mes sources, je te le dirai",
     "liste.ajouter": ("Je la garde dans ta liste", "Je les garde dans ta liste"),
     "liste.retirer": ("Je la retire de ta liste", "Je les retire de ta liste"),
+    # Ajoutées en codant pour des cas que la conception ne nommait pas, validées par Matteo (16302, sur le message de
+    # Jarvis 16297 qui les citait mot pour mot).
+    "suites.formation": "Je regarde ce que tu peux faire après cette formation",      # suites sans suite connue
+    "fin.suites.parcours": "J'ai trouvé la suite de ce parcours",                    # chaîne de procédure du lot L4
+    "fin.metiers.formation.rien": "Rien de sûr sur les métiers après cette formation, je te le dirai",
 }
 # PAR_ANALOGIE : écrites dans la conception, absentes de la page montrée à Matteo (16292) ; validées par analogie par
 # Jarvis (02/12), à lui montrer sur le rendu.
@@ -86,13 +91,7 @@ PAR_ANALOGIE: dict[str, str | tuple[str, str]] = {
     "fin.suites.etablissement": "J'ai trouvé la suite prévue par l'établissement",
     "fin.metiers.sante": "J'ai trouvé la voie d'accès à ce métier",
 }
-# A_VALIDER : ajoutées en codant, pour des cas que la conception n'avait pas nommés ; Matteo ne les a pas vues.
-A_VALIDER: dict[str, str | tuple[str, str]] = {
-    "suites.formation": "Je regarde ce que tu peux faire après cette formation",      # suites sans suite connue
-    "fin.suites.parcours": "J'ai trouvé la suite de ce parcours",                    # chaîne de procédure du lot L4
-    "fin.metiers.formation.rien": "Rien de sûr sur les métiers après cette formation, je te le dirai",
-}
-TEXTES: dict[str, str | tuple[str, str]] = {**VALIDEES, **PAR_ANALOGIE, **A_VALIDER}
+TEXTES: dict[str, str | tuple[str, str]] = {**VALIDEES, **PAR_ANALOGIE}
 
 # Libellé d'un type de formation après « des » (une seule valeur de `types` dans la recherche). « BUT » est l'exemple
 # de Matteo (16278) ; les autres, validés par analogie (Jarvis, 02/12). Table à part de `outils.TYPES_PHRASE`, que lit

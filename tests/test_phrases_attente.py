@@ -69,7 +69,7 @@ def test_les_validees_restent_mot_pour_mot():
     assert ph.VALIDEES["redaction"] == "Je mets tout ça au clair pour toi"
     assert ph.VALIDEES["fin.vide"] == "Rien de ce côté-là, je regarde autrement"
     assert ph.VALIDEES["lire.autres"][1] == "J'en regarde {n} autres"
-    assert len({*ph.VALIDEES, *ph.PAR_ANALOGIE, *ph.A_VALIDER}) == len(ph.TEXTES)
+    assert len({*ph.VALIDEES, *ph.PAR_ANALOGIE}) == len(ph.TEXTES)
 
 
 # ── 2. Rejeu des appels réels ──────────────────────────────────────────────────────────────────────────────────────
