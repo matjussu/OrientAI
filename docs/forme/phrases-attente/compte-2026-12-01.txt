@@ -1,0 +1,64 @@
+tours (gestes question) : 66
+phrases distinctes du moteur : 176 ; occurrences : 396
+lignes hors gabarit : 66 occurrences, 66 distinctes
+  17 occ.   1 dist. 9 seances  S1 site: Claire lit votre question
+  50 occ.   1 dist. 9 seances  S2 site: silence 20 s
+  22 occ.   1 dist. 8 seances  S3 site: silence 60 s
+   0 occ.   0 dist. 0 seances  S4 site: reprise
+  44 occ.  38 dist. 8 seances  E1 chercher_formations
+   9 occ.   8 dist. 4 seances  E2 chercher_masters
+  15 occ.   8 dist. 5 seances  E3a suites, mention
+   2 occ.   1 dist. 2 seances  E3b suites, sans mention
+   9 occ.   9 dist. 4 seances  E4a metiers, metier
+   2 occ.   2 dist. 1 seances  E4b metiers, mention
+   3 occ.   1 dist. 3 seances  E4c metiers, id
+  22 occ.  18 dist. 7 seances  E5 trouver_formation
+  35 occ.   6 dist. 8 seances  E6a lire_fiche, ids
+  13 occ.  11 dist. 6 seances  E6b lire_fiche, id connu
+   0 occ.   0 dist. 0 seances  E6c lire_fiche, id inconnu
+   2 occ.   1 dist. 2 seances  E7 comparer
+   0 occ.   0 dist. 0 seances  E8 trouver_commune
+   0 occ.   0 dist. 0 seances  E9 lister_valeurs
+  16 occ.   2 dist. 9 seances  E10 mettre_a_jour_profil
+   1 occ.   1 dist. 1 seances  E11b chercher_connaissance, question
+  69 occ.  15 dist. 9 seances  E11a chercher_connaissance, theme
+   1 occ.   1 dist. 1 seances  E12 defaut j'utilise {nom}
+   3 occ.   1 dist. 2 seances  F0 erreur
+   5 occ.   1 dist. 4 seances  F1 recherche 0
+  34 occ.  23 dist. 8 seances  F2 recherche n
+   1 occ.   1 dist. 1 seances  F3 trouver_formation 0
+  18 occ.   8 dist. 7 seances  F4 trouver_formation n
+  30 occ.   5 dist. 8 seances  F5 fiches lues
+   8 occ.   1 dist. 7 seances  F6 connaissance 0
+   0 occ.   0 dist. 0 seances  F7 connaissance 0 + concours
+  37 occ.   4 dist. 8 seances  F8 connaissance n
+   0 occ.   0 dist. 0 seances  F9 suites prepa servie
+   0 occ.   0 dist. 0 seances  F10 suites Onisep
+   1 occ.   1 dist. 1 seances  F11 suites 0
+  12 occ.   6 dist. 6 seances  F12 suites n
+   1 occ.   1 dist. 1 seances  F13 metiers a preciser
+   0 occ.   0 dist. 0 seances  F14 metiers sante
+   0 occ.   0 dist. 0 seances  F15 metiers 0
+   3 occ.   2 dist. 2 seances  F16 metiers n
+JAMAIS VUS : ['S4 site: reprise', 'E6c lire_fiche, id inconnu', 'E8 trouver_commune', 'E9 lister_valeurs', 'F7 connaissance 0 + concours', 'F9 suites prepa servie', 'F10 suites Onisep', 'F14 metiers sante', 'F15 metiers 0']
+HORS GABARIT (20 premieres) :
+  1 'Claire est une intelligence artificielle. Elle peut se tromper : vérifiez les sources, ou '
+  1 'Des BTS en alternance près de Villepinte (93), en gestion-administration ou compta, avec u'
+  1 "D'après 27 fiches officielles"
+  1 "Je n'ai pas pu terminer ma réponse à temps."
+  1 "Voici ce que j'ai déjà vérifié dans les données officielles :"
+  1 '8 formations'
+  1 'BTS Comptabilité et gestion, en apprentissage'
+  1 'Lycée Eugène Delacroix, Drancy'
+  1 'BTS'
+  1 '2 ans'
+  1 '15'
+  1 'places'
+  1 "BTS Support à l'action managériale, en apprentissage"
+  1 'BTS Gestion de la PME, en apprentissage'
+  1 'Campus Formations et Métiers, Bobigny'
+  1 '20'
+  1 'WEC Formations, Chelles'
+  1 '80'
+  1 "CFA INSTITUT DE MANAGEMENT D'AUBERVILLIERS, Saint-Denis"
+  1 '50'
