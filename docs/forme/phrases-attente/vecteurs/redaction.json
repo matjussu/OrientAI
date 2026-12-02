@@ -1,0 +1,21 @@
+[
+ {
+  "type": "etape",
+  "texte": "Je regarde ce que tu peux faire après cette licence",
+  "n": 1,
+  "outil": "suites"
+ },
+ {
+  "type": "etape_fin",
+  "n": 1,
+  "trouve": 41,
+  "erreur": null,
+  "texte": "41 masters possibles"
+ },
+ {
+  "type": "etape",
+  "texte": "Je mets tout ça au clair pour toi",
+  "n": 2,
+  "outil": "redaction"
+ }
+]
