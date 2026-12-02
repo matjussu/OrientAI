@@ -40,7 +40,7 @@
 | 3 | lister_valeurs | je regarde les filières | (vide) | Je fais le tour des possibilités | (vide) |
 | 3 | suites | je cherche les suites officielles de la licence Informatique | 41 mentions de master | Je regarde ce que tu peux faire après cette licence | 41 masters possibles |
 | 3 | chercher_connaissance | je cherche encore dans les procédures officielles : les diplômes et concours | aucune page officielle ne couvre la question | Je vérifie un autre point des règles | Rien d'officiel là-dessus, je te le dirai |
-| 3 | chercher_formations | je cherche les formations ESSEC | aucune formation ne passe ces filtres | Je cherche les formations qui peuvent te correspondre | J'élargis un peu ma recherche |
+| 3 | chercher_formations | je cherche les formations ESSEC | aucune formation ne passe ces filtres | Je cherche les formations qui peuvent te correspondre | Rien de ce côté-là, je regarde autrement |
 | 3 | suites | je cherche les suites officielles de la licence Mathématiques | 25 mentions de master | Je regarde ce que tu peux faire après cette licence | 25 masters possibles |
 | 3 | lire_fiche | je lis encore une fiche | 1 fiche lue | J'en regarde une autre | C'est lu, je continue |
 | 3 | lire_fiche | je lis 3 fiches | 3 fiches lues | J'en regarde 3 autres | C'est lu, je continue |
@@ -61,19 +61,19 @@
 | 2 | chercher_connaissance | je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité | aucune page officielle ne couvre la question | Je vérifie dans les règles officielles | Rien d'officiel là-dessus, je te le dirai |
 | 2 | metiers | je cherche les métiers du licence Lettres | 78 métiers trouvés | Je regarde vers quels métiers ça mène | 78 métiers trouvés |
 | 2 | chercher_masters | je cherche les masters finance dans le département 75 | 23 formations trouvées | Je cherche les masters qui peuvent t'aller | 23 masters trouvés |
-| 2 | chercher_masters | je cherche les masters data dans le département 69 | aucune formation ne passe ces filtres | Je cherche les masters qui peuvent t'aller | J'élargis un peu ma recherche |
+| 2 | chercher_masters | je cherche les masters data dans le département 69 | aucune formation ne passe ces filtres | Je cherche les masters qui peuvent t'aller | Rien de ce côté-là, je regarde autrement |
 | 2 | suites | je cherche les suites officielles de la licence PCSI | recherche refusée, je la reformule | (rien) | (rien) |
 | 2 | trouver_formation | je retrouve « Epitech » | aucune formation ne correspond | Je retrouve la formation dont tu parles | Je cherche sous un autre nom |
 | 2 | trouver_formation | je retrouve « Bachelor ESSEC » | 10 formations proches | Je retrouve la formation dont tu parles | 10 formations possibles, je prends la bonne |
 | 2 | chercher_connaissance | je cherche encore dans les procédures officielles : les diplômes et concours | 4 extraits trouvés dans les pages officielles | Je vérifie un autre point des règles | J'ai trouvé la règle officielle |
 | 2 | chercher_formations | je cherche les formations BTS Management commercial opérationnel à Nantes | recherche refusée, je la reformule | (rien) | (rien) |
-| 2 | chercher_formations | je cherche les formations BUT Informatique à Bordeaux | aucune formation ne passe ces filtres | Je cherche des BUT près de Bordeaux | J'élargis un peu ma recherche |
+| 2 | chercher_formations | je cherche les formations BUT Informatique à Bordeaux | aucune formation ne passe ces filtres | Je cherche des BUT près de Bordeaux | Rien de ce côté-là, je regarde autrement |
 | 2 | chercher_formations | je cherche les formations BUT Informatique | 1 formation trouvée | Je cherche des BUT qui peuvent te correspondre | 1 formation trouvée |
 | 2 | metiers | je cherche le chemin vers le métier ingénieur du son | 1 métier trouvé | Je regarde comment on arrive à ce métier | J'ai trouvé le chemin vers ce métier |
 | 2 | metiers | je cherche le chemin vers le métier avocat | aucun métier relié dans mes sources | Je regarde comment on arrive à ce métier | Rien de sûr sur ce métier dans mes sources, je te le dirai |
 | 2 | metiers | je cherche le chemin vers le métier data scientist | 1 métier trouvé | Je regarde comment on arrive à ce métier | J'ai trouvé le chemin vers ce métier |
 | 2 | metiers | je cherche le chemin vers le métier ostéopathe | aucun métier relié dans mes sources | Je regarde comment on arrive à ce métier | Rien de sûr sur ce métier dans mes sources, je te le dirai |
-| 2 | chercher_formations | je cherche les formations ostéopathie | aucune formation ne passe ces filtres | Je cherche les formations qui peuvent te correspondre | J'élargis un peu ma recherche |
+| 2 | chercher_formations | je cherche les formations ostéopathie | aucune formation ne passe ces filtres | Je cherche les formations qui peuvent te correspondre | Rien de ce côté-là, je regarde autrement |
 | 2 | metiers | je cherche les métiers du BUT Informatique | 7 métiers trouvés | Je regarde vers quels métiers ça mène | 7 métiers trouvés |
 | 2 | metiers | je cherche le chemin vers le métier développeur | nom de métier à préciser | Je regarde comment on arrive à ce métier | Plusieurs métiers proches, je choisis le bon |
 | 2 | metiers | je cherche le chemin vers le métier développeur/euse informatique | 1 métier trouvé | Je regarde comment on arrive à ce métier | J'ai trouvé le chemin vers ce métier |
@@ -84,16 +84,16 @@
 | 2 | suites | je cherche les suites officielles de la licence MIASHS | recherche refusée, je la reformule | (rien) | (rien) |
 | 2 | suites | je cherche les suites officielles de la licence Mathématiques et informatique appliquées aux sciences… | 21 mentions de master | Je regarde ce que tu peux faire après cette licence | 21 masters possibles |
 | 2 | chercher_formations | je cherche les formations licences, BUT Informatique à Montpellier | 2 formations trouvées | Je cherche des formations près de Montpellier | 2 formations trouvées |
-| 2 | chercher_formations | je cherche les formations BUT Réseaux et télécommunications | aucune formation ne passe ces filtres | Je cherche des BUT qui peuvent te correspondre | J'élargis un peu ma recherche |
+| 2 | chercher_formations | je cherche les formations BUT Réseaux et télécommunications | aucune formation ne passe ces filtres | Je cherche des BUT qui peuvent te correspondre | Rien de ce côté-là, je regarde autrement |
 | 2 | mettre_a_jour_profil | je note ce que tu m'as dit | (vide) | (rien) | (rien) |
 | 2 | chercher_formations | je cherche les formations IFSI dans le département 21, 58, 71, 89 | 11 formations trouvées | Je cherche des formations en soins infirmiers qui peuvent te correspondre | 11 formations trouvées |
 | 2 | suites | je cherche les suites officielles de la licence MP2I | 3 mentions de master | Je regarde une autre piste | 3 voies possibles en deuxième année |
-| 2 | chercher_formations | je cherche les formations licences professionnelles en transport_logistique | aucune formation ne passe ces filtres | Je cherche des licences professionnelles qui peuvent te correspondre | J'élargis un peu ma recherche |
-| 2 | chercher_formations | je cherche encore les formations licences professionnelles en transport_logistique | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | J'élargis un peu ma recherche |
-| 2 | chercher_formations | je cherche les formations licences professionnelles logistique | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | J'élargis un peu ma recherche |
-| 2 | chercher_formations | je cherche les formations licences professionnelles logistique | aucune formation ne passe ces filtres | Je cherche des licences professionnelles qui peuvent te correspondre | J'élargis un peu ma recherche |
+| 2 | chercher_formations | je cherche les formations licences professionnelles en transport_logistique | aucune formation ne passe ces filtres | Je cherche des licences professionnelles qui peuvent te correspondre | Rien de ce côté-là, je regarde autrement |
+| 2 | chercher_formations | je cherche encore les formations licences professionnelles en transport_logistique | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | Rien de ce côté-là, je regarde autrement |
+| 2 | chercher_formations | je cherche les formations licences professionnelles logistique | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | Rien de ce côté-là, je regarde autrement |
+| 2 | chercher_formations | je cherche les formations licences professionnelles logistique | aucune formation ne passe ces filtres | Je cherche des licences professionnelles qui peuvent te correspondre | Rien de ce côté-là, je regarde autrement |
 | 2 | lister_valeurs | je regarde les secteurs de master | (vide) | Je fais le tour des possibilités | (vide) |
-| 2 | chercher_masters | je cherche les masters data | aucune formation ne passe ces filtres | Je cherche les masters qui peuvent t'aller | J'élargis un peu ma recherche |
+| 2 | chercher_masters | je cherche les masters data | aucune formation ne passe ces filtres | Je cherche les masters qui peuvent t'aller | Rien de ce côté-là, je regarde autrement |
 | 2 | chercher_connaissance | je cherche dans les procédures officielles : les diplômes et concours | 3 extraits trouvés dans les pages officielles | Je vérifie dans les règles officielles sur les diplômes et les concours | J'ai trouvé la règle officielle |
 | 2 | chercher_connaissance | je cherche dans les procédures officielles : Parcoursup | aucune page officielle ne couvre la question | Je vérifie dans les règles officielles de Parcoursup | Rien d'officiel là-dessus, je te le dirai |
 | 2 | lire_fiche | je lis 2 fiches | 2 fiches lues | J'en regarde 2 autres | C'est lu, je continue |
@@ -104,7 +104,7 @@
 | 2 | suites | je cherche les suites officielles de la licence PC | 1 mention de master | Je regarde les écoles ouvertes après ta prépa | 1 voie possible en deuxième année |
 | 2 | suites | je cherche les suites officielles de la licence TSI | 1 mention de master | Je regarde les écoles ouvertes après ta prépa | 1 voie possible en deuxième année |
 | 2 | suites | je cherche les suites officielles de la licence PCSI | 2 mentions de master | Je regarde une autre piste | 2 voies possibles en deuxième année |
-| 2 | chercher_masters | je cherche les masters Science and Technology | aucune formation ne passe ces filtres | Je cherche les masters qui peuvent t'aller | J'élargis un peu ma recherche |
+| 2 | chercher_masters | je cherche les masters Science and Technology | aucune formation ne passe ces filtres | Je cherche les masters qui peuvent t'aller | Rien de ce côté-là, je regarde autrement |
 | 1 | chercher_connaissance | je cherche dans les procédures officielles : Parcoursup | 3 extraits trouvés dans les pages officielles | Je vérifie dans les règles officielles de Parcoursup | J'ai trouvé la règle officielle |
 | 1 | chercher_formations | je cherche les formations Informatique Services informatiques aux organisations | 22 formations trouvées | Je cherche les formations qui peuvent te correspondre | 22 formations trouvées |
 | 1 | chercher_formations | je cherche les formations écoles d'ingénieurs, prépas (CPGE) | 95 formations trouvées | Je regarde d'autres possibilités | 95 formations trouvées |
@@ -144,16 +144,16 @@
 | 1 | chercher_formations | je cherche les formations licences Économie-gestion à Lyon | recherche refusée, je la reformule | (rien) | (rien) |
 | 1 | chercher_formations | je cherche les formations licences Economie et gestion Economie à Lyon | 5 formations trouvées | Je cherche des licences près de Lyon | 5 formations trouvées |
 | 1 | chercher_formations | je cherche les formations licences en économie et gestion dans le département 69 | 27 formations trouvées | Je cherche des licences qui peuvent te correspondre | 27 formations trouvées |
-| 1 | chercher_formations | je cherche les formations licences en transport_logistique | aucune formation ne passe ces filtres | Je cherche des licences qui peuvent te correspondre | J'élargis un peu ma recherche |
-| 1 | chercher_formations | je cherche les formations licences logistique | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | J'élargis un peu ma recherche |
-| 1 | chercher_formations | je cherche encore les formations licences logistique | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | J'élargis un peu ma recherche |
+| 1 | chercher_formations | je cherche les formations licences en transport_logistique | aucune formation ne passe ces filtres | Je cherche des licences qui peuvent te correspondre | Rien de ce côté-là, je regarde autrement |
+| 1 | chercher_formations | je cherche les formations licences logistique | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | Rien de ce côté-là, je regarde autrement |
+| 1 | chercher_formations | je cherche encore les formations licences logistique | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | Rien de ce côté-là, je regarde autrement |
 | 1 | chercher_formations | je cherche les formations BUT, BTS en transport_logistique | 11 formations trouvées | Je cherche les formations qui peuvent te correspondre | 11 formations trouvées |
-| 1 | chercher_formations | je cherche les formations BUT en transport_logistique | aucune formation ne passe ces filtres | Je cherche des BUT qui peuvent te correspondre | J'élargis un peu ma recherche |
+| 1 | chercher_formations | je cherche les formations BUT en transport_logistique | aucune formation ne passe ces filtres | Je cherche des BUT qui peuvent te correspondre | Rien de ce côté-là, je regarde autrement |
 | 1 | trouver_formation | je retrouve « licence de droit Assas » | 16 formations proches | Je retrouve la formation dont tu parles | 16 formations possibles, je prends la bonne |
 | 1 | chercher_formations | je cherche les formations licences Lettres | 171 formations trouvées | Je cherche des licences qui peuvent te correspondre | 171 formations trouvées |
-| 1 | chercher_masters | je cherche les masters données dans le département 69 | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | J'élargis un peu ma recherche |
+| 1 | chercher_masters | je cherche les masters données dans le département 69 | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | Rien de ce côté-là, je regarde autrement |
 | 1 | chercher_masters | je cherche les masters en informatique, maths dans le département 69 | 6 formations trouvées | Je regarde d'autres possibilités | 6 masters trouvés |
-| 1 | chercher_masters | je cherche les masters MIAGE dans le département 69 | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | J'élargis un peu ma recherche |
+| 1 | chercher_masters | je cherche les masters MIAGE dans le département 69 | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | Rien de ce côté-là, je regarde autrement |
 | 1 | suites | je cherche les suites officielles de la licence PC | recherche refusée, je la reformule | (rien) | (rien) |
 | 1 | suites | je cherche les suites officielles de la licence PC* | recherche refusée, je la reformule | (rien) | (rien) |
 | 1 | chercher_formations | je cherche les formations écoles d'ingénieurs | 39 formations trouvées | Je cherche des écoles d'ingénieurs qui peuvent te correspondre | 39 formations trouvées |
@@ -163,7 +163,7 @@
 | 1 | chercher_connaissance | je cherche dans les procédures officielles : « différence entre diplôme national, diplôme visé et titre… » | 4 extraits trouvés dans les pages officielles | Je vérifie dans les règles officielles | J'ai trouvé la règle officielle |
 | 1 | chercher_formations | je cherche les formations BTS Management Commercial Opérationnel à Nantes | 15 formations trouvées | Je cherche des BTS près de Nantes | 15 formations trouvées |
 | 1 | chercher_connaissance | je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité | 1 extrait trouvé dans les pages officielles | Je vérifie dans les règles officielles | J'ai trouvé la règle officielle |
-| 1 | chercher_formations | je cherche les formations BUT en informatique à Bordeaux | aucune formation ne passe ces filtres | Je cherche des BUT près de Bordeaux | J'élargis un peu ma recherche |
+| 1 | chercher_formations | je cherche les formations BUT en informatique à Bordeaux | aucune formation ne passe ces filtres | Je cherche des BUT près de Bordeaux | Rien de ce côté-là, je regarde autrement |
 | 1 | chercher_formations | je cherche les formations BUT Science des données | 15 formations trouvées | Je cherche des BUT qui peuvent te correspondre | 15 formations trouvées |
 | 1 | metiers | je cherche le chemin vers le métier expert-comptable | nom de métier à préciser | Je regarde comment on arrive à ce métier | Plusieurs métiers proches, je choisis le bon |
 | 1 | chercher_formations | je cherche les formations DCG | 200 formations trouvées | Je cherche des DCG qui peuvent te correspondre | 200 formations trouvées |
@@ -198,10 +198,10 @@
 | 1 | trouver_formation | je retrouve « MP2I lycée du Parc » | 10 formations proches | Je cherche sous un autre nom | 10 formations possibles, je prends la bonne |
 | 1 | chercher_formations | je cherche les formations licences, prépas universitaires Mathématiques | 3 formations trouvées | Je cherche les formations qui peuvent te correspondre | 3 formations trouvées |
 | 1 | chercher_connaissance | je cherche dans les procédures officielles : la réorientation | aucune page officielle ne couvre la question | Je vérifie dans les règles officielles sur la réorientation | Rien d'officiel là-dessus, je te le dirai |
-| 1 | chercher_formations | je cherche les formations licences L2 en économie et gestion | aucune formation ne passe ces filtres | Je cherche des licences qui peuvent te correspondre | J'élargis un peu ma recherche |
+| 1 | chercher_formations | je cherche les formations licences L2 en économie et gestion | aucune formation ne passe ces filtres | Je cherche des licences qui peuvent te correspondre | Rien de ce côté-là, je regarde autrement |
 | 1 | chercher_formations | je cherche les formations licences en économie et gestion | 33 formations trouvées | Je cherche des licences qui peuvent te correspondre | 33 formations trouvées |
 | 1 | chercher_formations | je cherche encore les formations licences en économie et gestion | 33 formations trouvées | Je regarde d'autres possibilités | 33 formations trouvées |
-| 1 | chercher_formations | je cherche encore les formations licences professionnelles logistique | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | J'élargis un peu ma recherche |
+| 1 | chercher_formations | je cherche encore les formations licences professionnelles logistique | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | Rien de ce côté-là, je regarde autrement |
 | 1 | chercher_connaissance | je cherche dans les procédures officielles : « Comment candidater en L2 ou L3 à l'université après un… » | 4 extraits trouvés dans les pages officielles | Je vérifie dans les règles officielles | J'ai trouvé la règle officielle |
 | 1 | trouver_formation | je retrouve « licence de droit Assas » | 19 formations proches | Je retrouve la formation dont tu parles | 19 formations possibles, je prends la bonne |
 | 1 | chercher_formations | je cherche les formations licences Lettres | 162 formations trouvées | Je cherche des licences qui peuvent te correspondre | 162 formations trouvées |
@@ -209,24 +209,24 @@
 | 1 | metiers | je cherche le chemin vers le métier correcteur/trice | 1 métier trouvé | Je regarde une autre piste | J'ai trouvé le chemin vers ce métier |
 | 1 | metiers | je cherche le chemin vers le métier chargé/e de communication interne | 1 métier trouvé | Je regarde une autre piste | J'ai trouvé le chemin vers ce métier |
 | 1 | metiers | je cherche le chemin vers le métier chargé/e des relations publiques | 1 métier trouvé | Je regarde une autre piste | J'ai trouvé le chemin vers ce métier |
-| 1 | chercher_masters | je cherche les masters données | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | J'élargis un peu ma recherche |
+| 1 | chercher_masters | je cherche les masters données | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | Rien de ce côté-là, je regarde autrement |
 | 1 | chercher_masters | je cherche les masters en informatique | 2 formations trouvées | Je regarde d'autres possibilités | 2 masters trouvés |
 | 1 | chercher_masters | je cherche les masters en économie et gestion | 15 formations trouvées | Je regarde d'autres possibilités | 15 masters trouvés |
 | 1 | chercher_formations | je cherche les formations prépas (CPGE), licences en physique-chimie à Lyon | 6 formations trouvées | Je cherche des formations près de Lyon | 6 formations trouvées |
 | 1 | chercher_formations | je cherche les formations écoles d'ingénieurs à Lyon | 20 formations trouvées | Je cherche des écoles d'ingénieurs près de Lyon | 20 formations trouvées |
 | 1 | chercher_connaissance | je cherche dans les procédures officielles : « Admissions parallèles en école d'ingénieurs pour les… » | aucune page officielle ne couvre la question | Je vérifie dans les règles officielles | Rien d'officiel là-dessus, je te le dirai |
-| 1 | chercher_formations | je cherche les formations Epitech | aucune formation ne passe ces filtres | Je cherche les formations qui peuvent te correspondre | J'élargis un peu ma recherche |
+| 1 | chercher_formations | je cherche les formations Epitech | aucune formation ne passe ces filtres | Je cherche les formations qui peuvent te correspondre | Rien de ce côté-là, je regarde autrement |
 | 1 | trouver_formation | je retrouve « bachelor ESSEC » | 10 formations proches | Je retrouve la formation dont tu parles | 10 formations possibles, je prends la bonne |
 | 1 | chercher_formations | je cherche les formations bachelor | 215 formations trouvées | Je regarde d'autres possibilités | 215 formations trouvées |
 | 1 | chercher_formations | je cherche les formations bachelor à Cergy | 3 formations trouvées | Je cherche des formations près de Cergy | 3 formations trouvées |
 | 1 | chercher_formations | je cherche les formations BBA | 10 formations trouvées | Je cherche les formations qui peuvent te correspondre | 10 formations trouvées |
 | 1 | chercher_formations | je cherche les formations BTS Management Commercial Opérationnel à Nantes | 13 formations trouvées | Je cherche des BTS près de Nantes | 13 formations trouvées |
 | 1 | chercher_formations | je cherche les formations BUT Informatique dans le département 33 | 1 formation trouvée | Je cherche des BUT qui peuvent te correspondre | 1 formation trouvée |
-| 1 | chercher_formations | je cherche les formations BUT Informatique | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | J'élargis un peu ma recherche |
+| 1 | chercher_formations | je cherche les formations BUT Informatique | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | Rien de ce côté-là, je regarde autrement |
 | 1 | chercher_formations | je cherche les formations licences science des données | 3 formations trouvées | Je cherche des licences qui peuvent te correspondre | 3 formations trouvées |
 | 1 | chercher_formations | je cherche les formations prépas (CPGE) MPSI MP2I | 166 formations trouvées | Je cherche des prépas qui peuvent te correspondre | 166 formations trouvées |
 | 1 | chercher_formations | je cherche les formations écoles d'ingénieurs | 700 formations trouvées | Je cherche des écoles d'ingénieurs qui peuvent te correspondre | 700 formations trouvées |
-| 1 | chercher_formations | je cherche les formations ostéo | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | J'élargis un peu ma recherche |
+| 1 | chercher_formations | je cherche les formations ostéo | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | Rien de ce côté-là, je regarde autrement |
 | 1 | metiers | je cherche le chemin vers le métier expert-comptable | aucun métier relié dans mes sources | Je regarde comment on arrive à ce métier | Rien de sûr sur ce métier dans mes sources, je te le dirai |
 | 1 | metiers | je cherche le chemin vers le métier administrateur/trice de base de données | 1 métier trouvé | Je regarde une autre piste | J'ai trouvé le chemin vers ce métier |
 | 1 | metiers | je cherche le chemin vers le métier administrateur/trice de réseaux | 1 métier trouvé | Je regarde une autre piste | J'ai trouvé le chemin vers ce métier |
@@ -247,7 +247,7 @@
 | 1 | chercher_formations | je cherche les formations licences, BUT Informatique Mathématiques et informatique à Montpellier | recherche refusée, je la reformule | (rien) | (rien) |
 | 1 | chercher_formations | je cherche les formations licences mathématiques et informatique | 89 formations trouvées | Je cherche des licences qui peuvent te correspondre | 89 formations trouvées |
 | 1 | chercher_formations | je cherche les formations BTS, BUT Services informatiques aux organisations Réseaux et télécommunications Informatique Cybersécurité, informatique et réseaux, électronique industrielle | recherche refusée, je la reformule | (rien) | (rien) |
-| 1 | chercher_formations | je cherche les formations formations professionnelles (titres et certifications), FCIL, DEUST cyber | aucune formation ne passe ces filtres | Je cherche les formations qui peuvent te correspondre | J'élargis un peu ma recherche |
+| 1 | chercher_formations | je cherche les formations formations professionnelles (titres et certifications), FCIL, DEUST cyber | aucune formation ne passe ces filtres | Je cherche les formations qui peuvent te correspondre | Rien de ce côté-là, je regarde autrement |
 | 1 | chercher_formations | je cherche les formations BTS, BUT Services informatiques aux organisations Réseaux et télécommunications Informatique Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | 10 formations trouvées | Je regarde d'autres possibilités | 10 formations trouvées |
 | 1 | trouver_formation | je retrouve « MPSI Parc » | 10 formations proches | Je retrouve la formation dont tu parles | 10 formations possibles, je prends la bonne |
 | 1 | trouver_formation | je retrouve « MP2I Parc » | 10 formations proches | Je cherche sous un autre nom | 10 formations possibles, je prends la bonne |
@@ -278,8 +278,8 @@
 | 1 | chercher_formations | je cherche les formations business | 49 formations trouvées | Je cherche les formations qui peuvent te correspondre | 49 formations trouvées |
 | 1 | chercher_formations | je cherche les formations commerce | 582 formations trouvées | Je regarde d'autres possibilités | 582 formations trouvées |
 | 1 | chercher_connaissance | je cherche dans les procédures officielles : « concours Sésame : quelles écoles de commerce, quelles… » | aucune page officielle ne couvre la question | Je vérifie dans les règles officielles | Rien d'officiel là-dessus, je te le dirai |
-| 1 | chercher_formations | je cherche les formations CESEM | aucune formation ne passe ces filtres | Je cherche les formations qui peuvent te correspondre | J'élargis un peu ma recherche |
-| 1 | chercher_formations | je cherche les formations Sésame | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | J'élargis un peu ma recherche |
+| 1 | chercher_formations | je cherche les formations CESEM | aucune formation ne passe ces filtres | Je cherche les formations qui peuvent te correspondre | Rien de ce côté-là, je regarde autrement |
+| 1 | chercher_formations | je cherche les formations Sésame | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | Rien de ce côté-là, je regarde autrement |
 | 1 | chercher_formations | je cherche les formations commerce | 582 formations trouvées | Je cherche les formations qui peuvent te correspondre | 582 formations trouvées |
 | 1 | trouver_formation | je retrouve « IESEG école de commerce post-bac » | 10 formations proches | Je retrouve la formation dont tu parles | 10 formations possibles, je prends la bonne |
 | 1 | chercher_connaissance | je cherche dans les procédures officielles : « Écoles de commerce et management : admission après bac+2,… » | aucune page officielle ne couvre la question | Je vérifie dans les règles officielles | Rien d'officiel là-dessus, je te le dirai |
@@ -290,9 +290,9 @@
 | 1 | chercher_connaissance | je cherche dans les procédures officielles : « salaire des diplômés à la sortie d'une école de commerce » | 1 extrait trouvé dans les pages officielles | Je vérifie dans les règles officielles | J'ai trouvé la règle officielle |
 | 1 | trouver_formation | je retrouve « ESSEC BBA bachelor » | 10 formations proches | Je retrouve la formation dont tu parles | 10 formations possibles, je prends la bonne |
 | 1 | chercher_formations | je cherche les formations commerce en économie et gestion | 565 formations trouvées | Je cherche les formations qui peuvent te correspondre | 565 formations trouvées |
-| 1 | chercher_formations | je cherche les formations après le bac en économie et gestion | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | J'élargis un peu ma recherche |
+| 1 | chercher_formations | je cherche les formations après le bac en économie et gestion | aucune formation ne passe ces filtres | Je regarde d'autres possibilités | Rien de ce côté-là, je regarde autrement |
 | 1 | chercher_formations | je cherche les formations bachelor en économie et gestion | 179 formations trouvées | Je cherche les formations qui peuvent te correspondre | 179 formations trouvées |
-| 1 | chercher_formations | je cherche les formations Sésame | aucune formation ne passe ces filtres | Je cherche les formations qui peuvent te correspondre | J'élargis un peu ma recherche |
+| 1 | chercher_formations | je cherche les formations Sésame | aucune formation ne passe ces filtres | Je cherche les formations qui peuvent te correspondre | Rien de ce côté-là, je regarde autrement |
 | 1 | chercher_connaissance | je cherche encore dans les procédures officielles : l'admission | aucune page officielle ne couvre la question | Je vérifie un autre point des règles | Rien d'officiel là-dessus, je te le dirai |
 | 1 | chercher_connaissance | je cherche dans les procédures officielles : MonMaster | 3 extraits trouvés dans les pages officielles | Je vérifie dans les règles officielles de Mon Master | J'ai trouvé la règle officielle |
 | 1 | chercher_connaissance | je cherche dans les procédures officielles : « montant des droits d'inscription à l'université en licence » | 1 extrait trouvé dans les pages officielles | Je vérifie dans les règles officielles | J'ai trouvé la règle officielle |

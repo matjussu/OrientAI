@@ -281,7 +281,7 @@ def test_profil_dit_une_fois_par_tour():
 @pytest.mark.parametrize("nom, args, res, attendu", [
     ("chercher_formations", {}, Resultat(texte="", meta={"nb_resultats": 6}), "6 formations trouvées"),
     ("chercher_formations", {}, Resultat(texte="", meta={"nb_resultats": 1}), "1 formation trouvée"),
-    ("chercher_masters", {}, Resultat(texte="", meta={"nb_resultats": 0}), "J'élargis un peu ma recherche"),
+    ("chercher_masters", {}, Resultat(texte="", meta={"nb_resultats": 0}), "Rien de ce côté-là, je regarde autrement"),
     ("chercher_masters", {}, Resultat(texte="", meta={"nb_resultats": 12}), "12 masters trouvés"),
     ("lire_fiche", {}, Resultat(texte="", ids=["psup:1", "psup:2"]), "C'est lu, je continue"),
     ("chercher_connaissance", {}, Resultat(texte="", meta={"sections": []}), "Rien d'officiel là-dessus, je te le dirai"),
