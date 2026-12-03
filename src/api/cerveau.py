@@ -57,6 +57,18 @@ canary rougit) :
 Journal par appel (ordre 2026-10-26-1100, go de Matteo 13470) : chaque entrée de `Releve.fournisseurs` porte aussi les
 jetons de la réponse (`comptage.detail_appel` : entree, cache, sortie, raisonnement, fin, et cache_cree chez Scaleway).
 Le journal du tour la reprend dans son champ `appels` (`src/api/v2.py`, `_journal`).
+
+Relance du principal avant la bascule (lot 2, ordre 2026-12-03-0027, décision de Matteo 16379, option 1 de
+`docs/fiabilite/lot2-secours/CONCEPTION.md`) : sous `ORIENTIA_CERVEAU_RELANCE=1` et Mistral principal, un appel muet ou
+lent (`collante`) repart UNE fois chez Mistral, avec ce qui reste de son délai, avant de basculer. La bascule collante
+n'est posée qu'après l'échec de la relance. Un refus HTTP ou une erreur réseau (panne franche) bascule tout de suite,
+sans relance ; un dépassement de temps ne relance ni ne bascule (P1). Interrupteur éteint par défaut (absent ou `0`) :
+le code d'avant, à l'identique, journal et `/health` compris. Pourquoi : le 01/12, 22 bascules, 175 s de médiane par
+tour basculé contre 56 s sans ; gain ESTIMÉ sur papier à 150 s si la relance repart 3 fois sur 4 (rejeu de la
+conception, section 1.4). **Non établi** : que la même demande, relancée tout de suite, reparte (conception, section
+1.5) ; seul un épisode de pannes interrupteur allumé le mesurera, par l'entrée `relance` du journal.
+Leviers : `relance_absente` (l'interrupteur allumé ne relance pas), `relance_sans_borne` (relance tant qu'il reste du
+temps, au lieu d'une fois).
 """
 from __future__ import annotations
 
@@ -82,7 +94,8 @@ STATUTS_BASCULE = frozenset({401, 402, 403, 404, 410, 423, 429})
 SABOTAGES = ("scaleway_en_panne", "mistral_en_panne", "bascule_absente", "depassement_rejoue",
              "modele_secours_non_controle", "appel_sans_cache", "appel_non_journalise", "silence_ignoree",
              "silence_mistral_ignore", "lenteur_ignoree", "bascule_non_collante", "pause_comptee",
-             "controle_apres_fin", "collant_garde_apres_echec", "plancher_reel_ignore")
+             "controle_apres_fin", "collant_garde_apres_echec", "plancher_reel_ignore", "relance_absente",
+             "relance_sans_borne")
 # Secours permis sous un cerveau Mistral (ordre 2026-11-24-0720). Sous Scaleway, le secours est toujours Mistral.
 SECOURS_PERMIS = ("scaleway",)
 
@@ -125,6 +138,22 @@ def choix() -> dict:
     return {"demande": demande, "actif": actif, "secours": secours, "anomalie": anomalie}
 
 
+# Valeurs de `ORIENTIA_CERVEAU_RELANCE` : nombre de relances du principal par appel, avant la bascule (lot 2).
+RELANCES_PERMISES = ("0", "1")
+# Levier `relance_sans_borne` seulement (jamais en prod) : garde contre une boucle sans fin sur un faux client sans délai.
+BORNE_LEVIER = 20
+
+
+def relance() -> dict:
+    """`ORIENTIA_CERVEAU_RELANCE`, lue au démarrage : `relances` (0 ou 1) et `anomalie`. Absente : 0, le code d'avant.
+    Une valeur inconnue n'allume rien et le dit (`/health`, le canary rougit sur une anomalie du cerveau)."""
+    brut = (os.environ.get("ORIENTIA_CERVEAU_RELANCE") or "0").strip()
+    if brut in RELANCES_PERMISES:
+        return {"relances": int(brut), "anomalie": None}
+    return {"relances": 0, "anomalie": f"ORIENTIA_CERVEAU_RELANCE={brut!r} inconnue ; connues : "
+                                      f"{', '.join(RELANCES_PERMISES)} ; aucune relance"}
+
+
 def sante(c: dict) -> dict:
     """Bloc `cerveau` de `/health` : le fournisseur actif, son modèle et son serveur, le secours. `silence_s` : le seuil
     du fournisseur muet (B172) ; sous un Mistral principal avec secours, l'actif le porte aussi, avec son débit minimal
@@ -146,7 +175,12 @@ def sante(c: dict) -> dict:
                                     "caracteres_min": CARACTERES_MIN_REEL}}}
     else:
         actif = {"actif": "mistral", "modele": MODELE, "serveur": SERVEUR, "secours": None}
-    return {**actif, "demande": c["demande"], "anomalie": c["anomalie"], "sabotage": _sabotage()}
+    rl = relance()
+    # Lot 2 : la clé `relance` n'apparaît qu'interrupteur allumé, sous Mistral principal avec secours (seul cas où elle
+    # agit) ; éteint, le bloc garde sa forme d'avant.
+    if rl["relances"] and actif["actif"] == "mistral" and actif["secours"]:
+        actif["relance"] = rl["relances"]
+    return {**actif, "demande": c["demande"], "anomalie": c["anomalie"] or rl["anomalie"], "sabotage": _sabotage()}
 
 
 def doit_basculer(e: Exception) -> bool:
@@ -217,23 +251,36 @@ class _ChatCerveau:
             motif = f"collant : {c.collant}"            # B685 : le principal a été muet ou lent plus tôt dans ce tour
         else:
             motif = None
-        if motif is None:
+        essai = 0
+        while motif is None:
+            # Lot 2 : essai 0, l'appel d'avant, demande inchangée ; essai 1 et plus, une relance du principal avec ce
+            # qui reste du délai (le secours, ensuite, reçoit ce qui reste après la relance).
+            kw_p = {**kw, "model": c.modele_de(principal)}
+            if essai and "timeout_ms" in kw:
+                kw_p["timeout_ms"] = int(kw["timeout_ms"] - ecoule * 1000)
             t0 = c.horloge()
             try:
                 if _sabotage() == f"{principal}_en_panne":
                     raise panne_simulee(principal)
-                r = sdk_p.chat.complete(**{**kw, "model": c.modele_de(principal)})
+                r = sdk_p.chat.complete(**kw_p)
                 if _sabotage() != "appel_non_journalise":
                     c.releve.fournisseurs.append(entree_appel(principal, c.horloge() - t0, r,
-                                                              **c.mesure_flux(principal)))
+                                                              **c.mesure_flux(principal),
+                                                              **({"relance": True} if essai else {})))
                 return r
             except Exception as e:  # noqa: BLE001 - trié par doit_basculer, sinon remonté tel quel au pipeline
-                ecoule = c.horloge() - t0
-                c.releve.fournisseurs.append(entree_appel(principal, ecoule, echec=_motif(e),
-                                                          **c.mesure_flux(principal)))
+                duree = c.horloge() - t0
+                ecoule += duree
+                c.releve.fournisseurs.append(entree_appel(principal, duree, echec=_motif(e),
+                                                          **c.mesure_flux(principal),
+                                                          **({"relance": True} if essai else {})))
                 if _sabotage() == "bascule_absente" or not doit_basculer(e):
                     raise
-                erreur, motif = e, _motif(e)
+                erreur = e
+                if collante(e) and c.peut_relancer(essai, kw, ecoule):
+                    essai += 1
+                    continue
+                motif = _motif(e)
                 if collante(e):
                     c.collant = motif
         # Secours : même demande, nom du modèle chez le secours, et ce qui reste du délai que le pipeline a donné.
@@ -275,7 +322,7 @@ class ClientCerveau:
     l'embedding restent toujours chez Mistral, quel que soit le principal."""
 
     def __init__(self, sdk_mistral, sdk_scaleway, horloge: Callable[[], float] = time.monotonic, flux=None,
-                 principal: str = "scaleway", flux_mistral=None):
+                 principal: str = "scaleway", flux_mistral=None, relances: int = 0):
         from src.eval.multiversion.comptage import ClientCompte
         if principal not in FOURNISSEURS:
             raise ValueError(f"principal {principal!r} inconnu ; connus : {', '.join(FOURNISSEURS)}")
@@ -285,6 +332,8 @@ class ClientCerveau:
         self.secours = "mistral" if principal == "scaleway" else "scaleway"
         self.modele_demande = self.modele_de(principal)
         self.horloge = horloge
+        # Lot 2 : relances du principal par appel avant la bascule, sous Mistral principal seulement (0 : code d'avant).
+        self.relances = relances if principal == "mistral" else 0
         self.flux = flux          # `flux_scaleway.TransportFlux` sous le SDK de Scaleway (B172), ou None
         self.flux_mistral = flux_mistral   # `flux_mistral.TransportFluxMistral` sous le SDK de Mistral (B685), ou None
         for f in (flux, flux_mistral):
@@ -298,6 +347,16 @@ class ClientCerveau:
     def modele_de(fournisseur: str) -> str:
         from src.v2.pipeline import MODELE
         return MODELE_SCALEWAY if fournisseur == "scaleway" else MODELE
+
+    def peut_relancer(self, essai: int, kw: dict, ecoule: float) -> bool:
+        """Après un muet ou un lent du principal (`collante`) : relancer, s'il reste une relance à cet appel et du temps
+        dans son délai. Une fois par appel, pas une fois par tour ; levier `relance_sans_borne` : sans compte."""
+        s = _sabotage()
+        if not self.relances or s == "relance_absente":
+            return False
+        if essai >= (BORNE_LEVIER if s == "relance_sans_borne" else self.relances):
+            return False
+        return "timeout_ms" not in kw or kw["timeout_ms"] - ecoule * 1000 >= 1
 
     def compteur(self, fournisseur: str):
         return self.scaleway if fournisseur == "scaleway" else self.mistral

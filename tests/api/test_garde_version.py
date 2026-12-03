@@ -20,7 +20,7 @@ PROD = json.loads((RACINE / "tests/fixtures/health_prod_v2_2026-11-28.json").rea
 MAIN = {"commit": "a761a959", "branche": "main"}
 BASE = Path("/x/base_etape_c.sqlite")
 VARIABLES = ("ORIENTIA_CERVEAU", "ORIENTIA_CERVEAU_SECOURS", "ORIENTIA_VERIFICATEUR", "ORIENTIA_ECHEANCE_S",
-             "SCALEWAY_API_KEY", "RAILWAY_PROJECT_ID", "ORIENTIA_GARDE_VERSION")
+             "SCALEWAY_API_KEY", "RAILWAY_PROJECT_ID", "ORIENTIA_GARDE_VERSION", "ORIENTIA_CERVEAU_RELANCE")
 
 
 @pytest.fixture
@@ -84,7 +84,19 @@ def test_branche_autre_que_main_avertit(env_vierge, branche):
 def test_prod_injoignable_le_dit_sans_lever(env_vierge):
     lignes = gv.bilan(local(), MAIN, BASE, None, "URLError: <urlopen error timed out>")
     assert any(n == "alerte" and "prod injoignable (URLError" in t for n, t in lignes)
-    assert sum("réglage" in t for _, t in lignes) == 3
+    # Quatre réglages depuis le lot 2 (ordre 2026-12-03-0027) : la relance du cerveau s'ajoute aux trois du 28/11.
+    assert sum("réglage" in t for _, t in lignes) == 4
+
+
+def test_relance_allumee_en_local_est_un_ecart_avec_la_prod(env_vierge):
+    """Lot 2 : la prod du 28/11 n'a pas de clé `relance` (interrupteur éteint). Allumée en local, la garde le dit ;
+    éteinte, aucun écart (`test_reglages_prod_rendent_les_trois_valeurs_de_la_prod`)."""
+    for k, v in reglages_prod().items():
+        env_vierge.setenv(k, v)
+    env_vierge.setenv("SCALEWAY_API_KEY", "factice")
+    env_vierge.setenv("ORIENTIA_CERVEAU_RELANCE", "1")
+    a = alertes(gv.bilan(local(), MAIN, BASE, PROD, None))
+    assert len(a) == 1 and "ORIENTIA_CERVEAU_RELANCE" in a[0] and "local 1 / prod None" in a[0], a
 
 
 def test_annoncer_journalise_et_ne_leve_jamais(env_vierge, caplog):

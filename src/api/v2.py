@@ -511,6 +511,8 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None, mode_verificateu
     # Ordre 2026-11-24-0720 : Mistral principal, Scaleway en secours, sur `ORIENTIA_CERVEAU_SECOURS=scaleway` seulement.
     avec_secours = scaleway or c.get("secours") == "scaleway"
     cle_scaleway = os.environ.get("SCALEWAY_API_KEY") if avec_secours else None
+    # Lot 2 (ordre 2026-12-03-0027) : relance de Mistral avant la bascule, `ORIENTIA_CERVEAU_RELANCE`, éteinte par défaut.
+    relances = cerveau.relance()["relances"]
 
     def fabriquer():
         # B685 : sous Mistral principal avec Scaleway en secours, le cerveau chez Mistral passe en flux (silence et débit
@@ -526,7 +528,8 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None, mode_verificateu
             client = cerveau.ClientCerveau(sdk, Mistral(api_key=cle_scaleway, server_url=cerveau.SERVEUR_SCALEWAY,
                                                         timeout_ms=TIMEOUT_MS,
                                                         client=httpx.Client(follow_redirects=True, transport=flux)),
-                                           flux=flux, principal=c["actif"], flux_mistral=flux_mistral)
+                                           flux=flux, principal=c["actif"], flux_mistral=flux_mistral,
+                                           relances=relances)
         else:
             client = ClientCompte(sdk)
         return client, Pipeline(client, outils=outils, prompt=prompt_version(),
@@ -623,6 +626,8 @@ def demarrer() -> ServiceV2:
     choix_cerveau = cerveau.choix()
     if choix_cerveau["anomalie"]:
         logger.warning("v2 : cerveau servi par Mistral : %s", choix_cerveau["anomalie"])
+    if cerveau.relance()["anomalie"]:
+        logger.warning("v2 : %s", cerveau.relance()["anomalie"])
     choix_verificateur = mode_verificateur.choix()
     if choix_verificateur["anomalie"]:
         logger.warning("v2 : vérificateur en mode actif : %s", choix_verificateur["anomalie"])
@@ -1313,7 +1318,21 @@ def appels_cerveau(releve) -> list[dict] | None:
             for a in list(releve.appels) if a.modele == MODELE and a.type == "complete"]
 
 
-CHAMPS_CERVEAU = ("fournisseur", "secondes", "echec", "secours", "motif")
+CHAMPS_CERVEAU = ("fournisseur", "secondes", "echec", "secours", "motif", "relance")
+
+
+def relances_du_tour(cerveau_: list | None) -> list[dict] | None:
+    """Lot 2 (ordre 2026-12-03-0027) : une entrée par relance de Mistral dans le tour, de quoi mesurer le gain réel après
+    allumage. `perdu_s` : l'appel muet ou lent qui l'a provoquée ; `secondes` : la relance ; `issue` : `repartie`, ou le
+    motif de son échec (suivi de la bascule chez le secours, ou d'une erreur remontée au pipeline). None sans relance :
+    interrupteur éteint, la ligne du tour garde sa forme d'avant."""
+    out = []
+    for i, x in enumerate(cerveau_ or []):
+        if x.get("relance"):
+            avant = cerveau_[i - 1] if i else {}
+            out.append({"perdu_s": avant.get("secondes"), "motif": avant.get("echec"), "secondes": x.get("secondes"),
+                        "issue": x.get("echec") or "repartie"})
+    return out or None
 
 
 def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage: dict | None = None,
@@ -1367,5 +1386,7 @@ def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage:
         # Ordre 2026-10-26-1100 : une entrée par appel au cerveau, dans l'ordre (fournisseur, secondes, entree, cache,
         # sortie, raisonnement, fin, et echec, secours, motif) ; None sans relevé.
         "appels": appels,
+        # Lot 2 : la relance de Mistral avant la bascule, seulement quand il y en a eu une (sinon, ligne d'avant).
+        **({"relance": rl} if (rl := relances_du_tour(cerveau_)) else {}),
         **({"evenement": evenement} if evenement else {})},
         ensure_ascii=False))
