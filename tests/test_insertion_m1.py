@@ -372,3 +372,106 @@ def test_mesure_choix10_sans_phrase_lue_pas_de_reprise():
     """Une phrase non lue par Claire (absente de la trace) ne compte pas comme reprise : la preuve porte sur la trace."""
     c = _mesure().classer(THEO["phrase"], {})
     assert "m1_mot_pour_mot" not in c and "m1_reprise" not in c
+
+
+# ── Bloc national de la mention (Jarvis 03/12 : la même fabrique, « partout ») ──
+
+def test_effectif_milliers_espace_ordinaire():
+    """« 2 411 » (Jarvis 03/12), espace ordinaire : le vérificateur lit 2 411 ; avec une espace insécable ou fine, il lit
+    411 (mesure du 03/12). Témoin : la même phrase avec U+00A0 n'est plus lue comme 2 411."""
+    from src.v2 import verificateur as vf
+    assert m.effectif(2411) == "2 411" and m.effectif(141) == "141" and m.effectif(1000000) == "1 000 000"
+    t = "Un an après le diplôme, sur 2 411 diplômés suivis : 676 ont arrêté leurs études."
+    assert 2411.0 in [c.value for c in vf.chiffres(t)]
+    assert 2411.0 not in [c.value for c in vf.chiffres(t.replace("2 411", "2 411"))]
+
+
+NATIONAL_THEO = ("- Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024, S2) : 59 % de "
+                 "ceux qui arrêtent leurs études sont en emploi ; 7 sur 10 poursuivent. Un an après le diplôme, sur "
+                 "2 411 diplômés suivis : 676 ont arrêté leurs études, dont 397 ont un emploi salarié en France. "
+                 "Chiffres du BUT INFORMATIQUE, France entière (37 établissements).")
+
+
+def _ligne_nationale(o, id_: str, detail: bool = False) -> str:
+    return next(lg for lg in o.executer("lire_fiche", {"id": id_, "detail": detail}).texte.splitlines()
+                if lg.startswith("- Chiffre national de la mention"))
+
+
+@servie
+def test_national_theo_mot_pour_mot(o):
+    assert _ligne_nationale(o, "psup:2032") == NATIONAL_THEO
+    assert "de cette mention en France" not in o.executer("lire_fiche", {"id": "psup:2032"}).texte
+
+
+@servie
+def test_national_levier_avant_fait_rougir(o, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "national_m1_avant")
+    assert "Que deviennent les 2411 diplômés suivis de cette mention en France" in _ligne_nationale(o, "psup:2032")
+
+
+@servie
+def test_national_libelles_de_mention(o):
+    assert _ligne_nationale(o, "mm:1801081AVB4N").endswith(
+        "Chiffres du master Marketing, vente, France entière (37 établissements).")
+
+
+def _nationaux(con) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for r in con.execute("SELECT id, champ, valeur_num, millesime FROM valeur_lue WHERE statut = 'disponible' AND "
+                         "champ IN (?, ?, ?)", m.NATIONAL):
+        out.setdefault(r["id"], {})[r["champ"]] = (r["valeur_num"], r["millesime"])
+    return out
+
+
+@servie
+def test_national_toute_la_base(con):
+    """Mesure du 03/12 sur 06178b961537 : 9 594 fiches portent les trois valeurs nationales, toutes dans le cas courant ;
+    libellé Onisep pour 6 133 masters sur 6 632 et 2 005 licences sur 2 005, nom de la source pour les 957 BUT."""
+    nat = _nationaux(con)
+    cas, perim = {}, {"master_propre": 0, "master_source": 0, "licence_propre": 0, "but": 0}
+    for id_, v in nat.items():
+        ph = m.national(con, id_, v)
+        assert ph is not None and ph["perimetre"].startswith("Chiffres ") and "France entière" in ph["perimetre"], id_
+        cas[ph["cas"]] = cas.get(ph["cas"], 0) + 1
+        p = ph["perimetre"]
+        if p.startswith("Chiffres du BUT "):
+            perim["but"] += 1
+        elif p.startswith("Chiffres de la licence "):
+            perim["licence_propre"] += not p.split("licence ", 1)[1][:2].isupper()
+        elif p.startswith("Chiffres du master "):
+            perim["master_propre" if not p.split("master ", 1)[1][:2].isupper() else "master_source"] += 1
+    assert len(nat) == 9594 and cas == {"courant": 9594}
+    assert perim == {"master_propre": 6133, "master_source": 499, "licence_propre": 2005, "but": 957}
+
+
+@servie
+def test_national_identique_a_l_etablissement_reste_distinguable(o, con):
+    """78 fiches (mesure du 03/12) : la phrase nationale et celle de l'établissement sont identiques, arrondis compris
+    (Théo : 58,73 % contre 59,09 %, 1 735 sur 2 411 contre 97 sur 141). Les deux lignes restent distinguables : en-tête
+    « pas celui de cette formation », précision et périmètre différents."""
+    nat, memes = _nationaux(con), []
+    for r in con.execute("SELECT i.*, f.type AS type_f FROM insertion_lue i JOIN formation f ON f.id = i.id "
+                         "WHERE i.rang = 1 AND i.dispositif = 'InserSup' ORDER BY i.id"):
+        if r["id"] in nat:
+            pe, pn = m.pour_ligne(con, dict(r), r["type_f"]), m.national(con, r["id"], nat[r["id"]])
+            if pe and pn and pe["phrase"] == pn["phrase"]:
+                memes.append(r["id"])
+                assert pe["precision"] != pn["precision"] and pe["perimetre"] != pn["perimetre"], r["id"]
+                assert "France entière" in pn["perimetre"] and "France entière" not in (pe["perimetre"] or "")
+    assert len(memes) == 78 and "psup:2032" in memes
+    lignes = o.executer("lire_fiche", {"id": "psup:2032"}).texte.splitlines()
+    nationale = next(lg for lg in lignes if lg.startswith("- Chiffre national"))
+    etab = next(lg for lg in lignes if lg.startswith("- Insertion (InserSup"))
+    assert "pas celui de cette formation" in nationale and "France entière" in nationale and "France entière" not in etab
+
+
+@servie
+def test_national_chiffres_adosses_et_secours(o):
+    from src.v2 import verificateur as vf
+    from src.v2.pipeline import _chiffres_du_secours
+    r = o.executer("lire_fiche", {"id": "psup:2032"})
+    corps = NATIONAL_THEO.split(") : ", 1)[1]
+    assert vf.verifier(corps, r.valeurs)["non_adosses"] == []
+    assert all(v["portee"] == "nationale" for v in r.valeurs if v["cle"].startswith("insertion_nationale"))
+    secours = [lg for lg in _chiffres_du_secours(r.valeurs) if "national" in lg.lower()]
+    assert secours == ["Chiffre national de la mention, pas celui de cette formation (InserSup, promotion 2024) : " + corps]

@@ -1064,10 +1064,18 @@ def _chiffres_du_secours(valeurs: list[dict]) -> list[str]:
             par_notion[notion] = (annee, v)
     out = []
     paire = _insertion_a_paire(par_notion)
+    # M1, bloc national : lire_fiche joint à la première valeur nationale la ligne qu'il a écrite (`ligne_m1`) ; le secours
+    # l'écrit telle quelle, à la place des valeurs nationales une à une.
+    nationale = next((v["ligne_m1"] for n, (_, v) in par_notion.items()
+                      if n.startswith("insertion_nationale.") and v.get("ligne_m1")), None)
     for notion, (annee, v) in par_notion.items():
         if paire is not None and notion.startswith("insertion."):
             if paire not in out:
                 out.append(paire)                   # à la place de la première ligne d'insertion, une seule fois
+            continue
+        if nationale is not None and notion.startswith("insertion_nationale."):
+            if nationale not in out:
+                out.append(nationale)
             continue
         precision = ", ".join(filter(None, ["national" if v.get("portee") == "nationale" else None, annee or None]))
         libelle = v.get("libelle") or notion

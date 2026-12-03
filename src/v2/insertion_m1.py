@@ -30,6 +30,10 @@ SEUIL_PUBLICATION = 20
 # unique ; `docs/verite/m1-phrases/libelles_mentions.json`, écrit par `ecrire_mentions_master.py`, 03/12). Les 24 autres
 # gardent le nom de la source, en majuscules : aucune mise en minuscules par règle (Jarvis, 03/12).
 MENTIONS = json.loads((Path(__file__).with_name("mentions_master.json")).read_text(encoding="utf-8"))
+# Licences (bloc national, Jarvis 03/12, même règle, `norme_libelle` des deux côtés) : 41 noms sur 41 des noeuds
+# nationaux, 0 ambigu ; masters nationaux : 179 sur 187, dans MENTIONS
+# (`docs/verite/m1-phrases/libelles_mentions_national.json`). BUT : aucun libellé Onisep sans parcours, nom de la source.
+MENTIONS_LICENCE = json.loads((Path(__file__).with_name("mentions_licence.json")).read_text(encoding="utf-8"))
 
 # Apprentissage (C1, conception section 3). Phrase : règle de l'Onisep (« Parcoursup et apprentissage : conseils et
 # démarches », lue le 03/12). Note : description du jeu `fr-esr-parcoursup-apprentissage` du ministère (métadonnées
@@ -44,6 +48,12 @@ APPRENTISSAGE_NOTE = ("{n} enregistrée{s} sur Parcoursup en {session} : le cont
 def _n(x: float) -> int:
     """Arrondi à l'unité, moitié vers le haut (comme `Math.round` du site), sur un nombre positif."""
     return int(float(x) + 0.5)
+
+
+def effectif(n: int) -> str:
+    """Un effectif écrit, milliers séparés (« 2 411 », Jarvis 03/12). Espace ordinaire et non insécable : mesure du 03/12,
+    `verificateur._EFFECTIF` lit « 2 411 diplômés » comme 2 411, mais « 2\u00a0411 » et « 2\u202f411 » comme 411."""
+    return f"{n:,}".replace(",", " ")
 
 
 # ── Périmètre ──
@@ -76,10 +86,10 @@ def _toute(nom: str) -> str:
     return "de l'ensemble " + _de(nom)
 
 
-def mention(diplome: str) -> str:
-    """Le nom d'une mention de master : libellé Onisep (première lettre en capitale) si le rapprochement est exact, sinon
-    celui de la source tel quel."""
-    propre = MENTIONS.get(diplome)
+def mention(diplome: str, libelles: dict | None = None) -> str:
+    """Le nom d'une mention : libellé Onisep (première lettre en capitale) si le rapprochement est exact, sinon celui de
+    la source tel quel. Par défaut, les masters."""
+    propre = (MENTIONS if libelles is None else libelles).get(diplome)
     return propre[:1].upper() + propre[1:] if propre else diplome
 
 
@@ -148,11 +158,11 @@ def cas(lg: dict) -> str | None:
 def _emploi(e: int) -> str:
     if e == 0:
         return "aucun n'a d'emploi salarié en France"
-    return f"{e} {'a' if e == 1 else 'ont'} un emploi salarié en France"
+    return f"{effectif(e)} {'a' if e == 1 else 'ont'} un emploi salarié en France"
 
 
 def _diplomes_suivis(n: int) -> str:
-    return f"{n} diplômé{'' if n == 1 else 's'} suivi{'' if n == 1 else 's'}"
+    return f"{effectif(n)} diplômé{'' if n == 1 else 's'} suivi{'' if n == 1 else 's'}"
 
 
 def phrases(lg: dict, type_formation: str | None = None, partagee: bool = False) -> dict | None:
@@ -168,7 +178,7 @@ def phrases(lg: dict, type_formation: str | None = None, partagee: bool = False)
         phrase = "Tous les diplômés suivis poursuivent leurs études : il n'y a donc pas de taux d'emploi."
     elif k == "sous_le_seuil":
         phrase = (f"Taux d'emploi non publié : seul 1 diplômé a arrêté ses études." if s == 1 else
-                  f"Taux d'emploi non publié : seuls {s} diplômés ont arrêté leurs études.")
+                  f"Taux d'emploi non publié : seuls {effectif(s)} diplômés ont arrêté leurs études.")
         ecrits["effectif_sortants"] = (s, "effectif")
     elif k == "taux_absent":
         # Aucune ligne de la base servie (mesure du test) : la phrase ne dit que le fait.
@@ -190,12 +200,12 @@ def phrases(lg: dict, type_formation: str | None = None, partagee: bool = False)
                 ecrits["poursuite_sur_10"] = (10.0 * dix, "pct")
                 un = dix == 1
             else:                    # moins de 10 poursuivants, ou « 0 sur 10 » / « 10 sur 10 » (écart 3, Jarvis, 03/12)
-                poursuite = f"{p} sur {suivis}"
+                poursuite = f"{effectif(p)} sur {effectif(suivis)}"
                 ecrits["effectif_poursuivants"] = (p, "effectif")
                 un = p == 1
             phrase = (f"{tx} % de ceux qui arrêtent leurs études sont en emploi ; {poursuite} "
                       f"{'poursuit' if un else 'poursuivent'}.")
-            precision = (f"Un an après le diplôme, sur {_diplomes_suivis(suivis)} : {s} "
+            precision = (f"Un an après le diplôme, sur {_diplomes_suivis(suivis)} : {effectif(s)} "
                          f"{'a arrêté ses' if s == 1 else 'ont arrêté leurs'} études, dont {_emploi(e)}.")
         ecrits["effectif_sortants"] = (s, "effectif")
     return {"cas": k, "phrase": phrase, "precision": precision,
@@ -220,7 +230,7 @@ def apprentissage(recherche: float | None, propositions: float | None, session: 
     if recherche is None or _n(recherche) <= 0:
         return None
     r = _n(recherche)
-    phrase = APPRENTISSAGE_PHRASE.format(n=f"{r} candidat{'' if r == 1 else 's'}")
+    phrase = APPRENTISSAGE_PHRASE.format(n=f"{effectif(r)} candidat{'' if r == 1 else 's'}")
     note = None
     if propositions is not None and _n(propositions) == 0 and session:
         note = APPRENTISSAGE_NOTE.format(n="0 proposition d'admission", s="", session=session)
@@ -241,3 +251,39 @@ def apprentissage_de(con: sqlite3.Connection, id_: str) -> dict | None:
     session = max(recherche)
     return apprentissage(recherche[session], (lu.get("propositions_envoyees_bilan_final") or {}).get(session),
                          session or None)
+
+
+# ── Bloc national de la mention (Jarvis 03/12 : « partout », Matteo 16456) ──
+
+NATIONAL = ("insertion_nationale_emploi_salarie_fr", "insertion_nationale_sortants", "insertion_nationale_poursuivants")
+_TYPE_NOEUD = {"but": "BUT", "Licence générale": "licence", "Master LMD": "master"}
+
+
+def perimetre_national(con: sqlite3.Connection, fid: str) -> str:
+    """« Chiffres du BUT INFORMATIQUE, France entière (37 établissements). » Nom et nombre d'établissements lus dans le
+    noeud national lié à la fiche (lien `insersup_national_mention` : 9 594 fiches sur 9 594, mesure du 03/12)."""
+    r = con.execute("SELECT n.noeud_id, n.attributs_json FROM lien l JOIN noeud n ON n.noeud_id = l.vers "
+                    "WHERE l.regle_id = 'insersup_national_mention' AND l.de = ?", (fid,)).fetchone()
+    if r is None:
+        return "Chiffres de la mention, France entière."
+    _, _, type_noeud, nom = r[0].split(":", 3)
+    t = _TYPE_NOEUD.get(type_noeud)
+    quoi = {"BUT": f"du BUT {nom}", "licence": f"de la licence {mention(nom, MENTIONS_LICENCE)}",
+            "master": f"du master {mention(nom)}"}.get(t, f"de la mention {nom}")
+    n = json.loads(r[1] or "{}").get("etablissements")
+    return f"Chiffres {quoi}, France entière" + (f" ({effectif(n)} établissements)." if n else ".")
+
+
+def national(con: sqlite3.Connection, fid: str, valeurs: dict[str, tuple[float, str | None]]) -> dict | None:
+    """`phrases` du chiffre national de la mention : `valeurs` = champ -> (valeur, millésime), les trois de `NATIONAL`
+    disponibles (9 594 fiches sur 9 594, mesure du 03/12) ; None sinon. Même table, même précision ; le périmètre dit la
+    France entière."""
+    if any(valeurs.get(c) is None or valeurs[c][0] is None for c in NATIONAL):
+        return None
+    lg = {"dispositif": "InserSup", "promotion": valeurs[NATIONAL[0]][1],
+          "taux_emploi_salarie_fr_12m": valeurs[NATIONAL[0]][0], "effectif_sortants": valeurs[NATIONAL[1]][0],
+          "effectif_poursuivants": valeurs[NATIONAL[2]][0]}
+    ph = phrases(lg)
+    if ph is not None:
+        ph["perimetre"] = perimetre_national(con, fid)
+    return ph

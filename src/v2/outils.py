@@ -91,6 +91,10 @@ ESSENTIEL = frozenset({
     # Relecture d'affichage V3b (18/11, point 2) : les trois parts nationales et l'effectif suivi, déclarés à la place du taux.
     "insertion_nationale.part_emploi_salarie_fr", "insertion_nationale.part_poursuite", "insertion_nationale.part_autre",
     "insertion_nationale.suivis",
+    # M1, bloc national (ordre 2026-12-03-1124) : les nombres écrits par la phrase nationale, déclarés à la place des parts.
+    "insertion_nationale.taux_emploi_salarie_fr_12m", "insertion_nationale.diplomes_suivis",
+    "insertion_nationale.effectif_sortants", "insertion_nationale.en_emploi_salarie_fr",
+    "insertion_nationale.poursuite_sur_10", "insertion_nationale.effectif_poursuivants",
     # Recette v2t, R1 du 30/10 (K-T4, Q6) : la capacité dite par l'université sort avec celle de MonMaster, côte à côte ;
     # rangée dans « autres chiffres », elle n'était jamais lue (RAPPORT_R1.md de results/multiversion/2026-10-30_recette_v2t).
     "site_capacite",
@@ -248,7 +252,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "tiret_long_garde", "etablissement_taux_seul",
              # M1 (ordre 2026-12-03-1124, src/v2/insertion_m1.py) : la ligne d'avant (trois parts) revient ; la phrase
              # d'apprentissage disparaît de lire_fiche. Côté site : `fiches_phrase_recomposee` (src/api/fiches.py).
-             "insertion_m1_avant", "apprentissage_m1_absent",
+             "insertion_m1_avant", "apprentissage_m1_absent", "national_m1_avant",
              "lp_trouvees_par_licence", "vide_avant_site", "lp_texte_non_lu", "insertion_sans_raison",
              "poursuites_sans_attribution",   # vague 2 : poursuites Onisep rendues sans attribution (src/v2/poursuites.py)
              "essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
@@ -2815,11 +2819,18 @@ class Outils:
             lignes.append(definition_selective())      # B780 : une fois par appel, comme la non sélective
             definies.add("selective")
         nationales = None if sabotage() == "national_taux_seul" else parts_nationales(gardees)
+        # M1, bloc national (Jarvis 03/12, « partout » de Matteo 16456) : la même fabrique que la ligne d'établissement,
+        # périmètre « France entière ». Levier `national_m1_avant` : les trois parts d'avant reviennent.
+        nat_m1 = None
+        if nationales is not None and nationales["parts"] and sabotage() != "national_m1_avant":
+            nat_m1 = m1.national(self.base.con, fiche["formation"]["id"],
+                                 {notion(k): (v.get("valeur"), v.get("millesime")) for k, v in gardees.items()
+                                  if notion(k) in NATIONAUX and v.get("statut") == "disponible"})
         petit, parts_dites = ligne_petit_effectif(self.base.con, fiche["formation"]["id"]), False
         for champ, entrees in f._par_champ(gardees).items():
             if nationales is not None and champ in NATIONAUX:
                 if champ == NATIONAUX[0] or NATIONAUX[0] not in gardees:
-                    lignes.append(_ligne_nationale(nationales, f._renvoi(sources, nationales["source_id"])))
+                    lignes.append(_ligne_nationale(nationales, f._renvoi(sources, nationales["source_id"]), nat_m1))
                 continue
             if champ in PARTS_ADMIS and not parts_dites:
                 parts_dites = True
@@ -2848,7 +2859,9 @@ class Outils:
         valeurs = _valeurs_structurees(fiche["formation"]["id"],
                                        {k: v for k, v in gardees.items() if nationales is None or notion(k) not in NATIONAUX},
                                        self.libelles)
-        if nationales is not None and nationales["parts"]:
+        if nat_m1 is not None:
+            valeurs += valeurs_national_m1(nat_m1, fiche["formation"]["id"], nationales)
+        elif nationales is not None and nationales["parts"]:
             cles_parts = tuple(f"insertion_nationale.part_{k}" for k, _ in PARTS_NATIONALES)
             valeurs += [{"valeur": float(x), "unite": "pct", "id": fiche["formation"]["id"], "cle": c,
                          "source_id": nationales["source_id"], "portee": "nationale",
@@ -3991,7 +4004,8 @@ def corps_insertion_m1(ph: dict, lg: dict, detail: bool) -> str:
               if col in ("taux_emploi_salarie_fr_6m", "taux_emploi_salarie_fr_18m") and lg.get(col) is not None]
     plus = []
     if detail and autres and lg.get("effectif_sortants"):
-        plus.append(f"sur les {_diplomes(lg['effectif_sortants'])} sortis des études seulement (ceux qui ont arrêté leurs "
+        n_s = m1._n(lg["effectif_sortants"])
+        plus.append(f"sur les {m1.effectif(n_s)} diplômé{'' if n_s == 1 else 's'} sortis des études seulement (ceux qui ont arrêté leurs "
                     "études), taux d'emploi salarié en France " + ", ".join(autres))
     if lg.get("salaire_median_net_12m_eur") is not None:
         plus.append(f"salaire net mensuel médian à 12 mois {_fr(lg['salaire_median_net_12m_eur'])} euros (salariés)")
@@ -4009,6 +4023,19 @@ def valeurs_insertion_m1(ph: dict, lg: dict, fid: str, portee: str | None, corps
     porteuse = next((v for v in out if v["cle"] == "insertion.effectif_sortants"), out[0] if out else None)
     if porteuse is not None:
         porteuse["texte_m1"] = corps
+    return out
+
+
+def valeurs_national_m1(ph: dict, fid: str, n: dict) -> list[dict]:
+    """Les nombres écrits par la phrase nationale, déclarés avec la portée nationale (le vérificateur exige alors que la
+    phrase de Claire dise « national ») ; la première porte la ligne entière (`ligne_m1`), que le secours écrit telle
+    quelle (`pipeline._chiffres_du_secours`)."""
+    out = [{"valeur": float(v), "unite": u, "id": fid, "cle": f"insertion_nationale.{cle}", "source_id": n["source_id"],
+            "portee": "nationale", "libelle": f"Diplômés de la mention en France, {LIBELLES_M1[cle]} (chiffre national)"}
+           for cle, (v, u) in ph["ecrits"].items()]
+    if out:
+        quand = f"promotion {n['millesime']}" if n.get("millesime") else "InserSup"
+        out[0]["ligne_m1"] = f"{ENTETE_NATIONAL} (InserSup, {quand}) : " + " ".join(m1.textes(ph))
     return out
 
 
@@ -4074,8 +4101,13 @@ def parts_nationales(valeurs: dict) -> dict | None:
     return out
 
 
-def _ligne_nationale(n: dict, renvoi: str) -> str:
+ENTETE_NATIONAL = "Chiffre national de la mention, pas celui de cette formation"
+
+
+def _ligne_nationale(n: dict, renvoi: str, ph: dict | None = None) -> str:
     quand = f"promotion {n['millesime']}, " if n.get("millesime") else ""
+    if ph is not None:                                   # M1 : les phrases de la fabrique, mot pour mot
+        return f"- {ENTETE_NATIONAL} (InserSup, {quand}{renvoi}) : " + " ".join(m1.textes(ph))
     if not n["parts"]:
         return ("- Que deviennent les diplômés de cette mention en France, 12 mois après (chiffre national) : non disponible "
                 "(la source ne publie pas les trois effectifs qui permettent de le dire)")
