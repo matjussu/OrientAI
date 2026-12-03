@@ -1,0 +1,50 @@
+# Règle corrigée de la relance, rejouée sur le papier (ordre 2026-12-03-1045)
+
+## 1. La réserve du secours, mesurée
+
+Rédactions abouties chez Scaleway, journal du 01/12 : 15 appels, p90 88.7 s, arrondi à 89 s
+  durées triées : 11.6, 14.4, 16.4, 20.6, 21.2, 21.9, 23.6, 26.0, 53.1, 56.8, 73.0, 82.6, 85.3, 90.9, 92.3
+  au-dessus de la réserve : 2 sur 15 ; médiane 26.0 s
+Relance permise après un silence si le délai restant est d'au moins 119 s (réserve 89 + marge du transport 15 + jugement d'un silence 15)
+
+## 2. Les 22 bascules du 01/12
+
+Délai restant au moment de la panne : 210 s moins le début de l'appel et sa durée, à `hors` près (fourchette).
+Secours si la relance rate : au moins la réserve (garantie) ; si elle est muette d'entrée, restant - 15 s.
+
+rang | motif | début (s) | perdu (s) | restant à la panne (s) | relancée ? | budget de la relance (s) | secours si relance ratée (s) | secours aujourd'hui, mesuré (s) | issue aujourd'hui
+3 | muet en écrivant | 20 | 25 | 164 à 166 | oui | 60 à 62 | 89 au moins ; 149 à 151 si muette d'entrée | 165 | coupé, fiches
+11 | muet, aucun octet | 1 | 15 | 192 à 194 | oui | 88 à 90 | 89 au moins ; 177 à 179 si muette d'entrée | 111 | réponse
+12 | muet en écrivant | 42 | 72 | 88 à 96 | non | - | 88 à 96 (pas de relance) | 89 | coupé, vide
+14 | lent | 29 | 38 | 141 à 143 | non | - | 141 à 143 (pas de relance) | 142 | coupé, vide
+17 | muet en écrivant | 1 | 47 | 161 à 162 | oui | 57 à 58 | 89 au moins ; 146 à 147 si muette d'entrée | 162 | coupé, fiches
+20 | lent | 1 | 37 | 171 à 173 | non | - | 171 à 173 (pas de relance) | 159 | réponse
+21 | lent | 1 | 27 | 182 à 183 | non | - | 182 à 183 (pas de relance) | 183 | coupé, vide
+24 | muet, aucun octet | 6 | 15 | 188 à 189 | oui | 84 à 85 | 89 au moins ; 173 à 174 si muette d'entrée | 18 | réponse
+28 | muet, aucun octet | 10 | 15 | 182 à 185 | oui | 78 à 81 | 89 au moins ; 167 à 170 si muette d'entrée | 12 | réponse
+29 | muet, aucun octet | 14 | 15 | 179 à 181 | oui | 75 à 77 | 89 au moins ; 164 à 166 si muette d'entrée | 76 | réponse
+30 | muet, aucun octet | 16 | 15 | 176 à 179 | oui | 72 à 75 | 89 au moins ; 161 à 164 si muette d'entrée | 21 | réponse
+33 | muet, aucun octet | 14 | 15 | 179 à 181 | oui | 75 à 77 | 89 au moins ; 164 à 166 si muette d'entrée | 138 | réponse
+38 | muet en écrivant | 56 | 67 | 86 à 87 | non | - | 86 à 87 (pas de relance) | 57 | réponse
+42 | muet, aucun octet | 1 | 15 | 191 à 194 | oui | 87 à 90 | 89 au moins ; 176 à 179 si muette d'entrée | 168 | réponse
+46 | muet, aucun octet | 56 | 15 | 137 à 139 | oui | 33 à 35 | 89 au moins ; 122 à 124 si muette d'entrée | 91 | réponse
+50 | muet, aucun octet | 7 | 15 | 187 à 188 | oui | 83 à 84 | 89 au moins ; 172 à 173 si muette d'entrée | 22 | réponse
+51 | muet, aucun octet | 1 | 15 | 194 à 194 | oui | 90 à 90 | 89 au moins ; 179 à 179 si muette d'entrée | 195 | coupé, vide
+59 | lent | 66 | 38 | 104 à 106 | non | - | 104 à 106 (pas de relance) | 85 | réponse
+63 | muet, aucun octet | 72 | 15 | 122 à 123 | oui | 18 à 19 | 89 au moins ; 107 à 108 si muette d'entrée | 14 | réponse
+67 | muet en écrivant | 4 | 45 | 160 à 161 | oui | 56 à 57 | 89 au moins ; 145 à 146 si muette d'entrée | 26 | réponse
+68 | lent | 51 | 108 | 51 à 51 | non | - | 51 à 51 (pas de relance) | 51 | coupé, fiches
+69 | lent | 12 | 85 | 111 à 113 | non | - | 111 à 113 (pas de relance) | 43 | réponse
+  muet, aucun octet : 11 tours, relancés 11, non 0, selon hors 0
+  muet en écrivant : 5 tours, relancés 3, non 2, selon hors 0
+  lent : 6 tours, relancés 0, non 6, selon hors 0
+  Total : 14 relancés sur 22 ; les lents ne le sont jamais.
+  Règle de #384 pour mémoire : les 22 étaient relancés, avec tout le délai restant, sans réserve.
+
+## 3. Le cas réel du 03/12 (question de contrôle de Jarvis, tour coupé à 211,6 s, secours « fiches »)
+
+Lu dans journal_controle.txt : appels mistral 4.55 s, mistral 3.08 s, mistral 36.24 s, mistral 75.61 s FournisseurLent, mistral 83.66 s FournisseurLent (relance), scaleway 5.46 s ReadTimeout
+Ligne `relance` du tour : [{'perdu_s': 75.61, 'motif': 'FournisseurLent', 'secondes': 83.66, 'issue': 'FournisseurLent'}]
+Délai restant au moment de la panne : 89.12 s (relance 83.66 s + secours 5.46 s, coupé en ReadTimeout)
+Règle corrigée : panne FournisseurLent -> relancée : non (lenteur : jamais) ; même muet, budget -14.9 s, sous 15 s : pas de relance non plus.
+Secours : 89.1 s au lieu de 5.46 s, au-dessus de la réserve de 89 s. Ce que Scaleway aurait écrit dans ce temps n'est pas établi (rédaction p90 88.7 s).
