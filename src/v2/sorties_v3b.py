@@ -54,9 +54,12 @@ def emploi(texte: str, mention_attendue: bool = False) -> list[str]:
             out.append(f"emploi sans les trois parts : {l[:80]}")
         if mention_attendue and MENTION_TOUS_CAMPUS not in l:
             out.append(f"chiffres de l'école sans « {MENTION_TOUS_CAMPUS} » : {l[:80]}")
+    # M1 (ordre 2026-12-03-1124) : la phrase d'un établissement dit le taux ET la poursuite dans la même phrase
+    # (« 75 % des diplômés sont en emploi ; aucun ne poursuit ses études ») ; ce n'est pas un taux isolé.
+    m1 = [l for l in texte.splitlines() if re.search(r"sont en emploi ; (?:aucun ne poursuit|\d+ sur \d+ poursui)", l)]
     for m in re.finditer(r"\d+ ?% (?:des diplômés )?(?:sont |ont )?(?:en emploi|trouvent un emploi|ont un emploi)\b",
                          texte):
-        if not any(m.group(0) in l for l in lignes):
+        if not any(m.group(0) in l for l in lignes + m1):
             out.append(f"taux d'emploi isolé : « {m.group(0)} »")
     return out
 
