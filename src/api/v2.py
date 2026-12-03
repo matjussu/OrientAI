@@ -336,8 +336,10 @@ ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cc1b698171e1", "prompt_fichier_sha"
 # B810, phrases d'attente (ordre 2026-12-02-1030, branche fix/phrases-attente) : src/v2/phrases.py et la boucle du
 # pipeline ; src_v2_sha b7c935009469 relevé sur git archive de 540839f3, branche fix/phrases-attente-b (avant : cda446cc836a sur
 # 66a9d07a, puis les trois phrases validées en 16302 passées dans VALIDEES ; témoin : la même mesure sur ff3f0451 rend
-# 1df4e873b122) ; consigne, base et corpus inchangés.
-ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "b7c935009469", "prompt_fichier_sha": "4e8134864012",
+# 1df4e873b122) ; consigne, base et corpus inchangés. M1 (ordre 2026-12-03-1124) : src/v2/insertion_m1.py et
+# mentions_master.json ; src_v2_sha c05b684cc907 relevé sur git archive de 8b22ab82, branche feat/m1-phrases-moteur (avant :
+# b7c935009469 ; témoin : la même mesure sur 6c8f86cc rend b7c935009469).
+ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "c05b684cc907", "prompt_fichier_sha": "4e8134864012",
                "base_sha256": "06178b961537b7092955fea730f485aa1fdb39925ad8c3a7da847f9977d9ee7e"}
 ATTENDU = ATTENDU_V2X   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code

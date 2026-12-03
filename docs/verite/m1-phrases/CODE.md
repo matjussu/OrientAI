@@ -91,14 +91,14 @@ python docs/verite/m1-phrases/mesure_choix10.py --reponses reponses.json --journ
 
 ## 7. `src_v2_sha` et mise en prod
 
-`src_v2_sha` change (le nouveau module et le JSON sont dans `src/v2`) : SHA_A_RELEVER (`git archive` de la tête),
+`src_v2_sha` change (le nouveau module et le JSON sont dans `src/v2`) : c05b684cc907 (`git archive` de 8b22ab82 ; témoin : 6c8f86cc rend b7c935009469),
 avant b7c935009469. Consigne, base et corpus inchangés ; aucune variable.
 
 **La fusion de la PR est le geste de prod** : CI verte et `src/` touché, Railway redéploie seul (CLAUDE.md, section 7).
 Aucune mise en prod de ma main.
 
 Témoins après la fusion :
-1. `/health` : `src_v2_sha` = SHA_A_RELEVER, base 06178b961537 et consigne 4e8134864012 inchangées ; canary vert.
+1. `/health` : `src_v2_sha` = c05b684cc907, base 06178b961537 et consigne 4e8134864012 inchangées ; canary vert.
 2. Lignes de démarrage sans garde ni erreur.
 3. Critère sur toute la réponse d'avant : `GET /v2/fiches?ids=psup:2032,mm:1801081AVB4N,psup_app:46220,mm:1402045MUZX6`
    lu AVANT la fusion et après. Après, chaque fiche, champs `insertion.phrases` et `apprentissage_phrases` retirés, est
