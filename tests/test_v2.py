@@ -213,6 +213,8 @@ def test_valeurs_structurees_egales_au_texte(outils):
     r = outils.executer("lire_fiche", {"id": "psup:7596"})
     for v in r.valeurs:
         n = str(int(v["valeur"])) if v["valeur"].is_integer() else f"{v['valeur']}".replace(".", ",")
+        if v["cle"] == "insertion.poursuite_sur_10":       # M1 : écrite « 7 sur 10 », déclarée 70 % (écart 10, Jarvis)
+            n = f"{int(v['valeur'] // 10)} sur 10"
         assert n in r.texte, v
 
 

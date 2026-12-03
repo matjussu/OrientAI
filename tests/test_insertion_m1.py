@@ -52,6 +52,7 @@ def test_cas_courant_sur_10():
                                "ont un emploi salarié en France.")
     assert ph["perimetre"] is None
     assert ph["ecrits"]["poursuite_sur_10"] == (70.0, "pct") and "effectif_poursuivants" not in ph["ecrits"]
+    assert ph["ecrits"]["taux_emploi_salarie_fr_12m"] == (59.0, "pct")      # la valeur écrite, pas 59,09
 
 
 def test_cas_courant_moins_de_10_poursuivants_et_accords():

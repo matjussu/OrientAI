@@ -176,7 +176,7 @@ def phrases(lg: dict, type_formation: str | None = None, partagee: bool = False)
     else:
         t, p = float(lg["taux_emploi_salarie_fr_12m"]), _n(lg["effectif_poursuivants"])
         suivis, e, tx = s + p, _n(float(lg["taux_emploi_salarie_fr_12m"]) * s / 100), _n(t)
-        ecrits["taux_emploi_salarie_fr_12m"] = (t, "pct")
+        ecrits["taux_emploi_salarie_fr_12m"] = (float(tx), "pct")      # la valeur écrite, arrondie (écrit = déclaré)
         ecrits["diplomes_suivis"] = (suivis, "effectif")
         ecrits["en_emploi_salarie_fr"] = (e, "effectif")
         if k == "personne_ne_poursuit":
