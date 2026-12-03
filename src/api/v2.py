@@ -414,7 +414,7 @@ HEARTBEAT_S = 15.0
 SABOTAGES = ("garde_reponse_vide", "verrou_absent", "empreinte_ignoree", "formations_apres_token",
              "coupure_sans_releve", "fin_apres_flux_non_journalisee", "verrou_sujet_absent", "historique_non_borne",
              "avis_perdu", "texte_non_note", "lecteur_coupe_producteur", "garde_infinie", "avis_quitte",
-             "reprise_sans_sujet")
+             "reprise_sans_sujet", "trace_outils_absente", "trace_outils_id_faux")
 
 
 def _sabotage() -> str | None:
@@ -1038,7 +1038,7 @@ async def _trames_du_tour(service: ServiceV2, tour: Tour, cid: str, request_id: 
                          else str(exc)[:200], "code": code, "request_id": request_id})
             tour.fin_produite, tour.erreur = "erreur", code
             _journal(request_id, cid, t0, usage=getattr(exc, "usage", None), erreur=code,
-                     fournisseurs=getattr(exc, "fournisseurs", None), releve=tour.releve)
+                     fournisseurs=getattr(exc, "fournisseurs", None), releve=tour.releve, tour_memoire=tour.tour_memoire)
             return
         if r.get("arret") == "mur":
             # Contrat comptes, 3.2 : trame terminale, comme `error`. Le moteur n'a rien appelé d'autre que le filtre.
@@ -1048,13 +1048,14 @@ async def _trames_du_tour(service: ServiceV2, tour: Tour, cid: str, request_id: 
             tour.fin_produite = "mur"
             yield trame({"type": "mur", "code": code_mur, "motif": reservation.motif if reservation.mode == "pause" else None,
                          "aide": bool(r.get("aide_mur")), "request_id": request_id})
-            _journal(request_id, cid, t0, r=r, usage=usage, releve=tour.releve)
+            _journal(request_id, cid, t0, r=r, usage=usage, releve=tour.releve, tour_memoire=tour.tour_memoire)
             return
         texte = (r.get("reponse") or "").strip()
         if not texte and _sabotage() != "garde_reponse_vide":
             yield trame({"type": "error", "error": "Réponse vide.", "code": "REPONSE_VIDE", "request_id": request_id})
             tour.fin_produite, tour.erreur = "erreur", "REPONSE_VIDE"
-            _journal(request_id, cid, t0, r=r, usage=usage, erreur="REPONSE_VIDE", releve=tour.releve)
+            _journal(request_id, cid, t0, r=r, usage=usage, erreur="REPONSE_VIDE", releve=tour.releve,
+                     tour_memoire=tour.tour_memoire)
             return
         trace = r["trace"] = r.get("trace") or {}
         from src.api import clairiere, forme, garde_rendu
@@ -1138,7 +1139,7 @@ async def _trames_du_tour(service: ServiceV2, tour: Tour, cid: str, request_id: 
                                             (trace.get("verification_finale") or {}).get("attribution_fautive") or []]}
         tour.fin_produite = "aide_seule" if trace.get("arret") == "aide_seule" else "normale"
         yield trame(fin_tour)
-        _journal(request_id, cid, t0, r=r, usage=usage, releve=tour.releve)
+        _journal(request_id, cid, t0, r=r, usage=usage, releve=tour.releve, tour_memoire=tour.tour_memoire)
     finally:
         # Trame terminale produite alors que le fil tourne encore : la limite de la route l'a coupé. Le fil ne s'annule pas
         # (`asyncio.to_thread`) : il va au bout et consomme encore ; sa fin écrit une seconde ligne, avec tout ce que le
@@ -1297,7 +1298,7 @@ def _journal_fin_apres_flux(tache, request_id: str, cid: str, tour: Tour) -> Non
     try:
         exc = tache.exception()
         r, usage = (None, getattr(exc, "usage", None)) if exc is not None else tache.result()
-        _journal(request_id, cid, tour.t0, r=r, usage=usage, releve=tour.releve,
+        _journal(request_id, cid, tour.t0, r=r, usage=usage, releve=tour.releve, tour_memoire=tour.tour_memoire,
                  erreur=type(exc).__name__ if exc is not None else None, evenement="fin_apres_le_flux")
     except Exception:  # noqa: BLE001 (journal d'un tour déjà rendu : jamais fatal)
         logger.exception("v2 : fin du tour non journalisée (%s)", request_id)
@@ -1337,7 +1338,7 @@ def relances_du_tour(cerveau_: list | None) -> list[dict] | None:
 
 def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage: dict | None = None,
              erreur: str | None = None, fournisseurs: list | None = None, releve: Any = None,
-             evenement: str | None = None) -> None:
+             evenement: str | None = None, tour_memoire: Any = None) -> None:
     """Une ligne par tour, sans la question ni la réponse (CONTRAT-interface-v2, section 6). Un tour qui finit après son
     flux en écrit une seconde, `evenement` = `fin_apres_le_flux`."""
     from src.eval.multiversion.comptage import Releve, cout_facture
@@ -1356,6 +1357,22 @@ def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage:
         logger.exception("v2 : détail des appels non journalisé (%s)", request_id)
         instantane = appels = None
     cerveau_ = fournisseurs if fournisseurs is not None else (r or {}).get("fournisseurs_cerveau")
+    outils_detail = liste = None
+    try:
+        # B844 (ordre 2026-12-03-0949) : chaque appel d'outil du tour, arguments filtrés, ids rendus, empreinte de la
+        # sortie (`src/api/trace_outils.py`). Lu après la réponse : rien de ce que l'élève reçoit n'en dépend.
+        from src.api import trace_outils
+        if _sabotage() != "trace_outils_absente":
+            outils_detail = trace_outils.appels_outils(trace if r is not None else None)
+            if _sabotage() == "trace_outils_id_faux" and outils_detail:
+                for a in outils_detail:
+                    if a["ids"]:
+                        a["ids"][0] = "psup:0"
+                        break
+        liste = trace_outils.liste_depart(tour_memoire)
+    except Exception:  # noqa: BLE001 (comme le détail des appels : un défaut de la trace ne coupe jamais le journal)
+        logger.exception("v2 : trace des outils non journalisée (%s)", request_id)
+        outils_detail = liste = None
     logger.info(json.dumps({
         "route": "/v2/answer/stream", "request_id": request_id, "conversation": empreinte_conversation(cid),
         "version": VERSION, "latence_s": round(time.perf_counter() - t0, 2), "latences_pipeline": trace.get("latence_s"),
@@ -1390,3 +1407,11 @@ def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage:
         **({"relance": rl} if (rl := relances_du_tour(cerveau_)) else {}),
         **({"evenement": evenement} if evenement else {})},
         ensure_ascii=False))
+    if outils_detail is not None or liste is not None:
+        # B844 : une seconde ligne, à part, pour garder celle du tour telle que ses lecteurs la lisent (filtre sur
+        # `route`) et sous sa taille d'avant ; jointure par `request_id`. Mesure du 03/12
+        # (`docs/verite/trace-outils/MESURE.md`) : 2 979 octets pour un tour de 9 appels, contre 1 915 octets en médiane
+        # et 3 691 au plus pour la ligne du tour (journal du 01/12, 83 tours).
+        logger.info(json.dumps({"trace": "outils", "request_id": request_id, "conversation": empreinte_conversation(cid),
+                                "version": VERSION, "outils_detail": outils_detail, "liste_depart": liste,
+                                **({"evenement": evenement} if evenement else {})}, ensure_ascii=False))
