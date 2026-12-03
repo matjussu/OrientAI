@@ -1,0 +1,119 @@
+{
+ "base": "/home/matteo_linux/projets/clairiere/ref/train-verite-2026-12-01/base/base_etape_c.sqlite",
+ "base_sha12": "06178b961537",
+ "formations_avec_ligne_insersup_rang1": 9370,
+ "par_cas": {
+  "peu_de_sortants": 5481,
+  "courant": 2523,
+  "sous_le_seuil": 1194,
+  "personne_ne_poursuit": 159,
+  "tous_poursuivent": 13
+ },
+ "par_cas_et_type": {
+  "peu_de_sortants": {
+   "master": 3707,
+   "licence": 941,
+   "autre": 523,
+   "but": 275,
+   "ecole_ingenieur": 35
+  },
+  "courant": {
+   "master": 1904,
+   "licence": 428,
+   "ecole_ingenieur": 101,
+   "but": 63,
+   "autre": 27
+  },
+  "sous_le_seuil": {
+   "master": 731,
+   "autre": 463
+  },
+  "personne_ne_poursuit": {
+   "master": 153,
+   "ecole_ingenieur": 3,
+   "autre": 3
+  },
+  "tous_poursuivent": {
+   "master": 11,
+   "autre": 2
+  }
+ },
+ "exemples": {
+  "peu_de_sortants": {
+   "id": "mm:0900816N1CXR",
+   "type": "master",
+   "etablissement": "Université Paris Cité",
+   "diplome": "PHYSIQUE FONDAMENTALE ET APPLICATIONS",
+   "promotion": "2024",
+   "sortants": 21,
+   "poursuivants": 58,
+   "taux_12m": 28.57
+  },
+  "courant": {
+   "id": "mm:0900826Y5FNY",
+   "type": "master",
+   "etablissement": "Université Sorbonne Paris Nord",
+   "diplome": "SCIENCE POLITIQUE",
+   "promotion": "2023,2024",
+   "sortants": 52,
+   "poursuivants": 11,
+   "taux_12m": 57.69
+  },
+  "sous_le_seuil": {
+   "id": "mm:1005301NRFK4",
+   "type": "master",
+   "etablissement": "École des hautes études en sciences sociales",
+   "diplome": "PHILOSOPHIE",
+   "promotion": "2023,2024",
+   "sortants": 13,
+   "poursuivants": null,
+   "taux_12m": null
+  },
+  "personne_ne_poursuit": {
+   "id": "mm:1201125WYBIH",
+   "type": "master",
+   "etablissement": "Université de Tours",
+   "diplome": "ECONOMIE DE L'ENTREPRISE ET DES MARCHES",
+   "promotion": "2023,2024",
+   "sortants": 28,
+   "poursuivants": 0,
+   "taux_12m": 75
+  },
+  "tous_poursuivent": {
+   "id": "mm:1402045MUZX6",
+   "type": "master",
+   "etablissement": "Université Paris Nanterre",
+   "diplome": "ETUDES POLITIQUES",
+   "promotion": "2024",
+   "sortants": 0,
+   "poursuivants": null,
+   "taux_12m": null
+  }
+ },
+ "autre_situation_50_pct_ou_plus_par_type": {
+  "master": 190,
+  "autre": 11,
+  "licence": 2
+ },
+ "ligne_partagee_par_plusieurs_formations_par_type": {
+  "master": 5311,
+  "licence": 1163,
+  "but": 222,
+  "ecole_ingenieur": 132
+ },
+ "ligne_partagee_entre_etablissements_ou_sites_differents_par_type": {
+  "licence": 269,
+  "but": 158,
+  "ecole_ingenieur": 74
+ },
+ "masters_avec_ligne_au_grain_de_la_mention_toutes_specialites": 6506,
+ "taux_publie_sortants_sous_30": 2762,
+ "taux_publie_poursuivants_sous_10": 2916,
+ "sans_ligne_insersup_par_type_licence_but_master_deust": {
+  "master": 1873,
+  "licence": 1803,
+  "but": 619,
+  "deust": 156
+ },
+ "formations_avec_ligne_inserjeunes": 4298
+}
