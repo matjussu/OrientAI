@@ -46,6 +46,8 @@ REGLAGES: tuple[tuple[str, Callable[[dict], object], str], ...] = (
     ("secours du cerveau", _secours, "ORIENTIA_CERVEAU_SECOURS"),
     ("vérificateur", lambda s: (s.get("verificateur") or {}).get("mode"), "ORIENTIA_VERIFICATEUR"),
     ("limite du tour (s)", lambda s: (s.get("limite_tour") or {}).get("echeance_s"), "ORIENTIA_ECHEANCE_S"),
+    # Lot 2 (ordre 2026-12-03-0027) : clé absente des deux côtés tant que l'interrupteur est éteint, aucun écart.
+    ("relance du cerveau", lambda s: (s.get("cerveau") or {}).get("relance"), "ORIENTIA_CERVEAU_RELANCE"),
 )
 
 
