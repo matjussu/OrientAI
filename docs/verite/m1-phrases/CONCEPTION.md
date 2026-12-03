@@ -16,10 +16,12 @@ Relayées par Jarvis le 03/12 (même ordre). Matteo a tranché « A et A parfait
 - **choix 10** : Claire reçoit la phrase et rédige elle-même ; on vérifie par la trace (B844) si elle la reprend ; le
   passage à « le code ajoute la phrase sous la réponse » ne se décidera que sur cette mesure ;
 - **choix 2 à 9 et 11** : la première option de chaque ligne (section 7) est retenue ;
-- **retouche 1**, cas « tout le monde poursuit » : « Tous les diplômés suivis poursuivent leurs études : pas encore de
-  taux d'emploi. » remplace « Pas de taux d'emploi : aucun des diplômés suivis n'avait arrêté ses études. » ;
+- **retouche 1**, cas « tout le monde poursuit » : « Tous les diplômés suivis poursuivent leurs études : il n'y a donc pas de taux d'emploi. » remplace « Pas de taux d'emploi : aucun des diplômés
+  suivis n'avait arrêté ses études. » (première forme validée : « ... : pas encore de taux d'emploi. » ; « pas encore »
+  promettait un chiffre qui ne viendra pas, corrigé par Jarvis le 03/12) ;
 - **retouche 2**, cas « sous le seuil » : ajouter combien poursuivent (« ... ; N sur M poursuivent »), forme exacte
-  à rédiger ici. **Non réalisable sur la source**, voir ci-dessous : deux formes de remplacement à faire trancher (choix 12) ;
+  à rédiger ici. **Non réalisable sur la source**, voir ci-dessous ; retirée par Jarvis le 03/12 : choix 12, la phrase
+  validée sans retouche ;
 - nuance notée, sans changement : la phrase dit « en emploi », la source mesure l'emploi salarié en France, et c'est la
   ligne de précision qui le dit.
 
@@ -36,7 +38,7 @@ Relayées par Jarvis le 03/12 (même ordre). Matteo a tranché « A et A parfait
    dont **2 111 avec un taux publié**. C'est le cas de l'exemple « personne ne poursuit » (Tours, économie de
    l'entreprise : 28 sortis sur les promotions 2023 et 2024 réunies) et de l'exemple sous le seuil (EHESS : 13 sortis sur
    deux promotions). Ni les phrases proposées ni la fiche d'aujourd'hui ne le disent ; la conversation donne la promotion
-   brute (« promotion 2023,2024 »). Proposition au choix 13.
+   brute (« promotion 2023,2024 »). Tranché au choix 13 : la ligne du périmètre le dit.
 
 **Supposé, non vérifié** : que le « 0 » sortant des 13 lignes « tout le monde poursuit » soit un vrai zéro et pas une
 valeur masquée. La source écrit ce 0 comme un nombre, alors qu'elle masque les poursuivants par « nd », avec le motif
@@ -110,8 +112,8 @@ la fiche. 9 370 formations en ont une.
 | Courant (taux publié, 50 sortis ou plus, au moins 1 poursuivant) | 2 523 | | forme de C9 |
 | Peu de sortis (taux publié, 20 à 49 sortis) | 5 481, dont 2 762 sous 30 | `mm:0900816N1CXR`, Paris Cité, physique : 21 sortis, 58 poursuivants, 28,57 % | **6 sur 21 de ceux qui arrêtent leurs études sont en emploi ; 7 sur 10 poursuivent.** Un an après le diplôme, sur 79 diplômés suivis : 21 ont arrêté leurs études, dont 6 ont un emploi salarié en France. |
 | Personne ne poursuit (0 poursuivant) | 159 | `mm:1201125WYBIH`, Tours, économie de l'entreprise : 28 sortis, 75 % | **75 % des diplômés sont en emploi ; aucun ne poursuit ses études.** Un an après le diplôme, sur 28 diplômés suivis : tous ont arrêté leurs études, dont 21 ont un emploi salarié en France. |
-| Tout le monde poursuit (0 sorti, donc pas de taux) | 13 | `mm:1402045MUZX6`, Nanterre, études politiques | **Tous les diplômés suivis poursuivent leurs études : pas encore de taux d'emploi.** (retouche 1, validée le 03/12 ; repose sur un « 0 » sortant supposé vrai, section 0) |
-| Sous le seuil de publication (moins de 20 sortis, pas de taux) | 1 194 | `mm:1005301NRFK4`, EHESS, philosophie : 13 sortis | **Taux d'emploi non publié : seuls 13 diplômés ont arrêté leurs études.** Retouche 2 (combien poursuivent) non réalisable : choix 12. |
+| Tout le monde poursuit (0 sorti, donc pas de taux) | 13 | `mm:1402045MUZX6`, Nanterre, études politiques | **Tous les diplômés suivis poursuivent leurs études : il n'y a donc pas de taux d'emploi.** (retouche 1, 03/12 ; repose sur un « 0 » sortant supposé vrai, section 0) |
+| Sous le seuil de publication (moins de 20 sortis, pas de taux) | 1 194 | `mm:1005301NRFK4`, EHESS, philosophie : 13 sortis | **Taux d'emploi non publié : seuls 13 diplômés ont arrêté leurs études.** Retouche 2 (combien poursuivent) non réalisable, retirée : choix 12. |
 | Donnée absente (aucune ligne InserSup) | masters 1 873, licences 1 803, BUT 619, DEUST 156 | `psup:10011` | **Pas encore de chiffres d'insertion pour ce BUT.** (phrase actuelle de la fiche, gardée) |
 
 Le seuil de 20 est écrit dans la source (motif `exception_12`, « Moins de 20 sortants », section 0) et vérifié sur la
@@ -226,7 +228,7 @@ d'insertion pour ce BUT. ») rend 1 ligne, les longues 3 à 5 : la sonde disting
 | Apprentissage, note (« 0 proposition d'admission enregistrée [...] ») | 138 | 3 (une première forme, « 0 admission enregistrée », tenait en 2 ; abandonnée : la source compte des propositions, pas des admissions) |
 | Concours, phrase longue | 138 | 3 ; variante courte « Mines-Ponts : 579 places en MP, sur 12 voies d'école. » : 2 |
 | Badge proposé | 56 | 2 (aujourd'hui : 1) |
-| Retouche 1, « Tous les diplômés suivis poursuivent leurs études : pas encore de taux d'emploi. » | 80 | 2 |
+| Retouche 1, « Tous les diplômés suivis poursuivent leurs études : il n'y a donc pas de taux d'emploi. » | 87 | 2 (la première forme, « ... : pas encore de taux d'emploi. », 80 car., 2 aussi) |
 | Choix 12, seconde forme (« ..., et le ministère ne dit pas combien poursuivent. ») | 117 | 3 |
 | Choix 13, « Chiffres des promotions 2023 et 2024 réunies. » (12,5 px, 319 px) | 45 | 1 |
 | Choix 13, périmètre de master suivi des deux promotions (Tours, économie de l'entreprise) | 133 | 3 (13,5 px et 12,5 px) |
@@ -241,7 +243,7 @@ déjà la forme courte, et c'est la même sur les deux surfaces ; la note d'appr
 ## 7. Les choix de Matteo
 
 Choix 1 à 11 : **tranchés le 03/12** (16456), chaque fois la première option (en gras), voir la section 0.
-Choix 12 et 13 : **ouverts**, nés des mesures faites après la décision ; la première option est ma recommandation.
+Choix 12 et 13 : nés des mesures faites après la décision, **tranchés par Jarvis le 03/12** (première option, annoncée à Matteo).
 
 1. Insertion, la règle 15782 (trois parts dans la conversation) : **remplacée par la forme de 16427 partout** / gardée dans la conversation en plus de la phrase.
 2. Poursuite : **« k sur 10 », sauf moins de 10 poursuivants où l'on écrit « p sur N suivis »** / toujours « k sur 10 » / un pourcentage (« 69 % poursuivent », règle 12865 du 16/10 sur la fiche).
