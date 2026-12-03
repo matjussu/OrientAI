@@ -1,7 +1,8 @@
 """Garde de version au démarrage local (`src/api/garde_version.py`, ordre 2026-11-28-2047).
 
-Vecteur : le bloc `v2` RÉEL du `/health` de prod, relevé le 28/11 (`tests/fixtures/health_prod_v2_2026-11-28.json`),
-pas une forme écrite à la main. Le bloc local est construit par les vraies fonctions `sante()` des trois réglages, sous
+Vecteur : le bloc `v2` RÉEL du `/health` de prod, relevé le 03/12 (`tests/fixtures/health_prod_v2_2026-12-03.json`,
+B846 : relance du cerveau allumée en prod ; celui du 28/11 reste pour `tests/api/test_relance_cerveau.py`), pas une forme
+écrite à la main. Le bloc local est construit par les vraies fonctions `sante()` des trois réglages, sous
 l'environnement de `scripts/reglages_prod.env` ou sans lui : ce que lirait le serveur.
 Aucun réseau : la lecture de la prod est injectée.
 """
@@ -16,7 +17,7 @@ import pytest
 from src.api import cerveau, garde_version as gv, limite_tour, mode_verificateur
 
 RACINE = Path(__file__).resolve().parents[2]
-PROD = json.loads((RACINE / "tests/fixtures/health_prod_v2_2026-11-28.json").read_text(encoding="utf-8"))["v2"]
+PROD = json.loads((RACINE / "tests/fixtures/health_prod_v2_2026-12-03.json").read_text(encoding="utf-8"))["v2"]
 MAIN = {"commit": "a761a959", "branche": "main"}
 BASE = Path("/x/base_etape_c.sqlite")
 VARIABLES = ("ORIENTIA_CERVEAU", "ORIENTIA_CERVEAU_SECOURS", "ORIENTIA_VERIFICATEUR", "ORIENTIA_ECHEANCE_S",
@@ -46,17 +47,17 @@ def alertes(lignes) -> list[str]:
     return [t for n, t in lignes if n == "alerte"]
 
 
-def test_reglages_prod_rendent_les_trois_valeurs_de_la_prod(env_vierge):
+def test_reglages_prod_rendent_les_quatre_valeurs_de_la_prod(env_vierge):
     for k, v in reglages_prod().items():
         env_vierge.setenv(k, v)
     env_vierge.setenv("SCALEWAY_API_KEY", "factice")
     assert alertes(gv.bilan(local(), MAIN, BASE, PROD, None)) == []
 
 
-def test_defaut_local_montre_les_trois_ecarts(env_vierge):
+def test_defaut_local_montre_les_quatre_ecarts(env_vierge):
     a = alertes(gv.bilan(local(), MAIN, BASE, PROD, None))
-    assert len(a) == 3, a
-    for variable in ("ORIENTIA_CERVEAU_SECOURS", "ORIENTIA_VERIFICATEUR", "ORIENTIA_ECHEANCE_S"):
+    assert len(a) == 4, a
+    for variable in ("ORIENTIA_CERVEAU_SECOURS", "ORIENTIA_VERIFICATEUR", "ORIENTIA_ECHEANCE_S", "ORIENTIA_CERVEAU_RELANCE"):
         assert any(variable in x for x in a), (variable, a)
     assert any("local None / prod scaleway" in x for x in a) and any("local actif / prod observation" in x for x in a)
 
@@ -64,7 +65,7 @@ def test_defaut_local_montre_les_trois_ecarts(env_vierge):
 def test_empreinte_differente_avertit_et_la_nomme(env_vierge):
     a = alertes(gv.bilan(local(version="v2g", src_v2_sha="5433d6b5a824"), MAIN, BASE, PROD, None))
     pas_prod = [x for x in a if "n'est pas la prod" in x]
-    assert len(pas_prod) == 1 and "version local v2g / prod v2w" in pas_prod[0] and "src_v2_sha" in pas_prod[0]
+    assert len(pas_prod) == 1 and "version local v2g / prod v2x" in pas_prod[0] and "src_v2_sha" in pas_prod[0]
     assert "prompt_fichier_sha" not in pas_prod[0]
 
 
@@ -88,15 +89,15 @@ def test_prod_injoignable_le_dit_sans_lever(env_vierge):
     assert sum("réglage" in t for _, t in lignes) == 4
 
 
-def test_relance_allumee_en_local_est_un_ecart_avec_la_prod(env_vierge):
-    """Lot 2 : la prod du 28/11 n'a pas de clé `relance` (interrupteur éteint). Allumée en local, la garde le dit ;
-    éteinte, aucun écart (`test_reglages_prod_rendent_les_trois_valeurs_de_la_prod`)."""
+def test_relance_eteinte_en_local_est_un_ecart_avec_la_prod(env_vierge):
+    """B846 : la prod du 03/12 porte `relance` = 1. Les réglages de prod sans la ligne de relance, la garde le dit ;
+    avec elle, aucun écart (`test_reglages_prod_rendent_les_quatre_valeurs_de_la_prod`)."""
     for k, v in reglages_prod().items():
         env_vierge.setenv(k, v)
     env_vierge.setenv("SCALEWAY_API_KEY", "factice")
-    env_vierge.setenv("ORIENTIA_CERVEAU_RELANCE", "1")
+    env_vierge.delenv("ORIENTIA_CERVEAU_RELANCE", raising=False)
     a = alertes(gv.bilan(local(), MAIN, BASE, PROD, None))
-    assert len(a) == 1 and "ORIENTIA_CERVEAU_RELANCE" in a[0] and "local 1 / prod None" in a[0], a
+    assert len(a) == 1 and "ORIENTIA_CERVEAU_RELANCE" in a[0] and "local None / prod 1" in a[0], a
 
 
 def test_annoncer_journalise_et_ne_leve_jamais(env_vierge, caplog):
@@ -106,7 +107,7 @@ def test_annoncer_journalise_et_ne_leve_jamais(env_vierge, caplog):
         assert gv.annoncer(lambda: (local(), BASE), logging.getLogger("t"), lire=lambda: (PROD, None))
         assert alertes(gv.annoncer(lambda: (local(), BASE), logging.getLogger("t"), lire=lire)) == [
             "garde de version en échec : panne de lecture"]
-    assert "garde de version : moteur local : version v2w" in caplog.text
+    assert "garde de version : moteur local : version v2x" in caplog.text
 
 
 @pytest.mark.parametrize("variable, valeur", [("RAILWAY_PROJECT_ID", "a6e661aa"), ("ORIENTIA_GARDE_VERSION", "off")])
