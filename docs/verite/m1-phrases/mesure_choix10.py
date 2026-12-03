@@ -76,6 +76,16 @@ def phrases_attendues(con: sqlite3.Connection, ids: set[str] | None) -> dict[str
         ph = m1.pour_ligne(con, dict(r), r["type_f"])
         if ph:
             out[r["id"]] = ph
+    # Bloc national (même fabrique, Jarvis 03/12) : la phrase nationale de chaque fiche lue est aussi une phrase M1.
+    nat: dict[str, dict] = {}
+    for i, champ, v, mil in con.execute("SELECT id, champ, valeur_num, millesime FROM valeur_lue WHERE statut = "
+                                        "'disponible' AND champ IN (?, ?, ?)", m1.NATIONAL):
+        if ids is None or i in ids:
+            nat.setdefault(i, {})[champ] = (v, mil)
+    for i, v in nat.items():
+        ph = m1.national(con, i, v)
+        if ph:
+            out[f"{i}#national"] = ph
     return out
 
 
@@ -91,7 +101,7 @@ def _morceaux(ph: dict) -> tuple[str, str] | None:
     """(morceau du taux, morceau de la poursuite) de la phrase M1 d'un identifiant, pour la reprise partielle."""
     p = ph["phrase"]
     t = re.match(r"(\d+ % (?:de ceux qui arrêtent|des diplômés sont en emploi))", p)
-    k = re.search(r"; (\d+ sur \d+) poursui", p)
+    k = re.search(r"; (\d{1,3}(?: \d{3})* sur \d{1,3}(?: \d{3})*) poursui", p)
     return (t.group(1), k.group(1)) if t and k else None
 
 

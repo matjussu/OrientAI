@@ -31,3 +31,33 @@ def correspondances(csv_onisep: str, con: sqlite3.Connection) -> tuple[dict, dic
         else:
             exacts[n] = next(iter(p))
     return exacts, ambigus, sorted(absents)
+
+
+def rapprocher(csv_onisep: str, prefixe: str, noms, normer=None) -> tuple[dict, dict, list]:
+    """Comme `correspondances`, pour n'importe quel préfixe Onisep (« master mention », « licence mention ») et une liste
+    de noms donnée (M1, bloc national, ordre 2026-12-03-1124 : noms des noeuds nationaux). `normer` : la normalisation
+    appliquée des deux côtés (défaut `cle`). Les noms des noeuds nationaux sont la sortie de `norme_libelle`
+    (`src/collect/graphe_insertion_nationale.py`) : on leur compare les libellés Onisep passés par la même fonction."""
+    normer = normer or cle
+    propres = defaultdict(set)
+    for d in csv.DictReader(open(csv_onisep, encoding="utf-8-sig"), delimiter=";"):
+        lib = d["Formation (FOR) libellé"].strip()
+        if lib.lower().startswith(prefixe):
+            propres[normer(lib[len(prefixe):].strip())].add(lib[len(prefixe):].strip())
+    exacts, ambigus, absents = {}, {}, []
+    for n in sorted(set(noms)):
+        p = propres.get(normer(n))
+        if not p:
+            absents.append(n)
+        elif len(p) > 1:
+            ambigus[n] = sorted(p)
+        else:
+            exacts[n] = next(iter(p))
+    return exacts, ambigus, absents
+
+
+def noms_nationaux(con: sqlite3.Connection, type_noeud: str) -> list[str]:
+    """Noms des mentions des noeuds nationaux InserSup liés à une fiche (`nat:insersup:<type>:<nom>`)."""
+    return [r[0].split(":", 3)[3] for r in con.execute(
+        "SELECT DISTINCT vers FROM lien WHERE regle_id = 'insersup_national_mention' AND vers LIKE ?",
+        (f"nat:insersup:{type_noeud}:%",))]
