@@ -1,0 +1,17 @@
+{
+ "csv_lignes_sans_taux_poursuivants_12": {
+  "nd": 6508,
+  "vide": 32
+ },
+ "csv_lignes_sans_taux_par_motif": {
+  "1 à 19 sortants | Moins de 20 sortants donc cumul de 2 promotions": 5166,
+  "1 à 19 sortants | Moins de 20 sortants mais cumul de 2 promotions impossible": 1120,
+  "0 sortant | Moins de 20 sortants mais cumul de 2 promotions impossible": 119,
+  "0 sortant | Moins de 20 sortants donc cumul de 2 promotions": 103,
+  "sortants vide | (aucune)": 32
+ },
+ "base_formations_promotions_cumulees": {
+  "avec_taux": 2111,
+  "sans_taux": 1097
+ }
+}
