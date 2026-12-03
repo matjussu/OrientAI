@@ -1,0 +1,911 @@
+{
+ "source": "origin/feat/archi-un-coup:results/un_coup/2026-11-02_eclaireur_a/tours.jsonl, bras prod",
+ "tours": [
+  {
+   "id": "V-INF-01.0",
+   "question": "salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le plus dur a avoir et le mieux pour aller en master après ?",
+   "history": [],
+   "latence_s": 85.54,
+   "appels": [
+    {
+     "fin": "tool_calls",
+     "secondes": 2.43
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 4.21
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 6.76
+    },
+    {
+     "fin": "stop",
+     "secondes": 25.82
+    },
+    {
+     "fin": "stop",
+     "secondes": 42.13
+    }
+   ],
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": {
+      "commune": "Clermont-Ferrand",
+      "moyenne": 15,
+      "niveau_actuel": "terminale",
+      "specialites": [
+       "mathematiques",
+       "nsi"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "trouver_formation",
+     "arguments": {
+      "commune": "Aubière",
+      "texte": "BUT informatique Aubière",
+      "types": [
+       "but"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "trouver_formation",
+     "arguments": {
+      "commune": "Clermont-Ferrand",
+      "texte": "licence mathématiques informatique UCA Clermont",
+      "types": [
+       "licence"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "lire_fiche",
+     "arguments": {
+      "ids": [
+       "psup:7596",
+       "psup:47147",
+       "psup:47455"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "suites",
+     "arguments": {
+      "mention": "Mathématiques"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "Un BUT permet-il de candidater à un master après le diplôme ?",
+      "theme": "T5"
+     },
+     "execute": true,
+     "erreur": null
+    }
+   ]
+  },
+  {
+   "id": "V-SAN-03.0",
+   "question": "Je suis en ST2S a Limoges, 12 de moyenne, je veux être infirmière. Quel IFSI est le plus accessible pour moi dans le coin ?",
+   "history": [],
+   "latence_s": 65.47,
+   "appels": [
+    {
+     "fin": "tool_calls",
+     "secondes": 20.28
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 5.29
+    },
+    {
+     "fin": "stop",
+     "secondes": 38.53
+    }
+   ],
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": {
+      "commune": "Limoges",
+      "interets": [
+       "infirmière"
+      ],
+      "moyenne": 12,
+      "pret_a_partir": false,
+      "statut": "lyceen",
+      "voie_bac": "st2s"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_formations",
+     "arguments": {
+      "limite": 20,
+      "pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 100}",
+      "tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+      "types": [
+       "ifsi"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "Admission en IFSI (diplôme d'État d'infirmier) via Parcoursup : critères, profil ST2S, nombre de vœux ?",
+      "theme": "T4"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "lire_fiche",
+     "arguments": {
+      "ids": [
+       "psup:23157",
+       "psup:23156",
+       "psup:34537",
+       "psup:23155"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    }
+   ]
+  },
+  {
+   "id": "V-INF-17.0",
+   "question": "Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?",
+   "history": [],
+   "latence_s": 32.57,
+   "appels": [
+    {
+     "fin": "tool_calls",
+     "secondes": 8.84
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 10.89
+    },
+    {
+     "fin": "stop",
+     "secondes": 11.22
+    }
+   ],
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": {
+      "interets": [
+       "informatique"
+      ],
+      "niveau_actuel": "terminale",
+      "specialites": [
+       "mathematiques"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "Comment un élève de terminale candidatera-t-t-il sur Parcoursup pour la rentrée 2027 : calendrier, nombre de vœux, procédure",
+      "theme": "T1"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "Combien de vœux peut-on formuler sur Parcoursup et quand s'inscrit-on ?",
+      "theme": "T1"
+     },
+     "execute": true,
+     "erreur": null
+    }
+   ]
+  },
+  {
+   "id": "V-INF-08.0",
+   "question": "Je suis en L3 info à Bordeaux, j'ai 12 de moyenne. Je veux faire un master en cybersécurité, le master crypto de Bordeaux c'est accessible ? et y a quoi comme insertion après ?",
+   "history": [],
+   "latence_s": 88.01,
+   "appels": [
+    {
+     "fin": "tool_calls",
+     "secondes": 2.55
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 7.31
+    },
+    {
+     "fin": "stop",
+     "secondes": 29.71
+    },
+    {
+     "fin": "stop",
+     "secondes": 46.53
+    }
+   ],
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": {
+      "commune": "Bordeaux",
+      "interets": [
+       "informatique",
+       "cybersécurité"
+      ],
+      "moyenne": 12,
+      "niveau_actuel": "bac+2",
+      "statut": "etudiant"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_masters",
+     "arguments": {
+      "departements": [
+       "33"
+      ],
+      "mention_contient": "crypto"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_masters",
+     "arguments": {
+      "departements": [
+       "33"
+      ],
+      "mention_contient": "sécurité"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "lire_fiche",
+     "arguments": {
+      "detail": true,
+      "ids": [
+       "mm:1602849CF8Z5",
+       "mm:1603218DH2WG"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "metiers",
+     "arguments": {
+      "metier": "expert en cybersécurité"
+     },
+     "execute": true,
+     "erreur": null
+    }
+   ]
+  },
+  {
+   "id": "V-MAT-15.0",
+   "question": "j'ai vu que le portail maths (accès santé) de Saint-Étienne a 16 places pour plus de 400 voeux et 87 % de taux d'accès, comment c'est possible ? ils trichent sur les chiffres ?",
+   "history": [],
+   "latence_s": 124.36,
+   "appels": [
+    {
+     "fin": "tool_calls",
+     "secondes": 5.95
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 8.3
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 60.59
+    }
+   ],
+   "outils": [
+    {
+     "nom": "trouver_formation",
+     "arguments": {
+      "texte": "portail maths accès santé Saint-Étienne"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "Que mesure exactement le taux d'accès affiché sur Parcoursup ?",
+      "theme": "T1"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "lire_fiche",
+     "arguments": {
+      "detail": true,
+      "ids": [
+       "psup:27886",
+       "psup:35631"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "Comment est calculé le taux d'accès d'une formation sur Parcoursup ?",
+      "theme": "T1"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "Que se passe-t-il quand un candidat refuse une proposition d'admission ? La place est-elle proposée au candidat suivant de la liste d'attente ?",
+      "theme": "T1"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "suites",
+     "arguments": {
+      "id": "psup:35631"
+     },
+     "execute": true,
+     "erreur": null
+    }
+   ]
+  },
+  {
+   "id": "V-SAN-07.0",
+   "question": "je suis a Lyon, je veux travailler en radiologie comme manip radio. c'est quoi la diff entre le DE et le DTS imagerie ? lequel est plus facile d'accès ?",
+   "history": [],
+   "latence_s": 34.71,
+   "appels": [
+    {
+     "fin": "tool_calls",
+     "secondes": 12.35
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 1.78
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 0.7
+    },
+    {
+     "fin": "stop",
+     "secondes": 16.14
+    }
+   ],
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": {
+      "commune": "Lyon",
+      "interets": [
+       "radiologie",
+       "manipulateur en électroradiologie médicale"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_formations",
+     "arguments": {
+      "intitule_contient": "radiologie",
+      "limite": 30,
+      "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "Quelle est la différence entre le diplôme d'État de manipulateur en électroradiologie médicale (DE MERM) et le DTS imagerie médicale et radiologie thérapeutique ?",
+      "theme": "T4"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "Comment se passe l'admission en formation de manipulateur en électroradiologie médicale et en DTS imagerie médicale et radiologie thérapeutique ?",
+      "theme": "T3"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_formations",
+     "arguments": {
+      "intitule_contient": "électroradiologie",
+      "limite": 30,
+      "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "metiers",
+     "arguments": {
+      "metier": "manipulateur en électroradiologie médicale"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "metiers",
+     "arguments": {
+      "metier": "manipulateur/trice d'électroradiologie médicale"
+     },
+     "execute": true,
+     "erreur": null
+    }
+   ]
+  },
+  {
+   "id": "V-INF-20.0",
+   "question": "plus tard je veux bosser dans la cyber, je fais quoi après le bac ?",
+   "history": [],
+   "latence_s": 45.21,
+   "appels": [
+    {
+     "fin": "tool_calls",
+     "secondes": 18.74
+    },
+    {
+     "fin": "stop",
+     "secondes": 22.29
+    }
+   ],
+   "outils": [
+    {
+     "nom": "metiers",
+     "arguments": {
+      "metier": "analyste cybersécurité"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_formations",
+     "arguments": {
+      "intitule_contient": "cyber",
+      "limite": 20
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": {
+      "interets": [
+       "cybersécurité"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    }
+   ]
+  },
+  {
+   "id": "V-INF-06.0",
+   "question": "Je suis en L1 droit a Lyon 3 et je veux me réorienter en info l'an prochain. Je peux candidater au BUT info de la Doua ou a la licence de Lyon 1 via parcoursup ? c'est plus dur quand on est pas néobachelier ?",
+   "history": [],
+   "latence_s": 123.25,
+   "appels": [
+    {
+     "fin": "tool_calls",
+     "secondes": 13.62
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 5.27
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 24.88
+    }
+   ],
+   "outils": [
+    {
+     "nom": "trouver_formation",
+     "arguments": {
+      "commune": "Villeurbanne",
+      "texte": "BUT Informatique IUT Lyon 1 Doua",
+      "types": [
+       "but"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "trouver_formation",
+     "arguments": {
+      "commune": "Villeurbanne",
+      "texte": "Licence Informatique Université Lyon 1",
+      "types": [
+       "licence"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "Un étudiant en L1 peut-il candidater sur Parcoursup pour se réorienter vers une autre formation ?",
+      "theme": "T6"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "Comment les formations Parcoursup évaluent-elles les candidats non néo-bacheliers, étudiants en réorientation ? Sont-ils désavantagés ?",
+      "theme": "T1"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": {
+      "commune": "Lyon",
+      "interets": [
+       "informatique"
+      ],
+      "niveau_actuel": "bac+1",
+      "statut": "etudiant"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "lire_fiche",
+     "arguments": {
+      "detail": true,
+      "ids": [
+       "psup:8275",
+       "psup:27055",
+       "psup:8343"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_formations",
+     "arguments": {
+      "communes": [
+       "Villeurbanne"
+      ],
+      "domaines": [
+       "info"
+      ],
+      "limite": 50,
+      "types": [
+       "licence"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    }
+   ]
+  },
+  {
+   "id": "V-SAN-20.0",
+   "question": "je voudrais faire un métier du paramédical mais j'ai pas un gros budget",
+   "history": [],
+   "latence_s": 48.97,
+   "appels": [
+    {
+     "fin": "tool_calls",
+     "secondes": 3.85
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 5.63
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 5.25
+    },
+    {
+     "fin": "stop",
+     "secondes": 32.19
+    }
+   ],
+   "outils": [
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "droits d'inscription et coût des formations paramédicales (IFSI, kiné, orthophonie)",
+      "theme": "T4"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "bourses et aides pour les formations sanitaires et sociales paramédicales",
+      "theme": "T7"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": {
+      "budget": "serre",
+      "interets": [
+       "paramédical"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "bourse sur critères sociaux du Crous : conditions et montant",
+      "theme": "T7"
+     },
+     "execute": true,
+     "erreur": null
+    }
+   ]
+  },
+  {
+   "id": "V-MAT-14.0",
+   "question": "c'est quoi les métiers qu'on peut faire avec des maths ?",
+   "history": [],
+   "latence_s": 10.77,
+   "appels": [
+    {
+     "fin": "tool_calls",
+     "secondes": 4.22
+    },
+    {
+     "fin": "stop",
+     "secondes": 5.32
+    }
+   ],
+   "outils": [
+    {
+     "nom": "metiers",
+     "arguments": {
+      "mention": "licence Mathématiques"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": {
+      "interets": [
+       "maths"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    }
+   ]
+  },
+  {
+   "id": "V-INF-05.0",
+   "question": "je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche",
+   "history": [],
+   "latence_s": 120.59,
+   "appels": [
+    {
+     "fin": "tool_calls",
+     "secondes": 2.27
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 13.53
+    },
+    {
+     "fin": "stop",
+     "secondes": 103.28
+    }
+   ],
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": {
+      "commune": "Créteil",
+      "interets": [
+       "informatique"
+      ],
+      "moyenne": 14,
+      "niveau_actuel": "terminale",
+      "specialites": [
+       "mathematiques",
+       "physique_chimie"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "trouver_formation",
+     "arguments": {
+      "texte": "EPITA"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "trouver_formation",
+     "arguments": {
+      "texte": "Efrei"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_formations",
+     "arguments": {
+      "domaines": [
+       "info"
+      ],
+      "limite": 20,
+      "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 20}",
+      "types": [
+       "licence",
+       "but"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "lire_fiche",
+     "arguments": {
+      "detail": true,
+      "ids": [
+       "psup:130",
+       "psup:14127",
+       "psup:39124",
+       "psup:167",
+       "psup:25848"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "lire_fiche",
+     "arguments": {
+      "detail": true,
+      "ids": [
+       "psup:392",
+       "psup:473",
+       "psup:44399",
+       "psup:48340",
+       "psup:48341"
+      ]
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "lire_fiche",
+     "arguments": {
+      "detail": true,
+      "id": "psup:23855"
+     },
+     "execute": true,
+     "erreur": null
+    }
+   ]
+  },
+  {
+   "id": "V-MAT-09.0",
+   "question": "je suis en L2 maths a Lyon 1, je pense a l'actuariat ou aux stats. Le master actuariat de Lyon 1 c'est dur a avoir ? et ça paye bien actuaire en sortie ?",
+   "history": [],
+   "latence_s": 56.11,
+   "appels": [
+    {
+     "fin": "tool_calls",
+     "secondes": 7.96
+    },
+    {
+     "fin": "tool_calls",
+     "secondes": 1.58
+    },
+    {
+     "fin": "stop",
+     "secondes": 7.59
+    },
+    {
+     "fin": "stop",
+     "secondes": 37.82
+    }
+   ],
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": {
+      "commune": "Lyon",
+      "interets": [
+       "maths",
+       "actuariat",
+       "statistiques"
+      ],
+      "niveau_actuel": "bac+2",
+      "statut": "etudiant"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "chercher_masters",
+     "arguments": {
+      "departements": [
+       "69"
+      ],
+      "mention_contient": "Actuariat"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "metiers",
+     "arguments": {
+      "metier": "actuaire"
+     },
+     "execute": true,
+     "erreur": null
+    },
+    {
+     "nom": "lire_fiche",
+     "arguments": {
+      "detail": true,
+      "id": "mm:1601962N73AH"
+     },
+     "execute": true,
+     "erreur": null
+    }
+   ]
+  }
+ ]
+}

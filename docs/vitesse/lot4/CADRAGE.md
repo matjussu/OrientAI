@@ -300,6 +300,8 @@ Aucune de ces mesures n'est lancée : elles sont à demander.
 
 ## 6. Recommandation et plan
 
+**Étape 1 jouée le 02/12 : échec de S1, D arrêtée** (22 % des recherches de GLM retrouvées, seuil d'échec 50 % ; `sonde-chercheur/RAPPORT.md`, B830). La suite est C. Ce qui suit est la recommandation d'avant la sonde.
+
 **Recommandation ferme : D, puis C.** A et B sont écartés sur mesure, A par l'historique et par la dépendance des
 recherches, B parce que personne ne sait deviner les recherches sans modèle.
 
