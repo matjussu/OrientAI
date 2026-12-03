@@ -1,0 +1,175 @@
+{
+ "candidats_par_eleve": {
+  "emma": 2,
+  "hugo": 8,
+  "ines": 10,
+  "karim": 4,
+  "lea": 13,
+  "manon": 12,
+  "sarah": 7,
+  "theo": 13,
+  "yanis": 4
+ },
+ "tires": [
+  {
+   "eleve": "emma",
+   "t": "21:00:11",
+   "forme": "pourcentage",
+   "valeur": "4",
+   "repris": "4%",
+   "phrase_eleve": "que « ce n'est pas une porte fermée, mais c'est un point de vigilance ». Point de vigilance... ça veut dire que c'est plus dur pour moi, quoi.\n\nEt le chiffre : 4% en kiné. Quatre pour cent. Là j'ai fait une tête... mes parents ils vont voir"
+  },
+  {
+   "eleve": "hugo",
+   "t": "21:09:45",
+   "forme": "pourcentage",
+   "valeur": "4",
+   "repris": "4%",
+   "phrase_eleve": "eut pas me donner \"mes chances\" comme ça sans mon dossier, parce que l'admission en MPSI c'est sur dossier Parcoursup et y'a un écart énorme entre les lycées : 4% à Louis-le-Grand, 6% à Henri-IV, jusqu'à 84% à Bellevue en Martinique. Elle l"
+  },
+  {
+   "eleve": "ines",
+   "t": "20:04:49",
+   "forme": "compte",
+   "valeur": "50",
+   "repris": "50 formations",
+   "phrase_eleve": "u final Claire me dit qu'elle n'a pas pu finir sa réponse à temps. C'est un peu frustrant, surtout que dans les messages de chargement elle disait avoir trouvé 50 formations BUT, 77 licences... et puis au bout du compte rien. Heureusement e"
+  },
+  {
+   "eleve": "karim",
+   "t": "20:04:27",
+   "forme": "pourcentage",
+   "valeur": "16",
+   "repris": "16%",
+   "phrase_eleve": "droite, je sais pas trop ce que ça veut dire mais j'espère que c'est pas pour me faire payer derrière.\n\nBon, les trucs qui me marquent : le BUT info de Lyon 1, 16% de taux d'accès, 5000 candidats pour 125 places, c'est chaud, très chaud. Pa"
+  },
+  {
+   "eleve": "lea",
+   "t": "20:15:47",
+   "forme": "pourcentage",
+   "valeur": "4",
+   "repris": "4 %",
+   "phrase_eleve": "Alors là, wow. 69 secondes d'attente, mais la réponse est super détaillée. Déjà le 4 % à Louis-le-Grand — 8 275 candidats pour 144 places, ok ça calme. Et Henri-IV"
+  },
+  {
+   "eleve": "manon",
+   "t": "20:36:19",
+   "forme": "pourcentage",
+   "valeur": "30",
+   "repris": "30%",
+   "phrase_eleve": "rentissage de l'IUT de Nantes directement, et regarder la fiche Service-public sur le contrat d'apprentissage. Les stats Parcoursup sur le BUT de Nantes aussi, 30% de taux d'accès avec 2351 candidats pour 78 places, ça calme.\n\nElle me propo"
+  },
+  {
+   "eleve": "sarah",
+   "t": "19:52:27",
+   "forme": "compte",
+   "valeur": "168",
+   "repris": "168 places",
+   "phrase_eleve": " 40 secondes à peine. La réponse est claire : le BUT TC de Tours existe, y'a un parcours \"marketing digital, e-business et entrepreneuriat\" au niveau national, 168 places mais 24% de taux d'accès donc c'est sélectif. Par contre Claire dit e"
+  },
+  {
+   "eleve": "theo",
+   "t": "19:30:24",
+   "forme": "pourcentage",
+   "valeur": "16",
+   "repris": "16%",
+   "phrase_eleve": " le truc en gras en haut il résume bien : postuler aux deux, le BUT c'est mieux pour l'emploi mais avec 11,5 j'ai peu de chances, la licence c'est plus sûr. Le 16% de taux d'accès au BUT de Villeurbanne avec 4997 candidats pour 125 places, "
+  },
+  {
+   "eleve": "yanis",
+   "t": "20:34:21",
+   "forme": "compte",
+   "valeur": "20",
+   "repris": "20 places",
+   "phrase_eleve": "ion de PME, support à l'action managériale... en apprentissage, donc avec un salaire. Ça correspond à ce que je cherchais.\n\nLe BTS Gestion de la PME à Bobigny, 20 places, ça a l'air pas mal. Je clique dessus pour voir les détails.\n\nCLIQUE :"
+  },
+  {
+   "eleve": "emma",
+   "t": "21:09:37",
+   "forme": "compte",
+   "valeur": "111",
+   "repris": "111 formations",
+   "phrase_eleve": "Là c'est la deuxième fois qu'elle me fait le coup : 219 secondes d'attente, elle cherche plein de trucs (111 formations PASS/LAS, 44 IFSI, 102 licences anglais...), et au final : « Je n"
+  },
+  {
+   "eleve": "hugo",
+   "t": "21:09:45",
+   "forme": "pourcentage",
+   "valeur": "6",
+   "repris": "6%",
+   "phrase_eleve": "s chances\" comme ça sans mon dossier, parce que l'admission en MPSI c'est sur dossier Parcoursup et y'a un écart énorme entre les lycées : 4% à Louis-le-Grand, 6% à Henri-IV, jusqu'à 84% à Bellevue en Martinique. Elle liste 13 formations av"
+  },
+  {
+   "eleve": "ines",
+   "t": "20:05:48",
+   "forme": "compte",
+   "valeur": "96",
+   "repris": "96 places",
+   "phrase_eleve": "c'est nettement mieux, en 35 secondes j'ai une vraie réponse avec trois formations concrètes à Bordeaux : le BUT Informatique de l'IUT de Bordeaux à Gradignan (96 places, 24 % de taux d'accès), la licence portail sciences et technologies me"
+  },
+  {
+   "eleve": "karim",
+   "t": "20:04:27",
+   "forme": "compte",
+   "valeur": "125",
+   "repris": "125 places",
+   "phrase_eleve": "ire mais j'espère que c'est pas pour me faire payer derrière.\n\nBon, les trucs qui me marquent : le BUT info de Lyon 1, 16% de taux d'accès, 5000 candidats pour 125 places, c'est chaud, très chaud. Par contre la licence info parcours éco-ges"
+  },
+  {
+   "eleve": "lea",
+   "t": "20:15:47",
+   "forme": "compte",
+   "valeur": "8275",
+   "repris": "8 275 candidats",
+   "phrase_eleve": "Alors là, wow. 69 secondes d'attente, mais la réponse est super détaillée. Déjà le 4 % à Louis-le-Grand — 8 275 candidats pour 144 places, ok ça calme. Et Henri-IV à 6 %, c'est à peine m"
+  },
+  {
+   "eleve": "manon",
+   "t": "20:36:19",
+   "forme": "compte",
+   "valeur": "2351",
+   "repris": "2351 candidats",
+   "phrase_eleve": "ntes directement, et regarder la fiche Service-public sur le contrat d'apprentissage. Les stats Parcoursup sur le BUT de Nantes aussi, 30% de taux d'accès avec 2351 candidats pour 78 places, ça calme.\n\nElle me propose de chercher le salaire"
+  },
+  {
+   "eleve": "sarah",
+   "t": "19:52:27",
+   "forme": "pourcentage",
+   "valeur": "24",
+   "repris": "24%",
+   "phrase_eleve": "eine. La réponse est claire : le BUT TC de Tours existe, y'a un parcours \"marketing digital, e-business et entrepreneuriat\" au niveau national, 168 places mais 24% de taux d'accès donc c'est sélectif. Par contre Claire dit elle-même qu'elle"
+  },
+  {
+   "eleve": "theo",
+   "t": "19:30:24",
+   "forme": "compte",
+   "valeur": "4997",
+   "repris": "4997 candidats",
+   "phrase_eleve": "er aux deux, le BUT c'est mieux pour l'emploi mais avec 11,5 j'ai peu de chances, la licence c'est plus sûr. Le 16% de taux d'accès au BUT de Villeurbanne avec 4997 candidats pour 125 places, franchement ça craint. Par contre le portail Lyo"
+  },
+  {
+   "eleve": "yanis",
+   "t": "20:34:53",
+   "forme": "pourcentage",
+   "valeur": "50",
+   "repris": "50%",
+   "phrase_eleve": "La fiche elle est claire : BTS Gestion de la PME, 2 ans, privé, à Bobigny, 20 places en 2025. Après le BTS, 50% trouvent un emploi dans l'année, 46% continuent les études. Ça a l'air série"
+  },
+  {
+   "eleve": "hugo",
+   "t": "21:09:45",
+   "forme": "pourcentage",
+   "valeur": "84",
+   "repris": "84%",
+   "phrase_eleve": "s mon dossier, parce que l'admission en MPSI c'est sur dossier Parcoursup et y'a un écart énorme entre les lycées : 4% à Louis-le-Grand, 6% à Henri-IV, jusqu'à 84% à Bellevue en Martinique. Elle liste 13 formations avec les places et les ta"
+  },
+  {
+   "eleve": "ines",
+   "t": "20:05:48",
+   "forme": "pourcentage",
+   "valeur": "24",
+   "repris": "24 %",
+   "phrase_eleve": "ment mieux, en 35 secondes j'ai une vraie réponse avec trois formations concrètes à Bordeaux : le BUT Informatique de l'IUT de Bordeaux à Gradignan (96 places, 24 % de taux d'accès), la licence portail sciences et technologies mention info "
+  }
+ ]
+}
