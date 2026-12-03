@@ -1,8 +1,8 @@
 # Lot 3 « la vérité des réponses » : d'où viennent les erreurs des séances du 01/12
 
 Ordre 2026-12-03-0852 (Jarvis), Claudette 2, 03/12/2026. Lot de documentation : aucun appel payant, aucun banc, aucune
-prod rejouée, aucun code du moteur modifié. Seule exception, prévue par l'ordre : une ligne de `scripts/reglages_prod.env`
-(section 9).
+prod rejouée, aucun code du moteur modifié. L'exception prévue par l'ordre (une ligne de
+`scripts/reglages_prod.env`) n'est pas utilisée : elle fait rougir un test (section 9).
 
 ## 0. En bref
 
@@ -219,9 +219,12 @@ La trace des appels (section 7, point 1) est le préalable des trois : sans elle
 
 ## 9. Reports au backlog et réglages de prod
 
-- `scripts/reglages_prod.env` : ajout de `ORIENTIA_CERVEAU_RELANCE=1`, allumée en prod le 03/12 ; lue le 03/12 dans le
-  `/health` public de prod, champ `v2.cerveau.relance` = 1. Ce fichier ne sert qu'à `scripts/run_api.sh --comme-prod` en
-  local : rien n'est redéployé par cette ligne.
+- `scripts/reglages_prod.env` : la ligne `ORIENTIA_CERVEAU_RELANCE=1` (relance allumée en prod le 03/12 ; lue le 03/12
+  dans le `/health` public de prod, champ `v2.cerveau.relance` = 1) **n'est pas ajoutée par ce lot**. Avec elle,
+  `tests/api/test_garde_version.py::test_reglages_prod_rendent_les_trois_valeurs_de_la_prod` rougit (« réglage relance
+  du cerveau : local 1 / prod None ») : le test compare au `/health` de prod du 28/11, d'avant la relance. La corriger
+  demande un fixture et deux tests neufs, hors de l'exception de l'ordre. Porté en B846 (ouvert), avec la petite PR à
+  faire.
 - Les 4 pistes de vitesse non essayées, classées sans suite par Matteo (16405), source
   `~/projets/clairiere/ref/recherche-vitesse-2026-12-03/RAPPORT.md` : `reasoning_effort` « high » explicite (piste 1),
   course Scaleway en parallèle (piste 4), Priority Tier Mistral (piste 5), fiches affichées tôt (piste 7).

@@ -57,7 +57,7 @@ D'où viennent ces étiquettes :
 - 03/12, lot 2, relance de Mistral avant la bascule (Claudette 2, ordre 2026-12-03-0027, `docs/fiabilite/lot2-secours/RELANCE.md`) : code livré derrière `ORIENTIA_CERVEAU_RELANCE`, éteint ; B825 et B822 mis à jour, aucun numéro neuf.
 - 03/12 nuit, lot 2, cadrage vitesse (Claudette 1, ordre 2026-12-02-2234, `docs/vitesse/lot4/CADRAGE.md`) : ouverts B827, B828 et B829 (F3) ; numéros confirmés par Jarvis.
 - 02/12 nuit, lot 2, sonde du chercheur rapide (Claudette 1, ordre 2026-12-02-2258, `docs/vitesse/lot4/sonde-chercheur/RAPPORT.md`, 0,063 USD) : S1 en échec, option D arrêtée ; ouverts B830 et B831 (F3), numéros à confirmer par Jarvis.
-- 03/12, lot 3 « la vérité des réponses » (Claudette 2, ordre 2026-12-03-0852, `docs/verite/lot3-seances-01-12/RAPPORT.md`, aucun appel payant) : ouverts B832 à B842 (F1 sauf B836, F3), B843 (F3), B844 et B845 (F4) ; B846 (F4) fermé par la ligne `ORIENTIA_CERVEAU_RELANCE=1` de `scripts/reglages_prod.env` ; B847 à B850 (F3), les 4 pistes de vitesse non essayées classées sans suite par Matteo (16405) ; numéros à confirmer par Jarvis.
+- 03/12, lot 3 « la vérité des réponses » (Claudette 2, ordre 2026-12-03-0852, `docs/verite/lot3-seances-01-12/RAPPORT.md`, aucun appel payant) : ouverts B832 à B842 (F1 sauf B836, F3), B843 (F3), B844 et B845 (F4) ; B846 (F4) ouvert : la ligne `ORIENTIA_CERVEAU_RELANCE=1` de `scripts/reglages_prod.env` demande un fixture de test neuf, hors de ce lot de docs ; B847 à B850 (F3), les 4 pistes de vitesse non essayées classées sans suite par Matteo (16405) ; numéros à confirmer par Jarvis.
 
 ### Comptes
 
@@ -71,9 +71,9 @@ sans étiquette.
 | F1 | 44 | 35 | 2 | 31 | 112 |
 | F2 | 111 | 0 | 13 | 3 | 127 |
 | F3 | 119 | 0 | 10 | 8 | 137 |
-| F4 | 110 | 0 | 27 | 2 | 139 |
+| F4 | 111 | 0 | 27 | 1 | 139 |
 | sans famille | 0 | 0 | 0 | 195 | 195 |
-| **Total** | 384 | 35 | 52 | 239 | 710 |
+| **Total** | 385 | 35 | 52 | 238 | 710 |
 
 ### F1 ouverts (au 01/12 midi, après B784 et le site du taux d'accès)
 
@@ -1409,7 +1409,7 @@ Numéros B832 à B850 à confirmer par Jarvis.
 | B843 · F3 · ouvert | Fautes de frappe du modèle | 7 dans 65 réponses du 01/12 : « publiches » (Karim 20:04:01), « SALIRE » (Yanis 20:35:29), « tu présent » (Léa 20:34:40), « ta plan B » (Hugo 21:15:44), « MPSi » (Léa 21:00:05), « le tier » (Léa 20:31:12), « visables » (Hugo 21:10:59) ; relevé par `docs/verite/lot3-seances-01-12/fautes.py` | M3 (lexique en observation) |
 | B844 · F4 · ouvert | Le journal de prod ne garde ni les appels d'outils ni leurs sorties | Journal Railway du 01/12 : par tour, des compteurs seulement (outils : N, latences, secours). Aucune des 9 contradictions du lot 3 ne se rejoue à l'identique | Journaliser par appel : nom, arguments, ids rendus, empreinte de la sortie ; 0 USD de modèle |
 | B845 · F4 · ouvert | Le pont des séances simulées insère peut-être une espace entre deux nœuds de texte | « 7 formation s » 24 fois, espace avant point ou virgule 12 fois, toutes à une frontière d'éléments du site (`Cartes.tsx` l. 153, `SousLaReponse.tsx` l. 170, site au commit 69214c0). Supposé : invisible pour un élève réel ; aucune capture relue ne montre ces zones | Capture pleine page au prochain passage du pont, gratuite |
-| B846 · F4 · fermé | `scripts/reglages_prod.env` ne portait pas la relance du cerveau allumée en prod le 03/12 | `/health` de prod lu le 03/12 : `v2.cerveau.relance` = 1 | Ligne `ORIENTIA_CERVEAU_RELANCE=1` ajoutée par la PR du lot 3 (fichier local de `run_api.sh --comme-prod`, rien de redéployé) |
+| B846 · F4 · ouvert | `scripts/reglages_prod.env` ne porte pas la relance du cerveau allumée en prod le 03/12 | `/health` de prod lu le 03/12 : `v2.cerveau.relance` = 1. La ligne `ORIENTIA_CERVEAU_RELANCE=1` fait rougir `tests/api/test_garde_version.py::test_reglages_prod_rendent_les_trois_valeurs_de_la_prod` (mesure du 03/12 : « réglage relance du cerveau : local 1 / prod None »), parce que le test compare au `/health` de prod du 28/11 (`tests/fixtures/health_prod_v2_2026-11-28.json`), d'avant la relance ; `test_defaut_local_montre_les_trois_ecarts` compte aussi 3 écarts. Retirée de la PR du lot 3 (lot de docs) | Petite PR : la ligne, un fixture neuf relevé sur le `/health` de prod du jour, les deux tests passés à 4 réglages ; aucune incidence sur la prod |
 | B847 · F3 · fermé | Vitesse : `reasoning_effort` « high » explicite sur `zai-glm-5-3` (défaut supposé « max ») | Non essayé. Piste 1 de `~/projets/clairiere/ref/recherche-vitesse-2026-12-03/RAPPORT.md` | Classé sans suite par Matteo (16405) |
 | B848 · F3 · fermé | Vitesse : course Scaleway en parallèle (requête doublée après un délai) | Non essayé. Piste 4 du même rapport | Classé sans suite par Matteo (16405) |
 | B849 · F3 · fermé | Vitesse : Priority Tier Mistral (prix x1,75, éligibilité de GLM non confirmée) | Non essayé. Piste 5 du même rapport | Classé sans suite par Matteo (16405) |
