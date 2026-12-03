@@ -1,0 +1,776 @@
+[
+ {
+  "id": "ins.bourg.long@phrase13.5/288",
+  "lignes": 4,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 151,
+  "texte": "Un an après le diplôme, 59 % des 44 diplômés qui ont arrêté leurs études ont un emploi salarié en France ; 7 diplômés sur 10 ont continué leurs études."
+ },
+ {
+  "id": "ins.bourg.long@liste14.5/319",
+  "lignes": 4,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 151,
+  "texte": "Un an après le diplôme, 59 % des 44 diplômés qui ont arrêté leurs études ont un emploi salarié en France ; 7 diplômés sur 10 ont continué leurs études."
+ },
+ {
+  "id": "ins.bourg.court@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 92,
+  "texte": "59 % de ceux qui ont arrêté leurs études ont un emploi ; 7 sur 10 ont continué leurs études."
+ },
+ {
+  "id": "ins.bourg.court@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 92,
+  "texte": "59 % de ceux qui ont arrêté leurs études ont un emploi ; 7 sur 10 ont continué leurs études."
+ },
+ {
+  "id": "ins.bourg.matteo@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 77,
+  "texte": "59 % de ceux qui arrêtent leurs études sont en emploi ; 7 sur 10 poursuivent."
+ },
+ {
+  "id": "ins.bourg.matteo@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 77,
+  "texte": "59 % de ceux qui arrêtent leurs études sont en emploi ; 7 sur 10 poursuivent."
+ },
+ {
+  "id": "ins.bourg.perimetre@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 92,
+  "texte": "Chiffres de toute l'université Claude Bernard Lyon 1, tous sites confondus (promotion 2024)."
+ },
+ {
+  "id": "ins.bourg.perimetre@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 92,
+  "texte": "Chiffres de toute l'université Claude Bernard Lyon 1, tous sites confondus (promotion 2024)."
+ },
+ {
+  "id": "ins.bourg.perimetre.court@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 53,
+  "texte": "Chiffres de toute l'université, tous sites confondus."
+ },
+ {
+  "id": "ins.bourg.perimetre.court@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 53,
+  "texte": "Chiffres de toute l'université, tous sites confondus."
+ },
+ {
+  "id": "ins.tours.long@phrase13.5/288",
+  "lignes": 4,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 151,
+  "texte": "Un an après le diplôme, 40 % des 30 diplômés qui ont arrêté leurs études ont un emploi salarié en France ; 2 diplômés sur 32 ont continué leurs études."
+ },
+ {
+  "id": "ins.tours.long@liste14.5/319",
+  "lignes": 4,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 151,
+  "texte": "Un an après le diplôme, 40 % des 30 diplômés qui ont arrêté leurs études ont un emploi salarié en France ; 2 diplômés sur 32 ont continué leurs études."
+ },
+ {
+  "id": "ins.tours.court@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 92,
+  "texte": "40 % de ceux qui ont arrêté leurs études ont un emploi ; 2 sur 32 ont continué leurs études."
+ },
+ {
+  "id": "ins.tours.court@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 92,
+  "texte": "40 % de ceux qui ont arrêté leurs études ont un emploi ; 2 sur 32 ont continué leurs études."
+ },
+ {
+  "id": "ins.tours.perimetre@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 117,
+  "texte": "Chiffres de tout le master Marketing, vente de l'université de Tours, toutes spécialités confondues (promotion 2024)."
+ },
+ {
+  "id": "ins.tours.perimetre@liste14.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 117,
+  "texte": "Chiffres de tout le master Marketing, vente de l'université de Tours, toutes spécialités confondues (promotion 2024)."
+ },
+ {
+  "id": "ins.tours.perimetre.court@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 57,
+  "texte": "Chiffres du master entier, toutes spécialités confondues."
+ },
+ {
+  "id": "ins.tours.perimetre.court@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 57,
+  "texte": "Chiffres du master entier, toutes spécialités confondues."
+ },
+ {
+  "id": "ins.personne.long@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 109,
+  "texte": "Un an après le diplôme, 75 % des 28 diplômés ont un emploi salarié en France ; aucun n'a continué ses études."
+ },
+ {
+  "id": "ins.personne.long@liste14.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 109,
+  "texte": "Un an après le diplôme, 75 % des 28 diplômés ont un emploi salarié en France ; aucun n'a continué ses études."
+ },
+ {
+  "id": "ins.personne.court@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 64,
+  "texte": "75 % des diplômés ont un emploi ; aucun n'a continué ses études."
+ },
+ {
+  "id": "ins.personne.court@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 64,
+  "texte": "75 % des diplômés ont un emploi ; aucun n'a continué ses études."
+ },
+ {
+  "id": "ins.peu.long@phrase13.5/288",
+  "lignes": 4,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 148,
+  "texte": "Un an après le diplôme, 6 des 21 diplômés qui ont arrêté leurs études ont un emploi salarié en France ; 7 diplômés sur 10 ont continué leurs études."
+ },
+ {
+  "id": "ins.peu.long@liste14.5/319",
+  "lignes": 4,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 148,
+  "texte": "Un an après le diplôme, 6 des 21 diplômés qui ont arrêté leurs études ont un emploi salarié en France ; 7 diplômés sur 10 ont continué leurs études."
+ },
+ {
+  "id": "ins.peu.court@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 83,
+  "texte": "6 sur 21 de ceux qui ont arrêté leurs études ont un emploi ; 7 sur 10 ont continué."
+ },
+ {
+  "id": "ins.peu.court@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 83,
+  "texte": "6 sur 21 de ceux qui ont arrêté leurs études ont un emploi ; 7 sur 10 ont continué."
+ },
+ {
+  "id": "ins.seuil.long@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 118,
+  "texte": "Le ministère ne publie pas de taux d'emploi pour ce diplôme : seuls 13 diplômés ont arrêté leurs études (moins de 20)."
+ },
+ {
+  "id": "ins.seuil.long@liste14.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 118,
+  "texte": "Le ministère ne publie pas de taux d'emploi pour ce diplôme : seuls 13 diplômés ont arrêté leurs études (moins de 20)."
+ },
+ {
+  "id": "ins.seuil.court@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 69,
+  "texte": "Taux d'emploi non publié : seuls 13 diplômés ont arrêté leurs études."
+ },
+ {
+  "id": "ins.seuil.court@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 69,
+  "texte": "Taux d'emploi non publié : seuls 13 diplômés ont arrêté leurs études."
+ },
+ {
+  "id": "ins.tous.long@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 106,
+  "texte": "Un an après, aucun des diplômés suivis n'avait arrêté ses études : il n'y a pas de taux d'emploi à donner."
+ },
+ {
+  "id": "ins.tous.long@liste14.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 106,
+  "texte": "Un an après, aucun des diplômés suivis n'avait arrêté ses études : il n'y a pas de taux d'emploi à donner."
+ },
+ {
+  "id": "ins.tous.court@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 63,
+  "texte": "Aucun diplômé n'avait arrêté ses études : pas de taux d'emploi."
+ },
+ {
+  "id": "ins.tous.court@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 63,
+  "texte": "Aucun diplômé n'avait arrêté ses études : pas de taux d'emploi."
+ },
+ {
+  "id": "ins.absent@phrase13.5/288",
+  "lignes": 1,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 47,
+  "texte": "Pas encore de chiffres d'insertion pour ce BUT."
+ },
+ {
+  "id": "ins.absent@liste14.5/319",
+  "lignes": 1,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 47,
+  "texte": "Pas encore de chiffres d'insertion pour ce BUT."
+ },
+ {
+  "id": "ins.autres@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 124,
+  "texte": "Les autres : emploi à l'étranger, travail indépendant, recherche d'emploi ou autre situation, que la source ne détaille pas."
+ },
+ {
+  "id": "ins.autres@liste14.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 124,
+  "texte": "Les autres : emploi à l'étranger, travail indépendant, recherche d'emploi ou autre situation, que la source ne détaille pas."
+ },
+ {
+  "id": "app.long@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 143,
+  "texte": "94 candidats placés « en recherche de contrat » : pour être admis, il faut d'abord trouver une entreprise et signer un contrat d'apprentissage."
+ },
+ {
+  "id": "app.long@liste14.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 143,
+  "texte": "94 candidats placés « en recherche de contrat » : pour être admis, il faut d'abord trouver une entreprise et signer un contrat d'apprentissage."
+ },
+ {
+  "id": "app.court@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 85,
+  "texte": "94 candidats en recherche d'entreprise : on n'est admis qu'une fois le contrat signé."
+ },
+ {
+  "id": "app.court@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 85,
+  "texte": "94 candidats en recherche d'entreprise : on n'est admis qu'une fois le contrat signé."
+ },
+ {
+  "id": "app.note@phrase13.5/288",
+  "lignes": 5,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 228,
+  "texte": "0 proposition d'admission enregistrée sur Parcoursup en 2025. Une admission en apprentissage n'y apparaît qu'une fois le contrat signé saisi, et cette saisie est parfois incomplète : 0 ne veut pas dire que personne n'a été pris."
+ },
+ {
+  "id": "app.note@liste14.5/319",
+  "lignes": 5,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 228,
+  "texte": "0 proposition d'admission enregistrée sur Parcoursup en 2025. Une admission en apprentissage n'y apparaît qu'une fois le contrat signé saisi, et cette saisie est parfois incomplète : 0 ne veut pas dire que personne n'a été pris."
+ },
+ {
+  "id": "app.note.court@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 93,
+  "texte": "0 admission enregistrée sur Parcoursup : la saisie du contrat signé y est parfois incomplète."
+ },
+ {
+  "id": "app.note.court@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 93,
+  "texte": "0 admission enregistrée sur Parcoursup : la saisie du contrat signé y est parfois incomplète."
+ },
+ {
+  "id": "concours.long@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 138,
+  "texte": "Concours commun Mines-Ponts : 579 places en MP, réparties sur 12 voies d'école (une même école peut en avoir plusieurs : options, campus)."
+ },
+ {
+  "id": "concours.long@liste14.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 138,
+  "texte": "Concours commun Mines-Ponts : 579 places en MP, réparties sur 12 voies d'école (une même école peut en avoir plusieurs : options, campus)."
+ },
+ {
+  "id": "concours.court@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 53,
+  "texte": "Mines-Ponts : 579 places en MP, sur 12 voies d'école."
+ },
+ {
+  "id": "concours.court@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 53,
+  "texte": "Mines-Ponts : 579 places en MP, sur 12 voies d'école."
+ },
+ {
+  "id": "badge.auj@phrase13.5/288",
+  "lignes": 1,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 48,
+  "texte": "D'après les données officielles de 16 formations"
+ },
+ {
+  "id": "badge.auj@liste14.5/319",
+  "lignes": 1,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 48,
+  "texte": "D'après les données officielles de 16 formations"
+ },
+ {
+  "id": "badge.propose@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 56,
+  "texte": "D'après les données officielles des 16 formations citées"
+ },
+ {
+  "id": "badge.propose@liste14.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 14.5,
+  "car": 56,
+  "texte": "D'après les données officielles des 16 formations citées"
+ },
+ {
+  "id": "tuile.59@tuile3col11.5/81",
+  "lignes": 4,
+  "police": true,
+  "largeur": 81,
+  "taille": 11.5,
+  "car": 51,
+  "texte": "en emploi, parmi les 44 qui ont arrêté leurs études"
+ },
+ {
+  "id": "tuile.59@tuile2col11.5/135",
+  "lignes": 2,
+  "police": true,
+  "largeur": 135,
+  "taille": 11.5,
+  "car": 51,
+  "texte": "en emploi, parmi les 44 qui ont arrêté leurs études"
+ },
+ {
+  "id": "tuile.7sur10@tuile3col11.5/81",
+  "lignes": 2,
+  "police": true,
+  "largeur": 81,
+  "taille": 11.5,
+  "car": 25,
+  "texte": "ont continué leurs études"
+ },
+ {
+  "id": "tuile.7sur10@tuile2col11.5/135",
+  "lignes": 1,
+  "police": true,
+  "largeur": 135,
+  "taille": 11.5,
+  "car": 25,
+  "texte": "ont continué leurs études"
+ },
+ {
+  "id": "tuile.auj.1@tuile3col11.5/81",
+  "lignes": 2,
+  "police": true,
+  "largeur": 81,
+  "taille": 11.5,
+  "car": 23,
+  "texte": "en emploi 12 mois après"
+ },
+ {
+  "id": "tuile.auj.1@tuile2col11.5/135",
+  "lignes": 1,
+  "police": true,
+  "largeur": 135,
+  "taille": 11.5,
+  "car": 23,
+  "texte": "en emploi 12 mois après"
+ },
+ {
+  "id": "tuile.auj.2@tuile3col11.5/81",
+  "lignes": 2,
+  "police": true,
+  "largeur": 81,
+  "taille": 11.5,
+  "car": 26,
+  "texte": "ont poursuivi leurs études"
+ },
+ {
+  "id": "tuile.auj.2@tuile2col11.5/135",
+  "lignes": 1,
+  "police": true,
+  "largeur": 135,
+  "taille": 11.5,
+  "car": 26,
+  "texte": "ont poursuivi leurs études"
+ },
+ {
+  "id": "tuile.auj.3@tuile3col11.5/81",
+  "lignes": 2,
+  "police": true,
+  "largeur": 81,
+  "taille": 11.5,
+  "car": 25,
+  "texte": "entrés dans la vie active"
+ },
+ {
+  "id": "tuile.auj.3@tuile2col11.5/135",
+  "lignes": 1,
+  "police": true,
+  "largeur": 135,
+  "taille": 11.5,
+  "car": 25,
+  "texte": "entrés dans la vie active"
+ },
+ {
+  "id": "bourg.phrase@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 77,
+  "texte": "59 % de ceux qui arrêtent leurs études sont en emploi ; 7 sur 10 poursuivent."
+ },
+ {
+  "id": "bourg.precision@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 118,
+  "texte": "Un an après le diplôme, sur 141 diplômés suivis : 44 ont arrêté leurs études, dont 26 ont un emploi salarié en France."
+ },
+ {
+  "id": "bourg.perimetre@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 77,
+  "texte": "Chiffres de toute l'université Claude Bernard - Lyon 1, tous sites confondus."
+ },
+ {
+  "id": "tours.phrase@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 77,
+  "texte": "40 % de ceux qui arrêtent leurs études sont en emploi ; 2 sur 32 poursuivent."
+ },
+ {
+  "id": "tours.precision@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 117,
+  "texte": "Un an après le diplôme, sur 32 diplômés suivis : 30 ont arrêté leurs études, dont 12 ont un emploi salarié en France."
+ },
+ {
+  "id": "tours.perimetre@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 92,
+  "texte": "Chiffres du master Marketing, vente de l'université de Tours, toutes spécialités confondues."
+ },
+ {
+  "id": "personne.phrase@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 64,
+  "texte": "75 % des diplômés sont en emploi ; aucun ne poursuit ses études."
+ },
+ {
+  "id": "personne.precision@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 119,
+  "texte": "Un an après le diplôme, sur 28 diplômés suivis : tous ont arrêté leurs études, dont 21 ont un emploi salarié en France."
+ },
+ {
+  "id": "peu.phrase@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 81,
+  "texte": "6 sur 21 de ceux qui arrêtent leurs études sont en emploi ; 7 sur 10 poursuivent."
+ },
+ {
+  "id": "peu.precision@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 116,
+  "texte": "Un an après le diplôme, sur 79 diplômés suivis : 21 ont arrêté leurs études, dont 6 ont un emploi salarié en France."
+ },
+ {
+  "id": "seuil.phrase@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 69,
+  "texte": "Taux d'emploi non publié : seuls 13 diplômés ont arrêté leurs études."
+ },
+ {
+  "id": "seuil.precision@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 94,
+  "texte": "Le ministère ne publie aucun taux d'emploi quand moins de 20 diplômés ont arrêté leurs études."
+ },
+ {
+  "id": "tous.phrase@phrase13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 75,
+  "texte": "Pas de taux d'emploi : aucun des diplômés suivis n'avait arrêté ses études."
+ },
+ {
+  "id": "bourg.precision@note12.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 12.5,
+  "car": 118,
+  "texte": "Un an après le diplôme, sur 141 diplômés suivis : 44 ont arrêté leurs études, dont 26 ont un emploi salarié en France."
+ },
+ {
+  "id": "bourg.perimetre@note12.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 12.5,
+  "car": 77,
+  "texte": "Chiffres de toute l'université Claude Bernard - Lyon 1, tous sites confondus."
+ },
+ {
+  "id": "tours.precision@note12.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 12.5,
+  "car": 117,
+  "texte": "Un an après le diplôme, sur 32 diplômés suivis : 30 ont arrêté leurs études, dont 12 ont un emploi salarié en France."
+ },
+ {
+  "id": "tours.perimetre@note12.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 12.5,
+  "car": 92,
+  "texte": "Chiffres du master Marketing, vente de l'université de Tours, toutes spécialités confondues."
+ },
+ {
+  "id": "personne.precision@note12.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 12.5,
+  "car": 119,
+  "texte": "Un an après le diplôme, sur 28 diplômés suivis : tous ont arrêté leurs études, dont 21 ont un emploi salarié en France."
+ },
+ {
+  "id": "peu.precision@note12.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 12.5,
+  "car": 116,
+  "texte": "Un an après le diplôme, sur 79 diplômés suivis : 21 ont arrêté leurs études, dont 6 ont un emploi salarié en France."
+ },
+ {
+  "id": "seuil.precision@note12.5/319",
+  "lignes": 2,
+  "police": true,
+  "largeur": 319,
+  "taille": 12.5,
+  "car": 94,
+  "texte": "Le ministère ne publie aucun taux d'emploi quand moins de 20 diplômés ont arrêté leurs études."
+ },
+ {
+  "id": "app.note.v2@phrase13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 138,
+  "texte": "0 proposition d'admission enregistrée sur Parcoursup en 2025 : le contrat signé doit y être saisi, et cette saisie est parfois incomplète."
+ },
+ {
+  "id": "app.note.v2@note12.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 12.5,
+  "car": 138,
+  "texte": "0 proposition d'admission enregistrée sur Parcoursup en 2025 : le contrat signé doit y être saisi, et cette saisie est parfois incomplète."
+ }
+]
