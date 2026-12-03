@@ -9,11 +9,44 @@ Aucun code modifié, aucun appel payant. État lu : moteur `main` 986e24e8 (`src
 base servie 06178b961537, site `main` 69214c0 (déploiement de production du 02/12 à 15:06Z, lu par
 `gh api .../deployments` le 03/12).
 
+## 0. Décisions de Matteo du 03/12 (après lecture, Telegram 16454 et 16456)
+
+Relayées par Jarvis le 03/12 (même ordre). Matteo a tranché « A et A parfait » :
+- **choix 1** : les phrases de M1 **remplacent** les trois parts de la décision 15782, partout ;
+- **choix 10** : Claire reçoit la phrase et rédige elle-même ; on vérifie par la trace (B844) si elle la reprend ; le
+  passage à « le code ajoute la phrase sous la réponse » ne se décidera que sur cette mesure ;
+- **choix 2 à 9 et 11** : la première option de chaque ligne (section 7) est retenue ;
+- **retouche 1**, cas « tout le monde poursuit » : « Tous les diplômés suivis poursuivent leurs études : pas encore de
+  taux d'emploi. » remplace « Pas de taux d'emploi : aucun des diplômés suivis n'avait arrêté ses études. » ;
+- **retouche 2**, cas « sous le seuil » : ajouter combien poursuivent (« ... ; N sur M poursuivent »), forme exacte
+  à rédiger ici. **Non réalisable sur la source**, voir ci-dessous : deux formes de remplacement à faire trancher (choix 12) ;
+- nuance notée, sans changement : la phrase dit « en emploi », la source mesure l'emploi salarié en France, et c'est la
+  ligne de précision qui le dit.
+
+**Deux faits de la source, mesurés après la décision** (`sous_seuil_et_promotions.py`, sortie
+`sous_seuil_et_promotions.json`, 03/12, CSV brut InserSup du dossier moteur et base servie) :
+1. **Sous le seuil, la source ne publie pas le nombre de poursuivants.** Sur les 6 540 lignes « ensemble » de
+   diplômés sans taux d'emploi du CSV brut, `nb_poursuivants_12` vaut « nd » pour 6 508 et est vide pour 32 ; jamais un
+   nombre. Dans la base servie, `effectif_poursuivants` est vide pour les 1 194 formations sous le seuil et les 13 où
+   tout le monde poursuit. La retouche 2 ne peut donc pas écrire « N sur M poursuivent ». Le même motif dit le seuil :
+   `exception_12` vaut « Moins de 20 sortants donc cumul de 2 promotions » ou « Moins de 20 sortants mais cumul de 2
+   promotions impossible ». Le seuil de 20 est donc écrit dans la source elle-même, plus seulement constaté sur la base.
+2. **Une ligne peut réunir deux promotions.** Quand une promotion a moins de 20 sortis, la source cumule deux
+   promotions (même motif) : 3 208 formations ont une ligne de rang 1 à deux promotions (champ `promotion` « 2023,2024 »),
+   dont **2 111 avec un taux publié**. C'est le cas de l'exemple « personne ne poursuit » (Tours, économie de
+   l'entreprise : 28 sortis sur les promotions 2023 et 2024 réunies) et de l'exemple sous le seuil (EHESS : 13 sortis sur
+   deux promotions). Ni les phrases proposées ni la fiche d'aujourd'hui ne le disent ; la conversation donne la promotion
+   brute (« promotion 2023,2024 »). Proposition au choix 13.
+
+**Supposé, non vérifié** : que le « 0 » sortant des 13 lignes « tout le monde poursuit » soit un vrai zéro et pas une
+valeur masquée. La source écrit ce 0 comme un nombre, alors qu'elle masque les poursuivants par « nd », avec le motif
+« Moins de 20 sortants ». La retouche 1 dit « Tous les diplômés suivis poursuivent » et repose sur ce zéro.
+
 ## 1. Déjà fait ailleurs ?
 
 | Quoi | Où | Ce que ça couvre déjà | Ce qui manque |
 |---|---|---|---|
-| Décision 15782 du 18/11 : trois parts sur les diplômés suivis | `src/v2/outils.py`, `phrase_trois_parts` | La conversation dit « 18 % ont un emploi, 69 % continuent, 13 % autre » sur les 141 suivis | Le panneau ne l'a jamais repris ; 16427 la remplace (voir le choix 1 de la section 8) |
+| Décision 15782 du 18/11 : trois parts sur les diplômés suivis | `src/v2/outils.py`, `phrase_trois_parts` | La conversation dit « 18 % ont un emploi, 69 % continuent, 13 % autre » sur les 141 suivis | Le panneau ne l'a jamais repris ; 16427 la remplace (choix 1 de la section 7, tranché le 03/12) |
 | Devenir des écoles en trois parts | site `src/lib/clairiere/ecole-b.ts`, `devenirEcole`, `tuileDevenir` | Seuils `SEUIL_AUTRE_PCT` 50, `SEUIL_AUTRE_DIT_PCT` 10, `SEUIL_PETIT_EFFECTIF` 50, texte « situation non détaillée » | Hors de ce lot (écoles privées, règle 15704) ; à aligner ou non : choix 7 |
 | Portée « toutes spécialités confondues » | `src/v2/outils.py`, `_portee_insertion_master` (Matteo 11263) | Les masters, dans la conversation seulement | Le panneau ; les BUT et licences d'une ligne partagée entre sites (B542 proposait déjà « chiffre de l'université, tous sites confondus ») |
 | Raison d'un taux absent | `src/v2/outils.py`, `_raison_sans_taux` (relecture V3b du 18/11) | « taux non publié par le ministère (13 diplômés sortis des études, moins de 20) » | Le panneau n'affiche alors que « 13 entrés dans la vie active » |
@@ -77,13 +110,13 @@ la fiche. 9 370 formations en ont une.
 | Courant (taux publié, 50 sortis ou plus, au moins 1 poursuivant) | 2 523 | | forme de C9 |
 | Peu de sortis (taux publié, 20 à 49 sortis) | 5 481, dont 2 762 sous 30 | `mm:0900816N1CXR`, Paris Cité, physique : 21 sortis, 58 poursuivants, 28,57 % | **6 sur 21 de ceux qui arrêtent leurs études sont en emploi ; 7 sur 10 poursuivent.** Un an après le diplôme, sur 79 diplômés suivis : 21 ont arrêté leurs études, dont 6 ont un emploi salarié en France. |
 | Personne ne poursuit (0 poursuivant) | 159 | `mm:1201125WYBIH`, Tours, économie de l'entreprise : 28 sortis, 75 % | **75 % des diplômés sont en emploi ; aucun ne poursuit ses études.** Un an après le diplôme, sur 28 diplômés suivis : tous ont arrêté leurs études, dont 21 ont un emploi salarié en France. |
-| Tout le monde poursuit (0 sorti, donc pas de taux) | 13 | `mm:1402045MUZX6`, Nanterre, études politiques | **Pas de taux d'emploi : aucun des diplômés suivis n'avait arrêté ses études.** (la source ne donne alors pas le nombre de poursuivants : on ne peut pas écrire « tous poursuivent ») |
-| Sous le seuil de publication (moins de 20 sortis, pas de taux) | 1 194 | `mm:1005301NRFK4`, EHESS, philosophie : 13 sortis | **Taux d'emploi non publié : seuls 13 diplômés ont arrêté leurs études.** Précision au choix 5. |
+| Tout le monde poursuit (0 sorti, donc pas de taux) | 13 | `mm:1402045MUZX6`, Nanterre, études politiques | **Tous les diplômés suivis poursuivent leurs études : pas encore de taux d'emploi.** (retouche 1, validée le 03/12 ; repose sur un « 0 » sortant supposé vrai, section 0) |
+| Sous le seuil de publication (moins de 20 sortis, pas de taux) | 1 194 | `mm:1005301NRFK4`, EHESS, philosophie : 13 sortis | **Taux d'emploi non publié : seuls 13 diplômés ont arrêté leurs études.** Retouche 2 (combien poursuivent) non réalisable : choix 12. |
 | Donnée absente (aucune ligne InserSup) | masters 1 873, licences 1 803, BUT 619, DEUST 156 | `psup:10011` | **Pas encore de chiffres d'insertion pour ce BUT.** (phrase actuelle de la fiche, gardée) |
 
-Le seuil de 20 est établi sur cette base, pas lu dans la documentation du ministère : sur les 12 495 lignes InserSup, 0
-ligne avec un taux a moins de 20 sortis et 0 ligne sans taux en a 20 ou plus (mesure du 03/12, requêtes dans
-`cas_insertion.py` et section 10).
+Le seuil de 20 est écrit dans la source (motif `exception_12`, « Moins de 20 sortants », section 0) et vérifié sur la
+base : sur les 12 495 lignes InserSup, 0 ligne avec un taux a moins de 20 sortis et 0 ligne sans taux en a 20 ou plus
+(mesure du 03/12, requêtes dans `cas_insertion.py` et section 10).
 
 Part « autre situation » d'au moins 50 % des suivis (la phrase `MOITIE` d'aujourd'hui) : 203 formations (190 masters).
 Avec la forme proposée, ce n'est plus caché : dans l'exemple de Tours, 12 en emploi sur 30 sortis se lit directement.
@@ -193,6 +226,11 @@ d'insertion pour ce BUT. ») rend 1 ligne, les longues 3 à 5 : la sonde disting
 | Apprentissage, note (« 0 proposition d'admission enregistrée [...] ») | 138 | 3 (une première forme, « 0 admission enregistrée », tenait en 2 ; abandonnée : la source compte des propositions, pas des admissions) |
 | Concours, phrase longue | 138 | 3 ; variante courte « Mines-Ponts : 579 places en MP, sur 12 voies d'école. » : 2 |
 | Badge proposé | 56 | 2 (aujourd'hui : 1) |
+| Retouche 1, « Tous les diplômés suivis poursuivent leurs études : pas encore de taux d'emploi. » | 80 | 2 |
+| Choix 12, seconde forme (« ..., et le ministère ne dit pas combien poursuivent. ») | 117 | 3 |
+| Choix 13, « Chiffres des promotions 2023 et 2024 réunies. » (12,5 px, 319 px) | 45 | 1 |
+| Choix 13, périmètre de master suivi des deux promotions (Tours, économie de l'entreprise) | 133 | 3 (13,5 px et 12,5 px) |
+| Choix 13, dans la précision | 149 | 4 (3 en 12,5 px sur 319 px) |
 | Pour comparer, une tuile d'aujourd'hui (« en emploi 12 mois après », 11,5 px, 81 px) | 23 | 2 |
 | Première forme essayée, tout en une phrase (« Un an après le diplôme, 59 % des 44 diplômés [...] ») | 151 | 4 : abandonnée, d'où la phrase plus la précision |
 
@@ -200,21 +238,24 @@ Aucune phrase ne tient en une ligne ; toutes les phrases principales tiennent en
 en petit texte sous la phrase. Pas de variante courte nécessaire pour l'insertion ni la phrase d'apprentissage : la phrase est
 déjà la forme courte, et c'est la même sur les deux surfaces ; la note d'apprentissage prend trois lignes, en petit texte. Le badge passe à deux lignes au téléphone (choix 8).
 
-## 7. Ce qui reste un choix de Matteo
+## 7. Les choix de Matteo
 
-Une option par ligne ; la première est celle que je recommande.
+Choix 1 à 11 : **tranchés le 03/12** (16456), chaque fois la première option (en gras), voir la section 0.
+Choix 12 et 13 : **ouverts**, nés des mesures faites après la décision ; la première option est ma recommandation.
 
 1. Insertion, la règle 15782 (trois parts dans la conversation) : **remplacée par la forme de 16427 partout** / gardée dans la conversation en plus de la phrase.
 2. Poursuite : **« k sur 10 », sauf moins de 10 poursuivants où l'on écrit « p sur N suivis »** / toujours « k sur 10 » / un pourcentage (« 69 % poursuivent », règle 12865 du 16/10 sur la fiche).
 3. Emploi avec peu de sortis : **pourcentage partout, la précision donne l'effectif** / sous 30 sortis, en nombre (« 6 sur 21 ») ; 2 762 formations concernées.
 4. Apprentissage : **« candidats »** / « vœux », le mot de la source.
-5. Sous le seuil : **« seuls 13 diplômés ont arrêté leurs études » sans précision** / ajouter « aucun taux n'est publié sous 20 diplômés sortis » (vrai sur toute la base, non lu dans la documentation du ministère).
+5. Sous le seuil : **« seuls 13 diplômés ont arrêté leurs études » sans précision** / ajouter « aucun taux n'est publié sous 20 diplômés sortis » (écrit dans la source, motif `exception_12`, et vrai sur toute la base).
 6. Les « autres situations » : **pas de ligne, la précision suffit** / ajouter « Les autres : emploi à l'étranger, travail indépendant, recherche d'emploi ou autre situation, que la source ne détaille pas. » (3 lignes) quand ils pèsent plus de la moitié (203 formations).
 7. Écoles privées (`ecole-b.ts`, trois parts) : **hors de ce lot** / alignées sur la même forme.
 8. Badge : **« des 16 formations citées »** (2 lignes au téléphone) / inchangé.
 9. Concours : **« voies d'école » avec la parenthèse** / la variante courte sans parenthèse.
 10. Dans la conversation, la phrase arrive à Claire par la sortie d'outil, et c'est Claire qui écrit la réponse : **on mesure par la trace (B844) si elle la reprend, sans rien ajouter** / le code ajoute lui-même la phrase sous la réponse, comme l'encart d'aide (plus de code, et une phrase en double si Claire la dit aussi).
 11. Ordre des mots : **emploi d'abord, comme 16427** / poursuite d'abord quand elle est majoritaire (2 197 fiches au 18/11), comme les tuiles d'école.
+12. Sous le seuil, la retouche 2 n'a pas de chiffre à écrire (poursuivants « nd » dans la source) : **« Taux d'emploi non publié : seuls 13 diplômés ont arrêté leurs études. »**, la phrase validée sans retouche (2 lignes) / **« Taux d'emploi non publié : seuls 13 diplômés ont arrêté leurs études, et le ministère ne dit pas combien poursuivent. »** (3 lignes ; dit pourquoi la poursuite manque, sans chiffre).
+13. Deux promotions réunies (2 111 formations avec un taux, 1 097 sans) : **le dire dans la ligne du périmètre** : « Chiffres des promotions 2023 et 2024 réunies. » quand la ligne n'a pas d'autre périmètre (1 ligne), sinon ajouté à la fin (« ..., toutes spécialités confondues, promotions 2023 et 2024 réunies. », 3 lignes) / dans la précision (« Un an après le diplôme, promotions 2023 et 2024 réunies, sur 28 diplômés suivis : ... », 4 lignes en 13,5 px) / ne pas le dire.
 
 ## 8. Ampleur du code qui suivra (rien de codé ici)
 
@@ -226,7 +267,8 @@ Moteur (une PR, change `src_v2_sha`, donc une mise en prod avec témoins) :
   table fermée des cas de la section 2 ; `_chiffres_insertion` l'écrit à la place de `phrase_trois_parts` ; les valeurs
   déclarées au vérificateur changent avec elle (emploi sur sortis, poursuivants, suivis) ; le périmètre « tous sites »
   demande de savoir qu'une ligne est partagée (requête à la lecture, ou colonne neuve à la construction de la base :
-  à trancher au code, la base servie ne change pas dans le premier cas).
+  à trancher au code, la base servie ne change pas dans le premier cas) ; selon le choix 13, la ligne du périmètre dit aussi les
+  promotions réunies (champ `promotion` à virgule).
 - Apprentissage : définition de `voeux_recherche_contrat` et note sur la saisie (là où `lire_fiche` prend ses définitions).
 - `suites` : « voies d'école » au lieu de « écoles ou voies d'école ».
 - `src/api/fiches.py` : `insertion` porte `phrase`, `precision`, `perimetre` (mêmes chaînes) ; un bloc `apprentissage`
@@ -243,7 +285,7 @@ attendrait des champs absents et retomberait sur les tuiles : sans danger non pl
 
 ## 9. Plan de test
 
-- Une table de cas (les 6 de la section 2, plus les deux périmètres), chacun sur sa formation réelle et ses chiffres
+- Une table de cas (les 6 de la section 2, plus les deux périmètres et une ligne à deux promotions), chacun sur sa formation réelle et ses chiffres
   exacts ; une phrase attendue mot pour mot.
 - **Même phrase partout** : pour chaque formation de la table, la chaîne de la sortie de `lire_fiche` et celle de
   `/v2/fiches` sont égales à l'octet. Levier de sabotage : le panneau recalcule son taux (l'écart de C9 revient), le test
@@ -267,6 +309,7 @@ poursuivent », deux pourcentages sur des populations différentes, non vérifi�
 | `RESUME-MATTEO.md` | la page pour Matteo |
 | `cas_insertion.py`, `cas_insertion.json` | cas limites et périmètres, base 06178b961537 |
 | `cas_apprentissage.py`, `cas_apprentissage.json` | propositions et recherche de contrat, session 2025 |
+| `sous_seuil_et_promotions.py`, `sous_seuil_et_promotions.json` | poursuivants et motif sous le seuil dans le CSV brut ; promotions cumulées dans la base (03/12, après la décision) |
 | `mesure_lignes.cjs`, `lignes_375.json` | sonde des lignes en 375 px et ses mesures |
 | `sorties_outils_01-12.txt` | sorties de `lire_fiche` (`psup:2032`, `mm:1801081AVB4N`, `psup_app:46220`) et `suites psup:8974`, rejouées le 03/12 |
 

@@ -772,5 +772,86 @@
   "taille": 12.5,
   "car": 138,
   "texte": "0 proposition d'admission enregistrée sur Parcoursup en 2025 : le contrat signé doit y être saisi, et cette saisie est parfois incomplète."
+ },
+ {
+  "id": "tous.v2@13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 80,
+  "texte": "Tous les diplômés suivis poursuivent leurs études : pas encore de taux d'emploi."
+ },
+ {
+  "id": "seuil.A@13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 117,
+  "texte": "Taux d'emploi non publié : seuls 13 diplômés ont arrêté leurs études, et le ministère ne dit pas combien poursuivent."
+ },
+ {
+  "id": "seuil.A.court@13.5/288",
+  "lignes": 2,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 69,
+  "texte": "Taux d'emploi non publié : seuls 13 diplômés ont arrêté leurs études."
+ },
+ {
+  "id": "seuil.A.promos@13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 97,
+  "texte": "Taux d'emploi non publié : seuls 13 diplômés des promotions 2023 et 2024 ont arrêté leurs études."
+ },
+ {
+  "id": "precision.promos@13.5/288",
+  "lignes": 4,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 149,
+  "texte": "Un an après le diplôme, promotions 2023 et 2024 réunies, sur 79 diplômés suivis : 21 ont arrêté leurs études, dont 6 ont un emploi salarié en France."
+ },
+ {
+  "id": "precision.promos@12.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 12.5,
+  "car": 149,
+  "texte": "Un an après le diplôme, promotions 2023 et 2024 réunies, sur 79 diplômés suivis : 21 ont arrêté leurs études, dont 6 ont un emploi salarié en France."
+ },
+ {
+  "id": "perimetre.promos.seul@12.5/319",
+  "lignes": 1,
+  "police": true,
+  "largeur": 319,
+  "taille": 12.5,
+  "car": 45,
+  "texte": "Chiffres des promotions 2023 et 2024 réunies."
+ },
+ {
+  "id": "perimetre.master.promos@12.5/319",
+  "lignes": 3,
+  "police": true,
+  "largeur": 319,
+  "taille": 12.5,
+  "car": 133,
+  "texte": "Chiffres du master Économie de l'entreprise de l'université de Tours, toutes spécialités confondues, promotions 2023 et 2024 réunies."
+ },
+ {
+  "id": "perimetre.master.promos@13.5/288",
+  "lignes": 3,
+  "police": true,
+  "largeur": 288,
+  "taille": 13.5,
+  "car": 133,
+  "texte": "Chiffres du master Économie de l'entreprise de l'université de Tours, toutes spécialités confondues, promotions 2023 et 2024 réunies."
  }
 ]
