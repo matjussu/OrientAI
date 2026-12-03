@@ -46,6 +46,22 @@ prod rejouée, aucun code du moteur modifié. L'exception prévue par l'ordre (u
 - Texte des réponses : `reponses.py` extrait, pour chaque question du pont, le texte de la réponse lu à l'écran (65
   réponses, 171 125 caractères).
 
+### Ce qui a changé sur `main` depuis le 01/12 (vérifié le 03/12, à la demande de Jarvis)
+
+Entre `169226ec` (servi le 01/12) et `main` `75a44bf5`, `src/` n'a changé que par le lot des phrases d'attente (B810,
+table fermée `src/v2/phrases.py`) et par la relance du cerveau (`git diff --stat 169226ec 75a44bf5 -- src`). Effet sur ce
+rapport :
+- **Les verdicts ne changent pas** : ils portent sur ce qui a été servi le 01/12. Les 2 chiffres invérifiables (n° 3 et
+  10) étaient des comptes dits dans les anciennes phrases d'étape ; sur `main`, la table dit encore un compte
+  (« {n} formations trouvées »), ils resteraient invérifiables.
+- **C6 change en partie sur `main`** : l'ancienne attente « Je lis N fiches » devient « Je regarde {n} formations de
+  près » (`phrases.py` l. 48). Le badge garde « D'après N fiches officielles », même calcul (`forme.py` l. 236 ; seul
+  changement du fichier : n'afficher que les étapes vues). Il reste donc deux comptes différents (badge et texte du
+  modèle), plus un sous un autre mot ; le mot « fiches » n'est plus partagé que par le badge et le texte. Non mesuré
+  en séance sur `main`.
+- **La preuve de C2** (« 21 mentions de master ») vient de l'ancienne phrase de `suites` ; la table de `main` la remplace
+  par « {n} masters possibles » (l. 69), qui porte toujours le compte : la même lecture resterait possible.
+
 ## 2. Déjà fait ailleurs ?
 
 Inventaire du backlog (`docs/couverture/BACKLOG.md`) et des lots passés, famille par famille. Rien ne couvre déjà les
