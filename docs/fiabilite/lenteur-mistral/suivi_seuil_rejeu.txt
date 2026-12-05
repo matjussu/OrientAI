@@ -1,0 +1,12 @@
+Seuil du code : 774 caractères sur 20 s actives (10.0 jetons par seconde) ; ancien seuil 1548.
+
+journal | rang du tour | appel | plus petite fenêtre (car) | jetons/s | sous le seuil du code ? | issue du tour
+01/12 | 15 | 2 | 1538 | 19.9 | non : reste chez Mistral | coupé, vide, 210.45 s
+01/12 | 21 | 0 | 465 | 6.0 | oui : bascule toujours | réponse, 198.3 s
+01/12 | 22 | 0 | 227 | 2.9 | oui : bascule toujours | coupé, vide, 210.22 s
+01/12 | 60 | 2 | 1192 | 15.4 | non : reste chez Mistral | réponse, 191.25 s
+01/12 | 69 | 2 | 208 | 2.7 | oui : bascule toujours | coupé, fiches, 210.41 s
+01/12 | 70 | 1 | 979 | 12.6 | non : reste chez Mistral | réponse, 142.14 s
+03/12 | 1 | 3 | 1135 | 14.7 | non : reste chez Mistral | coupé, fiches, 211.6 s
+
+Bilan : 7 bascules pour lenteur ; 4 resteraient chez Mistral, 3 basculeraient toujours.
