@@ -4,6 +4,11 @@ Ordre 2026-12-03-0027 (Jarvis), décision de Matteo 16379 (relancer une fois ava
 16401 (03/12). Claudette 2, 03/12/2026. Option 1 de la conception (`CONCEPTION.md`, même dossier, sections 1.4 et 1.6).
 Aucune mise en prod, aucun allumage, aucun appel payant.
 
+> **Correction du 03/12 (ordre 2026-12-03-1045, Claudette 1)** : allumée le 03/12 à 08h41, la relance a coûté sa
+> réponse au premier cas réel, puis Jarvis l'a éteinte à 10h43 (décision de Matteo 16445). La règle est corrigée,
+> toujours éteinte par défaut : **section 7**. Les sections 0 à 6 décrivent la règle de #384, gardée pour la trace ; ce
+> que la section 7 change y est signalé.
+
 ## 0. En bref, pour Matteo
 
 Aujourd'hui, quand Mistral se tait ou écrit trop lentement, Claire passe tout de suite sur Scaleway, et y reste
@@ -87,9 +92,11 @@ conception supposait à 75 %), et comparer la `latence_s` des tours relancés re
 - **Les questions perdues ne bougent pas** (conception, section 1.4, supposé) : les 4 emballements du 01/12 restent
   coupés à 210 s ; les 3 coupés faute de temps restent incertains. C'est le sujet B826 (rédiger à temps).
 - **Une relance ratée coûte** : au moins 15 s de plus pour juger un nouveau silence, 20 s actives pour une nouvelle
-  lenteur, et un appel facturé sans cache.
+  lenteur, et un appel facturé sans cache. **Démenti le 03/12** : une lenteur peut n'être jugée que bien plus tard
+  (83,7 s pour la relance du cas réel) ; c'est ce qui a privé le secours de son temps (section 7).
 - **Le temps de la relance est pris au secours** : si la relance échoue, Scaleway reçoit moins de temps qu'aujourd'hui.
-  Aucune garde « plus de secours sous une minute » (option 3 de la conception, non retenue).
+  Aucune garde « plus de secours sous une minute » (option 3 de la conception, non retenue). **Corrigé le 03/12** :
+  réserve du secours de 89 s, section 7.
 - **Les autres rôles** (filtre, embedding, et un éventuel chercheur, B829) n'ont ni relance ni bascule.
 
 ## 5. Tests
@@ -129,3 +136,179 @@ au `/health` réel de prod).
   ligne à `scripts/reglages_prod.env`.
 - **Revenir en arrière** : supprimer la variable ou la mettre à `0` (un redéploiement, sans code), puis `/health` sans
   `relance` ; avec code, revert de la fusion.
+
+## 7. Correction du 03/12 : relancer sur un silence seulement, et garder au secours de quoi écrire
+
+Ordre 2026-12-03-1045 (Jarvis), décision de Matteo 16445 (éteindre maintenant, corriger avant de rallumer). Claudette 1,
+03/12/2026. Aucun appel payant, aucune mise en prod, aucun allumage. Code de `main` relu à 986e24e8 (la prod du jour).
+
+### 7.0 En bref, pour Matteo
+
+Le premier vrai cas a montré le défaut : Mistral écrivait trop lentement, Claire l'a relancé, la relance a été lente
+aussi, et quand elle est passée sur Scaleway il ne restait que 5 secondes. L'élève n'a eu que les fiches.
+
+Deux changements :
+- Claire ne relance plus Mistral quand il est **lent**, seulement quand il se **tait**. Un silence se voit en 15 s ; une
+  lenteur peut mettre plus d'une minute à se voir.
+- Elle ne relance que s'il restera ensuite au moins **89 secondes** à Scaleway, le temps qu'il lui faut pour écrire une
+  réponse dans 9 cas sur 10 (mesuré sur le 01/12). La relance ne reçoit que ce qui dépasse ces 89 s.
+
+Sur le cas du 03/12, Claire n'aurait pas relancé, et Scaleway aurait eu 89 s au lieu de 5. Sur les 22 bascules du
+01/12, 14 auraient été relancées (des silences), aucune des 6 lenteurs.
+
+Toujours derrière l'interrupteur, **éteint**. Fusionner redéploie le moteur, sans rien changer pour les élèves tant que
+l'interrupteur reste éteint. C'est toi qui décides de le rallumer.
+
+### 7.1 Le cas réel, relu
+
+Pièces : `<CLAIRIERE_REF>/controle-trace-2026-12-03/journal_controle.txt` (ligne du tour, 09:21:43Z, requête
+`fumee-c797a6621f294adbbd534085`) et `controle_trace.json`. Question de contrôle posée par Jarvis vers 10h35 Paris,
+relance allumée.
+
+| appel | fournisseur | durée | issue | mesure du flux |
+|---|---|---|---|---|
+| 1 | Mistral | 4,55 s | recherche | premier octet 1,23 s |
+| 2 | Mistral | 3,08 s | recherche | premier octet 2,08 s |
+| 3 | Mistral | 36,24 s | recherche | 6 862 jetons |
+| 4 | Mistral | 75,61 s | `FournisseurLent` | plus petite fenêtre active 1 135 car. (seuil 1 548), fenêtre réelle 6 290 (seuil 2 322) |
+| 5 | Mistral, relance | 83,66 s | `FournisseurLent` | fenêtre active 1 508 car., fenêtre réelle 8 667 |
+| 6 | Scaleway, secours | 5,46 s | `ReadTimeout` | premier octet 0,96 s |
+
+Tour : 211,6 s, `secours` « fiches ». Ligne `relance` : `perdu_s` 75,61, motif `FournisseurLent`, `secondes` 83,66,
+issue `FournisseurLent`.
+
+**La lecture de Jarvis est juste**, point par point :
+- les deux lenteurs ont été jugées par la fenêtre de temps ACTIF (20 s actives sous 1 548 caractères), pas par le
+  plancher réel, resté au-dessus de son seuil ; un appel qui écrit d'abord vite puis ralentit n'est jugé qu'une fenêtre
+  après le ralentissement, d'où 75,6 s et 83,7 s ;
+- la conception (section 1.4, rejeu) comptait une relance ratée à « au moins 15 s », le silence qui la juge : vrai pour
+  un muet, faux pour un lent ;
+- sans relance, Scaleway aurait reçu 83,66 + 5,46 = 89,12 s (le délai de chaque appel est ce qui reste du tour :
+  `timeout_appel_ms` = max(120 s, échéance) = 210 s, `src/v2/pipeline.py` l. 333 et 355) ;
+- Scaleway répondait : premier octet en 0,96 s, coupé faute de temps, pas en panne ;
+- un seul cas.
+
+Ce que le cas n'établit pas : que Scaleway aurait écrit sa réponse en 89 s (sa rédaction p90 est de 88,7 s, ci-dessous).
+
+### 7.2 La règle
+
+`src/api/cerveau.py`, `ClientCerveau.relance_permise`, interrupteur `ORIENTIA_CERVEAU_RELANCE=1` (inchangé) :
+1. **Silence seulement.** Seul un `FournisseurMuet` (aucun octet en 15 s, au début ou en cours d'écriture) peut être
+   relancé. Un `FournisseurLent` bascule tout de suite chez Scaleway et pose le collant, exactement comme interrupteur
+   éteint.
+2. **Réserve du secours.** Au moment de la panne, soit `reste` le délai restant de l'appel. La relance n'a lieu que si
+   `reste - réserve - marge >= 15 s`, et elle reçoit ce budget comme délai, pas plus.
+   - réserve `RESERVE_SECOURS_S` = **89 s** : p90 de la durée d'une rédaction aboutie chez Scaleway (raison de fin
+     `stop`), 88,7 s sur 15 appels du journal du 01/12, arrondi à la seconde ;
+   - marge = `SILENCE_S` = 15 s : le transport en flux ne contrôle le délai total qu'à l'arrivée d'un paquet, et chaque
+     lecture attend jusqu'à 15 s (`flux_scaleway.TransportFlux.handle_request`, même transport sous Mistral). Un appel
+     peut donc finir jusqu'à 15 s après son délai ; mesuré par `test_plafond_flux_reel_depasse_de_moins_d_un_silence`
+     (coupé à 74,4 s pour un délai de 60 s) ;
+   - minimum de 15 s pour la relance : le temps de juger un nouveau silence.
+   Seuil qui en découle : relance seulement s'il reste au moins **119 s** au moment du silence.
+3. **Relance coupée par son délai** : c'est notre plafond, pas l'échéance du tour ; elle bascule chez Scaleway et pose
+   le collant (motif `ReadTimeout`). Le premier essai, lui, garde la règle P1 : un dépassement ne bascule pas.
+
+Garantie : ratée de n'importe quelle façon (muette, lente, coupée par son délai), la relance laisse au secours au moins
+la réserve. Sans `timeout_ms` (aucune échéance, bancs seulement), ni réserve ni plafond.
+
+Choix de ma main, à relire :
+- la réserve vaut pour tout appel, recherche comme rédaction : après une recherche, il reste de toute façon une
+  rédaction à faire ;
+- la relance coupée par son plafond rebascule chez Scaleway, au risque d'y rejouer un emballement (P1 l'interdit pour
+  l'échéance du tour) ; si c'en était un, Scaleway est coupé à l'échéance, comme sans relance, avec un appel facturé
+  en plus.
+
+`/health`, interrupteur allumé : `relance` = 1 et `relance_reserve_s` = 89 dans le bloc `cerveau`. Éteint : inchangé
+(aucune des deux clés). Le canary tolère les clés en plus (`scripts/prod/canary_health.py`, `ecarts_cerveau`).
+
+### 7.3 Ce que la règle aurait donné
+
+Rejeu sur le papier, hors ligne : `rejeu_regle_reserve.py`, sortie `rejeu_regle_reserve_sortie.txt` (même dossier).
+Délai restant à la panne donné en fourchette (le journal reporte le temps des outils en bloc, environ 1 s par tour) ;
+aucune décision ne change d'une borne à l'autre.
+
+Le 01/12, 22 bascules :
+
+| rang | panne | restant à la panne | règle corrigée | secours si la relance rate | secours le 01/12 (mesuré) | issue le 01/12 |
+|---|---|---|---|---|---|---|
+| 3 | muet en écrivant | 164 à 166 s | relancé, 60 s | 89 s au moins | 165 s | coupé, fiches |
+| 11 | muet, aucun octet | 192 à 194 s | relancé, 88 s | 89 s au moins | 111 s | réponse |
+| 12 | muet en écrivant | 88 à 96 s | pas de relance | 88 à 96 s | 89 s | coupé, vide |
+| 14 | lent | 141 à 143 s | pas de relance | 141 à 143 s | 142 s | coupé, vide |
+| 17 | muet en écrivant | 161 à 162 s | relancé, 57 s | 89 s au moins | 162 s | coupé, fiches |
+| 20 | lent | 171 à 173 s | pas de relance | 171 à 173 s | 159 s | réponse |
+| 21 | lent | 182 à 183 s | pas de relance | 182 à 183 s | 183 s | coupé, vide |
+| 24 | muet, aucun octet | 188 à 189 s | relancé, 84 s | 89 s au moins | 18 s | réponse |
+| 28 | muet, aucun octet | 182 à 185 s | relancé, 78 s | 89 s au moins | 12 s | réponse |
+| 29 | muet, aucun octet | 179 à 181 s | relancé, 75 s | 89 s au moins | 76 s | réponse |
+| 30 | muet, aucun octet | 176 à 179 s | relancé, 72 s | 89 s au moins | 21 s | réponse |
+| 33 | muet, aucun octet | 179 à 181 s | relancé, 75 s | 89 s au moins | 138 s | réponse |
+| 38 | muet en écrivant | 86 à 87 s | pas de relance | 86 à 87 s | 57 s | réponse |
+| 42 | muet, aucun octet | 191 à 194 s | relancé, 87 s | 89 s au moins | 168 s | réponse |
+| 46 | muet, aucun octet | 137 à 139 s | relancé, 33 s | 89 s au moins | 91 s | réponse |
+| 50 | muet, aucun octet | 187 à 188 s | relancé, 83 s | 89 s au moins | 22 s | réponse |
+| 51 | muet, aucun octet | 194 s | relancé, 90 s | 89 s au moins | 195 s | coupé, vide |
+| 59 | lent | 104 à 106 s | pas de relance | 104 à 106 s | 85 s | réponse |
+| 63 | muet, aucun octet | 122 à 123 s | relancé, 18 s | 89 s au moins | 14 s | réponse |
+| 67 | muet en écrivant | 160 à 161 s | relancé, 56 s | 89 s au moins | 26 s | réponse |
+| 68 | lent | 51 s | pas de relance | 51 s | 51 s | coupé, fiches |
+| 69 | lent | 111 à 113 s | pas de relance | 111 à 113 s | 43 s | réponse |
+
+(« relancé, N s » : le délai donné à la relance, borne basse. « 89 s au moins » : la garantie ; une relance muette dès
+son début laisse son reste moins 15 s, par exemple 149 à 151 s au rang 3.)
+
+Bilan : 14 relancés sur 22 (les 11 silences sans aucun octet, 3 des 5 silences en cours d'écriture), 8 non relancés
+(les 6 lenteurs, et 2 silences tardifs, rangs 12 et 38, sous le seuil de 119 s). Les 8 non relancés se passent
+exactement comme le 01/12 : la règle ne change rien quand elle ne relance pas. Sous la règle de #384, les 22 étaient
+relancés, avec tout le délai restant.
+
+Le 03/12 : panne lente, donc pas de relance ; même muette, 89,12 s restants sont sous le seuil de 119 s, pas de relance
+non plus. Scaleway aurait reçu 89,1 s au lieu de 5,5 s.
+
+Ce que ce rejeu n'établit pas :
+- que les relances auraient réussi (toujours non établi, section 4) ; la règle borne ce qu'un échec coûte, elle ne
+  rend pas la réussite plus probable ;
+- qu'une rédaction chez Scaleway tienne dans 89 s : 2 rédactions sur 15 le 01/12 duraient plus (90,9 et 92,3 s) ; et
+  quinze appels d'une seule journée, c'est peu, la réserve est à recalculer quand le journal en aura davantage.
+
+### 7.4 Tests
+
+`tests/api/test_relance_cerveau.py`, 50 tests, faux SDK et horloge simulée, plus le vrai transport en flux de B685 :
+- C1 : lent avec tout le temps devant lui, aucune relance ; muet, une relance ; vrai transport à 8,7 jetons par
+  seconde, aucune relance ;
+- C2 : seuil à la milliseconde (119 s : relance de 15 s ; une milliseconde de moins : aucune) ; réserve insuffisante,
+  aucune relance et le secours reçoit tout le reste ; relance lente jugée au bout de son délai, le secours garde
+  89 s ; relance coupée par son délai, bascule et collant ; premier essai en dépassement, toujours P1 ; la marge du
+  transport mesurée (coupé moins de 15 s après son délai) ; bout en bout par le vrai transport, relance coupée après
+  son délai, le secours garde au moins la réserve ;
+- C3 : le cas du 03/12 rejoué avec les durées du journal (75,61 s lent dans un délai de 164,73 s) : une seule demande à
+  Mistral, 89,12 s au secours ; le même moment en silence, pas de relance non plus ;
+- les tests de #384 qui décrivaient la règle d'avant (lent relancé, relance qui reçoit tout le reste, relance en
+  dépassement qui remonte) sont réécrits pour la nouvelle règle, et la forme d'avant reste jouée sous levier.
+
+**Témoins de sabotage** (`ORIENTIA_SABOTAGE_CERVEAU`), chacun joué dans les tests qu'il doit rougir :
+- `relance_sur_lenteur` : un lent est relancé (C1 rougit, faux SDK et vrai transport) ;
+- `reserve_ignoree` : la relance reçoit tout le reste, sans condition ni plafond (C2 rougit : le secours n'a plus que
+  5 s, ou n'est jamais appelé) ;
+- `relance_d_avant` : les deux, la règle de #384. Sous ce levier, le test du 03/12 rend **exactement** les chiffres du
+  journal : 5,46 s au secours, et la même ligne `relance` (75,61 s, `FournisseurLent`, 83,66 s, `FournisseurLent`).
+
+`tests/api/test_garde_version.py` : la prod du jour (relance éteinte, `/health` relu le 03/12 à 09:53Z,
+`tests/fixtures/health_prod_v2_2026-12-03-eteinte.json`) ; défaut local, trois écarts, et aucun sur la relance ; relance
+allumée en local, un écart ; témoin : les réglages d'avant cette PR (ligne `ORIENTIA_CERVEAU_RELANCE=1` de #386)
+rougissent contre la prod éteinte et passent contre celle de 08:57Z, allumée.
+
+`scripts/reglages_prod.env` : la ligne `ORIENTIA_CERVEAU_RELANCE=1` (écrite par #386, vraie de 08h41 à 10h43) est
+retirée ; un commentaire dit quand la remettre.
+
+### 7.5 Rallumer, revenir en arrière
+
+- **Rallumer** (décision de Matteo, après la fusion) : comme en section 6, `ORIENTIA_CERVEAU_RELANCE=1` sur Railway, puis
+  `/health` doit montrer `"relance": 1` et `"relance_reserve_s": 89.0` dans `cerveau` (la seconde clé est le témoin que
+  c'est la règle corrigée qui tourne, pas celle de #384) ; remettre la ligne dans `scripts/reglages_prod.env`.
+- **Mesurer** : dans la ligne `relance` du journal, `issue` `repartie` sur le total, et pour chaque relance ratée, le
+  temps laissé au secours (champ `cerveau`, entrée `secours`). Une entrée `relance` au motif `FournisseurLent` ne doit
+  plus jamais apparaître.
+- **Revenir en arrière** : interrupteur à `0`, sans code ; avec code, revert de la fusion.
+

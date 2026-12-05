@@ -1327,8 +1327,9 @@ CHAMPS_CERVEAU = ("fournisseur", "secondes", "echec", "secours", "motif", "relan
 
 def relances_du_tour(cerveau_: list | None) -> list[dict] | None:
     """Lot 2 (ordre 2026-12-03-0027) : une entrée par relance de Mistral dans le tour, de quoi mesurer le gain réel après
-    allumage. `perdu_s` : l'appel muet ou lent qui l'a provoquée ; `secondes` : la relance ; `issue` : `repartie`, ou le
-    motif de son échec (suivi de la bascule chez le secours, ou d'une erreur remontée au pipeline). None sans relance :
+    allumage. `perdu_s` : l'appel muet (ou lent, sous la règle de #384, avant la correction du 03/12) qui l'a
+    provoquée ; `secondes` : la relance ; `issue` : `repartie`, ou le motif de son échec (suivi de la bascule chez le
+    secours, ou d'une erreur remontée au pipeline ; `ReadTimeout` : coupée par son délai, depuis le 03/12). None sans relance :
     interrupteur éteint, la ligne du tour garde sa forme d'avant."""
     out = []
     for i, x in enumerate(cerveau_ or []):
