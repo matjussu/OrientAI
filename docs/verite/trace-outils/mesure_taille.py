@@ -25,6 +25,20 @@ APPELS = [
 ]
 
 
+def lieux_pire_cas() -> dict:
+    """Ordre 2026-12-03-1055 : ce que les lieux en clair ajoutent, au plus, à un appel. Un `chercher_formations` aux
+    bornes de la trace (`LIEUX_MAX` valeurs de `LIEU_MAX` caractères dans chacune de ses trois listes de lieux, et
+    `pres_de` à `LIEU_MAX`), contre le même appel sans lieux ; calculé, pas observé."""
+    long = "x" * trace_outils.LIEU_MAX
+    liste = [long] * trace_outils.LIEUX_MAX
+    avec = {"types": ["bts"], "communes": liste, "departements": liste, "regions": liste,
+            "pres_de": {"commune": long, "departement": "xxx", "rayon_km": 300}}
+    sans = {"types": ["bts"]}
+    taille = lambda a: len(json.dumps(trace_outils.arguments("chercher_formations", a), ensure_ascii=False).encode("utf-8"))
+    return {"octets_par_appel": taille(avec) - taille(sans), "appels_executes_max": 11,
+            "octets_par_tour": 11 * (taille(avec) - taille(sans))}
+
+
 def main():
     o = Outils(chemin_base=BASE, conversation=True, fil=True, l4=True)
     o.activer_metiers(v06=True); o.activer_lot_v2(); o.activer_memoire(); o.activer_licence_pro(); o.activer_perimetre()
@@ -43,7 +57,8 @@ def main():
     print(json.dumps({"base": str(BASE), "appels": len(detail), "octets_outils_detail": len(ligne.encode("utf-8")),
                       "ms_par_tour": round(duree_ms, 3), "ids_par_appel": [a["n_ids"] for a in detail],
                       "car_sortie_par_appel": [a["car"] for a in detail],
-                      "erreurs": [a["erreur"] for a in detail]}, ensure_ascii=False, indent=1))
+                      "erreurs": [a["erreur"] for a in detail], "lieux_pire_cas": lieux_pire_cas()},
+                     ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

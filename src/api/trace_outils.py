@@ -11,7 +11,8 @@ Plus, pour un tour avec mémoire, les identifiants de « Ma liste » reçus au d
 Ce qu'elle ne porte jamais : le texte de l'élève, la sortie d'un outil, un message d'erreur (il peut recopier un
 argument), une valeur du profil. Les arguments passent par une table fermée, champ par champ (`CLASSES`) ; un champ
 qu'elle ne connaît pas est traité comme du texte libre (empreinte), et `tests/api/test_trace_outils.py` rougit dès
-qu'un champ du catalogue n'y est pas classé.
+qu'un champ du catalogue n'y est pas classé. Les lieux des recherches (commune, département, région, `pres_de`) y sont
+en clair, bornés, sous la même forme que le modèle les ait envoyés en objet ou en chaîne JSON (ordre 2026-12-03-1055).
 
 Lu après la réponse, dans `_journal` (`src/api/v2.py`), qui l'écrit sur une ligne à part (`"trace": "outils"`, même
 `request_id` que la ligne du tour) : la trace ne change rien à ce que l'élève reçoit ; elle vit dans
@@ -20,6 +21,7 @@ Lu après la réponse, dans `_journal` (`src/api/v2.py`), qui l'écrit sur une l
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 
 # Classes de champs d'argument, par nom de champ (le même nom se traite pareil d'un outil à l'autre). Relevé le 03/12
@@ -27,8 +29,13 @@ import re
 # compris) : 12 outils, 42 noms de champs hors `mettre_a_jour_profil`, tous classés ici (`test_t2a`).
 #  - `garde` : vocabulaire fermé (énumérations, identifiants, nombres, booléens, termes du catalogue). Valeur gardée ;
 #    une chaîne au-delà de `TERME_MAX` caractères passe en empreinte.
-#  - `lieu` : un lieu, souvent celui de l'élève. Seul le nombre de valeurs est gardé : l'empreinte d'un nom de commune
-#    se retrouve en hachant les 35 000 communes, elle ne protégerait rien.
+#  - `lieu` : le lieu d'une recherche (commune, département, région ; dans `pres_de` aussi). Gardé en clair : décision
+#    de Matteo (16445 puis 16450, ordre 2026-12-03-1055), la ville sert à rejouer une recherche et dit peu de l'élève.
+#    Avant, seul le nombre de valeurs était gardé, sauf dans `pres_de`, recopié tel quel quand il arrivait en chaîne
+#    JSON (contrôle réel du 03/12, `ref/controle-trace-2026-12-03/journal_controle.txt`) : la ville passait par
+#    accident dans un cas sur deux. Une empreinte n'aurait rien protégé : elle se retrouve en hachant les 35 000
+#    communes. Bornes : `LIEU_MAX` caractères (au-delà, empreinte), `LIEUX_MAX` valeurs par liste. Le lieu du profil
+#    n'est pas concerné : `mettre_a_jour_profil` ne garde que des noms de champs (`PROFIL`).
 #  - `libre` : texte que le modèle peut recopier du message de l'élève. Empreinte et longueur.
 CLASSES = {
     # énumérations et vocabulaire fermé
@@ -52,6 +59,16 @@ CLASSES = {
 # Outils dont tous les arguments disent quelque chose de l'élève : seuls les noms des champs sont gardés.
 PROFIL = {"mettre_a_jour_profil"}
 TERME_MAX = 80
+# 80 : la borne du schéma pour un nom de commune (`PresDe.commune`, `TrouverCommune.nom`, `src/v2/outils.py`) ; 20 : celle
+# des listes de communes et de départements (`max_length=20`).
+LIEU_MAX = 80
+LIEUX_MAX = 20
+# Champs objet ou liste du catalogue servi, hors profil (relevé du 03/12, garde `test_t2c`). Le modèle peut les envoyer
+# en chaîne JSON ; le code des outils les décode alors (`_objets_decodes`, `src/v2/outils.py`), la trace aussi, pour
+# rendre la même forme. Mesure du 03/12 sur les traces archivées de `results/` (7 784 appels distincts) : `pres_de` en
+# chaîne 1 156 fois sur 1 162, `tri` 220 sur 222, `communes` 2 sur 295, les autres listes jamais.
+NON_CHAINE = {"champs", "communes", "departements", "domaines", "filieres", "ids", "pres_de", "regions",
+              "regions_academiques", "secteurs", "tri", "types"}
 # Bornes. Identifiants par appel : 50, la `limite` la plus haute que le schéma permet aux recherches (`le=50`,
 # `src/v2/outils.py`) ; mesure du 03/12 (`docs/verite/trace-outils/MESURE.md`) : 33 au plus sur le tour large rejoué.
 # Appels par tour : 30 ; le pipeline en exécute au plus 6 recherches, 4 gratuits et 1 lecture d'office
@@ -71,10 +88,27 @@ def _libre(v) -> dict:
     return {"empreinte": empreinte(s), "car": len(s)}
 
 
+def _lieu(v):
+    if isinstance(v, list):
+        return [_lieu(x) for x in v[:LIEUX_MAX]] + ([{"tronque": len(v) - LIEUX_MAX}] if len(v) > LIEUX_MAX else [])
+    if isinstance(v, str):
+        return v if len(v) <= LIEU_MAX else _libre(v)
+    if v is None or isinstance(v, (bool, int, float)):
+        return v
+    return _libre(v)
+
+
 def _valeur(champ: str, v):
+    if isinstance(v, str) and champ in NON_CHAINE and v.strip()[:1] in ("{", "["):
+        # Objet ou liste envoyé en chaîne JSON : décodé comme le fait le code des outils, puis filtré pareil. Une chaîne
+        # qui ne se décode pas n'a pas de champs à classer : empreinte.
+        try:
+            v = json.loads(v)
+        except ValueError:
+            return _libre(v)
     classe = CLASSES.get(champ, "libre")
     if classe == "lieu":
-        return {"n": len(v) if isinstance(v, list) else (0 if v in (None, "") else 1)}
+        return _lieu(v)
     if classe == "libre":
         return None if v is None else _libre(v)
     if isinstance(v, dict):
