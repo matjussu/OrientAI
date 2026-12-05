@@ -1,0 +1,9 @@
+Appels Mistral dont la plus petite fenêtre est entre 774 (seuil du code) et 1700 : ceux que l'ancienne règle aurait basculés.
+
+rang du tour | appel | fenêtre (car) | jetons/s | 60 s réelles (car) | appel | issue du tour
+15 | 2 | 1538 | 19.9 | - | resté, pas fini en 37.82 s (FournisseurLent) | coupé, vide, 210.45 s
+44 | 2 | 1607 | 20.8 | 8580 | resté, a fini en 109.82 s | coupé, fiches, 210.96 s
+60 | 2 | 1192 | 15.4 | - | resté, pas fini en 37.81 s (FournisseurLent) | réponse, 191.25 s
+70 | 1 | 979 | 12.6 | 15590 | resté, pas fini en 84.7 s (FournisseurLent) | réponse, 142.14 s
+
+Bilan : 4 appels ; tours coupés 2.

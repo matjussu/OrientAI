@@ -9,8 +9,12 @@ Garanties, avec leur levier (`ORIENTIA_SABOTAGE_CERVEAU`, règle 9) :
   (choix par le nom du modèle), vérifiée par les requêtes relevées ;
 - M3 : aucun octet de Mistral pendant le délai de silence lève `FournisseurMuet` (levier `silence_mistral_ignore`) ;
 - M4 : un flux sous le débit minimal sur une fenêtre entière lève `FournisseurLent`, qui bascule (levier
-  `lenteur_ignoree`) ; témoin de la marge (demande de Jarvis) : un flux à 25 jetons par seconde, juste au-dessus du
-  seuil de 20, n'est PAS coupé ; et un flux rapide jusqu'à l'échéance reste un dépassement de temps, sans bascule (P1) ;
+  `lenteur_ignoree`) ; témoin de la marge (demande de Jarvis) : un flux juste au-dessus du seuil n'est PAS coupé ; et
+  un flux rapide jusqu'à l'échéance reste un dépassement de temps, sans bascule (P1) ;
+- M8 (ordre 2026-12-05-1203, seuil abaissé de 20 à 10 jetons par seconde) : un appel qui écrit à 12,6 à 19,9 jetons
+  par seconde, les débits des 4 lenteurs relâchées du rapport `docs/fiabilite/lenteur-mistral/RAPPORT.md`, ne bascule
+  plus, ni un creux de 20 s dans un appel rapide ; sous 10, il bascule toujours (levier `seuil_d_avant` : le seuil de 20
+  revient, les premiers rougissent ; levier `lenteur_ignoree` : les derniers rougissent) ;
 - M5 : bascule collante, les appels suivants du même tour vont directement chez Scaleway, le tour suivant repart chez
   Mistral, et un 429 ne colle pas (levier `bascule_non_collante`) ;
 - M6 : le journal porte le premier octet, le silence et la plus petite fenêtre de l'appel à Mistral ;
@@ -211,11 +215,11 @@ def test_m4_levier_lenteur_ignoree_attend_jusqu_au_bout(monkeypatch):
     assert h.t > 171.0 and r.choices[0].finish_reason == "stop"
 
 
-def test_m4_temoin_de_marge_25_jetons_par_seconde_n_est_pas_coupe():
-    """Demande de Jarvis : un faux flux lent à 25 jetons par seconde, juste au-dessus du seuil de 20, ne bascule pas,
-    même sur une réflexion de 150 s."""
+def test_m4_temoin_de_marge_12_jetons_par_seconde_n_est_pas_coupe():
+    """Demande de Jarvis : un faux flux lent, juste au-dessus du seuil (12 jetons par seconde depuis le seuil à 10 du
+    05/12 ; 25 au seuil de 20), ne bascule pas, même sur une réflexion de 150 s."""
     h = HorlogeFlux()
-    t = TransportFluxMistral(Faux(flux_cadence(h, 25.0, 150.0)), horloge=h)
+    t = TransportFluxMistral(Faux(flux_cadence(h, 12.0, 150.0)), horloge=h)
     r = sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
     assert h.t > 150.0 and r.choices[0].finish_reason == "stop"
     assert CARACTERES_MIN <= t.mesure["fenetre_min_car"]
@@ -244,6 +248,82 @@ def test_m4_lenteur_au_milieu_d_un_appel_rapide_bascule():
     with pytest.raises(FournisseurLent):
         sdk_mistral(TransportFluxMistral(Faux(gen()), horloge=h)).chat.complete(model=MODELE, messages=MESSAGES)
     assert 30.0 + FENETRE_S * 0.5 < h.t <= 30.0 + FENETRE_S + 1.5
+
+
+# ───────────────── M8 : seuil à 10 jetons par seconde (ordre 2026-12-05-1203) ─────────────────
+
+# Débits au jugement des 7 lenteurs de prod du rapport (`mesure_lenteur_sortie.txt`, section 2), en jetons par seconde :
+# 4 que le seuil à 10 laisse écrire, 3 qu'il bascule toujours. Le n°14 du 01/12 était à 19,9 (1 538 caractères) : 19,3
+# ici, parce que `flux_cadence` arrondit chaque paquet au caractère et que la fenêtre de 20 s actives compte ses deux
+# bornes, 41 paquets de 0,5 s (mesuré : 19,8 donne 38 caractères par paquet, 1 558 sur la fenêtre, au-dessus de
+# l'ancien seuil, et le témoin `seuil_d_avant` ne rougissait pas ; 19,3 en donne 37, 1 517).
+RELACHEES = (12.6, 14.7, 15.4, 19.3)
+GARDEES = (2.7, 2.9, 6.0)
+
+
+@pytest.mark.parametrize("levier", [None, "seuil_d_avant"])
+@pytest.mark.parametrize("jetons_s", RELACHEES)
+def test_m8_un_appel_a_12_a_20_jetons_par_seconde_ne_bascule_plus(monkeypatch, levier, jetons_s):
+    """Une réflexion de 150 s au débit de chacune des 4 lenteurs relâchées va au bout. Levier `seuil_d_avant` : le
+    seuil de 20 revient, elle bascule une fenêtre après le premier octet, comme en prod jusqu'au 05/12."""
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_CERVEAU", levier)
+    h = HorlogeFlux()
+    t = TransportFluxMistral(Faux(flux_cadence(h, jetons_s, 150.0)), horloge=h)
+    if levier:
+        with pytest.raises(FournisseurLent):
+            sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+        assert FENETRE_S <= h.t <= FENETRE_S + 1.0
+    else:
+        r = sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+        assert h.t > 150.0 and r.choices[0].finish_reason == "stop"
+        assert CARACTERES_MIN <= t.mesure["fenetre_min_car"] < 1548
+
+
+@pytest.mark.parametrize("levier", [None, "lenteur_ignoree"])
+@pytest.mark.parametrize("jetons_s", GARDEES + (9.0,))
+def test_m8_sous_10_jetons_par_seconde_bascule_toujours(monkeypatch, levier, jetons_s):
+    """Les 3 lenteurs gardées du rapport, et 9 jetons par seconde, juste sous le seuil : bascule une fenêtre après le
+    premier octet. Levier `lenteur_ignoree` : l'appel va au bout."""
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_CERVEAU", levier)
+    h = HorlogeFlux()
+    t = TransportFluxMistral(Faux(flux_cadence(h, jetons_s, 100.0)), horloge=h)
+    if levier:
+        r = sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+        assert h.t > 100.0 and r.choices[0].finish_reason == "stop"
+    else:
+        with pytest.raises(FournisseurLent) as e:
+            sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+        assert FENETRE_S <= h.t <= FENETRE_S + 1.0 and cerveau.doit_basculer(e.value)
+
+
+@pytest.mark.parametrize("levier", [None, "seuil_d_avant"])
+def test_m8_creux_de_20_s_dans_un_appel_rapide_ne_bascule_plus(monkeypatch, levier):
+    """La forme vue le 01/12 (n°69 du rapport : 67 jetons par seconde au plus bas sur 60 s réelles, 12,6 sur 20 s
+    actives) : 40 s à 100 jetons par seconde, puis 30 s à 12,6, puis la reprise à 100. Le plancher réel ne coupe pas
+    non plus (plus de 2 322 caractères sur toute minute). Levier `seuil_d_avant` : bascule dans le creux."""
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_CERVEAU", levier)
+    h = HorlogeFlux()
+    morceaux = [flux_cadence(h, 100.0, 40.0), flux_cadence(h, 12.6, 30.0), flux_cadence(h, 100.0, 40.0)]
+
+    def gen():
+        for k, m in enumerate(morceaux):
+            for o in m:
+                if b"[DONE]" in o and k < len(morceaux) - 1:
+                    break
+                yield o
+    t = TransportFluxMistral(Faux(gen()), horloge=h)
+    if levier:
+        with pytest.raises(FournisseurLent):
+            sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+        assert 40.0 < h.t <= 40.0 + FENETRE_S + 1.0
+    else:
+        r = sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)
+        assert r.choices[0].finish_reason == "stop" and h.t > 110.0
+        assert CARACTERES_MIN <= t.mesure["fenetre_min_car"] < 1548
+        assert t.mesure["fenetre_reelle_min_car"] >= 2322
 
 
 # ─────────────────────────── M5 : bascule collante dans le tour ───────────────────────────
@@ -307,6 +387,28 @@ def test_m6_appel_abouti_chez_mistral_porte_sa_mesure_de_flux():
     assert t.mesure is None
 
 
+@pytest.mark.parametrize("duree_s, fini", [(150.0, True), (300.0, False)])
+def test_m8_le_journal_dit_si_un_appel_reste_entre_10_et_20_a_fini(duree_s, fini):
+    """Le suivi de B855 (`docs/fiabilite/lenteur-mistral/suivi_seuil.py`) : un appel resté chez Mistral à 15 jetons par
+    seconde porte au journal sa plus petite fenêtre (entre le seuil et 1 548, l'ancien) et, s'il finit, sa durée sans
+    échec ; s'il atteint l'échéance, `ReadTimeout`, sans bascule (P1). De quoi compter « resté, a fini en N s » ou
+    « resté, pas fini » après coup, sans rien d'autre que le journal."""
+    h = HorlogeFlux()
+    c, t, scw = client_inverse([flux_cadence(h, 15.0, duree_s)], [], h)
+    if fini:
+        c.chat.complete(model=MODELE, messages=MESSAGES, timeout_ms=210_000)
+    else:
+        with pytest.raises(httpx.ReadTimeout):
+            c.chat.complete(model=MODELE, messages=MESSAGES, timeout_ms=210_000)
+    (e,) = c.releve.fournisseurs
+    assert e["fournisseur"] == "mistral" and CARACTERES_MIN <= e["fenetre_min_car"] < 1548
+    assert e["fenetre_reelle_min_car"] >= 2322 and scw.recus == []
+    if fini:
+        assert "echec" not in e and 150.0 <= e["secondes"] <= 152.0
+    else:
+        assert e["echec"] == "ReadTimeout" and 210.0 <= e["secondes"] <= 211.0
+
+
 # ─────────────────────────── M7 : la fabrique ───────────────────────────
 
 @pytest.mark.parametrize("choix,attendu", [
@@ -344,15 +446,17 @@ def flux_avec_pause(horloge: HorlogeFlux, jetons_s: float, avant_s: float, pause
     return gen()
 
 
-@pytest.mark.parametrize("levier", [None, "pause_comptee"])
-def test_r1_pause_de_12_s_au_debit_normal_le_plus_bas_ne_bascule_pas(monkeypatch, levier):
-    """Point 1 : 25 s à 38,2 jetons par seconde, 12 s de pause, puis la reprise. Un trou relève du silence (15 s) ; le
-    débit ne juge que le temps actif. Levier `pause_comptee` : la pause compte entière, et l'appel bascule à tort (le
-    défaut relevé par la relecture, environ 1 264 caractères sur 20 s)."""
+@pytest.mark.parametrize("jetons_s, levier", [(38.2, None), (20.0, None), (20.0, "pause_comptee")])
+def test_r1_pause_de_12_s_ne_bascule_pas(monkeypatch, levier, jetons_s):
+    """Point 1 : 25 s à `jetons_s`, 12 s de pause, puis la reprise. Un trou relève du silence (15 s) ; le débit ne juge
+    que le temps actif. 38,2 : le débit normal le plus bas du 20/10 ; 20 : un débit que le seuil à 10 du 05/12 laisse
+    écrire. Levier `pause_comptee` : la pause compte entière, et l'appel bascule à tort (le défaut relevé par la
+    relecture). Au seuil de 10, ce témoin ne rougit plus à 38,2 (environ 1 264 caractères sur 20 s, au-dessus de 774) :
+    il rougit à 20 (environ 620 caractères)."""
     if levier:
         monkeypatch.setenv("ORIENTIA_SABOTAGE_CERVEAU", levier)
     h = HorlogeFlux()
-    t = TransportFluxMistral(Faux(flux_avec_pause(h, 38.2, 25.0, 12.0, 30.0)), horloge=h)
+    t = TransportFluxMistral(Faux(flux_avec_pause(h, jetons_s, 25.0, 12.0, 30.0)), horloge=h)
     if levier:
         with pytest.raises(FournisseurLent):
             sdk_mistral(t).chat.complete(model=MODELE, messages=MESSAGES)

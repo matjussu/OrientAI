@@ -51,7 +51,7 @@ canary rougit) :
 - `silence_mistral_ignore` : le silence de Mistral principal n'est plus surveillé (B685) ;
 - `lenteur_ignoree` : le débit de Mistral principal n'est plus contrôlé, l'appel lent attend l'échéance (B685) ;
 - `bascule_non_collante` : après une bascule pour silence ou lenteur, l'appel suivant du tour réessaie le principal ;
-- `pause_comptee`, `controle_apres_fin`, `plancher_reel_ignore` : voir `src/api/flux_mistral.py` ;
+- `pause_comptee`, `controle_apres_fin`, `plancher_reel_ignore`, `seuil_d_avant` : voir `src/api/flux_mistral.py` ;
 - `collant_garde_apres_echec` : un secours qui échoue garde quand même le reste du tour (relecture du 24/11, point 3).
 
 Journal par appel (ordre 2026-10-26-1100, go de Matteo 13470) : chaque entrée de `Releve.fournisseurs` porte aussi les
@@ -111,7 +111,7 @@ SABOTAGES = ("scaleway_en_panne", "mistral_en_panne", "bascule_absente", "depass
              "modele_secours_non_controle", "appel_sans_cache", "appel_non_journalise", "silence_ignoree",
              "silence_mistral_ignore", "lenteur_ignoree", "bascule_non_collante", "pause_comptee",
              "controle_apres_fin", "collant_garde_apres_echec", "plancher_reel_ignore", "relance_absente",
-             "relance_sans_borne", "relance_sur_lenteur", "reserve_ignoree", "relance_d_avant")
+             "relance_sans_borne", "relance_sur_lenteur", "reserve_ignoree", "relance_d_avant", "seuil_d_avant")
 # Secours permis sous un cerveau Mistral (ordre 2026-11-24-0720). Sous Scaleway, le secours est toujours Mistral.
 SECOURS_PERMIS = ("scaleway",)
 

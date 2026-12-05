@@ -1,9 +1,9 @@
 """Garde de version au démarrage local (`src/api/garde_version.py`, ordre 2026-11-28-2047).
 
-Vecteur : le bloc `v2` RÉEL du `/health` de prod, relevé le 03/12 à 09:53Z, relance du cerveau éteinte depuis 10h43
-Paris (`tests/fixtures/health_prod_v2_2026-12-03-eteinte.json`, ordre 2026-12-03-1045). Celui de 08:57Z, relance
-allumée (`health_prod_v2_2026-12-03.json`, B846), sert au témoin de l'écart allumé ; celui du 28/11 reste pour
-`tests/api/test_relance_cerveau.py`. Pas une forme écrite à la main. Le bloc local est construit par les vraies fonctions `sante()` des trois réglages, sous
+Vecteur : le bloc `v2` RÉEL du `/health` de prod, relevé le 05/12 à 13:52Z (après la fusion de #390), relance du cerveau rallumée depuis 12h02
+Paris (`tests/fixtures/health_prod_v2_2026-12-05.json`, ordre 2026-12-05-1203). Celui du 03/12 à 09:53Z, relance
+éteinte (`health_prod_v2_2026-12-03-eteinte.json`), sert au témoin de l'état d'avant ; celui de 08:57Z le 03/12 (B846)
+et celui du 28/11 restent pour `tests/api/test_relance_cerveau.py` et l'historique. Pas une forme écrite à la main. Le bloc local est construit par les vraies fonctions `sante()` des trois réglages, sous
 l'environnement de `scripts/reglages_prod.env` ou sans lui : ce que lirait le serveur.
 Aucun réseau : la lecture de la prod est injectée.
 """
@@ -18,8 +18,12 @@ import pytest
 from src.api import cerveau, garde_version as gv, limite_tour, mode_verificateur
 
 RACINE = Path(__file__).resolve().parents[2]
-PROD = json.loads((RACINE / "tests/fixtures/health_prod_v2_2026-12-03-eteinte.json").read_text(encoding="utf-8"))["v2"]
-PROD_ALLUMEE = json.loads((RACINE / "tests/fixtures/health_prod_v2_2026-12-03.json").read_text(encoding="utf-8"))["v2"]
+PROD = json.loads((RACINE / "tests/fixtures/health_prod_v2_2026-12-05.json").read_text(encoding="utf-8"))["v2"]
+PROD_ETEINTE = json.loads((RACINE / "tests/fixtures/health_prod_v2_2026-12-03-eteinte.json").read_text(
+    encoding="utf-8"))["v2"]
+# Ces tests jugent les réglages, pas les empreintes : le relevé éteint du 03/12 porte le src_v2_sha d'avant la fusion de
+# #390 (b7c935009469), on lui donne celles de la prod du jour, sinon l'écart d'empreinte s'ajoute au réglage compté.
+PROD_ETEINTE = PROD_ETEINTE | {k: PROD[k] for k in gv.EMPREINTES}
 MAIN = {"commit": "a761a959", "branche": "main"}
 BASE = Path("/x/base_etape_c.sqlite")
 VARIABLES = ("ORIENTIA_CERVEAU", "ORIENTIA_CERVEAU_SECOURS", "ORIENTIA_VERIFICATEUR", "ORIENTIA_ECHEANCE_S",
@@ -56,13 +60,13 @@ def test_reglages_prod_rendent_les_valeurs_de_la_prod(env_vierge):
     assert alertes(gv.bilan(local(), MAIN, BASE, PROD, None)) == []
 
 
-def test_defaut_local_montre_les_trois_ecarts(env_vierge):
-    """Relance éteinte en prod depuis le 03/12 10h43 : comme le défaut local, elle n'est plus un écart."""
+def test_defaut_local_montre_les_quatre_ecarts(env_vierge):
+    """Relance rallumée en prod le 05/12 à 12h02 : le défaut local (éteinte) redevient un écart, le quatrième."""
     a = alertes(gv.bilan(local(), MAIN, BASE, PROD, None))
-    assert len(a) == 3, a
-    for variable in ("ORIENTIA_CERVEAU_SECOURS", "ORIENTIA_VERIFICATEUR", "ORIENTIA_ECHEANCE_S"):
+    assert len(a) == 4, a
+    for variable in ("ORIENTIA_CERVEAU_SECOURS", "ORIENTIA_VERIFICATEUR", "ORIENTIA_ECHEANCE_S",
+                     "ORIENTIA_CERVEAU_RELANCE"):
         assert any(variable in x for x in a), (variable, a)
-    assert not any("ORIENTIA_CERVEAU_RELANCE" in x for x in a), a
     assert any("local None / prod scaleway" in x for x in a) and any("local actif / prod observation" in x for x in a)
 
 
@@ -93,28 +97,28 @@ def test_prod_injoignable_le_dit_sans_lever(env_vierge):
     assert sum("réglage" in t for _, t in lignes) == 4
 
 
-def test_relance_allumee_en_local_est_un_ecart_avec_la_prod_eteinte(env_vierge):
-    """Prod du 03/12 après 10h43 : pas de `relance`. Allumée en local par-dessus les réglages de prod, la garde le dit ;
-    sans elle, aucun écart (`test_reglages_prod_rendent_les_valeurs_de_la_prod`)."""
+def test_reglages_du_jour_contre_la_prod_eteinte_du_03_12_font_un_ecart(env_vierge):
+    """Les réglages du 05/12 (relance à 1) contre la prod relevée le 03/12 après 10h43 (relance éteinte) : un écart, la
+    relance seule, `local 1 / prod None`."""
     for k, v in reglages_prod().items():
         env_vierge.setenv(k, v)
     env_vierge.setenv("SCALEWAY_API_KEY", "factice")
-    assert "ORIENTIA_CERVEAU_RELANCE" not in reglages_prod()
-    env_vierge.setenv("ORIENTIA_CERVEAU_RELANCE", "1")
-    a = alertes(gv.bilan(local(), MAIN, BASE, PROD, None))
+    assert reglages_prod()["ORIENTIA_CERVEAU_RELANCE"] == "1"
+    a = alertes(gv.bilan(local(), MAIN, BASE, PROD_ETEINTE, None))
     assert len(a) == 1 and "ORIENTIA_CERVEAU_RELANCE" in a[0] and "local 1 / prod None" in a[0], a
 
 
-def test_temoin_reglages_d_avant_rougissent_contre_la_prod_eteinte(env_vierge):
-    """Témoin : les réglages de prod d'avant cette PR (ligne `ORIENTIA_CERVEAU_RELANCE=1`, #386) contre la prod
-    relevée après 10h43 donnent un écart ; contre la prod relevée à 08:57Z (allumée), aucun. La garde distingue donc
-    bien les deux états de la prod du 03/12."""
+def test_temoin_reglages_d_avant_rougissent_contre_la_prod_du_jour(env_vierge):
+    """Témoin : les réglages de prod d'avant cette PR (sans ligne `ORIENTIA_CERVEAU_RELANCE`, #388) contre la prod
+    relevée le 05/12 (allumée) donnent un écart ; contre la prod éteinte du 03/12, aucun. La garde distingue donc bien
+    les deux états, et le fichier d'avant aurait rougi."""
     for k, v in reglages_prod().items():
-        env_vierge.setenv(k, v)
+        if k != "ORIENTIA_CERVEAU_RELANCE":
+            env_vierge.setenv(k, v)
     env_vierge.setenv("SCALEWAY_API_KEY", "factice")
-    env_vierge.setenv("ORIENTIA_CERVEAU_RELANCE", "1")
-    assert alertes(gv.bilan(local(), MAIN, BASE, PROD_ALLUMEE, None)) == []
-    assert len(alertes(gv.bilan(local(), MAIN, BASE, PROD, None))) == 1
+    assert alertes(gv.bilan(local(), MAIN, BASE, PROD_ETEINTE, None)) == []
+    a = alertes(gv.bilan(local(), MAIN, BASE, PROD, None))
+    assert len(a) == 1 and "local None / prod 1" in a[0], a
 
 
 def test_annoncer_journalise_et_ne_leve_jamais(env_vierge, caplog):

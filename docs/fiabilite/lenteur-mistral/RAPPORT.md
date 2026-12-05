@@ -251,3 +251,53 @@ Ce que la recommandation engage, hors de ce lot :
 - `mesure_lenteur.py`, `mesure_lenteur_sortie.txt` : toutes les tables de ce rapport.
 - Réutilisés sans changement : `results/capacite/2026-12-02-lecture-journal-01-12/analyse.py` (PR #380, prix et
   journal du 01/12), `ref/controle-trace-2026-12-03/journal_controle.txt` (hors dépôt, `CLAIRIERE_REF`).
+
+## 9. Mise en œuvre : seuil à 10 (ordre 2026-12-05-1203)
+
+Décisions de Matteo du 05/12 (16498, « double A ») : oui au seuil à 10 (16496) ; relance rallumée (16497, réglée par
+Jarvis à 12h02, déploiement c08ea698).
+
+**La fusion de cette PR redéploie la prod** : elle touche `src/api/` (CLAUDE.md du dépôt, section 7).
+
+- **Code** :
+  - `DEBIT_MIN_JETONS_S` passe de 20 à 10 dans `src/api/flux_mistral.py`. La fenêtre de 20 s actives coupe sous 774
+    caractères au lieu de 1 548.
+  - Plancher réel (10 jetons/s sur 60 s réelles, 2 322 caractères) et silence (15 s) sont inchangés.
+  - Nouveau levier de sabotage `seuil_d_avant` (déclaré dans `cerveau.SABOTAGES`) : il remet le seuil de 20.
+- **`src_v2_sha` inchangé** : 52851797606f sur la tête, celui que sert la prod depuis la fusion de #390 (relevé le 05/12 à 13:52Z). Le diff ne touche que `src/api` (hors
+  empreinte).
+- **Retour arrière** : la constante remise à 20 (une ligne), ou le revert du commit eff3cad5. Dans les deux cas, la
+  fusion redéploie.
+- **Où le 20 était porté** :
+  - le code (constante, commentaires) ;
+  - `/health` (`v2.cerveau.debit.jetons_s` et `caracteres_min`), qui dira 10 et 774 après le déploiement ;
+  - `tests/api/test_cerveau.py` (bloc `/health` attendu) et `tests/api/test_flux_mistral.py` (témoin de marge, témoin
+    `pause_comptee`).
+  - Le canary et la garde de version ne lisent pas le bloc `debit` : ni l'un ni l'autre ne rougit au changement.
+    Conséquence : rien ne signale si la prod tourne encore à 20 ; le témoin de mise en prod est `/health`.
+  - Docs datées, laissées telles quelles (ce sont des mesures à leur date) : `docs/fiabilite/b685/MESURE.md` et
+    `PROCEDURE-prod.md`, `docs/prod/PROCEDURE-cerveau-mistral.md`, `docs/prod/surveillance-cerveau-mistral/`, la
+    section 1 du CLAUDE.md du dépôt (statut de B685, à compléter par l'entrée de mise en prod).
+- **Tests** (`tests/api/test_flux_mistral.py`, garantie M8) :
+  - aux 4 débits relâchés (12,6 ; 14,7 ; 15,4 ; 19,3), une réflexion de 150 s va au bout. Sous `seuil_d_avant`, elle
+    bascule une fenêtre après le premier octet. 19,3 au lieu de 19,9 : la cadence factice arrondit chaque paquet, et à
+    19,8 la fenêtre comptait 1 558 caractères, au-dessus de l'ancien seuil, donc le témoin ne rougissait pas ;
+  - aux 3 débits gardés (2,7 ; 2,9 ; 6,0) et à 9, l'appel bascule toujours. Sous `lenteur_ignoree`, il va au bout ;
+  - un creux de 30 s à 12,6 entre deux phases à 100 jetons/s (la forme du n°69) ne bascule plus. Sous `seuil_d_avant`,
+    il bascule dans le creux ;
+  - un appel resté à 15 jetons/s porte au journal sa fenêtre (entre 774 et 1 548). Fini, il porte sa durée sans échec ;
+    à l'échéance, `ReadTimeout`, sans bascule ;
+  - témoin `pause_comptee` : au seuil de 10, une pause comptée entière ne fait plus basculer à 38,2 jetons/s (1 264
+    caractères). Le témoin est porté à 20 jetons/s, où il rougit.
+- **Rejeu sur le papier** (`suivi_seuil.py rejeu`, qui lit le seuil dans le code ; sortie `suivi_seuil_rejeu.txt`) :
+  des 7 lenteurs, 4 restent chez Mistral (n°14, 59, 69 du 01/12 et le contrôle du 03/12) et 3 basculent toujours
+  (n°20, 21, 68).
+- **Suivi en prod** : `suivi_seuil.py suivi <journal Railway>` liste les appels passés entre 774 et 1 548 caractères,
+  « resté, a fini en N s » ou « resté, pas fini », avec l'issue du tour. Le journal portait déjà tout ce qu'il faut :
+  rien n'est ajouté au code. Témoin sur le journal du 01/12 avec un plafond à 1 700
+  (`suivi_seuil_temoin_01-12.txt`) : il trouve l'appel à 1 607 caractères qui a fini en 109,82 s.
+- **Réglages** :
+  - `scripts/reglages_prod.env` porte `ORIENTIA_CERVEAU_RELANCE=1` ;
+  - le `/health` réel du 05/12 (13:52Z, après la fusion de #390) est en fixture (`tests/fixtures/health_prod_v2_2026-12-05.json`) ;
+  - les tests de la garde de version sont réalignés : l'ancien fichier de réglages rougit contre la prod du jour
+    (vérifié sur une copie jetable : 2 tests rouges).
