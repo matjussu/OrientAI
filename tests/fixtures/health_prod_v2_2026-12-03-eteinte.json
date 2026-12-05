@@ -1,0 +1,46 @@
+{
+ "_source": "GET https://orientia-api-production.up.railway.app/health, bloc v2, relevé le 03/12/2026 à 09:53Z (ordre 2026-12-03-1045) ; seuls les champs lus par src/api/garde_version.py ; relance du cerveau ÉTEINTE en prod depuis le 03/12 à 10h43 Paris (déploiement ec1639f0, ORIENTIA_CERVEAU_RELANCE=0, décision de Matteo 16445) : pas de clé `relance` dans `cerveau`",
+ "v2": {
+  "version": "v2x",
+  "prompt_fichier_sha": "4e8134864012",
+  "src_v2_sha": "b7c935009469",
+  "base_sha_fichier": "06178b961537",
+  "corpus_sha": "1c66a8112920",
+  "cerveau": {
+   "actif": "mistral",
+   "modele": "zai-glm-5-3",
+   "serveur": "https://api.eu.mistral.ai",
+   "secours": {
+    "fournisseur": "scaleway",
+    "modele": "glm-5.3",
+    "serveur": "https://api.scaleway.ai",
+    "silence_s": 15.0
+   },
+   "silence_s": 15.0,
+   "debit": {
+    "jetons_s": 20.0,
+    "fenetre_s": 20.0,
+    "caracteres_min": 1548,
+    "reel": {
+     "jetons_s": 10.0,
+     "fenetre_s": 60.0,
+     "caracteres_min": 2322
+    }
+   },
+   "demande": "mistral",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ }
+}

@@ -1,8 +1,9 @@
 """Garde de version au démarrage local (`src/api/garde_version.py`, ordre 2026-11-28-2047).
 
-Vecteur : le bloc `v2` RÉEL du `/health` de prod, relevé le 03/12 (`tests/fixtures/health_prod_v2_2026-12-03.json`,
-B846 : relance du cerveau allumée en prod ; celui du 28/11 reste pour `tests/api/test_relance_cerveau.py`), pas une forme
-écrite à la main. Le bloc local est construit par les vraies fonctions `sante()` des trois réglages, sous
+Vecteur : le bloc `v2` RÉEL du `/health` de prod, relevé le 03/12 à 09:53Z, relance du cerveau éteinte depuis 10h43
+Paris (`tests/fixtures/health_prod_v2_2026-12-03-eteinte.json`, ordre 2026-12-03-1045). Celui de 08:57Z, relance
+allumée (`health_prod_v2_2026-12-03.json`, B846), sert au témoin de l'écart allumé ; celui du 28/11 reste pour
+`tests/api/test_relance_cerveau.py`. Pas une forme écrite à la main. Le bloc local est construit par les vraies fonctions `sante()` des trois réglages, sous
 l'environnement de `scripts/reglages_prod.env` ou sans lui : ce que lirait le serveur.
 Aucun réseau : la lecture de la prod est injectée.
 """
@@ -17,7 +18,8 @@ import pytest
 from src.api import cerveau, garde_version as gv, limite_tour, mode_verificateur
 
 RACINE = Path(__file__).resolve().parents[2]
-PROD = json.loads((RACINE / "tests/fixtures/health_prod_v2_2026-12-03.json").read_text(encoding="utf-8"))["v2"]
+PROD = json.loads((RACINE / "tests/fixtures/health_prod_v2_2026-12-03-eteinte.json").read_text(encoding="utf-8"))["v2"]
+PROD_ALLUMEE = json.loads((RACINE / "tests/fixtures/health_prod_v2_2026-12-03.json").read_text(encoding="utf-8"))["v2"]
 MAIN = {"commit": "a761a959", "branche": "main"}
 BASE = Path("/x/base_etape_c.sqlite")
 VARIABLES = ("ORIENTIA_CERVEAU", "ORIENTIA_CERVEAU_SECOURS", "ORIENTIA_VERIFICATEUR", "ORIENTIA_ECHEANCE_S",
@@ -47,18 +49,20 @@ def alertes(lignes) -> list[str]:
     return [t for n, t in lignes if n == "alerte"]
 
 
-def test_reglages_prod_rendent_les_quatre_valeurs_de_la_prod(env_vierge):
+def test_reglages_prod_rendent_les_valeurs_de_la_prod(env_vierge):
     for k, v in reglages_prod().items():
         env_vierge.setenv(k, v)
     env_vierge.setenv("SCALEWAY_API_KEY", "factice")
     assert alertes(gv.bilan(local(), MAIN, BASE, PROD, None)) == []
 
 
-def test_defaut_local_montre_les_quatre_ecarts(env_vierge):
+def test_defaut_local_montre_les_trois_ecarts(env_vierge):
+    """Relance éteinte en prod depuis le 03/12 10h43 : comme le défaut local, elle n'est plus un écart."""
     a = alertes(gv.bilan(local(), MAIN, BASE, PROD, None))
-    assert len(a) == 4, a
-    for variable in ("ORIENTIA_CERVEAU_SECOURS", "ORIENTIA_VERIFICATEUR", "ORIENTIA_ECHEANCE_S", "ORIENTIA_CERVEAU_RELANCE"):
+    assert len(a) == 3, a
+    for variable in ("ORIENTIA_CERVEAU_SECOURS", "ORIENTIA_VERIFICATEUR", "ORIENTIA_ECHEANCE_S"):
         assert any(variable in x for x in a), (variable, a)
+    assert not any("ORIENTIA_CERVEAU_RELANCE" in x for x in a), a
     assert any("local None / prod scaleway" in x for x in a) and any("local actif / prod observation" in x for x in a)
 
 
@@ -89,15 +93,28 @@ def test_prod_injoignable_le_dit_sans_lever(env_vierge):
     assert sum("réglage" in t for _, t in lignes) == 4
 
 
-def test_relance_eteinte_en_local_est_un_ecart_avec_la_prod(env_vierge):
-    """B846 : la prod du 03/12 porte `relance` = 1. Les réglages de prod sans la ligne de relance, la garde le dit ;
-    avec elle, aucun écart (`test_reglages_prod_rendent_les_quatre_valeurs_de_la_prod`)."""
+def test_relance_allumee_en_local_est_un_ecart_avec_la_prod_eteinte(env_vierge):
+    """Prod du 03/12 après 10h43 : pas de `relance`. Allumée en local par-dessus les réglages de prod, la garde le dit ;
+    sans elle, aucun écart (`test_reglages_prod_rendent_les_valeurs_de_la_prod`)."""
     for k, v in reglages_prod().items():
         env_vierge.setenv(k, v)
     env_vierge.setenv("SCALEWAY_API_KEY", "factice")
-    env_vierge.delenv("ORIENTIA_CERVEAU_RELANCE", raising=False)
+    assert "ORIENTIA_CERVEAU_RELANCE" not in reglages_prod()
+    env_vierge.setenv("ORIENTIA_CERVEAU_RELANCE", "1")
     a = alertes(gv.bilan(local(), MAIN, BASE, PROD, None))
-    assert len(a) == 1 and "ORIENTIA_CERVEAU_RELANCE" in a[0] and "local None / prod 1" in a[0], a
+    assert len(a) == 1 and "ORIENTIA_CERVEAU_RELANCE" in a[0] and "local 1 / prod None" in a[0], a
+
+
+def test_temoin_reglages_d_avant_rougissent_contre_la_prod_eteinte(env_vierge):
+    """Témoin : les réglages de prod d'avant cette PR (ligne `ORIENTIA_CERVEAU_RELANCE=1`, #386) contre la prod
+    relevée après 10h43 donnent un écart ; contre la prod relevée à 08:57Z (allumée), aucun. La garde distingue donc
+    bien les deux états de la prod du 03/12."""
+    for k, v in reglages_prod().items():
+        env_vierge.setenv(k, v)
+    env_vierge.setenv("SCALEWAY_API_KEY", "factice")
+    env_vierge.setenv("ORIENTIA_CERVEAU_RELANCE", "1")
+    assert alertes(gv.bilan(local(), MAIN, BASE, PROD_ALLUMEE, None)) == []
+    assert len(alertes(gv.bilan(local(), MAIN, BASE, PROD, None))) == 1
 
 
 def test_annoncer_journalise_et_ne_leve_jamais(env_vierge, caplog):
