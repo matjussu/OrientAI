@@ -568,7 +568,7 @@ def test_inv_b5_sante_dit_le_secours_scaleway():
                                         "serveur": cerveau.SERVEUR_SCALEWAY, "silence_s": 15.0},
                             # B685 : l'actif porte le silence et le débit minimal de son transport en flux.
                             "silence_s": 15.0,
-                            "debit": {"jetons_s": 20.0, "fenetre_s": 20.0, "caracteres_min": 1548,
+                            "debit": {"jetons_s": 10.0, "fenetre_s": 20.0, "caracteres_min": 774,
                                       "reel": {"jetons_s": 10.0, "fenetre_s": 60.0, "caracteres_min": 2322}},
                             "demande": "mistral", "anomalie": None, "sabotage": None}
     # Sans secours, la forme d'avant, à l'octet (B4).

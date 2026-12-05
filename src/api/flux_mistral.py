@@ -38,6 +38,8 @@ Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_CERVEAU`, jamais posés 
 - `lenteur_ignoree` : le débit n'est plus contrôlé (le défaut du 24/11 revient) ;
 - `pause_comptee` : un trou compte pour sa durée entière dans la fenêtre (le défaut de la relecture revient) ;
 - `plancher_reel_ignore` : le plancher en temps réel n'est plus contrôlé (la brèche des rafales revient) ;
+- `seuil_d_avant` : la fenêtre active reprend le seuil de B685, 20 jetons par seconde (le défaut du 05/12 revient : un
+  creux de 20 s dans un appel qui écrit encore bascule) ;
 - `controle_apres_fin` (dans `flux_scaleway`) : le contrôle continue après la raison de fin.
 """
 from __future__ import annotations
@@ -48,11 +50,16 @@ import httpx
 
 from src.api.flux_scaleway import SILENCE_S, TransportFlux
 
-# Mesure : `docs/fiabilite/b685/MESURE.md`. Débit après le premier octet, GLM chez Mistral en flux : 38,2 jetons par
-# seconde au plus bas sur 75 appels aboutis du rejeu du 20/10. Appels lents du 24/11 (sans flux, premier octet compris) :
-# 4,2 à 14,4 jetons par seconde. 20 jetons par seconde : sous la moitié du plus lent appel normal, au-dessus du plus
-# rapide des appels lents.
-DEBIT_MIN_JETONS_S = 20.0
+# 10 jetons par seconde depuis l'ordre 2026-12-05-1203 (décision de Matteo 16496, recommandation R1 de
+# `docs/fiabilite/lenteur-mistral/RAPPORT.md`). Mesure, sur les journaux de prod en flux du 25/11 au 03/12 (94 tours) :
+# 7 bascules pour lenteur ; 3 à 2,7 à 6,0 jetons par seconde au jugement, que ce seuil garde ; 4 à 12,6 à 19,9, qu'il ne
+# bascule plus, dont les 2 qui avaient duré plus d'une minute écrivaient à 67 et 27 jetons par seconde au plus bas sur
+# 60 s réelles (un creux de 20 s, pas un appel lent). Les 97 appels aboutis jugés étaient tous au-dessus de 20,8 jetons
+# par seconde sur 20 s actives. Non établi : qu'un creux de 20 s se referme (un seul témoin) ; le suivi est B855.
+# Avant (B685, `docs/fiabilite/b685/MESURE.md`) : 20, sous la moitié du plus lent appel normal du rejeu du 20/10 (38,2
+# jetons par seconde), au-dessus du plus rapide des appels lents du 24/11 (14,4, sans flux, premier octet compris).
+DEBIT_MIN_JETONS_S = 10.0
+DEBIT_MIN_JETONS_S_D_AVANT = 20.0  # levier `seuil_d_avant` seulement
 # Fenêtre de 20 s : 400 jetons attendus au seuil, assez pour ne pas juger sur un paquet ; elle commence au premier octet,
 # déjà borné par le silence.
 FENETRE_S = 20.0
@@ -61,11 +68,12 @@ FENETRE_S = 20.0
 # caractères en 20 s (2,88 par jeton) ; un appel à 14,4 en rend au plus 1 290 (4,48 par jeton).
 CARACTERES_PAR_JETON = 3.87
 CARACTERES_MIN = round(DEBIT_MIN_JETONS_S * FENETRE_S * CARACTERES_PAR_JETON)
+CARACTERES_MIN_D_AVANT = round(DEBIT_MIN_JETONS_S_D_AVANT * FENETRE_S * CARACTERES_PAR_JETON)
 # Trou compté au plus 2 s dans le temps actif. Ce qu'il protège : au débit normal le plus bas (38,2 jetons par seconde,
 # environ 148 caractères par seconde), une pause de durée quelconque laisse au moins 148 x (20 - 2) = 2 664 caractères
-# sur la fenêtre, au-dessus de 1 548 ; il faudrait cinq trous de plus de 2 s dans 20 s actives pour basculer. Ce qu'il
-# laisse passer (contre-relecture du 24/11) : un trou de 2 à 15 s ne compte que pour 2 s, donc 11 paquets tiennent dans
-# une fenêtre de 20 s actives (ses deux bornes comprises), et des rafales d'au moins 141 caractères (environ 36 jetons)
+# sur la fenêtre, au-dessus de 774 (et de 1 548, le seuil d'avant le 05/12). Ce qu'il laisse passer (contre-relecture
+# du 24/11) : un trou de 2 à 15 s ne compte que pour 2 s, donc 11 paquets tiennent dans une fenêtre de 20 s actives
+# (ses deux bornes comprises), et des rafales d'au moins 71 caractères (environ 18 jetons ; 141 au seuil d'avant)
 # espacées de moins de 15 s échappent au contrôle actif quel que soit leur débit réel. La taille des paquets d'un appel
 # LENT n'est pas mesurée (la sonde du 24/11, 3,3 à 3,5 jetons par paquet, vient d'appels rapides) : la brèche est
 # fermée par le plancher en temps réel ci-dessous, pas par une hypothèse sur les paquets.
@@ -76,8 +84,9 @@ TROU_S = 2.0
 # trous dans 60 s, donc au moins trois trous de près de 15 s. Sur les 20 appels de 60 s ou plus de la mesure (sans flux,
 # dédoublonnés), seuls 4 sont sous 10 jetons par seconde en moyenne, les appels lents du 16/11 (Q09) et du 24/11 (FJ-01,
 # FJ-03, FJ-05) ; le suivant est à 13,2 (FJ-04, même banc lent), et toutes les réflexions normales sont au-dessus de 40.
-# Ce qu'il laisse passer : un flux entre 10 et 20 jetons par seconde en rafales de plus de 141 caractères (MESURE.md,
-# section 7).
+# Depuis le 05/12, les deux seuils sont à 10 jetons par seconde : un flux qui écrit entre 10 et 20 n'est plus coupé, ni
+# en temps actif ni en temps réel, par décision (ordre 2026-12-05-1203) ; un flux sous 10 en rafales de plus de 71
+# caractères passe le contrôle actif et reste coupé par ce plancher.
 DEBIT_MIN_REEL_JETONS_S = 10.0
 FENETRE_REELLE_S = 60.0
 CARACTERES_MIN_REEL = round(DEBIT_MIN_REEL_JETONS_S * FENETRE_REELLE_S * CARACTERES_PAR_JETON)
@@ -214,9 +223,10 @@ class TransportFluxMistral(TransportFlux):
             return
         recus = sum(n for _, n in self._fenetre)
         mesure["fenetre_min_car"] = recus if mesure["fenetre_min_car"] is None else min(mesure["fenetre_min_car"], recus)
-        if recus < self.caracteres_min and _sabotage() != "lenteur_ignoree":
+        seuil = max(self.caracteres_min, CARACTERES_MIN_D_AVANT) if _sabotage() == "seuil_d_avant" else self.caracteres_min
+        if recus < seuil and _sabotage() != "lenteur_ignoree":
             raise FournisseurLent(f"Mistral : {recus} caractères en {self.fenetre_s:g} s de temps actif, sous "
-                                  f"{self.caracteres_min} ({self._actif:.1f} s actives après le premier octet)")
+                                  f"{seuil} ({self._actif:.1f} s actives après le premier octet)")
 
     def _controle_reel(self, maintenant: float, n: int, mesure: dict) -> None:
         """Plancher en temps réel : fenêtre glissante de `fenetre_reelle_s` secondes réelles, jugée à partir de
