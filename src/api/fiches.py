@@ -25,10 +25,13 @@ from pathlib import Path
 
 from src.api import domaines, fiche_ecole, forme
 from src.base_c import SANS_SESSION, montre_au_modele
+from src.v2 import insertion_m1 as m1
 
 SABOTAGES = ("fiches_appel_modele", "fiche_chiffre_invente", "fiches_sans_validation", "fiches_fichier_hors_image",
              "fiches_c5_modifie_existant", "fiches_insertion_nationale", "selon_absent_panneau", "raison_univ_pour_sise",
-             "raison_univ_pour_ecole", "selon_ecole_absent", "consigne_au_panneau")
+             "raison_univ_pour_ecole", "selon_ecole_absent", "consigne_au_panneau",
+             # M1 (ordre 2026-12-03-1124) : la route recompose sa phrase d'insertion au lieu de reprendre celle du moteur.
+             "fiches_phrase_recomposee")
 MAX_IDS = 50
 FORMAT_ID = re.compile(r"^(psup|psup_app|mm|univ):[A-Za-z0-9]{1,24}$")
 # Lot Dauphine, F1 (CONCEPTION-F1.md, section 2) : une fiche née d'un site n'a aucune rubrique nationale. Ses chiffres
@@ -166,8 +169,17 @@ def _insertion(con, id_: str, espace: str, regles: dict) -> dict | None:
             "AND valeur_num IS NOT NULL", (id_,))]
     if not chiffres:
         return None
-    return {k: li[k] for k in ("dispositif", "promotion", "regime", "etablissement", "diplome", "source_id")} | {
+    out = {k: li[k] for k in ("dispositif", "promotion", "regime", "etablissement", "diplome", "source_id")} | {
         "chiffres": chiffres}
+    # M1 (ordre 2026-12-03-1124) : les phrases que lit l'élève, celles de lire_fiche (src/v2/insertion_m1.py), champ neuf ;
+    # `chiffres` reste tel quel tant que le site lit ses tuiles.
+    type_ = (con.execute("SELECT type FROM formation WHERE id = ?", (id_,)).fetchone() or (None,))[0]
+    ph = m1.pour_ligne(con, li, type_)
+    if ph is not None:
+        if _sabotage() == "fiches_phrase_recomposee" and li.get("taux_emploi_salarie_fr_12m") is not None:
+            ph = {**ph, "phrase": f"{round(li['taux_emploi_salarie_fr_12m'])} % en emploi 12 mois après."}
+        out["phrases"] = {k: ph[k] for k in ("cas", "phrase", "precision", "perimetre")}
+    return out
 
 
 def ajouts_c5(con: sqlite3.Connection, id_: str, f: dict, regles: dict, libelles: dict,
@@ -288,6 +300,11 @@ def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: d
             sortie["ecole"] = b
     if _sabotage() == "fiches_c5_modifie_existant":
         sortie["nom"] = f"{sortie['nom']} "
+    if espace == "psup_app":
+        # M1, C1 (ordre 2026-12-03-1124) : phrase et note de l'apprentissage, celles de lire_fiche.
+        ap = m1.apprentissage_de(con, id_)
+        if ap:
+            sortie["apprentissage_phrases"] = ap
     cles, rub = ajouts_c5(con, id_, f, regles, libelles, departements if departements is not None else noms_departements(con))
     sortie.update(cles)
     rubriques.update(rub)

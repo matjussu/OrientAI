@@ -69,6 +69,22 @@ conception, section 1.4). **Non établi** : que la même demande, relancée tout
 1.5) ; seul un épisode de pannes interrupteur allumé le mesurera, par l'entrée `relance` du journal.
 Leviers : `relance_absente` (l'interrupteur allumé ne relance pas), `relance_sans_borne` (relance tant qu'il reste du
 temps, au lieu d'une fois).
+
+Correction (ordre 2026-12-03-1045, décision de Matteo 16445 : éteindre, corriger avant de rallumer). Premier cas réel le
+03/12 vers 10h35 (`<CLAIRIERE_REF>/controle-trace-2026-12-03/journal_controle.txt`) : un appel LENT détecté à 75,6 s,
+relancé, la relance lente aussi, détectée à 83,7 s ; il restait 5,5 s à Scaleway, coupé, tour à 211,6 s, secours
+« fiches ». Sans relance, Scaleway aurait eu 89,1 s. La conception comptait une relance ratée « au moins 15 s » : vrai
+pour un muet, faux pour un lent, que le débit ne juge qu'après 20 s actives ou 60 s réelles, et parfois bien plus tard.
+Règle corrigée (`ClientCerveau.relance_permise`) :
+- relance après un SILENCE seulement (`FournisseurMuet`) ; une lenteur (`FournisseurLent`) bascule tout de suite, comme
+  interrupteur éteint ;
+- la relance ne reçoit comme délai que ce qui reste APRÈS la réserve du secours (`RESERVE_SECOURS_S`) et la marge du
+  transport (`SILENCE_S`) ; sous `SILENCE_S` de budget, pas de relance. Ratée de n'importe quelle façon (muette, lente,
+  ou coupée par ce délai, qui alors bascule au lieu de remonter : c'est notre plafond, pas l'échéance du tour), elle
+  laisse au secours au moins la réserve.
+Rejeu sur les 22 bascules du 01/12 et le cas du 03/12 : `docs/fiabilite/lot2-secours/rejeu_regle_reserve_sortie.txt`.
+Leviers : `relance_sur_lenteur` (un lent est relancé), `reserve_ignoree` (la relance reçoit tout le reste du délai, sans
+condition ni plafond), `relance_d_avant` (les deux : la règle de #384, celle du 03/12).
 """
 from __future__ import annotations
 
@@ -95,7 +111,7 @@ SABOTAGES = ("scaleway_en_panne", "mistral_en_panne", "bascule_absente", "depass
              "modele_secours_non_controle", "appel_sans_cache", "appel_non_journalise", "silence_ignoree",
              "silence_mistral_ignore", "lenteur_ignoree", "bascule_non_collante", "pause_comptee",
              "controle_apres_fin", "collant_garde_apres_echec", "plancher_reel_ignore", "relance_absente",
-             "relance_sans_borne")
+             "relance_sans_borne", "relance_sur_lenteur", "reserve_ignoree", "relance_d_avant")
 # Secours permis sous un cerveau Mistral (ordre 2026-11-24-0720). Sous Scaleway, le secours est toujours Mistral.
 SECOURS_PERMIS = ("scaleway",)
 
@@ -142,6 +158,11 @@ def choix() -> dict:
 RELANCES_PERMISES = ("0", "1")
 # Levier `relance_sans_borne` seulement (jamais en prod) : garde contre une boucle sans fin sur un faux client sans délai.
 BORNE_LEVIER = 20
+# Réserve du secours (ordre 2026-12-03-1045) : p90 de la durée d'une rédaction aboutie chez Scaleway (raison de fin
+# `stop`), 88,7 s sur 15 appels du journal du 01/12, arrondi à la seconde supérieure ; 2 des 15 la dépassent (90,9 et
+# 92,3 s), médiane 26,0 s (`docs/fiabilite/lot2-secours/rejeu_regle_reserve_sortie.txt`, section 1). Quinze appels,
+# un seul jour : la mesure est mince, à refaire quand le journal en aura davantage.
+RESERVE_SECOURS_S = 89.0
 
 
 def relance() -> dict:
@@ -180,6 +201,7 @@ def sante(c: dict) -> dict:
     # agit) ; éteint, le bloc garde sa forme d'avant.
     if rl["relances"] and actif["actif"] == "mistral" and actif["secours"]:
         actif["relance"] = rl["relances"]
+        actif["relance_reserve_s"] = RESERVE_SECOURS_S
     return {**actif, "demande": c["demande"], "anomalie": c["anomalie"] or rl["anomalie"], "sabotage": _sabotage()}
 
 
@@ -251,13 +273,13 @@ class _ChatCerveau:
             motif = f"collant : {c.collant}"            # B685 : le principal a été muet ou lent plus tôt dans ce tour
         else:
             motif = None
-        essai = 0
+        essai, plafond_ms, plafonnee = 0, None, False
         while motif is None:
-            # Lot 2 : essai 0, l'appel d'avant, demande inchangée ; essai 1 et plus, une relance du principal avec ce
-            # qui reste du délai (le secours, ensuite, reçoit ce qui reste après la relance).
+            # Lot 2 : essai 0, l'appel d'avant, demande inchangée ; essai 1 et plus, une relance du principal avec le
+            # délai que `relance_permise` lui accorde (ce qui reste moins la réserve du secours et la marge du transport).
             kw_p = {**kw, "model": c.modele_de(principal)}
-            if essai and "timeout_ms" in kw:
-                kw_p["timeout_ms"] = int(kw["timeout_ms"] - ecoule * 1000)
+            if essai and plafond_ms is not None:
+                kw_p["timeout_ms"] = plafond_ms
             t0 = c.horloge()
             try:
                 if _sabotage() == f"{principal}_en_panne":
@@ -274,14 +296,20 @@ class _ChatCerveau:
                 c.releve.fournisseurs.append(entree_appel(principal, duree, echec=_motif(e),
                                                           **c.mesure_flux(principal),
                                                           **({"relance": True} if essai else {})))
-                if _sabotage() == "bascule_absente" or not doit_basculer(e):
+                # Correction du 03/12 : une relance coupée par SON délai (plafonné pour garder la réserve du secours)
+                # n'est pas l'échéance du tour ; elle bascule, avec au moins la réserve.
+                coupee = plafonnee and isinstance(e, httpx.TimeoutException)
+                if _sabotage() == "bascule_absente" or not (doit_basculer(e) or coupee):
                     raise
                 erreur = e
-                if collante(e) and c.peut_relancer(essai, kw, ecoule):
-                    essai += 1
-                    continue
-                motif = _motif(e)
                 if collante(e):
+                    permise, plafond_ms = c.relance_permise(essai, e, kw, ecoule)
+                    if permise:
+                        plafonnee = plafond_ms is not None and plafond_ms < kw["timeout_ms"] - ecoule * 1000
+                        essai += 1
+                        continue
+                motif = _motif(e)
+                if collante(e) or coupee:
                     c.collant = motif
         # Secours : même demande, nom du modèle chez le secours, et ce qui reste du délai que le pipeline a donné.
         attendu = c.modele_de(secours)
@@ -348,15 +376,34 @@ class ClientCerveau:
         from src.v2.pipeline import MODELE
         return MODELE_SCALEWAY if fournisseur == "scaleway" else MODELE
 
-    def peut_relancer(self, essai: int, kw: dict, ecoule: float) -> bool:
-        """Après un muet ou un lent du principal (`collante`) : relancer, s'il reste une relance à cet appel et du temps
-        dans son délai. Une fois par appel, pas une fois par tour ; levier `relance_sans_borne` : sans compte."""
+    def relance_permise(self, essai: int, e: Exception, kw: dict, ecoule: float) -> tuple[bool, int | None]:
+        """Après un muet ou un lent du principal (`collante`) : `(relancer ?, délai de la relance en ms)`. Une relance par
+        appel, pas par tour (levier `relance_sans_borne` : sans compte).
+
+        Correction du 03/12 (module, en-tête) : seulement après un silence, jamais après une lenteur ; et seulement si,
+        la réserve du secours (`RESERVE_SECOURS_S`) et la marge du transport (`SILENCE_S`) mises de côté, il reste au
+        moins `SILENCE_S` à la relance. Marge du transport, lue dans `flux_scaleway.TransportFlux.handle_request` (même
+        transport sous Mistral) : le délai total n'y est contrôlé qu'à l'arrivée d'un paquet, et chaque lecture attend
+        jusqu'à `SILENCE_S` ; un appel peut donc finir jusqu'à `SILENCE_S` après son délai (vérifié par
+        `test_plafond_flux_reel_depasse_de_moins_d_un_silence`). Sans `timeout_ms` (aucune échéance), ni réserve ni
+        plafond : la relance garde la demande telle quelle."""
+        from src.api.flux_scaleway import SILENCE_S, FournisseurMuet
         s = _sabotage()
         if not self.relances or s == "relance_absente":
-            return False
+            return False, None
         if essai >= (BORNE_LEVIER if s == "relance_sans_borne" else self.relances):
-            return False
-        return "timeout_ms" not in kw or kw["timeout_ms"] - ecoule * 1000 >= 1
+            return False, None
+        if not isinstance(e, FournisseurMuet) and s not in ("relance_sur_lenteur", "relance_d_avant"):
+            return False, None
+        if "timeout_ms" not in kw:
+            return True, None
+        reste_ms = kw["timeout_ms"] - ecoule * 1000
+        if s in ("reserve_ignoree", "relance_d_avant"):
+            return reste_ms >= 1, int(reste_ms)
+        plafond_ms = reste_ms - (RESERVE_SECOURS_S + SILENCE_S) * 1000
+        if plafond_ms < SILENCE_S * 1000:
+            return False, None
+        return True, int(plafond_ms)
 
     def compteur(self, fournisseur: str):
         return self.scaleway if fournisseur == "scaleway" else self.mistral

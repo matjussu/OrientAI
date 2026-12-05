@@ -260,6 +260,14 @@ PARTS_LE_MANS = ("Que deviennent les 47 diplômés suivis, 12 mois après : 60 %
                  "continuent leurs études en France ; 17 % sont dans une autre situation que la source ne détaille pas")
 
 
+@pytest.fixture
+def avant_m1(monkeypatch):
+    """M1 (ordre 2026-12-03-1124) : les tests de ce bloc gardent la ligne d'avant M1 (trois parts, portée « Ce chiffre
+    concerne »), qui reste le repli du code ; la ligne servie est testée par `test_m1_*` ci-dessous et
+    tests/test_insertion_m1.py."""
+    monkeypatch.setattr(o.m1, "pour_ligne", lambda *a, **k: None)
+
+
 def _ligne_insertion(outils, id_: str) -> str:
     return next(lg for lg in outils.executer("lire_fiche", {"id": id_}).texte.splitlines() if "- Insertion (" in lg)
 
@@ -276,48 +284,72 @@ def _master_sans_taux() -> str:
 
 
 @SANS_BASE
-def test_v2g_insertion_master_porte_le_libelle_valide(fil):
+def test_v2g_insertion_master_porte_le_libelle_valide(fil, avant_m1):
     ligne = _ligne_insertion(fil, "mm:1703353WK73P")     # master Actuariat, Le Mans Université
     assert f"{PORTEE} ACTUARIAT de Le Mans Université, toutes spécialités confondues" in ligne
     assert "promotion 2024" in ligne and PARTS_LE_MANS in ligne and "77,78 %" not in ligne and "non diffusé" not in ligne
 
 
 @SANS_BASE
-def test_v2g_insertion_master_sans_taux_dit_non_diffuse(fil):
+def test_v2g_insertion_master_sans_taux_dit_non_diffuse(fil, avant_m1):
     ligne = _ligne_insertion(fil, _master_sans_taux())
     assert PORTEE in ligne and ligne.endswith("; taux non diffusé par la source") and "%" not in ligne
 
 
 @SANS_BASE
-def test_v2f_insertion_master_inchangee():
+def test_v2f_insertion_master_inchangee(avant_m1):
     ligne = _ligne_insertion(o.Outils(), "mm:1703353WK73P")
     assert PORTEE not in ligne and ligne.endswith(PARTS_LE_MANS)
 
 
 @SANS_BASE
-def test_sabotage_portee_insertion_absente_fait_rougir(fil, monkeypatch):
+def test_sabotage_portee_insertion_absente_fait_rougir(fil, avant_m1, monkeypatch):
     assert PORTEE in _ligne_insertion(fil, "mm:1703353WK73P")
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "portee_insertion_absente")
     assert PORTEE not in _ligne_insertion(fil, "mm:1703353WK73P")
     assert "non diffusé" not in _ligne_insertion(fil, _master_sans_taux())
 
 
+@SANS_BASE
+@pytest.mark.parametrize("fil_actif", [False, True])
+def test_m1_insertion_master_phrases_et_mention(fil, fil_actif):
+    """M1 : la ligne d'un master dit la phrase validée et la mention entière, avec ou sans le fil (Matteo 16456 :
+    « partout »)."""
+    ligne = _ligne_insertion(fil if fil_actif else o.Outils(), "mm:1703353WK73P")
+    assert "Chiffres du master Actuariat du Mans Université, toutes spécialités confondues." in ligne
+    assert "de ceux qui arrêtent leurs études sont en emploi ;" in ligne
+    assert PORTEE not in ligne and "Que deviennent" not in ligne and "77,78 %" not in ligne
+
+
+@SANS_BASE
+def test_m1_master_sans_taux_dit_la_phrase(fil):
+    ligne = _ligne_insertion(fil, _master_sans_taux())
+    assert ("Taux d'emploi non publié : seul" in ligne or "il n'y a donc pas de taux d'emploi" in ligne)
+    assert "toutes spécialités confondues" in ligne and "%" not in ligne and "non diffusé" not in ligne
+
+
+@SANS_BASE
+def test_m1_levier_avant_rend_les_trois_parts(fil, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "insertion_m1_avant")
+    assert PARTS_LE_MANS in _ligne_insertion(fil, "mm:1703353WK73P")
+
+
 # ── Sortants et poursuivants : deux populations disjointes (Matteo 11372 ; ordre 2026-10-04-2006) ─────────────────
 @SANS_BASE
 @pytest.mark.parametrize("fil_actif", [False, True])
-def test_effectifs_insertion_disent_qu_ils_s_additionnent(fil, fil_actif):
+def test_effectifs_insertion_disent_qu_ils_s_additionnent(fil, avant_m1, fil_actif):
     ligne = _ligne_insertion(fil if fil_actif else o.Outils(), "mm:1703353WK73P")
     assert PARTS_LE_MANS in ligne and "diplômés qui poursuivent" not in ligne
 
 
 @SANS_BASE
-def test_effectifs_sans_poursuivants_inchanges(fil):
+def test_effectifs_sans_poursuivants_inchanges(fil, avant_m1):
     ligne = _ligne_insertion(fil, _master_sans_taux())
     assert "diplômés sortis des études, suivis à 12 mois" in ligne and "autres diplômés" not in ligne
 
 
 @SANS_BASE
-def test_sabotage_effectifs_juxtaposes_fait_rougir(fil, monkeypatch):
+def test_sabotage_effectifs_juxtaposes_fait_rougir(fil, avant_m1, monkeypatch):
     assert PARTS_LE_MANS in _ligne_insertion(fil, "mm:1703353WK73P")
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "etablissement_taux_seul")
     assert EFFECTIFS_LE_MANS in _ligne_insertion(fil, "mm:1703353WK73P")

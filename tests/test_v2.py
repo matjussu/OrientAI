@@ -189,9 +189,12 @@ def test_lire_fiche_rend_l_essentiel_par_defaut(outils):
     assert "autres chiffres sur cette fiche (lire_fiche avec detail=true)" in r.texte
     # Lot insertion : 11 + les 3 chiffres nationaux de la mention (BUT informatique), à l'essentiel (D4, D7).
     assert r.meta["valeurs_rendues"] == 14
-    # Relecture d'affichage V3b, point 2 (accord de Jarvis du 18/11) : le bloc national déclare ses trois parts et l'effectif
-    # suivi (insertion_nationale.*), plus le taux seul (insertion_nationale_emploi_salarie_fr) ni les deux effectifs.
-    assert sum(notion(v["cle"]).startswith("insertion_nationale.") for v in r.valeurs) == 4
+    # M1, bloc national (ordre 2026-12-03-1124) : le bloc national déclare les nombres que sa phrase écrit (taux arrondi,
+    # suivis, sortis, en emploi, « 7 sur 10 ») sous insertion_nationale.*, plus le taux brut ni les deux effectifs bruts.
+    assert sorted(notion(v["cle"]) for v in r.valeurs if notion(v["cle"]).startswith("insertion_nationale.")) == [
+        "insertion_nationale.diplomes_suivis", "insertion_nationale.effectif_sortants",
+        "insertion_nationale.en_emploi_salarie_fr", "insertion_nationale.poursuite_sur_10",
+        "insertion_nationale.taux_emploi_salarie_fr_12m"]
     assert not any(notion(v["cle"]).startswith("insertion_nationale_") for v in r.valeurs)
 
 
@@ -213,6 +216,11 @@ def test_valeurs_structurees_egales_au_texte(outils):
     r = outils.executer("lire_fiche", {"id": "psup:7596"})
     for v in r.valeurs:
         n = str(int(v["valeur"])) if v["valeur"].is_integer() else f"{v['valeur']}".replace(".", ",")
+        if v["cle"].endswith(".poursuite_sur_10"):         # M1 : écrite « 7 sur 10 », déclarée 70 % (écart 10, Jarvis)
+            n = f"{int(v['valeur'] // 10)} sur 10"
+        elif v["cle"].startswith(("insertion.", "insertion_nationale.")) and v["unite"] == "effectif":
+            from src.v2.insertion_m1 import effectif
+            n = effectif(int(v["valeur"]))                  # M1 : « 2 411 », milliers séparés (Jarvis, 03/12)
         assert n in r.texte, v
 
 

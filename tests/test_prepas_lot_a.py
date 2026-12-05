@@ -332,7 +332,7 @@ def test_regroupement_range_ses_ecoles_par_concours(srv):
     Paris sous le total « Concours CCMP BCPST », 4 Centrale sous le leur. Le résumé ne donne aucun total sous le nom
     « ENS » (99 dont 70 aux ENS) ; la vue range les lignes comme la page, avec le total de chaque concours."""
     t = _suites(srv, mention="BCPST")
-    assert ("ENS (9 écoles ou voies d'école ; les places se donnent concours par concours : les demander en nommant ce "
+    assert ("ENS (9 voies d'école ; les places se donnent concours par concours : les demander en nommant ce "
             "regroupement)") in t
     assert "99 places" not in t
     d = _suites(srv, mention="BCPST", concours="ENS")
@@ -345,7 +345,7 @@ def test_regroupement_range_ses_ecoles_par_concours(srv):
 def test_levier_banque_sans_concours_rougit(srv, levier):
     levier("prepa_banque_sans_concours")
     assert "Sans total de concours sur la page" not in _suites(srv, mention="BCPST", concours="ENS")
-    assert "ENS (9 écoles ou voies d'école ; 99 places pour la BCPST)" in _suites(srv, mention="BCPST")
+    assert "ENS (9 voies d'école ; 99 places pour la BCPST)" in _suites(srv, mention="BCPST")
 
 
 @avec_base
@@ -419,7 +419,7 @@ def test_liste_identique_renvoie_a_la_precedente(srv):
     Aucune ligne perdue (C3 : plus de liste coupée)."""
     t = _suites(srv, mention="MPSI", concours="Concours POLYTECH")
     assert t.count("avec les mêmes places, que la liste de la MP ci-dessus") == 1
-    assert "En MPI, regroupement « Concours POLYTECH » de la page SCEI (titre d'un bloc de la page) : 36 écoles" in t
+    assert "En MPI, regroupement « Concours POLYTECH » de la page SCEI (titre d'un bloc de la page) : 36 voies d'école" in t
     assert "autres, non listées" not in t
     i, j = t.index("- En MP, regroupement « Concours POLYTECH Inter-Filière »"), t.index("que la liste de la MP ci-dessus")
     assert i < j                                       # la liste visée est dans la même réponse, au-dessus du renvoi
@@ -437,7 +437,7 @@ def test_resume_simple_et_places_partagees_et_etrangers(srv):
     places partagées dites partout ; lignes pour candidats étrangers dites quand un total les compte (2 cas mesurés)."""
     mp = _suites(srv, mention="MP")
     assert "totaux de concours" not in mp and "sans total" not in mp.split("- Distribution")[0]
-    assert "Groupe INSA (51 écoles ou voies d'école ; les places se donnent concours par concours" in mp
+    assert "Groupe INSA (51 voies d'école ; les places se donnent concours par concours" in mp
     assert "; 29 à places partagées)" in mp
     assert "265 places pour la MP, dont 1 place sur des lignes de SCEI pour candidats étrangers" in mp
     assert "254 places pour la PC, dont 2 places sur des lignes de SCEI pour candidats étrangers" in _suites(srv,

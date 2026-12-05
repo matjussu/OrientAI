@@ -149,7 +149,7 @@ def _temoin_p2(o) -> bool:
 
 
 @base_du_train
-def test_p2_lire_fiche_dit_les_trois_parts(o, sabote):
+def test_p2_lire_fiche_dit_les_trois_parts(o, sabote, avant_m1):
     assert _temoin_p2(o)
     r = o.executer("lire_fiche", {"id": "psup:28260", "detail": True})
     nat = sorted(v["valeur"] for v in r.valeurs if v["cle"].startswith("insertion_nationale"))
@@ -158,7 +158,7 @@ def test_p2_lire_fiche_dit_les_trois_parts(o, sabote):
 
 
 @base_du_train
-def test_p2_levier_rend_le_taux_seul_et_rougit(o, sabote):
+def test_p2_levier_rend_le_taux_seul_et_rougit(o, sabote, avant_m1):
     sabote("national_taux_seul")
     assert not _temoin_p2(o)
 
@@ -182,8 +182,17 @@ def _temoin_p2_etab(o) -> bool:
             and ligne.index(LLCER) < ligne.index("sur les 21 diplômés sortis des études seulement") and "47,62" not in ligne)
 
 
+@pytest.fixture
+def avant_m1(monkeypatch):
+    """M1 (ordre 2026-12-03-1124) : le point 2 (trois parts) est le repli d'avant M1 ; la ligne servie est testée par
+    tests/test_insertion_m1.py."""
+    import src.v2.outils as so
+    monkeypatch.setattr(so.m1, "pour_ligne", lambda *a, **k: None)
+    monkeypatch.setattr(so.m1, "national", lambda *a, **k: None)
+
+
 @base_du_train
-def test_p2_etablissement_trois_parts_d_abord(o, sabote):
+def test_p2_etablissement_trois_parts_d_abord(o, sabote, avant_m1):
     assert _temoin_p2_etab(o)
     r = o.executer("lire_fiche", {"id": "psup:10002"})
     assert sorted((v["cle"], v["valeur"]) for v in r.valeurs if v["cle"].startswith(("insertion.part", "insertion.dipl"))) == [
@@ -192,7 +201,7 @@ def test_p2_etablissement_trois_parts_d_abord(o, sabote):
 
 
 @base_du_train
-def test_p2_etablissement_levier_rend_le_taux_et_rougit(o, sabote):
+def test_p2_etablissement_levier_rend_le_taux_et_rougit(o, sabote, avant_m1):
     sabote("etablissement_taux_seul")
     assert not _temoin_p2_etab(o)
     assert "47,62" in o.executer("lire_fiche", {"id": "psup:10002"}).texte

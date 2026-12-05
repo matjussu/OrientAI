@@ -1064,10 +1064,18 @@ def _chiffres_du_secours(valeurs: list[dict]) -> list[str]:
             par_notion[notion] = (annee, v)
     out = []
     paire = _insertion_a_paire(par_notion)
+    # M1, bloc national : lire_fiche joint à la première valeur nationale la ligne qu'il a écrite (`ligne_m1`) ; le secours
+    # l'écrit telle quelle, à la place des valeurs nationales une à une.
+    nationale = next((v["ligne_m1"] for n, (_, v) in par_notion.items()
+                      if n.startswith("insertion_nationale.") and v.get("ligne_m1")), None)
     for notion, (annee, v) in par_notion.items():
         if paire is not None and notion.startswith("insertion."):
             if paire not in out:
                 out.append(paire)                   # à la place de la première ligne d'insertion, une seule fois
+            continue
+        if nationale is not None and notion.startswith("insertion_nationale."):
+            if nationale not in out:
+                out.append(nationale)
             continue
         precision = ", ".join(filter(None, ["national" if v.get("portee") == "nationale" else None, annee or None]))
         libelle = v.get("libelle") or notion
@@ -1083,6 +1091,14 @@ def _insertion_a_paire(par_notion: dict) -> str | None:
     paire, avec une portée (prédécesseur, national) ou sans libellé : le secours d'avant."""
     from src.v2.outils import _chiffres_insertion
     ins = {n: v for n, (_, v) in par_notion.items() if n.startswith("insertion.")}
+    # M1 (ordre 2026-12-03-1124) : lire_fiche joint à la valeur des sortis la ligne qu'il a écrite (`texte_m1`) ; le secours
+    # l'écrit telle quelle, sans la recomposer : mêmes mots que l'outil et que le site.
+    porteuse = next((v for v in ins.values() if v.get("texte_m1")), None)
+    if porteuse is not None:
+        lib_m1 = porteuse.get("libelle") or ""
+        if " (" in lib_m1 and lib_m1.endswith(")"):
+            return "Insertion" + lib_m1[lib_m1.rindex(" ("):] + " : " + porteuse["texte_m1"]
+        return None
     # Relecture d'affichage V3b, point 2 (option A, Matteo 15782) : lire_fiche déclare les trois parts et l'effectif suivi
     # au lieu du taux à 12 mois et des poursuivants ; le secours les écrit par la même fonction.
     parts = {f"insertion.part_{k}" for k in ("emploi_salarie_fr", "poursuite", "autre")} | {"insertion.diplomes_suivis"}

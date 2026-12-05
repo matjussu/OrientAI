@@ -364,13 +364,13 @@ def _bloc_scei(fil: str, enrs: dict, valeurs: list, concours: str | None, deja: 
                                   else f"Sous le total « {c} »{_total_de(b, c, fil)} : ") + liste(xs) for c, xs in groupes)
             cle_liste = (b["banque"], corps)
             if deja is not None and cle_liste in deja and sabotage() != "prepa_listes_repetees":
-                lignes.append(f"- En {fil}, regroupement « {b['banque']} » : les mêmes {len(b['ecoles'])} écoles ou voies "
+                lignes.append(f"- En {fil}, regroupement « {b['banque']} » : les mêmes {len(b['ecoles'])} voies "
                               f"d'école, avec les mêmes places, que la liste de la {deja[cle_liste]} ci-dessus [[{e['id']}]].")
                 continue
             if deja is not None:
                 deja[cle_liste] = fil
             lignes.append(f"- En {fil}, regroupement « {b['banque']} » de la page SCEI (titre d'un bloc de la page) : "
-                          f"{len(b['ecoles'])} écoles ou voies d'école (intitulés de SCEI, pas un classement ; "
+                          f"{len(b['ecoles'])} voies d'école (intitulés de SCEI, pas un classement ; "
                           + ("lignes sans total d'abord, puis chaque total, dans l'ordre de la page à l'intérieur de "
                              "chacun" if len(groupes) > 1 else "ordre de la page") + f") [[{e['id']}]] : " + corps
                           + (f" Et {reste} autres, non listées ici (page SCEI de la {fil}, "
@@ -391,11 +391,14 @@ def _bloc_scei(fil: str, enrs: dict, valeurs: list, concours: str | None, deja: 
         return lignes
 
     def _resume(x):
-        """Contrôle de Jarvis du 21/11 (R4 R1) : simple et régulier. Le nombre d'écoles ou voies d'école ; puis le total
+        """Contrôle de Jarvis du 21/11 (R4 R1) : simple et régulier. Le nombre de voies d'école ; puis le total
         des places quand il couvre toutes les lignes, sinon une phrase d'élève qui dit que les places se donnent concours
         par concours et comment les obtenir ; la mention des places partagées partout où il y en a."""
         n_ec = len(x["ecoles"])
-        t = f"{x['banque']} ({n_ec} école" + ("s" if n_ec > 1 else "") + " ou voie" + ("s" if n_ec > 1 else "") + " d'école"
+        # M1, C10 (ordre 2026-12-03-1124, écart 5 arbitré par Jarvis le 03/12) : « voies d'école » seul ; « 12 écoles ou
+        # voies d'école » offrait « 12 écoles » tout prêt (séance du 01/12, B832 voisin). L'explication est dite une
+        # fois, en tête de la ligne des regroupements.
+        t = f"{x['banque']} ({n_ec} voie" + ("s" if n_ec > 1 else "") + " d'école"
         k = x.get("lignes_places_communes") or 0
         if k and k == n_ec:
             t += ", toutes à places partagées" if n_ec > 1 else ", à places partagées"
@@ -421,7 +424,8 @@ def _bloc_scei(fil: str, enrs: dict, valeurs: list, concours: str | None, deja: 
              f"{fil} : banques " + " ; ".join(_resume(x) for x in banques))
     enrs[e["id"]] = e
     lignes.append(f"- Regroupements de la page SCEI de la {fil} (statistiques {m}) [[{e['id']}]] (un regroupement est le "
-                  "titre d'un bloc de la page, qui peut réunir plusieurs concours ; noms et abréviations de "
+                  "titre d'un bloc de la page, qui peut réunir plusieurs concours ; une voie d'école est une ligne de "
+                  "SCEI, et une même école peut en avoir plusieurs : options, campus ; noms et abréviations de "
                   "SCEI, que la page ne définit pas) : " + " ; ".join(_resume(x) for x in banques)
                   + (f" ; soit {_n(sum(x.get('places_filiere') or 0 for x in banques))} places au total"
                      if sabotage() == "prepa_places_sommees" else "")
@@ -518,10 +522,10 @@ def _distribution(fil: str, f: dict, enrs: dict, valeurs: list) -> list[str]:
     if sabotage() == "prepa_sans_dispersion":
         tete = ""
     elif parts:
-        tete = (f"{_n(total)} intégrés répartis sur {f['lignes_avec_integre']} écoles ou voies d'école ; les 5 premières "
+        tete = (f"{_n(total)} intégrés répartis sur {f['lignes_avec_integre']} voies d'école ; les 5 premières "
                 f"lignes pèsent {_pct(f['part_5_premieres'])}. ")
     else:
-        tete = (f"{_n(total)} intégrés seulement, répartis sur {f['lignes_avec_integre']} écoles ou voies d'école : pas de "
+        tete = (f"{_n(total)} intégrés seulement, répartis sur {f['lignes_avec_integre']} voies d'école : pas de "
                 "pourcentage sur si peu d'élèves. ")
     n_ecole, _ = _lignes_par_ecole(f)
     premieres = " ; ".join(f"{_nom_de_ligne(x['ecole'], n_ecole)} : {x['integres']}"
