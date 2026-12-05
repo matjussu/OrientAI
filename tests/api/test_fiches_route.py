@@ -104,7 +104,7 @@ def base_miniature() -> sqlite3.Connection:
     con.execute("CREATE VIEW valeur_lue AS SELECT * FROM valeur")
     con.execute("CREATE TABLE insertion_lue (id, rang, dispositif, promotion, regime, granularite, etablissement, diplome, "
                 "effectif_sortants, effectif_poursuivants, taux_emploi_12m, taux_poursuite_etudes, "
-                "taux_emploi_salarie_fr_12m, source_id)")
+                "taux_emploi_salarie_fr_12m, source_id, perimetre_json)")
     # Domaines (marche M2) : la vue `rangement_lu` et les attributs des noeuds, tenus par des tables du même nom.
     con.execute("CREATE TABLE rangement_lu (id, role, ordre, cle, libelle, rang)")
     con.execute("CREATE TABLE noeud (noeud_id, attributs_json)")
@@ -125,7 +125,7 @@ def base_miniature() -> sqlite3.Connection:
     con.executemany("INSERT INTO valeur VALUES (?,?,?,?,?,?,?,?,?)",
                     [(v[0], v[1], v[2].split("@")[0], *v[3:]) for v in VALEURS])
     con.execute("INSERT INTO insertion_lue VALUES ('psup:101', 1, 'InserSup', '2024', 'ensemble', 'diplome_etablissement', "
-                "'Universite de Toulouse', 'INFORMATIQUE', 21, 41, NULL, NULL, 33.33, 'insersup')")
+                "'Universite de Toulouse', 'INFORMATIQUE', 21, 41, NULL, NULL, 33.33, 'insersup', NULL)")
     return con
 
 
