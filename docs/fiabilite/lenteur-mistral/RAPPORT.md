@@ -264,7 +264,7 @@ Jarvis à 12h02, déploiement c08ea698).
     caractères au lieu de 1 548.
   - Plancher réel (10 jetons/s sur 60 s réelles, 2 322 caractères) et silence (15 s) sont inchangés.
   - Nouveau levier de sabotage `seuil_d_avant` (déclaré dans `cerveau.SABOTAGES`) : il remet le seuil de 20.
-- **`src_v2_sha` inchangé** : b7c935009469 sur la tête, celui que sert la prod. Le diff ne touche que `src/api` (hors
+- **`src_v2_sha` inchangé** : 52851797606f sur la tête, celui que sert la prod depuis la fusion de #390 (relevé le 05/12 à 13:52Z). Le diff ne touche que `src/api` (hors
   empreinte).
 - **Retour arrière** : la constante remise à 20 (une ligne), ou le revert du commit eff3cad5. Dans les deux cas, la
   fusion redéploie.
@@ -298,6 +298,6 @@ Jarvis à 12h02, déploiement c08ea698).
   (`suivi_seuil_temoin_01-12.txt`) : il trouve l'appel à 1 607 caractères qui a fini en 109,82 s.
 - **Réglages** :
   - `scripts/reglages_prod.env` porte `ORIENTIA_CERVEAU_RELANCE=1` ;
-  - le `/health` réel du 05/12 (11:05Z) est en fixture (`tests/fixtures/health_prod_v2_2026-12-05.json`) ;
+  - le `/health` réel du 05/12 (13:52Z, après la fusion de #390) est en fixture (`tests/fixtures/health_prod_v2_2026-12-05.json`) ;
   - les tests de la garde de version sont réalignés : l'ancien fichier de réglages rougit contre la prod du jour
     (vérifié sur une copie jetable : 2 tests rouges).

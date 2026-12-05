@@ -1,6 +1,6 @@
 """Garde de version au démarrage local (`src/api/garde_version.py`, ordre 2026-11-28-2047).
 
-Vecteur : le bloc `v2` RÉEL du `/health` de prod, relevé le 05/12 à 11:05Z, relance du cerveau rallumée depuis 12h02
+Vecteur : le bloc `v2` RÉEL du `/health` de prod, relevé le 05/12 à 13:52Z (après la fusion de #390), relance du cerveau rallumée depuis 12h02
 Paris (`tests/fixtures/health_prod_v2_2026-12-05.json`, ordre 2026-12-05-1203). Celui du 03/12 à 09:53Z, relance
 éteinte (`health_prod_v2_2026-12-03-eteinte.json`), sert au témoin de l'état d'avant ; celui de 08:57Z le 03/12 (B846)
 et celui du 28/11 restent pour `tests/api/test_relance_cerveau.py` et l'historique. Pas une forme écrite à la main. Le bloc local est construit par les vraies fonctions `sante()` des trois réglages, sous
@@ -21,6 +21,9 @@ RACINE = Path(__file__).resolve().parents[2]
 PROD = json.loads((RACINE / "tests/fixtures/health_prod_v2_2026-12-05.json").read_text(encoding="utf-8"))["v2"]
 PROD_ETEINTE = json.loads((RACINE / "tests/fixtures/health_prod_v2_2026-12-03-eteinte.json").read_text(
     encoding="utf-8"))["v2"]
+# Ces tests jugent les réglages, pas les empreintes : le relevé éteint du 03/12 porte le src_v2_sha d'avant la fusion de
+# #390 (b7c935009469), on lui donne celles de la prod du jour, sinon l'écart d'empreinte s'ajoute au réglage compté.
+PROD_ETEINTE = PROD_ETEINTE | {k: PROD[k] for k in gv.EMPREINTES}
 MAIN = {"commit": "a761a959", "branche": "main"}
 BASE = Path("/x/base_etape_c.sqlite")
 VARIABLES = ("ORIENTIA_CERVEAU", "ORIENTIA_CERVEAU_SECOURS", "ORIENTIA_VERIFICATEUR", "ORIENTIA_ECHEANCE_S",

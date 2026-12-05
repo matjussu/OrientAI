@@ -1,9 +1,9 @@
 {
- "_source": "GET https://orientia-api-production.up.railway.app/health, bloc v2, relevé le 05/12/2026 à 11:05Z (ordre 2026-12-05-1203) ; seuls les champs lus par src/api/garde_version.py ; relance du cerveau ALLUMÉE en prod depuis le 05/12 à 12h02 Paris (déploiement c08ea698, ORIENTIA_CERVEAU_RELANCE=1, décision de Matteo 16497) ; seuil de lenteur encore à 20 jetons par seconde (main 6b162756)",
+ "_source": "GET https://orientia-api-production.up.railway.app/health, bloc v2, relevé le 05/12/2026 à 13:52Z (ordre 2026-12-05-1203 ; premier relevé à 11:05Z, refait après la fusion de #390, main 7fd16ec2) ; seuls les champs lus par src/api/garde_version.py ; relance du cerveau ALLUMÉE en prod depuis le 05/12 à 12h02 Paris (déploiement c08ea698, ORIENTIA_CERVEAU_RELANCE=1, décision de Matteo 16497) ; seuil de lenteur encore à 20 jetons par seconde (main 7fd16ec2)",
  "v2": {
   "version": "v2x",
   "prompt_fichier_sha": "4e8134864012",
-  "src_v2_sha": "b7c935009469",
+  "src_v2_sha": "52851797606f",
   "base_sha_fichier": "06178b961537",
   "corpus_sha": "1c66a8112920",
   "cerveau": {
