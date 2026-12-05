@@ -1,0 +1,146 @@
+# Rester chez Mistral quand il est lent : mesure (ordre 2026-12-05-1100)
+
+## 1. Combien de questions passent par le secours, et pourquoi
+
+Tours servis sous le transport en flux de B685, dédoublonnés (`corpus.py`). Motif = la première panne de Mistral du tour ; « panne franche » = refus HTTP ou réseau.
+
+source | nature | tours | par le secours | muet, aucun octet | muet en écrivant | lent | panne franche | échéance chez Mistral sans bascule
+ref/controle-trace-2026-12-03/journal_controle.txt | prod | 1 | 1 | 0 | 0 | 1 | 0 | 0
+ref/train-2026-12-01-prod/tours_reels.json | prod | 3 | 0 | 0 | 0 | 0 | 0 | 0
+results/capacite/2026-12-02-lecture-journal-01-12/journal-moteur-railway-2026-12-01.txt | prod | 82 | 22 | 11 | 5 | 6 | 0 | 3
+results/demo/2026-11-25-b685-prod-temoins/tours.json | prod | 1 | 0 | 0 | 0 | 0 | 0 | 0
+results/demo/2026-11-30-banc-verite/tours.json | banc | 21 | 0 | 0 | 0 | 0 | 0 | 0
+results/demo/2026-11-30-banc-verite/tours_rejeu.json | banc | 7 | 0 | 0 | 0 | 0 | 0 | 0
+results/demo/2026-11-30-metiers-image-prod-temoins/apres_tour_metiers.json | prod | 1 | 0 | 0 | 0 | 0 | 0 | 0
+results/demo/2026-11-30-metiers-image-prod-temoins/avant_tour_metiers_q1_mention.json | prod | 1 | 0 | 0 | 0 | 0 | 0 | 0
+results/demo/2026-12-01-eclaireur-consigne-v12/serveur_tours_v12.log | banc | 10 | 1 | 0 | 0 | 1 | 0 | 0
+results/demo/2026-12-01-eclaireur-consigne-v12/serveur_tours_v12b.log | banc | 10 | 0 | 0 | 0 | 0 | 0 | 0
+results/demo/2026-12-01-eclaireur-train-verite/serveur_tours_train.log | banc | 13 | 2 | 0 | 2 | 0 | 0 | 0
+results/demo/2026-12-01-rejeu-variante-b/serveur_tours_variante_b.log | banc | 3 | 0 | 0 | 0 | 0 | 0 | 0
+results/demo/2026-12-01-train-verite-prod-temoins/tours_apres.json | prod | 2 | 0 | 0 | 0 | 0 | 0 | 0
+results/demo/2026-12-01-train-verite-prod-temoins/tours_avant.json | prod | 3 | 0 | 0 | 0 | 0 | 0 | 0
+TOTAL prod : 94 tours ; par le secours 23 (24.5%) ; muet aucun octet 11, muet en écrivant 5, lent 7 (7.4%), panne franche 0
+TOTAL banc : 64 tours ; par le secours 3 (4.7%) ; muet aucun octet 0, muet en écrivant 2, lent 1 (1.6%), panne franche 0
+Le 01/12 compte en plus 1 tour court sans appel au cerveau (0,94 s) : 83 questions, 22 par le secours.
+
+## 2. Chaque bascule sur lenteur, et ce que Mistral aurait fait en restant
+
+Débit au jugement = `fenetre_min_car` / 3.87 / 20 s : la fenêtre de 20 s de temps actif qui a déclenché (toutes les fenêtres d'avant passaient le seuil, sinon la bascule aurait eu lieu plus tôt ; c'est donc aussi le minimum). `fenetre_reelle_min_car` : plus petite fenêtre de 60 s réelles, absente si l'appel a duré moins de 60 s après son premier octet.
+Reste du délai = 210 s moins le début de l'appel lent et sa durée (temps des outils non réparti : surestimé d'environ 1 s).
+Travail restant (ESTIMATION) : ce que Scaleway a écrit en reprenant la même demande (même modèle GLM 5.3, mêmes messages) puis le reste du tour ; si une reprise a été coupée, seule une borne basse est connue. Ce que Mistral avait déjà écrit n'est pas retranché : le journal ne le garde pas ; on sait seulement qu'il dépasse les caractères de la fenêtre qui a déclenché (quelques centaines de jetons).
+
+cas | source | appel | début (s) | durée (s) | premier octet (s) | débit au jugement (jetons/s) | débit sur 60 s réelles (jetons/s) | reste du délai (s) | travail restant chez Scaleway (jetons) | temps à ce débit (s) | verdict : Mistral fini avant 210 s à ce débit ? | issue aujourd'hui
+01/12 n°14 | prod journal-moteur-railway-2026-12-01.txt | 2 | 29 | 37.8 | 0.803 | 19.9 |  | 143 | au moins 0 | 0 | indécidable (reprise coupée, travail inconnu) | coupé, vide, 210.45 s
+01/12 n°20 | prod journal-moteur-railway-2026-12-01.txt | 0 | 1 | 36.6 | 7.121 | 6.0 |  | 173 | 14949 | 2488 | non | réponse, 198.3 s
+01/12 n°21 | prod journal-moteur-railway-2026-12-01.txt | 0 | 1 | 26.5 | 1.235 | 2.9 |  | 183 | au moins 16301 | 5558 | non (borne basse du travail déjà trop longue) | coupé, vide, 210.22 s
+01/12 n°59 | prod journal-moteur-railway-2026-12-01.txt | 2 | 66 | 37.8 | 1.466 | 15.4 |  | 106 | 9323 | 605 | non | réponse, 191.25 s
+01/12 n°68 | prod journal-moteur-railway-2026-12-01.txt | 2 | 51 | 107.7 | 3.551 | 2.7 | 116 | 51 | au moins 0 | 0 | indécidable (reprise coupée, travail inconnu) | coupé, fiches, 210.41 s
+01/12 n°69 | prod journal-moteur-railway-2026-12-01.txt | 1 | 12 | 84.7 | 4.682 | 12.6 | 67 | 113 | 7299 | 577 | non | réponse, 142.14 s
+03/12 contrôle | prod journal_controle.txt | 3 | 44 | 75.6 | 0.705 | 14.7 | 27 | 90 | au moins 0 | 0 | indécidable (reprise coupée, travail inconnu) | coupé, fiches, 211.6 s
+banc serveur_tours_v12.log | banc serveur_tours_v12.log | 2 | 23 | 25.2 | 1.602 | 19.5 |  | 162 | 11197 | 575 | non | réponse, 103.77 s
+
+Ce que le reste du délai permet d'écrire au débit du jugement, rapporté aux appels aboutis de Mistral du 01/12 (rédactions : 57 appels, médiane 3498 jetons ; recherches : 149, médiane 964) :
+  01/12 n°14 : 2844 jetons en 143 s ; tiendraient : 42% des rédactions, 77% des recherches ; reprise par Scaleway : coupée
+  01/12 n°20 : 1038 jetons en 173 s ; tiendraient : 14% des rédactions, 53% des recherches ; reprise par Scaleway : recherche
+  01/12 n°21 : 537 jetons en 183 s ; tiendraient : 4% des rédactions, 32% des recherches ; reprise par Scaleway : recherche
+  01/12 n°59 : 1629 jetons en 106 s ; tiendraient : 26% des rédactions, 67% des recherches ; reprise par Scaleway : rédaction
+  01/12 n°68 : 138 jetons en 51 s ; tiendraient : 0% des rédactions, 8% des recherches ; reprise par Scaleway : coupée ; débit sur 60 s réelles 116 jetons/s : l'appel a ralenti en fin de course
+  01/12 n°69 : 1432 jetons en 113 s ; tiendraient : 26% des rédactions, 61% des recherches ; reprise par Scaleway : recherche ; débit sur 60 s réelles 67 jetons/s : l'appel a ralenti en fin de course
+  03/12 contrôle : 1320 jetons en 90 s ; tiendraient : 25% des rédactions, 58% des recherches ; reprise par Scaleway : coupée
+  banc serveur_tours_v12.log : 3152 jetons en 162 s ; tiendraient : 44% des rédactions, 81% des recherches ; reprise par Scaleway : recherche
+  Sortie totale d'un tour servi par Mistral seul, sans panne, le 01/12 : médiane 6901 jetons, p25 3143, p75 11976 (57 tours) ; à 20 jetons/s, la médiane demande 345 s, à 10 jetons/s 690 s.
+
+## 3. Le même cas côté secours (qualité non jugée)
+
+cas | appels Scaleway aboutis / coupés | temps chez Scaleway (s) | coût des appels Scaleway aboutis (USD) | relance de Mistral | issue | durée du tour (s)
+01/12 n°14 | 0 / 1 | 142 | 0.000 | - | coupé, vide | 210.45
+01/12 n°20 | 3 / 0 | 159 | 0.178 | - | réponse | 198.3
+01/12 n°21 | 2 / 1 | 183 | 0.145 | - | coupé, vide | 210.22
+01/12 n°59 | 1 / 0 | 85 | 0.079 | - | réponse | 191.25
+01/12 n°68 | 0 / 1 | 51 | 0.000 | - | coupé, fiches | 210.41
+01/12 n°69 | 2 / 0 | 43 | 0.113 | - | réponse | 142.14
+03/12 contrôle | 0 / 1 | 5 | 0.000 | 83.66 s FournisseurLent | coupé, fiches | 211.6
+banc serveur_tours_v12.log | 2 / 0 | 53 | 0.220 | - | réponse | 103.77
+Bilan : 8 tours ; réponse 4, coupés 4. Un appel interrompu chez Mistral est facturé (entrée sans cache), en plus du secours (rapport #380, section 1).
+
+## 4. Avant B685 (jusqu'au 25/11), rien ne basculait : les appels lents sont allés au bout
+
+Appels du cerveau chez Mistral (`zai-glm-5-3`) d'au moins 21 s, débit moyen premier octet compris sous 20 jetons par seconde : ceux que la règle d'aujourd'hui aurait sans doute basculés S'ILS étaient lents d'un bout à l'autre. Sans flux, on ne sait pas s'ils l'étaient, ou s'ils étaient muets puis rapides (le silence de 15 s les aurait alors basculés, pas la lenteur) : `docs/fiabilite/b685/MESURE.md`, section 7.
+
+tour | durée du tour (s) | issue | appels lents (durée s, sortie jetons, jetons/s, fin)
+2026-11-16_superieur_avant/Q09 | 127.8 | réponse | [(102.51, 426, 4.2, 'tool_calls')]
+2026-11-21_apres_prepa_lot_a/APL-Q02 | 36.74 | réponse | [(27.24, 318, 11.7, 'tool_calls')]
+2026-11-24_fiches_justes/V3B-Q07 | 103.51 | réponse | [(55.51, 362, 6.5, 'tool_calls')]
+2026-11-24_fiches_justes/FJ-01 | 216.4 | coupé, vide | [(98.76, 611, 6.2, 'tool_calls')]
+2026-11-24_fiches_justes/FJ-02 | 220.82 | coupé, vide | [(207.06, 2992, 14.4, 'tool_calls')]
+2026-11-24_fiches_justes/FJ-03 | 205.77 | réponse | [(27.28, 443, 16.2, 'tool_calls'), (111.71, 627, 5.6, 'tool_calls')]
+2026-11-24_fiches_justes/FJ-04 | 100.46 | réponse | [(79.29, 1046, 13.2, 'stop')]
+2026-11-24_fiches_justes/FJ-05 | 136.98 | réponse | [(122.54, 510, 4.2, 'stop')]
+2026-11-24_fiches_justes/FJ-06 | 51.67 | réponse | [(21.57, 127, 5.9, 'tool_calls')]
+prod 24/11 tour1_bts_info | 199.67 | coupé, échéance | [(171.03, 1486, 8.7, 'tool_calls')]
+prod 24/11 tour2_licence_droit | 71.21 | réponse | [(21.89, 156, 7.1, 'tool_calls'), (45.44, 710, 15.6, 'stop')]
+Bilan : 11 tours ; réponse 8 (durée médiane 101.985 s), coupés 3.
+Sorties des appels lents : [127, 156, 318, 362, 426, 443, 510, 611, 627, 710, 1046, 1486, 2992] jetons (médiane 510.0).
+Dont tours à un appel sous 10 jetons/s : 8, réponse 6 ; entre 10 et 20 : 3, réponse 2.
+
+## 5. Les appels qui sont passés près du seuil sans basculer
+
+Appels Mistral aboutis qui ont duré au moins 20 s actives (donc jugés) : 97. Plus petite fenêtre de 20 s actives : 1607 caractères ; puis 2799, 2806, 2900, 3061, 3537. Médiane 9817. Le seuil est à 1548, la règle R1 à 774.
+  1607 car (20.8 jetons/s) : appel de 109.82 s, 9979 jetons écrits, soit 91 jetons/s en moyenne ; plus petite fenêtre de 60 s réelles 8580 ; prod journal-moteur-railway-2026-12-01.txt, tour 01/12 n°43 (coupé, fiches, 210.96 s)
+  2799 car (36.2 jetons/s) : appel de 35.23 s, 985 jetons écrits, soit 28 jetons/s en moyenne ; plus petite fenêtre de 60 s réelles None ; prod journal-moteur-railway-2026-12-01.txt, tour 01/12 n°68 (coupé, fiches, 210.41 s)
+  2806 car (36.3 jetons/s) : appel de 90.39 s, 12610 jetons écrits, soit 140 jetons/s en moyenne ; plus petite fenêtre de 60 s réelles 22283 ; banc serveur_tours_v12b.log, tour banc serveur_tours_v12b.log (réponse, 109.61 s)
+Lecture : un appel est descendu à 20.8 jetons/s sur 20 s, à 59 caractères du seuil, puis a fini à 91 jetons/s de moyenne. Un creux de 20 s ne dit pas à lui seul que l'appel restera lent (un cas, pas une loi). Les autres appels aboutis sont tous au-dessus de 2799 caractères (36 jetons/s) : la règle d'aujourd'hui ne frôle presque jamais un appel normal.
+
+## 6. Règles plus douces, sur les mêmes cas
+
+R0 : aujourd'hui. Moins de 20 jetons/s sur 20 s de temps actif (1548 caractères), jugé dès 20 s actives après le premier octet, ou moins de 10 sur 60 s réelles (2 322), jugé dès 60 s après : bascule.
+R1 : seuil de la fenêtre active abaissé à 10 jetons/s (774 caractères), plancher réel inchangé. Une constante (`DEBIT_MIN_JETONS_S`).
+R2 : lenteur tolérée tant que, au débit observé, le reste du délai suffit à une rédaction médiane du 01/12 (3498 jetons).
+R3 : jamais de bascule sur lenteur (fenêtre active et plancher réel retirés) ; le silence de 15 s reste.
+R4 : fenêtre active retirée, plancher réel seul (10 jetons/s sur 60 s réelles, jugé dès 60 s après le premier octet) : un creux court passe, un Mistral qui se traîne bascule, mais plus tard.
+
+Une règle plus douce bascule au même paquet qu'aujourd'hui ou plus tard, jamais plus tôt. Pour R4, un appel sans fenêtre de 60 s connue est jugé à son débit actif : sous 10 jetons/s, bascule à 60 s après le premier octet (fin du secours décalée d'autant, même durée chez Scaleway qu'aujourd'hui).
+
+cas | nature | fenêtre active (car) | 60 s réelles (car) | R1 | R2 | R3 | R4 | issue aujourd'hui
+01/12 n°14 | prod | 1538 | - | reste | bascule | reste | reste | coupé, vide, 210.45 s
+01/12 n°20 | prod | 465 | - | bascule | bascule | reste | bascule +30 s | réponse, 198.3 s
+01/12 n°21 | prod | 227 | - | bascule | bascule | reste | bascule +35 s | coupé, vide, 210.22 s
+01/12 n°59 | prod | 1192 | - | reste | bascule | reste | reste | réponse, 191.25 s
+01/12 n°68 | prod | 208 | 26934 | bascule | bascule | reste | reste | coupé, fiches, 210.41 s
+01/12 n°69 | prod | 979 | 15590 | reste | bascule | reste | reste | réponse, 142.14 s
+03/12 contrôle | prod | 1135 | 6290 | reste | bascule | reste | reste | coupé, fiches, 211.6 s
+banc serveur_tours_v12.log | banc | 1508 | - | reste | bascule | reste | reste | réponse, 103.77 s
+
+Issue d'un tour qui RESTE chez Mistral (ESTIMATION, trois débits pour la suite) :
+  creux : le débit de la fenêtre qui a déclenché tient jusqu'au bout (pessimiste) ;
+  60 s : le plus bas débit sur 60 s réelles de l'appel, connu seulement s'il a duré plus de 60 s après son premier octet ;
+  médian : Mistral reprend son débit médian du 01/12 (168 jetons/s) juste après le creux (optimiste).
+Besoin : ce que Scaleway a écrit pour la suite du tour, ou au moins une rédaction médiane s'il a été coupé.
+
+cas | issue aujourd'hui | creux | 60 s | médian
+01/12 n°14 | coupé, vide, 210.45 s | coupé 210 s | ? | réponse 88 s
+01/12 n°20 | réponse, 198.3 s | coupé 210 s | ? | réponse 129 s
+01/12 n°21 | coupé, vide, 210.22 s | coupé 210 s | ? | réponse 126 s
+01/12 n°59 | réponse, 191.25 s | coupé 210 s | ? | réponse 160 s
+01/12 n°68 | coupé, fiches, 210.41 s | coupé 210 s | réponse 189 s | réponse 179 s
+01/12 n°69 | réponse, 142.14 s | coupé 210 s | réponse 207 s | réponse 141 s
+03/12 contrôle | coupé, fiches, 211.6 s | coupé 210 s | coupé 210 s | réponse 141 s
+banc serveur_tours_v12.log | réponse, 103.77 s | coupé 210 s | ? | réponse 116 s
+
+Bilan par règle, tours de prod seulement (le banc v12 à part) ; « sauvés » = coupés aujourd'hui, réponse sous la règle ; « perdus » = réponse aujourd'hui, coupés sous la règle ; secondes = somme des écarts de durée des tours touchés ; USD = coût Scaleway évité moins coût Mistral de la même suite (entrée sans cache).
+  R0 / creux : bascules sur lenteur évitées 0 sur 7 ; secours 23 sur 94 (24.5%) ; sauvés 0, perdus 0, inconnus 0 ; secondes +0 ; USD économisés 0.000
+  R0 / 60 s : bascules sur lenteur évitées 0 sur 7 ; secours 23 sur 94 (24.5%) ; sauvés 0, perdus 0, inconnus 0 ; secondes +0 ; USD économisés 0.000
+  R0 / médian : bascules sur lenteur évitées 0 sur 7 ; secours 23 sur 94 (24.5%) ; sauvés 0, perdus 0, inconnus 0 ; secondes +0 ; USD économisés 0.000
+  R1 / creux : bascules sur lenteur évitées 4 sur 7 ; secours 19 sur 94 (20.2%) ; sauvés 0, perdus 2, inconnus 0 ; secondes +85 ; USD économisés 0.057
+  R1 / 60 s : bascules sur lenteur évitées 4 sur 7 ; secours 19 sur 94 (20.2%) ; sauvés 0, perdus 0, inconnus 2 ; secondes +63 ; USD économisés 0.057
+  R1 / médian : bascules sur lenteur évitées 4 sur 7 ; secours 19 sur 94 (20.2%) ; sauvés 2, perdus 0, inconnus 0 ; secondes -225 ; USD économisés 0.057
+  R2 / creux : bascules sur lenteur évitées 0 sur 7 ; secours 23 sur 94 (24.5%) ; sauvés 0, perdus 0, inconnus 0 ; secondes +0 ; USD économisés 0.000
+  R2 / 60 s : bascules sur lenteur évitées 0 sur 7 ; secours 23 sur 94 (24.5%) ; sauvés 0, perdus 0, inconnus 0 ; secondes +0 ; USD économisés 0.000
+  R2 / médian : bascules sur lenteur évitées 0 sur 7 ; secours 23 sur 94 (24.5%) ; sauvés 0, perdus 0, inconnus 0 ; secondes +0 ; USD économisés 0.000
+  R3 / creux : bascules sur lenteur évitées 7 sur 7 ; secours 16 sur 94 (17.0%) ; sauvés 0, perdus 3, inconnus 0 ; secondes +96 ; USD économisés 0.152
+  R3 / 60 s : bascules sur lenteur évitées 7 sur 7 ; secours 16 sur 94 (17.0%) ; sauvés 1, perdus 0, inconnus 4 ; secondes +42 ; USD économisés 0.152
+  R3 / médian : bascules sur lenteur évitées 7 sur 7 ; secours 16 sur 94 (17.0%) ; sauvés 4, perdus 0, inconnus 0 ; secondes -410 ; USD économisés 0.152
+  R4 / creux : bascules sur lenteur évitées 5 sur 7 ; secours 18 sur 94 (19.1%) ; sauvés 0, perdus 3, inconnus 0 ; secondes +96 ; USD économisés 0.057
+  R4 / 60 s : bascules sur lenteur évitées 5 sur 7 ; secours 18 sur 94 (19.1%) ; sauvés 1, perdus 1, inconnus 2 ; secondes +53 ; USD économisés 0.057
+  R4 / médian : bascules sur lenteur évitées 5 sur 7 ; secours 18 sur 94 (19.1%) ; sauvés 3, perdus 1, inconnus 0 ; secondes -245 ; USD économisés 0.057
+
