@@ -348,9 +348,17 @@ ORIENTIA_TESTS_RESEAU=1 .venv/bin/python -m pytest tests/...        # adhésion 
 
 ## 9. Confidentialité
 
-Dépôt **privé** (`matjussu/OrientAI`). Il a été public jusqu'au 28/09/2026, repassé privé sur go de Matteo (10964) ;
-l'historique a été scanné (gitleaks). Vérifier `gh repo view --json visibility` avant de pousser du contenu interne,
-jamais ce fichier. Ne rien versionner de personnel ni de secret.
+Dépôt **public** (`matjussu/OrientAI`) depuis le 04/12/2026 vers 12h18 UTC, par décision de Matteo (16494 : « pour les
+repo en public c'est moi, ne touche pas »). Historique : public jusqu'au 28/09/2026, privé du 28/09 (go 10964) au
+04/12. Dernier scan gitleaks connu de l'historique : 28/09 (Jarvis, `docs/prod/CONTRAT-prod.md`) ; les commits suivants
+n'ont pas été scannés.
+
+- La visibilité est l'affaire de Matteo seul : aucun agent n'y touche.
+- Tout ce qui est poussé est lisible par tous, commits, textes de PR et extraits de journaux compris. Aucun secret,
+  aucune donnée personnelle. D'un journal de prod, ne citer que des comptes et des durées : jamais un `request_id`,
+  jamais le texte d'un élève.
+- Relire `gh repo view --json visibility` avant un push n'est plus une garde : la règle ci-dessus vaut quelle que soit
+  la visibilité, puisque le dépôt est public.
 
 ## 10. Historique
 
