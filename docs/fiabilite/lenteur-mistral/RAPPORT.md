@@ -74,7 +74,7 @@ le journal s'il a fini, et en combien.
   - il prenait le débit de la fenêtre minimale comme débit de tout l'appel, ce que la fenêtre de 60 s réelles dément
     pour deux cas sur trois (section 3 ci-dessous) ;
   - il ne regardait que le 01/12.
-- **Relance (#388, non fusionnée)**, `docs/fiabilite/lot2-secours/RELANCE.md` : Claire ne relance plus Mistral sur
+- **Relance (#388, fusionnée le 05/12, éteinte par défaut)**, `docs/fiabilite/lot2-secours/RELANCE.md` : Claire ne relance plus Mistral sur
   lenteur, seulement sur silence, et seulement s'il reste 89 s au secours. Elle ne touche pas au seuil de lenteur ;
   les deux sont indépendants.
 - **Backlog** :
@@ -233,9 +233,9 @@ Le besoin est ce que Scaleway a écrit pour la suite, ou au moins une rédaction
   - Relire au bout d'une semaine chaque appel Mistral dont la fenêtre active est passée sous 1 548 caractères sans
     basculer : a-t-il fini, en combien ?
   - Revenir à 20 si plus de la moitié de ces tours sont coupés là où le secours aurait répondu.
-  - Ce suivi est B853.
+  - Ce suivi est B855.
 - **Ce n'est pas le levier du volume de secours.** 16 bascules sur 23 sont des silences. Si l'objectif est
-  « nettement moins de secours », c'est la relance sur silence (#388, éteinte, à la décision de Matteo) qui joue. Elle
+  « nettement moins de secours », c'est la relance sur silence (#388, en prod depuis le 05/12 mais éteinte ; la rallumer est la décision de Matteo) qui joue. Elle
   reste non établie : aucune relance réussie observée.
 
 Ce que la recommandation engage, hors de ce lot :
