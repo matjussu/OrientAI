@@ -1,0 +1,57 @@
+{
+ "base": "data/processed/base_etape_c.sqlite",
+ "ids_avec_ligne_inserjeunes": 4298,
+ "fiches_avec_tuiles_inserjeunes": 4249,
+ "formations_dans_la_base": 35049,
+ "par_type": {
+  "bts": 4249
+ },
+ "par_source": {
+  "inserjeunes_bts": 2924,
+  "inserjeunes_cfa_bts": 1325
+ },
+ "par_champ": {
+  "taux_emploi_12m": 2156,
+  "taux_poursuite_etudes": 4249
+ },
+ "exemples": {
+  "inserjeunes_bts": {
+   "id": "psup:10028",
+   "etablissement": "Lycée général et technologique Saint-Exupéry",
+   "diplome": "BTS support a l'action manageriale",
+   "promotion": "cumul 2023-2024",
+   "regime": "voie scolaire",
+   "chiffres": [
+    {
+     "champ": "taux_emploi_12m",
+     "valeur": 69,
+     "unite": "%"
+    },
+    {
+     "champ": "taux_poursuite_etudes",
+     "valeur": 39,
+     "unite": "%"
+    }
+   ]
+  },
+  "inserjeunes_cfa_bts": {
+   "id": "psup_app:10010",
+   "etablissement": "Organisme de formation-Centre de formation d'apprentis - AFIPE   Vente - Commerce - Poissy",
+   "diplome": "BTS management commercial operationnel (en apprentissage, apprentis de ce CFA)",
+   "promotion": "cumul 2023-2024",
+   "regime": "apprentissage",
+   "chiffres": [
+    {
+     "champ": "taux_emploi_12m",
+     "valeur": 78,
+     "unite": "%"
+    },
+    {
+     "champ": "taux_poursuite_etudes",
+     "valeur": 51,
+     "unite": "%"
+    }
+   ]
+  }
+ }
+}
