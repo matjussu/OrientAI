@@ -1,0 +1,521 @@
+{
+ "date": "2026-12-06",
+ "source": {
+  "inserjeunes_bts": {
+   "fichier": "~/projets/clairiere/moteur/data/raw/inserjeunes_lycee_pro_bts.csv",
+   "sha256": "54543bde79c2",
+   "lignes": 35679,
+   "colonnes": [
+    "annee",
+    "uai",
+    "libelle",
+    "region",
+    "code_formation_mefstat11",
+    "type_diplome",
+    "libelle_formation",
+    "duree_formation",
+    "diplome_renove_ou_nouveau",
+    "part_en_poursuite_d_etudes",
+    "part_en_emploi_6_mois_apres_la_sortie",
+    "part_des_autres_situations",
+    "taux_poursuite_etudes",
+    "taux_emploi_6_mois",
+    "taux_emploi_12_mois",
+    "taux_emploi_18_mois",
+    "taux_emploi_24_mois"
+   ],
+   "colonnes_d_effectif": [],
+   "annees": {
+    "cumul 2022-2023": 5959,
+    "cumul 2019-2020": 6411,
+    "cumul 2020-2021": 5898,
+    "cumul 2021-2022": 5985,
+    "cumul 2023-2024": 6233,
+    "cumul 2018-2019": 5193
+   },
+   "denominateur": {
+    "lignes_avec_les_4_valeurs": 3938,
+    "poursuite_egale_part_de_tous_a_1_point": 3938,
+    "ecart_max_points": 0.0,
+    "emploi_sur_sortants_a_1_5_point": 3938,
+    "ecart_max_points_emploi": 1.17,
+    "temoin_emploi_sur_tous_a_1_5_point": 6,
+    "trois_parts_font_100_a_1_point": 3938
+   },
+   "cumul 2023-2024": {
+    "lignes": 6233,
+    "avec_taux_emploi_12m": 1829,
+    "avec_poursuite": 4038,
+    "emploi_sans_poursuite": 0,
+    "poursuite_sans_emploi": 2209,
+    "emploi_18_ou_24_mois": 0,
+    "duree_formation": {
+     "2": 6202,
+     "1": 22,
+     "3": 9
+    }
+   }
+  },
+  "inserjeunes_cfa_bts": {
+   "fichier": "~/projets/clairiere/ref/insertion-2026-10-12/raw/inserjeunes_cfa_bts.csv",
+   "sha256": "a768410bf8d6",
+   "lignes": 25629,
+   "colonnes": [
+    "annee",
+    "uai",
+    "libelle",
+    "region",
+    "code_formation_apprentissage",
+    "type_diplome",
+    "libelle_formation",
+    "duree_formation",
+    "diplome_renove_ou_nouveau",
+    "part_en_poursuite_d_etudes",
+    "part_en_emploi_6_mois_apres_la_sortie",
+    "part_des_autres_situations",
+    "taux_poursuite_etudes",
+    "taux_emploi_6_mois",
+    "taux_emploi_12_mois",
+    "taux_emploi_18_mois",
+    "taux_emploi_24_mois",
+    "part_contrats_apprentissage_interrompus"
+   ],
+   "colonnes_d_effectif": [],
+   "annees": {
+    "cumul 2022-2023": 5324,
+    "cumul 2023-2024": 6079,
+    "cumul 2018-2019": 2237,
+    "cumul 2020-2021": 4038,
+    "cumul 2019-2020": 2984,
+    "cumul 2021-2022": 4967
+   },
+   "denominateur": {
+    "lignes_avec_les_4_valeurs": 1303,
+    "poursuite_egale_part_de_tous_a_1_point": 1303,
+    "ecart_max_points": 0.0,
+    "emploi_sur_sortants_a_1_5_point": 1303,
+    "ecart_max_points_emploi": 1.2,
+    "temoin_emploi_sur_tous_a_1_5_point": 7,
+    "trois_parts_font_100_a_1_point": 1303
+   },
+   "cumul 2023-2024": {
+    "lignes": 6079,
+    "avec_taux_emploi_12m": 1303,
+    "avec_poursuite": 2676,
+    "emploi_sans_poursuite": 0,
+    "poursuite_sans_emploi": 1373,
+    "emploi_18_ou_24_mois": 0,
+    "duree_formation": {
+     "2.0": 6079
+    }
+   }
+  }
+ },
+ "base": {
+  "base": "base_etape_c.sqlite (sha256 06178b961537)",
+  "fiches_bts": {
+   "psup": 5350,
+   "psup_app": 9275
+  },
+  "fiches_avec_ligne_inserjeunes": 4298,
+  "fiches_bts_sans_ligne": 10327,
+  "cas_rang_1": {
+   "emploi_et_poursuite": 2152,
+   "poursuite_seule": 2092,
+   "aucun_chiffre": 49,
+   "personne_ne_poursuit": 4,
+   "tous_poursuivent": 1
+  },
+  "cas_rang_1_par_source": {
+   "aucun_chiffre / inserjeunes_bts": 45,
+   "aucun_chiffre / inserjeunes_cfa_bts": 4,
+   "emploi_et_poursuite / inserjeunes_bts": 1488,
+   "emploi_et_poursuite / inserjeunes_cfa_bts": 664,
+   "personne_ne_poursuit / inserjeunes_bts": 1,
+   "personne_ne_poursuit / inserjeunes_cfa_bts": 3,
+   "poursuite_seule / inserjeunes_bts": 1435,
+   "poursuite_seule / inserjeunes_cfa_bts": 657,
+   "tous_poursuivent / inserjeunes_cfa_bts": 1
+  },
+  "poursuite_sur_10": {
+   "5 sur 10 poursuivent": 1035,
+   "4 sur 10 poursuivent": 988,
+   "6 sur 10 poursuivent": 802,
+   "3 sur 10 poursuivent": 583,
+   "7 sur 10 poursuivent": 399,
+   "2 sur 10 poursuivent": 225,
+   "8 sur 10 poursuivent": 133,
+   "1 sur 10 poursuit": 48,
+   "9 sur 10 poursuivent": 26,
+   "aucun ne poursuit ses études": 4,
+   "moins de 1 sur 10 poursuit": 3,
+   "plus de 9 sur 10 poursuivent": 2,
+   "tous poursuivent": 1
+  },
+  "extremes": {
+   "poursuite_0": 4,
+   "poursuite_1_a_4": 3,
+   "poursuite_95_a_99": 2,
+   "poursuite_100": 1,
+   "emploi_100": 8,
+   "emploi_0": 0,
+   "emploi_sous_30": 11
+  },
+  "route_aujourd_hui": {
+   "tuiles": 4249,
+   "rien (« Pas encore de chiffres »)": 49
+  },
+  "rang_1_predecesseur": {
+   "inserjeunes_bts": 233,
+   "inserjeunes_cfa_bts": 10
+  },
+  "fiches_a_plusieurs_lignes": {
+   "libelles_differents (options)": 248,
+   "meme_libelle (B496, deux codes)": 55
+  },
+  "plusieurs_lignes_ce_qui_differe": {
+   "autant de chiffres, valeurs différentes": 227,
+   "rang 1 sans chiffre, une autre ligne en a": 49,
+   "rang 1 sans taux d'emploi, une autre ligne en a un": 27
+  },
+  "exemples_divergence": {
+   "autant de chiffres, valeurs différentes": "psup:10135",
+   "rang 1 sans chiffre, une autre ligne en a": "psup:10167",
+   "rang 1 sans taux d'emploi, une autre ligne en a un": "psup:10270"
+  },
+  "lignes_sans_phrase_hors_aucun_chiffre": [],
+  "perimetre_de_la_ligne_de_la_fiche": {
+   "voie scolaire simple": 2511,
+   "voie scolaire ancien BTS": 233,
+   "voie scolaire option": 146,
+   "voie scolaire une des lignes": 34,
+   "apprentissage simple": 1241,
+   "apprentissage option": 72,
+   "apprentissage ancien BTS": 10,
+   "apprentissage une des lignes": 2
+  }
+ },
+ "options": {
+  "fiches_dont_l_intitule_nomme_une_option": {
+   "rang 1 de la même option": 233,
+   "rang 1 d'une AUTRE option (la sienne plus bas)": 13,
+   "aucune ligne de son option": 4
+  },
+  "ids": {
+   "rang 1 d'une AUTRE option (la sienne plus bas)": [
+    "psup_app:14436",
+    "psup_app:16754",
+    "psup_app:16791",
+    "psup_app:17223",
+    "psup_app:18689",
+    "psup_app:19361",
+    "psup_app:19547",
+    "psup_app:19704",
+    "psup_app:20036",
+    "psup_app:36807",
+    "psup_app:42756",
+    "psup_app:8661",
+    "psup_app:8752"
+   ],
+   "aucune ligne de son option": [
+    "psup_app:30413",
+    "psup_app:42757",
+    "psup_app:51085",
+    "psup_app:51102"
+   ]
+  }
+ },
+ "reels": {
+  "psup_app:46220": {
+   "intitule": "BTS - Services - Gestion de la PME - en apprentissage",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS gestion de la pme (en apprentissage, apprentis de ce CFA)",
+     "etablissement": "CFA Campus Formations et Métiers",
+     "emploi_12m": 50,
+     "emploi_6m": 59,
+     "poursuite": 46,
+     "cas": "emploi_et_poursuite",
+     "phrase": "50 % de ceux qui arrêtent leurs études sont en emploi ; 5 sur 10 poursuivent.",
+     "precision": "Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres des apprentis de ce CFA, promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": 27
+    }
+   ]
+  },
+  "psup_app:14436": {
+   "intitule": "BTS - Production - Maintenance des systèmes - option B Systèmes énergétiques et fluidiques - en apprentissage",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS maintenance des systemes option a systemes de production (en apprentissage, apprentis de ce CFA)",
+     "etablissement": "Organisme de formation-Centre de formation d'apprentis Faculté des Métiers de l'Essonne - Evry-Courcouronnes",
+     "emploi_12m": null,
+     "emploi_6m": null,
+     "poursuite": 55,
+     "cas": "poursuite_seule",
+     "phrase": "Taux d'emploi non publié ; 6 sur 10 poursuivent leurs études.",
+     "precision": "Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres de l'option A, des apprentis de ce CFA, promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": null
+    },
+    {
+     "rang": 2,
+     "diplome_source": "BTS maintenance des systemes option b systemes energetiques et fluidiques (en apprentissage, apprentis de ce CFA)",
+     "etablissement": "Organisme de formation-Centre de formation d'apprentis Faculté des Métiers de l'Essonne - Evry-Courcouronnes",
+     "emploi_12m": null,
+     "emploi_6m": null,
+     "poursuite": 28,
+     "cas": "poursuite_seule",
+     "phrase": "Taux d'emploi non publié ; 3 sur 10 poursuivent leurs études.",
+     "precision": "Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres de l'option B, des apprentis de ce CFA, promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": null
+    }
+   ]
+  },
+  "psup_app:45202": {
+   "intitule": "BTS - Production - Maintenance des systèmes - option B Systèmes énergétiques et fluidiques - en apprentissage",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS maintenance des systemes option b systemes energetiques et fluidiques (en apprentissage, apprentis de ce CFA)",
+     "etablissement": "Organisme de formation-Centre de formation d'apprentis Campus Dalkia de LOMME",
+     "emploi_12m": null,
+     "emploi_6m": null,
+     "poursuite": 100,
+     "cas": "tous_poursuivent",
+     "phrase": "Tous poursuivent leurs études : il n'y a donc pas de taux d'emploi.",
+     "precision": null,
+     "perimetre": "Chiffres des apprentis de ce CFA, promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": null
+    }
+   ]
+  },
+  "psup:20862": {
+   "intitule": "BTS - Services - Gestion des transports et logistique associée",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS gestion des transports et logistique associee",
+     "etablissement": "Lycée polyvalent Léopold Elfort - Lycée des métiers des services, arts et saveurs",
+     "emploi_12m": 36,
+     "emploi_6m": 48,
+     "poursuite": 4,
+     "cas": "emploi_et_poursuite",
+     "phrase": "36 % de ceux qui arrêtent leurs études sont en emploi ; moins de 1 sur 10 poursuit.",
+     "precision": "Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres des promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": 35
+    }
+   ]
+  },
+  "psup:11981": {
+   "intitule": "BTS - Services - Comptabilité et gestion",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS comptabilite et gestion",
+     "etablissement": "Lycée général et technologique privé Levavasseur",
+     "emploi_12m": null,
+     "emploi_6m": null,
+     "poursuite": 96,
+     "cas": "poursuite_seule",
+     "phrase": "Taux d'emploi non publié ; plus de 9 sur 10 poursuivent leurs études.",
+     "precision": "Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres des promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": null
+    }
+   ]
+  },
+  "psup:29031": {
+   "intitule": "BTS - Production - Bâtiment",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS batiment",
+     "etablissement": "Lycée polyvalent Rosa Parks - Lycée des métiers",
+     "emploi_12m": 100,
+     "emploi_6m": 96,
+     "poursuite": 40,
+     "cas": "emploi_et_poursuite",
+     "phrase": "100 % de ceux qui arrêtent leurs études sont en emploi ; 4 sur 10 poursuivent.",
+     "precision": "Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres des promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": 60
+    }
+   ]
+  },
+  "psup:45511": {
+   "intitule": "BTS - Services - Prothésiste dentaire",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS prothesiste dentaire",
+     "etablissement": "Lycée polyvalent Gabriel Touchard-Washington - Lycée des métiers prothèse dentaire",
+     "emploi_12m": 82,
+     "emploi_6m": 75,
+     "poursuite": 0,
+     "cas": "personne_ne_poursuit",
+     "phrase": "82 % de ceux qui sortent de ce BTS sont en emploi ; aucun ne poursuit ses études.",
+     "precision": "Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres des promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": 82
+    }
+   ]
+  },
+  "psup:10062": {
+   "intitule": "BTS - Services - Biologie médicale",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS analyses de biologie medicale (prédécesseur du BTS biologie médicale, dernière session en 2026 ; arrêté du 27/11/2024 (NOR ESRS2430544A), art. 5)",
+     "etablissement": "Lycée général et technologique Marie Curie",
+     "emploi_12m": 79,
+     "emploi_6m": 75,
+     "poursuite": 31,
+     "cas": "emploi_et_poursuite",
+     "phrase": "79 % de ceux qui arrêtent leurs études sont en emploi ; 3 sur 10 poursuivent.",
+     "precision": "Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres de l'ancien BTS Analyses de biologie médicale, que ce BTS remplace, promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": 55
+    }
+   ]
+  },
+  "psup:10028": {
+   "intitule": "BTS - Services - Support à l'action managériale",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS support a l'action manageriale",
+     "etablissement": "Lycée général et technologique Saint-Exupéry",
+     "emploi_12m": 69,
+     "emploi_6m": 64,
+     "poursuite": 39,
+     "cas": "emploi_et_poursuite",
+     "phrase": "69 % de ceux qui arrêtent leurs études sont en emploi ; 4 sur 10 poursuivent.",
+     "precision": "Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres des promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": 42
+    }
+   ]
+  },
+  "psup_app:10010": {
+   "intitule": "BTS - Services - Management Commercial Opérationnel - en apprentissage",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS management commercial operationnel (en apprentissage, apprentis de ce CFA)",
+     "etablissement": "Organisme de formation-Centre de formation d'apprentis - AFIPE   Vente - Commerce - Poissy",
+     "emploi_12m": 78,
+     "emploi_6m": 63,
+     "poursuite": 51,
+     "cas": "emploi_et_poursuite",
+     "phrase": "78 % de ceux qui arrêtent leurs études sont en emploi ; 5 sur 10 poursuivent.",
+     "precision": "Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres des apprentis de ce CFA, promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": 38
+    }
+   ]
+  },
+  "psup:10033": {
+   "intitule": "BTS - Production - Electrotechnique",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS electrotechnique",
+     "etablissement": "Lycée polyvalent Louis Bascan",
+     "emploi_12m": null,
+     "emploi_6m": null,
+     "poursuite": 50,
+     "cas": "poursuite_seule",
+     "phrase": "Taux d'emploi non publié ; 5 sur 10 poursuivent leurs études.",
+     "precision": "Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres des promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": null
+    }
+   ]
+  },
+  "psup:10053": {
+   "intitule": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option)",
+     "etablissement": "Lycée polyvalent Jules Ferry",
+     "emploi_12m": 47,
+     "emploi_6m": 50,
+     "poursuite": 45,
+     "cas": "emploi_et_poursuite",
+     "phrase": "47 % de ceux qui arrêtent leurs études sont en emploi ; 5 sur 10 poursuivent.",
+     "precision": "Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres de l'ancien BTS Systèmes numériques option A, que ce BTS remplace, promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": 26
+    }
+   ]
+  },
+  "psup:10270": {
+   "intitule": "BTS - Services - Opticien-Lunetier",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS opticien lunetier",
+     "etablissement": "Lycée professionnel Anne Veaute - Lycée des métiers du paramédical et du tertiaire",
+     "emploi_12m": null,
+     "emploi_6m": null,
+     "poursuite": 84,
+     "cas": "poursuite_seule",
+     "phrase": "Taux d'emploi non publié ; 8 sur 10 poursuivent leurs études.",
+     "precision": "Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres d'une des deux lignes que la source publie ici pour ce BTS, promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": null
+    },
+    {
+     "rang": 2,
+     "diplome_source": "BTS opticien lunetier",
+     "etablissement": "Lycée professionnel Anne Veaute - Lycée des métiers du paramédical et du tertiaire",
+     "emploi_12m": 94,
+     "emploi_6m": 82,
+     "poursuite": 69,
+     "cas": "emploi_et_poursuite",
+     "phrase": "94 % de ceux qui arrêtent leurs études sont en emploi ; 7 sur 10 poursuivent.",
+     "precision": "Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres d'une des deux lignes que la source publie ici pour ce BTS, promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": 29
+    }
+   ]
+  },
+  "psup:10167": {
+   "intitule": "BTS - Services - Services informatiques aux organisations",
+   "lignes": [
+    {
+     "rang": 1,
+     "diplome_source": "BTS services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "etablissement": "Lycée d'enseignement technologique Edouard Gand",
+     "emploi_12m": null,
+     "emploi_6m": null,
+     "poursuite": null,
+     "cas": "aucun_chiffre",
+     "phrase": null,
+     "precision": null,
+     "perimetre": null,
+     "part_de_tous_en_emploi_estimee": null
+    },
+    {
+     "rang": 2,
+     "diplome_source": "BTS services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "etablissement": "Lycée d'enseignement technologique Edouard Gand",
+     "emploi_12m": null,
+     "emploi_6m": null,
+     "poursuite": 46,
+     "cas": "poursuite_seule",
+     "phrase": "Taux d'emploi non publié ; 5 sur 10 poursuivent leurs études.",
+     "precision": "Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.",
+     "perimetre": "Chiffres de l'option B, promotions 2023 et 2024 réunies, diplômés ou non.",
+     "part_de_tous_en_emploi_estimee": null
+    }
+   ]
+  }
+ }
+}
