@@ -575,3 +575,46 @@ vert après.
 - **B7. Ancien BTS** (243 fiches) : **le nommer au périmètre** / ne pas le nommer sur la fiche.
 - **B8. Extrêmes** : **« moins de 1 sur 10 », « plus de 9 sur 10 », « aucun », « tous », « 100 % »** / le pourcentage
   publié pour les extrêmes (« 4 % poursuivent »).
+
+### 11.10 Décisions du 10/12 et code (font foi sur 11.4 à 11.9)
+
+Matteo, 10/12 (Telegram 16548 et 16550) : phrases validées, avec deux changements. (1) La poursuite s'écrit en
+pourcentage, « 46 % poursuivent », pas « 5 sur 10 » (B1). (2) La phrase « La source ne publie pas les effectifs. » est
+retirée de la précision. Jarvis, 10/12, sur les recommandations : B2 avec le redoublement, B3 sans raison, B4 périmètre
+toujours, B5 les mêmes lignes sur la fiche et pour Claire (une phrase par ligne), B6 seulement l'option de la fiche, B7
+ancien BTS nommé, B8 sans objet. Arbitrages de Jarvis au code (ordre 2026-12-10-1750) : (a) pourcentage de 1 à 99 %, les
+phrases propres de 11.4 gardées pour 0 % et 100 % ; (b) « de l'option X » seulement quand les options des lignes de la
+fiche diffèrent, et des lignes de même libellé (deux codes, B496) numérotées : « Première des deux séries de chiffres
+publiées pour ce BTS, ... », « Deuxième ... » (même forme à trois et quatre) ; la numérotation ne compte que les séries
+chiffrées, et le morceau CFA ou ancien BTS suit.
+
+Textes codés (`src/v2/insertion_m1.py`, `phrases_bts`) :
+
+| Cas | Phrase | Précision |
+|---|---|---|
+| `emploi_et_poursuite` | « 50 % de ceux qui arrêtent leurs études sont en emploi ; 46 % poursuivent. » | « Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. » |
+| `poursuite_seule` | « Taux d'emploi non publié ; 50 % poursuivent leurs études. » | « Poursuivre compte aussi ceux qui redoublent. » |
+| `personne_ne_poursuit` | « 82 % de ceux qui sortent de ce BTS sont en emploi ; aucun ne poursuit ses études. » | comme `emploi_et_poursuite` |
+| `tous_poursuivent` | « Tous poursuivent leurs études : il n'y a donc pas de taux d'emploi. » | aucune |
+
+Périmètre : « Chiffres [de l'ancien BTS X, que ce BTS remplace, ][de l'option X, ][des apprentis de ce CFA, ]promotions
+2023 et 2024 réunies, diplômés ou non. » (« Chiffres des promotions ... » quand rien ne précède) ; pour une série :
+« Première des deux séries de chiffres publiées pour ce BTS, [morceaux], promotions 2023 et 2024 réunies, diplômés ou
+non. ». L'ordre des lignes et des séries est le `rang` de la base servie (tri par libellé de la source, puis ordre du
+fichier verrouillé à libellé égal) : stable sur une base donnée.
+
+Contrat du site (`GET /v2/fiches`, envoyé à Jarvis le 10/12 avant le code) : pour InserJeunes, `insertion.phrases` (même
+forme qu'InserSup) est la première ligne retenue, `insertion.autres_phrases` (champ neuf, absent à une ligne) les
+suivantes ; `chiffres` et les champs de la ligne sont ceux de la première ligne retenue. Lignes retenues : celles de
+l'option de la fiche quand son intitulé en nomme une (B858), puis celles qui ont un chiffre ; aucune : pas d'`insertion`.
+`lire_fiche` rend exactement ces lignes, chacune par ses phrases (B859), et en vue détaillée le taux à 6 mois en
+complément (« En plus : taux d'emploi à 6 mois, de ceux qui arrêtent leurs études, 59 %. »).
+
+Mesures du 10/12, base servie 06178b961537 (`tests/test_insertion_m1_bts.py`) : 4 298 fiches à ligne InserJeunes, dont
+4 088 à une ligne retenue, 171 à deux, 28 à trois (toutes des options A, B et C), 11 sans ligne chiffrée ; cas 2 234
+`emploi_et_poursuite`, 2 275 `poursuite_seule`, 4 `personne_ne_poursuit`, 1 `tous_poursuivent`. Claire et le site : 0
+écart sur les 4 298 fiches (mesure complète, 6 min ; le test garde les 303 à plusieurs lignes et un id par cas et forme
+de périmètre). B858 : les 17 fiches de `bts_mesures.json` ne lisent plus que leur option ; le levier `bts_toutes_options`
+fait changer la première phrase de 16 d'entre elles (la 17e, `psup_app:42756`, avait une option A sans chiffre : elle
+passait de « pas de chiffres » à son option C par B859). Témoin InserSup : les 4 fiches de
+`ref/m1-prod-2026-12-05/apres.json` rejouées par la route, 3 identiques à l'octet, `psup_app:46220` ne gagne que `phrases`.

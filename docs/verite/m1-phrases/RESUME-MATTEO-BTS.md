@@ -1,7 +1,8 @@
 # Les phrases des BTS (une page)
 
-Ce que l'élève lira sur la fiche d'un BTS et dans ce que Claire reçoit, comme pour les BUT. Rien n'est codé. Détail,
-mesures et sources : `CONCEPTION.md`, section 11.
+Ce que l'élève lira sur la fiche d'un BTS et dans ce que Claire reçoit, comme pour les BUT. **Validé par Matteo le 10/12
+(16548, 16550), codé le 10/12 (ordre 2026-12-10-1750)** : les phrases ci-dessous sont les textes validés. Détail, mesures
+et sources : `CONCEPTION.md`, section 11 (11.10 pour les décisions du 10/12).
 
 ## Le problème, sur Bobigny (BTS Gestion de la PME en apprentissage)
 
@@ -18,14 +19,14 @@ poursuivant leurs études.
 
 Bobigny (2 152 BTS dans ce cas) :
 
-> **50 % de ceux qui arrêtent leurs études sont en emploi ; 5 sur 10 poursuivent.**
-> Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.
+> **50 % de ceux qui arrêtent leurs études sont en emploi ; 46 % poursuivent.**
+> Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent.
 > Chiffres des apprentis de ce CFA, promotions 2023 et 2024 réunies, diplômés ou non.
 
 Taux d'emploi non diffusé par la source (2 092 BTS), Rambouillet, électrotechnique :
 
-> **Taux d'emploi non publié ; 5 sur 10 poursuivent leurs études.**
-> Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.
+> **Taux d'emploi non publié ; 50 % poursuivent leurs études.**
+> Poursuivre compte aussi ceux qui redoublent.
 > Chiffres des promotions 2023 et 2024 réunies, diplômés ou non.
 
 BTS mesuré par celui qu'il remplace (243 BTS), Versailles, CIEL option A : dernière ligne
@@ -45,19 +46,14 @@ véhicules, option motocycles » affiche 81 % et 12 %, qui sont ceux de l'option
 23 %) ne sont lus que par Claire. 17 fiches touchées. Plus largement, 303 fiches ont plusieurs lignes (options, ou deux
 codes) : la fiche n'en montre qu'une, Claire les lit toutes, et elles ne disent donc pas la même chose.
 
-## Tes choix (ma recommandation en premier)
+## Tes décisions (10/12)
 
-1. Forme : « 5 sur 10 poursuivent », comme les BUT / « 46 % poursuivent ».
-2. Précision : avec la phrase sur le redoublement / sans.
-3. Taux d'emploi non diffusé : « Taux d'emploi non publié » sans raison / avec « trop peu d'élèves ont arrêté leurs
-   études » (le seuil de 20 n'est pas lu dans un texte officiel aujourd'hui : il faudrait le lire avant).
-4. Dernière ligne « promotions 2023 et 2024 réunies, diplômés ou non » : toujours / seulement en apprentissage, ancien
-   BTS ou option.
-5. Plusieurs lignes : les mêmes sur la fiche et pour Claire, une phrase par ligne / une seule ligne partout.
-6. Option d'une autre fiche : ne garder que la bonne option / laisser.
-7. Ancien BTS : le nommer sur la fiche / non.
-8. Extrêmes : « moins de 1 sur 10 », « plus de 9 sur 10 » / le pourcentage (« 4 % poursuivent »).
+Matteo (16548, 16550) : phrases validées, avec la poursuite en pourcentage (« 46 % poursuivent ») et sans la phrase « La
+source ne publie pas les effectifs. ». Jarvis, sur les recommandations : précision avec le redoublement ; « Taux d'emploi
+non publié » sans raison ; dernière ligne toujours ; les mêmes lignes sur la fiche et pour Claire, une phrase par ligne ;
+seulement l'option de la fiche ; ancien BTS nommé ; extrêmes en pourcentage de 1 à 99 %, phrases propres à 0 % et 100 %.
+Plusieurs séries de même nom : « Première des deux séries de chiffres publiées pour ce BTS, ... », « Deuxième ... ».
 
 ## Ensuite
 
-Une PR du moteur, puis une du site, dans cet ordre, comme pour les BUT. Aucun appel payant.
+Une PR du moteur (#394, la fusion met en prod), puis une du site (Claudette 2). Aucun appel payant.
