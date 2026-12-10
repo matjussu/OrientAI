@@ -254,6 +254,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # d'apprentissage disparaît de lire_fiche. Côté site : `fiches_phrase_recomposee` (src/api/fiches.py).
              "insertion_m1_avant", "apprentissage_m1_absent", "national_m1_avant",
              "bts_toutes_options",   # lot 3 M1 (ordre 2026-12-10-1750) : B858 éteint, une fiche à option lit toutes les options
+             "bts_series_numerotees",   # B860 (ordre 2026-12-10-2040) : les deux séries nommées redeviennent numérotées
              "lp_trouvees_par_licence", "vide_avant_site", "lp_texte_non_lu", "insertion_sans_raison",
              "poursuites_sans_attribution",   # vague 2 : poursuites Onisep rendues sans attribution (src/v2/poursuites.py)
              "essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
@@ -2877,9 +2878,12 @@ class Outils:
             # Lot 3 M1 (ordre 2026-12-10-1750) : les lignes InserJeunes rendues sont celles du site (B859), de l'option de
             # la fiche (B858), chacune par ses phrases ; levier `insertion_m1_avant` : toutes les lignes, comme avant.
             avant_m1 = sabotage() == "insertion_m1_avant"
-            bts = {} if avant_m1 else {id(lg): ph for lg, ph in m1.phrases_bts(
-                fiche["formation"].get("intitule"), fiche["insertion"])}
-            for lg in fiche["insertion"]:
+            bts_liste = [] if avant_m1 else m1.phrases_bts(fiche["formation"].get("intitule"), fiche["insertion"])
+            bts = {id(lg): ph for lg, ph in bts_liste}
+            # B860 (ordre 2026-12-10-2040) : les lignes InserJeunes retenues dans l'ordre de `phrases_bts` (nouveau
+            # programme, BTS en deux ans, d'abord), l'ordre du site, à leurs places dans la liste de la fiche.
+            suite = iter([lg for lg, _ in bts_liste])
+            for lg in [next(suite) if id(x) in bts else x for x in fiche["insertion"]]:
                 if lg.get("dispositif") == "InserJeunes" and not avant_m1 and id(lg) not in bts:
                     continue
                 master_du_fil = self.fil and fiche["formation"]["espace"] == "mm"

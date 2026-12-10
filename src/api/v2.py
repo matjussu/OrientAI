@@ -341,8 +341,10 @@ ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cc1b698171e1", "prompt_fichier_sha"
 # 9b665fdb, branche feat/m1-phrases-moteur (avant : b7c935009469 ; témoin : la même mesure sur 6c8f86cc rend b7c935009469,
 # sur 39e0e805, avant le bloc national, 37e9a414a097). Lot 3 M1, BTS (ordre 2026-12-10-1750) : phrases InserJeunes dans
 # insertion_m1.py et outils.py ; src_v2_sha 68034864815e relevé sur git archive de 6fe574b6, branche docs/m1-bts-phrases
-# (avant : 52851797606f ; témoin : la même mesure sur d0c6412d rend 52851797606f).
-ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "68034864815e", "prompt_fichier_sha": "4e8134864012",
+# (avant : 52851797606f ; témoin : la même mesure sur d0c6412d rend 52851797606f). B860 (ordre 2026-12-10-2040) : deux
+# séries d'un BTS nommées, table src/v2/bts_series_noms.json ; src_v2_sha eaa9c4fb6c80 relevé sur git archive de 1650269e,
+# branche feat/bts-series-noms (avant : 68034864815e ; témoin : la même mesure sur 4d02223c rend 68034864815e).
+ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "eaa9c4fb6c80", "prompt_fichier_sha": "4e8134864012",
                "base_sha256": "06178b961537b7092955fea730f485aa1fdb39925ad8c3a7da847f9977d9ee7e"}
 ATTENDU = ATTENDU_V2X   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
