@@ -122,7 +122,7 @@ BORNES_RECHERCHE = (("cout.scolarite_annuel_eur", None, "coût de scolarité ann
 BORNES_LECTURE = (("cout.scolarite_annuel_eur", "coût de scolarité annuel", "€"),
                   ("taux_acces@2025", "taux d'accès (session 2025)", "%"),
                   ("insertion.taux_emploi_6m", "taux d'emploi à 6 mois", "%"),
-                  ("insertion.taux_emploi_12m", "taux d'emploi à 12 mois", "%"))
+                  ("insertion.taux_emploi_12m", "taux d'emploi à 12 mois, de ceux qui arrêtent leurs études", "%"))
 # trouver_formation, filtre commune : dans la commune ou à moins de ce rayon de son centre. Mesure du palier 1 (25/09) :
 # les formations de l'Université Grenoble Alpes sont à Saint-Martin-d'Hères, l'élève et le modèle écrivent « Grenoble »
 # (F-NINF-21 et F-NSAN-10 : 0 candidat). Amendement v2 du contrat, section 3.
@@ -253,6 +253,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # M1 (ordre 2026-12-03-1124, src/v2/insertion_m1.py) : la ligne d'avant (trois parts) revient ; la phrase
              # d'apprentissage disparaît de lire_fiche. Côté site : `fiches_phrase_recomposee` (src/api/fiches.py).
              "insertion_m1_avant", "apprentissage_m1_absent", "national_m1_avant",
+             "bts_toutes_options",   # lot 3 M1 (ordre 2026-12-10-1750) : B858 éteint, une fiche à option lit toutes les options
              "lp_trouvees_par_licence", "vide_avant_site", "lp_texte_non_lu", "insertion_sans_raison",
              "poursuites_sans_attribution",   # vague 2 : poursuites Onisep rendues sans attribution (src/v2/poursuites.py)
              "essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
@@ -2873,11 +2874,18 @@ class Outils:
         valeurs += v_ecole
         if detail or "insertion" in gardees:
             rendues: list[tuple[int, dict]] = []          # B496 : (index de la ligne rendue, ligne d'insertion)
+            # Lot 3 M1 (ordre 2026-12-10-1750) : les lignes InserJeunes rendues sont celles du site (B859), de l'option de
+            # la fiche (B858), chacune par ses phrases ; levier `insertion_m1_avant` : toutes les lignes, comme avant.
+            avant_m1 = sabotage() == "insertion_m1_avant"
+            bts = {} if avant_m1 else {id(lg): ph for lg, ph in m1.phrases_bts(
+                fiche["formation"].get("intitule"), fiche["insertion"])}
             for lg in fiche["insertion"]:
+                if lg.get("dispositif") == "InserJeunes" and not avant_m1 and id(lg) not in bts:
+                    continue
                 master_du_fil = self.fil and fiche["formation"]["espace"] == "mm"
                 # M1 (ordre 2026-12-03-1124) : une ligne InserSup s'écrit par les phrases validées (src/v2/insertion_m1.py),
-                # les mêmes que celles du site ; les autres lignes (InserJeunes, salaire seul) comme avant.
-                ph = None if sabotage() == "insertion_m1_avant" else m1.pour_ligne(
+                # les mêmes que celles du site ; les autres lignes (salaire seul) comme avant.
+                ph = None if avant_m1 else bts.get(id(lg)) or m1.pour_ligne(
                     self.base.con, lg, fiche["formation"].get("type"))
                 corps = corps_insertion_m1(ph, lg, detail) if ph else None
                 chiffres = [] if ph else _chiffres_insertion(lg, dire_sans_taux=not master_du_fil, detail=detail)
@@ -2888,7 +2896,8 @@ class Outils:
                     if not ph and self.fil and fiche["formation"]["espace"] == "mm":
                         ligne += _portee_insertion_master(lg)
                     lignes.append(ligne)
-                    rendues.append((len(lignes) - 1, lg))
+                    if ph is None:                        # M1 : le périmètre d'une série numérotée le dit déjà
+                        rendues.append((len(lignes) - 1, lg))
                 # Libellé lisible (lot C, palier 0 : la réponse de secours affichait « insertion.taux_emploi_... »).
                 # Aucun ne dit « du cycle », « par an » ni « annuel » : le vérificateur de libellé n'en est pas changé.
                 # B17 : un taux du BTS SN, prédécesseur d'un CIEL, porte sa portée (le vérificateur exige que la
@@ -2902,7 +2911,7 @@ class Outils:
                 # (point 2, option A, repli et levier `insertion_m1_avant`) : trois parts, sortis en vue détaillée.
                 ecrites = None if (ph is None and parts_insersup(lg) is None) else (
                     {"salaire_median_net_12m_eur"}
-                    | ({"taux_emploi_salarie_fr_6m", "taux_emploi_salarie_fr_18m"} if detail else set())
+                    | ({"taux_emploi_salarie_fr_6m", "taux_emploi_salarie_fr_18m", "taux_emploi_6m"} if detail else set())
                     | ({"effectif_sortants"} if detail and ph is None else set()))
                 valeurs += [{"valeur": float(lg[col]), "unite": INSERTION_UNITE[u], "portee": pred,
                              **({"predecesseur_nom": ancien} if ancien else {}),
@@ -3993,6 +4002,8 @@ LIBELLES_M1 = {
     "en_emploi_salarie_fr": "diplômés sortis des études en emploi salarié en France à 12 mois",
     "effectif_poursuivants": "diplômés qui poursuivent leurs études",
     "poursuite_sur_10": "diplômés suivis qui poursuivent leurs études, sur 10",
+    "taux_emploi_12m": "taux d'emploi à 12 mois, de ceux qui arrêtent leurs études",
+    "taux_poursuite_etudes": "poursuite d'études, redoublement compris",
 }
 
 
@@ -4003,6 +4014,8 @@ def corps_insertion_m1(ph: dict, lg: dict, detail: bool) -> str:
               for col, lib, u in INSERTION_RENDUE
               if col in ("taux_emploi_salarie_fr_6m", "taux_emploi_salarie_fr_18m") and lg.get(col) is not None]
     plus = []
+    if detail and lg.get("dispositif") == "InserJeunes" and lg.get("taux_emploi_6m") is not None:
+        plus.append(f"taux d'emploi à 6 mois, de ceux qui arrêtent leurs études, {_fr(lg['taux_emploi_6m'])} %")
     if detail and autres and lg.get("effectif_sortants"):
         n_s = m1._n(lg["effectif_sortants"])
         plus.append(f"sur les {m1.effectif(n_s)} diplômé{'' if n_s == 1 else 's'} sortis des études seulement (ceux qui ont arrêté leurs "

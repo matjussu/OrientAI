@@ -159,6 +159,13 @@ def _insertion(con, id_: str, espace: str, regles: dict) -> dict | None:
     if r is None:
         return None
     li = dict(zip([d[0] for d in cur.description], r))
+    # Lot 3 M1 (ordre 2026-12-10-1750) : un BTS lit les lignes InserJeunes que lit aussi `lire_fiche` (B859), celles de son
+    # option seulement (B858) ; la première avec un chiffre porte `chiffres` et `phrases`, les suivantes `autres_phrases`.
+    bts = m1.bts_de(con, id_) if li["dispositif"] == "InserJeunes" else []
+    if li["dispositif"] == "InserJeunes":
+        if not bts:
+            return None
+        li = bts[0][0]
     if li["granularite"] != GRANULARITE_ETABLISSEMENT:
         return None
     chiffres = [{"champ": c, "valeur": _valeur(li[c], None), "unite": u}
@@ -174,11 +181,14 @@ def _insertion(con, id_: str, espace: str, regles: dict) -> dict | None:
     # M1 (ordre 2026-12-03-1124) : les phrases que lit l'élève, celles de lire_fiche (src/v2/insertion_m1.py), champ neuf ;
     # `chiffres` reste tel quel tant que le site lit ses tuiles.
     type_ = (con.execute("SELECT type FROM formation WHERE id = ?", (id_,)).fetchone() or (None,))[0]
-    ph = m1.pour_ligne(con, li, type_)
+    ph = bts[0][1] if bts else m1.pour_ligne(con, li, type_)
     if ph is not None:
-        if _sabotage() == "fiches_phrase_recomposee" and li.get("taux_emploi_salarie_fr_12m") is not None:
-            ph = {**ph, "phrase": f"{round(li['taux_emploi_salarie_fr_12m'])} % en emploi 12 mois après."}
+        taux = next((li[c] for c in ("taux_emploi_salarie_fr_12m", "taux_emploi_12m") if li.get(c) is not None), None)
+        if _sabotage() == "fiches_phrase_recomposee" and taux is not None:
+            ph = {**ph, "phrase": f"{round(taux)} % en emploi 12 mois après."}
         out["phrases"] = {k: ph[k] for k in ("cas", "phrase", "precision", "perimetre")}
+    if len(bts) > 1:
+        out["autres_phrases"] = [{k: p[k] for k in ("cas", "phrase", "precision", "perimetre")} for _, p in bts[1:]]
     return out
 
 

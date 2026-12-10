@@ -139,14 +139,20 @@ DEUX = ("- La source (InserJeunes) publie deux lignes pour ce BTS en {regime} da
 @sur_base
 @pytest.mark.parametrize("detail", [False, True])
 def test_b496_deux_lignes_dites(o, monkeypatch, detail):
-    lignes = lire(o, "psup:10270", detail=detail).split("\n")
+    """Depuis le lot 3 M1 (ordre 2026-12-10-1750, texte de Jarvis du 10/12) : chaque ligne porte son numéro au périmètre
+    (« Première des deux séries ... », « Deuxième ... ») ; la phrase d'avant (`PHRASE_DEUX_LIGNES`) ne revient qu'avec le
+    levier `insertion_m1_avant` (le levier `insertion_deux_lignes_muette` ne joue plus que sur ce chemin d'avant)."""
+    lignes = [lg for lg in lire(o, "psup:10270", detail=detail).split("\n") if lg.startswith("- Insertion (InserJeunes")]
+    assert len(lignes) == 2 and lignes[0].split(" : ")[0] == lignes[1].split(" : ")[0], lignes
+    assert "Première des deux séries de chiffres publiées pour ce BTS" in lignes[0]
+    assert "Deuxième des deux séries de chiffres publiées pour ce BTS" in lignes[1]
     phrase = DEUX.format(regime="voie scolaire")
-    assert lignes.count(phrase) == 1, lignes
-    i = lignes.index(phrase)
-    assert lignes[i - 1].startswith("- Insertion (InserJeunes") and lignes[i - 2].startswith("- Insertion (InserJeunes")
-    assert lignes[i - 1].split(" : ")[0] == lignes[i - 2].split(" : ")[0]          # même libellé, chiffres différents
-    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "insertion_deux_lignes_muette")
-    assert "rien ne dit ce qui les distingue" not in lire(o, "psup:10270", detail=detail)
+    assert phrase not in lire(o, "psup:10270", detail=detail)
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "insertion_m1_avant")
+    avant = lire(o, "psup:10270", detail=detail).split("\n")
+    assert avant.count(phrase) == 1, avant
+    i = avant.index(phrase)
+    assert avant[i - 1].startswith("- Insertion (InserJeunes") and avant[i - 2].startswith("- Insertion (InserJeunes")
 
 
 # ── Taux d'accès : la phrase validée par Matteo (Telegram 16149), N = valeur de la session la plus récente ─────────────
