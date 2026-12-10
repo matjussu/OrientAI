@@ -1,0 +1,80 @@
+{
+ "comptes": {
+  "premiere_deuxieme_annee": 1,
+  "programme": 56,
+  "un_an_deux_ans": 4,
+  "non_etabli": 1
+ },
+ "ids": {
+  "premiere_deuxieme_annee": [
+   "psup:10270"
+  ],
+  "programme": [
+   "psup:10975",
+   "psup:11069",
+   "psup:11529",
+   "psup:11652",
+   "psup:11774",
+   "psup:11809",
+   "psup:12111",
+   "psup:13164",
+   "psup:19976",
+   "psup:20246",
+   "psup:20619",
+   "psup:2451",
+   "psup:2524",
+   "psup:25284",
+   "psup:3297",
+   "psup:3320",
+   "psup:3738",
+   "psup:4634",
+   "psup:5184",
+   "psup:5831",
+   "psup:6076",
+   "psup:6180",
+   "psup:6212",
+   "psup:6388",
+   "psup:6805",
+   "psup:7554",
+   "psup:8615",
+   "psup:9649",
+   "psup:9678",
+   "psup_app:12192",
+   "psup_app:12435",
+   "psup_app:12669",
+   "psup_app:13774",
+   "psup_app:13817",
+   "psup_app:13901",
+   "psup_app:15586",
+   "psup_app:15675",
+   "psup_app:16475",
+   "psup_app:16524",
+   "psup_app:16647",
+   "psup_app:16754",
+   "psup_app:16756",
+   "psup_app:17260",
+   "psup_app:17871",
+   "psup_app:17918",
+   "psup_app:19545",
+   "psup_app:19702",
+   "psup_app:22136",
+   "psup_app:25740",
+   "psup_app:29472",
+   "psup_app:3376",
+   "psup_app:33772",
+   "psup_app:50122",
+   "psup_app:5471",
+   "psup_app:6154",
+   "psup_app:6700"
+  ],
+  "un_an_deux_ans": [
+   "psup:20909",
+   "psup:4317",
+   "psup:6260",
+   "psup:6293"
+  ],
+  "non_etabli": [
+   "psup_app:34050"
+  ]
+ }
+}

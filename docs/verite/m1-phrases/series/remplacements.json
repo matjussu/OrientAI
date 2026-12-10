@@ -1,0 +1,209 @@
+{
+ "source": "data.education.gouv.fr, jeu fr-en-liste-diplomes-professionnels (modifié le 2026-10-09), lu le 2026-12-10, BTS dont le commentaire nomme un seul code remplacé",
+ "remplacements": {
+  "32031313": {
+   "ancien": "32031310",
+   "premiere_session": 2026,
+   "specialite": "Banque",
+   "commentaire": "remplace le 320-31310 T"
+  },
+  "32025417": {
+   "ancien": "32025411",
+   "premiere_session": 2027,
+   "specialite": "Construction et aménagement de véhicules",
+   "commentaire": "remplace le 320-25411 M"
+  },
+  "32022406": {
+   "ancien": "32022404",
+   "premiere_session": 2025,
+   "specialite": "Industries céramiques",
+   "commentaire": "Remplace le 320-22404 S"
+  },
+  "32033610": {
+   "ancien": "32033604",
+   "premiere_session": 2025,
+   "specialite": "Métiers de l'esthétique-cosmétique-parfumerie, option B formation-marques",
+   "commentaire": "remplace le 320-33604 T"
+  },
+  "32031312": {
+   "ancien": "32031309",
+   "premiere_session": 2026,
+   "specialite": "Professions immobilières",
+   "commentaire": "remplace le 320-31309 T"
+  },
+  "32023206": {
+   "ancien": "32023107",
+   "premiere_session": 2025,
+   "specialite": "Travaux publics",
+   "commentaire": "remplace le 320-23107 S"
+  },
+  "32034502": {
+   "ancien": "32034501",
+   "premiere_session": 2024,
+   "specialite": "Collaborateur juriste notarial",
+   "commentaire": "Remplace le n° 320-34501 M"
+  },
+  "32025015": {
+   "ancien": "32025011",
+   "premiere_session": 2024,
+   "specialite": "Maintenance des systèmes option B : systèmes énergétiques et fluidiques",
+   "commentaire": "Remplace le n°320-25011 R"
+  },
+  "32025016": {
+   "ancien": "32025012",
+   "premiere_session": 2024,
+   "specialite": "Maintenance des systèmes option C : systèmes éoliens",
+   "commentaire": "Remplace le n°320-25012 R"
+  },
+  "32022107": {
+   "ancien": "32022106",
+   "premiere_session": 2027,
+   "specialite": "Bioqualité",
+   "commentaire": "remplace le 320-22106 R"
+  },
+  "32031215": {
+   "ancien": "32031211",
+   "premiere_session": 2023,
+   "specialite": "Commerce international",
+   "commentaire": "Remplace le n°320-31211"
+  },
+  "32025520": {
+   "ancien": "32025515",
+   "premiere_session": 2022,
+   "specialite": "Electrotechnique",
+   "commentaire": "Remplace le n°320-25515 R"
+  },
+  "32023013": {
+   "ancien": "32023010",
+   "premiere_session": 2023,
+   "specialite": "Management économique de la construction",
+   "commentaire": "Remplace le n°320-23010"
+  },
+  "32025219": {
+   "ancien": "32025214",
+   "premiere_session": 2024,
+   "specialite": "Motorisation toutes énergies",
+   "commentaire": "Remplace le n° 320-25214 R"
+  },
+  "32025522": {
+   "ancien": "32025519",
+   "premiere_session": 2026,
+   "specialite": "Photonique : Technologies et Sciences de la Lumière",
+   "commentaire": "remplace le 320-25519 M"
+  },
+  "32033113": {
+   "ancien": "32033108",
+   "premiere_session": 2028,
+   "specialite": "Podo-orthésiste",
+   "commentaire": "remplace le 320-33108 S"
+  },
+  "32022209": {
+   "ancien": "32022207",
+   "premiere_session": 2026,
+   "specialite": "Bioanalyses en laboratoire de contrôle",
+   "commentaire": "remplace le 320-22207 R"
+  },
+  "32033112": {
+   "ancien": "32033109",
+   "premiere_session": 2027,
+   "specialite": "Biologie médicale",
+   "commentaire": "remplace le 320-33109 S"
+  },
+  "32022210": {
+   "ancien": "32022104",
+   "premiere_session": 2026,
+   "specialite": "Biotechnologie en recherche et en production",
+   "commentaire": "remplace le 320-22104 R"
+  },
+  "32032003": {
+   "ancien": "32032002",
+   "premiere_session": 2025,
+   "specialite": "Communication",
+   "commentaire": "Remplace le n°320-32002 P"
+  },
+  "32020116": {
+   "ancien": "32020112",
+   "premiere_session": 2025,
+   "specialite": "Cybersécurité, Informatique et réseaux, Electronique option A informatique et réseaux",
+   "commentaire": "REMPLACE LE 320-20112 M"
+  },
+  "32033115": {
+   "ancien": "32033103",
+   "premiere_session": 2027,
+   "specialite": "Diététique et nutrition",
+   "commentaire": "remplace le 320-33103 T"
+  },
+  "32033206": {
+   "ancien": "32033204",
+   "premiere_session": 2024,
+   "specialite": "Economie sociale et familiale",
+   "commentaire": "Remplace le n°320-33204 T"
+  },
+  "32023306": {
+   "ancien": "32023304",
+   "premiere_session": 2023,
+   "specialite": "Finitions, aménagement des bâtiments : conception et réalisation",
+   "commentaire": "Remplace le n°320-23304"
+  },
+  "32025014": {
+   "ancien": "32025010",
+   "premiere_session": 2024,
+   "specialite": "Maintenance des systèmes option A : systèmes de production",
+   "commentaire": "Remplace le n°320-25010 R"
+  },
+  "32033611": {
+   "ancien": "32033605",
+   "premiere_session": 2025,
+   "specialite": "Métiers de l'esthétique-cosmétique-parfumerie, option C cosmétologie",
+   "commentaire": "remplace le 320-33605 T"
+  },
+  "32020115": {
+   "ancien": "32022002",
+   "premiere_session": 2023,
+   "specialite": "Métiers de la mesure",
+   "commentaire": "Remplace le n°320-22002 R"
+  },
+  "32033114": {
+   "ancien": "32033104",
+   "premiere_session": 2028,
+   "specialite": "Orthoprothésiste",
+   "commentaire": "remplace le 320-33104 S"
+  },
+  "32025303": {
+   "ancien": "32025302",
+   "premiere_session": 2026,
+   "specialite": "Aéronautique",
+   "commentaire": "remplace le 320-25302 M"
+  },
+  "32031216": {
+   "ancien": "32020008",
+   "premiere_session": 2021,
+   "specialite": "Conseil et commercialisation de solutions techniques",
+   "commentaire": "Remplace le n°320-20008"
+  },
+  "32033609": {
+   "ancien": "32033603",
+   "premiere_session": 2025,
+   "specialite": "Métiers de l'esthétique-cosmétique-parfumerie, option A management",
+   "commentaire": "remplace le 320-33603 T"
+  },
+  "32034305": {
+   "ancien": "32034304",
+   "premiere_session": 2027,
+   "specialite": "Métiers des services à l'environnement",
+   "commentaire": "remplace le 320-34304 R"
+  },
+  "32033111": {
+   "ancien": "32033110",
+   "premiere_session": 2025,
+   "specialite": "Prothésiste dentaire",
+   "commentaire": "REMPLACE celui de 2012   320-33110 S"
+  },
+  "32033002": {
+   "ancien": "32033001",
+   "premiere_session": 2024,
+   "specialite": "Services et prestations des secteurs sanitaire et social",
+   "commentaire": "Remplace le n°320-33001 P"
+  }
+ }
+}
