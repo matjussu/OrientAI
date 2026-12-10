@@ -102,3 +102,34 @@ Le code suivrait la même fabrique : la classe se lit dans le code de formation 
 
 `classer.py` échoue (assertion) si le compte n'est pas 62. Les deux extraits de source (`remplacements.json`,
 `mef_libelles.json`) portent la date de lecture et la date de modification du jeu.
+
+## 6. Code (ordre 2026-12-10-2040, B860)
+
+Matteo a refusé les textes longs de la section 4 (16580) et validé des textes courts (16581, 16582), seuls sur la ligne
+de périmètre. Jarvis a confirmé l'ordre d'affichage (option a, 10/12).
+
+| Classe | Fiches | Périmètre affiché, dans cet ordre |
+|---|---|---|
+| Ancien et nouveau programme | 56 | « Nouveau programme de ce BTS, depuis 2024. » puis « Ancien programme de ce BTS, jusqu'en 2023. » |
+| BTS en un an et en deux ans | 4 | « BTS préparé en deux ans. » puis « BTS préparé en un an. » |
+| 1re et 2e année, non établi | 2 | inchangé : « Première / Deuxième des deux séries de chiffres publiées pour ce BTS, ... » |
+
+- **Table** : `src/v2/bts_series_noms.json`, écrite par `table_noms.py` à partir des fichiers de cette mesure (id de
+  fiche, puis code de formation, puis nom). Une fiche absente de la table, ou dont une série n'y figure pas, garde la
+  numérotation.
+- **Ordre** : la source plaçait l'ancien programme en tête sur 30 fiches, et le BTS en un an sur 2 (`psup:4317`,
+  `psup:20909`). Sur ces **32 fiches**, la série de tête change, et avec elle les chiffres d'`insertion.chiffres` de la
+  route. Exemple, `psup_app:13774`, maintenance des systèmes option A en CFA :
+  - prod de #394 : en tête « Taux d'emploi non publié ; 39 % poursuivent leurs études. », périmètre « Première des deux
+    séries de chiffres publiées pour ce BTS, des apprentis de ce CFA, ... », chiffres : poursuite 39 % ;
+  - après : en tête « 91 % de ceux qui arrêtent leurs études sont en emploi ; 34 % poursuivent. », périmètre « Nouveau
+    programme de ce BTS, depuis 2024. », chiffres : emploi 91 %, poursuite 34 % ; puis l'ancien programme en
+    `autres_phrases`.
+- **Claire** : `lire_fiche` rend les mêmes lignes dans le même ordre que le site. Avant le correctif de l'ordre dans
+  `outils.py`, la garde B859 relevait 32 écarts.
+- **Témoins** : sur les 9 fiches du relevé de prod (`ref/m1-bts-prod-2026-12-10/apres.json`), 8 sont rendues à l'octet
+  près et seule `psup_app:13774` change.
+- **Garde** : les tests B860 de `tests/test_insertion_m1_bts.py` couvrent la table rejouée par le script, les noms et
+  l'ordre, les fiches hors table et le levier `bts_series_numerotees`. Ce levier fait rougir le test des noms (vu le
+  10/12).
+- **Empreinte** : `src_v2_sha` eaa9c4fb6c80. Consigne, base et corpus inchangés.
