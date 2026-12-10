@@ -241,3 +241,57 @@ def test_comptes_de_la_base_servie(con):
             cas[p["cas"]] = cas.get(p["cas"], 0) + 1
     assert nb == {1: 4088, 2: 171, 3: 28, 0: 11}
     assert cas == {"emploi_et_poursuite": 2234, "poursuite_seule": 2275, "personne_ne_poursuit": 4, "tous_poursuivent": 1}
+
+
+# ── B860 : les deux séries de même libellé, nommées (ordre 2026-12-10-2040, textes de Matteo 16581 et 16582) ──
+
+NOUVEAU, ANCIEN = "Nouveau programme de ce BTS, depuis 2024.", "Ancien programme de ce BTS, jusqu'en 2023."
+DEUX_ANS, UN_AN = "BTS préparé en deux ans.", "BTS préparé en un an."
+
+
+def test_b860_table_tiree_de_la_mesure(tmp_path):
+    """La table servie est exactement celle que `table_noms.py` tire de la mesure de #395 (aucune ligne tapée)."""
+    import subprocess
+    import sys
+    sortie = tmp_path / "t.json"
+    subprocess.run([sys.executable, str(RACINE / "docs/verite/m1-phrases/series/table_noms.py"), str(sortie)],
+                   check=True, capture_output=True)
+    assert json.loads(sortie.read_text())["fiches"] == m.SERIES_NOMMEES
+    assert len(m.SERIES_NOMMEES) == 60
+    assert sorted(v for t in m.SERIES_NOMMEES.values() for v in t.values()).count("nouveau") == 56
+
+
+def _perimetres(con, id_: str) -> list[str]:
+    return [p["perimetre"] for _, p in m.bts_de(con, id_)]
+
+
+@servie
+def test_b860_noms_et_ordre(o, con):
+    """Source : ancien programme en tête (psup:10975, psup_app:13774) et un an en tête (psup:4317) ; affiché : le
+    nouveau programme, le BTS en deux ans, d'abord, et rien d'autre sur la ligne de périmètre. Claire et le site d'accord."""
+    for i in ("psup:10975", "psup_app:13774", "psup:11069"):
+        assert _perimetres(con, i) == [NOUVEAU, ANCIEN], i
+    for i in ("psup:4317", "psup:6260"):
+        assert _perimetres(con, i) == [DEUX_ANS, UN_AN], i
+    assert m._code_formation(m.bts_de(con, "psup_app:13774")[0][0]) == "32025014"     # le nouveau code, en tête
+    ids = ["psup:10975", "psup_app:13774", "psup:4317", "psup:20909"]
+    assert ecarts_claire_site(o, con, ids) == []
+    assert _site(con, ["psup_app:13774"])["psup_app:13774"][0].startswith("91 % ")
+
+
+@servie
+def test_b860_hors_table_numerotee(con):
+    """1re et 2e année (psup:10270) et le cas non établi (psup_app:34050) restent numérotés ; une fiche inconnue de la
+    table aussi, à lignes identiques."""
+    assert _perimetres(con, "psup:10270")[0].startswith("Première des deux séries")
+    assert _perimetres(con, "psup_app:34050")[0].startswith("Première des deux séries")
+    lignes = [dict(lg, id="inconnue:1") for lg, _ in m.bts_de(con, "psup:10975")]
+    assert [p["perimetre"][:8] for _, p in m.phrases_bts("BTS", lignes)] == ["Première", "Deuxième"]
+
+
+@servie
+def test_b860_levier_fait_rougir(con, monkeypatch):
+    """Levier `bts_series_numerotees` : la numérotation et l'ordre de la source reviennent."""
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "bts_series_numerotees")
+    assert _perimetres(con, "psup_app:13774")[0].startswith("Première des deux séries")
+    assert m._code_formation(m.bts_de(con, "psup_app:13774")[0][0]) == "32025010"

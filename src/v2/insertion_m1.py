@@ -244,6 +244,31 @@ ANCIENS_BTS = {"prédécesseur du BTS CIEL option A": "BTS Systèmes numériques
 _NOMBRES = {2: "deux", 3: "trois", 4: "quatre"}
 _RANGS = {1: "Première", 2: "Deuxième", 3: "Troisième", 4: "Quatrième"}
 
+# B860 (ordre 2026-12-10-2040) : les deux séries de même libellé d'un BTS, nommées. Textes validés par Matteo (16581,
+# 16582), seuls sur la ligne de périmètre. La table vient de la mesure de #395 (`docs/verite/m1-phrases/series/`,
+# `table_noms.py`) : 56 fiches ancien et nouveau programme, 4 BTS en un an et en deux ans. Une fiche hors table, ou dont
+# une série n'y est pas, garde la numérotation. Ordre affiché : le nouveau programme, puis le BTS en deux ans, d'abord.
+NOMS_SERIES = {"nouveau": "Nouveau programme de ce BTS, depuis 2024.",
+               "ancien": "Ancien programme de ce BTS, jusqu'en 2023.",
+               "deux_ans": "BTS préparé en deux ans.",
+               "un_an": "BTS préparé en un an."}
+_ORDRE_SERIES = {"nouveau": 0, "ancien": 1, "deux_ans": 0, "un_an": 1}
+SERIES_NOMMEES = json.loads((Path(__file__).with_name("bts_series_noms.json")).read_text(encoding="utf-8"))["fiches"]
+
+
+def _code_formation(lg: dict) -> str | None:
+    p = json.loads(lg.get("perimetre_json") or "{}")
+    return p.get("code_formation_mefstat11") or p.get("code_formation_apprentissage")
+
+
+def _noms_du_groupe(lignes: list[dict]) -> list[str] | None:
+    """Le nom de chaque ligne d'une série de même libellé, ou None si la fiche ou une de ses lignes est hors table."""
+    if os.environ.get("ORIENTIA_SABOTAGE_V2") == "bts_series_numerotees":   # levier de B860
+        return None
+    table = SERIES_NOMMEES.get(lignes[0].get("id") or "") or {}
+    noms = [table.get(_code_formation(lg) or "") for lg in lignes]
+    return noms if all(noms) and len(set(noms)) == len(noms) else None
+
 
 def cas_bts(lg: dict) -> str | None:
     """Le cas de la section 11.4 ; None sans chiffre, ou emploi sans poursuite (0 ligne dans la source et dans la base)."""
@@ -340,6 +365,14 @@ def phrases_bts(intitule: str | None, lignes: list[dict]) -> list[tuple[dict, di
     par_libelle: dict[str, list[int]] = {}
     for j, (lg, _) in enumerate(avec):
         par_libelle.setdefault(lg.get("diplome") or "", []).append(j)
+    nom_de: dict[int, str] = {}
+    for groupe in par_libelle.values():
+        noms = _noms_du_groupe([avec[j][0] for j in groupe]) if len(groupe) > 1 else None
+        if noms:   # B860 : chaque série prend son nom, et les places du groupe sont reprises dans l'ordre des noms
+            rangees = sorted(zip(noms, (avec[j] for j in groupe)), key=lambda x: _ORDRE_SERIES[x[0]])
+            for j, (nom, paire) in zip(groupe, rangees):
+                avec[j] = paire
+                nom_de[j] = nom
     out = []
     for j, (lg, k) in enumerate(avec):
         groupe = par_libelle[lg.get("diplome") or ""]
@@ -349,7 +382,8 @@ def phrases_bts(intitule: str | None, lignes: list[dict]) -> list[tuple[dict, di
         precision = (PRECISION_BTS_EMPLOI if k in ("emploi_et_poursuite", "personne_ne_poursuit") else
                      PRECISION_BTS_SANS_EMPLOI if k == "poursuite_seule" else None)
         out.append((lg, {"cas": k, "phrase": phrase, "precision": precision,
-                         "perimetre": perimetre_bts(lg, serie, lettre), "ecrits": ecrits}))
+                         "perimetre": NOMS_SERIES[nom_de[j]] if j in nom_de else perimetre_bts(lg, serie, lettre),
+                         "ecrits": ecrits}))
     return out
 
 
