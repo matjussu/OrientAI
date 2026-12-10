@@ -1,0 +1,53 @@
+{
+ "source": "data.education.gouv.fr, jeu fr-en-lycee_pro-effectifs-niveau-sexe-mef (modifié le 2026-06-10), lu le 2026-12-10",
+ "libelles": [
+  {
+   "mef_bcp_11": "32111031408",
+   "mef_bcp_11_lib_l": "1BTS1  COMPTABILITE ET GESTION",
+   "mef_bcp_6": "321110",
+   "mef_bcp_6_lib_l": "BREVET  DE TECH.SUP.EN 1 AN"
+  },
+  {
+   "mef_bcp_11": "32111034502",
+   "mef_bcp_11_lib_l": "1BTS1  COLLABORATEUR JURISTE NOTARIAL",
+   "mef_bcp_6": "321110",
+   "mef_bcp_6_lib_l": "BREVET  DE TECH.SUP.EN 1 AN"
+  },
+  {
+   "mef_bcp_11": "32211033107",
+   "mef_bcp_11_lib_l": "1BTS2  OPTICIEN LUNETIER",
+   "mef_bcp_6": "322110",
+   "mef_bcp_6_lib_l": "BREVET  DE TECH.SUP.EN 2 ANS : 1E ANNEE"
+  },
+  {
+   "mef_bcp_11": "32221031408",
+   "mef_bcp_11_lib_l": "2BTS2  COMPTABILITE ET GESTION",
+   "mef_bcp_6": "322210",
+   "mef_bcp_6_lib_l": "BREVET  DE TECH.SUP.EN 2 ANS : 2E ANNEE"
+  },
+  {
+   "mef_bcp_11": "32221033001",
+   "mef_bcp_11_lib_l": "2BTS2  SERVICE & PREST. S.SANIT.& SOCIAL",
+   "mef_bcp_6": "322210",
+   "mef_bcp_6_lib_l": "BREVET  DE TECH.SUP.EN 2 ANS : 2E ANNEE"
+  },
+  {
+   "mef_bcp_11": "32221033002",
+   "mef_bcp_11_lib_l": "2BTS2  SERVICES & PREST.SANIT.& SOCIAL",
+   "mef_bcp_6": "322210",
+   "mef_bcp_6_lib_l": "BREVET  DE TECH.SUP.EN 2 ANS : 2E ANNEE"
+  },
+  {
+   "mef_bcp_11": "32221033107",
+   "mef_bcp_11_lib_l": "2BTS2  OPTICIEN LUNETIER",
+   "mef_bcp_6": "322210",
+   "mef_bcp_6_lib_l": "BREVET  DE TECH.SUP.EN 2 ANS : 2E ANNEE"
+  },
+  {
+   "mef_bcp_11": "32221034502",
+   "mef_bcp_11_lib_l": "2BTS2  COLLABORATEUR JURISTE NOTARIAL",
+   "mef_bcp_6": "322210",
+   "mef_bcp_6_lib_l": "BREVET  DE TECH.SUP.EN 2 ANS : 2E ANNEE"
+  }
+ ]
+}
