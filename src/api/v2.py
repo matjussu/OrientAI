@@ -339,8 +339,10 @@ ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cc1b698171e1", "prompt_fichier_sha"
 # 1df4e873b122) ; consigne, base et corpus inchangés. M1 (ordre 2026-12-03-1124) : src/v2/insertion_m1.py et
 # mentions_master.json, puis le bloc national et mentions_licence.json ; src_v2_sha 52851797606f relevé sur git archive de
 # 9b665fdb, branche feat/m1-phrases-moteur (avant : b7c935009469 ; témoin : la même mesure sur 6c8f86cc rend b7c935009469,
-# sur 39e0e805, avant le bloc national, 37e9a414a097).
-ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "52851797606f", "prompt_fichier_sha": "4e8134864012",
+# sur 39e0e805, avant le bloc national, 37e9a414a097). Lot 3 M1, BTS (ordre 2026-12-10-1750) : phrases InserJeunes dans
+# insertion_m1.py et outils.py ; src_v2_sha 68034864815e relevé sur git archive de 6fe574b6, branche docs/m1-bts-phrases
+# (avant : 52851797606f ; témoin : la même mesure sur d0c6412d rend 52851797606f).
+ATTENDU_V2X = {**ATTENDU_V2W, "src_v2_sha": "68034864815e", "prompt_fichier_sha": "4e8134864012",
                "base_sha256": "06178b961537b7092955fea730f485aa1fdb39925ad8c3a7da847f9977d9ee7e"}
 ATTENDU = ATTENDU_V2X   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code

@@ -301,7 +301,8 @@ attendrait des champs absents et retomberait sur les tuiles : sans danger non pl
 
 Ce que M1 ne règle pas : le texte écrit par Claire peut encore reformuler (choix 10) ; B415 est le même défaut côté
 conversation et se ferme avec M1 si Claire reprend la phrase ; les InserJeunes (BTS : « 50 % en emploi », « 46 %
-poursuivent », deux pourcentages sur des populations différentes, non vérifié) restent hors de ce lot.
+poursuivent », deux pourcentages sur des populations différentes, non vérifié) restent hors de ce lot. Vérifié depuis
+(05/12, B857, puis 06/12 sur le fichier des CFA) et conçu en section 11.
 
 ## 10. Fichiers du dossier
 
@@ -314,7 +315,306 @@ poursuivent », deux pourcentages sur des populations différentes, non vérifi�
 | `sous_seuil_et_promotions.py`, `sous_seuil_et_promotions.json` | poursuivants et motif sous le seuil dans le CSV brut ; promotions cumulées dans la base (03/12, après la décision) |
 | `mesure_lignes.cjs`, `lignes_375.json` | sonde des lignes en 375 px et ses mesures |
 | `sorties_outils_01-12.txt` | sorties de `lire_fiche` (`psup:2032`, `mm:1801081AVB4N`, `psup_app:46220`) et `suites psup:8974`, rejouées le 03/12 |
+| `bts_mesures.py`, `bts_mesures.json` | BTS (section 11) : source InserJeunes (verrou, colonnes, dénominateurs des deux fichiers), cas de la base, options, lignes multiples, phrases du prototype sur 14 fiches réelles (06/12) |
+| `bts_lignes_375.json` | longueurs en 375 px des textes de la section 11 (même sonde `mesure_lignes.cjs`) |
+| `RESUME-MATTEO-BTS.md` | la page pour Matteo, phrases des BTS à valider |
 
 Requêtes du seuil de 20 (03/12, base servie) : `SELECT count(*) FROM insertion_lue WHERE dispositif='InserSup' AND
 taux_emploi_salarie_fr_12m IS NOT NULL AND effectif_sortants < 20` rend 0 ; la même `IS NULL ... >= 20` rend 0 ; le
 plus petit effectif de sortis avec un taux est 20.
+
+## 11. BTS (InserJeunes) : les phrases proposées, à valider avant le code
+
+Ordre 2026-12-06-1105 (Jarvis), Claudette. Décision de Matteo du 06/12 (16540) : faire pour les BTS comme pour les
+BUT, phrases validées par lui avant le code. Aucun code du moteur ni du site, aucun appel payant. État lu : moteur `main`
+d0c6412d (celui de `moteur/`, reflet de la prod), base servie 06178b961537, site `main` 8922f76, PR du site #202 à sa
+tête ad75633. Mesures : `bts_mesures.py` (sortie `bts_mesures.json`), longueurs `bts_lignes_375.json`. Sorties de
+`lire_fiche` rejouées hors ligne par `docs/verite/lot3-seances-01-12/outils/rejeu.py` sur d0c6412d.
+
+### 11.1 Déjà fait ailleurs ?
+
+| Quoi | Où | Ce que ça couvre déjà | Ce qui manque |
+|---|---|---|---|
+| La fabrique M1 | `src/v2/insertion_m1.py` | Forme {cas, phrase, precision, perimetre, ecrits}, `textes()`, règle « k sur 10 » (choix 2), formes « personne ne poursuit » et « tous poursuivent » (retouche 1), « promotions 2023 et 2024 réunies » (choix 13), déclaration des nombres écrits au vérificateur | `cas()` rend None hors InserSup (l. 145) ; la précision en effectifs et « p sur N » ne s'appliquent pas : la source n'a aucun effectif (11.3) |
+| Ce que la conversation dit d'un BTS | `lire_fiche`, `src/v2/outils.py` (`_chiffres_insertion_avant`, l. 4042) | Bobigny (`psup_app:46220`) : « Insertion (InserJeunes, promotion cumul 2023-2024, BTS gestion de la pme (en apprentissage, apprentis de ce CFA), CFA Campus Formations et Métiers) : taux d'emploi à 6 mois 59 % ; taux d'emploi à 12 mois 50 % ; poursuite d'études 46 % ». Toutes les lignes de la fiche sont rendues, l'une sous l'autre | Rien ne dit que les deux taux n'ont pas la même population (B857) |
+| Deux lignes sous deux codes | `PHRASE_DEUX_LIGNES` (B496/B543, l. 187) | « La source (InserJeunes) publie deux lignes pour ce BTS [...] rien ne dit ce qui les distingue » | Les lignes d'options différentes (11.6) |
+| Ancien BTS mesuré | B17 et lot insertion : `perimetre_json.predecesseur`, `_ancien_bts`, portée `predecesseur` du vérificateur (`_contexte_predecesseur`) | Le libellé de la ligne nomme l'ancien BTS ; le vérificateur exige que Claire le nomme | Le site ne le dit pas (les tuiles n'ont pas de périmètre) |
+| Bornes de lecture | `BORNES_LECTURE`, l. 122 | `lire_fiche` à plusieurs ids : « taux d'emploi à 12 mois de 50 % [psup_app:46220] à 69 % [psup:10028] » | Même lecture « sur tous » possible ; à relibeller (11.8) |
+| `comparer` | `Outils.comparer` | Aucune ligne d'insertion (rejoué sur `psup_app:46220`, `psup:10028`) | Rien à changer |
+| Bloc national | `insertion_nationale_*` | Aucun pour les BTS : sur les 14 625 fiches de BTS, seul le champ `insertion` existe (requête du 06/12) | InserJeunes national hors du lot |
+| Site, tuiles | `src/lib/clairiere/fiche.ts`, `apres()`, l. 307 à 309 (`main` 8922f76) | « N % en emploi 12 mois après », « N % poursuivent leurs études » | Le piège de B857 |
+| Site, PR #202 | `feat/m1-phrases`, `fiche.ts` | Affiche les phrases du moteur à l'octet, garde « mot pour mot » | N'affiche les phrases que si `dispositif === "InserSup"` ; les tuiles InserJeunes restent (11.8) |
+| PR ouvertes | moteur #309, #306 ; site #202 | #309 et #306 ne touchent que `docs/couverture/BACKLOG.md` (anciennes) ; aucune PR du moteur ne touche `insertion_m1.py`, `outils.py` ni `fiches.py` | |
+
+### 11.2 Le dénominateur, vérifié sur les deux fichiers
+
+Fichiers lus : ceux du verrou `data/reference/sources_officielles.json` (sha256 contrôlé par le script :
+lycées 54543bde79c2, téléchargé le 23/09 ; CFA a768410bf8d6, téléchargé le 12/10). Même méthode que B857 : sur les
+lignes qui publient aussi le devenir de tous (`part_*`, toutes années confondues).
+
+| Fichier | Lignes avec les 4 valeurs | Poursuite = part de tous (1 point) | Emploi = rapporté aux sortants (1,5 point) | Témoin : emploi rapporté à tous | Trois parts font 100 |
+|---|---|---|---|---|---|
+| Lycées (`inserjeunes_bts`) | 3 938 | 3 938 (écart max 0) | 3 938 (écart max 1,17) | 6 | 3 938 |
+| CFA (`inserjeunes_cfa_bts`) | 1 303 | 1 303 (écart max 0) | 1 303 (écart max 1,2) | 7 | 1 303 |
+
+**Même piège chez les CFA, à la même tolérance.** Le témoin (hypothèse rivale : le taux d'emploi rapporté à tous) ne
+tient que sur 6 et 7 lignes, celles où presque personne ne poursuit : le test discrimine. Les métadonnées des deux jeux
+le disent aussi (API `data.education.gouv.fr`, jeux modifiés le 20/07/2026, lues le 06/12) : `taux_emploi_12_mois` =
+« Parmi les [...] inscrits en dernière année [...] et qui ne sont plus en formation en France à la rentrée suivante, part
+de ceux qui sont en emploi salarié 12 mois après leur sortie d'études » ; `taux_poursuite_etudes` = « Parmi les [...]
+inscrits en dernière année [...], part de ceux qui sont toujours en formation en France à la rentrée suivante (y compris
+en cas de redoublement) ».
+
+### 11.3 Ce que la source permet d'écrire
+
+- **Aucun effectif.** Colonnes des deux fichiers : 17 (lycées) et 18 (CFA), aucune ne porte un effectif (le script
+  les liste) ; la construction l'écrit déjà (`"effectif_sortants": None,  # non publié par InserJeunes`,
+  `src/collect/insertion.py`). Donc ni « sur 141 diplômés suivis », ni « p sur N », ni nombre en emploi : seulement deux
+  pourcentages publiés à l'unité.
+- **Horizon.** 6, 12, 18 et 24 mois dans la source ; pour le cumul 2023-2024, 6 et 12 seulement (métadonnées : « Pour
+  les sortants 2023-2024, seule la situation à 6 et 12 mois est disponible à ce jour » ; 0 ligne à 18 ou 24 mois
+  mesurée dans les deux fichiers). La base lit 6 et 12 mois.
+- **Années.** Toujours deux années réunies (métadonnées : « "cumul 2021-2022" signifie [...] les sortants de formation
+  au cours des années scolaires 2020-2021 et 2021-2022 ») ; la base ne lit que `cumul 2023-2024` (années scolaires
+  2022-2023 et 2023-2024) : 4 298 lignes de rang 1 sur 4 298.
+- **Population.** Les inscrits en dernière année, **diplômés ou non** (InserSup compte des diplômés). La poursuite
+  compte **le redoublement**. L'emploi est l'emploi salarié en France, public compris depuis le cumul 2022-2023, hors
+  particuliers employeurs ; l'emploi non salarié et à l'étranger ne sont pas couverts (métadonnées).
+- **Seuil de diffusion : non lisible dans la source**, qui n'a pas d'effectif. Une recherche le 06/12 rend « les
+  indicateurs InserJeunes ne sont diffusés que s'il y a au moins 20 élèves concernés » au dénominateur, attribué à une
+  note du ministère ; les pages du ministère (`education.gouv.fr/inserjeunes`, `education.gouv.fr/media/198855/download`)
+  ont rendu 403 à une lecture automatique le 06/12, et la page de l'Insee lue ne donne aucun seuil. **Supposé, non
+  vérifié.** Ce qui est mesuré : un taux d'emploi n'est jamais publié sans taux de poursuite (cumul 2023-2024 : 0 ligne
+  sur 1 829 et 1 303), et 2 209 et 1 373 lignes ont la poursuite sans l'emploi. C'est compatible avec un seuil sur le
+  dénominateur (les sortants sont une partie des inscrits), sans le prouver.
+- **Ce que « 12 mois après » de la tuile recouvre.** « 50 % en emploi 12 mois après » à Bobigny : 50 % de ceux qui ont
+  quitté toute formation en France, soit 54 % des apprentis de dernière année (46 % poursuivent). En ordre de grandeur,
+  27 % de tous ces apprentis étaient en emploi (50 % x 54 %, deux moments mêlés : la rentrée et 12 mois après ; jamais
+  affiché, il ne sert qu'à dire la taille du piège). Lu « la moitié trouve un emploi », la tuile double le chiffre.
+
+### 11.4 Les cas, comptés, et la phrase proposée
+
+Ligne de la fiche : celle que la route rend aujourd'hui (rang 1). Les 14 625 fiches de BTS (5 350 `psup`, 9 275
+`psup_app`) :
+
+| Cas | Fiches (lycées / CFA) | Exemple réel | Phrase proposée |
+|---|---|---|---|
+| Emploi et poursuite | 2 152 (1 488 / 664) | `psup_app:46220`, Bobigny : 50 % et 46 % | **50 % de ceux qui arrêtent leurs études sont en emploi ; 5 sur 10 poursuivent.** |
+| Poursuite seule (taux d'emploi non diffusé) | 2 092 (1 435 / 657) | `psup:10033`, Rambouillet, électrotechnique : 50 % | **Taux d'emploi non publié ; 5 sur 10 poursuivent leurs études.** |
+| Personne ne poursuit (0 %) | 4 (1 / 3) | `psup:45511` : 82 % et 0 % | **82 % de ceux qui sortent de ce BTS sont en emploi ; aucun ne poursuit ses études.** |
+| Tout le monde poursuit (100 %, pas de taux d'emploi) | 1 (0 / 1) | `psup_app:45202` | **Tous poursuivent leurs études : il n'y a donc pas de taux d'emploi.** |
+| Rien sur la ligne de la fiche, une autre ligne a un chiffre | 49 (45 / 4) | `psup:10167`, Amiens, SIO | aujourd'hui « Pas encore de chiffres » sur le site et « 46 % » dans la conversation : voir 11.6 |
+| Aucune ligne InserJeunes | 10 327 | | **Pas encore de chiffres d'insertion pour ce BTS.** (phrase actuelle du site, gardée) |
+| Emploi sans poursuite | 0 | | aucune phrase (0 ligne dans la source et dans la base) |
+
+Raison des 10 327 sans ligne, dans la base (`valeur_lue.raison`) : 5 832 « InserJeunes ne publie aucun chiffre
+d'apprentissage pour cet établissement », 1 826 « aucune ligne InserJeunes trouvée pour ce BTS dans ce lycée », 1 105
+« InserJeunes publie ce CFA en apprentissage, mais pas ce BTS », 1 200 « ne diffuse aucun taux » (756 CFA, 444 lycées),
+364 nouveaux BTS sans ligne de leur prédécesseur. La phrase de la fiche ne change pas ; la conversation garde ces raisons.
+
+**Précision** (sous la phrase, comme pour InserSup, mais sans effectifs) :
+- avec un taux d'emploi : « Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui
+  redoublent. La source ne publie pas les effectifs. »
+- sans taux d'emploi : « Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs. »
+
+**Périmètre** (toujours : la source réunit toujours deux années et compte les non-diplômés), forme du choix 13 :
+
+| Ligne de la fiche | Fiches (avec phrase) | Texte |
+|---|---|---|
+| Lycée, ligne simple | 2 511 | « Chiffres des promotions 2023 et 2024 réunies, diplômés ou non. » |
+| CFA, ligne simple | 1 241 | « Chiffres des apprentis de ce CFA, promotions 2023 et 2024 réunies, diplômés ou non. » |
+| Ancien BTS mesuré | 233 + 10 | « Chiffres de l'ancien BTS Analyses de biologie médicale, que ce BTS remplace, promotions 2023 et 2024 réunies, diplômés ou non. » |
+| Option, quand la fiche a plusieurs lignes | 146 + 72 | « Chiffres de l'option B, des apprentis de ce CFA, promotions 2023 et 2024 réunies, diplômés ou non. » |
+| Deux lignes sous deux codes (B496) | 34 + 2 | « Chiffres d'une des deux lignes que la source publie ici pour ce BTS, promotions 2023 et 2024 réunies, diplômés ou non. » |
+
+Noms des anciens BTS, table fermée des 4 relations de la base (rang 1 : 124 CIEL option A, 56 CIEL option B, 33
+biologie médicale, 30 diététique et nutrition) : « BTS Systèmes numériques option A », « BTS Systèmes numériques option
+B », « BTS Analyses de biologie médicale », « BTS Diététique ». Les libellés de la source sont en minuscules sans
+accents (« BTS gestion de la pme ») : aucun n'est écrit à l'élève, la fiche porte déjà son nom.
+
+**Poursuite « sur 10 »**, depuis le pourcentage publié (arrondi au plus proche, moitié vers le haut) : 5 sur 10 (1 035
+fiches), 4 (988), 6 (802), 3 (583), 7 (399), 2 (225), 8 (133), 1 (48), 9 (26). Extrêmes : « aucun ne poursuit ses
+études » (0 %, 4), « moins de 1 sur 10 poursuit » (1 à 4 %, 3), « plus de 9 sur 10 poursuivent » (95 à 99 %, 2), « tous
+poursuivent » (100 %, 1). Emploi à 100 % : 8 fiches, écrit « 100 % » comme InserSup. Supposé : qu'un 0 % ou un 100 %
+publié à l'unité soit exact (moins d'un demi-point d'écart, au-delà de 20 élèves au dénominateur si le seuil supposé
+tient).
+
+### 11.5 Jouées sur des fiches réelles
+
+Prototype de `bts_mesures.py` (pas le code du moteur), base servie. Bobigny, `psup_app:46220`, BTS Gestion de la PME en
+apprentissage :
+
+| Surface | Aujourd'hui | Proposé |
+|---|---|---|
+| Conversation | « taux d'emploi à 6 mois 59 % ; taux d'emploi à 12 mois 50 % ; poursuite d'études 46 % » | les trois lignes ci-dessous (le 6 mois en complément, vue détaillée, comme InserSup) |
+| Fiche | tuiles « 50 % en emploi 12 mois après », « 46 % poursuivent leurs études » | les trois lignes ci-dessous |
+
+> **50 % de ceux qui arrêtent leurs études sont en emploi ; 5 sur 10 poursuivent.**
+> Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.
+> Chiffres des apprentis de ce CFA, promotions 2023 et 2024 réunies, diplômés ou non.
+
+Versailles, `psup:10053`, BTS CIEL option A, mesuré par l'ancien BTS :
+
+> **47 % de ceux qui arrêtent leurs études sont en emploi ; 5 sur 10 poursuivent.**
+> Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.
+> Chiffres de l'ancien BTS Systèmes numériques option A, que ce BTS remplace, promotions 2023 et 2024 réunies, diplômés ou non.
+
+Rambouillet, `psup:10033`, électrotechnique (taux d'emploi non diffusé) :
+
+> **Taux d'emploi non publié ; 5 sur 10 poursuivent leurs études.**
+> Poursuivre compte aussi ceux qui redoublent. La source ne publie pas les effectifs.
+> Chiffres des promotions 2023 et 2024 réunies, diplômés ou non.
+
+Les 14 fiches jouées (Bobigny, Mantes-la-Jolie, Poissy, Rambouillet, Versailles, Castres, Amiens, les extrêmes, une
+option, un ancien BTS de biologie) sont dans `bts_mesures.json`, clé `reels`. Sur les 4 249 lignes de fiche qui ont un
+chiffre, 0 tombe hors de la table des cas.
+
+### 11.6 Plusieurs lignes pour une fiche : la fiche et la conversation ne disent pas la même chose
+
+La route (`src/api/fiches._insertion`) ne lit que la ligne de rang 1 ; `lire_fiche` les rend toutes. Le rang est l'ordre
+alphabétique du libellé de la source (`src/collect/insertion.py`, `_lignes`), et la clé de rapprochement retire l'option
+(`re.sub(r"\s+OPTION\s+.*$", "", ...)`) : une fiche reçoit les lignes de toutes les options de son BTS dans son
+établissement. **303 fiches** ont plusieurs lignes : 248 d'options différentes, 55 de même libellé (deux codes, B496).
+Sur ces 303 :
+- 49 : la ligne de la fiche n'a aucun chiffre, une autre en a (Amiens, SIO, `psup:10167` : le site dit « Pas encore de
+  chiffres d'insertion pour ce BTS », la conversation donne « poursuite d'études 46 % » de l'option B) ;
+- 27 : la ligne de la fiche n'a pas de taux d'emploi, une autre en a un (Castres, opticien-lunetier, `psup:10270` : le
+  site dit « 84 % poursuivent », la conversation ajoute une seconde ligne à 94 % et 69 %) ;
+- 227 : autant de chiffres, valeurs différentes.
+
+**Options : une fiche peut afficher les chiffres d'une autre option.** Sur les 250 fiches dont l'intitulé nomme une
+option : 233 ont pour première ligne leur option ; **13 ont pour première ligne une autre option** (la leur plus bas) ;
+**4 n'ont aucune ligne de leur option**. Exemple : Le Mans, BTS Maintenance des véhicules option motocycles en
+apprentissage (`psup_app:17223`) : le site affiche 81 % et 12 %, chiffres de l'option A voitures particulières ; ceux de
+l'option motocycles (94 % et 23 %) ne sont lus que par la conversation, en troisième ligne. Liste des 17 ids :
+`bts_mesures.json`, clé `options`. Rapprochement par la lettre d'option quand les deux la portent, sinon par un mot propre
+à l'option (mots du nom du diplôme retirés) ; un premier essai par mots seuls rapprochait les options A et B de
+« Maintenance des systèmes » par « systèmes » et manquait `psup_app:14436`. Douteux : `psup_app:42757` (« véhicules
+légers », compté sans ligne de son option, peut-être l'option A « voitures particulières »). Les 17 ids ont été relus à la main
+le 06/12 (libellés de la fiche et des lignes).
+
+Proposé (choix B5 et B6) : ne garder que les lignes de l'option de la fiche quand son intitulé en nomme une (B858) ;
+s'il en reste plusieurs, la fiche et la conversation reçoivent les mêmes lignes, chacune avec sa phrase et son
+périmètre (« de l'option B », « d'une des deux lignes ») (B859).
+
+### 11.7 Longueur sur la fiche en 375 px
+
+Même sonde (`mesure_lignes.cjs`), mêmes largeurs que la section 6 : encadré 13,5 px sur 288 px, liste 12,5 px sur
+319 px ; textes pris dans la sortie du script, pas recopiés. Témoin : « Pas encore de chiffres d'insertion pour ce
+BTS. » rend 1 ligne, les longues 3 : la sonde distingue. Mesures brutes : `bts_lignes_375.json`.
+
+| Texte | Car. | Lignes (13,5 / 288) | Lignes (12,5 / 319) |
+|---|---|---|---|
+| Phrase, cas courant (Bobigny) | 77 | 2 | 2 |
+| Phrase, poursuite seule ; extrême « plus de 9 sur 10 » | 61 ; 69 | 2 | 2 |
+| Phrase, personne ne poursuit | 81 | 2 | 2 |
+| Phrase, emploi 100 % ; « moins de 1 sur 10 » | 78 ; 83 | 2 | 2 |
+| Phrase, tous poursuivent | 67 | 2 | 2 |
+| Précision avec emploi | 132 | 3 | 3 |
+| Précision sans emploi | 83 | 2 | 2 |
+| Périmètre lycée ; CFA | 62 ; 83 | 2 | 2 |
+| Périmètre option (CFA) | 98 | 3 | 2 |
+| Périmètre ancien BTS (biologie ; Systèmes numériques) | 126 ; 125 | 3 | 3 |
+| Périmètre « une des deux lignes » | 118 | 3 | 3 |
+
+Toutes les phrases tiennent en deux lignes, comme pour InserSup. Un premier périmètre (« Chiffres des élèves de dernière
+année de cet établissement en 2022-2023 et 2023-2024, diplômés ou non. ») prenait 3 lignes, et 5 avec un ancien BTS :
+abandonné pour la forme du choix 13.
+
+### 11.8 Ce que ça change, sans le coder
+
+Moteur (une PR ; `src_v2_sha` change, donc la fusion est la mise en prod) :
+- `src/v2/insertion_m1.py` : une table des cas InserJeunes (11.4), « sur 10 » depuis un pourcentage, précision fixe,
+  périmètre (apprentissage, ancien BTS par table fermée, option, ligne parmi plusieurs). `cas()` reste None hors des
+  deux tables. Nombres écrits à déclarer : le taux d'emploi (pct, tel qu'écrit), la poursuite « k sur 10 » (déclarée
+  10 x k %, comme InserSup) ; « aucun » et « tous » déclarés 0 et 100 % ; « moins de 1 » et « plus de 9 » : rien de
+  déclaré (pas de nombre affirmé), à trancher au code.
+- `lire_fiche` : une ligne InserJeunes s'écrit par ces phrases ; le taux à 6 mois reste en complément (« En plus : »),
+  vue détaillée, comme les 6 et 18 mois d'InserSup. La portée `predecesseur` du vérificateur reste : le périmètre nomme
+  l'ancien BTS, ce que le vérificateur exige déjà de Claire : « ancien BTS » et « remplace » sont reconnus par
+  `_PREDECESSEUR` (`src/v2/verificateur.py`, l. 319, lu le 06/12), sans essai sur une réponse. `PHRASE_DEUX_LIGNES` devient redondante avec le périmètre « une des deux lignes » : la garder ou la
+  retirer, au code.
+- Bornes de lecture (`BORNES_LECTURE`) : libellé « taux d'emploi à 12 mois, de ceux qui arrêtent leurs études ».
+- `GET /v2/fiches` : `insertion.phrases` rempli aussi pour InserJeunes (même forme). Selon B5 : un champ neuf
+  `insertion.autres_phrases` (liste) pour les autres lignes, ou rien. Selon B6 (B858) : le filtre d'option à la lecture
+  (code) ou à la construction (base neuve, avec ses témoins) : à la lecture, la base servie ne change pas.
+- Mesure du choix 10 (`mesure_choix10.py`) : les phrases InserJeunes s'ajoutent aux candidates.
+
+Site (une PR, après le moteur) :
+- `fiche.ts`, `apres()` : retirer la condition `ins?.dispositif === "InserSup"` devant `phrasesInsertion(f)` (PR #202) ;
+  les tuiles InserJeunes restent le repli d'un moteur d'avant.
+- **Garde mot pour mot de #202** : ajouter aux relevés (`fiches_m1_prod_*.json`, `fiches_m1_limites_*.json`) au moins
+  Bobigny, une poursuite seule, un ancien BTS et une fiche à options ; la garde « les relevés portent des phrases »
+  doit compter des phrases InserJeunes (une garde qui ne voit que des InserSup resterait verte sans eux) ; le levier
+  `phrase_recomposee` doit aussi recomposer depuis `taux_emploi_12m`, sinon il ne rougit pas sur un BTS. `morceaux()`
+  lie déjà « 5 sur 10 » et « 50 % » ; « moins de 1 sur 10 » passe par la même règle. La baseline
+  `fiche-m1-375-psup-app-46220.png` change.
+- Selon B5 : la fiche affiche une liste de lignes (composant), sinon rien de plus.
+
+Plan de test (au code) : la table des cas sur ses fiches réelles, mot pour mot ; toute la base : chacune des 4 249
+lignes de fiche à chiffre donne une phrase de la table (levier : un cas retiré) ; égalité à l'octet Claire / site
+étendue aux BTS (levier `fiches_phrase_recomposee`) ; B858 : `psup_app:17223` rouge avant (chiffres de l'option A),
+vert après.
+
+### 11.9 Choix de Matteo (une décision par ligne, recommandation en premier, en gras)
+
+- **B1. Forme** : **« 50 % de ceux qui arrêtent leurs études sont en emploi ; 5 sur 10 poursuivent. »** (la forme des
+  BUT) / la poursuite en pourcentage, « 46 % poursuivent », puisque la source publie un pourcentage et aucun effectif.
+- **B2. Précision** : **avec le redoublement** (« Un an après la sortie, emploi salarié en France. Poursuivre compte
+  aussi ceux qui redoublent. La source ne publie pas les effectifs. », 3 lignes) / sans la phrase du redoublement (2
+  lignes).
+- **B3. Taux d'emploi non diffusé** (2 092 fiches) : **« Taux d'emploi non publié ; 5 sur 10 poursuivent leurs
+  études. »** / avec la raison, « trop peu d'élèves ont arrêté leurs études pour le publier », après lecture du seuil
+  de 20 dans une source primaire (non lu le 06/12, pages du ministère en 403).
+- **B4. Périmètre** : **toujours** (« Chiffres des promotions 2023 et 2024 réunies, diplômés ou non. ») / seulement quand
+  la ligne ne parle pas de cette seule formation (CFA, ancien BTS, option).
+- **B5. Plusieurs lignes** (303 fiches) : **les mêmes lignes sur la fiche et dans la conversation, une phrase par ligne**
+  / une seule ligne partout (celle de l'option de la fiche, sinon la plus complète), les autres tues.
+- **B6. Option d'une autre fiche** (17 fiches) : **ne garder que les lignes de l'option de la fiche** (B858) / laisser
+  tel quel.
+- **B7. Ancien BTS** (243 fiches) : **le nommer au périmètre** / ne pas le nommer sur la fiche.
+- **B8. Extrêmes** : **« moins de 1 sur 10 », « plus de 9 sur 10 », « aucun », « tous », « 100 % »** / le pourcentage
+  publié pour les extrêmes (« 4 % poursuivent »).
+
+### 11.10 Décisions du 10/12 et code (font foi sur 11.4 à 11.9)
+
+Matteo, 10/12 (Telegram 16548 et 16550) : phrases validées, avec deux changements. (1) La poursuite s'écrit en
+pourcentage, « 46 % poursuivent », pas « 5 sur 10 » (B1). (2) La phrase « La source ne publie pas les effectifs. » est
+retirée de la précision. Jarvis, 10/12, sur les recommandations : B2 avec le redoublement, B3 sans raison, B4 périmètre
+toujours, B5 les mêmes lignes sur la fiche et pour Claire (une phrase par ligne), B6 seulement l'option de la fiche, B7
+ancien BTS nommé, B8 sans objet. Arbitrages de Jarvis au code (ordre 2026-12-10-1750) : (a) pourcentage de 1 à 99 %, les
+phrases propres de 11.4 gardées pour 0 % et 100 % ; (b) « de l'option X » seulement quand les options des lignes de la
+fiche diffèrent, et des lignes de même libellé (deux codes, B496) numérotées : « Première des deux séries de chiffres
+publiées pour ce BTS, ... », « Deuxième ... » (même forme à trois et quatre) ; la numérotation ne compte que les séries
+chiffrées, et le morceau CFA ou ancien BTS suit.
+
+Textes codés (`src/v2/insertion_m1.py`, `phrases_bts`) :
+
+| Cas | Phrase | Précision |
+|---|---|---|
+| `emploi_et_poursuite` | « 50 % de ceux qui arrêtent leurs études sont en emploi ; 46 % poursuivent. » | « Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent. » |
+| `poursuite_seule` | « Taux d'emploi non publié ; 50 % poursuivent leurs études. » | « Poursuivre compte aussi ceux qui redoublent. » |
+| `personne_ne_poursuit` | « 82 % de ceux qui sortent de ce BTS sont en emploi ; aucun ne poursuit ses études. » | comme `emploi_et_poursuite` |
+| `tous_poursuivent` | « Tous poursuivent leurs études : il n'y a donc pas de taux d'emploi. » | aucune |
+
+Périmètre : « Chiffres [de l'ancien BTS X, que ce BTS remplace, ][de l'option X, ][des apprentis de ce CFA, ]promotions
+2023 et 2024 réunies, diplômés ou non. » (« Chiffres des promotions ... » quand rien ne précède) ; pour une série :
+« Première des deux séries de chiffres publiées pour ce BTS, [morceaux], promotions 2023 et 2024 réunies, diplômés ou
+non. ». L'ordre des lignes et des séries est le `rang` de la base servie (tri par libellé de la source, puis ordre du
+fichier verrouillé à libellé égal) : stable sur une base donnée.
+
+Contrat du site (`GET /v2/fiches`, envoyé à Jarvis le 10/12 avant le code) : pour InserJeunes, `insertion.phrases` (même
+forme qu'InserSup) est la première ligne retenue, `insertion.autres_phrases` (champ neuf, absent à une ligne) les
+suivantes ; `chiffres` et les champs de la ligne sont ceux de la première ligne retenue. Lignes retenues : celles de
+l'option de la fiche quand son intitulé en nomme une (B858), puis celles qui ont un chiffre ; aucune : pas d'`insertion`.
+`lire_fiche` rend exactement ces lignes, chacune par ses phrases (B859), et en vue détaillée le taux à 6 mois en
+complément (« En plus : taux d'emploi à 6 mois, de ceux qui arrêtent leurs études, 59 %. »).
+
+Mesures du 10/12, base servie 06178b961537 (`tests/test_insertion_m1_bts.py`) : 4 298 fiches à ligne InserJeunes, dont
+4 088 à une ligne retenue, 171 à deux, 28 à trois (toutes des options A, B et C), 11 sans ligne chiffrée ; cas 2 234
+`emploi_et_poursuite`, 2 275 `poursuite_seule`, 4 `personne_ne_poursuit`, 1 `tous_poursuivent`. Claire et le site : 0
+écart sur les 4 298 fiches (mesure complète, 6 min ; le test garde les 303 à plusieurs lignes et un id par cas et forme
+de périmètre). B858 : les 17 fiches de `bts_mesures.json` ne lisent plus que leur option ; le levier `bts_toutes_options`
+fait changer la première phrase de 16 d'entre elles (la 17e, `psup_app:42756`, avait une option A sans chiffre : elle
+passait de « pas de chiffres » à son option C par B859). Témoin InserSup : les 4 fiches de
+`ref/m1-prod-2026-12-05/apres.json` rejouées par la route, 3 identiques à l'octet, `psup_app:46220` ne gagne que `phrases`.

@@ -15,10 +15,15 @@ Les mêmes chaînes vont à Claire (`lire_fiche`, `src/v2/outils.py`) et au site
 Leviers : `insertion_m1_avant` et `apprentissage_m1_absent` (`ORIENTIA_SABOTAGE_V2`, `lire_fiche` revient à la ligne
 d'avant), `fiches_phrase_recomposee` (`ORIENTIA_SABOTAGE_PROD`, la route des fiches recompose sa phrase au lieu de
 reprendre celle-ci).
+
+BTS (lot 3, ordre 2026-12-10-1750) : `phrases_bts` fabrique les phrases des lignes InserJeunes, les mêmes pour la route
+(`insertion.phrases` et `insertion.autres_phrases`) et `lire_fiche` ; garde `tests/test_insertion_m1_bts.py`, levier
+`bts_toutes_options` (`ORIENTIA_SABOTAGE_V2`, B858 éteint).
 """
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from pathlib import Path
 
@@ -220,6 +225,140 @@ def textes(ph: dict) -> list[str]:
 def pour_ligne(con: sqlite3.Connection, lg: dict, type_formation: str | None) -> dict | None:
     """`phrases` avec le périmètre « plusieurs sites » lu dans la base (seul point d'entrée des deux surfaces)."""
     return phrases(lg, type_formation, cle_ligne(lg) in lignes_partagees(con))
+
+
+# ── BTS (InserJeunes), lot 3 (ordre 2026-12-10-1750) ──
+# Textes validés par Matteo le 10/12 (16548, 16550 : poursuite en pourcentage, précision sans « La source ne publie pas les
+# effectifs. »), choix B1 à B8 tranchés par Jarvis le 10/12 ; extrêmes et séries arbitrés par Jarvis le 10/12. Conception :
+# `docs/verite/m1-phrases/CONCEPTION.md`, section 11. Dénominateurs vérifiés sur les deux fichiers de la source (11.2) :
+# l'emploi est rapporté à ceux qui ont quitté toute formation, la poursuite à tous les inscrits de dernière année.
+
+PRECISION_BTS_EMPLOI = "Un an après la sortie, emploi salarié en France. Poursuivre compte aussi ceux qui redoublent."
+PRECISION_BTS_SANS_EMPLOI = "Poursuivre compte aussi ceux qui redoublent."
+# Ancien BTS mesuré à la place du nouveau (B17) : table fermée des 4 relations de la base servie 06178b961537 (rang 1 : 124
+# CIEL A, 56 CIEL B, 33 biologie médicale, 30 diététique et nutrition ; `bts_mesures.py`, 06/12).
+ANCIENS_BTS = {"prédécesseur du BTS CIEL option A": "BTS Systèmes numériques option A",
+               "prédécesseur du BTS CIEL option B": "BTS Systèmes numériques option B",
+               "prédécesseur du BTS biologie médicale": "BTS Analyses de biologie médicale",
+               "prédécesseur du BTS diététique et nutrition": "BTS Diététique"}
+_NOMBRES = {2: "deux", 3: "trois", 4: "quatre"}
+_RANGS = {1: "Première", 2: "Deuxième", 3: "Troisième", 4: "Quatrième"}
+
+
+def cas_bts(lg: dict) -> str | None:
+    """Le cas de la section 11.4 ; None sans chiffre, ou emploi sans poursuite (0 ligne dans la source et dans la base)."""
+    if lg.get("dispositif") != "InserJeunes":
+        return None
+    te, tp = lg.get("taux_emploi_12m"), lg.get("taux_poursuite_etudes")
+    if tp is None:
+        return None
+    if te is not None:
+        return "personne_ne_poursuit" if _n(tp) == 0 else "emploi_et_poursuite"
+    return "tous_poursuivent" if _n(tp) == 100 else "poursuite_seule"
+
+
+def _ascii(s: str | None) -> str:
+    import re
+    import unicodedata
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower())
+
+
+_VIDES = {"option", "de", "des", "du", "la", "le", "les", "et", "en", "a", "b", "c", "d", "e", "apprentissage",
+          "apprentis", "ce", "cfa", "d'", "l'", "-", ":"}
+
+
+def option(texte: str | None) -> tuple[str | None, frozenset] | None:
+    """(lettre, mots propres) de l'option nommée, None si le texte n'en nomme pas. Les mots du nom du diplôme sont retirés :
+    sinon « systèmes » rapproche les options A et B de « Maintenance des systèmes » (`psup_app:14436`, mesure du 06/12)."""
+    import re
+    t = re.sub(r"\(.*?\)", "", _ascii(texte))
+    if "option" not in t:
+        return None
+    avant, apres = t.split("option", 1)
+    m = re.match(r"\s*:?\s*([a-e])\b", apres)
+
+    def mots(x: str) -> set:
+        return {w for w in re.findall(r"[a-z']+", x) if w not in _VIDES and len(w) > 2}
+    return (m.group(1) if m else None), frozenset(mots(apres) - mots(avant))
+
+
+def meme_option(fiche: tuple, ligne: tuple | None) -> bool | None:
+    """Même option ? Par la lettre quand les deux la portent, sinon par un mot propre commun ; None si rien à comparer."""
+    if ligne is None:
+        return None
+    if fiche[0] and ligne[0]:
+        return fiche[0] == ligne[0]
+    return bool(fiche[1] & ligne[1]) if fiche[1] and ligne[1] else None
+
+
+def _phrase_bts(lg: dict, k: str) -> tuple[str, dict]:
+    te, tp = lg.get("taux_emploi_12m"), _n(lg["taux_poursuite_etudes"])
+    ecrits: dict[str, tuple[float, str]] = {"taux_poursuite_etudes": (float(tp), "pct")}
+    if te is not None:
+        ecrits["taux_emploi_12m"] = (float(_n(te)), "pct")
+    if k == "personne_ne_poursuit":
+        return f"{_n(te)} % de ceux qui sortent de ce BTS sont en emploi ; aucun ne poursuit ses études.", ecrits
+    if k == "tous_poursuivent":
+        return "Tous poursuivent leurs études : il n'y a donc pas de taux d'emploi.", ecrits
+    if k == "poursuite_seule":
+        return f"Taux d'emploi non publié ; {tp} % poursuivent leurs études.", ecrits
+    return f"{_n(te)} % de ceux qui arrêtent leurs études sont en emploi ; {tp} % poursuivent.", ecrits
+
+
+def perimetre_bts(lg: dict, serie: tuple[int, int] | None = None, lettre: str | None = None) -> str:
+    """La source réunit toujours deux années d'inscrits en dernière année, diplômés ou non (métadonnées des deux jeux, lues le
+    06/12) : le périmètre est toujours écrit (B4). Devant : série parmi plusieurs de même libellé, ancien BTS, option, CFA."""
+    tete = []
+    rel = json.loads(lg.get("perimetre_json") or "{}").get("predecesseur") or ""
+    ancien = next((v for c, v in ANCIENS_BTS.items() if rel.startswith(c)), None)
+    if ancien:
+        tete.append(f"de l'ancien {ancien}, que ce BTS remplace")
+    if lettre:
+        tete.append(f"de l'option {lettre.upper()}")
+    if lg.get("regime") == "apprentissage":
+        tete.append("des apprentis de ce CFA")
+    if serie:
+        i, n = serie
+        debut = f"{_RANGS.get(i, f'{i}e')} des {_NOMBRES.get(n, n)} séries de chiffres publiées pour ce BTS"
+        return ", ".join([debut, *tete, "promotions 2023 et 2024 réunies, diplômés ou non."])
+    tete.append("des promotions 2023 et 2024 réunies" if not tete else "promotions 2023 et 2024 réunies")
+    return "Chiffres " + ", ".join(tete) + ", diplômés ou non."
+
+
+def phrases_bts(intitule: str | None, lignes: list[dict]) -> list[tuple[dict, dict]]:
+    """Les lignes InserJeunes d'une fiche que lisent le site ET Claire (B859), dans l'ordre de leur rang, chacune avec ses
+    phrases {cas, phrase, precision, perimetre, ecrits}. B858 : quand l'intitulé de la fiche nomme une option, les lignes
+    d'une autre option sont retirées. Puis seules restent les lignes qui ont un chiffre. « De l'option X » seulement quand
+    les options des lignes de la fiche diffèrent ; plusieurs lignes de même libellé (deux codes, B496) : numérotées."""
+    lignes = sorted((lg for lg in lignes if lg.get("dispositif") == "InserJeunes"), key=lambda lg: lg.get("rang") or 0)
+    of = option(intitule)
+    if of and os.environ.get("ORIENTIA_SABOTAGE_V2") != "bts_toutes_options":   # levier de B858
+        lignes = [lg for lg in lignes if meme_option(of, option(lg.get("diplome"))) is not False]
+    lettres = {(option(lg.get("diplome")) or (None,))[0] for lg in lignes}
+    options_differentes = len(lettres) > 1 and None not in lettres
+    avec = [(lg, k) for lg in lignes if (k := cas_bts(lg)) is not None]
+    par_libelle: dict[str, list[int]] = {}
+    for j, (lg, _) in enumerate(avec):
+        par_libelle.setdefault(lg.get("diplome") or "", []).append(j)
+    out = []
+    for j, (lg, k) in enumerate(avec):
+        groupe = par_libelle[lg.get("diplome") or ""]
+        serie = (groupe.index(j) + 1, len(groupe)) if len(groupe) > 1 else None
+        lettre = (option(lg.get("diplome")) or (None,))[0] if options_differentes else None
+        phrase, ecrits = _phrase_bts(lg, k)
+        precision = (PRECISION_BTS_EMPLOI if k in ("emploi_et_poursuite", "personne_ne_poursuit") else
+                     PRECISION_BTS_SANS_EMPLOI if k == "poursuite_seule" else None)
+        out.append((lg, {"cas": k, "phrase": phrase, "precision": precision,
+                         "perimetre": perimetre_bts(lg, serie, lettre), "ecrits": ecrits}))
+    return out
+
+
+def bts_de(con: sqlite3.Connection, id_: str) -> list[tuple[dict, dict]]:
+    """`phrases_bts` lu dans la base pour une formation (seul point d'entrée des deux surfaces)."""
+    r = con.execute("SELECT intitule FROM formation WHERE id = ?", (id_,)).fetchone()
+    cur = con.execute("SELECT * FROM insertion_lue WHERE id = ? AND dispositif = 'InserJeunes' ORDER BY rang", (id_,))
+    cols = [d[0] for d in cur.description]
+    return phrases_bts(r[0] if r else None, [dict(zip(cols, x)) for x in cur.fetchall()])
 
 
 # ── Apprentissage (C1) ──
