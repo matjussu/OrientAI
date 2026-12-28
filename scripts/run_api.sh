@@ -11,6 +11,8 @@
 #
 # Auth : si ORIENTIA_API_KEY est set dans .env, Bearer auth est activée.
 # Sinon, auth désactivée (dev local sans token).
+# Écoute sur 127.0.0.1 seulement (B863) : sans clé d'API, ce serveur répondrait à tout le réseau avec les vraies clés
+# de modèles. La prod ne passe pas par ce script (CMD du Dockerfile).
 
 set -euo pipefail
 
@@ -53,9 +55,9 @@ else
     AUTH_STATE="disabled (no ORIENTIA_API_KEY in env)"
 fi
 
-echo "Starting OrientIA API on port $PORT — Bearer auth $AUTH_STATE"
+echo "Starting OrientIA API on 127.0.0.1:$PORT — Bearer auth $AUTH_STATE"
 exec uvicorn src.api.server:app \
-    --host 0.0.0.0 \
+    --host 127.0.0.1 \
     --port "$PORT" \
     --workers 1 \
     --reload
